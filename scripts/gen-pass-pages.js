@@ -1545,6 +1545,7 @@ ${sp.css}
         <a href="${up}canada/">Canada</a>
         <a href="${up}index.html#story">Story</a>
         <a href="${up}index.html#b2b">B2B</a>
+        <a href="${up}pricing/">Pricing</a>
         <a href="${up}blog/">Blog</a>
         <a href="/get/" class="nav-cta">Get the app</a>
       </nav>

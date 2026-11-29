@@ -421,7 +421,7 @@ function statePage(s) {
     if (sept.weather) bits.push(`${sept.weather.toLocaleString('en-US')} weather ${sept.weather === 1 ? 'report' : 'reports'}`);
     const routes = (sept.topRoutes || []).filter((r) => /^(I|US|SR|[A-Z]{2})-\d/.test(r)).slice(0, 3);
     septHtml = `    <h2>What ${REPORT_MONTH} looked like</h2>
-    <p class="rc-sept">In ${REPORT_MONTH} ${REPORT_YEAR}, MileCheck's archive of the ${s.dot} feed held ${sept.total.toLocaleString('en-US')} unique ${sept.total === 1 ? 'report' : 'reports'}${bits.length ? `, including ${joinList(bits)}` : ''}.${routes.length ? ` The routes with the most reports were ${joinList(routes)}.` : ''} Counts reflect what the feed publishes, so a state whose DOT posts only closures shows only closures. <a href="/blog/road-report-${REPORT_SLUG}.html">Read the ${REPORT_MONTH} Highway Report</a>.</p>
+    <p class="rc-sept">In ${REPORT_MONTH} ${REPORT_YEAR}, MileCheck's archive of the ${s.dot} feed held ${sept.total.toLocaleString('en-US')} unique ${sept.total === 1 ? 'report' : 'reports'}${bits.length ? `, including ${joinList(bits)}` : ''}.${routes.length ? ` The routes with the most reports were ${joinList(routes)}.` : ''} Counts reflect what the feed publishes, so a state whose DOT posts only closures shows only closures. <a href="/blog/road-report-${REPORT_SLUG}.html">Read the latest Highway Report</a>.</p>
 `;
   }
 
@@ -439,7 +439,7 @@ ${factItems.map((i) => '      ' + i).join('\n')}
     [`Where do I check ${s.name} road conditions?`, `<a href="${s.dotUrl}" target="_blank" rel="noopener">${s.dot}</a> is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same ${s.dot} feed and adds ${cams ? `the <a href="/cameras/${slug}/">${s.name} cameras</a>, ` : ''}the corridor and pass pages, and your own mile marker if you carry the app.`],
     ...(chains ? [[`Are chains required in ${s.name}?`, `Chain and traction rules are set by ${s.dot} per road and per direction, and they change with the storm. Restrictions the DOT publishes as alerts appear on the map above and on ${passLinks.length ? `the ${joinList(passLinks)} ${passLinks.length === 1 ? 'page' : 'pages'}` : 'the corridor pages'}. Always follow the posted signs. <a href="/chains-required-explained/">What "chains required" means</a> explains the levels.`]] : []),
     [`How often does this page update?`, `This page checks MileCheck's feed every five minutes. ${s.dot} updates individual reports on its own schedule. Source update times are shown when available.`],
-    [`Does the MileCheck app show these alerts?`, `Yes. The app shows the same ${s.dot} alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week free trial.`],
+    [`Does the MileCheck app show these alerts?`, `Yes. The app shows the same ${s.dot} alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week trial.`],
   ];
   const faqHtml = faq.map(([q, a]) => `      <details><summary>${q}</summary><p>${a}</p></details>`).join('\n');
   const ld = [
