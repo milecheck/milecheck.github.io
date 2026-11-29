@@ -7,17 +7,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Steep grades map by route and mile marker | MileCheck</title>
-  <meta name="description" content="Map of 410 long steep grades on US interstates and US routes, calculated from elevation at each mile marker, with route, mile markers, average grade and climb.">
+  <meta name="description" content="Map of 410 long steep grades on US interstates, US routes and state highways, calculated from elevation at each mile marker, with route, mile markers, average grade and climb.">
 
   <meta property="og:title" content="Steep Grades Map | MileCheck">
-  <meta property="og:description" content="Long steep grades on interstates and US routes, by route and mile marker.">
+  <meta property="og:description" content="Long steep grades on interstates, US routes and state highways, by route and mile marker.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/grades/">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Steep Grades Map | MileCheck">
-  <meta name="twitter:description" content="Long steep grades on interstates and US routes, by route and mile marker.">
+  <meta name="twitter:description" content="Long steep grades on interstates, US routes and state highways, by route and mile marker.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
 
   <link rel="icon" type="image/png" href="../images/favicon.png">
@@ -134,7 +134,7 @@
 
   <div class="cl-hero">
     <h1>Steep grades <span class="accent">map</span></h1>
-    <p class="sub">Long climbs and descents on interstates and US routes, by route and mile marker. Each line is a calculated stretch of two miles or more that averages a 4% grade or steeper. These are terrain-based estimates over whole miles. Short sections of road can be steeper than the average shown. Follow the grade signs on the road.</p>
+    <p class="sub">Long climbs and descents on interstates, US routes and state highways, by route and mile marker. Each line is a calculated stretch of two miles or more that averages a 4% grade or steeper. These are terrain-based estimates over whole miles. Short sections of road can be steeper than the average shown. Follow the grade signs on the road.</p>
   </div>
 
   <div class="cl-wrap">
@@ -162,7 +162,7 @@
   </div>
 
   <div class="cl-notes">
-    <b>How this was built:</b> we took the elevation at each mile marker on US interstates and US routes in the MileCheck milepost data and calculated the elevation change between consecutive markers. Distance between two markers is estimated as one mile, or the straight-line distance when that is longer. We don't have measured road distance. Elevation comes from Mapzen Terrain Tiles hosted on AWS, which use USGS 3DEP, SRTM and other terrain sources. A stretch appears when two or more miles in a row have a calculated average grade of 4% or more in the same direction. That cutoff is our own choice, not a DOT threshold. These are terrain-based estimates over whole miles, not surveyed roadway grades. A single steep mile does not qualify by itself. Single miles calculated over 12% on interstates or 15% on US routes are left out, because terrain above a tunnel can read as a false grade. That can also leave out a few real steep miles. California uses county-based postmiles on many routes, so California coverage is incomplete. The camera, chain rule and winter report layers are live from state DOT feeds and refresh every 5 minutes. Cameras show when they sit within a mile of a stretch. This is not a DOT grade list. Road signs are the source to follow while driving. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Built October 3, 2026. See also <a href="../steep-grade-signs-explained/">steep grade signs explained</a>, <a href="../runaway-truck-ramps/">runaway truck ramps</a> and the <a href="../chains/">chain control map</a>.
+    <b>How this was built:</b> we took the elevation at each mile marker on interstates, US routes and state highways in the MileCheck milepost data (California and Georgia state highways are left out, because their markers restart at each county line) and calculated the elevation change between consecutive markers. Distance between two markers is estimated as one mile, or the straight-line distance when that is longer. We don't have measured road distance. Elevation comes from Mapzen Terrain Tiles hosted on AWS, which use USGS 3DEP, SRTM and other terrain sources. A stretch appears when two or more miles in a row have a calculated average grade of 4% or more in the same direction. That cutoff is our own choice, not a DOT threshold. These are terrain-based estimates over whole miles, not surveyed roadway grades. A single steep mile does not qualify by itself. Single miles calculated over 12% on interstates or 15% on US routes and state highways are left out, because terrain above a tunnel can read as a false grade. That can also leave out a few real steep miles. California uses county-based postmiles on many routes, so California coverage is incomplete. The camera, chain rule and winter report layers are live from state DOT feeds and refresh every 5 minutes. Cameras show when they sit within a mile of a stretch. This is not a DOT grade list. Road signs are the source to follow while driving. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Built November 27, 2026. See also <a href="../steep-grade-signs-explained/">steep grade signs explained</a>, <a href="../runaway-truck-ramps/">runaway truck ramps</a> and the <a href="../chains/">chain control map</a>.
   </div>
 
   <!-- dq:start -->
