@@ -21,7 +21,7 @@ const URL = 'https://milecheckapp.com/pricing/';
 
 const faq = [
   ['What do I get without paying?', 'Your current mile marker, offline in all 50 states, and the car screen on CarPlay and Android Auto. These stay included without a subscription, with no trial needed. You also get 3 camera views a day.'],
-  ['What does Premium add?', 'The live map, alerts from state DOT feeds, alerts on your planned route, route planning, unlimited camera views, the camera list ahead of you with share, steep-grade warnings, wildfire and Seattle drawbridge alerts, and trip logging with CSV export.'],
+  ['What does Premium add?', 'The live map, alerts from state DOT feeds, alerts on your planned route, route planning, unlimited camera views, the camera list ahead of you with share, steep-grade warnings, and trip logging with CSV export.'],
   ['How long is the trial?', `${PRICES.trial[0].toUpperCase()}${PRICES.trial.slice(1)}. You can cancel any time before it ends in your App Store or Google Play subscription settings and you are not charged.`],
   ['Do I pay more if I started earlier?', 'No. People who subscribed at an earlier price keep that price.'],
   ['Is there a plan for companies?', 'Yes. Fleet, dispatch and software teams buy the API and data licenses instead. See the plans for businesses.'],
@@ -38,7 +38,7 @@ const body = `
     <div class="ep-card"><p class="ep-label">Without Premium</p><div style="font-size:30px;font-weight:800">$0</div>
       <ul style="margin:8px 0 0;padding-left:20px;list-style:disc;line-height:1.6"><li>Your nearest mile marker, to one decimal</li><li>Works offline in all 50 states</li><li>CarPlay and Android Auto</li><li>Speed, heading and weather</li><li>3 camera views a day</li></ul></div>
     <div class="ep-card" style="border-color:#0f7a4f"><p class="ep-label">Premium, annual</p><div style="font-size:30px;font-weight:800">${money(PRICES.annual)}<small style="font-size:15px;font-weight:600">/yr</small></div>
-      <ul style="margin:8px 0 0;padding-left:20px;list-style:disc;line-height:1.6"><li>Everything under Without Premium</li><li>Live map with state DOT alerts</li><li>Alerts on your planned route</li><li>Route planning</li><li>Cameras: 3 views a day without Premium, unlimited with it</li><li>Camera list ahead of you, with share</li><li>Steep-grade warnings</li><li>Wildfire and Seattle drawbridge alerts</li><li>Trip logging with CSV export</li></ul>
+      <ul style="margin:8px 0 0;padding-left:20px;list-style:disc;line-height:1.6"><li>Everything under Without Premium</li><li>Live map with state DOT alerts</li><li>Alerts on your planned route</li><li>Route planning</li><li>Cameras: 3 views a day without Premium, unlimited with it</li><li>Camera list ahead of you, with share</li><li>Steep-grade warnings</li><li>Trip logging with CSV export</li></ul>
       <p style="margin:10px 0 0;font-size:14px">${PRICES.trial[0].toUpperCase()}${PRICES.trial.slice(1)} trial. Twelve months of the monthly plan is ${money(twelveMonthly)}.</p></div>
     <div class="ep-card"><p class="ep-label">Premium, monthly</p><div style="font-size:30px;font-weight:800">${money(PRICES.monthly)}<small style="font-size:15px;font-weight:600">/mo</small></div>
       <ul style="margin:8px 0 0;padding-left:20px;list-style:disc;line-height:1.6"><li>Same as annual</li><li>Cancel any month</li></ul>
