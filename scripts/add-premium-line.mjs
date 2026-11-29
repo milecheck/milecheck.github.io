@@ -24,3 +24,26 @@ for (const f of files) {
   if (s !== o) { writeFileSync(f, s); n++; }
 }
 console.log(`add-premium-line: ${n} pages changed`);
+
+// Translated camera pages (es, pt): same line in the page's language. Idempotent.
+{
+  const L = {
+    es: 'El marcador de millas funciona sin suscripción. Premium cuesta $19.99/año o $4.99/mes, con prueba de 2 semanas.',
+    pt: 'O marcador de milhas funciona sem assinatura. O Premium custa $19.99/ano ou $4.99/mês, com teste de 2 semanas.',
+  };
+  const re = /(<div class="co-cta">[\s\S]*?<div class="btns">[\s\S]*?<\/div>)(\s*<\/div>)/;
+  let m = 0;
+  for (const [lang, t] of Object.entries(L)) {
+    if (!existsSync(`${lang}/cameras`)) continue;
+    for (const s of readdirSync(`${lang}/cameras`)) {
+      const f = `${lang}/cameras/${s}/index.html`;
+      if (!existsSync(f)) continue;
+      const o = readFileSync(f, 'utf8');
+      if (!o.includes('class="co-cta"') || o.includes('class="co-price"')) continue;
+      const p = `<p class="co-price" style="font-size:13px;line-height:1.5;color:#5b6670;margin:12px auto 0;max-width:560px">${t}</p>`;
+      const s2 = o.replace(re, (_, a, b) => `${a}\n    ${p}${b}`);
+      if (s2 !== o) { writeFileSync(f, s2); m++; }
+    }
+  }
+  console.log(`add-premium-line (translated): ${m} pages changed`);
+}
