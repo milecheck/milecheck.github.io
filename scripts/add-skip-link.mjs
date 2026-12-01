@@ -37,8 +37,10 @@ export function patch(html) {
     // No <main> or <article>: the first block after the site header, else the first <h1>.
     const h = rest.search(/<\/header>/i);
     if (h >= 0) {
-      const b = /<(?:div|section|h1)\b[^>]*>/i.exec(rest.slice(h));
-      if (b) m = { index: h + b.index, 0: b[0] };
+      // Never the Mediavine blocklist div (ad markup is off limits; check-mediavine.mjs guards it).
+      const after = rest.slice(h).replace(/<!-- mvb:start -->[\s\S]*?<!-- mvb:end -->/g, (s) => ' '.repeat(s.length));
+      const b = /<(?:div|section|h1)\b(?![^>]*ad-management-config-settings)[^>]*>/i.exec(after);
+      if (b) m = { index: h + b.index, 0: rest.slice(h + b.index, h + b.index + b[0].length) };
     }
     m = m || /<h1\b[^>]*>/i.exec(rest);
   }
