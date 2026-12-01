@@ -1,0 +1,3 @@
+#!/bin/sh
+# Ads are MileCheck's #1 income (Leah 11/30). No push without the ad check.
+node "$(git rev-parse --show-toplevel)/scripts/check-ads.mjs" || { echo "pre-push: ad check failed, push blocked. Fix it; never --no-verify."; exit 1; }
