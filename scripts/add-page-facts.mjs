@@ -40,7 +40,7 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const gradeLi = (g) => `<li><strong>${g.route}</strong>, milepost ${g.from} to ${g.to}: ${g.miles} mi at ${g.avg}% average, ${g.max}% at the steepest, ${fmt(g.climbFt)} ft of climb.</li>`;
 const GUIDES = `<p>Before you go: <a href="/chains-required-explained/">what "chains required" means</a>, <a href="/how-to-put-on-tire-chains/">how to put on tire chains</a>, <a href="/how-do-you-know-if-a-mountain-pass-is-open/">how to know if a pass is open</a>, and <a href="/runaway-truck-ramp/">how runaway truck ramps work</a>.</p>`;
 const section = (h, body) => `${START}<section class="mc-facts" id="facts" style="max-width:760px;margin:28px auto;padding:0 16px"><h2>${h}</h2>${body}</section>${END}\n`;
-const ANCHOR_RE = /<section class="co-guide">/;
+const ANCHOR_RE = /<section class="co-guide">|<section class="co-faq">|<section class="mc-related"/;
 
 function passFacts(p) {
   const near = grades.filter((g) => g.lat && mi(p.lat, p.lon, g.lat, g.lon) <= 25)
@@ -75,17 +75,70 @@ function stateFacts(slug, st) {
   return section(`${name} roads by the numbers`, b + GUIDES);
 }
 
+const counts = {};
 let n = 0, skipped = [];
-const apply = (rel, html) => {
+let kindOf = '';
+const apply = (rel, html, kind) => {
+  kindOf = kind;
   const f = join(ROOT, rel);
   const before = readFileSync(f, 'utf8');
   let s = before.replace(RE, '');
-  if (/<meta[^>]*robots[^>]*noindex/i.test(s)) { if (s !== before) writeFileSync(f, s); return; }
   if (!ANCHOR_RE.test(s)) { skipped.push(rel); if (s !== before) writeFileSync(f, s); return; }
   s = s.replace(ANCHOR_RE, (m) => html + m);
   if (s !== before) writeFileSync(f, s);
-  n++;
+  n++; counts[kindOf] = (counts[kindOf] || 0) + 1;
 };
-for (const p of PASSES) if (existsSync(join(ROOT, 'passes', p.slug, 'index.html'))) apply(`passes/${p.slug}/index.html`, passFacts(p));
-for (const d of readdirSync(join(ROOT, 'cameras'))) if (STATES[d] && existsSync(join(ROOT, 'cameras', d, 'index.html'))) apply(`cameras/${d}/index.html`, stateFacts(d, STATES[d]));
-console.log(`Facts on ${n} pages (${PASSES.length} passes known).${skipped.length ? ` No guide anchor: ${skipped.join(', ')}` : ''}`);
+// City camera pages: data from the city generator, without running it.
+const CITIES = [];
+for (const m of readFileSync(join(ROOT, 'scripts/gen-city-camera-pages.js'), 'utf8').matchAll(/\{ slug:'([^']+)', name:'([^']+)', state:'([A-Z]{2})', dot:'([^']+)'[^\n]*?lat:([-\d.]+), lon:([-\d.]+)/g))
+  CITIES.push({ slug: m[1], name: m[2], st: m[3], dot: m[4], lat: +m[5], lon: +m[6] });
+const stSlug = Object.fromEntries(Object.entries(STATES).map(([k, v]) => [v, k]));
+
+function cityFacts(c) {
+  const near = grades.filter((g) => g.lat && mi(c.lat, c.lon, g.lat, g.lon) <= 40).sort((a, b) => b.max - a.max).slice(0, 3);
+  const passes = PASSES.map((p) => ({ ...p, d: mi(c.lat, c.lon, p.lat, p.lon) })).sort((a, b) => a.d - b.d).slice(0, 3);
+  const hub = stSlug[c.st];
+  let b = `<p>The cameras on this page are ${c.dot} cameras around ${c.name}, read live by MileCheck and tagged with route and milepost.</p>`;
+  b += near.length ? `<p>Steepest grades within 40 miles of ${c.name}, measured by MileCheck from mileposts and elevation along the road:</p><ul>${near.map(gradeLi).join('')}</ul>`
+    : `<p>MileCheck's grade survey found no stretch of 4% or steeper for 2 miles or more within 40 miles of ${c.name}.</p>`;
+  b += `<p>Nearest mountain passes with a live page: ${passes.map((p) => `<a href="/passes/${p.slug}/">${p.name}</a> (${fmt(p.d)} mi, ${p.route}, ${p.elev})`).join(', ')}.</p>`;
+  if (hub && existsSync(join(ROOT, 'cameras', hub, 'index.html'))) b += `<p>Every ${title(hub)} camera on one map: <a href="/cameras/${hub}/">${title(hub)} cameras</a>.</p>`;
+  return section(`${c.name} roads by the numbers`, b + GUIDES);
+}
+
+function corridorFacts(slug) {
+  const route = slug.toUpperCase();
+  const mine = grades.filter((g) => g.route === route);
+  const states = [...new Set(mine.map((g) => g.state))];
+  const top = [...mine].sort((a, b) => b.max - a.max).slice(0, 3);
+  const passes = PASSES.filter((p) => p.route.replace(/\s/g, '-').toUpperCase() === route);
+  let b = mine.length
+    ? `<p>MileCheck's grade survey found ${mine.length} stretches on ${route} of 4% or steeper for 2 miles or more, in ${states.length} ${states.length === 1 ? 'state' : 'states'} (${states.join(', ')}).</p><p>The steepest:</p><ul>${top.map((g) => gradeLi(g).replace('</strong>,', `</strong> (${g.state}),`)).join('')}</ul>`
+    : `<p>MileCheck's grade survey found no stretch of ${route} at 4% or steeper for 2 miles or more.</p>`;
+  if (passes.length) b += `<p>Mountain passes on ${route} with their own live page: ${passes.map((p) => `<a href="/passes/${p.slug}/">${p.name}</a> (${p.elev})`).join(', ')}.</p>`;
+  b += `<p>Cameras and alerts on this page come from each state's DOT along ${route}, read live by MileCheck and tagged with milepost.</p>`;
+  return section(`${route} by the numbers`, b + GUIDES);
+}
+
+const PROV = { alberta: 'AB', 'british-columbia': 'BC', ontario: 'ON', quebec: 'QC', manitoba: 'MB', saskatchewan: 'SK', yukon: 'YT', 'nova-scotia': 'NS', 'new-brunswick': 'NB' };
+function provFacts(slug, code) {
+  const name = title(slug);
+  const passes = PASSES.filter((p) => p.st === code);
+  let b = `<p>The cameras on this page come from ${name}'s highway cameras, read live by MileCheck.</p>`;
+  b += passes.length ? `<p>Passes in ${name} with their own live page: ${passes.map((p) => `<a href="/passes/${p.slug}/">${p.name}</a> (${p.route}, ${p.elev})`).join(', ')}.</p>` : `<p>For mountain driving into ${name}, see the <a href="/passes/">MileCheck pass list</a>.</p>`;
+  const links = [['road-conditions', 'road conditions'], ['chain-laws', 'winter tire and chain rules']].filter(([d]) => existsSync(join(ROOT, d, slug, 'index.html'))).map(([d, t]) => `<a href="/${d}/${slug}/">${name} ${t}</a>`);
+  if (links.length) b += `<p>More for ${name} on MileCheck: ${links.join(', ')}.</p>`;
+  return section(`${name} roads by the numbers`, b + GUIDES);
+}
+
+for (const p of PASSES) apply(`passes/${p.slug}/index.html`, passFacts(p), 'pass pages');
+for (const d of readdirSync(join(ROOT, 'cameras'))) {
+  if (!existsSync(join(ROOT, 'cameras', d, 'index.html'))) continue;
+  const c = CITIES.find((x) => x.slug === d);
+  if (STATES[d]) apply(`cameras/${d}/index.html`, stateFacts(d, STATES[d]), 'state camera pages');
+  else if (PROV[d]) apply(`cameras/${d}/index.html`, provFacts(d, PROV[d]), 'province camera pages');
+  else if (c) apply(`cameras/${d}/index.html`, cityFacts(c), 'city camera pages');
+  else skipped.push(`cameras/${d} (no data)`);
+}
+for (const d of readdirSync(join(ROOT, 'corridors'))) if (/^i-\d+$/.test(d) && existsSync(join(ROOT, 'corridors', d, 'index.html'))) apply(`corridors/${d}/index.html`, corridorFacts(d), 'corridor pages');
+console.log(`Facts on ${n} pages: ${JSON.stringify(counts)}.${skipped.length ? ` Skipped: ${skipped.join(', ')}` : ''}`);
