@@ -712,7 +712,7 @@ function page(p, d) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
   <link rel="stylesheet" href="/assets/map-sheet.css">
 </head>
 <body>
@@ -770,7 +770,7 @@ function page(p, d) {
   </div></div>
 
   <script>window.SHEET=${JSON.stringify(data)};</script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
   <script src="/assets/map-sheet.js"></script>
 </body>
 </html>
