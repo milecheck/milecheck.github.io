@@ -26,6 +26,15 @@
   .mc-site-header[data-nav-ready] .mc-primary-nav{position:fixed;top:66px;left:0;right:0;z-index:1601;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 16px 36px rgba(0,0,0,.35);}
   .mc-site-header[data-nav-ready][data-nav-open="false"] .mc-primary-nav{display:none;}
 }
+/* Speed (Dec 1): on phones the menu used to show fully open until site-nav.js ran, then snap shut,
+   shoving the whole page up (Lighthouse layout shift ~0.6 on home, cameras, articles). When the
+   browser runs scripts, start with it closed and the toggle visible; browsers without scripts, or
+   too old to know (scripting), keep the open fallback above. Same rules as [data-nav-ready]. */
+@media (max-width:1152px) and (scripting:enabled){
+  .mc-site-header .mc-nav-toggle{display:inline-flex;}
+  .mc-site-header:not([data-nav-open="true"]) .mc-primary-nav{display:none;}
+  .mc-site-header .mc-primary-nav{position:fixed;top:66px;left:0;right:0;z-index:1601;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 16px 36px rgba(0,0,0,.35);}
+}
 
 /* Body-text links must look like links (Leah 11/17, recurring on iPhone). Underline is
    forced for class-less links in running text; colour stays whatever the page set, and
