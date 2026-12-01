@@ -917,3 +917,18 @@ img, svg { display: block; max-width: 100%; }
 @media (min-width: 761px) {
   .primary-nav .nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* ===== Accessibility (compliance audit 2026-12-01, WCAG 2.2 AA) ===== */
+/* Skip link: hidden until it gets keyboard focus (scripts/add-skip-link.mjs adds it after <body>). */
+.skip-link { position: absolute; left: 12px; top: -80px; z-index: 10000; padding: 12px 16px; border-radius: 8px; background: #0E1116; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; }
+.skip-link:focus { top: 12px; outline: 3px solid #7FD1A8; outline-offset: 2px; }
+/* The skip target takes focus without drawing a box around the whole page. */
+main[tabindex="-1"]:focus, article[tabindex="-1"]:focus, h1[tabindex="-1"]:focus { outline: none; }
+/* Visible keyboard focus everywhere, including inputs whose page styles remove the outline. */
+:focus-visible { outline: 3px solid #0F7A4F; outline-offset: 2px; }
+.bl-search input:focus-visible, .srch input[type=search]:focus-visible, #q:focus-visible { outline: 3px solid #0F7A4F; outline-offset: 2px; }
+.site-footer :focus-visible, .mc-site-header :focus-visible { outline-color: #7FD1A8; }
+/* Text contrast at least 4.5:1: #00A86B (about 3:1) and #8A939B (about 3.1:1) on small labels. */
+body .mc-related h2, body .mc-signup .mc-eyebrow { color: #0F7A4F; }
+body .mc-related a:hover { color: #0F7A4F; border-color: #0F7A4F; }
+body .rc-state span, body .sc-state span, body .sc-road .k, body .br-updated { color: #5B6670; }
