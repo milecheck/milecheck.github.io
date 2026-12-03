@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.milecheck.mobile",
+      "sha256_cert_fingerprints": ["CC:18:A2:6E:D4:F1:87:96:B7:75:E3:41:DC:14:96:EF:65:75:5B:35:1E:B8:1E:3E:1A:95:72:0D:4F:96:AD:08"]
+    }
+  }
+]
