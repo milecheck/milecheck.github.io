@@ -22,6 +22,7 @@ const STEPS = [
   'add-signup-ctas.mjs', 'add-gear-cards.mjs', 'add-affiliate-tracking.mjs', 'add-nav-search.mjs', 'add-desktop-qr.mjs', 'add-data-sources-link.mjs', 'add-api-link-block.mjs', 'add-state-map-links.mjs', 'add-mile-finder-media.mjs', 'add-camera-route-filter.mjs', 'add-camera-card-app.mjs', 'add-premium-line.mjs', 'add-city-cameras.mjs', 'add-state-corridor-links.mjs', 'add-browser-style-version.mjs', 'add-site-nav.mjs', 'add-new-tab.mjs', 'add-openmb-attribution.mjs', 'add-page-facts.mjs', 'add-page-guides.mjs', 'add-mediavine.mjs',
   'add-footer-hub.mjs', 'noindex-old-reports.mjs', 'add-social-tags.mjs',
   ...(PAGES_ONLY ? [] : ['build-search-index.mjs', 'build-sitemap.mjs']),
+  'add-skip-link.mjs', // "Skip to content" link after <body> (2026-12-01)
   'add-analytics.mjs',
   'link-jsonld.mjs',
   'ga4-check.mjs',
