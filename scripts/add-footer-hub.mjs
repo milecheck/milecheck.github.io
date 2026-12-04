@@ -15,7 +15,7 @@ import { exclusion } from './add-site-nav.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const CHECK = process.argv.includes('--check');
 const START = '<!-- footer-hub:start -->', END = '<!-- footer-hub:end -->';
-const has = (p) => existsSync(resolve(ROOT, p.replace(/^\//, ''), 'index.html'));
+const has = (p) => p === '/milecheck-privacy/' || existsSync(resolve(ROOT, p.replace(/^\//, ''), 'index.html'));
 
 const STATES = { washington: 'Washington', oregon: 'Oregon', california: 'California', colorado: 'Colorado', montana: 'Montana', idaho: 'Idaho', utah: 'Utah',
   nevada: 'Nevada', arizona: 'Arizona', wyoming: 'Wyoming', 'new-york': 'New York', minnesota: 'Minnesota', pennsylvania: 'Pennsylvania' };
@@ -38,6 +38,9 @@ const GROUPS = [
     links: [['/storms/', 'Storm conditions by state'], ['/seasonal/', 'Roads that close for winter'], ['/chains/', 'Chain control map'], ['/snowplows/', 'Snowplow map'], ['/ski/', 'Ski resort roads'], ['/rest-areas/', 'Rest area rules by state'],
       ['/how-long-do-crashes-take-to-clear/', 'How long crashes take to clear'], ['/border-wait-times/', 'Border wait times'], ['/report-location/', 'How to report your location'],
       ['/how-do-i-tell-911-where-i-am-on-the-highway/', 'How to tell 911 where you are'], ['/what-should-i-do-if-i-break-down-on-the-interstate/', 'What to do if you break down'], ['/why-is-the-highway-closed/', 'Why is the highway closed?']] },
+  // 2026-12-04: Google rejected AdSense/Ad Manager for low-value content; About, Contact and Privacy were linked from no page.
+  { t: 'About MileCheck', all: ['/about/', 'About MileCheck'],
+    links: [['/contact/', 'Contact'], ['/data-sources/', 'Data sources'], ['/milecheck-privacy/', 'Privacy policy'], ['/blog/', 'Blog']] },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
