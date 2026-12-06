@@ -6,7 +6,7 @@ published: false
 
 For Leah's desktop Claude. This file carries everything about the website that was only in the Duet chat. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-PR states below were checked on GitHub on Dec 4, 2026 at about 3:20 PM Pacific. "Conflicts" means GitHub says the PR can't merge into main as it stands. Main got several commits today (footer About/Contact/Privacy links on all indexed pages, About and Contact rewrite, November Highway Report, sitemap and blog index rebuilt), which is why several PRs now conflict.
+PR states below were re-checked on GitHub on Dec 6, 2026 at about 12:25 PM Pacific (first written Dec 4). Nothing has merged since Dec 4. "Conflicts" means GitHub says the PR can't merge into main as it stands. Main got several commits on Dec 3-4 (footer About/Contact/Privacy links on all indexed pages, About and Contact rewrite, November Highway Report, sitemap and blog index rebuilt), which is why several PRs now conflict.
 
 None of these PRs has been checked on a phone.
 
@@ -24,11 +24,16 @@ After each merge, re-check the next PR for conflicts before merging it.
 | 5 | website #18 | Skip link, visible keyboard focus, readable label contrast | Can merge | Touches about 1,580 pages and style.css. |
 | 6 | website #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
 | 7 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts with main | On some pages the number sits on a heading; fix that while rebasing. |
-| 8 | website #10, #12, #13 | New articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake for drivers (#13) | All three conflict with main | All touch the blog index and sitemap, which main rebuilt today. Rebase each; whichever merges last needs the index and sitemap fixed again. |
-| 9 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
+| 8 | website #10, #12, #13 | New articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake for drivers (#13) | All three conflict with main | All touch the blog index and sitemap, which main rebuilt on Dec 4. Rebase each; whichever merges last needs the index and sitemap fixed again. |
+| 9 | website #21 | New article: what it means when a trucker flashes their lights (draft, opened Dec 5) | Can merge today | Touches the same blog index, sitemap, search index and data files as #10, #12, #13, so whichever merges later needs a small rebase. Two questions for Leah are in the PR (keep the forum citation? slug and category OK?). |
+| 10 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
 | close | website #14 | Thanksgiving page fix | Conflicts with main | The holiday has passed. Ask Leah whether to close it. |
 
 Website #1 (route dashes in page titles) was already merged Nov 23. Nothing to do.
+
+The Duet threads for #12, #13 and #14 were closed on Dec 5-6, but the PRs themselves are still open on GitHub.
+
+Older branches with commits not on main and no PR (not from Duet's website channel; check whether each is still wanted or already done another way): `api-docs-2026-11-25` (Nov 25), `claude/ad-wording-only` (Nov 24, likely replaced by merged #6), `new-pages-2026-11-11` (draft corridor pages, waiting on Leah's copy OK), `storms-page-2026-10-30` (Oct 30).
 
 Remember the repo rule in CLAUDE.md: run `node scripts/check-ads.mjs --live` before every push.
 
