@@ -110,7 +110,9 @@
     try{root.navigator.geolocation.getCurrentPosition(onPosition,onError,{enableHighAccuracy:true,timeout:15000,maximumAge:0});}catch(error){onError(error);}
   });
   var copyText='',copyBtn=doc.getElementById('marker-copy'),copied=doc.getElementById('marker-copied');
-  if(copyBtn)copyBtn.addEventListener('click',function(){var ok=function(){copied.textContent='Copied: '+copyText;},no=function(){copied.textContent=copyText;};try{root.navigator.clipboard.writeText(copyText).then(ok,no);}catch(e){no();}});
+  // Clear feedback (Dec 7 UX pass): the button itself says Copied for a moment, then goes back.
+  var copyTimer=0;
+  if(copyBtn)copyBtn.addEventListener('click',function(){var ok=function(){copied.textContent='Copied: '+copyText;var label=copyBtn.getAttribute('data-label')||copyBtn.textContent;copyBtn.setAttribute('data-label',label);copyBtn.textContent='Copied \u2713';clearTimeout(copyTimer);copyTimer=setTimeout(function(){if(copyBtn.textContent==='Copied \u2713')copyBtn.textContent=label;copyBtn.removeAttribute('data-label');},1600);},no=function(){copied.textContent=copyText;};try{root.navigator.clipboard.writeText(copyText).then(ok,no);}catch(e){no();}});
   // Arrived from a 'Find my mile marker' button (?go=1): the reader already tapped once, start now.
   if(root.location&&/[?&]go=1\b/.test(root.location.search||""))button.click();
   doc.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-marker-action]');if(a)event(a.getAttribute('data-marker-action'));});

@@ -219,6 +219,8 @@ html .co-layers .co-key{margin-top:8px;}
 @media (pointer:coarse){
   html .leaflet-bar a,html .leaflet-control-zoom a,html .cm-locate a,html .cm-layers-btn a,html .cm-fs-btn a{width:44px!important;height:44px!important;line-height:44px!important;}
   html .leaflet-container .leaflet-control-attribution a,html .cm-attr-top a{display:inline-block;min-height:44px;line-height:44px;padding:0 4px;}
+  /* Camera card previous/next arrows (Dec 7 UX pass, Fitts's law): 36x30 was easy to miss with a thumb. */
+  html .cm-camnav button{width:44px;height:44px;}
 }
 /* Header brand link and closure list buttons: 44px tall everywhere. */
 a.brand{min-height:44px;box-sizing:border-box;}
