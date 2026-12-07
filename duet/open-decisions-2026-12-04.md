@@ -6,7 +6,7 @@ published: false
 
 For Leah's desktop Claude. This file carries everything about the website that was only in the Duet chat. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-PR states below were re-checked on GitHub on Dec 6, 2026 at about 12:25 PM Pacific (first written Dec 4). Nothing has merged since Dec 4. "Conflicts" means GitHub says the PR can't merge into main as it stands. Main got several commits on Dec 3-4 (footer About/Contact/Privacy links on all indexed pages, About and Contact rewrite, November Highway Report, sitemap and blog index rebuilt), which is why several PRs now conflict.
+PR states below were re-checked on GitHub on Dec 7, 2026 at about 12:45 AM Pacific (first written Dec 4). Nothing has merged since Dec 4. "Conflicts" means GitHub says the PR can't merge into main as it stands. Main got several commits on Dec 3-4 (footer About/Contact/Privacy links on all indexed pages, About and Contact rewrite, November Highway Report, sitemap and blog index rebuilt), which is why several PRs now conflict.
 
 None of these PRs has been checked on a phone.
 
@@ -23,10 +23,11 @@ After each merge, re-check the next PR for conflicts before merging it.
 | 4 | website #17 | Footer road-safety line, full legal links, new /accessibility/ page | Can merge | Today's main commit already added About/Contact/Privacy footer links. Check the merged footer doesn't show links twice. |
 | 5 | website #18 | Skip link, visible keyboard focus, readable label contrast | Can merge | Touches about 1,580 pages and style.css. |
 | 6 | website #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
-| 7 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts with main | On some pages the number sits on a heading; fix that while rebasing. |
-| 8 | website #10, #12, #13 | New articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake for drivers (#13) | All three conflict with main | All touch the blog index and sitemap, which main rebuilt on Dec 4. Rebase each; whichever merges last needs the index and sitemap fixed again. |
-| 9 | website #21 | New article: what it means when a trucker flashes their lights (draft, opened Dec 5) | Can merge today | Touches the same blog index, sitemap, search index and data files as #10, #12, #13, so whichever merges later needs a small rebase. Two questions for Leah are in the PR (keep the forum citation? slug and category OK?). |
-| 10 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
+| 7 | website #22 | Legal pass (draft, opened Dec 7): consent line and privacy link under every newsletter form, what the corridor-board and Dash waitlist forms' details are for, labels on two inputs, removes a wrong "5.0 stars on both stores" line | Can merge | Test-merged with no conflicts against #17 and #18. Four questions for Leah in section 2 and in the PR. Self-hosting Google Fonts is a follow-up after #16 merges. |
+| 8 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts with main | On some pages the number sits on a heading; fix that while rebasing. |
+| 9 | website #10, #12, #13 | New articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake for drivers (#13) | All three conflict with main | All touch the blog index and sitemap, which main rebuilt on Dec 4. Rebase each; whichever merges last needs the index and sitemap fixed again. |
+| 10 | website #21 | New article: what it means when a trucker flashes their lights (draft, opened Dec 5) | Can merge today | Touches the same blog index, sitemap, search index and data files as #10, #12, #13, so whichever merges later needs a small rebase. Two questions for Leah are in the PR (keep the forum citation? slug and category OK?). |
+| 11 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
 | close | website #14 | Thanksgiving page fix | Conflicts with main | The holiday has passed. Ask Leah whether to close it. |
 
 Website #1 (route dashes in page titles) was already merged Nov 23. Nothing to do.
@@ -56,6 +57,13 @@ Ask Leah each of these. Build only what she says yes to, as PRs.
    - Also open: city camera pages say the app is a paid subscription though the mile marker is free (fix in the page generator after #16 merges); sponsor page traffic numbers and the "Book the November issue" line are out of date.
 7. **AdSense resubmit.** After privacy #2 merges, Leah ticks the box in AdSense and presses Resubmit. Mediavine ads don't depend on it.
 8. **Federal corridor article.** An article on a federal corridor program, with MileCheck as a data partner, waits on Leah's pick of which program (Eastern Transportation Coalition, WZDx, or Corridors of the Future).
+
+9. **PR 22 questions (from the Dec 7 legal pass).**
+   - Newsletter state field: the sign-up form asks for a state, but the privacy policy says the newsletter collects only the email address. Change the policy to "email and, if you pick one, your state", or drop the state field?
+   - MailerLite double opt-in is off on the live newsletter form. Turning it on gives proof of consent for EU/UK sign-ups. Leah's call in MailerLite; no code change.
+   - Photo sources: where did the 5 chain-guide photos (`assets/guides/chains/`) and the 5 mountain app shots (`images/mountains/shot-*.jpg`) come from? Stock or someone else's photos need a licence and maybe a credit line; her own or generated ones need nothing.
+   - "Used by" lines: `blog/lane-closed-mp142.html` and `android.html` say the app is used by truck drivers, DOT crews, EMTs and snowplow drivers. Keep only if she knows users in those jobs.
+   - Lawyer items from PR 22 (Google Fonts before consent, privacy policy not naming Cloudflare Web Analytics, MailerLite or map CDNs, Do Not Track wording, California tracking suits, retention wording that doesn't match across forms) are listed in that PR.
 
 ## 3. For desktop Claude
 
