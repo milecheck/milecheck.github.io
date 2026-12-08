@@ -66,3 +66,12 @@
   }
   :where(.btn, .nav-cta, .mc-nav-cta, .sk-btn, .fc-btn, .st-btn, .price-cta, .lc-go, .cm-more, .cc-refresh, #mc-appbar a.go):active { transform: none; }
 }
+
+/* Links look like links (Leah, 12/7 #9). Plain text links inside body copy get an underline.
+   Low specificity via :where, so buttons, cards and any inline style keep their own look. */
+:where(main, article, section, .content, .wrap, .container) :where(p, li, td, dd, figcaption, blockquote) a:where(:not([class])) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+:where(main, article, section, .content, .wrap, .container) :where(p, li, td, dd, figcaption, blockquote) a:where(:not([class])):hover { text-decoration-thickness: 2px; }
