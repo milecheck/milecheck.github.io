@@ -49,6 +49,9 @@ def canon(state, raw):
     r = re.sub(r'^I\s+', 'I-', r); r = re.sub(r'^US\s+', 'US-', r)
     if r in NOT_US.get(state, ()): return None
     if re.fullmatch(r'I-\d+[A-Z]?', r) or re.fullmatch(r'US-\d+[A-Z]?', r): return r
+    # State routes too (2026-11-27, Leah: "missing lots of grades"). Skip states whose state-route posts restart
+    # at each county line (CA postmiles, GA county posts): consecutive miles there aren't consecutive road.
+    if os.environ.get('GRADES_STATE_ROUTES') and state not in ('CA', 'GA') and re.fullmatch(r'[A-Z]{1,3}-\d+[A-Z]?', r): return r
     return None
 
 def load():
@@ -184,7 +187,7 @@ def main():
     os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
     json.dump({'built': __import__('datetime').date.today().isoformat(), 'minGrade': MIN_GRADE,
                'minMiles': MIN_MILES, 'stretches': stretches},
-              open(os.path.join(ROOT, 'data', 'grades.json'), 'w'), separators=(',', ':'))
+              open(os.environ.get('GRADES_OUT') or os.path.join(ROOT, 'data', 'grades.json'), 'w'), separators=(',', ':'))
     print(f'{len(stretches)} stretches', file=sys.stderr)
 
 if __name__ == '__main__':
