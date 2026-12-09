@@ -66,6 +66,7 @@
 
   var DRIVE = /^\/(passes|closures|road-closures-today|road-conditions|corridors|cameras)\//.test(location.pathname);
   var SUB = DRIVE ? 'If this page helped your drive, say thanks by contributing to MileCheck.' : 'Roy cares about getting this right for you. If it helped, a small tip tells him it\u2019s worth the late nights.';
+  var FINDER = false;
   function init() {
     style();
     var variant = ls('mc_support_variant');
@@ -99,7 +100,7 @@
     function openCard(corner) {
       if (card) return;
       fromCorner = !!corner; removeFab();
-      var head = 'Help keep MileCheck free of banner ads';
+      var head = (FINDER ? 'You found your mile marker.' : 'Help keep MileCheck free of banner ads');
       var amts = [[1, '$1'], [3, '$3'], [5, '$5'], [10, '$10']].map(function (a) {
         return '<a href="' + LINKS[a[0]] + '" data-amt="' + a[0] + '"' + (a[0] === 3 ? ' class="hot"' : '') + '>' + a[1] + '</a>';
       }).join('');
@@ -110,7 +111,7 @@
       var ask = '<div class="mcs-ask" hidden><p class="mcs-d">Ask Roy is in beta. Answers come from live DOT feeds and can be wrong or out of date. Check the linked page and posted signs before you drive.</p>' +
         '<button type="button" class="mcs-back">&larr; Back</button><form><textarea rows="3" maxlength="300" placeholder="Is there ice on Snoqualmie Pass?" aria-label="Your question"></textarea><button class="mcs-go" type="submit">Ask</button></form>' +
         '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day. Ask a follow-up any time.</p></div>';
-      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><div class="mcs-menu"><p class="mcs-h">' + head + '</p><p class="mcs-s">' + SUB + '</p><div class="mcs-a">' + amts + '</div>' + rows + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div>' + ask + '</div></div>');
+      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><div class="mcs-menu"><p class="mcs-h">' + head + '</p><p class="mcs-s">' + (FINDER ? 'MileCheck is the only site that finds your mile marker from your live location, anywhere in the US. Keep it free for everyone with a tip, or get the app for $19.99 a year.' : SUB) + '</p><div class="mcs-a">' + amts + '</div>' + rows + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div>' + ask + '</div></div>');
       D.body.appendChild(card);
       track('support_view', { variant: variant });
       wireAsk(card);
@@ -170,6 +171,13 @@
       e.preventDefault();
       track('support_inline_click', { where: a.getAttribute('data-mc-support') });
       if (card) return; openCard(false);
+    });
+    W.addEventListener('mc:found', function () {
+      if (card || W.__mcFound) return; W.__mcFound = 1;
+      setTimeout(function () {
+        if (card || blocked()) return;
+        FINDER = true; track('support_finder_open'); ss('mc_support_shown', '1'); openCard(true);
+      }, 3000);
     });
     var seen = 0;
     var iv = setInterval(function () {

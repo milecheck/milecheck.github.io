@@ -48,6 +48,7 @@
   }
   // One renderer for a found marker and for a road the reader picked from the close-roads list.
   function show(q,picked){
+    try{window.dispatchEvent(new CustomEvent("mc:found"));}catch(e){}
     var post=q.post;
     var st0=states.find(function(s){return s.code===post.code;})||{},km=!!st0.km;
     // BC posts kilometre markers: the number is already km, only the label changes. Distance goes to metres/km.
