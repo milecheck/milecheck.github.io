@@ -323,5 +323,6 @@ async function load(){await Promise.all(STATES.map(async([st,name,dot])=>{const 
 load();setInterval(load,60000);
 document.querySelectorAll('table.sp tr[data-st]').forEach(tr=>tr.addEventListener('click',e=>{if(e.target.tagName==='A')return;const l=ALL[tr.dataset.st];if(l&&l.length){map.fitBounds(L.latLngBounds(l.map(t=>[t.lat,t.lon])).pad(0.2));document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});}}));
 </script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

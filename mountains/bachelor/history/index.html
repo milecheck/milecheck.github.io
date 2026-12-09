@@ -372,5 +372,6 @@ fetch(HOST+'/history.json').then(r=>r.json()).then(h=>{
   </footer>
   <script></script>
 <script>function stores(){var ua=navigator.userAgent||'',an=/Android/i.test(ua),io=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);if(!an&&!io)return;document.querySelectorAll('[data-store]').forEach(function(l){var k=l.getAttribute('data-store');if((an&&k==='ios')||(io&&k==='play'))l.style.display='none';});if(an){document.querySelectorAll('a[data-play]').forEach(function(a){a.href=a.getAttribute('data-play');});document.querySelectorAll('span[data-store="play"]').forEach(function(s){var a=s.querySelector('a');if(a){a.className='btn btn-primary';s.className='';s.textContent='';s.appendChild(a);}});}}stores();</script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

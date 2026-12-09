@@ -320,5 +320,6 @@
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>(function(){if(!window.L)return;var m=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([39.3044,-85.4287],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);L.circleMarker([39.3044,-85.4287],{radius:9,color:'#fff',weight:3,fillColor:'#8a5a00',fillOpacity:1}).addTo(m);})();</script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>
