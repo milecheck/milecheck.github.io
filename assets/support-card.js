@@ -90,7 +90,7 @@
     function openCard(corner) {
       if (card) return;
       fromCorner = !!corner; removeFab();
-      var head = variant === 'A' ? 'Like what we built?' : 'Love our maps?';
+      var head = variant === 'A' ? 'Roy works the night shift.' : 'Love our maps?';
       var amts = [[1, '$1'], [3, '$3'], [5, '$5'], [10, '$10']].map(function (a) {
         return '<a href="' + LINKS[a[0]] + '" data-amt="' + a[0] + '"' + (a[0] === 3 ? ' class="hot"' : '') + '>' + a[1] + '</a>';
       }).join('');
@@ -99,7 +99,7 @@
         var p = ua(), url = p === 'android' ? 'https://play.google.com/store/apps/details?id=app.milecheck.mobile' : 'https://apps.apple.com/app/id6759212851';
         app = '<a class="mcs-app" href="' + url + '" target="_blank" rel="noopener">Get the app: mile markers, alerts and CarPlay \u2192</a>';
       }
-      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><p class="mcs-h">' + head + '</p><p class="mcs-s">We put a lot of work into these maps and cameras, with no investors and no banner ads. If they helped you, a tip is a nice way to say thanks.</p><div class="mcs-a">' + amts + '</div>' + app + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div></div>');
+      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><p class="mcs-h">' + head + '</p><p class="mcs-s">He spends late nights keeping these cameras and maps right. If they helped your drive, buy him a coffee?</p><div class="mcs-a">' + amts + '</div>' + app + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div></div>');
       D.body.appendChild(card);
       track('support_view', { variant: variant });
       card.querySelector('.mcs-x').addEventListener('click', close);
