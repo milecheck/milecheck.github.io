@@ -3,7 +3,7 @@
   var LINKS = { 1: 'https://buy.stripe.com/9B69AVfEMdmc5XU0aiaAw07', 3: 'https://buy.stripe.com/aFabJ39gobe40DAe18aAw08', 5: 'https://buy.stripe.com/dRm28tbow1Ducmi6yGaAw09', 10: 'https://buy.stripe.com/9B6aEZeAI2Hy9a63muaAw0a', other: 'https://buy.stripe.com/aFaeVf9goeqg9a6aOWaAw06' };
   var ENABLED = true;
   if (!ENABLED) return;
-  var D = document, W = window, DAY = 864e5, WAIT = 30, IMG = '/assets/roy-support.webp';
+  var D = document, W = window, DAY = 864e5, WAIT = 15, IMG = '/assets/roy-support.webp';
   var storageOk = true;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
