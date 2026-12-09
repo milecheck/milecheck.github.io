@@ -1,6 +1,6 @@
 /* MileCheck reader-support card. Self-contained, no libraries. */
 (function () {
-  var LINKS = { 1: 'STRIPE_1', 3: 'STRIPE_3', 5: 'STRIPE_5', 10: 'STRIPE_10', other: 'https://buy.stripe.com/aFaeVf9goeqg9a6aOWaAw06' };
+  var LINKS = { 1: 'https://buy.stripe.com/9B69AVfEMdmc5XU0aiaAw07', 3: 'https://buy.stripe.com/aFabJ39gobe40DAe18aAw08', 5: 'https://buy.stripe.com/dRm28tbow1Ducmi6yGaAw09', 10: 'https://buy.stripe.com/9B6aEZeAI2Hy9a63muaAw0a', other: 'https://buy.stripe.com/aFaeVf9goeqg9a6aOWaAw06' };
   var ENABLED = true;
   if (!ENABLED) return;
   var D = document, W = window, DAY = 864e5, WAIT = 30, IMG = '/assets/roy-support.webp';

@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const CHECK = process.argv.includes('--check');
-const SKIP = new Set(['maptest', 'api', 'sponsor', 'get', 'node_modules', '.git']);
+const SKIP = new Set(['maptest', 'api', 'sponsor', 'get', 'enchantments', 'node_modules', '.git']);
 const TAG = '<script src="/assets/support-card.js" defer></script>';
 let changed = 0, already = 0, noBody = 0;
 (function walk(d) {

@@ -451,6 +451,6 @@ Promise.all([loadCams(),loadAlerts(),PASS.area?loadConds():Promise.resolve([]),P
 if(SNOW){loadSnow().catch(()=>{document.getElementById('snAsOf').textContent='The station did not answer. Try again in a few minutes.';});loadForecast().catch(()=>{});loadAvy().catch(()=>{});}
 </script>
 
-<script src="/assets/support-card.js" defer></script>
+
 </body>
 </html>
