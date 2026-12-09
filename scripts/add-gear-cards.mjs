@@ -31,6 +31,7 @@ const FAMILIES = {
   chains: { picks: [P.sz143, P.konig], guides: [G.chains, G.kits, G.air] },
   cameras: { picks: [P.viofo], guides: [G.cams, G.kits, G.air] },
   'chain-laws': { title: 'Gear for chain laws', picks: [P.sz143, P.konig], guides: [G.chains, G.kits] },
+  'road-conditions': { title: 'Winter gear for this drive', picks: [P.sz143, P.vetoos, P.noco], guides: [G.chains, G.kits, G.jump] },
   closures: { picks: [P.vetoos, P.noco], guides: [G.kits, G.jump, G.air] },
   bridges: { picks: [P.viofo], guides: [G.cams, G.jump] },
   mountains: { title: 'Gear for the view', picks: [P.vortex], guides: [G.bino], recursive: true, skip: ['android'] },
