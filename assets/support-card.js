@@ -36,7 +36,7 @@
   var CSS = '.mcs-card{position:fixed;z-index:99990;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#fff;color:#15171c;border:2px solid #0f7a4f;outline:4px solid rgba(15,122,79,.15);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.3);padding:12px 12px 10px 10px;display:flex;gap:10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box}' +
     '.mcs-card *{box-sizing:border-box}.mcs-card img{width:56px;height:84px;object-fit:contain;flex:none;align-self:flex-start}.mcs-b{flex:1;min-width:0}' +
     '.mcs-h{font-weight:700;font-size:15px;margin:0 22px 2px 0}.mcs-s{font-size:13px;color:#4a505c;margin:0 0 8px}' +
-    '.mcs-a{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.mcs-a a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #0f7a4f;border-radius:8px;background:#fff;color:#0f7a4f;font:700 15px system-ui,sans-serif;text-decoration:none}.mcs-a a.hot{background:#0f7a4f;color:#fff}' +
+    '.mcs-a{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mcs-a a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #0f7a4f;border-radius:8px;background:#fff;color:#0f7a4f;font:700 15px system-ui,sans-serif;text-decoration:none}.mcs-a a.hot{background:#0f7a4f;color:#fff}' +
     '.mcs-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px}.mcs-f button{background:none;border:0;color:#5d6370;text-decoration:underline;font:inherit;padding:10px 4px;min-height:44px;cursor:pointer}.mcs-f a{color:#0f7a4f;font-weight:600;text-decoration:none;padding:10px 0}' +
     '.mcs-x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;font-size:22px;color:#5d6370;cursor:pointer}' +
     '.mcs-app{display:block;margin-top:10px;font-size:13px;font-weight:600;color:#0f7a4f;text-decoration:underline}.mcs-app a{display:inline-block;margin:6px 8px 0 0;padding:11px 14px;min-height:44px;background:#15171c;color:#fff;border-radius:8px;text-decoration:none;font-weight:600}' +
@@ -91,7 +91,7 @@
       if (card) return;
       fromCorner = !!corner; removeFab();
       var head = variant === 'A' ? 'Help keep MileCheck ad-free' : 'Love our maps?';
-      var amts = [[1, '$1'], [3, '$3'], [5, '$5'], [10, '$10'], ['other', 'Other']].map(function (a) {
+      var amts = [[1, '$1'], [3, '$3'], [5, '$5'], [10, '$10']].map(function (a) {
         return '<a href="' + LINKS[a[0]] + '" data-amt="' + a[0] + '"' + (a[0] === 3 ? ' class="hot"' : '') + '>' + a[1] + '</a>';
       }).join('');
       var app = '';
@@ -99,7 +99,7 @@
         var p = ua(), url = p === 'android' ? 'https://play.google.com/store/apps/details?id=app.milecheck.mobile' : 'https://apps.apple.com/app/id6759212851';
         app = '<a class="mcs-app" href="' + url + '" target="_blank" rel="noopener">Get the app: mile markers, alerts and CarPlay \u2192</a>';
       }
-      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><p class="mcs-h">' + head + '</p><p class="mcs-s">MileCheck has no investors or ads, and your support helps keep it that way.</p><div class="mcs-a">' + amts + '</div>' + app + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div></div>');
+      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><p class="mcs-h">' + head + '</p><p class="mcs-s">MileCheck has no investors or ads, and your support helps keep it that way. Tap an amount to pay.</p><div class="mcs-a">' + amts + '</div>' + app + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div></div>');
       D.body.appendChild(card);
       track('support_view', { variant: variant });
       card.querySelector('.mcs-x').addEventListener('click', close);
