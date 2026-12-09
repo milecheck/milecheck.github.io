@@ -37,9 +37,9 @@
     '.mcs-card *{box-sizing:border-box}.mcs-card img{width:56px;height:84px;object-fit:contain;flex:none;align-self:flex-start}.mcs-b{flex:1;min-width:0}' +
     '.mcs-h{font-weight:700;font-size:15px;margin:0 22px 2px 0}.mcs-s{font-size:13px;color:#4a505c;margin:0 0 8px}' +
     '.mcs-a{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.mcs-a a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #0f7a4f;border-radius:8px;background:#fff;color:#0f7a4f;font:700 15px system-ui,sans-serif;text-decoration:none}.mcs-a a.hot{background:#0f7a4f;color:#fff}' +
-    '.mcs-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px}.mcs-f button{background:none;border:0;color:#5d6370;text-decoration:underline;font:inherit;padding:10px 4px;min-height:44px;cursor:pointer}.mcs-f a{color:#0f7a4f;font-weight:600;text-decoration:none;padding:10px 0}' +
+    '.mcs-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px}.mcs-f button{background:none;border:0;color:#5d6370;text-decoration:underline;font:inherit;padding:10px 4px;min-height:44px;cursor:pointer}.mcs-f a{color:#0f7a4f;font-weight:600;text-decoration:none;padding:10px 0}' +
     '.mcs-x{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;font-size:22px;color:#5d6370;cursor:pointer}' +
-    '.mcs-app{margin-top:8px;padding-top:8px;border-top:1px solid #e6e8ec;font-size:13px}.mcs-app a{display:inline-block;margin:6px 8px 0 0;padding:11px 14px;min-height:44px;background:#15171c;color:#fff;border-radius:8px;text-decoration:none;font-weight:600}' +
+    '.mcs-app{display:block;margin-top:10px;font-size:13px;font-weight:600;color:#0f7a4f;text-decoration:underline}.mcs-app a{display:inline-block;margin:6px 8px 0 0;padding:11px 14px;min-height:44px;background:#15171c;color:#fff;border-radius:8px;text-decoration:none;font-weight:600}' +
     '.mcs-fab{position:fixed;z-index:99980;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid #0f7a4f;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0;overflow:hidden;cursor:pointer}.mcs-fab img{width:100%;height:100%;object-fit:cover;object-position:top}.mcs-fab.map{bottom:calc(96px + env(safe-area-inset-bottom,0px))}' +
     '.mcs-lab{position:fixed;z-index:99981;right:80px;background:#0f7a4f;color:#fff;font:700 12px system-ui,sans-serif;padding:5px 9px;border-radius:6px;white-space:nowrap;pointer-events:none}' +
     '.mcs-th{position:fixed;z-index:99995;top:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#e8f5ee;border:1px solid #0f7a4f;border-radius:10px;padding:8px 40px 8px 10px;display:flex;gap:10px;align-items:center;font:600 15px system-ui,sans-serif;color:#15171c;transition:opacity .6s}.mcs-th img{width:32px;height:48px;object-fit:contain}.mcs-th button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}' +
@@ -96,10 +96,8 @@
       }).join('');
       var app = '';
       if (corner) {
-        var p = ua(), btns = '';
-        if (p !== 'android') btns += '<a href="https://apps.apple.com/app/id6759212851" target="_blank" rel="noopener">App Store</a>';
-        if (p !== 'ios') btns += '<a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>';
-        app = '<div class="mcs-app">MileCheck on your phone: mile markers, alerts, CarPlay and Android Auto<br>' + btns + '</div>';
+        var p = ua(), url = p === 'android' ? 'https://play.google.com/store/apps/details?id=app.milecheck.mobile' : 'https://apps.apple.com/app/id6759212851';
+        app = '<a class="mcs-app" href="' + url + '" target="_blank" rel="noopener">Get the app: mile markers, alerts and CarPlay \u2192</a>';
       }
       card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><p class="mcs-h">' + head + '</p><p class="mcs-s">MileCheck has no investors or ads, and your support helps keep it that way.</p><div class="mcs-a">' + amts + '</div>' + app + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div></div>');
       D.body.appendChild(card);
