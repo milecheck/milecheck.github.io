@@ -191,7 +191,9 @@ for (const n of nodes) {
     // Pass pages: the open/closed answer comes first on a phone, the strip goes under it.
     const pn = s.indexOf('<!-- passnow:end -->');
     const h1 = pn >= 0 ? pn + 20 - 5 : s.indexOf('</h1>');
-    if (side >= 0) s = s.slice(0, side) + topRow(links.slice(0, 3)) + s.slice(side);
+    // Map hub pages: no top strip; visitors came for the maps (Leah 12/8).
+    if (/(^|\/)maps\//.test(n.file)) {}
+    else if (side >= 0) s = s.slice(0, side) + topRow(links.slice(0, 3)) + s.slice(side);
     else if (h1 >= 0) s = s.slice(0, h1 + 5) + topRow(links.slice(0, 3)) + s.slice(h1 + 5);
   }
   if (s !== o) { writeFileSync(n.file, s); changed++; }
