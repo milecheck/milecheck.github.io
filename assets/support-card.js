@@ -133,6 +133,6 @@
     }, 1000);
   }
   if (showThanks) ready(banner);
-  if (age('mc_support_paid') < 365 * DAY) return;
+  if (age('mc_support_paid') < 90 * DAY) return;
   ready(init);
 })();
