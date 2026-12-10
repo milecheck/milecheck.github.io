@@ -62,7 +62,7 @@ body.found #locate{all:unset;cursor:pointer;font:500 14px/1 -apple-system,BlinkM
 <body>
   <a class="marker-brand" href="/"><img src="/assets/app-icon-60.png" width="28" height="28" alt="">MileCheck</a>
   <main>
-    <h1>What mile marker am I at?</h1><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">Your mile marker on screen as you drive.</b> Plus live alerts and cameras in the MileCheck app.</span><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=what-mile-marker-am-i-at-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dwhat-mile-marker-am-i-at-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></div><!-- app-block:end -->
+    <h1>What mile marker am I at?</h1>
     <button id="locate" type="button">Use my location</button>
     <p class="marker-note">U.S. and Canadian highways. Your coordinates stay in this browser.</p>
     <p id="location-status" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -72,7 +72,7 @@ body.found #locate{all:unset;cursor:pointer;font:500 14px/1 -apple-system,BlinkM
       <div class="marker-sign"><small id="marker-unit">MILE</small><strong id="marker-number"></strong></div><div class="marker-post" aria-hidden="true"></div>
       <p id="marker-road"></p>
       <p id="marker-distance"></p>
-      <div class="marker-actions"><a id="marker-map" class="marker-map" data-marker-action="open_map" href="/maps/mile-markers/">Show on map</a><button id="marker-copy" type="button" data-marker-action="copy">Copy milepost</button></div><p id="marker-copied" role="status"></p>
+      <div class="marker-actions"><a id="marker-map" class="marker-map" data-marker-action="open_map" href="/maps/mile-markers/">Show on map</a><button id="marker-copy" type="button" data-marker-action="copy">Copy milepost</button></div><p id="marker-copied" role="status"></p><p class="mc-offline-cta" style="margin:10px 0 0;font-size:15px;line-height:1.4"><b>Want it offline, with no signal?</b> The MileCheck app finds your nearest marker anywhere, even in dead zones. <a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=finder-offline&amp;mt=8" target="_blank" rel="noopener" data-mc-app="ios" style="color:#0f7a4f;font-weight:700">Download now &rarr;</a></p><script>(function(){var a=document.querySelector("[data-mc-app]");if(a&&/Android/.test(navigator.userAgent))a.href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dsite%26utm_campaign%3Dfinder-offline";})();</script>
     </section>
     <ul id="marker-choices" aria-label="Nearby mile markers" hidden></ul>
     <nav id="marker-next" aria-label="Check this state" hidden>
