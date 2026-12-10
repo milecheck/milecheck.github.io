@@ -70,7 +70,7 @@
     result.hidden=false;next.hidden=false;if(root.scrollTo)root.scrollTo(0,0);finish('Nearest recorded marker. '+post.route+(km?', kilometre ':', mile ')+pm(post,post.mile)+', '+state.name+'.',true);event(picked?'picked':'result');
   }
   button.addEventListener('click',function(){
-    var request=++revision;clear();event('start');
+    var request=++revision;clear();status.classList.remove('err');event('start');
     if(root.isSecureContext===false){fail('Open this page over HTTPS to use your location.');return;}
     if(!root.navigator.geolocation){fail('This browser cannot share your location. You can choose a highway on the map.');return;}
     button.disabled=true;button.textContent='Finding your location…';status.textContent='Allow location access when your browser asks.';
@@ -92,7 +92,7 @@
         if(!current())return;
         lastAll=[].concat.apply([],lists);lastCoords=p;
         var outcome=core.locate(p,lastAll);
-        if(outcome.kind==='empty'||outcome.kind==='distant'){fail('It looks like you\u2019re off the highway.');status.innerHTML='It looks like you\u2019re off the highway. You can <a href="/maps/mile-markers/" data-marker-action="manual_map" style="text-decoration:underline">choose a highway on the map</a>.';return;}
+        if(outcome.kind==='empty'||outcome.kind==='distant'){fail('It looks like you\u2019re off the highway.');status.className='err';status.innerHTML='It looks like you\u2019re off the highway. You can <a href="/maps/mile-markers/" data-marker-action="manual_map" style="text-decoration:underline">choose a highway on the map</a>.';return;}
         if(outcome.kind==='ambiguous'){
           finish('Which highway are you on?');
           // Each choice keeps its map link (no-JS and long-press), but a tap shows that road's answer here.
