@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 // check-ads.mjs: the one ad check every push must pass (Leah 11/30: ads are MileCheck's #1 income).
-// 1. Mediavine tag on every page data/ad-pages.json allows, absent on every excluded page
-//    (delegates to check-mediavine.mjs, which shares the rules with the writer).
-// 2. ads.txt has the Mediavine DIRECT line, the AdSense line, and every adsTxtRequired line.
-// 3. Both GA4 tags (Pacific reporting property + Eastern Mediavine property) on every GA page.
-// 4. The privacy policy's Google ads paragraph (#google-ads). That page is served from the
+// Mediavine came off the site on 12/8 (no ad networks running), so this checks what is left:
+// 1. ads.txt has the AdSense line, so an AdSense resubmit finds it.
+// 2. Both GA4 tags (Pacific reporting property + Eastern property) on every GA page.
+// 3. The privacy policy's Google ads paragraph (#google-ads). That page is served from the
 //    milecheck-privacy repo, so it is checked live, only with --live (skipped offline).
 //   node scripts/check-ads.mjs          # local files; exit 1 on any failure
 //   node scripts/check-ads.mjs --live   # also fetch live ads.txt + privacy page
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NO_GA_DIRS } from './ga4-check.mjs';
@@ -20,23 +18,15 @@ const GA_IDS = ['G-CDMSB5630W', 'G-N6RV0JRT8E'];
 const ADSENSE = 'google.com, pub-1438554153985028, DIRECT, f08c47fec0942fa0';
 const fails = [];
 
-// 1. Mediavine placement
-try {
-  execFileSync('node', [join(ROOT, 'scripts/check-mediavine.mjs')], { stdio: 'pipe' });
-} catch (e) {
-  fails.push('Mediavine tag placement:\n' + String(e.stdout || '') + String(e.stderr || ''));
-}
-
-// 2. ads.txt
-const cfg = JSON.parse(readFileSync(join(ROOT, 'data/ad-pages.json'), 'utf8'));
+// 1. ads.txt
 const checkAdsTxt = (txt, where) => {
   const lines = txt.split('\n').map((l) => l.trim());
-  const need = [ADSENSE, `mediavine.com, ${cfg.siteId}, DIRECT, 1363c924529b3998`, ...(cfg.adsTxtRequired || [])];
+  const need = [ADSENSE];
   for (const l of need) if (!lines.includes(l)) fails.push(`${where} ads.txt missing: ${l}`);
 };
 checkAdsTxt(readFileSync(join(ROOT, 'ads.txt'), 'utf8'), 'local');
 
-// 3. GA4, both properties
+// 2. GA4, both properties
 const walk = (d, out = []) => {
   for (const n of readdirSync(d)) {
     if (n.startsWith('.') || n === 'node_modules' || n === 'scripts') continue;
@@ -55,7 +45,7 @@ for (const f of walk(ROOT)) {
 }
 if (noGa.length) fails.push(`GA4 tag missing on ${noGa.length} pages (fix: node scripts/add-analytics.mjs):\n  ` + noGa.slice(0, 20).join('\n  '));
 
-// 4. Live checks
+// 3. Live checks
 if (LIVE) {
   const get = async (u) => { const r = await fetch(u, { redirect: 'follow' }); if (!r.ok) throw new Error(`${u} ${r.status}`); return r.text(); };
   try { checkAdsTxt(await get('https://milecheckapp.com/ads.txt'), 'live'); } catch (e) { fails.push(`live ads.txt: ${e.message}`); }
@@ -66,4 +56,4 @@ if (LIVE) {
 }
 
 if (fails.length) { console.error('AD CHECK FAILED\n- ' + fails.join('\n- ')); process.exit(1); }
-console.log(`Ad check OK: Mediavine placement, ads.txt, GA4 x2${LIVE ? ', live ads.txt + privacy paragraph' : ''}.`);
+console.log(`Ad check OK: ads.txt AdSense line, GA4 x2${LIVE ? ', live ads.txt + privacy paragraph' : ''}.`);
