@@ -92,7 +92,7 @@
         if(!current())return;
         lastAll=[].concat.apply([],lists);lastCoords=p;
         var outcome=core.locate(p,lastAll);
-        if(outcome.kind==='empty'||outcome.kind==='distant'){fail('No recorded mile marker found within a mile of you. You can choose a highway on the map.');return;}
+        if(outcome.kind==='empty'||outcome.kind==='distant'){fail('It looks like you\u2019re not on a highway.');status.innerHTML='It looks like you\u2019re not on a highway. You can <a href="/maps/mile-markers/" data-marker-action="manual_map" style="text-decoration:underline">choose a highway on the map</a>.';return;}
         if(outcome.kind==='ambiguous'){
           finish('Which highway are you on?');
           // Each choice keeps its map link (no-JS and long-press), but a tap shows that road's answer here.
