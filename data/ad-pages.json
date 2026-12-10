@@ -19,7 +19,7 @@
     "2026-11-12 (later): per Google Ad Manager Publisher Policies (replicated content; screens used for alerts or navigation; low-value content), every feed-driven, alert, map and location page moved to noScript. Ads stay on written guides and the blog. Remove these lines to put ads back after approval.",
     "2026-11-30 (Leah): camera and pass pages must carry ads, never blocking the camera. mediaPages get the script with in-content ads only in the 'by the numbers' facts section below the camera/map (scripts/add-page-facts.mjs) plus the adhesion (sticky footer) unit; mediaBlock turns off the floating video player. Flip mediaPagesOn to true and run finish-pages to switch them on. Noindexed camera pages stay off."
   ],
-  "enabled": true,
+  "enabled": false,
   "siteId": "d74ff19f-a5bf-47fa-a630-0a438f90c11a",
   "noScript": [
     "boards/",
