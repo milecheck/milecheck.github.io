@@ -16,13 +16,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/bake-pass-status.mjs
+      # Road conditions today pages (2026-12-11; add a state to the git add line below when data/road-today.json gets one): save a fresh reading for readers whose browser can't reach the live feed.
+      # The pages re-read the feed live in the browser; this saved copy only shows (with an orange "Last updated") when that fails.
+      - run: node scripts/gen-road-today-pages.mjs --bake || echo "::warning::road-today bake failed, pages keep the last saved reading"
       # Ads are off (data/ad-pages.json enabled:false, Leah 12/11): this strips any Mediavine markup a rewrite brings back, then verifies none is left.
       - run: node scripts/add-mediavine.mjs && (node scripts/check-mediavine.mjs || echo "::warning::Mediavine check failed")
       - name: Commit if changed
         run: |
           git config user.name "milecheck-bot"
           git config user.email "info@milecheckapp.com"
-          git add passes chains-required-*
+          git add passes chains-required-* data/road-today-saved.json "road-conditions/oregon/*/index.html" "road-conditions/washington/*/index.html"
           git diff --cached --quiet && exit 0
           git commit -m "Pass status refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash origin main && git push origin HEAD:main
