@@ -31,7 +31,7 @@
     .maps-hero h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-0.02em;}
     .maps-hero h1 .accent{color:#00A86B;}
     .maps-hero p.sub{color:#5b6670;font-size:15px;margin-top:8px;max-width:70ch;line-height:1.55;}
-    .maps-grid{max-width:1160px;margin:14px auto 34px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+    .maps-grid{max-width:1160px;margin:14px auto 34px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:16px;}
     .maps-section{max-width:1160px;margin:26px auto 0;padding:0 20px;}
     .maps-section h2{font-size:19px;font-weight:800;letter-spacing:-0.01em;}
     .maps-section p{color:#5b6670;font-size:13.5px;margin-top:4px;}
@@ -97,13 +97,13 @@
 <!-- /site-nav:header -->
 
   <div class="maps-hero">
-    <h1>Live <span class="accent">maps</span></h1><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">Your mile marker on screen as you drive.</b> Plus live alerts and cameras in the MileCheck app.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=maps-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dmaps-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end -->
-    <p class="sub">Free, live highway intelligence — built on the same data that powers the MileCheck app. New maps are added as we build them.</p>
+    <h1>Live <span class="accent">maps</span></h1>
+    <p class="sub">Free live maps for drivers: closures, chain controls, cameras, snowplows, wildfires, ferries and drawbridges. They run on the same data as the MileCheck app.</p><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">Your mile marker on screen as you drive.</b> Plus live alerts and cameras in the MileCheck app.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=maps-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dmaps-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end -->
   </div>
 
   <div class="maps-section">
     <h2>Road intelligence</h2>
-    <p>The core maps — where you are, what's closed, what's burning.</p>
+    <p>Where you are, what's closed and what's burning.</p>
   </div>
   <div class="maps-grid">
     <a class="mapcard" href="../ferries/">
@@ -116,7 +116,7 @@
     <a class="mapcard" href="mile-markers/">
       <span class="mtag live">● Live</span>
       <h2>Mile Marker Map</h2>
-      <p>The 50-state mile marker map — browse any state's highways and see the actual milepost data the app runs on. The one number 911, tow dispatch, and DOT crews all use.</p>
+      <p>Browse any state's highways and see the milepost data the app runs on. It's the one number 911, tow dispatch and DOT crews all use.</p>
       <span class="go">Open the mile marker map →</span>
     </a>
 
@@ -136,14 +136,14 @@
     <a class="mapcard" href="../fire/">
       <span class="mtag live">● Live</span>
       <h2>US Wildfire Map</h2>
-      <p>Every active wildfire in the country — acres, percent containment, and burned-area perimeters from NIFC — plus the road closures fires cause, overlaid from live state DOT data. State selector and "fires near me."</p>
+      <p>Every active wildfire in the country, with acres, percent contained and burned-area outlines from NIFC. Road closures from state DOTs sit on top. Pick a state or find fires near you.</p>
       <span class="go">Open the fire map →</span>
     </a>
 
     <a class="mapcard" href="../closures/">
       <span class="mtag live">● Live</span>
       <h2>Road Closures Map</h2>
-      <p>Every current highway closure from 50 state DOTs on one national map — route, mile marker, and details. The view no single state 511 site can give you.</p>
+      <p>Every current highway closure from 50 state DOTs on one national map, with route, mile marker and details. No single state 511 site shows this.</p>
       <span class="go">Open the closures map →</span>
     </a>
 
@@ -172,42 +172,42 @@
     <a class="mapcard" href="../cameras/">
       <span class="mtag live">● New</span>
       <h2>Live Highway Cameras</h2>
-      <p>See the actual road before you drive it — live DOT cameras in <!--cov:cameras.us_states-->45<!--/cov--> states coast to coast, each tagged with route and mile marker. Snoqualmie Pass to the Adirondacks.</p>
+      <p>See the road before you drive it. Live DOT cameras in <!--cov:cameras.us_states-->45<!--/cov--> states, each tagged with route and mile marker, from Snoqualmie Pass to the Adirondacks.</p>
       <span class="go">Open the cameras map →</span>
     </a>
 
     <a class="mapcard" href="../passes/">
       <span class="mtag live">● New</span>
       <h2>Mountain Pass Conditions</h2>
-      <p>Live cameras and closures for the West's busiest passes — Snoqualmie, Donner, the Grapevine, Siskiyou, Cajon, and more. See the snow before you drive the summit.</p>
+      <p>Live cameras and closures for the West's busiest passes: Snoqualmie, Donner, the Grapevine, Siskiyou, Cajon and more. See the snow before you reach the summit.</p>
       <span class="go">See all passes →</span>
     </a>
 
     <a class="mapcard" href="../corridors/">
       <span class="mtag live">● New</span>
       <h2>Interstate Corridors</h2>
-      <p>Live cameras and conditions along the major interstates — I-5, I-75, I-95, I-90, I-80, I-15, and more — each tagged with its mile marker. See the whole route before a long haul.</p>
+      <p>Live cameras and conditions along I-5, I-75, I-95, I-90, I-80, I-15 and more, each tagged with its mile marker. See the whole route before a long haul.</p>
       <span class="go">See all corridors →</span>
     </a>
 
     <a class="mapcard" href="../weather/">
       <span class="mtag live">● New</span>
       <h2>Road Weather Map</h2>
-      <p>Winter storms, hurricanes, flash floods, and monsoon storms — live NWS warnings colored by type, hurricane forecast cones, radar, and optional DOT closures, all on one road-focused map.</p>
+      <p>Winter storms, hurricanes, flash floods and monsoon storms. Live NWS warnings colored by type, hurricane forecast cones, radar and DOT closures on one map.</p>
       <span class="go">Open the weather map →</span>
     </a>
 
     <a class="mapcard" href="../borders/">
       <span class="mtag live">● Live</span>
       <h2>Border Wait Times</h2>
-      <p>Live waits at every US crossing with Canada and Mexico — passenger and commercial, sorted worst-first, straight from CBP.</p>
+      <p>Live waits at every US crossing with Canada and Mexico, passenger and commercial, longest first, straight from CBP.</p>
       <span class="go">Open border wait times →</span>
     </a>
   </div>
 
   <div class="maps-section" id="drawbridges">
     <h2>Drawbridges</h2>
-    <p>Every regulated drawbridge in America has a federal opening rule — we're turning that rulebook into live maps, state by state. <a href="../blog/drawbridge-maps.html">Read the story</a>.</p>
+    <p>Every regulated drawbridge in America has a federal opening rule. We're turning that rulebook into maps, state by state. <a href="../blog/drawbridge-maps.html">Read the story</a>.</p>
   </div>
   <div class="maps-grid">
     <a class="mapcard" href="../bridges/alabama/">
@@ -227,14 +227,14 @@
     <a class="mapcard" href="../bridges/california/">
       <span class="mtag live">● New</span>
       <h2>California Drawbridges</h2>
-      <p>The Sacramento Delta bridges, Alameda's estuary bascules, and SF's Mission Creek bridges — with opening rules and bridge-tender phones.</p>
+      <p>The Sacramento Delta bridges, Alameda's estuary bascules and SF's Mission Creek bridges, with opening rules and bridge-tender phones.</p>
       <span class="go">Open the map →</span>
     </a>
 
     <a class="mapcard" href="../bridges/connecticut/">
       <span class="mtag live">● New</span>
       <h2>Connecticut Drawbridges</h2>
-      <p>Mystic at :40 past the hour, East Haddam on the hour — every CT movable bridge and its clockwork rule, verified against CTDOT's inventory.</p>
+      <p>Mystic at :40 past the hour, East Haddam on the hour. Every CT movable bridge and its schedule, checked against CTDOT's inventory.</p>
       <span class="go">Open the CT map →</span>
     </a>
 
@@ -248,7 +248,7 @@
     <a class="mapcard" href="../bridges/florida/">
       <span class="mtag live">● Live</span>
       <h2>Florida Drawbridges</h2>
-      <p>Every regulated drawbridge in Florida — live up/down status from FDOT sensors in Miami-Dade, Broward, and Palm Beach, plus federal opening schedules for the Intracoastal and beyond.</p>
+      <p>Every regulated drawbridge in Florida. Live up or down status from FDOT sensors in Miami-Dade, Broward and Palm Beach, plus federal opening schedules.</p>
       <span class="go">Open the Florida map →</span>
     </a>
 
@@ -269,35 +269,35 @@
     <a class="mapcard" href="../bridges/louisiana/">
       <span class="mtag live">● Live</span>
       <h2>Louisiana Drawbridges</h2>
-      <p>All 100 DOTD movable bridges with live road & marine status — New Orleans, the bayous, and the Gulf Intracoastal — plus federal opening schedules.</p>
+      <p>All 100 DOTD movable bridges in New Orleans, the bayous and the Gulf Intracoastal, with live road and marine status and federal opening schedules.</p>
       <span class="go">Open the LA map →</span>
     </a>
 
     <a class="mapcard" href="../bridges/maine/">
       <span class="mtag live">● New</span>
       <h2>Maine Drawbridges</h2>
-      <p>The Casco Bay Bridge — with live bridge-event checks from the Maine feed — plus the coastal swing bridges.</p>
+      <p>The Casco Bay Bridge, with live bridge-event checks from the Maine feed, plus the coastal swing bridges.</p>
       <span class="go">Open the map →</span>
     </a>
 
     <a class="mapcard" href="../bridges/maryland/">
       <span class="mtag live">● New</span>
       <h2>Maryland Drawbridges</h2>
-      <p>Knapps Narrows — the busiest drawbridge in America — plus Kent Narrows' seasonal clock and Annapolis' rush-hour holds.</p>
+      <p>Knapps Narrows, the busiest drawbridge in America, plus Kent Narrows' seasonal schedule and Annapolis' rush-hour holds.</p>
       <span class="go">Open the map →</span>
     </a>
 
     <a class="mapcard" href="../bridges/massachusetts/">
       <span class="mtag live">● New</span>
       <h2>Massachusetts Drawbridges</h2>
-      <p>New Bedford's clockwork swing, Gloucester's 9,500-openings-a-year Cut, Chelsea Street's tanker lifts — every MA movable bridge.</p>
+      <p>New Bedford's scheduled swing bridge, Gloucester's 9,500-openings-a-year Cut and Chelsea Street's tanker lifts. Every MA movable bridge.</p>
       <span class="go">Open the map →</span>
     </a>
 
     <a class="mapcard" href="../bridges/michigan/">
       <span class="mtag live">● New</span>
       <h2>Michigan Drawbridges</h2>
-      <p>Charlevoix on the hour and half-hour, Bay City's four bridges every 15 minutes, Portage Lake — every Michigan movable bridge and its clockwork schedule.</p>
+      <p>Charlevoix on the hour and half-hour, Bay City's four bridges every 15 minutes, and Portage Lake. Every Michigan movable bridge and its schedule.</p>
       <span class="go">Open the MI map →</span>
     </a>
 
@@ -317,15 +317,15 @@
 
     <a class="mapcard" href="../bridges/more-states/">
       <span class="mtag live">● New</span>
-      <h2>More States — Drawbridges</h2>
-      <p>The remaining regulated drawbridges across GA, ID, DC, KY, NH, VT, KS, SD, TN, MO, and NE — every rule on one map.</p>
+      <h2>Drawbridges in More States</h2>
+      <p>The other regulated drawbridges in GA, ID, DC, KY, NH, VT, KS, SD, TN, MO and NE, every rule on one map.</p>
       <span class="go">Open the map →</span>
     </a>
 
     <a class="mapcard" href="../bridges/new-jersey/">
       <span class="mtag live">● New</span>
       <h2>New Jersey Drawbridges</h2>
-      <p>Every regulated drawbridge on the Jersey Shore Intracoastal and beyond — with its federal opening rules: on signal, seasonal, or locked during peak traffic.</p>
+      <p>Every regulated drawbridge on the Jersey Shore Intracoastal and beyond, with its federal opening rule: on signal, seasonal, or closed to boats at peak traffic.</p>
       <span class="go">Open the NJ map →</span>
     </a>
 
@@ -339,7 +339,7 @@
     <a class="mapcard" href="../bridges/north-carolina/">
       <span class="mtag live">● New</span>
       <h2>North Carolina Drawbridges</h2>
-      <p>The 8 NC drawbridges that still open — Wrightsville Beach (on the hour), the Alligator River swing bridge, Cape Fear — verified against NCDOT's inventory.</p>
+      <p>The 8 NC drawbridges that still open, including Wrightsville Beach (on the hour), the Alligator River swing bridge and Cape Fear. Checked against NCDOT's inventory.</p>
       <span class="go">Open the NC map →</span>
     </a>
 
@@ -353,7 +353,7 @@
     <a class="mapcard" href="../bridges/oregon/">
       <span class="mtag live">● Live</span>
       <h2>Oregon Drawbridges</h2>
-      <p>Portland's Willamette drawbridges and the coastal US-101 spans — with live I-5 Interstate Bridge lift alerts straight from WSDOT.</p>
+      <p>Portland's Willamette drawbridges and the coastal US-101 spans, with live I-5 Interstate Bridge lift alerts from WSDOT.</p>
       <span class="go">Open the OR map →</span>
     </a>
 
@@ -388,35 +388,23 @@
     <a class="mapcard" href="../bridges/wisconsin/">
       <span class="mtag live">● New</span>
       <h2>Wisconsin Drawbridges</h2>
-      <p>Green Bay’s Fox River bridges — named for Ray Nitschke and Bart Starr — plus the Superior harbor and La Crosse spans, with opening rules.</p>
+      <p>Green Bay’s Fox River bridges, named for Ray Nitschke and Bart Starr, plus the Superior harbor and La Crosse spans, with opening rules.</p>
       <span class="go">Open the map →</span>
     </a>
 
     <a class="mapcard" href="../bridges/">
       <span class="mtag live">● Live</span>
       <h2>Seattle Bridges</h2>
-      <p>Is the bridge up right now? Live drawbridge status for the Fremont, Ballard, Montlake, South Park, and 1st Ave S bridges — refreshed every 30 seconds.</p>
+      <p>Is the bridge up right now? Live status for the Fremont, Ballard, Montlake, South Park and 1st Ave S bridges, refreshed every 30 seconds.</p>
       <span class="go">Open bridge status →</span>
     </a>
 
     <a class="mapcard" href="../bridges/washington/">
       <span class="mtag live">● New</span>
       <h2>Washington Drawbridges</h2>
-      <p>Hood Canal, Grays Harbor, the Columbia, and the Ship Canal — every regulated drawbridge with its opening rules, plus Seattle's five live-status bridges.</p>
+      <p>Hood Canal, Grays Harbor, the Columbia and the Ship Canal. Every regulated drawbridge with its opening rules, plus Seattle's five live-status bridges.</p>
       <span class="go">Open the WA map →</span>
     </a>
-  </div>
-
-  <div class="maps-section">
-    <h2>Coming next</h2>
-    <p>In the app today or on the workbench — web versions on the way.</p>
-  </div>
-  <div class="maps-grid">
-    <div class="mapcard dis">
-      <span class="mtag soon">Winter</span>
-      <h2>Chain Laws &amp; Pass Conditions</h2>
-      <p>Chain requirements and mountain-pass conditions across the West, when the season turns.</p>
-    </div>
   </div>
 
   <!-- supportline:start --><div class="mc-supportline" style="max-width:760px;margin:18px auto;padding:12px 16px;border-top:1px solid #e6e8ec;border-bottom:1px solid #e6e8ec;font:15px/1.5 Inter,-apple-system,system-ui,sans-serif;color:#3b414c"><p style="margin:0">No banner ads, just maps. <a href="https://buy.stripe.com/aFabJ39gobe40DAe18aAw08" data-mc-support="maps" rel="noopener" style="color:#0f7a4f;font-weight:600">Support MileCheck &rarr;</a></p><p style="margin:6px 0 0">One email a month on what changed on the roads. <a href="/#subscribe" style="color:#0f7a4f;font-weight:600">Get The Monthly Road Report &rarr;</a></p></div><!-- supportline:end --><!-- dq:start -->

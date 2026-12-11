@@ -16,7 +16,10 @@ for (const f of pages) {
   // after the related-links chips if present, else right after the h1
   // Corridor pages and the California camera page: card goes right under the h1, above the related-links chips (first phone screen, audit 11/11).
   const top = f.startsWith('corridors/') || f === 'cameras/california/index.html' || f === 'passes/cajon/index.html';
+  // Live maps (Leah 12-08): the intro line comes first, the card right under it.
+  const sub = f === 'maps/index.html' ? s.indexOf('</p>', s.indexOf('<p class="sub">')) : -1;
   let at = top ? -1 : s.indexOf('<!-- toplinks:end -->');
+  if (sub >= 0) at = sub + 4 - '<!-- toplinks:end -->'.length;
   if (at >= 0) at += '<!-- toplinks:end -->'.length; else { at = s.indexOf('</h1>'); if (at < 0) continue; at += 5; }
   s = s.slice(0, at) + block(slug) + s.slice(at);
   if (s !== o) { writeFileSync(f, s); changed++; }

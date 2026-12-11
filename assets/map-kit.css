@@ -47,6 +47,8 @@ html .co-layers [hidden]{display:none!important;}
   /* Stats: a 2-up grid instead of cards wrapping one, two, one. */
   html .co-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   html .co-stat{min-width:0;padding:9px 12px;}
+  /* An odd last tile spans the row, so the 2-up grid never leaves a gap (Dec 8). */
+  html .co-stat:last-child:nth-child(odd){grid-column:1/-1;}
   html .co-stat .n{font-size:21px;}
   html .co-stat .l{font-size:14px;}
 
