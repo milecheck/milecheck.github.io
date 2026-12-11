@@ -223,7 +223,7 @@
         // Vehicle fires are a high hazard, as in app build 107 (classifyAlert.ts): red, larger dot.
         var vfire = !isClos && /\b(vehicle|car|truck|semi|rv|bus|auto)\s+fire\b/i.test(txt);
         var kind = isClos ? (t === 'AC' ? 'Crash' : 'Closure') : vfire ? 'Vehicle fire' : (t === 'RW' ? 'Work zone' : t === 'WE' ? 'Weather' : t === 'HZ' ? 'Hazard' : 'Alert');
-        var span = isFinite(m1) && isFinite(m2) && Math.abs(m2 - m1) >= 0.3 ? 'Mile ' + mpLabel(Math.min(m1, m2)) + ' to ' + mpLabel(Math.max(m1, m2)) : '';
+        var span = m1 > 0 && m2 > 0 && Math.abs(m2 - m1) >= 0.3 ? 'Mile ' + mpLabel(Math.min(m1, m2)) + ' to ' + mpLabel(Math.max(m1, m2)) : '';
         out.push({ hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, m1: m1, m2: m2,
           html: '<b>' + e(kind) + (rt ? ' · ' + e(rt) : '') + '</b>' + (span ? '<br><span style="font-weight:600">' + e(span) + '</span>' : '') + '<br>' + e(txt.slice(0, 280)) + src(st) });
       });
@@ -714,7 +714,7 @@
       d.setAttribute('aria-label', 'Get the MileCheck app');
       d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3000;max-width:420px;margin:0 auto;background:#fff;color:#1d1f1c;border:1px solid #d6ddd8;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:14px 44px 14px 16px;font:15px/1.4 system-ui,-apple-system,sans-serif';
       d.innerHTML = '<div style="font-weight:700;margin-bottom:4px;padding-right:36px">' + (where ? 'Get ' + where + ' on your phone' : inline ? 'See the highway cameras nearest you.' : 'Seen enough cameras? The app shows the ones nearest you.') + '</div>'
-        + '<div style="color:#5b6670;font-size:14px;margin-bottom:10px">' + (inline ? 'Plus live DOT alerts on your road in the MileCheck app.' : 'Your mile marker on CarPlay and Android Auto · free trial') + '</div>'
+        + '<div style="color:#5b6670;font-size:14px;margin-bottom:10px">' + (inline ? 'Plus live DOT alerts on your road in the MileCheck app.' : 'Your mile marker on CarPlay and Android Auto · 2-week trial') + '</div>'
         + '<a href="' + link() + '" target="_blank" rel="noopener" style="display:inline-block;background:#0f7a4f;color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:12px 18px;min-height:44px;box-sizing:border-box">' + label() + '</a>'
         + '<button type="button" aria-label="Close" style="position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:none;font-size:24px;line-height:1;color:#5b6670;cursor:pointer">×</button>';
       d.querySelector('button').onclick = function () { d.remove(); if (inline) store(KEY, String(Date.now())); };

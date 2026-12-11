@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// add-related-links.mjs — a small "Nearby on MileCheck" link block on road pages, to raise
+// add-related-links.mjs — a small "Keep exploring" link block at the end of road pages, to raise
 // pages per visit (1.36 on 2026-10-13). Derived from data, nothing hand-listed per page:
 //   passes/      state + route parsed from scripts/gen-pass-pages.js
 //   corridors/   state list parsed from scripts/gen-corridor-pages.js
@@ -33,12 +33,23 @@ const page = (...parts) => { const p = parts.join('/'); return existsSync(p) ? p
 // ---- nodes: { file, url, type, states:[slug], route }
 const nodes = [];
 const add = n => { if (n.file && existsSync(n.file)) nodes.push(n); };
-const CITY_STATE = {};
+const CITY_STATE = {}, CITY_LL = {};
 if (existsSync('scripts/gen-city-camera-pages.js'))
-  for (const m of readFileSync('scripts/gen-city-camera-pages.js', 'utf8').matchAll(/slug:'([^']+)', name:'[^']*', state:'([A-Z]{2})'/g)) CITY_STATE[m[1]] = ST[m[2]];
+  for (const m of readFileSync('scripts/gen-city-camera-pages.js', 'utf8').matchAll(/slug:'([^']+)', name:'[^']*', state:'([A-Z]{2})'(?:, dot:'[^']*', lat:(-?[\d.]+), lon:(-?[\d.]+))?/g)) {
+    CITY_STATE[m[1]] = ST[m[2]];
+    if (m[3]) CITY_LL[m[1]] = [+m[3], +m[4]];
+  }
 for (const s of dirs('cameras')) add(CITY_STATE[s]
-  ? { file: `cameras/${s}/index.html`, url: `/cameras/${s}/`, type: 'cameras', states: [CITY_STATE[s]], city: true }
+  ? { file: `cameras/${s}/index.html`, url: `/cameras/${s}/`, type: 'cameras', states: [CITY_STATE[s]], city: true, ll: CITY_LL[s] }
   : { file: `cameras/${s}/index.html`, url: `/cameras/${s}/`, type: 'cameras', states: [s] });
+// Miles between two [lat, lon] points (haversine). Used to pick the nearest passes and camera cities.
+const miles = (a, b) => {
+  if (!a || !b) return Infinity;
+  const r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]), dLon = r(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 3959 * 2 * Math.asin(Math.sqrt(h));
+};
+for (const s of dirs('chain-laws')) add({ file: `chain-laws/${s}/index.html`, url: `/chain-laws/${s}/`, type: 'chainlaw', states: [s], noBlock: true });
 for (const s of dirs('road-conditions')) add({ file: `road-conditions/${s}/index.html`, url: `/road-conditions/${s}/`, type: 'conditions', states: [s] });
 for (const s of dirs('bridges')) add({ file: `bridges/${s}/index.html`, url: `/bridges/${s}/`, type: 'bridges', states: [s] });
 for (const f of readdirSync('blog')) { const m = f.match(/^(?:mile|km)-markers-(.+)\.html$/); if (m) add({ file: `blog/${f}`, url: `/blog/${f}`, type: 'guide', states: [m[1]] }); }
@@ -54,9 +65,31 @@ if (reportDirs.length) {
       fixedTitle: `${titleCase(m[1])} road report, ${titleCase(mon)} ${yr}` });
   }
 }
+// Every page under passes/ in gen-pass-pages.js: the PASSES list and the 'area' pages (Cabbage Hill, the BC
+// highways, Little Cottonwood...). Each entry's text runs to the next slug; name, route, state, lat, lon come from it.
 const passSrc = readFileSync('scripts/gen-pass-pages.js', 'utf8');
-for (const m of passSrc.matchAll(/slug: '([^']+)', name: '[^']*', route: '([^']+)', state: '([^']+)'/g))
-  add({ file: `passes/${m[1]}/index.html`, url: `/passes/${m[1]}/`, type: 'pass', states: [ST[m[3]]].filter(Boolean), route: m[2] });
+const PROV = { BC: 'british-columbia', AB: 'alberta' };
+const ROOT_DIRS = dirs('.').filter(d => existsSync(`${d}/index.html`) && !/http-equiv="refresh"/.test(readFileSync(`${d}/index.html`, 'utf8').slice(0, 3000)));
+{
+  const starts = [...passSrc.matchAll(/slug: '([^'$]+)'/g)], seenPass = new Set();
+  starts.forEach((m, i) => {
+    const slug = m[1], chunk = passSrc.slice(m.index, starts[i + 1]?.index ?? passSrc.length).slice(0, 4000);
+    const out = chunk.match(/out: '([^']+)'/)?.[1] || `passes/${slug}`;
+    if (!out.startsWith('passes/') || seenPass.has(out)) return;
+    seenPass.add(out);
+    const g = k => chunk.match(new RegExp(`\\b${k}: '((?:[^'\\\\]|\\\\.)*)'`))?.[1];
+    const lat = chunk.match(/\blat: (-?[\d.]+)/)?.[1], lon = chunk.match(/\blon: (-?[\d.]+)/)?.[1];
+    const name = (g('name') || '').replace(/\\'/g, "'"), st = g('state');
+    const node = { file: `${out}/index.html`, url: `/${out}/`, type: 'pass', states: [ST[st] || PROV[st]].filter(Boolean), route: g('route'),
+      ll: lat && lon ? [+lat, +lon] : null, slug };
+    // Articles about this one pass ("Why does Snoqualmie Pass close?", "Chains required on Snoqualmie Pass").
+    const keys = [slugOfName(name.replace(/\(.*\)/, '')), slug.includes('-') ? slug : null].filter(k => k && k.length > 5);
+    node.articles = ROOT_DIRS.filter(d => d !== slug && d !== keys[0] && keys.some(k => new RegExp(`(^|-)${k}(-|$)`).test(d)));
+    add(node);
+  });
+}
+for (const n of nodes.filter(n => n.type === 'pass')) for (const d of n.articles) if (!nodes.some(x => x.url === `/${d}/`))
+  add({ file: `${d}/index.html`, url: `/${d}/`, type: 'article', states: n.states, noBlock: true });
 const corSrc = readFileSync('scripts/gen-corridor-pages.js', 'utf8');
 for (const m of corSrc.matchAll(/slug: '([^']+)', name: '([^']+)', num: \d+, states: \[([^\]]*)\]/g))
   add({ file: `corridors/${m[1]}/index.html`, url: `/corridors/${m[1]}/`, type: 'corridor', route: m[2],
@@ -116,12 +149,23 @@ function related(n) {
     else push(rc.slice(0, 3), mm.slice(0, 2), cor.slice(0, 2), cam.slice(0, 1));
     return out.slice(0, 6);
   }
+  const stateCams = st => first('cameras', st).filter(c => !c.city);
+  const near = (list, max, cap) => list.filter(x => x !== n && x.ll && miles(n.ll, x.ll) <= max)
+    .sort((a, b) => miles(n.ll, a.ll) - miles(n.ll, b.ll)).slice(0, cap);
   switch (n.type) {
-    case 'pass':
-      push(first('cameras', s), sameRoute, first('conditions', s), passesHere.slice(0, 2), passesRoute.slice(0, 2), first('bridges', s), first('guide', s)); break;
+    case 'pass': {
+      // Leah 12/11: the links have to fit the pass. Its own articles, the closest passes, the same highway,
+      // then the state's conditions, cameras and chain law. City camera pages only when one is close by.
+      const allPasses = by('pass', p => p !== n);
+      const closest = n.ll ? near(allPasses, 250, 2) : passesHere.slice(0, 2);
+      push(n.articles.map(d => nodes.find(x => x.url === `/${d}/`)).slice(0, 2), closest, sameRoute, first('conditions', s), stateCams(s),
+        first('chainlaw', s), n.ll ? near(by('cameras', c => c.city), 40, 1) : [], passesRoute.slice(0, 1), first('guide', s));
+      break;
+    }
     case 'cameras': {
       const stateCams = first('cameras', s).filter(c => !c.city), cities = first('cameras', s).filter(c => c.city && c !== n);
-      if (n.city) push(stateCams, first('conditions', s), cities.slice(0, 2), nodes.filter(c => c.type === 'corridor' && c.url === `/corridors/${CITY_CORRIDOR[n.url.split('/')[2]]}/`), first('report', s), first('guide', s));
+      const nearCities = n.ll ? near(cities, 400, 2) : cities.slice(0, 2);
+      if (n.city) push(stateCams, first('conditions', s), nearCities, nodes.filter(c => c.type === 'corridor' && c.url === `/corridors/${CITY_CORRIDOR[n.url.split('/')[2]]}/`), first('report', s), first('guide', s));
       else push(first('conditions', s), cities.slice(0, 2), passesHere.slice(0, 2), corridorsHere.slice(0, 2), first('bridges', s), first('report', s), first('guide', s));
       if (out.length < 3) push((NB[s] || []).slice(0, 2).flatMap(x => first('conditions', x)));
       break;
@@ -129,16 +173,16 @@ function related(n) {
     case 'conditions':
       push(first('cameras', s).filter(c => !c.city), (NB[s] || []).slice(0, 2).flatMap(x => first('conditions', x)), passesHere.slice(0, 2), corridorsHere.slice(0, 2), first('bridges', s), first('report', s), first('guide', s)); break;
     case 'bridges':
-      push(first('cameras', s), first('conditions', s), passesHere.slice(0, 1), corridorsHere.slice(0, 2), first('guide', s)); break;
+      push(stateCams(s), first('conditions', s), passesHere.slice(0, 1), corridorsHere.slice(0, 2), first('guide', s)); break;
     case 'guide':
-      push(first('cameras', s), first('conditions', s), passesHere.slice(0, 2), first('bridges', s), corridorsHere.slice(0, 2)); break;
+      push(stateCams(s), first('conditions', s), passesHere.slice(0, 2), first('bridges', s), corridorsHere.slice(0, 2)); break;
     case 'corridor': {
       const share = c => c !== n ? c.states.filter(st => n.states.includes(st)).length : 0;
-      push(passesRoute.slice(0, 2), n.states.slice(0, 3).map(st => first('cameras', st)),
+      push(passesRoute.slice(0, 2), n.states.slice(0, 3).map(st => stateCams(st)),
         by('corridor', c => share(c) > 0).sort((a, b) => share(b) - share(a)).slice(0, 2), n.states.slice(0, 2).map(st => first('conditions', st))); break;
     }
     case 'closure':
-      push(first('conditions', s), first('cameras', s), passesHere.slice(0, 1), first('guide', s)); break;
+      push(first('conditions', s), stateCams(s), passesHere.slice(0, 1), first('guide', s)); break;
   }
   // Last resort for places with few pages (Hawaii has no camera page): the national maps.
   if (out.length < 3) push(nodes.find(x => x.url === '/maps/mile-markers/'), nodes.find(x => x.url === '/closures/'));
@@ -146,32 +190,37 @@ function related(n) {
 }
 
 // ---- block
+// Leah 12/11: "Keep exploring" belongs after the map and the page itself ("is this the end of the page? Oh no,
+// keep exploring"), not under the title. One block at the end of the page, as labeled cards (her 10/25 note:
+// plain pills read as tags, not links). The label sits in data-k so the scripts that add a list item later
+// (add-i4-camera-links, add-new-corridor-links, add-report-links) can keep matching <a href="...">title</a>.
+const KICK = { cameras:'Live cameras', conditions:'Road conditions', pass:'Mountain pass', corridor:'Interstate corridor', bridges:'Bridges', guide:'Mile marker guide', report:'Monthly report', hub:'Maps', closure:'Closure', article:'Guide', chainlaw:'Chain law' };
 const CSS = `.mc-related{max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
-      .mc-related h2{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#00A86B;margin:0 0 10px;}
+      .mc-related h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00704A;margin:0 0 10px;}
       .mc-related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-      .mc-related a{display:block;background:#fff;border:1px solid #E4EAE6;border-radius:10px;padding:11px 13px;font-size:14px;font-weight:600;line-height:1.35;color:#0F1419;text-decoration:none;overflow-wrap:anywhere;}
-      .mc-related a:hover{border-color:#00A86B;color:#00A86B;}
+      .mc-related a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:52px;box-sizing:border-box;background:#fff;border:1px solid #D6E8DE;border-radius:10px;padding:9px 38px 9px 13px;font-size:14px;font-weight:700;line-height:1.3;color:#0F1419;text-decoration:none;overflow-wrap:anywhere;}
+      .mc-related a[data-k]::before{content:attr(data-k);display:block;font-size:11px;font-weight:600;color:#5b6670;margin:0 0 1px;}
+      .mc-related a::after{content:"\\2192";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#00704A;font-size:18px;font-weight:700;}
+      .mc-related a:hover{border-color:#00A86B;color:#00704A;}
       @media (max-width:520px){.mc-related ul{grid-template-columns:1fr;}}`;
 const block = links => `<!-- related:start -->
-  <section class="mc-related" aria-label="Nearby on MileCheck">
+  <section class="mc-related" aria-label="Keep exploring">
     <style>
       ${CSS}
     </style>
-    <h2>Nearby on MileCheck</h2>
+    <h2>Keep exploring</h2>
     <ul>
-${links.map(l => `      <li><a href="${l.url}">${esc(l.title)}</a></li>`).join('\n')}
+${links.map(l => `      <li><a href="${l.url}" data-k="${KICK[l.type] || 'Map'}">${esc(l.title)}</a></li>`).join('\n')}
     </ul>
   </section>
 <!-- related:end -->
 `;
 const STRIP = /[ \t]*<!-- related:start -->[\s\S]*?<!-- related:end -->\n?/;
-// Top row: the first three links again, right under the title, so a phone reader sees an onward link
-// in the first screen (Raptive prep 10/13: 39% of landings had none).
+// The old top strip ("Keep exploring" cards under the h1, 10/13 to 12/11) is gone. An empty
+// toplinks marker stays where it was, because add-app-block, add-mountain-card, add-state-corridor-links
+// and camera-map-first place their own blocks after it.
 const TOP_STRIP = /<!-- toplinks:start -->[\s\S]*?<!-- toplinks:end -->/;
-const KICK = { cameras:'Live cameras', conditions:'Road conditions', pass:'Mountain pass', corridor:'Interstate corridor', bridges:'Bridges', guide:'Guide', report:'Monthly report', hub:'Maps', closure:'Closure' };
-// Leah 10-25: the pills read as tags, not links. Now labeled cards, "Keep exploring", under the
-// closures list on map pages (inside .rc-side), else right under the title.
-const topRow = links => `<!-- toplinks:start --><nav class="mc-toplinks" aria-label="Keep exploring" style="margin:10px 0 14px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;"><div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00704A;margin:0 0 6px;">Keep exploring</div><div style="display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">${links.map(l => `<a href="${l.url}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #D6E8DE;border-radius:10px;padding:9px 12px;text-decoration:none;min-height:44px;box-sizing:border-box;"><span style="display:block;line-height:1.3;"><span style="display:block;font-size:11px;font-weight:600;color:#5b6670;">${KICK[l.type] || 'Map'}</span><span style="display:block;font-size:14px;font-weight:700;color:#0F1419;">${esc(l.title)}</span></span><span aria-hidden="true" style="color:#00704A;font-weight:700;font-size:18px;">&rarr;</span></a>`).join('')}</div></nav><!-- toplinks:end -->`;
+const topRow = () => `<!-- toplinks:start --><!-- toplinks:end -->`;
 
 let changed = 0, skipped = [], checked = 0;
 for (const n of nodes) {
@@ -179,20 +228,26 @@ for (const n of nodes) {
   if (SKIP.has(n.file)) { if (SKIP.has(n.file)) skipped.push(n.file); continue; }
   checked++;
   const o = readFileSync(n.file, 'utf8');
-  let s = o.replace(STRIP, '').replace(TOP_STRIP, '');
+  let s = o.replace(STRIP, '');
   const links = related(n);
+  const isMap = /(^|\/)maps\//.test(n.file); // Map hub pages: no top marker; visitors came for the maps (Leah 12/8).
+  if (links.length < 3 || isMap) s = s.replace(TOP_STRIP, '');
   if (links.length >= 3) {
     let at = s.search(/[ \t]*<!-- signup:start -->/);
     if (at < 0) at = s.search(/[ \t]*<\/main>/);
     if (at < 0) at = s.search(/[ \t]*<footer class="site-footer">/);
     if (at < 0) { console.error('no anchor:', n.file); continue; }
     s = s.slice(0, at) + '  ' + block(links) + s.slice(at);
-    const side = s.search(/<div class="rc-official">/);
-    // Pass pages: the open/closed answer comes first on a phone, the strip goes under it.
-    const pn = s.indexOf('<!-- passnow:end -->');
-    const h1 = pn >= 0 ? pn + 20 - 5 : s.indexOf('</h1>');
-    if (side >= 0) s = s.slice(0, side) + topRow(links.slice(0, 3)) + s.slice(side);
-    else if (h1 >= 0) s = s.slice(0, h1 + 5) + topRow(links.slice(0, 3)) + s.slice(h1 + 5);
+    // The empty marker keeps its old place (so the blocks placed after it don't move); a page without one gets it
+    // under the pass answer on pass pages, inside the closures column on map pages, else under the h1.
+    if (TOP_STRIP.test(s)) s = s.replace(TOP_STRIP, topRow());
+    else if (!isMap) {
+      const side = s.search(/<div class="rc-official">/);
+      const pn = s.indexOf('<!-- passnow:end -->');
+      const h1 = pn >= 0 ? pn + 20 - 5 : s.indexOf('</h1>');
+      if (side >= 0) s = s.slice(0, side) + topRow() + s.slice(side);
+      else if (h1 >= 0) s = s.slice(0, h1 + 5) + topRow() + s.slice(h1 + 5);
+    }
   }
   if (s !== o) { writeFileSync(n.file, s); changed++; }
 }
