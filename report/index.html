@@ -47,6 +47,7 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -70,7 +71,7 @@
   </header>
 <!-- /site-nav:header -->
 
-  <main>
+  <main id="main-content" tabindex="-1">
   <!-- back-to-report: shown when opened from a Highway Report page (?from=). Closes this tab if the report tab is still open. -->
   <p id="mc-back" hidden style="max-width:560px;margin:16px auto 0;padding:0 20px;font-family:'Inter',-apple-system,sans-serif;font-size:15px;"><a href="#" style="color:#0f7a4f;font-weight:700;text-decoration:none;">&larr; Back to the report</a></p>
   <script>(function(){var f=new URLSearchParams(location.search).get('from')||'';if(!/^\/blog\/[\w\/.-]+\.html$/.test(f))return;var p=document.getElementById('mc-back'),a=p.querySelector('a');a.href=f;a.addEventListener('click',function(e){if(window.opener&&!window.opener.closed){e.preventDefault();window.close();}});p.hidden=false})()</script>
