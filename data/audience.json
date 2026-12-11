@@ -5,11 +5,31 @@
   "us_users": 57193,
   "pages": 925,
   "top_pages": [
-    { "path": "/maps/mile-markers/", "name": "Mile marker map", "views": 14757 },
-    { "path": "/cameras/california/", "name": "California cameras", "views": 8281 },
-    { "path": "/", "name": "Home page", "views": 4305 },
-    { "path": "/passes/siskiyou/", "name": "Siskiyou Pass", "views": 3377 },
-    { "path": "/corridors/i-70/", "name": "I-70 cameras and conditions", "views": 3170 }
+    {
+      "path": "/maps/mile-markers/",
+      "name": "Mile marker map",
+      "views": 14757
+    },
+    {
+      "path": "/cameras/california/",
+      "name": "California cameras",
+      "views": 8281
+    },
+    {
+      "path": "/",
+      "name": "Home page",
+      "views": 4305
+    },
+    {
+      "path": "/passes/siskiyou/",
+      "name": "Siskiyou Pass",
+      "views": 3377
+    },
+    {
+      "path": "/corridors/i-70/",
+      "name": "I-70 cameras and conditions",
+      "views": 3170
+    }
   ],
   "app_active": 3093,
   "app_new": 2552,
@@ -18,5 +38,18 @@
   "site_read": "Dec 11, 2026",
   "app_window": "28 days to Dec 11, 2026",
   "app_source": "RevenueCat",
-  "app_read": "Dec 11, 2026"
+  "app_read": "Dec 11, 2026",
+  "reach_pass": 167,
+  "reach_trip": 181,
+  "reach_resp": 66,
+  "reach_fleet": 48,
+  "reach_truck": 16,
+  "reach_commute": 9,
+  "reach_cams": 211,
+  "reach_markers": 70,
+  "reach_cond": 69,
+  "reach_reports": 59,
+  "reach_states": "All 50 states plus DC",
+  "reach_prov": 7,
+  "reach_read": "Dec 11, 2026"
 }
