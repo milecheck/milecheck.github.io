@@ -19,7 +19,7 @@ jobs:
         with: { node-version: 22 }
       - run: node --test assets/state-now.test.cjs
       - run: node scripts/bake-state-status.mjs
-      # Same guard as pass-status: put the Mediavine markup back if a rewrite dropped it, then verify.
+      # Same guard as pass-status. Ads are off (Leah 12/11): strip any Mediavine markup, then verify none is left.
       - run: node scripts/add-mediavine.mjs && (node scripts/check-mediavine.mjs || echo "::warning::Mediavine check failed")
       - name: Commit if changed
         run: |

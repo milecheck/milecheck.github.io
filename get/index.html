@@ -38,5 +38,6 @@
 <a class="home" href="/">milecheckapp.com</a>
 </main>
 <script>(function(){try{var c=(new URLSearchParams(location.search).get('utm_campaign')||'').replace(/[^a-z0-9-]/gi,'').slice(0,40);if(!c)return;document.querySelectorAll('a.btn').forEach(function(l){l.href=l.href.replace('ct=get','ct='+c).replace('utm_campaign%3Dget','utm_campaign%3D'+c);});}catch(e){}})();</script>
+<script>(function(){try{var q=new URLSearchParams(location.search);if(q.get('utm_medium')!=='print')return;var u=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);if(!ios&&!and)return;var a=document.querySelector(ios?'a.btn[href*="apps.apple.com"]':'a.btn[href*="play.google.com"]');if(!a)return;var go=function(){location.replace(a.href)};if(window.gtag){gtag('event','store_click',{store:ios?'app_store':'google_play',page_path:location.pathname,method:'print_redirect',event_callback:go});setTimeout(go,800)}else go();}catch(e){}})();</script>
 </body>
 </html>

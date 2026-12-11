@@ -1,8 +1,8 @@
 {
  "sources": {
   "OR": {
-   "fetchedAt": "2026-12-01T02:44:42.984Z",
-   "ok": true,
+   "fetchedAt": "2026-12-08T18:51:30.320Z",
+   "ok": false,
    "rows": [
     {
      "id": "REQ-207063",
@@ -19,17 +19,31 @@
      "recruiter": "ODOTRecruitment@odot.oregon.gov"
     },
     {
-     "id": "REQ-209872",
+     "id": "REQ-210474",
      "state": "OR",
      "agency": "Oregon Department of Transportation",
      "title": "Highway Maintenance Specialist (Seasonal)",
      "multiple": false,
-     "location": "Sisters, OR",
+     "location": "Detroit, OR",
      "pay": "$4,312 to $5,988 a month",
-     "closes": "2026-12-03",
+     "closes": "2026-12-15",
      "closesNote": null,
      "kind": "Seasonal",
-     "url": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Sisters--ODOT--Santiam-Junction-Maintenance/Highway-Maintenance-Specialist--Seasonal-_REQ-209872",
+     "url": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Detroit--ODOT--Maintenance/Highway-Maintenance-Specialist--Seasonal-_REQ-210474",
+     "recruiter": "ODOTRecruitment@odot.oregon.gov"
+    },
+    {
+     "id": "REQ-210743",
+     "state": "OR",
+     "agency": "Oregon Department of Transportation",
+     "title": "Highway Maintenance Specialist (Seasonal)",
+     "multiple": false,
+     "location": "Madras, OR",
+     "pay": "$4,312 to $5,988 a month",
+     "closes": "2026-12-21",
+     "closesNote": null,
+     "kind": "Seasonal",
+     "url": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Madras--ODOT--Maintenance/Highway-Maintenance-Specialist--Seasonal-_REQ-210743",
      "recruiter": "ODOTRecruitment@odot.oregon.gov"
     },
     {
@@ -40,7 +54,7 @@
      "multiple": true,
      "location": "Pendleton, OR",
      "pay": "$4,312 to $5,988 a month",
-     "closes": "2026-11-04",
+     "closes": "2026-12-14",
      "closesNote": "Open until filled. May close any time after this date.",
      "kind": "Seasonal",
      "url": "https://oregon.wd5.myworkdayjobs.com/SOR_External_Career_Site/job/Pendleton--ODOT--Construction/Highway-Maintenance-Specialist--Seasonal---Multiple-Positions-_REQ-204716",
@@ -77,33 +91,20 @@
    ]
   },
   "MN": {
-   "fetchedAt": "2026-12-01T02:44:42.984Z",
+   "fetchedAt": "2026-12-11T15:27:24.734Z",
    "ok": true,
    "rows": [
     {
-     "id": "97935",
+     "id": "98788",
      "state": "MN",
      "agency": "Minnesota Department of Transportation",
-     "title": "Emergency Snow Plow Operators - Transportation Generalist",
-     "location": "Various SW, MN",
-     "pay": "$25.19 - $31.60 an hour",
-     "closes": "2026-11-30",
-     "closesNote": null,
-     "kind": "Appointment type not confirmed",
-     "url": "https://careers.mn.gov/psp/mnjob/MNCAREERS/HRCR/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1001&JobOpeningId=97935&PostingSeq=1",
-     "recruiter": null
-    },
-    {
-     "id": "96061",
-     "state": "MN",
-     "agency": "Minnesota Department of Transportation",
-     "title": "Bridge Maintenance Worker/Snow and Ice",
-     "location": "Twin Cities Area, MN",
+     "title": "Bridge Worker/Snow & Ice",
+     "location": "Maplewood and Plymouth, MN",
      "pay": "$56,668 - $73,267 a year",
-     "closes": "2026-11-30",
+     "closes": "2027-02-05",
      "closesNote": null,
      "kind": "Appointment type not confirmed",
-     "url": "https://careers.mn.gov/psp/mnjob/MNCAREERS/HRCR/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1001&JobOpeningId=96061&PostingSeq=1",
+     "url": "https://careers.mn.gov/psp/mnjob/MNCAREERS/HRCR/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1001&JobOpeningId=98788&PostingSeq=1",
      "recruiter": null
     },
     {
@@ -111,7 +112,7 @@
      "state": "MN",
      "agency": "Minnesota Department of Transportation",
      "title": "Temporary Snowplow Operators",
-     "location": "Various, MN",
+     "location": "Various SE MN Locations, MN",
      "pay": "$23.57 - $31.60 an hour",
      "closes": "2027-01-27",
      "closesNote": null,
@@ -122,5 +123,5 @@
    ]
   }
  },
- "updatedAt": "2026-12-01T02:44:42.984Z"
+ "updatedAt": "2026-12-11T15:27:24.734Z"
 }

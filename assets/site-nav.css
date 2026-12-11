@@ -47,3 +47,40 @@
 :where(main, article) :where(nav, footer, .mc-hub-g, .btns, .ds-btns, .api-hero, .eyebrow) a:not([class]) {
   text-decoration: none !important;
 }
+
+/* UX and motion pass (Dec 7, from the "20 principles of UX and animation" reel).
+   Rules: motion only says "your tap landed" or "something arrived"; it is quick (90-220 ms),
+   eases out, and never touches the map, search or menu, which people use constantly. */
+/* Press feedback (#9 snappy timing, #10 feedback): buttons dip slightly while pressed, then spring back. */
+:where(.btn, .nav-cta, .mc-nav-cta, .sk-btn, .fc-btn, .st-btn, .price-cta, .lc-go, .cm-more, .cc-refresh, #mc-appbar a.go) {
+  transition-property: background-color, border-color, color, opacity, box-shadow, transform;
+  transition-duration: .12s;
+  transition-timing-function: cubic-bezier(.2,.8,.2,1);
+}
+:where(.btn, .nav-cta, .mc-nav-cta, .sk-btn, .fc-btn, .st-btn, .price-cta, .lc-go, .cm-more, .cc-refresh, #mc-appbar a.go):active:not(:disabled) {
+  transform: scale(.97);
+  transition-duration: .06s;
+}
+/* No grey flash on tap in iPhone Safari; the press state above replaces it. */
+:where(a, button) { -webkit-tap-highlight-color: transparent; }
+/* Reduced motion (iPhone: Settings > Accessibility > Motion; Android: Remove animations).
+   Stops pulsing dots, the smooth scroll on anchor jumps, the app bar slide and the press dip. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+  :where(.btn, .nav-cta, .mc-nav-cta, .sk-btn, .fc-btn, .st-btn, .price-cta, .lc-go, .cm-more, .cc-refresh, #mc-appbar a.go):active { transform: none; }
+}
+
+/* Links look like links (Leah, 12/7 #9). Plain text links inside body copy get an underline.
+   Low specificity via :where, so buttons, cards and any inline style keep their own look. */
+:where(main, article, section, .content, .wrap, .container) :where(p, li, td, dd, figcaption, blockquote) a:where(:not([class])) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+:where(main, article, section, .content, .wrap, .container) :where(p, li, td, dd, figcaption, blockquote) a:where(:not([class])):hover { text-decoration-thickness: 2px; }

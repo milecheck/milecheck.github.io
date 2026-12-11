@@ -39,6 +39,9 @@ const inner = `<p class="mc-eyebrow">${EYEBROW}</p>
 // The report page itself gets no "See the report" link: it would point at the page the reader is on (2026-11-04).
 const SUB_SELF = "Closures, crashes and roadwork from the state road feeds, once a month in your inbox. No spam.";
 const innerFor = (f) => f === `blog/road-report-${RPT}.html` ? inner.replace(SUB, SUB_SELF) : inner;
+// What the signup does with the email, right under the form (form consent, 2026-12-07).
+// A div, not a p: a third <p> in the band can pull the journey-content marker (ads) off the article.
+const CONSENT = `<div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>`;
 const BAND = `<!-- signup:start -->
   <section class="mc-signup" id="subscribe">
     <style>
@@ -47,6 +50,7 @@ const BAND = `<!-- signup:start -->
     <div class="mc-signup-inner">
       ${inner}
       <div class="ml-embedded" data-form="LjADY8"></div>
+      ${CONSENT}
     </div>
   </section>
 <!-- signup:end -->
@@ -82,6 +86,8 @@ for (const f of targets) {
     s = s.replace(/<p class="mc-eyebrow">[\s\S]*?<\/p>\s*<h2>[\s\S]*?<\/h2>\s*<p class="mc-sub">[\s\S]*?<\/p>/, innerFor(f));
     if (!s.includes('.mc-signup .mc-sub a')) s = s.replace('.mc-signup .ml-form-embedContent{', '.mc-signup .mc-sub a{color:#00A86B;font-weight:700;}\n      .mc-signup .ml-form-embedContent{');
     if (!s.includes('.mc-signup select[name="fields[state]"]')) s = s.replace('.mc-signup input[type=email]{border-radius:8px !important;}', '.mc-signup input[type=email]{border-radius:8px !important;}\n      .mc-signup select[name="fields[state]"]{border-radius:8px !important;height:auto;min-height:44px;font-size:14px;padding:10px 12px;background:#fff;border:1px solid #cccccc;color:#333;}');
+    // Consent line under the form, once. Pages written by the generators get it here.
+    if (!s.includes('class="mc-sub mc-consent"')) s = s.replace(/([ \t]*)<div class="ml-embedded" data-form="LjADY8"><\/div>\n/, (m, ind) => m + ind + CONSENT + '\n');
     if (s !== o) updated++;
   } else {
     // The desktop QR block (add-desktop-qr.mjs) also sits right above the footer, below this
