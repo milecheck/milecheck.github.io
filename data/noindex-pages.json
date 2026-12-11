@@ -8,12 +8,6 @@
   "files": [],
   "_comment_2026_11_24": "Ad review (Google Ad Manager / AdSense denied the site three times with no reason). Google's publisher policies bar ads on screens used for alerts or navigation, pages built from other sites' images, and auto-generated near-duplicate pages. leafDirs noindexes every page under these sections except the hub, so the indexed site is the written guides, passes, corridors, blog and the mile-marker map. Leah 2026-11-24: 'whatever it takes to get approved'. To undo after approval, remove a section from leafDirs and delete the robots meta from its pages.",
   "leafDirs": [
-    "cameras",
-    "ski",
-    "road-conditions",
-    "thanksgiving",
-    "move-over-laws",
-    "rest-areas",
     "mountains",
     "seasonal",
     "bridges",
@@ -27,6 +21,7 @@
     "vi",
     "zh"
   ],
+  "_comment_2026_12_11": "Ads are off (Leah 12/11), so the 2026-11-24 ad-review sections (cameras, ski, road-conditions, thanksgiving, move-over-laws, rest-areas) are back in search: removed from leafDirs and their robots meta stripped. The 2026-11-27 low-click sections above are unchanged.",
   "_comment_keep": "2026-11-25 Leah: pages with 50+ Google clicks in the last 30 days stay indexed (Search Console 10/26-11/24, both properties).",
   "keepFiles": [
     "bridges/florida/index.html",
