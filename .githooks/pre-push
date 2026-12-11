@@ -1,3 +1,6 @@
 #!/bin/sh
-# Ads are MileCheck's #1 income (Leah 11/30). No push without the ad check.
-node "$(git rev-parse --show-toplevel)/scripts/check-ads.mjs" || { echo "pre-push: ad check failed, push blocked. Fix it; never --no-verify."; exit 1; }
+# Ads are off (Leah 12/11): no Mediavine or AdSense. Before a push, every page keeps its GA4 tag
+# and no page carries an ad script. Never --no-verify.
+ROOT="$(git rev-parse --show-toplevel)"
+node "$ROOT/scripts/ga4-check.mjs" || { echo "pre-push: GA4 tag missing, push blocked. Fix: node scripts/add-analytics.mjs"; exit 1; }
+node "$ROOT/scripts/check-mediavine.mjs" || { echo "pre-push: ad markup found, push blocked. Fix: node scripts/add-mediavine.mjs"; exit 1; }

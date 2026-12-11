@@ -54,6 +54,10 @@ or behave there, once, and every map gets it. Do not patch map pages one by one.
   `outbound_click` events. Idempotent. Run after generators too.
 
 ## Ad review cleanup (added 2026-11-24)
+**2026-12-11: ads are off.** Google refused the Ad Manager account for good, Mediavine will not run and
+AdSense is off the table, so data/ad-pages.json has `enabled: false`, /ads.txt and the ad check are gone,
+and no page loads an ad script. The noindex list below was made for the ad review and is still in place.
+
 Google Ad Manager (the Mediavine account) and AdSense denied the site three times with no reason given.
 Google's publisher policies bar ads on screens used for alerts or navigation, pages built from other
 sites' images, and auto-generated near-duplicate pages. So, while the site is under review:
