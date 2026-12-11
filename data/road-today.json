@@ -1,0 +1,1178 @@
+{
+ "_note": "Road conditions today, by highway (2026-12-11). One entry per state and highway. Each segment is a named stretch drawn as a line through towns (lat, lon) in driving order. Reports, alerts and cameras are placed on the nearest segment of the highway within the buffer. Add a state: give it an entry in states, then its highways. Pages: node scripts/gen-road-today-pages.mjs. Saved reading: node scripts/bake-road-today.mjs.",
+ "states": {
+  "OR": {
+   "slug": "oregon",
+   "name": "Oregon",
+   "dot": "ODOT",
+   "tz": "America/Los_Angeles",
+   "dotPage": "https://tripcheck.com/",
+   "dotPageName": "ODOT TripCheck",
+   "chainLaw": "/chain-laws/oregon/",
+   "cameras": "/cameras/oregon/",
+   "conditions": "/road-conditions/oregon/"
+  },
+  "WA": {
+   "slug": "washington",
+   "name": "Washington",
+   "dot": "WSDOT",
+   "tz": "America/Los_Angeles",
+   "dotPage": "https://wsdot.com/travel/real-time/mountainpasses/",
+   "dotPageName": "WSDOT mountain pass reports",
+   "chainLaw": "/chain-laws/washington/",
+   "cameras": "/cameras/washington/",
+   "conditions": "/road-conditions/washington/"
+  }
+ },
+ "highways": [
+  {
+   "state": "OR",
+   "slug": "i-84",
+   "route": "I-84",
+   "name": "I-84",
+   "span": "Portland to Ontario",
+   "corridor": "/corridors/i-84/",
+   "passes": [
+    "/passes/cabbage-hill/"
+   ],
+   "segments": [
+    {
+     "name": "Troutdale to Hood River",
+     "via": "Columbia River Gorge",
+     "pts": [
+      [
+       45.539,
+       -122.387
+      ],
+      [
+       45.576,
+       -122.115
+      ],
+      [
+       45.672,
+       -121.889
+      ],
+      [
+       45.709,
+       -121.52
+      ]
+     ]
+    },
+    {
+     "name": "Hood River to Biggs Junction",
+     "via": "The Dalles",
+     "pts": [
+      [
+       45.709,
+       -121.52
+      ],
+      [
+       45.684,
+       -121.397
+      ],
+      [
+       45.6,
+       -121.18
+      ],
+      [
+       45.67,
+       -120.83
+      ]
+     ]
+    },
+    {
+     "name": "Biggs Junction to Pendleton",
+     "via": "Arlington, Boardman, Stanfield",
+     "pts": [
+      [
+       45.67,
+       -120.83
+      ],
+      [
+       45.69,
+       -120.74
+      ],
+      [
+       45.72,
+       -120.2
+      ],
+      [
+       45.84,
+       -119.7
+      ],
+      [
+       45.78,
+       -119.22
+      ],
+      [
+       45.67,
+       -118.79
+      ]
+     ]
+    },
+    {
+     "name": "Pendleton to La Grande",
+     "via": "Cabbage Hill, Deadman Pass, Meacham",
+     "pts": [
+      [
+       45.67,
+       -118.79
+      ],
+      [
+       45.62,
+       -118.59
+      ],
+      [
+       45.6,
+       -118.53
+      ],
+      [
+       45.51,
+       -118.42
+      ],
+      [
+       45.43,
+       -118.39
+      ],
+      [
+       45.32,
+       -118.09
+      ]
+     ]
+    },
+    {
+     "name": "La Grande to Baker City",
+     "via": "Ladd Canyon, North Powder",
+     "pts": [
+      [
+       45.32,
+       -118.09
+      ],
+      [
+       45.2,
+       -117.99
+      ],
+      [
+       45.03,
+       -117.92
+      ],
+      [
+       44.78,
+       -117.83
+      ]
+     ]
+    },
+    {
+     "name": "Baker City to Ontario",
+     "via": "Durkee, Huntington, Farewell Bend",
+     "pts": [
+      [
+       44.78,
+       -117.83
+      ],
+      [
+       44.59,
+       -117.46
+      ],
+      [
+       44.35,
+       -117.27
+      ],
+      [
+       44.3,
+       -117.22
+      ],
+      [
+       44.03,
+       -116.96
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "slug": "us-20",
+   "route": "US-20",
+   "name": "US 20",
+   "span": "Albany to Ontario",
+   "passes": [
+    "/passes/santiam/"
+   ],
+   "segments": [
+    {
+     "name": "Albany to Santiam Junction",
+     "via": "Sweet Home, Tombstone Pass",
+     "pts": [
+      [
+       44.63,
+       -123.1
+      ],
+      [
+       44.4,
+       -122.73
+      ],
+      [
+       44.4,
+       -122.14
+      ],
+      [
+       44.43,
+       -121.95
+      ]
+     ]
+    },
+    {
+     "name": "Santiam Pass",
+     "via": "Santiam Junction to Sisters",
+     "pts": [
+      [
+       44.43,
+       -121.95
+      ],
+      [
+       44.42,
+       -121.86
+      ],
+      [
+       44.29,
+       -121.55
+      ]
+     ]
+    },
+    {
+     "name": "Sisters to Bend",
+     "via": "Tumalo",
+     "pts": [
+      [
+       44.29,
+       -121.55
+      ],
+      [
+       44.06,
+       -121.31
+      ]
+     ]
+    },
+    {
+     "name": "Bend to Burns",
+     "via": "Brothers, Hampton, Riley",
+     "pts": [
+      [
+       44.06,
+       -121.31
+      ],
+      [
+       43.81,
+       -120.6
+      ],
+      [
+       43.68,
+       -120.23
+      ],
+      [
+       43.54,
+       -119.5
+      ],
+      [
+       43.59,
+       -119.05
+      ]
+     ]
+    },
+    {
+     "name": "Burns to Ontario",
+     "via": "Juntura, Harper, Vale",
+     "pts": [
+      [
+       43.59,
+       -119.05
+      ],
+      [
+       43.64,
+       -118.63
+      ],
+      [
+       43.74,
+       -118.08
+      ],
+      [
+       43.86,
+       -117.62
+      ],
+      [
+       43.98,
+       -117.24
+      ],
+      [
+       44.03,
+       -116.96
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "slug": "us-26",
+   "route": "US-26",
+   "name": "US 26",
+   "span": "Portland to Vale",
+   "passes": [
+    "/passes/mt-hood/"
+   ],
+   "segments": [
+    {
+     "name": "Gresham to Sandy",
+     "via": "Boring",
+     "pts": [
+      [
+       45.5,
+       -122.43
+      ],
+      [
+       45.4,
+       -122.26
+      ]
+     ]
+    },
+    {
+     "name": "Mount Hood",
+     "via": "Sandy, Government Camp, Blue Box Pass",
+     "pts": [
+      [
+       45.4,
+       -122.26
+      ],
+      [
+       45.33,
+       -121.91
+      ],
+      [
+       45.3,
+       -121.75
+      ],
+      [
+       45.21,
+       -121.71
+      ],
+      [
+       45.12,
+       -121.47
+      ],
+      [
+       44.76,
+       -121.27
+      ]
+     ]
+    },
+    {
+     "name": "Warm Springs to Prineville",
+     "via": "Madras",
+     "pts": [
+      [
+       44.76,
+       -121.27
+      ],
+      [
+       44.63,
+       -121.13
+      ],
+      [
+       44.3,
+       -120.83
+      ]
+     ]
+    },
+    {
+     "name": "Ochoco Pass",
+     "via": "Prineville to Mitchell",
+     "pts": [
+      [
+       44.3,
+       -120.83
+      ],
+      [
+       44.5,
+       -120.38
+      ],
+      [
+       44.57,
+       -120.15
+      ]
+     ]
+    },
+    {
+     "name": "Mitchell to Prairie City",
+     "via": "Dayville, John Day",
+     "pts": [
+      [
+       44.57,
+       -120.15
+      ],
+      [
+       44.47,
+       -119.53
+      ],
+      [
+       44.42,
+       -119.11
+      ],
+      [
+       44.42,
+       -118.95
+      ],
+      [
+       44.46,
+       -118.71
+      ]
+     ]
+    },
+    {
+     "name": "Prairie City to Vale",
+     "via": "Dixie Pass, Austin Junction, Unity, Brogan",
+     "pts": [
+      [
+       44.46,
+       -118.71
+      ],
+      [
+       44.58,
+       -118.5
+      ],
+      [
+       44.44,
+       -118.19
+      ],
+      [
+       44.25,
+       -117.52
+      ],
+      [
+       43.98,
+       -117.24
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "slug": "us-395",
+   "route": "US-395",
+   "name": "US 395",
+   "span": "Umatilla to Lakeview",
+   "segments": [
+    {
+     "name": "Umatilla to Pendleton",
+     "via": "Hermiston",
+     "pts": [
+      [
+       45.92,
+       -119.34
+      ],
+      [
+       45.84,
+       -119.29
+      ],
+      [
+       45.67,
+       -118.79
+      ]
+     ]
+    },
+    {
+     "name": "Pendleton to John Day",
+     "via": "Pilot Rock, Battle Mountain, Ukiah, Long Creek",
+     "pts": [
+      [
+       45.67,
+       -118.79
+      ],
+      [
+       45.48,
+       -118.83
+      ],
+      [
+       45.27,
+       -118.98
+      ],
+      [
+       45.13,
+       -118.93
+      ],
+      [
+       44.71,
+       -119.1
+      ],
+      [
+       44.42,
+       -119.11
+      ],
+      [
+       44.42,
+       -118.95
+      ]
+     ]
+    },
+    {
+     "name": "John Day to Burns",
+     "via": "Canyon City, Seneca",
+     "pts": [
+      [
+       44.42,
+       -118.95
+      ],
+      [
+       44.39,
+       -118.95
+      ],
+      [
+       44.13,
+       -118.97
+      ],
+      [
+       43.59,
+       -119.05
+      ]
+     ]
+    },
+    {
+     "name": "Burns to Lakeview",
+     "via": "Riley, Wagontire, Valley Falls",
+     "pts": [
+      [
+       43.59,
+       -119.05
+      ],
+      [
+       43.54,
+       -119.5
+      ],
+      [
+       43.25,
+       -119.87
+      ],
+      [
+       42.48,
+       -120.28
+      ],
+      [
+       42.19,
+       -120.35
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "slug": "us-97",
+   "route": "US-97",
+   "name": "US 97",
+   "span": "Biggs Junction to the California line",
+   "segments": [
+    {
+     "name": "Biggs Junction to Madras",
+     "via": "Wasco, Moro, Grass Valley, Shaniko junction",
+     "pts": [
+      [
+       45.67,
+       -120.83
+      ],
+      [
+       45.59,
+       -120.7
+      ],
+      [
+       45.48,
+       -120.73
+      ],
+      [
+       45.36,
+       -120.78
+      ],
+      [
+       45.0,
+       -120.75
+      ],
+      [
+       44.63,
+       -121.13
+      ]
+     ]
+    },
+    {
+     "name": "Madras to Bend",
+     "via": "Terrebonne, Redmond",
+     "pts": [
+      [
+       44.63,
+       -121.13
+      ],
+      [
+       44.35,
+       -121.18
+      ],
+      [
+       44.27,
+       -121.17
+      ],
+      [
+       44.06,
+       -121.31
+      ]
+     ]
+    },
+    {
+     "name": "Bend to Chemult",
+     "via": "Sunriver, La Pine",
+     "pts": [
+      [
+       44.06,
+       -121.31
+      ],
+      [
+       43.87,
+       -121.44
+      ],
+      [
+       43.67,
+       -121.5
+      ],
+      [
+       43.22,
+       -121.78
+      ]
+     ]
+    },
+    {
+     "name": "Chemult to the California line",
+     "via": "Chiloquin, Klamath Falls",
+     "pts": [
+      [
+       43.22,
+       -121.78
+      ],
+      [
+       42.58,
+       -121.87
+      ],
+      [
+       42.22,
+       -121.78
+      ],
+      [
+       42.0,
+       -121.84
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "slug": "or-82",
+   "route": "OR-82",
+   "name": "OR 82",
+   "span": "La Grande to Joseph",
+   "group": "Wallowa County",
+   "segments": [
+    {
+     "name": "La Grande to Elgin",
+     "via": "Imbler",
+     "pts": [
+      [
+       45.32,
+       -118.09
+      ],
+      [
+       45.46,
+       -117.96
+      ],
+      [
+       45.57,
+       -117.92
+      ]
+     ]
+    },
+    {
+     "name": "Elgin to Joseph",
+     "via": "Minam Grade, Wallowa, Lostine, Enterprise",
+     "pts": [
+      [
+       45.57,
+       -117.92
+      ],
+      [
+       45.62,
+       -117.72
+      ],
+      [
+       45.57,
+       -117.53
+      ],
+      [
+       45.49,
+       -117.43
+      ],
+      [
+       45.43,
+       -117.28
+      ],
+      [
+       45.35,
+       -117.23
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "slug": "or-204",
+   "route": "OR-204",
+   "name": "OR 204",
+   "span": "Elgin to Weston",
+   "group": "Wallowa County",
+   "segments": [
+    {
+     "name": "Elgin to Weston",
+     "via": "Tollgate",
+     "pts": [
+      [
+       45.57,
+       -117.92
+      ],
+      [
+       45.78,
+       -118.09
+      ],
+      [
+       45.81,
+       -118.42
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "OR",
+   "slug": "or-7",
+   "route": "OR-7",
+   "name": "OR 7",
+   "span": "Baker City to Austin Junction",
+   "segments": [
+    {
+     "name": "Baker City to Austin Junction",
+     "via": "Sumpter turnoff, Whitney",
+     "pts": [
+      [
+       44.78,
+       -117.83
+      ],
+      [
+       44.7,
+       -118.03
+      ],
+      [
+       44.66,
+       -118.3
+      ],
+      [
+       44.58,
+       -118.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "WA",
+   "slug": "i-90",
+   "route": "I-90",
+   "name": "I-90",
+   "span": "Seattle to the Idaho line",
+   "corridor": "/corridors/i-90/",
+   "passes": [
+    "/passes/snoqualmie/"
+   ],
+   "segments": [
+    {
+     "name": "Seattle to North Bend",
+     "via": "Issaquah",
+     "pts": [
+      [
+       47.59,
+       -122.32
+      ],
+      [
+       47.54,
+       -122.03
+      ],
+      [
+       47.49,
+       -121.78
+      ]
+     ]
+    },
+    {
+     "name": "Snoqualmie Pass",
+     "via": "North Bend to Cle Elum",
+     "pts": [
+      [
+       47.49,
+       -121.78
+      ],
+      [
+       47.42,
+       -121.41
+      ],
+      [
+       47.24,
+       -121.18
+      ],
+      [
+       47.19,
+       -120.94
+      ]
+     ]
+    },
+    {
+     "name": "Cle Elum to Vantage",
+     "via": "Ellensburg, Ryegrass Summit",
+     "pts": [
+      [
+       47.19,
+       -120.94
+      ],
+      [
+       46.98,
+       -120.55
+      ],
+      [
+       46.95,
+       -119.99
+      ]
+     ]
+    },
+    {
+     "name": "Vantage to Ritzville",
+     "via": "George, Moses Lake",
+     "pts": [
+      [
+       46.95,
+       -119.99
+      ],
+      [
+       47.08,
+       -119.86
+      ],
+      [
+       47.12,
+       -119.28
+      ],
+      [
+       47.13,
+       -118.38
+      ]
+     ]
+    },
+    {
+     "name": "Ritzville to the Idaho line",
+     "via": "Sprague, Spokane",
+     "pts": [
+      [
+       47.13,
+       -118.38
+      ],
+      [
+       47.3,
+       -117.98
+      ],
+      [
+       47.53,
+       -117.6
+      ],
+      [
+       47.66,
+       -117.42
+      ],
+      [
+       47.67,
+       -117.1
+      ],
+      [
+       47.69,
+       -117.04
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "WA",
+   "slug": "i-82",
+   "route": "I-82",
+   "name": "I-82",
+   "span": "Ellensburg to I-84 in Oregon",
+   "segments": [
+    {
+     "name": "Ellensburg to Yakima",
+     "via": "Manastash Ridge, Umtanum Ridge, Selah",
+     "pts": [
+      [
+       46.98,
+       -120.55
+      ],
+      [
+       46.85,
+       -120.45
+      ],
+      [
+       46.65,
+       -120.53
+      ],
+      [
+       46.6,
+       -120.51
+      ]
+     ]
+    },
+    {
+     "name": "Yakima to Prosser",
+     "via": "Union Gap, Zillah, Sunnyside",
+     "pts": [
+      [
+       46.6,
+       -120.51
+      ],
+      [
+       46.55,
+       -120.47
+      ],
+      [
+       46.4,
+       -120.26
+      ],
+      [
+       46.32,
+       -120.01
+      ],
+      [
+       46.25,
+       -119.9
+      ],
+      [
+       46.21,
+       -119.77
+      ]
+     ]
+    },
+    {
+     "name": "Prosser to the Tri-Cities",
+     "via": "Benton City",
+     "pts": [
+      [
+       46.21,
+       -119.77
+      ],
+      [
+       46.26,
+       -119.49
+      ],
+      [
+       46.21,
+       -119.2
+      ]
+     ]
+    },
+    {
+     "name": "Tri-Cities to I-84",
+     "via": "Plymouth, Umatilla Bridge",
+     "pts": [
+      [
+       46.21,
+       -119.2
+      ],
+      [
+       45.94,
+       -119.35
+      ],
+      [
+       45.92,
+       -119.34
+      ],
+      [
+       45.79,
+       -119.27
+      ]
+     ]
+    }
+   ],
+   "feeds": [
+    "WA",
+    "OR"
+   ]
+  },
+  {
+   "state": "WA",
+   "slug": "us-12",
+   "route": "US-12",
+   "name": "US 12",
+   "span": "Morton to Clarkston",
+   "passes": [
+    "/passes/white/"
+   ],
+   "segments": [
+    {
+     "name": "White Pass, west side",
+     "via": "Morton, Packwood",
+     "pts": [
+      [
+       46.56,
+       -122.28
+      ],
+      [
+       46.61,
+       -121.67
+      ],
+      [
+       46.64,
+       -121.38
+      ]
+     ]
+    },
+    {
+     "name": "White Pass, east side",
+     "via": "Rimrock, Naches",
+     "pts": [
+      [
+       46.64,
+       -121.38
+      ],
+      [
+       46.65,
+       -121.13
+      ],
+      [
+       46.73,
+       -120.7
+      ],
+      [
+       46.6,
+       -120.51
+      ]
+     ]
+    },
+    {
+     "name": "Tri-Cities to Walla Walla",
+     "via": "Wallula",
+     "pts": [
+      [
+       46.24,
+       -119.1
+      ],
+      [
+       46.08,
+       -118.9
+      ],
+      [
+       46.07,
+       -118.34
+      ]
+     ]
+    },
+    {
+     "name": "Walla Walla to Clarkston",
+     "via": "Waitsburg, Dayton, Pomeroy",
+     "pts": [
+      [
+       46.07,
+       -118.34
+      ],
+      [
+       46.27,
+       -118.15
+      ],
+      [
+       46.32,
+       -117.98
+      ],
+      [
+       46.47,
+       -117.6
+      ],
+      [
+       46.42,
+       -117.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "state": "WA",
+   "slug": "us-195",
+   "route": "US-195",
+   "name": "US 195",
+   "span": "Spokane to Lewiston",
+   "segments": [
+    {
+     "name": "Spokane to Rosalia",
+     "via": "Spangle",
+     "pts": [
+      [
+       47.63,
+       -117.43
+      ],
+      [
+       47.43,
+       -117.38
+      ],
+      [
+       47.24,
+       -117.37
+      ]
+     ]
+    },
+    {
+     "name": "Rosalia to Pullman",
+     "via": "Colfax",
+     "pts": [
+      [
+       47.24,
+       -117.37
+      ],
+      [
+       46.88,
+       -117.36
+      ],
+      [
+       46.73,
+       -117.18
+      ]
+     ]
+    },
+    {
+     "name": "Pullman to Lewiston",
+     "via": "Uniontown",
+     "pts": [
+      [
+       46.73,
+       -117.18
+      ],
+      [
+       46.54,
+       -117.09
+      ],
+      [
+       46.42,
+       -117.04
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

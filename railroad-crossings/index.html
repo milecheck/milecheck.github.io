@@ -9,15 +9,15 @@
   <title>Where are railroad crossings on highways? | MileCheck</title>
   <meta name="description" content="A map of 20,031 open, public, at-grade railroad crossings on state highways, from the FRA inventory. Tap one for the road, railroad, tracks and gates or lights.">
   <link rel="canonical" href="https://milecheckapp.com/railroad-crossings/">
-  <meta property="og:title" content="Where are the railroad crossings on this highway?">
-  <meta property="og:description" content="20,031 railroad crossings on state highways, from the FRA inventory. Road, railroad, tracks, gates and flashers.">
+  <meta property="og:title" content="Where are railroad crossings on highways? | MileCheck">
+  <meta property="og:description" content="A map of 20,031 open, public, at-grade railroad crossings on state highways, from the FRA inventory. Tap one for the road, railroad, tracks and gates or lights.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/railroad-crossings/">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Where are the railroad crossings on this highway?">
-  <meta name="twitter:description" content="20,031 railroad crossings on state highways, from the FRA inventory. Road, railroad, tracks, gates and flashers.">
+  <meta name="twitter:title" content="Where are railroad crossings on highways? | MileCheck">
+  <meta name="twitter:description" content="A map of 20,031 open, public, at-grade railroad crossings on state highways, from the FRA inventory. Tap one for the road, railroad, tracks and gates or lights.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <link rel="icon" type="image/png" href="../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,9 +71,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Where are the railroad crossings on this highway?","url":"https://milecheckapp.com/railroad-crossings/","description":"Map of open, public, at-grade railroad crossings on state highways, from the FRA Grade Crossing Inventory.","@id":"https://milecheckapp.com/railroad-crossings/#webpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
-<!-- mv:start --><script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.mediavine.com/tags/d74ff19f-a5bf-47fa-a630-0a438f90c11a.js"></script><!-- mv:end -->
   <!-- site-nav:assets -->
-  <link rel="stylesheet" href="/assets/site-nav.css?v=20261117-1">
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
 </head>
@@ -121,8 +120,7 @@
     <div class="st-grid" id="stGrid"></div>
   </div>
 
-  <div class="sp-guide journey-content"><!-- mvb:start --><div id="ad-management-config-settings" data-blocklist-adhesion-mobile="1" data-blocklist-universal-player-mobile="1" data-blocklist-universal-player-desktop="1"></div><!-- mvb:end -->
-    <h2>What the map shows</h2>
+  <div class="sp-guide">    <h2>What the map shows</h2>
     <p>The FRA keeps a record for every railroad crossing in the country, about 439,000 records counting closed ones. This map keeps the records marked open, public, at road level and on a state highway system: 20,054 records, of which 23 have no usable location and are left off, leaving 20,031. Private farm and plant crossings, bridges and underpasses, and closed crossings are left out. "On a state highway system" is FRA's flag, so a few crossings sit on a state-maintained road that is not a numbered route.</p>
     <p>Where a crossing is on the same highway FRA names and within 150 meters of MileCheck's mile marker line for that highway, the card shows an approximate mile, worked out between the two nearest mile markers. That is about 4,300 crossings. The rest show no mile, because we could not confirm the highway. The mile is our estimate, not part of the FRA record.</p>
     <p>Each record is filed by the railroad and the state. Locations come from those records and some are off by a few hundred feet. Track counts and gate equipment come from the last time the railroad updated the record, shown on each card. Train counts are railroad-reported and can be years old.</p>
@@ -257,6 +255,16 @@
           <li><a href="/how-do-i-tell-911-where-i-am-on-the-highway/">How to tell 911 where you are</a></li>
           <li><a href="/what-should-i-do-if-i-break-down-on-the-interstate/">What to do if you break down</a></li>
           <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
         </ul>
       </details>
     </div>
@@ -398,5 +406,6 @@ fetch('/data/rail-crossings/index.json').then(r=>r.json()).then(idx=>{
 }).catch(()=>{statusEl.textContent='Crossing data did not load. Refresh to try again.';});
 })();
 </script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +18,7 @@
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/passes/homestake/">
   <meta property="og:type" content="website">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="../../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,12 +142,14 @@
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
   <script src="/assets/map-kit.js?v=20261121b107" defer></script>
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
+<style data-seo-img>:where(img[width][height]){height:auto}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="../../index.html" class="brand" style="display:inline-flex;align-items:center;gap:9px;"><img src="../../assets/app-icon-60.png" alt="" style="width:28px;height:28px;border-radius:7px;flex-shrink:0;">MileCheck</a>
+      <a href="../../index.html" class="brand" style="display:inline-flex;align-items:center;gap:9px;"><img width="120" height="120" src="../../assets/app-icon-60.png" alt="" style="width:28px;height:28px;border-radius:7px;flex-shrink:0;">MileCheck</a>
       <button class="nav-toggle" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1419" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       <nav class="primary-nav">
         <a href="../../index.html">Home</a>
@@ -168,14 +172,12 @@
   <div class="co-hero">
 
     <div class="eyebrow">I-90 · Montana · Elevation 6,329 ft</div>
-    <h1>Homestake Pass road conditions right now</h1><!-- toplinks:start --><nav class="mc-toplinks" aria-label="Keep exploring" style="margin:10px 0 14px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;"><div style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00704A;margin:0 0 6px;">Keep exploring</div><div style="display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));"><a href="/cameras/montana/" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #D6E8DE;border-radius:10px;padding:9px 12px;text-decoration:none;min-height:44px;box-sizing:border-box;"><span style="display:block;line-height:1.3;"><span style="display:block;font-size:11px;font-weight:600;color:#5b6670;">Live cameras</span><span style="display:block;font-size:14px;font-weight:700;color:#0F1419;">MDT cameras and road conditions in Montana</span></span><span aria-hidden="true" style="color:#00704A;font-weight:700;font-size:18px;">&rarr;</span></a><a href="/corridors/i-90/" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #D6E8DE;border-radius:10px;padding:9px 12px;text-decoration:none;min-height:44px;box-sizing:border-box;"><span style="display:block;line-height:1.3;"><span style="display:block;font-size:11px;font-weight:600;color:#5b6670;">Interstate corridor</span><span style="display:block;font-size:14px;font-weight:700;color:#0F1419;">I-90 cameras and road conditions</span></span><span aria-hidden="true" style="color:#00704A;font-weight:700;font-size:18px;">&rarr;</span></a><a href="/road-conditions/montana/" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #D6E8DE;border-radius:10px;padding:9px 12px;text-decoration:none;min-height:44px;box-sizing:border-box;"><span style="display:block;line-height:1.3;"><span style="display:block;font-size:11px;font-weight:600;color:#5b6670;">Road conditions</span><span style="display:block;font-size:14px;font-weight:700;color:#0F1419;">Montana road conditions, snow and chains</span></span><span aria-hidden="true" style="color:#00704A;font-weight:700;font-size:18px;">&rarr;</span></a></div></nav><!-- toplinks:end -->
+    <h1>Homestake Pass road conditions right now</h1><!-- toplinks:start --><!-- toplinks:end -->
     <p class="sub">Live MDT road alerts and cameras on I-90 over Homestake Pass, just east of Butte.</p>
     
     <div class="co-stats">
-      <div class="co-stat"><div class="n live" id="statCams">—</div><div class="l">live cameras near the pass</div></div>
       <div class="co-stat"><div class="n" id="statAlerts">—</div><div class="l">active alerts nearby</div></div>
       <div class="co-stat"><div class="n">6,329 ft</div><div class="l">summit elevation</div></div>
-      <div class="co-stat"><div class="n">just east of</div><div class="l">Butte on I-90</div></div>
     </div>
   </div>
 
@@ -198,7 +200,7 @@
     <div class="co-list co-list-cams" id="lstCams"><h2>Cameras</h2><p class="hint">Every camera in the feed on this stretch. Tap one to load its latest frame.</p><div class="lst-tools"><button type="button" id="btnAllCams">Show every camera</button></div><ul><li class="empty">Loading.</li></ul></div>
   </section>
 
-  <!-- facts:start --><section class="mc-facts" id="facts" style="max-width:760px;margin:28px auto;padding:0 16px"><h2>Homestake Pass by the numbers</h2><p>Homestake Pass carries I-90 at 6,329 ft in Montana. The cameras and road reports on this page come from MDT, read live by MileCheck.</p><p>Steepest grades within 25 miles, measured by MileCheck from mileposts and elevation along the road:</p><ul><li><strong>I-90</strong>, milepost 230 to 233: 3 mi at 4.9% average, 6.4% at the steepest, 773 ft of climb.</li><li><strong>I-90</strong>, milepost 257 to 261: 4 mi at 4.5% average, 6.1% at the steepest, 952 ft of climb.</li><li><strong>I-90</strong>, milepost 236 to 241: 5 mi at 5% average, 6% at the steepest, 1,323 ft of climb.</li></ul><p>Nearest other passes: <a href="/passes/teton/">Teton Pass</a> (182 mi, WY-22, 8,431 ft), <a href="/passes/lookout/">Lookout Pass</a> (188 mi, I-90, 4,710 ft), <a href="/passes/togwotee/">Togwotee Pass</a> (189 mi, US-26, 9,658 ft).</p><p>Before you go: <a href="/chains-required-explained/">what "chains required" means</a>, <a href="/how-to-put-on-tire-chains/">how to put on tire chains</a>, <a href="/how-do-you-know-if-a-mountain-pass-is-open/">how to know if a pass is open</a>, and <a href="/runaway-truck-ramp/">how runaway truck ramps work</a>.</p></section><!-- facts:end -->
+  <!-- supportline:start --><div class="mc-supportline" style="max-width:760px;margin:18px auto;padding:12px 16px;border-top:1px solid #e6e8ec;border-bottom:1px solid #e6e8ec;font:15px/1.5 Inter,-apple-system,system-ui,sans-serif;color:#3b414c"><p style="margin:0">Did this save you a surprise at the summit? MileCheck stays free with no ads. Drivers chip in to cover our data and server costs. <a href="https://buy.stripe.com/aFabJ39gobe40DAe18aAw08" data-mc-support="pass" rel="noopener" style="color:#0f7a4f;font-weight:600">Support MileCheck &rarr;</a></p><p data-mc-goal hidden style="margin:6px 0 0;font-size:14px;color:#0f7a4f;font-weight:600"></p><p style="margin:6px 0 0">One email a month on pass closures and seasonal changes. <a href="/#subscribe" style="color:#0f7a4f;font-weight:600">Get The Monthly Road Report &rarr;</a></p></div><!-- supportline:end --><!-- facts:start --><section class="mc-facts" id="facts" style="max-width:760px;margin:28px auto;padding:0 16px"><h2>Homestake Pass by the numbers</h2><p>Homestake Pass carries I-90 at 6,329 ft in Montana. The cameras and road reports on this page come from MDT, read live by MileCheck.</p><p>Steepest grades within 25 miles, measured by MileCheck from mileposts and elevation along the road:</p><ul><li><strong>I-90</strong>, milepost 230 to 233: 3 mi at 4.9% average, 6.4% at the steepest, 773 ft of climb.</li><li><strong>I-90</strong>, milepost 257 to 261: 4 mi at 4.5% average, 6.1% at the steepest, 952 ft of climb.</li><li><strong>I-90</strong>, milepost 236 to 241: 5 mi at 5% average, 6% at the steepest, 1,323 ft of climb.</li></ul><p>Nearest other passes: <a href="/passes/teton/">Teton Pass</a> (182 mi, WY-22, 8,431 ft), <a href="/passes/lookout/">Lookout Pass</a> (188 mi, I-90, 4,710 ft), <a href="/passes/togwotee/">Togwotee Pass</a> (189 mi, US-26, 9,658 ft).</p><p>Before you go: <a href="/chains-required-explained/">what "chains required" means</a>, <a href="/how-to-put-on-tire-chains/">how to put on tire chains</a>, <a href="/how-do-you-know-if-a-mountain-pass-is-open/">how to know if a pass is open</a>, and <a href="/runaway-truck-ramp/">how runaway truck ramps work</a>.</p></section><!-- facts:end -->
 <section class="co-guide">
     <h2>About Homestake Pass</h2>
     
@@ -225,31 +227,7 @@
 
   <p class="co-related">More passes &amp; routes: <a href="../snoqualmie/">Snoqualmie Pass</a> · <a href="../lookout/">Lookout Pass</a> · <a href="../fourth-of-july/">Fourth of July Pass</a> · <a href="../">all mountain passes</a> · <a href="../../cameras/">all highway cameras</a> · <a href="../../closures/">road closures</a> · <a href="../../maps/">all maps</a></p>
 
-  <!-- qlinks:start -->
-<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/why-is-the-highway-closed/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why is the highway closed?</a> &middot; <a href="/are-there-high-wind-warnings-for-trucks-on-my-route/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Are there high wind warnings for trucks on my route?</a> &middot; <a href="/what-should-i-do-if-i-break-down-on-the-interstate/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What should I do if I break down on the interstate?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a></p>
-<!-- qlinks:end -->
-<!-- related:start -->
-  <section class="mc-related" aria-label="Nearby on MileCheck">
-    <style>
-      .mc-related{max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
-      .mc-related h2{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#00A86B;margin:0 0 10px;}
-      .mc-related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-      .mc-related a{display:block;background:#fff;border:1px solid #E4EAE6;border-radius:10px;padding:11px 13px;font-size:14px;font-weight:600;line-height:1.35;color:#0F1419;text-decoration:none;overflow-wrap:anywhere;}
-      .mc-related a:hover{border-color:#00A86B;color:#00A86B;}
-      @media (max-width:520px){.mc-related ul{grid-template-columns:1fr;}}
-    </style>
-    <h2>Nearby on MileCheck</h2>
-    <ul>
-      <li><a href="/cameras/montana/">MDT cameras and road conditions in Montana</a></li>
-      <li><a href="/corridors/i-90/">I-90 cameras and road conditions</a></li>
-      <li><a href="/road-conditions/montana/">Montana road conditions, snow and chains</a></li>
-      <li><a href="/passes/snoqualmie/">What is the weather at Snoqualmie Pass?</a></li>
-      <li><a href="/passes/lookout/">Lookout Pass road conditions and cameras</a></li>
-      <li><a href="/blog/mile-markers-montana.html">Highway Mile Markers in Montana</a></li>
-    </ul>
-  </section>
-<!-- related:end -->
-  <!-- gear-card -->
+    <!-- gear-card -->
 <section class="mc-gear" aria-label="Gear guides" style="max-width:760px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box">
   <div style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.5">
     <div style="font-weight:700;font-size:16px;margin-bottom:6px">Gear for this drive</div>
@@ -272,11 +250,37 @@
 <!-- api-link:start -->
 <aside class="mc-api-link" style="max-width:760px;margin:28px auto;padding:16px 20px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420"><h2 style="font-size:17px;margin:0 0 6px">Use this data in your own software</h2><p style="margin:0">The alerts here come from state DOT feeds. MileCheck’s API returns them for all 50 states in one format, with the highway and a mile marker where the state provides one. <a href="/api/" style="color:#0f7a4f;font-weight:700">See the API</a> &middot; <a href="/one-api-for-every-states-511-road-alerts/" style="color:#0f7a4f;font-weight:700">Is there one API for every state&rsquo;s 511 road alerts?</a> &middot; <a href="/data-sources/" style="color:#0f7a4f;font-weight:700">Where the data comes from</a></p></aside>
 <!-- api-link:end -->
+    <!-- qlinks:start -->
+<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/why-is-the-highway-closed/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why is the highway closed?</a> &middot; <a href="/are-there-high-wind-warnings-for-trucks-on-my-route/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Are there high wind warnings for trucks on my route?</a> &middot; <a href="/what-should-i-do-if-i-break-down-on-the-interstate/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What should I do if I break down on the interstate?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a></p>
+<!-- qlinks:end -->
+<!-- related:start -->
+  <section class="mc-related" aria-label="Keep exploring">
+    <style>
+      .mc-related{max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+      .mc-related h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#00704A;margin:0 0 10px;}
+      .mc-related ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+      .mc-related a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:52px;box-sizing:border-box;background:#fff;border:1px solid #D6E8DE;border-radius:10px;padding:9px 38px 9px 13px;font-size:14px;font-weight:700;line-height:1.3;color:#0F1419;text-decoration:none;overflow-wrap:anywhere;}
+      .mc-related a[data-k]::before{content:attr(data-k);display:block;font-size:11px;font-weight:600;color:#5b6670;margin:0 0 1px;}
+      .mc-related a::after{content:"\2192";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#00704A;font-size:18px;font-weight:700;}
+      .mc-related a:hover{border-color:#00A86B;color:#00704A;}
+      @media (max-width:520px){.mc-related ul{grid-template-columns:1fr;}}
+    </style>
+    <h2>Keep exploring</h2>
+    <ul>
+      <li><a href="/passes/teton/" data-k="Mountain pass">Teton Pass road conditions and cameras</a></li>
+      <li><a href="/passes/lookout/" data-k="Mountain pass">Lookout Pass road conditions and cameras</a></li>
+      <li><a href="/corridors/i-90/" data-k="Interstate corridor">I-90 cameras and road conditions</a></li>
+      <li><a href="/road-conditions/montana/" data-k="Road conditions">Montana road conditions, snow and chains</a></li>
+      <li><a href="/cameras/montana/" data-k="Live cameras">Montana Traffic Cameras on a Live MDT Map</a></li>
+      <li><a href="/chain-laws/montana/" data-k="Chain law">Do I need chains in Montana? Chain law and fines</a></li>
+    </ul>
+  </section>
+<!-- related:end -->
 <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img src="../../assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="../../assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
           <p class="footer-tagline">Mile markers in all 50 US states.</p>
         </div>
         <div class="footer-col">
@@ -410,7 +414,7 @@ function plowIcon(b){return L.divIcon({className:'',html:'<div class="plow-icon"
 function plowCard(t){return '<div class="cc-title">'+esc(t.name)+'</div><div class="cc-meta">'+(t.status?esc(t.status)+' · ':'')+(t.age!=null?'seen '+Math.round(t.age)+' min ago':'no timestamp')+'</div>';}
 function renderPlows(){setList('lstPlows',PLOWLIST.map(t=>'<li>'+esc(t.name)+'<span class="m">'+(t.status?esc(t.status)+' · ':'')+(t.age!=null?'seen '+Math.round(t.age)+' min ago':'no timestamp')+'</span></li>'),'No plows within the map radius right now.');}
 function feedCount(label,n){return failedFeeds.has(label)?'?':n;}
-function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();fireLayer.clearLayers();plowLayer.clearLayers();selectedMarker=null;camMarkers=[];if(PLOWS&&showPlow)PLOWLIST.forEach(t=>L.marker([t.lat,t.lon],{icon:plowIcon(t.bearing)}).on('click',()=>showCard(plowCard(t),false)).addTo(plowLayer));if(showCam)CAMS.forEach((c,i)=>{const m=L.circleMarker([c.lat,c.lon],{radius:RS(c.src?7:6),color:'#fff',weight:1.5,fillColor:c.src?'#7C3AED':'#0f7a4f',fillOpacity:.95}).on('click',()=>{showCard(camCard(c,i),false,i);selectCamMarker(m);}).addTo(camLayer);camMarkers[i]=m;});if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);if(a.end)spanLine(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});if(PASS.area&&showFire)FIRES.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:RS(f.rx?6:9),color:'#fff',weight:1.5,fillColor:f.rx?'#9CA3AF':'#EA580C',fillOpacity:.95}).on('click',()=>showCard(fireCard(f),false)).addTo(fireLayer));const bits=[];if(showCam)bits.push('📷 '+plu(feedCount('cameras',CAMS.length),'camera'));if(showAlr)bits.push('⚠ '+plu(feedCount('alerts',alertCount()),'alert'));if(PASS.area&&showFire)bits.push('🔥 '+plu(feedCount('fires',FIRES.length),'fire'));if(PLOWS&&showPlow)bits.push('🚜 '+plu(PLOWLIST.length,'plow'));document.getElementById('statCams').textContent=feedCount('cameras',CAMS.length);document.getElementById('statAlerts').textContent=feedCount('alerts',alertCount());document.getElementById('coStatus').textContent=(bits.length?bits.join(' · ')+' near the pass':'Toggle a layer to view pass data')+(failedFeeds.size?' · Unavailable or incomplete: '+[...failedFeeds].join(', '):'');}
+function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();fireLayer.clearLayers();plowLayer.clearLayers();selectedMarker=null;camMarkers=[];if(PLOWS&&showPlow)PLOWLIST.forEach(t=>L.marker([t.lat,t.lon],{icon:plowIcon(t.bearing)}).on('click',()=>showCard(plowCard(t),false)).addTo(plowLayer));if(showCam)CAMS.forEach((c,i)=>{const m=L.circleMarker([c.lat,c.lon],{radius:RS(c.src?7:6),color:'#fff',weight:1.5,fillColor:c.src?'#7C3AED':'#0f7a4f',fillOpacity:.95}).on('click',()=>{showCard(camCard(c,i),false,i);selectCamMarker(m);}).addTo(camLayer);camMarkers[i]=m;});if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);if(a.end)spanLine(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});if(PASS.area&&showFire)FIRES.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:RS(f.rx?6:9),color:'#fff',weight:1.5,fillColor:f.rx?'#9CA3AF':'#EA580C',fillOpacity:.95}).on('click',()=>showCard(fireCard(f),false)).addTo(fireLayer));const bits=[];if(showCam)bits.push('📷 '+plu(feedCount('cameras',CAMS.length),'camera'));if(showAlr)bits.push('⚠ '+plu(feedCount('alerts',alertCount()),'alert'));if(PASS.area&&showFire)bits.push('🔥 '+plu(feedCount('fires',FIRES.length),'fire'));if(PLOWS&&showPlow)bits.push('🚜 '+plu(PLOWLIST.length,'plow'));(document.getElementById('statCams')||{}).textContent=feedCount('cameras',CAMS.length);document.getElementById('statAlerts').textContent=feedCount('alerts',alertCount());document.getElementById('coStatus').textContent=(bits.length?bits.join(' · ')+' near the pass':'Toggle a layer to view pass data')+(failedFeeds.size?' · Unavailable or incomplete: '+[...failedFeeds].join(', '):'');}
 const TAGS={CL:['cl','Closed'],AC:['ac','Crash'],RW:['rw','Work'],WE:['we','Weather'],HZ:['hz','Hazard'],IN:['ac','Incident'],OT:['ot','Alert']};
 function tag(k,label){return '<span class="tag '+k+'">'+label+'</span>';}
 function whenTxt(ms){return new Date(ms).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
@@ -457,10 +461,11 @@ function liveNow(a){var n=Date.now();return !(a.t0>n)&&!(a.t1<n);}
 // count as no closure. No stated extent is unspecified, not full. ChatGPT review 3, 2026-10-08.
 function closureKind(t){var r={none:0,unspecified:1,partial:2,full:3},k='none';String(t||'').toLowerCase().split(/[.;]+/).forEach(function(c){if(!/clos/.test(c)||/\b(no|not)\s+(a\s+)?(full\s+)?(closure|closed)|\breopen/.test(c))return;var feat=/(on-?ramp|off-?ramp|\bramps?\b|connector|rest area|shoulder)/.test(c)||/\bexit\b/.test(c.replace(/\b(near|at|past|before|after|by|from|to|between)\s+exit\b/g,''));var full=/(all lanes (are )?closed|roadway is closed|full closure|closed in both directions|\b(highway|hwy|road|roadway|route|pass|interstate|(i|us|sr|ca|or|wa|id|mt|ut|co|nv|az)-?\s?\d+[a-z]?)\s+(is\s+|are\s+)?closed\b)/.test(c);var x=feat?'partial':full?'full':/\blanes?\b/.test(c)?'partial':'unspecified';if(r[x]>r[k])k=x;});return k;}
 function isFullClosure(a){if(!liveNow(a))return false;return a.type==='CL'&&closureKind(a.title+' '+(a.desc||''))==='full';}
-Promise.all([loadCams(),loadAlerts(),PASS.area&&PASS.conds?loadConds():Promise.resolve([]),PASS.area?loadFires():Promise.resolve([]),PLOWS?loadPlows():Promise.resolve([])]).then(([c,a,w,f,pl])=>{CAMS=c.slice().sort(function(x,y){return (/airport/i.test(x.route||'')?1:0)-(/airport/i.test(y.route||'')?1:0);});ALERTS=a;CONDS=w;FIRES=f;PLOWLIST=pl;const kp=document.getElementById('keyPark');if(kp&&CAMS.some(x=>x.src))kp.hidden=false;document.getElementById('statCams').textContent=CAMS.length;document.getElementById('statAlerts').textContent=alertCount();draw();renderLists();if(PLOWS)renderPlows();const fc=ALERTS.filter(isFullClosure);if(fc.length){const fl=fc[0];const bn=document.getElementById('critBanner');bn.innerHTML=PASS.area?('⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' within  miles: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'. Details in the closures list below.'):('⚠ CRITICAL: the Homestake Pass area has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' on I-90'+(fl.mp>0?' near MP '+Math.round(fl.mp):'')+'. Tap a red marker for details.');bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
+Promise.all([loadCams(),loadAlerts(),PASS.area&&PASS.conds?loadConds():Promise.resolve([]),PASS.area?loadFires():Promise.resolve([]),PLOWS?loadPlows():Promise.resolve([])]).then(([c,a,w,f,pl])=>{CAMS=c.slice().sort(function(x,y){return (/airport/i.test(x.route||'')?1:0)-(/airport/i.test(y.route||'')?1:0);});ALERTS=a;CONDS=w;FIRES=f;PLOWLIST=pl;const kp=document.getElementById('keyPark');if(kp&&CAMS.some(x=>x.src))kp.hidden=false;(document.getElementById('statCams')||{}).textContent=CAMS.length;document.getElementById('statAlerts').textContent=alertCount();draw();renderLists();if(PLOWS)renderPlows();const fc=ALERTS.filter(isFullClosure);if(fc.length){const fl=fc[0];const bn=document.getElementById('critBanner');bn.innerHTML=PASS.area?('⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' within  miles: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'. Details in the closures list below.'):('⚠ CRITICAL: the Homestake Pass area has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' on I-90'+(fl.mp>0?' near MP '+Math.round(fl.mp):'')+'. Tap a red marker for details.');bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
 if(SNOW){loadSnow().catch(()=>{document.getElementById('snAsOf').textContent='The station did not answer. Try again in a few minutes.';});loadForecast().catch(()=>{});loadAvy().catch(()=>{});}
 </script>
 
 
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

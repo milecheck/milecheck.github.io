@@ -159,7 +159,6 @@
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
-<!-- mv:start --><script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.mediavine.com/tags/d74ff19f-a5bf-47fa-a630-0a438f90c11a.js"></script><!-- mv:end -->
 </head>
 <body>
 
@@ -180,8 +179,7 @@
         <a href="/get/" class="nav-cta">Get the app</a>
       </nav>
     </div>
-  </header><!-- mvb:start --><div id="ad-management-config-settings" data-blocklist-adhesion-mobile="1" data-blocklist-universal-player-mobile="1" data-blocklist-universal-player-desktop="1"></div><!-- mvb:end -->
-
+  </header>
   <div class="crit-banner" id="critBanner" style="display:none"></div>
 
   <div class="co-hero">
@@ -252,7 +250,22 @@
 
   <p class="co-related"><a href="../../passes/stevens/">Stevens Pass</a> · <a href="../../passes/">mountain passes</a> · <a href="../../cameras/washington/">Washington cameras</a> · <a href="../../closures/">road closures</a> · <a href="../../fire/">wildfire map</a> · <a href="https://enchantmentstraverse.app/">Enchantments Traverse Planner</a></p>
 
-  <footer class="site-footer">
+  <!-- gear-card -->
+<section class="mc-gear" aria-label="Gear guides" style="max-width:760px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box">
+  <div style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.5">
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px">Gear for the trailhead</div>
+    <p style="margin:0 0 6px">Our pick for a headlamp: <a href="https://www.amazon.com/s?k=Black+Diamond+Spot+400+headlamp&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Black Diamond Spot 400 headlamp on Amazon</a></p>
+    <p style="margin:0 0 6px">Our pick for traction on icy parking lots: <a href="https://www.amazon.com/s?k=Yaktrax+Pro+traction+cleats&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Yaktrax Pro traction cleats on Amazon</a></p>
+    <div style="font-size:14px;font-weight:700;margin:10px 0 4px">More picks, compared</div>
+    <ul style="margin:0 0 8px;padding-left:20px;list-style:disc">
+      <li style="margin:2px 0"><a href="/best-winter-car-emergency-kits/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best winter car emergency kits</a></li>
+    </ul>
+    <div style="font-size:14px;opacity:.75">Product links go to Amazon. MileCheck earns a commission if you buy through them. The price is the same for you.</div>
+  </div>
+</section>
+<!-- /gear-card -->
+
+<footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
@@ -440,6 +453,7 @@ function isFullClosure(a){if(!liveNow(a))return false;return a.type==='CL'&&clos
 Promise.all([loadCams(),loadAlerts(),PASS.area?loadConds():Promise.resolve([]),PASS.area?loadFires():Promise.resolve([]),PLOWS?loadPlows():Promise.resolve([])]).then(([c,a,w,f,pl])=>{CAMS=c.slice().sort(function(x,y){return (/airport/i.test(x.route||'')?1:0)-(/airport/i.test(y.route||'')?1:0);});ALERTS=a;CONDS=w;FIRES=f;PLOWLIST=pl;const kp=document.getElementById('keyPark');if(kp&&CAMS.some(x=>x.src))kp.hidden=false;document.getElementById('statCams').textContent=CAMS.length;document.getElementById('statAlerts').textContent=alertCount();draw();renderLists();if(PLOWS)renderPlows();const fc=ALERTS.filter(isFullClosure);if(fc.length){const fl=fc[0];const bn=document.getElementById('critBanner');bn.innerHTML=PASS.area?('⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' within 14 miles: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'. Details in the closures list below.'):('⚠ CRITICAL: the The Enchantments area has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' on the roads to the Enchantments'+(fl.mp>0?' near MP '+Math.round(fl.mp):'')+'. Tap a red marker for details.');bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
 if(SNOW){loadSnow().catch(()=>{document.getElementById('snAsOf').textContent='The station did not answer. Try again in a few minutes.';});loadForecast().catch(()=>{});loadAvy().catch(()=>{});}
 </script>
+
 
 </body>
 </html>

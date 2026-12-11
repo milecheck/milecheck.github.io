@@ -8,7 +8,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Do I need chains in New York? Law and reports | MileCheck</title>
   <meta name="description" content="New York has no statewide chain law. The rules and fines with links to the official source, and the chain reports 511NY is posting right now.">
-  <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://milecheckapp.com/chain-laws/new-york/">
   <meta property="og:title" content="Do I need chains in New York? Law and reports | MileCheck">
   <meta property="og:description" content="New York has no statewide chain law. The rules and fines with links to the official source, and the chain reports 511NY is posting right now.">
@@ -81,7 +80,7 @@
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
-  <link rel="stylesheet" href="/assets/site-nav.css?v=20261117-1">
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
 </head>
@@ -181,8 +180,9 @@
     <div class="mc-signup-inner">
       <p class="mc-eyebrow">The Monthly Highway Report</p>
       <h2>Get MileCheck's monthly Highway Report</h2>
-      <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-october-2026.html">See the October report</a>. No spam.</p>
+      <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-november-2026.html">See the November report</a>. No spam.</p>
       <div class="ml-embedded" data-form="LjADY8"></div>
+      <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>
     </div>
   </section>
 <!-- signup:end -->
@@ -329,6 +329,16 @@
           <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
         </ul>
       </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </details>
     </div>
   </div>
   <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
@@ -395,7 +405,7 @@ function get(path,key){return fetch(WORKER+path+'?state='+ST,{cache:'no-store'})
 function load(){
   Promise.all([get('/incidents','incident-reports'),get('/conditions','road-weather-reports').catch(function(){return [];})]).then(function(res){
     var cond=res[1].map(function(r){return Object.assign({},r,{headline:((r['location-name']||'')+': '+(r['road-surface-condition']||'')).trim(),location:r.location||{'route-id':r['route-id']}});});
-    var list=res[0].concat(cond).filter(isChain).map(function(r){var loc=r.location||{},sl=loc['start-location']||{};return {route:(loc['route-id']||'').trim(),mp:sl['start-mile-marker']?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Chain rule posted')};});
+    var list=res[0].concat(cond).filter(isChain).map(function(r){var loc=r.location||{},sl=loc['start-location']||{};return {route:(loc['route-id']||'').trim(),mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Chain rule posted')};});
     if(list.length){status.className='sc-status on';status.innerHTML=list.length+(list.length===1?' chain or traction report':' chain or traction reports')+' in the '+esc(DOT)+' feed right now.<small>The DOT posting and the sign on the road are the record.</small>';}
     else{status.className='sc-status';status.innerHTML='No chain or traction report in the '+esc(DOT)+' feed right now.<small>This is what the feed holds. Some rules are posted only on signs or on the DOT site.</small>';}
     rows.innerHTML=list.slice(0,40).map(function(a){return '<div class="sc-row"><div class="rt">'+esc(a.route||'Report')+(a.mp?' · MP '+esc(a.mp):'')+'</div><div class="sub">'+esc(a.head)+'</div></div>';}).join('');
@@ -405,5 +415,6 @@ function load(){
 load();setInterval(load,300000);
 })();</script>
   <script src="/assets/state-pick.js" defer></script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>
