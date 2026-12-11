@@ -72,7 +72,8 @@ const CORR = JSON.parse(fs.readFileSync(DATA, 'utf8'));
 const tpl = fs.readFileSync(path.join(SITE, 'blog', 'thanksgiving-2026.html'), 'utf8');
 const pick = (re, what) => { const m = tpl.match(re); if (!m) throw new Error(`template part missing: ${what}`); return m[0]; };
 const ga = pick(/<!-- ga4 -->.*\n/, 'ga4');
-const mv = pick(/<!-- mv:start -->[\s\S]*?<!-- mv:end -->/, 'mediavine');
+// Ads are off (Leah 12/11), so the template may have no Mediavine block; carry it only if present.
+const mv = (tpl.match(/<!-- mv:start -->[\s\S]*?<!-- mv:end -->/) || [''])[0];
 const navAssets = pick(/<!-- site-nav:assets -->[\s\S]*?<!-- \/site-nav:assets -->/, 'nav assets');
 const newTab = pick(/<script src="\/assets\/new-tab\.js[^"]*" defer><\/script><!-- new-tab -->/, 'new-tab');
 const header = pick(/<!-- site-nav:header -->[\s\S]*?<!-- \/site-nav:header -->/, 'header').replace(' aria-current="page"', '');
