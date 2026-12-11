@@ -56,7 +56,9 @@ or behave there, once, and every map gets it. Do not patch map pages one by one.
 ## Ad review cleanup (added 2026-11-24)
 **2026-12-11: ads are off.** Google refused the Ad Manager account for good, Mediavine will not run and
 AdSense is off the table, so data/ad-pages.json has `enabled: false`, /ads.txt and the ad check are gone,
-and no page loads an ad script. The noindex list below was made for the ad review and is still in place.
+and no page loads an ad script. The Nov 24 sections below (cameras, ski, road-conditions, thanksgiving,
+move-over-laws, rest-areas) are back in search. The Nov 27 low-click template sections in data/noindex-pages.json
+are still noindex.
 
 Google Ad Manager (the Mediavine account) and AdSense denied the site three times with no reason given.
 Google's publisher policies bar ads on screens used for alerts or navigation, pages built from other

@@ -4,7 +4,19 @@
   var ENABLED = true;
   if (!ENABLED) return;
   var ASK = 'https://api.milecheckapp.com/assistant';
-  var D = document, W = window, DAY = 864e5, WAIT = 15, IMG = '/assets/roy-support.webp';
+  // Support goal (Leah 12/10: $1,500 by 12/31/26). Count of drivers first, dollars once enough have chipped in.
+  // showCountAt and dollarsAt are OPEN QUESTIONS for Leah (see PR). Until the progress Worker is live, only the goal shows.
+  var GOAL = {
+    amount: 1500,
+    end: '2026-12-31T23:59:59-08:00',
+    endLabel: 'Dec 31',
+    showCountAt: 5,   // Leah 12/11: 5 is fine
+    dollarsAt: Infinity, // Leah 12/11: no dollar bar yet
+    url: 'https://api.milecheckapp.com/support/progress'
+  };
+  var D = document, W = window, DAY = 864e5, WAIT = 15, NOW = Date.now();
+  var GOAL_ON = NOW < Date.parse(GOAL.end);
+  var IMG = GOAL_ON ? '/assets/roy-santa.webp' : '/assets/roy-support.webp';
   var storageOk = true;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
@@ -33,6 +45,32 @@
 
   function ready(f) { if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', f); else f(); }
   function el(h) { var d = D.createElement('div'); d.innerHTML = h; return d.firstChild; }
+  function money(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function daysLeft() { var d = Math.ceil((Date.parse(GOAL.end) - Date.now()) / DAY); return d <= 1 ? 'Last day' : d + ' days left'; }
+  function drivers(n) { return n === 1 ? '1 driver has chipped in' : n + ' drivers have chipped in'; }
+  // Progress from the Worker, cached for the visit. Calls back with null when it isn't there yet.
+  function progress(cb) {
+    var c = ss('mc_goal_progress');
+    if (c) { try { var j = JSON.parse(c); if (Date.now() - j.t < 10 * 60e3) return cb(j.p); } catch (e) {} }
+    if (!W.fetch) return cb(null);
+    fetch(GOAL.url, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+      p = p && typeof p.supporters === 'number' ? { n: p.supporters, c: +p.amount_cents || 0 } : null;
+      if (p) ss('mc_goal_progress', JSON.stringify({ t: Date.now(), p: p }));
+      cb(p);
+    }).catch(function () { cb(null); });
+  }
+  function stage(p) { return !p || p.n < GOAL.showCountAt ? 'early' : p.n < GOAL.dollarsAt ? 'count' : 'dollars'; }
+  // Inline goal lines on pass, closure, drawbridge and map pages: <p data-mc-goal hidden></p>
+  function fillInline() {
+    var slots = D.querySelectorAll('[data-mc-goal]');
+    if (!slots.length || !GOAL_ON) return;
+    progress(function (p) {
+      var st = stage(p), t = 'Goal: ' + money(GOAL.amount) + ' by ' + GOAL.endLabel + ' \u00b7 ' + daysLeft();
+      if (st === 'count') t = 'Goal: ' + money(GOAL.amount) + ' by ' + GOAL.endLabel + ' \u00b7 ' + drivers(p.n) + ' so far';
+      if (st === 'dollars') t = money(p.c / 100) + ' of ' + money(GOAL.amount) + ' by ' + GOAL.endLabel + ' \u00b7 ' + drivers(p.n);
+      for (var i = 0; i < slots.length; i++) { slots[i].textContent = t; slots[i].hidden = false; }
+    });
+  }
 
   var CSS = '.mcs-card{position:fixed;z-index:99990;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#fff;color:#15171c;border:2px solid #0f7a4f;outline:4px solid rgba(15,122,79,.15);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.3);padding:12px 12px 10px 10px;display:flex;gap:10px;font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-sizing:border-box}' +
     '.mcs-card *{box-sizing:border-box}.mcs-card img{width:56px;height:84px;object-fit:contain;flex:none;align-self:flex-start}.mcs-b{flex:1;min-width:0}' +
@@ -50,6 +88,7 @@
     '.mcs-fab{position:fixed;z-index:99980;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid #0f7a4f;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0;overflow:hidden;cursor:pointer}.mcs-fab img{width:100%;height:100%;object-fit:cover;object-position:top}.mcs-fab.map{bottom:calc(96px + env(safe-area-inset-bottom,0px))}' +
     '.mcs-fab.mcs-away{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}@media(prefers-reduced-motion:no-preference){.mcs-fab{transition:transform .2s ease-out,opacity .2s ease-out}}' +
     '.mcs-lab{position:fixed;z-index:99981;right:80px;background:#0f7a4f;color:#fff;font:700 12px system-ui,sans-serif;padding:5px 9px;border-radius:6px;white-space:nowrap;pointer-events:none}' +
+    '.mcs-g{margin:0 0 8px;padding:8px 10px;background:#f1f7f4;border:1px solid #cfe5d9;border-radius:10px;font-size:13px}.mcs-gt{display:flex;justify-content:space-between;gap:8px}.mcs-gt b{color:#15171c}.mcs-gt span{color:#5d6370;white-space:nowrap}.mcs-gb{height:8px;margin:7px 0 2px;background:#dfe6e2;border-radius:4px;overflow:hidden}.mcs-gb i{display:block;height:100%;background:#0f7a4f;border-radius:4px}.mcs-gc{margin:4px 0 0;color:#0f7a4f;font-weight:600}' +
     '.mcs-th{position:fixed;z-index:99995;top:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#e8f5ee;border:1px solid #0f7a4f;border-radius:10px;padding:8px 40px 8px 10px;display:flex;gap:10px;align-items:center;font:600 15px system-ui,sans-serif;color:#15171c;transition:opacity .6s}.mcs-th img{width:32px;height:48px;object-fit:contain}.mcs-th button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}' +
     '@media(min-width:600px){.mcs-card{left:auto;right:84px;width:400px;bottom:20px}.mcs-lab{right:80px}}' +
     '@media(min-width:600px) and (prefers-reduced-motion:no-preference){.mcs-card{animation:mcsup .35s ease-out}@keyframes mcsup{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}}';
@@ -66,7 +105,7 @@
   }
 
   var DRIVE = /^\/(passes|closures|road-closures-today|road-conditions|corridors|cameras)\//.test(location.pathname);
-  var SUB = DRIVE ? 'If this page helped your drive, say thanks by contributing to MileCheck.' : 'Roy cares about getting this right for you. If it helped, a small tip tells him it\u2019s worth the late nights.';
+  var SUB = DRIVE ? 'MileCheck stays free with no ads. If this page helped your drive, chip in to keep the live data coming.' : 'MileCheck stays free with no ads. If it helped, chip in to keep the live data coming.';
   var FINDER = false;
   function init() {
     style();
@@ -119,7 +158,7 @@
     function openCard(corner) {
       if (card) return;
       fromCorner = !!corner; removeFab();
-      var head = (FINDER ? 'You found your mile marker.' : 'Help keep MileCheck free of banner ads');
+      var head = (FINDER ? 'You found your mile marker.' : 'Help cover our data and server costs');
       var amts = [[1, '$1'], [3, '$3'], [5, '$5'], [10, '$10']].map(function (a) {
         return '<a href="' + LINKS[a[0]] + '" data-amt="' + a[0] + '"' + (a[0] === 3 ? ' class="hot"' : '') + '>' + a[1] + '</a>';
       }).join('');
@@ -130,9 +169,15 @@
       var ask = '<div class="mcs-ask" hidden><p class="mcs-d">Ask Roy is in beta. Answers come from live DOT feeds and can be wrong or out of date. Check the linked page and posted signs before you drive.</p>' +
         '<button type="button" class="mcs-back">&larr; Back</button><form><textarea rows="3" maxlength="300" placeholder="Is there ice on Snoqualmie Pass?" aria-label="Your question"></textarea><button class="mcs-go" type="submit">Ask</button></form>' +
         '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day. Ask a follow-up any time.</p></div>';
-      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><div class="mcs-menu"><p class="mcs-h">' + head + '</p><p class="mcs-s">' + (FINDER ? 'MileCheck is the only site that finds your mile marker from your live location, anywhere in the US. Keep it free for everyone with a tip, or get the app for $19.99 a year.' : SUB) + '</p><div class="mcs-a">' + amts + '</div>' + rows + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div>' + ask + '</div></div>');
+      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><div class="mcs-menu"><p class="mcs-h">' + head + '</p><p class="mcs-s">' + (FINDER ? 'MileCheck is the only site that finds your mile marker from your live location, anywhere in the US. Chip in to keep it free for everyone, or get the app for $19.99 a year.' : SUB) + '</p>' + (GOAL_ON ? '<div class="mcs-g"><div class="mcs-gt"><b>Goal: ' + money(GOAL.amount) + ' by ' + GOAL.endLabel + '</b><span>' + daysLeft() + '</span></div><div class="mcs-gp"></div></div>' : '') + '<div class="mcs-a">' + amts + '</div>' + rows + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div>' + ask + '</div></div>');
       D.body.appendChild(card);
-      track('support_view', { variant: variant });
+      var gp = card.querySelector('.mcs-gp');
+      if (gp) progress(function (p) {
+        var st = stage(p);
+        if (st === 'count') gp.innerHTML = '<p class="mcs-gc">' + drivers(p.n) + ' so far</p>';
+        if (st === 'dollars') gp.innerHTML = '<div class="mcs-gb"><i style="width:' + Math.min(100, Math.round(p.c / GOAL.amount)) + '%"></i></div><p class="mcs-gc">' + money(p.c / 100) + ' of ' + money(GOAL.amount) + ' \u00b7 ' + drivers(p.n) + '</p>';
+      });
+      track('support_view', { variant: variant, goal: GOAL_ON ? 1 : 0 });
       wireAsk(card);
       card.querySelector('.mcs-x').addEventListener('click', close);
       card.querySelector('.mcs-no').addEventListener('click', close);
@@ -209,6 +254,7 @@
     }, 1000);
   }
   if (showThanks) ready(banner);
+  ready(fillInline);
   if (age('mc_support_paid') < 90 * DAY) return;
   ready(init);
 })();
