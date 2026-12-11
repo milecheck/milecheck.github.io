@@ -6,7 +6,7 @@ published: false
 
 For Leah's desktop Claude. This file carries everything about the website that is only in the Duet chat. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-PR states below were checked on GitHub on Dec 11, 2026 at about 3:00 PM Pacific (first written Dec 4). "Conflicts" means GitHub says the PR can't merge into its main branch as it stands.
+PR states below were checked on GitHub on Dec 11, 2026 at about 3:15 PM Pacific, after Duet brought #10, #12, #13, #15, #16, #17, #18 and #21 up to date with main (first written Dec 4). "Conflicts" means GitHub says the PR can't merge into its main branch as it stands.
 
 None of these PRs has been checked on a real phone.
 
@@ -15,11 +15,17 @@ None of these PRs has been checked on a real phone.
 - Merged early Dec 11 (Pacific): website #29 (ads off), #30 (393 pages back in search), #31 (support goal), #32 (Live maps fixes), #25 (sponsor dates), #27 (Live maps on phones), #33 (Keep exploring at the end), #34 (Oregon and Washington road conditions today), #28 (tanker article). #26 closed.
 - Desktop then put the Nov 27 sections and translations back in search (sitemap 925 to 1,465 URLs), so the PR #30 question about those pages is answered.
 - Still open on the privacy repo: #2 (close it), #5 (still needed: the live policy still mentions Mediavine twice), #3, #4.
-- Every open website PR except #11, #19 and new #35 (pass job blank-line fix) now conflicts with main.
+- Every open website PR except #11, #19 and new #35 (pass job blank-line fix) conflicted with main. Duet merged main into #16, #17, #18, #15, #10, #12, #13 and #21 on Dec 11 (a merge commit on each branch, no history rewritten), and GitHub now says each one can merge. Only #14 still conflicts.
+- #21's forum citation was left as it is; that's still Leah's call.
 
 ## 1. Open PRs, in suggested merge order
 
-After each merge, re-check the next PR for conflicts before merging it. Most of the conflicts are on lines that the Dec 11 merges also changed (the Mediavine line, Keep exploring, the support card, pass pages). Keep main's version of those lines and re-apply the PR's own change. Where a page lost or regained the Mediavine tag, re-run `node scripts/add-mediavine.mjs` (it now strips ad markup).
+Each PR below merges cleanly into today's main, but some overlap each other. Duet tried merging them one after another in this order: everything through #18 merges without a conflict. Then:
+
+- **#15 after #16:** one file conflicts, `how-to-put-on-tire-chains/index.html` (#16 wraps the chain photos in `<picture>`, #15 adds source numbers to the same lines). Keep #16's `<picture>` markup and add #15's `<sup class="cite">` after the last figure.
+- **#12, #13, #21 after #10:** each conflicts on `blog/index.html`, `sitemap.xml`, `search-index.json` and sometimes `data/seo-meta.json`, because every article adds its own entry to those files. Keep both sides' entries, then re-run `node scripts/build-search-index.mjs`.
+
+After each merge, re-check the next PR for conflicts before merging it. Duet can also refresh the next branch after each merge. Where a page lost or regained the Mediavine tag, re-run `node scripts/add-mediavine.mjs` (it now strips ad markup).
 
 | Order | PR | What it does | State Dec 11 | Notes |
 |---|---|---|---|---|
@@ -30,11 +36,11 @@ After each merge, re-check the next PR for conflicts before merging it. Most of 
 | 3 | website #35 | Pass job stops adding a blank line above the pass answer on every run | Can merge | One script (`scripts/bake-pass-status.mjs`); nothing else open touches it. Merge early: it stops the pass pages changing on every run, which makes the other rebases smaller. |
 | 4 | website #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
 | 5 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Touches `assets/map-kit.js`, which merged #32 also changed; GitHub still says it merges cleanly. Not tested live. |
-| 6 | website #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP images | Conflicts | About 820 files. Biggest rebase: pass and map pages changed in #27, #32, #33. Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
-| 7 | website #17 | Footer road-safety line, full legal links, /accessibility/ page | Conflicts | About 1,500 files, mostly the footer line. Check the merged footer doesn't show links twice. |
-| 8 | website #18 | Skip link, visible keyboard focus, readable label contrast | Conflicts | About 1,600 files. Overlaps merged #23 (tap targets, motion); keep #23's changes. |
-| 9 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts | Shares chain-law and road-condition pages with merged #32. On some pages the number sits on a heading; fix while rebasing. |
-| 10 | website #10, #12, #13, #21 | Articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake (#13), trucker light flashes (#21, draft) | All conflict | All add a card to `blog/index.html` and lines to `sitemap.xml`, `search-index.json` and the data files, which merged #28 and the Dec 11 sitemap rebuild also changed. Keep every entry; re-run `node scripts/build-sitemap.mjs` after. Questions in #21: keep the forum citation? slug OK? |
+| 6 | website #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP images | Can merge (updated Dec 11) | About 890 files. Main merged in: unpkg map links changed to the self-hosted copy on 80 more pages, and photos with AVIF/WebP copies wrapped in `<picture>` on 182 pages (sharp wasn't installed in Duet, so no new image copies were made; the images job does that for new photos). Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
+| 7 | website #17 | Footer road-safety line, full legal links, /accessibility/ page | Can merge (updated Dec 11) | About 1,600 files, mostly the footer line. Footer re-run on main's pages (73 more got it); `about/` and `contact/` had the GA4 tag twice after the merge, fixed. Check on a phone that the footer doesn't show links twice. |
+| 8 | website #18 | Skip link, visible keyboard focus, readable label contrast | Can merge (updated Dec 11) | About 1,660 files. Skip link re-run on main's pages (264 got it). Overlaps merged #23 (tap targets, motion); #23's changes kept. |
+| 9 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Can merge (updated Dec 11) | Numbers re-run on main's pages (now 185 files). Conflicts on one page after #16 merges (see above). On some pages the number sits on a heading; check on a phone. |
+| 10 | website #10, #12, #13, #21 | Articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake (#13), trucker light flashes (#21, draft) | All can merge (updated Dec 11) | Each adds a card to `blog/index.html` and lines to `sitemap.xml`, `search-index.json` and the data files. Each was brought up to date with main separately, so after the first one merges the others conflict on those files (see above). Questions in #21: keep the forum citation? slug OK? |
 | close? | website #14 | Thanksgiving page fix | Conflicts | The holiday has passed. Ask Leah whether to close it. |
 
 Merged, nothing to do: website #1 (Nov 23); #22, #23, #24 (Dec 7); #25, #27 to #34 (Dec 11).
