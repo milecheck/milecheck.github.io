@@ -70,10 +70,10 @@ ${ga}  <meta charset="UTF-8">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css?v=20261111-1">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 ${ld.map(o => `  <script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n")}
   <style>
     .tr-wrap{max-width:1160px;margin:0 auto;padding:28px 16px 10px;box-sizing:border-box}

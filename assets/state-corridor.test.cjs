@@ -30,8 +30,8 @@ test('touch maps allow page scrolling even when the optional gesture plugin fail
  }
  for(const r of require('../data/state-corridors.json')){
   const html=fs.readFileSync(path.join(__dirname,'../corridors/i-75',r.slug,'index.html'),'utf8');
-  assert.match(html,/leaflet-gesture-handling@1\.2\.2\/dist\/leaflet-gesture-handling\.min\.css/);
-  assert.ok(html.indexOf('leaflet@1.9.4/dist/leaflet.js')<html.indexOf('leaflet-gesture-handling.min.js'));
+  assert.match(html,/\/assets\/vendor\/leaflet-gesture-handling@1\.2\.2\/leaflet-gesture-handling\.min\.css/);
+  assert.ok(html.indexOf('/assets/vendor/leaflet@1.9.4/leaflet.js')<html.indexOf('leaflet-gesture-handling.min.js'));
   assert.ok(html.indexOf('leaflet-gesture-handling.min.js')<html.indexOf('/assets/state-corridor.js'));
  }
 });

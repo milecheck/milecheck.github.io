@@ -1,0 +1,35 @@
+# Photos as AVIF/WebP with the PNG/JPG kept as fallback (Leah, Dec 1: a build step, not by hand).
+# On every push to main that adds a photo or page, and daily for pages the bots regenerate:
+# scripts/build-images.mjs writes missing .avif/.webp copies and wraps new <img> tags in <picture>.
+# It never touches ad tags, GA tags or ads.txt. Commits only when something changed.
+name: images
+on:
+  push:
+    branches: [main]
+    paths: ['**.png', '**.jpg', '**.jpeg', '**.PNG', '**.JPG', '**.html', 'scripts/build-images.mjs']
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: images
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock sharp@0.33.5
+      - run: node scripts/build-images.mjs
+      - run: node scripts/check-ads.mjs
+      - name: Commit if changed
+        run: |
+          rm -rf node_modules
+          git config user.name "milecheck-bot"
+          git config user.email "info@milecheckapp.com"
+          git add -A -- . ':!node_modules'
+          git diff --cached --quiet && exit 0
+          git commit -m "WebP/AVIF images $(date -u +%Y-%m-%d)"
+          git stash --include-untracked --quiet || true
+          git pull --rebase --autostash origin main && git push origin HEAD:main
