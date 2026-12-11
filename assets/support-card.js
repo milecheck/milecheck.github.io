@@ -10,7 +10,7 @@
     amount: 1500,
     end: '2026-12-31T23:59:59-08:00',
     endLabel: 'Dec 31',
-    showCountAt: 5,   // Leah 12/11: 5 is fine
+    showCountAt: 1,   // Leah 12/11: 5 is fine
     dollarsAt: Infinity, // Leah 12/11: no dollar bar yet
     url: 'https://api.milecheckapp.com/support/progress'
   };
