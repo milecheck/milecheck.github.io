@@ -2,41 +2,46 @@
 published: false
 ---
 
-# Website: open PRs and open decisions from Duet (updated Dec 9, 2026)
+# Website: open PRs and open decisions from Duet (updated Dec 10, 2026)
 
 For Leah's desktop Claude. This file carries everything about the website that is only in the Duet chat. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-PR states below were checked on GitHub on Dec 9, 2026 at about 5:25 PM Pacific (first written Dec 4). "Conflicts" means GitHub says the PR can't merge into its main branch as it stands.
+PR states below were checked on GitHub on Dec 10, 2026 at about 9:40 PM Pacific (first written Dec 4). "Conflicts" means GitHub says the PR can't merge into its main branch as it stands.
 
-None of these PRs has been checked on a phone.
+None of these PRs has been checked on a real phone.
 
-## What changed since Dec 7
+## What changed since Dec 9
 
-- Merged Dec 7 (evening, Pacific): website #22 (form consent lines, stale 5-star claim), #23 (UX pass: press feedback, reduced motion, bigger tap targets), #24 (official camera source links).
-- Main changed a lot on Dec 8-9: Mediavine route ended, `ads.txt` removed, a reader support card ("no banner ads") and Ask Roy added on many pages. The privacy policy's main branch now says "no ad networks" (Dec 9).
-- Because of that: website #18 now conflicts (it didn't before), and privacy #2 and #4 now conflict.
-- The `ad-check` workflow has failed on every push to main since Dec 9, because it still expects Mediavine and `ads.txt`. It also makes the closure and DOT status jobs fail. The Mediavine script tag is still on 143 pages. New PR #26 fixes both (decision 2), so it goes first.
+- **Ads are off for good.** Leah: "We are not going to do Adsense all of that is off the table." No Mediavine, no AdSense, no other ad network. The sponsor page and "Advertise with us" (direct sponsors) stay unless she says otherwise.
+- New website PRs: #28 (tanker truck article), #29 (ads off everywhere, drops the ad check), #30 (393 pages hidden for the ad review go back into Google search). #27 (Live maps) now sits on #29.
+- #26 is replaced by #29: close it, don't merge it.
+- New privacy PR #5 (policy says the website shows no ads) replaces privacy #2: close #2.
+- A PR for a support-goal banner is coming from another Duet thread. It has a slot in the order below.
+- Until #29 merges, the ad check fails on every push, from main too, and takes the closure and DOT status jobs with it. That is why #29 goes first.
 
 ## 1. Open PRs, in suggested merge order
 
-After each merge, re-check the next PR for conflicts before merging it.
+After each merge, re-check the next PR for conflicts before merging it. PRs here are squash-merged, so a PR built on another one needs a rebase after that one lands.
 
-| Order | PR | What it does | State Dec 9 | Notes |
+| Order | PR | What it does | State Dec 10 | Notes |
 |---|---|---|---|---|
-| 1 | website #26 | Ad check passes again: `ads.txt` with only the AdSense line; Mediavine switched off so its tag leaves all pages and the status bots stop adding it back | Can merge | This is decision 2, option 1. If Leah picks option 2 (turn the check off), drop this PR but keep its second commit (Mediavine off). About 318 files, mostly one line each; may conflict with #15, #17, #18. Its live check looks for a Google ads paragraph on the privacy page, but privacy main says "no ad networks" since Dec 9; check that `--live` passes after merge, and if not, drop that step until AdSense is approved. |
-| 2 | website #27 (draft) | Live maps page reads well on a phone: intro first, both store buttons on one row (289 pages), Roy button hides while scrolling down, camera-count and distance tiles off all 38 pass pages | Can merge | Built on top of #26; after #26 merges it shows only its own commit. Mockup link in the PR. Not checked on a real phone. |
-| 3 | website #25 | Sponsor page dates every traffic figure (Oct 12 to Nov 8, 2026) and drops the "refreshed weekly" promise | Can merge | Before merging, run `node scripts/refresh-sponsor-page.mjs` on Leah's Mac to load current numbers. Question for Leah in the PR: should the new 28-day stats job also refresh this page? |
-| 4 | milecheck-privacy #3 | Terms and privacy cover the website, state privacy rights, copyright complaints | Can merge | Before merging, check its ad wording matches the new "no ad networks" policy. Lawyer items in section 2. |
-| close? | milecheck-privacy #2 | Google ad-cookie disclosures, names Mediavine | Conflicts | Out of date now that the policy says no ad networks. Close it, unless Leah picks a Google ad route (decision 1); then rewrite it. |
-| hold | milecheck-privacy #4 | Policy text for app Live Traffic, Expo Observe, upgrade-screen errors | Conflicts | Don't merge until the app build with those features ships. Rebase then. Has its own checklist and a shared-id question. |
-| 5 | website #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP images | Conflicts | About 820 files. Rebase first (after #26 and #27, which also touch map and pass pages). Right after it merges: self-host Google Fonts (a lawyer item from #22, also faster). |
-| 6 | website #17 | Footer road-safety line, full legal links, /accessibility/ page | Can merge | Main already has About/Contact/Privacy footer links; check the merged footer doesn't show links twice. |
-| 7 | website #18 | Skip link, visible keyboard focus, readable label contrast | Conflicts (new) | Likely overlaps merged #23 (tap targets, motion). Rebase and keep #23's changes. |
-| 8 | website #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
-| 9 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts | On some pages the number sits on a heading; fix while rebasing. |
-| 10 | website #10, #12, #13 | Articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake (#13) | All conflict | All touch the blog index and sitemap. Whichever merges last needs the index and sitemap fixed again. |
-| 11 | website #21 | Article: what it means when a trucker flashes their lights (draft) | Can merge | Same index and sitemap files as #10, #12, #13. Two questions for Leah in the PR: keep the forum citation? slug and category OK? |
-| 12 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
+| close | website #26 | Old ad-check fix (AdSense-only `ads.txt`) | Conflicts | Replaced by #29. Close without merging. |
+| close | milecheck-privacy #2 | Google ad-cookie disclosures, names Mediavine | Conflicts | No ads now. Replaced by privacy #5. Close. |
+| 1 | website #29 (draft) | Ads off: Mediavine tag and class stripped from every page, status bots strip ad markup instead of adding it, ad check workflow and script deleted, pre-push hook now checks GA4 and "no ad script" | Can merge | Merge first; it unblocks every other push. Three questions for Leah in the PR: keep the second GA4 property (added for Mediavine)? Put "no ads" back on the app lines? Keep "Advertise with us" on 53 pages? |
+| 2 | website #30 (draft) | Puts 393 camera, ski, road-conditions, Thanksgiving, move-over and rest-area pages back in Google search, sitemap and site search | Can merge | Built on #29; after #29 merges it shows only its own commit. Then resubmit the sitemap in Search Console. Question in the PR: bring back the 594 low-click pages hidden Nov 27 too? (PR's pick: leave them out.) |
+| 3 | website #27 (draft) | Live maps page reads well on a phone: intro first, Roy button hides while scrolling down, camera-count and distance tiles off all 38 pass pages | Can merge, but needs one rebase | Built on #29. After #29 merges, rebase with the command in the PR, then re-run `node scripts/add-mediavine.mjs`. Five small questions in the PR (Roy hiding, length tiles, CSS cache bump, shorter "Open" links, hub copy). Mockup link in the PR. |
+| 4 | Support-goal banner (coming) | From another Duet thread | Not on GitHub yet when this was written | Check it against #29 and #27 when it appears. |
+| 5 | website #25 | Sponsor page dates every traffic figure (Oct 12 to Nov 8, 2026) and drops the "refreshed weekly" promise | Can merge | Before merging, run `node scripts/refresh-sponsor-page.mjs` on Leah's Mac for current numbers. Question in the PR: should the 28-day stats job also refresh this page? |
+| 6 | milecheck-privacy #5 (draft) | Search snippet, summary box and location line say the website shows no ads | Can merge | Any time; doesn't depend on #29. |
+| 7 | milecheck-privacy #3 | Terms and privacy cover the website, state privacy rights, copyright complaints | Can merge | Before merging, check it says nothing about ads on the website. Lawyer items in section 2. |
+| hold | milecheck-privacy #4 | Policy text for app Live Traffic, Expo Observe, upgrade-screen errors | Conflicts | Don't merge until the app build with those features ships. Rebase then. |
+| 8 | website #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP images | Conflicts | About 820 files. Rebase after #29 and #27 (both touch pass and map pages); where the conflict is the Mediavine line, take #16's side and re-run `add-mediavine.mjs`. Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
+| 9 | website #17 | Footer road-safety line, full legal links, /accessibility/ page | Can merge now; may conflict after #29 | Check the merged footer doesn't show links twice. Same Mediavine-line fix as #16. |
+| 10 | website #18 | Skip link, visible keyboard focus, readable label contrast | Conflicts | Overlaps merged #23 (tap targets, motion); keep #23's changes. Same Mediavine-line fix. |
+| 11 | website #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
+| 12 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts | On some pages the number sits on a heading; fix while rebasing. Same Mediavine-line fix. |
+| 13 | website #10, #12, #13, #21, #28 | Articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake (#13), trucker light flashes (#21, draft), tanker trucks (#28, draft) | #10, #12, #13 conflict; #21, #28 can merge | All add a card to `blog/index.html` and lines to `sitemap.xml`, `search-index.json` and the data files; keep every entry when resolving. #28 still carries #26's two commits: drop them and rebase after #29. Questions in #21 (forum citation, slug) and #28 (slug, two non-government sources, a picture?). |
+| 14 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
 | close? | website #14 | Thanksgiving page fix | Conflicts | The holiday has passed. Ask Leah whether to close it. |
 
 Already merged, nothing to do: website #1 (Nov 23), #22, #23, #24 (Dec 7).
@@ -47,8 +52,8 @@ Older branches with commits not on main and no PR (not from Duet's website chann
 
 Ask Leah each of these. Build only what she says yes to, as PRs.
 
-1. **Ad route after Mediavine.** Mediavine won't proceed (Google denied the Ad Manager account), and no ads run. Main and the privacy policy moved to "no ad networks" plus reader support on Dec 9. PR #26 removes the leftover Mediavine tags either way. Options: (a) stay with no ad networks for now and close privacy #2; (b) resubmit AdSense (her tick + Resubmit in AdSense, then rewrite privacy #2 for Google ads); (c) another ad network; (d) direct sponsors only. Which?
-2. **Ad check.** The `ad-check` workflow and pre-push hook still require Mediavine, so every push fails, from main too, and the closure and DOT status jobs fail with it. Option 1 is PR #26 (check looks for an AdSense-only `ads.txt` and the GA tags). Option 2 is turning the check and hook off while no ads run. Which? Either way, update the first line of CLAUDE.md, which still says ads are the main income and Mediavine is the network.
+1. **Ads: settled.** No ad networks at all (her words above). Still open from #29: keep the second GA4 property? Put "no ads" back on the app lines? Keep "Advertise with us" and the sponsor page? CLAUDE.md is updated in #29.
+2. **Pages hidden for the ad review.** #30 brings back 393. Should the 594 low-click pages hidden on Nov 27 come back too, or stay out (the PR's pick)?
 3. **PR 22 follow-ups** (PR 22 is merged; these are its open questions):
    - Newsletter state field: the sign-up form asks for a state, but the privacy policy says the newsletter collects only the email address. Change the policy to "email and, if you pick one, your state", or drop the field?
    - MailerLite double opt-in is off on the live newsletter form. Turning it on gives proof of consent for EU/UK sign-ups. Her call in MailerLite.
@@ -61,7 +66,7 @@ Ask Leah each of these. Build only what she says yes to, as PRs.
 8. **Directory submissions.** Free listings are drafted in the Duet project file `seo/directory-listings.md`. Submitting needs her yes, and she may hand it to her marketing help.
 9. **List page upgrades and "AI look" fixes.** Mockup: https://claude.ai/artifact/YJLJCUcacKbfgVAZW5Fk2T. List pages as three PRs: A live pass status and state chips on /passes/; B tap targets, 7-item phone menu, polish (merged #23 may already cover some of the tap targets); C price next to app buttons. AI-look fixes: A label the dash display image a concept render, B home page pass count vs /passes/, C plainer hub intros, D drawn map icons instead of emoji. Which?
 10. **Compliance items that are Leah's or a lawyer's** (Duet project file `compliance/milecheck-website-gaps.md` and PR 22's notes):
-    - Leah: postal address for the newsletter (required in every issue); consent settings for EU/UK visitors and Google Consent Mode before GA loads (simpler now if no ad network).
+    - Leah: postal address for the newsletter (required in every issue); consent settings for EU/UK visitors and Google Consent Mode before GA loads (simpler now that there are no ads).
     - Lawyer: terms sections on website, sponsors and copyright complaints (privacy #3); state privacy rights wording and the 45-day promise; sponsor and store-board terms and refund policy (none today); "we never sell your data" wording; whether GA needs consent first for EU/UK; Google Fonts loading before consent; privacy policy not naming Cloudflare Web Analytics, MailerLite or the map code CDNs; Do Not Track wording; retention wording that differs across forms.
     - Also open: city camera pages say the app is a paid subscription though the mile marker is free (fix in the page generator after #16).
 11. **Broken-link check.** Duet offered to find the pages behind 404 views and fix the links in one PR. Do it?
