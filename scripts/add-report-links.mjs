@@ -45,9 +45,9 @@ if (latest) for (const f of readdirSync(resolve(blog, latest.dir))) {
   const rc = resolve(root, 'road-conditions', slug, 'index.html');
   if (existsSync(rc)) {
     const s = readFileSync(rc, 'utf8');
-    const li = `<li><a href="${href}">${label}</a></li><!-- report-link -->`;
-    let out = s.replace(/<li><a href="\/blog\/highway-report-[^"]*">[^<]*<\/a><\/li><!-- report-link -->/, li);
-    if (out === s && !s.includes('<!-- report-link -->')) out = s.replace(/(<h2>Nearby on MileCheck<\/h2>\s*<ul>)/, `$1\n      ${li}`);
+    const li = `<li><a href="${href}" data-k="Monthly report">${label}</a></li><!-- report-link -->`;
+    let out = s.replace(/<li><a href="\/blog\/highway-report-[^"]*"(?: data-k="[^"]*")?>[^<]*<\/a><\/li><!-- report-link -->/, li);
+    if (out === s && !s.includes('<!-- report-link -->')) out = s.replace(/(<h2>(?:Keep exploring|Nearby on MileCheck)<\/h2>\s*<ul>)/, `$1\n      ${li}`);
     if (out !== s) { writeFileSync(rc, out); changed++; }
   }
   const mm = resolve(blog, `mile-markers-${slug}.html`);

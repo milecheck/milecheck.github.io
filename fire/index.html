@@ -9,15 +9,15 @@
   <title>Live US wildfire map with acres and containment | MileCheck</title>
   <meta name="description" content="Live map of active US wildfires from NIFC with fire perimeters, acres burned and percent containment, updated every 5 minutes. See fires near your route.">
 
-  <meta property="og:title" content="Live US Wildfire Map — MileCheck Fire Watch">
-  <meta property="og:description" content="Active fires, perimeters, acres, and containment — live from NIFC. Plus the road closures they cause, in the MileCheck app.">
+  <meta property="og:title" content="Live US wildfire map with acres and containment | MileCheck">
+  <meta property="og:description" content="Live map of active US wildfires from NIFC with fire perimeters, acres burned and percent containment, updated every 5 minutes. See fires near your route.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/fire/">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live US Wildfire Map — MileCheck Fire Watch">
-  <meta name="twitter:description" content="Active fires, perimeters, acres, and containment — live from NIFC. Plus the road closures they cause, in the MileCheck app.">
+  <meta name="twitter:title" content="Live US wildfire map with acres and containment | MileCheck">
+  <meta name="twitter:description" content="Live map of active US wildfires from NIFC with fire perimeters, acres burned and percent containment, updated every 5 minutes. See fires near your route.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
 
   <link rel="icon" type="image/png" href="../images/favicon.png">
@@ -189,11 +189,11 @@
   <script src="/assets/map-kit.js?v=20261121b107" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+<style id="mc-min44">.fire-filter button{min-height:44px}small{font-size:14px}.lg-item,button.lg-item,.border-pin{min-height:44px}select,input[type=search],input[type=text],input[type=email],button.primary{min-height:44px;box-sizing:border-box}li>a{display:inline-flex;align-items:center;min-height:44px}summary{min-height:44px;box-sizing:border-box;padding-top:11px;padding-bottom:11px}.a2hs-how,.a2hs-x{min-height:44px;min-width:44px}.site-footer a,footer p a{display:inline-flex;align-items:center;min-height:44px}</style>
   <!-- site-nav:assets -->
-  <link rel="stylesheet" href="/assets/site-nav.css?v=20261117-1">
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
-<style id="mc-min44">.fire-filter button{min-height:44px}small{font-size:14px}.lg-item,button.lg-item,.border-pin{min-height:44px}select,input[type=search],input[type=text],input[type=email],button.primary{min-height:44px;box-sizing:border-box}li>a{display:inline-flex;align-items:center;min-height:44px}summary{min-height:44px;box-sizing:border-box;padding-top:11px;padding-bottom:11px}.a2hs-how,.a2hs-x{min-height:44px;min-width:44px}.site-footer a,footer p a{display:inline-flex;align-items:center;min-height:44px}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -305,7 +305,7 @@
     .mc-hub-in{max-width:1160px;margin:0 auto;padding:0 20px;}
     .mc-hub-t{font-size:15px;font-weight:800;margin:0 0 12px;}
     .mc-hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 28px;}
-    .mc-hub-g summary{cursor:pointer;font-size:14px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5560;padding:10px 0;min-height:44px;display:flex;align-items:center;list-style:none;}
+    .mc-hub-g summary{cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5560;padding:10px 0;min-height:44px;display:flex;align-items:center;list-style:none;}
     .mc-hub-g summary::-webkit-details-marker{display:none;}
     .mc-hub-g ul{list-style:none;margin:0 0 14px;padding:0;}
     .mc-hub-g li{margin:0;}
@@ -419,6 +419,16 @@
           <li><a href="/how-do-i-tell-911-where-i-am-on-the-highway/">How to tell 911 where you are</a></li>
           <li><a href="/what-should-i-do-if-i-break-down-on-the-interstate/">What to do if you break down</a></li>
           <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
         </ul>
       </details>
     </div>
@@ -1270,5 +1280,6 @@ setInterval(()=>{if(windOn)loadWind();},600000);      // wind obs: 10 min, only 
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");});}})();</script>
 
 <!-- #10: Add-to-Home-Screen nudge removed — the fire map is native in the app now. -->
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

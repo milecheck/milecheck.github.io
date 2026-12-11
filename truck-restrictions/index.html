@@ -64,7 +64,6 @@
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
   <script src="/assets/map-kit.js?v=20261121b107" defer></script>
-<!-- mv:start --><script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.mediavine.com/tags/d74ff19f-a5bf-47fa-a630-0a438f90c11a.js"></script><!-- mv:end -->
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
@@ -95,8 +94,7 @@
 <!-- /site-nav:header -->
 
 <main id="main-content" tabindex="-1">
-  <div class="tr-wrap journey-content"><!-- mvb:start --><div id="ad-management-config-settings" data-blocklist-adhesion-mobile="1" data-blocklist-universal-player-mobile="1" data-blocklist-universal-player-desktop="1"></div><!-- mvb:end -->
-    <h1>Where are low bridges, weigh stations and truck parking on my route?</h1>
+  <div class="tr-wrap">    <h1>Where are low bridges, weigh stations and truck parking on my route?</h1>
     <p class="tr-sub">Pick a state. The map shows low bridges and weight-posted or closed bridges from the federal bridge inventory, and weigh stations, truck parking, truck stops, rest areas and runaway truck ramps from OpenStreetMap. Tap a marker for the details.</p>
     <p class="tr-warn"><b>Approximate.</b> Bridge clearances and postings come from the FHWA National Bridge Inventory (2025 file), measured at the last inspection. Weigh stations and truck stops come from OpenStreetMap volunteers. Signs on the road are the rule. Read the posted clearance and weight before you go under or over.</p>
     <div class="tr-controls">
@@ -269,6 +267,16 @@
           <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
         </ul>
       </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </details>
     </div>
   </div>
   <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
@@ -366,5 +374,6 @@ const h=(location.hash||'').slice(1).toUpperCase();if([...$('trState').options].
 draw(true);
 })();
 </script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>
