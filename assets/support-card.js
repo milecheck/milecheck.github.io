@@ -86,6 +86,7 @@
     '.mcs-go{min-height:44px;border:0;border-radius:10px;background:#0f7a4f;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}.mcs-go:disabled{opacity:.6}' +
     '.mcs-ans{margin-top:10px;padding:10px 12px;background:#f1f7f4;border-radius:10px;font-size:14px}.mcs-ans a{display:inline-flex;align-items:center;min-height:44px;color:#0f7a4f;font-weight:600}.mcs-qc{color:#5d6370;font-size:13px;margin:6px 0 0}' +
     '.mcs-fab{position:fixed;z-index:99980;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid #0f7a4f;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0;overflow:hidden;cursor:pointer}.mcs-fab img{width:100%;height:100%;object-fit:cover;object-position:top}.mcs-fab.map{bottom:calc(96px + env(safe-area-inset-bottom,0px))}' +
+    '.mcs-fab.mcs-away{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}@media(prefers-reduced-motion:no-preference){.mcs-fab{transition:transform .2s ease-out,opacity .2s ease-out}}' +
     '.mcs-lab{position:fixed;z-index:99981;right:80px;background:#0f7a4f;color:#fff;font:700 12px system-ui,sans-serif;padding:5px 9px;border-radius:6px;white-space:nowrap;pointer-events:none}' +
     '.mcs-g{margin:0 0 8px;padding:8px 10px;background:#f1f7f4;border:1px solid #cfe5d9;border-radius:10px;font-size:13px}.mcs-gt{display:flex;justify-content:space-between;gap:8px}.mcs-gt b{color:#15171c}.mcs-gt span{color:#5d6370;white-space:nowrap}.mcs-gb{height:8px;margin:7px 0 2px;background:#dfe6e2;border-radius:4px;overflow:hidden}.mcs-gb i{display:block;height:100%;background:#0f7a4f;border-radius:4px}.mcs-gc{margin:4px 0 0;color:#0f7a4f;font-weight:600}' +
     '.mcs-th{position:fixed;z-index:99995;top:10px;left:10px;right:10px;max-width:480px;margin:0 auto;background:#e8f5ee;border:1px solid #0f7a4f;border-radius:10px;padding:8px 40px 8px 10px;display:flex;gap:10px;align-items:center;font:600 15px system-ui,sans-serif;color:#15171c;transition:opacity .6s}.mcs-th img{width:32px;height:48px;object-fit:contain}.mcs-th button{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}' +
@@ -139,8 +140,26 @@
       }
       fab.addEventListener('mouseenter', showLab);
       fab.addEventListener('focus', showLab);
+      fab.addEventListener('focus', function () { fab.classList.remove('mcs-away'); });
       fab.addEventListener('click', function () { track('support_corner_open', { variant: variant }); openCard(true); });
       D.body.appendChild(fab);
+      watchScroll();
+    }
+    // Roy steps aside while the reader scrolls down, so he never sits on top of the text they're reading,
+    // and comes back when they scroll up or reach the end of the page (Leah 12-08, Live maps on a phone).
+    var lastY = 0, scrollOn = false;
+    function watchScroll() {
+      lastY = W.pageYOffset || 0;
+      if (scrollOn) return; scrollOn = true;
+      W.addEventListener('scroll', function () {
+        if (!fab) return;
+        var y = W.pageYOffset || 0;
+        if (Math.abs(y - lastY) < 8) return;
+        var end = y + W.innerHeight >= D.documentElement.scrollHeight - 120;
+        var away = y > lastY && y > 160 && !end && D.activeElement !== fab;
+        fab.classList.toggle('mcs-away', away);
+        lastY = y;
+      }, { passive: true });
     }
     function removeFab() { if (fab && fab.parentNode) fab.parentNode.removeChild(fab); fab = null; if (lab && lab.parentNode) lab.parentNode.removeChild(lab); lab = null; }
 

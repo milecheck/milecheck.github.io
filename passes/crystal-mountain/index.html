@@ -234,11 +234,9 @@
 <!-- passnow:end -->
     <p class="sub">About 84 miles southeast of Seattle, roughly a 2-hour drive: I-5 south to WA-18 east, then WA-164 east past Enumclaw to SR 410 east. Live cameras and state DOT feeds for the whole route below &mdash; the last 41 miles from Enumclaw run on SR 410 alone, with limited to no cell coverage most of the way.</p>
     <div class="co-stats">
-      <div class="co-stat"><div class="n live" id="statCams">&mdash;</div><div class="l">live cameras on your route</div></div>
       <div class="co-stat"><div class="n" id="statAlerts">&mdash;</div><div class="l">active alerts on your route</div></div>
       <div class="co-stat"><div class="n live" id="statSnowLevel">&mdash;</div><div class="l" id="statSnowLevelLabel">snow level right now</div></div>
       <div class="co-stat"><div class="n">4,400 ft</div><div class="l">base elevation</div></div>
-      <div class="co-stat"><div class="n">~84 mi</div><div class="l">southeast of Seattle</div></div>
     </div>
   </div>
 
@@ -484,7 +482,7 @@ document.getElementById('layersToggle').onclick=()=>{document.getElementById('la
 document.getElementById('tgCam').onchange=e=>{showCam=e.target.checked;draw();};
 document.getElementById('tgAlr').onchange=e=>{showAlr=e.target.checked;draw();};
 document.getElementById('tgCnd').onchange=e=>{showCnd=e.target.checked;draw();};
-Promise.all([loadCams(),loadAlerts(),loadConds()]).then(([c,a,w])=>{CAMS=thin(c,3);ALERTS=a;CONDS=w;document.getElementById('statCams').textContent=CAMS.length;document.getElementById('statAlerts').textContent=ALERTS.filter(liveNow).length;draw();const fc=ALERTS.filter(isFullClosure);if(fc.length){const bn=document.getElementById('critBanner');bn.innerHTML='⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' on your route: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'.';bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
+Promise.all([loadCams(),loadAlerts(),loadConds()]).then(([c,a,w])=>{CAMS=thin(c,3);ALERTS=a;CONDS=w;(document.getElementById('statCams')||{}).textContent=CAMS.length;document.getElementById('statAlerts').textContent=ALERTS.filter(liveNow).length;draw();const fc=ALERTS.filter(isFullClosure);if(fc.length){const bn=document.getElementById('critBanner');bn.innerHTML='⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' on your route: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'.';bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
 // Snow level (not snow depth) -- the elevation where NWS's grid forecast expects
 // rain to turn to snow right now, at Crystal Mountain's coordinates. Real NWS
 // data (api.weather.gov gridpoints, field "snowLevel", meters), not a guess --
