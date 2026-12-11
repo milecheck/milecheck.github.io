@@ -81,8 +81,8 @@
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261207-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What is Pennsylvania's move over law?","url":"https://milecheckapp.com/move-over-laws/pennsylvania/"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Pennsylvania's move over law?","acceptedAnswer":{"@type":"Answer","text":"Pass in a lane not next to the scene if possible, otherwise pass at no more than 20 mph below the posted limit. (75 Pa.C.S. 3327)"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What is Pennsylvania's move over law?","url":"https://milecheckapp.com/move-over-laws/pennsylvania/","@id":"https://milecheckapp.com/move-over-laws/pennsylvania/#webpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Pennsylvania's move over law?","acceptedAnswer":{"@type":"Answer","text":"Pass in a lane not next to the scene if possible, otherwise pass at no more than 20 mph below the posted limit. (75 Pa.C.S. 3327)"}}],"@id":"https://milecheckapp.com/move-over-laws/pennsylvania/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Move over laws","item":"https://milecheckapp.com/move-over-laws/"},{"@type":"ListItem","position":2,"name":"Pennsylvania","item":"https://milecheckapp.com/move-over-laws/pennsylvania/"}]}</script>
 </head>
 <body>
@@ -159,8 +159,8 @@
         <div class="footer-col">
           <p class="footer-label">Get the app</p>
           <ul class="footer-list">
-            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=chain-laws-oregon&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dchain-laws-oregon" target="_blank" rel="noopener">Google Play</a></li>
+            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=move-over-laws-pennsylvania&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dmove-over-laws-pennsylvania" target="_blank" rel="noopener">Google Play</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -205,7 +205,7 @@ function get(path,key){return fetch(WORKER+path+'?state='+ST,{cache:'no-store'})
 function load(){
   Promise.all([get('/incidents','incident-reports'),get('/conditions','road-weather-reports').catch(function(){return [];})]).then(function(res){
     var cond=res[1].map(function(r){return Object.assign({},r,{headline:((r['location-name']||'')+': '+(r['road-surface-condition']||'')).trim(),location:r.location||{'route-id':r['route-id']}});});
-    var list=res[0].concat(cond).filter(isChain).map(function(r){var loc=r.location||{},sl=loc['start-location']||{};return {route:(loc['route-id']||'').trim(),mp:sl['start-mile-marker']?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Chain rule posted')};});
+    var list=res[0].concat(cond).filter(isChain).map(function(r){var loc=r.location||{},sl=loc['start-location']||{};return {route:(loc['route-id']||'').trim(),mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Chain rule posted')};});
     if(list.length){status.className='sc-status on';status.innerHTML=list.length+(list.length===1?' chain or traction report':' chain or traction reports')+' in the '+esc(DOT)+' feed right now.<small>The DOT posting and the sign on the road are the record.</small>';}
     else{status.className='sc-status';status.innerHTML='No chain or traction report in the '+esc(DOT)+' feed right now.<small>This is what the feed holds. Some rules are posted only on signs or on the DOT site.</small>';}
     rows.innerHTML=list.slice(0,40).map(function(a){return '<div class="sc-row"><div class="rt">'+esc(a.route||'Report')+(a.mp?' · MP '+esc(a.mp):'')+'</div><div class="sub">'+esc(a.head)+'</div></div>';}).join('');

@@ -222,7 +222,7 @@
     <p class="rc-related">Also: <a href="/road-conditions/canada/">Canada road conditions</a> &middot; <a href="/canada/">Canada kilometre markers</a> &middot; <a href="/cameras/">Cameras</a> &middot; <a href="/borders/">Border wait times</a> &middot; <a href="/road-conditions/">US road conditions by state</a></p>
   </div>
 
-                    <!-- qlinks:start -->
+                      <!-- qlinks:start -->
 <p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/why-is-the-highway-closed/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why is the highway closed?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a> &middot; <a href="/how-do-i-tell-911-where-i-am-on-the-highway/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I tell 911 where I am on the highway?</a></p>
 <!-- qlinks:end -->
 <!-- related:start -->
@@ -237,11 +237,11 @@
     </style>
     <h2>Nearby on MileCheck</h2>
     <ul>
-      <li><a href="/blog/highway-report-october-2026-states/manitoba.html">Manitoba highway report, October 2026</a></li><!-- report-link -->
+      <li><a href="/blog/highway-report-november-2026-states/manitoba.html">Manitoba highway report, November 2026</a></li><!-- report-link -->
       <li><a href="/cameras/manitoba/">Manitoba 511 cameras and road conditions</a></li>
       <li><a href="/road-conditions/north-dakota/">North Dakota road conditions and closures</a></li>
       <li><a href="/road-conditions/minnesota/">Minnesota road conditions and cameras</a></li>
-      <li><a href="/blog/highway-report-october-2026-states/manitoba.html">Manitoba road report, October 2026</a></li>
+      <li><a href="/blog/highway-report-november-2026-states/manitoba.html">Manitoba road report, November 2026</a></li>
     </ul>
   </section>
 <!-- related:end -->
@@ -265,7 +265,7 @@
     <div class="mc-signup-inner">
       <p class="mc-eyebrow">The Monthly Highway Report</p>
       <h2>Get MileCheck's monthly Highway Report</h2>
-      <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-october-2026.html">See the October report</a>. No spam.</p>
+      <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-november-2026.html">See the November report</a>. No spam.</p>
       <div class="ml-embedded" data-form="LjADY8"></div>
       <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>
     </div>
@@ -406,7 +406,6 @@
   <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
 </nav>
 <!-- footer-hub:end -->
-<!-- openmb:start --><p class="mc-openmb" style="max-width:760px;margin:18px auto 0;padding:0 20px;font-size:12.5px;line-height:1.5;color:#5b6670">Contains information from the Government of Manitoba, licensed under the <a href="https://www.manitoba.ca/openmb/" target="_blank" rel="noopener">OpenMB Information and Data Use License</a> (Manitoba.ca/OpenMB).</p><!-- openmb:end -->
 <!-- gear-card -->
 <section class="mc-gear" aria-label="Gear guides" style="max-width:760px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box">
   <div style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.5">
@@ -425,6 +424,7 @@
 </section>
 <!-- /gear-card -->
 
+<!-- openmb:start --><p class="mc-openmb" style="max-width:760px;margin:18px auto 0;padding:0 20px;font-size:12.5px;line-height:1.5;color:#5b6670">Contains information from the Government of Manitoba, licensed under the <a href="https://www.manitoba.ca/openmb/" target="_blank" rel="noopener">OpenMB Information and Data Use License</a> (Manitoba.ca/OpenMB).</p><!-- openmb:end -->
 <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -535,7 +535,7 @@ var last=null;
 function load(){
   fetch(WORKER+'/incidents?state='+ST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
     if(!Array.isArray(d['incident-reports']))throw new Error('unexpected payload');
-    var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:sl['start-mile-marker']?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,future:future};});
+    var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,future:future};});
     var order={closure:0,crash:1,weather:2,hazard:3,partial:4,other:5,work:6};
     list.sort(function(a,b){return (a.future-b.future)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
     last=list;render(list);
