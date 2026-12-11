@@ -10,8 +10,8 @@
     amount: 1500,
     end: '2026-12-31T23:59:59-08:00',
     endLabel: 'Dec 31',
-    showCountAt: 5,   // OPEN QUESTION: fewest drivers before the count shows
-    dollarsAt: 20,    // OPEN QUESTION: drivers before the bar and dollar total show
+    showCountAt: 5,   // Leah 12/11: 5 is fine
+    dollarsAt: Infinity, // Leah 12/11: no dollar bar yet
     url: 'https://api.milecheckapp.com/support/progress'
   };
   var D = document, W = window, DAY = 864e5, WAIT = 15, NOW = Date.now();
