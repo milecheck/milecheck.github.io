@@ -78,6 +78,14 @@
 
     function blocked() { return !!(D.fullscreenElement || D.querySelector('.lightbox.open, [data-fullscreen="true"]')); }
     function mapPage() { return !!D.querySelector('.leaflet-container, #map'); }
+    // Drive pages (passes, closures, road conditions) have a map partway down. The card waits while any of it is on
+    // screen, so it never covers the map or its Map layers panel (Leah's Snoqualmie screenshots, 12/10).
+    function mapInView() {
+      if (!DRIVE) return false;
+      var m = D.querySelectorAll('.leaflet-container, #map'), h = W.innerHeight || D.documentElement.clientHeight;
+      for (var i = 0; i < m.length; i++) { var r = m[i].getBoundingClientRect(); if (r.height > 0 && r.bottom > 0 && r.top < h) return true; }
+      return false;
+    }
     function ua() { var u = navigator.userAgent || ''; return /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(u) ? 'android' : 'desk'; }
 
     function addFab() {
@@ -183,7 +191,7 @@
     var iv = setInterval(function () {
       if (D.hidden) return;
       if (++seen < WAIT) return;
-      if (blocked()) return;
+      if (blocked() || mapInView()) return;
       clearInterval(iv);
       ss('mc_support_shown', '1');
       openCard(false);
