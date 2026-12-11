@@ -138,7 +138,7 @@ all('month in prose', 'in September', 'in October');
 region('meta description', /<meta name="description" content="[^"]*">/,
   `<meta name="description" content="${n(TOTAL)} road events across all 50 states and British Columbia in October 2026, from daily and two-hourly state DOT feed archives.">`);
 region('og description', /<meta property="og:description" content="[^"]*">/,
-  `<meta property="og:description" content="What appeared on state and highway DOT feeds across all 50 states and British Columbia in October 2026.">`);
+  `<meta property="og:description" content="What appeared on state and highway DOT feeds across all 50 states (some publish work zones only) and British Columbia in October 2026.">`);
 all('byline', 'by MileCheck &middot; October 1, 2026', 'by MileCheck &middot; November 1, 2026');
 sub0('partial note', /\n\s*<p class="article-note"><strong>Partial month\.<\/strong>[^\n]*<\/p>\n/, '\n');
 region('lead', /<p class="article-lead">[\d,]+ road events across all 50 states and British Columbia(?:, September 1 through 25,| in September,| in October,)/,

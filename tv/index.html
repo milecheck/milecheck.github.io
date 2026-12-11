@@ -30,7 +30,7 @@
 <div class="wrap" id="wrap">
   <h1>MileCheck road board</h1>
   <p id="lead">Type your 4-digit store code, then press Go.</p>
-  <form id="f"><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autofocus><br><button type="submit">Go</button></form>
+  <form id="f"><input id="code" aria-label="4-digit store code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autofocus><br><button type="submit">Go</button></form>
   <div class="err" id="err"></div>
   <p class="small">No code? Email sales@milecheckapp.com</p>
 </div>
@@ -67,5 +67,6 @@
   document.getElementById('f').onsubmit = function(e){ e.preventDefault(); go((document.getElementById('code').value || '').replace(/\D/g,'')); };
 })();
 </script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

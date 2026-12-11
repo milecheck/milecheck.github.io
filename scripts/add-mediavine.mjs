@@ -14,11 +14,11 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { markContent, stripContent } from './lib/content-container.mjs';
 import { loadConfig, classify, scriptTag, blockDiv, blockAnchor, headerEnd, needsPrivacy, pages, hasPrivacyAnchor, privacyLink,
-  TAG_RE, BLOCK_RE, PRIV_RE, OLD_PRIVACY_RE, PRIVACY_URL } from './lib/mediavine.mjs';
+  TAG_RE, BLOCK_RE, PRIV_RE, OLD_PRIVACY_RE, PRIVACY_URL, markFacts } from './lib/mediavine.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const c = loadConfig(ROOT);
-const counts = { none: 0, all: 0, map: 0, full: 0 };
+const counts = { none: 0, all: 0, map: 0, media: 0, full: 0 };
 const fallback = [];
 let written = 0;
 for (const { file, rel } of pages(ROOT)) {
@@ -36,7 +36,8 @@ for (const { file, rel } of pages(ROOT)) {
   }
   if (kind !== 'none') {
     // journey-content on the direct parent of the page's paragraphs (fewer than 3 paragraphs: none).
-    if (kind !== 'all') ({ html: s } = markContent(s));
+    if (kind === 'media') s = markFacts(s);
+    else if (kind !== 'all') ({ html: s } = markContent(s));
     // Just before the site-nav assets block, else before </head>. add-site-nav strips and
     // re-adds its block right before </head>; sitting above it keeps the two from swapping
     // places on every finish-pages run.
@@ -60,4 +61,4 @@ for (const { file, rel } of pages(ROOT)) {
   if (s !== before) { writeFileSync(file, s); written++; }
 }
 if (!c.enabled) console.log(`Mediavine: off (enabled:false), ad markup stripped, privacy links kept; ${written} pages changed.`);
-else console.log(`Mediavine: ${counts.full} all ads, ${counts.map} map pages (floating units off), ${counts.all} script with ads blocked, ${counts.none} no script; ${written} pages changed.` + (fallback.length ? ` Blocklist after the header on ${fallback.length} pages with no content element.` : ''));
+else console.log(`Mediavine: ${counts.full} all ads, ${counts.map} map pages (floating units off), ${counts.media} camera/pass pages (ads below the camera + sticky footer), ${counts.all} script with ads blocked, ${counts.none} no script; ${written} pages changed.` + (fallback.length ? ` Blocklist after the header on ${fallback.length} pages with no content element.` : ''));

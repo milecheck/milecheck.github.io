@@ -37,7 +37,7 @@ var map;
  const config=JSON.parse(configNode.textContent);
  const el=(tag,text,className)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;};
  function timeLine(box,label,value){if(value){const line=el('p',label+' ','sc-meta'),t=el('time',new Date(value).toLocaleString());t.dateTime=value;line.append(t);box.append(line);}}
- function card(record,camera){const box=el('article',undefined,'sc-row');box.append(el('h3',record.title));const details=[record.route,record.mile!==null&&record.mile!==undefined&&record.mile!==''?'Mile '+record.mile:'',record.direction||'',camera?'Camera': 'DOT event type '+record.type].filter(Boolean).join(' · ');box.append(el('p',details,'sc-meta'));
+ function card(record,camera){const box=el('article',undefined,'sc-row');box.append(el('h3',record.title));const details=[record.route,Number(record.mile)>0?'Mile '+record.mile:'',record.direction||'',camera?'Camera': 'DOT event type '+record.type].filter(Boolean).join(' · ');box.append(el('p',details,'sc-meta'));
   if(!camera&&record.scheduled)box.append(el('p','Scheduled. The reported start time is in the future.'));
   if(record.description&&record.description!==record.title)box.append(el('p',record.description));
   timeLine(box,'Source updated',record.updated);

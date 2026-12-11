@@ -46,6 +46,7 @@ for (const { file, rel } of sample) {
 
   if (kind === 'none' || kind === 'all') { if (marks) bad.push(`${rel}: journey-content on a page without in-content ads`); }
   else if (marks > 1) bad.push(`${rel}: journey-content ${marks} times`);
+  else if (kind === 'media') { if (marks !== 1 || !/<section class="mc-facts journey-content"/.test(html)) bad.push(`${rel}: journey-content must be on the facts section only`); }
   else if (!LIVE && markContent(bare).html !== adsOff.replace(PRIV_RE, '')) bad.push(`${rel}: journey-content missing or not on the direct parent of the paragraphs`);
 
   if (kind === 'none') { if (tags || raw || blocks) bad.push(`${rel}: should carry no ad markup (script ${raw}, blocklist ${blocks})`); continue; }
@@ -60,6 +61,7 @@ for (const { file, rel } of sample) {
 // wrong element (a map panel, a live data box) fails here instead of shipping.
 if (!LIVE && c.enabled) for (const [rel, cls] of Object.entries(c.contentExpect || {})) {
   if (!existsSync(resolve(ROOT, rel))) { bad.push(`contentExpect: ${rel} missing`); continue; }
+  if (c.mediaPagesOn && (c.mediaPages || []).some((x) => rel.startsWith(x))) continue; // checked as 'media' above
   const html = readFileSync(resolve(ROOT, rel), 'utf8');
   const tag = (html.match(/<[a-z][a-z0-9]*\s[^>]*\bjourney-content\b[^>]*>/i) || [''])[0];
   if (cls === null ? tag : !new RegExp(`class="[^"]*\\b${cls}\\b`).test(tag)) bad.push(`contentExpect: ${rel} has journey-content on ${tag || 'nothing'}, expected ${cls ?? 'none'}`);
