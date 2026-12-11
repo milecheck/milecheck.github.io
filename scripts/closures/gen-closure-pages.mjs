@@ -21,6 +21,25 @@ function statusOf(c) {
 }
 const banner = c => { const s = statusOf(c); return `<!-- status:start --><p style="border-left:4px solid ${s.color};padding:8px 12px;background:#f6f4ec;margin:12px 0"><strong>${s.text}</strong> Last checked ${esc(fmt(c.verifiedAt))}.</p><!-- status:end -->`; };
 
+// Which closures still count as current (Leah 12/10: the list showed closures that ended in October).
+// A closure leaves the /closures/ list, its map dot and the "Other long closures" lists when:
+//  - a person marked it reopened, or
+//  - its scheduled end has passed (even if the DOT feed still lists it), or
+//  - it has been out of the DOT feed (unconfirmed) and nobody has seen it in the feed for 7 days.
+// A closure with no posted end date stays while the feed still lists it. Its page stays up as a record.
+const NOW = Date.now();
+const STALE_DAYS = 7;
+const endMs = c => (c.schedule?.endsAt ? Date.parse(c.schedule.endsAt) : null);
+function isCurrent(c) {
+  const st = c.status || { state: 'reported-closed' };
+  if (st.state === 'reopened') return false;
+  const end = endMs(c);
+  if (end && NOW > end) return false;
+  if (st.state === 'unconfirmed' && NOW - Date.parse(c.verifiedAt + 'T12:00:00Z') > STALE_DAYS * 864e5) return false;
+  return true;
+}
+const current = items.filter(isCurrent);
+
 const SITE = 'https://milecheckapp.com';
 const stateSlug = s => s.toLowerCase().replace(/ /g, '-');
 // Header and footer come from a live road-conditions page so these pages match the site.
@@ -44,7 +63,7 @@ for (const c of items) {
     [`Where is the ${c.road} closure?`, `${c.road}, ${c.between}, ${c.state}. ${c.dir}.`],
     [`How do I get around it?`, c.around],
   ];
-  const nearby = items.filter(o => o.state === c.state && o.slug !== c.slug);
+  const nearby = current.filter(o => o.state === c.state && o.slug !== c.slug);
   const crumbs = [['MileCheck', `${SITE}/`], ['Road closures', `${SITE}/closures/`], [c.state, `${SITE}/road-conditions/${sSlug}/`], [c.road, url]];
   const ld = [
     { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url, name: h1, description: desc, inLanguage: 'en-US',
@@ -133,18 +152,19 @@ ${FOOTER}
 {
   const idx = 'closures/index.html';
   let s = fs.readFileSync(idx, 'utf8');
-  const data = items.map(c => ({ slug: c.slug, t: statusOf(c).prefix + c.title, w: c.when, lat: c.lat, lon: c.lon, col: statusOf(c).color }));
+  const data = current.map(c => ({ slug: c.slug, t: statusOf(c).prefix + c.title, w: c.when, lat: c.lat, lon: c.lon, col: statusOf(c).color, e: endMs(c) }));
   // One list per state, states in alphabetical order (Leah, 2026-10-01: "divide by
-  // state?"). data-k stays the index into `items`, which the map script uses.
-  const states = [...new Set(items.map(c => c.state))].sort();
-  const links = states.map(st => `<p style="font-weight:600;margin:10px 0 2px">${esc(st)}</p><ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.7">${items.map((c, k) => c.state === st ? `<li><button type="button" class="lc-go" data-k="${k}">${esc(statusOf(c).prefix + c.title)}</button> · ${esc(c.when)} · <a href="/closures/${c.slug}/">details</a></li>` : '').join('')}</ul>`).join('');
-  const block = `<!-- big:start --><div style="max-width:1160px;margin:6px auto 0;padding:0 20px"><p style="font-weight:700;margin:0 0 4px">Long closures</p>${links}</div>
+  // state?"). data-k is the index into `current` (the D array), which the map script uses.
+  const states = [...new Set(current.map(c => c.state))].sort();
+  const links = states.map(st => `<p class="lc-st" style="font-weight:600;margin:10px 0 2px">${esc(st)}</p><ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.7">${current.map((c, k) => c.state === st ? `<li data-end="${endMs(c) || ''}"><button type="button" class="lc-go" data-k="${k}">${esc(statusOf(c).prefix + c.title)}</button> · ${esc(c.when)} · <a href="/closures/${c.slug}/">details</a></li>` : '').join('')}</ul>`).join('');
+  const none = '<p id="lcNone" style="margin:0;font-size:15px;color:#5b6670">No long closures on our list right now.</p>';
+  const block = `<!-- big:start --><div style="max-width:1160px;margin:6px auto 0;padding:0 20px"><p style="font-weight:700;margin:0 0 4px">Long closures</p>${links || none}</div>
 <style>.lc-go{background:none;border:0;padding:0;font:inherit;color:#1a5fb4;text-decoration:underline;cursor:pointer;text-align:left}</style>
-<script>window.addEventListener('load',function(){if(typeof map==='undefined'||!window.L)return;var D=${safeJson(data)};var mk=D.map(function(c){return L.circleMarker([c.lat,c.lon],{radius:8,color:'#fff',weight:3,fillColor:c.col,fillOpacity:1}).bindPopup('<strong>'+c.t.replace(/</g,'&lt;')+'</strong><br>'+c.w.replace(/</g,'&lt;')+'<br><a href="/closures/'+c.slug+'/">Details →</a>').addTo(map);});document.querySelectorAll('.lc-go').forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.k,c=D[k];var el=document.getElementById('clmap');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});map.flyTo([c.lat,c.lon],10,{duration:.9});setTimeout(function(){mk[k].openPopup();},950);});});});</script><!-- big:end -->`;
+<script>window.addEventListener('load',function(){if(typeof map==='undefined'||!window.L)return;var D=${safeJson(data)};var now=Date.now();document.querySelectorAll('li[data-end]').forEach(function(li){var e=+li.dataset.end;if(e&&now>e)li.hidden=true;});document.querySelectorAll('.lc-st').forEach(function(h){var u=h.nextElementSibling;if(u&&!u.querySelector('li:not([hidden])')){h.hidden=true;u.hidden=true;}});var mk=D.map(function(c){if(c.e&&now>c.e)return null;return L.circleMarker([c.lat,c.lon],{radius:8,color:'#fff',weight:3,fillColor:c.col,fillOpacity:1}).bindPopup('<strong>'+c.t.replace(/</g,'&lt;')+'</strong><br>'+c.w.replace(/</g,'&lt;')+'<br><a href="/closures/'+c.slug+'/">Details →</a>').addTo(map);});document.querySelectorAll('.lc-go').forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.k,c=D[k];var el=document.getElementById('clmap');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});map.flyTo([c.lat,c.lon],10,{duration:.9});setTimeout(function(){if(mk[k])mk[k].openPopup();},950);});});});</script><!-- big:end -->`;
   if (s.includes('<!-- big:start -->')) s = s.replace(/<!-- big:start -->[\s\S]*?<!-- big:end -->/, () => block);
   else s = s.replace('\n  <div class="cl-wrap">', `\n  ${block}\n\n  <div class="cl-wrap">`);
   fs.writeFileSync(idx, s);
-  console.log('linked', items.length, 'from', idx);
+  console.log('linked', current.length, 'current of', items.length, 'from', idx);
 }
 
 // Separate sitemap so these don't wait on the main sitemap.xml.
