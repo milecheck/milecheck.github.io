@@ -946,7 +946,7 @@ function faq(c){
       [`Where can I see ${c.name} traffic cameras?`,
         `On the <a href="#comap">map above</a>. ${c.cityLayer ? 'Green dots are ' : 'The dots are '}${c.dot} highway cameras, with the route and ${marker(c)} where the agency provides one. ${c.cityLayer ? `Orange dots are City of ${c.name} cameras. ` : ''}${whole}, see <a href="../${ss}/">${sn} traffic cameras</a>.`],
       [`Do I need an account to view the cameras?`,
-        `No. You can view the cameras on this website without an account. The <a href="/get/" target="_blank" rel="noopener">MileCheck app</a> is a paid subscription with a free trial. It shows highway cameras and your ${marker(c)} as you drive.${c.cityLayer ? ' City street cameras are on this website only.' : ''}`],
+        `No. You can view the cameras on this website without an account. The <a href="/get/" target="_blank" rel="noopener">MileCheck app</a> is a paid subscription with a 2-week trial. It shows highway cameras and your ${marker(c)} as you drive.${c.cityLayer ? ' City street cameras are on this website only.' : ''}`],
       [`Which highways have cameras in ${c.name}?`, c.freeways],
       [`How do I check ${c.name} traffic before I leave?`,
         `Open the <a href="#comap">map above</a> and tap a camera near your route to see its latest image. Images refresh every few minutes, so check the time on the picture. The app updates your ${marker(c)} as you drive.`],

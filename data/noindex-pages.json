@@ -7,26 +7,8 @@
   ],
   "files": [],
   "_comment_2026_11_24": "Ad review (Google Ad Manager / AdSense denied the site three times with no reason). Google's publisher policies bar ads on screens used for alerts or navigation, pages built from other sites' images, and auto-generated near-duplicate pages. leafDirs noindexes every page under these sections except the hub, so the indexed site is the written guides, passes, corridors, blog and the mile-marker map. Leah 2026-11-24: 'whatever it takes to get approved'. To undo after approval, remove a section from leafDirs and delete the robots meta from its pages.",
-  "leafDirs": [
-    "cameras",
-    "ski",
-    "road-conditions",
-    "thanksgiving",
-    "move-over-laws",
-    "rest-areas",
-    "mountains",
-    "seasonal",
-    "bridges",
-    "chain-laws",
-    "seattle-drawbridges",
-    "corridors",
-    "es",
-    "fr",
-    "pt",
-    "pa",
-    "vi",
-    "zh"
-  ],
+  "leafDirs": [],
+  "_comment_2026_12_11": "Ads are off (Leah 12/11), so the 2026-11-24 ad-review sections (cameras, ski, road-conditions, thanksgiving, move-over-laws, rest-areas) are back in search: removed from leafDirs and their robots meta stripped. The 2026-11-27 low-click sections above are unchanged.",
   "_comment_keep": "2026-11-25 Leah: pages with 50+ Google clicks in the last 30 days stay indexed (Search Console 10/26-11/24, both properties).",
   "keepFiles": [
     "bridges/florida/index.html",
@@ -147,5 +129,6 @@
     "seattle-drawbridges/south-park-bridge/index.html",
     "ski/telluride/index.html"
   ],
-  "_comment_2026_11_27": "2026-11-27 Leah: 'noindex the thin pages now', 'we can add them back later', AdSense/Ad Manager keep denying. Template-generated pages with under 10 Search Console clicks in 90 days (both properties, max of the two, 2026-08-27 to 2026-11-25) are noindexed: mountains spot pages, seasonal, bridges, chain-laws, seattle-drawbridges, corridors, translations, October state reports. Pages with 10+ clicks are in keepFiles. Full list: data/noindex-2026-11-27.txt. To undo, remove the dir from leafDirs/dirs and rerun finish-pages, then delete the robots meta from those pages."
+  "_comment_2026_11_27": "2026-11-27 Leah: 'noindex the thin pages now', 'we can add them back later', AdSense/Ad Manager keep denying. Template-generated pages with under 10 Search Console clicks in 90 days (both properties, max of the two, 2026-08-27 to 2026-11-25) are noindexed: mountains spot pages, seasonal, bridges, chain-laws, seattle-drawbridges, corridors, translations, October state reports. Pages with 10+ clicks are in keepFiles. Full list: data/noindex-2026-11-27.txt. To undo, remove the dir from leafDirs/dirs and rerun finish-pages, then delete the robots meta from those pages.",
+  "_comment_2026_12_11b": "2026-12-11 (later): ads are off, so the 2026-11-27 low-click sections (mountains, seasonal, bridges, chain-laws, seattle-drawbridges, corridors, es, fr, pt, pa, vi, zh) are back in search too: removed from leafDirs and their robots meta stripped. The Oct 30 old-report dirs above stay noindex."
 }

@@ -61,10 +61,14 @@ export function needsPrivacy(rel, html, c) {
 // A page with an interactive map: it loads the shared map kit or Leaflet (comments ignored).
 export const isMapPage = (html) => /<script\s[^>]*src\s*=\s*["']?[^"'>]*(map-kit|leaflet)[^"'>]*\.js/i.test(stripComments(html));
 
-// What a page should carry: 'none' | 'all' (script + block every ad) | 'map' | 'full'.
+// What a page should carry: 'none' | 'all' (script + block every ad) | 'map' | 'media' | 'full'.
 // Ignores c.enabled: callers decide what "off" means.
 export function classify(rel, html, c) {
   const p = rel.split(sep).join('/');
+  // Camera and pass pages (Leah 11/30): when mediaPagesOn, ads sit below the camera/map only
+  // (in-content ads limited to the facts section) plus the sticky footer. Checked before
+  // noScript, which still lists cameras/ and passes/ for when the flag is off.
+  if (c.mediaPagesOn && (c.mediaPages || []).some((x) => p.startsWith(x)) && HEAD_CLOSE_RE.test(html) && !isNoindex(html) && /class="mc-facts"/.test(html)) return 'media';
   if (c.noScript.some((x) => p === x || p.startsWith(x))) return 'none';
   if (isFullScreenTool(p, c)) return 'none';
   if (!HEAD_CLOSE_RE.test(html)) return 'none';
@@ -76,6 +80,7 @@ export function classify(rel, html, c) {
 
 export function blockDiv(kind, c) {
   if (kind === 'all') return `${BSTART}<div id="ad-management-config-settings" data-blocklist-all="1"></div>${BEND}`;
+  if (kind === 'media') return `${BSTART}<div id="ad-management-config-settings" ${c.mediaBlock.map((u) => `data-blocklist-${u}="1"`).join(' ')}></div>${BEND}`;
   if (kind === 'map') return `${BSTART}<div id="ad-management-config-settings" ${c.mapBlock.map((u) => `data-blocklist-${u}="1"`).join(' ')}></div>${BEND}`;
   return '';
 }
@@ -112,3 +117,6 @@ export function pages(root) {
   walk(root);
   return out.map((f) => ({ file: f, rel: relative(root, f) }));
 }
+
+// 'media' pages: journey-content goes on the facts section below the camera/map, nowhere else.
+export const markFacts = (html) => html.replace('<section class="mc-facts"', '<section class="mc-facts journey-content"');

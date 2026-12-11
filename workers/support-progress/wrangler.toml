@@ -1,0 +1,14 @@
+# Deploy with: npx wrangler deploy   (from this folder, after the secret is set; see README.md)
+name = "milecheck-support-progress"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+routes = [{ pattern = "api.milecheckapp.com/support/progress", zone_name = "milecheckapp.com" }]
+
+[vars]
+ALLOW_ORIGIN = "https://milecheckapp.com"
+GOAL_START = "2026-12-11T00:00:00-08:00"
+# Fill in the five plink_ ids from Stripe > Payment links (not the buy.stripe.com addresses).
+PAYMENT_LINKS = "plink_REPLACE_1,plink_REPLACE_3,plink_REPLACE_5,plink_REPLACE_10,plink_REPLACE_OTHER"
+
+# STRIPE_KEY is a secret: npx wrangler secret put STRIPE_KEY

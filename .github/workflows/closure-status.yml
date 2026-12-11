@@ -20,6 +20,8 @@ jobs:
       # Put back what the generator leaves off (map kit, store tags, signup, Search link, QR box,
       # footer link, linked JSON-LD). Without this every run stripped them from the closure pages.
       - run: node scripts/finish-pages.mjs --pages-only
+      # The support line and Roy's support card (12/08) aren't part of finish-pages, so put them back too.
+      - run: node scripts/add-support-lines.mjs && node scripts/add-support-card.mjs
       - name: Commit if changed
         run: |
           git config user.name "milecheck-bot"

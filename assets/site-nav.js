@@ -119,7 +119,7 @@
   function show() {
     if (shown) return; shown = true;
     var css = d.createElement('style');
-    css.textContent = '#mc-appbar{position:fixed;left:8px;right:8px;bottom:8px;z-index:9000;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:#16181a;color:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.28);font:14px/1.25 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;transform:translateY(130%);transition:transform .3s ease}#mc-appbar.on{transform:none}#mc-appbar img{width:40px;height:40px;border-radius:9px;flex:none}#mc-appbar .t{flex:1;min-width:0}#mc-appbar .t b{display:block;font-weight:650}#mc-appbar .t span{display:block;font-size:12px;opacity:.8;margin-top:2px}#mc-appbar a.go{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#00c880;color:#0e1116;font-weight:700;border-radius:10px;text-decoration:none}#mc-appbar button{flex:none;width:32px;height:44px;background:none;border:0;color:#fff;font-size:20px;opacity:.7;cursor:pointer}';
+    css.textContent = '#mc-appbar{position:fixed;left:8px;right:8px;bottom:8px;z-index:9000;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:#16181a;color:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.28);font:14px/1.25 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;transform:translateY(130%);transition:transform .16s cubic-bezier(.4,0,1,1)}#mc-appbar.on{transform:none;transition:transform .24s cubic-bezier(.2,.8,.2,1)}#mc-appbar img{width:40px;height:40px;border-radius:9px;flex:none}#mc-appbar .t{flex:1;min-width:0}#mc-appbar .t b{display:block;font-weight:650}#mc-appbar .t span{display:block;font-size:12px;opacity:.8;margin-top:2px}#mc-appbar a.go{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#00c880;color:#0e1116;font-weight:700;border-radius:10px;text-decoration:none}#mc-appbar button{flex:none;width:44px;height:44px;margin:-4px -6px -4px -8px;background:none;border:0;color:#fff;font-size:20px;opacity:.7;cursor:pointer}';
     d.head.appendChild(css);
     var bar = d.createElement('div'); bar.id = 'mc-appbar'; bar.setAttribute('role', 'complementary'); bar.setAttribute('aria-label', 'Get the MileCheck app');
     bar.innerHTML = '<img src="/images/favicon.png" alt="" width="40" height="40"><div class="t"><b>Mile markers and road alerts on your phone</b><span></span></div><a class="go" rel="noopener">Get the app</a><button type="button" aria-label="Close">×</button>';
@@ -128,7 +128,7 @@
     if (ios && w.fetch) fetch('/data/app-rating.json').then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { var t = iosText(j); if (t) line.textContent = t; }).catch(function () {});
     bar.querySelector('a.go').href = store;
-    bar.querySelector('button').onclick = function () { bar.classList.remove('on'); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} setTimeout(function () { bar.remove(); }, 350); };
+    bar.querySelector('button').onclick = function () { bar.classList.remove('on'); try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} setTimeout(function () { bar.remove(); }, 200); };
     d.body.appendChild(bar);
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('on'); }); });
   }
