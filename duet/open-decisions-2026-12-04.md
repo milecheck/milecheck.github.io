@@ -15,7 +15,7 @@ None of these PRs has been checked on a real phone.
 - Merged early Dec 11 (Pacific): website #29 (ads off), #30 (393 pages back in search), #31 (support goal), #32 (Live maps fixes), #25 (sponsor dates), #27 (Live maps on phones), #33 (Keep exploring at the end), #34 (Oregon and Washington road conditions today), #28 (tanker article). #26 closed.
 - Desktop then put the Nov 27 sections and translations back in search (sitemap 925 to 1,465 URLs), so the PR #30 question about those pages is answered.
 - Still open on the privacy repo: #2 (close it), #5 (still needed: the live policy still mentions Mediavine twice), #3, #4.
-- Every open website PR except #11 and #19 now conflicts with main.
+- Every open website PR except #11, #19 and new #35 (pass job blank-line fix) now conflicts with main.
 
 ## 1. Open PRs, in suggested merge order
 
@@ -27,13 +27,14 @@ After each merge, re-check the next PR for conflicts before merging it. Most of 
 | 1 | milecheck-privacy #5 (draft) | Search snippet, summary box and location line say the website shows no ads | Can merge | The live policy still says the website shows ads from Mediavine in two places. Merge first. |
 | 2 | milecheck-privacy #3 | Terms and privacy cover the website, state privacy rights, copyright complaints | Can merge | Check it says nothing about ads on the website before merging. Lawyer items in section 2. |
 | hold | milecheck-privacy #4 | Policy text for app Live Traffic, Expo Observe, upgrade-screen errors | Conflicts | Don't merge until the app build with those features ships. Rebase then. |
-| 3 | website #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
-| 4 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Touches `assets/map-kit.js`, which merged #32 also changed; GitHub still says it merges cleanly. Not tested live. |
-| 5 | website #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP images | Conflicts | About 820 files. Biggest rebase: pass and map pages changed in #27, #32, #33. Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
-| 6 | website #17 | Footer road-safety line, full legal links, /accessibility/ page | Conflicts | About 1,500 files, mostly the footer line. Check the merged footer doesn't show links twice. |
-| 7 | website #18 | Skip link, visible keyboard focus, readable label contrast | Conflicts | About 1,600 files. Overlaps merged #23 (tap targets, motion); keep #23's changes. |
-| 8 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts | Shares chain-law and road-condition pages with merged #32. On some pages the number sits on a heading; fix while rebasing. |
-| 9 | website #10, #12, #13, #21 | Articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake (#13), trucker light flashes (#21, draft) | All conflict | All add a card to `blog/index.html` and lines to `sitemap.xml`, `search-index.json` and the data files, which merged #28 and the Dec 11 sitemap rebuild also changed. Keep every entry; re-run `node scripts/build-sitemap.mjs` after. Questions in #21: keep the forum citation? slug OK? |
+| 3 | website #35 | Pass job stops adding a blank line above the pass answer on every run | Can merge | One script (`scripts/bake-pass-status.mjs`); nothing else open touches it. Merge early: it stops the pass pages changing on every run, which makes the other rebases smaller. |
+| 4 | website #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
+| 5 | website #11 | Website maps no longer go blank when zoomed in | Can merge | Touches `assets/map-kit.js`, which merged #32 also changed; GitHub still says it merges cleanly. Not tested live. |
+| 6 | website #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP images | Conflicts | About 820 files. Biggest rebase: pass and map pages changed in #27, #32, #33. Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
+| 7 | website #17 | Footer road-safety line, full legal links, /accessibility/ page | Conflicts | About 1,500 files, mostly the footer line. Check the merged footer doesn't show links twice. |
+| 8 | website #18 | Skip link, visible keyboard focus, readable label contrast | Conflicts | About 1,600 files. Overlaps merged #23 (tap targets, motion); keep #23's changes. |
+| 9 | website #15 | Numbered sources at the bottom of every page that has them (about 180 pages) | Conflicts | Shares chain-law and road-condition pages with merged #32. On some pages the number sits on a heading; fix while rebasing. |
+| 10 | website #10, #12, #13, #21 | Articles: full moon and king tides (#10), federal road data rule (#12), Cascadia earthquake (#13), trucker light flashes (#21, draft) | All conflict | All add a card to `blog/index.html` and lines to `sitemap.xml`, `search-index.json` and the data files, which merged #28 and the Dec 11 sitemap rebuild also changed. Keep every entry; re-run `node scripts/build-sitemap.mjs` after. Questions in #21: keep the forum citation? slug OK? |
 | close? | website #14 | Thanksgiving page fix | Conflicts | The holiday has passed. Ask Leah whether to close it. |
 
 Merged, nothing to do: website #1 (Nov 23); #22, #23, #24 (Dec 7); #25, #27 to #34 (Dec 11).
