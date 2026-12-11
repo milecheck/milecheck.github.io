@@ -382,7 +382,7 @@ function render(list,failed){
 function load(){
   Promise.all(STATES.map(function(st){return fetch(WORKER+'/incidents?state='+st,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){if(!Array.isArray(d['incident-reports']))throw new Error('payload');return d['incident-reports'];}).catch(function(){return null;});})).then(function(res){
     var failed=[],list=[];
-    res.forEach(function(arr,i){if(!arr){failed.push(DOTS[i]);return;}arr.forEach(function(r){var m=matches(r);if(!m)return;var loc=r.location||{},sl=loc['start-location']||{};list.push({k:kind(r,m.txt),byWord:m.byWord,route:(loc['route-id']||'').trim(),mp:sl['start-mile-marker']?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Report',220),at:at(r)});});});
+    res.forEach(function(arr,i){if(!arr){failed.push(DOTS[i]);return;}arr.forEach(function(r){var m=matches(r);if(!m)return;var loc=r.location||{},sl=loc['start-location']||{};list.push({k:kind(r,m.txt),byWord:m.byWord,route:(loc['route-id']||'').trim(),mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Report',220),at:at(r)});});});
     var order={closure:0,weather:1,partial:2,work:3,hazard:4,crash:5,other:6};
     list.sort(function(a,b){return order[a.k]-order[b.k]||(b.byWord-a.byWord)||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
     render(list.slice(0,40),failed);

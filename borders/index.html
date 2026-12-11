@@ -12,15 +12,15 @@
   <title>Live US border crossing wait times | MileCheck</title>
   <meta name="description" content="Live wait times at US land crossings with Canada and Mexico. Passenger and commercial delays from CBP, sorted by wait. Is San Ysidro backed up right now?">
 
-  <meta property="og:title" content="Live Border Crossing Wait Times">
-  <meta property="og:description" content="Every US/Canada and US/Mexico land crossing, live passenger and commercial wait times from CBP. Sorted by delay.">
+  <meta property="og:title" content="Live US border crossing wait times | MileCheck">
+  <meta property="og:description" content="Live wait times at US land crossings with Canada and Mexico. Passenger and commercial delays from CBP, sorted by wait. Is San Ysidro backed up right now?">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/borders/">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live Border Crossing Wait Times">
-  <meta name="twitter:description" content="Every US/Canada and US/Mexico land crossing, live passenger and commercial wait times from CBP. Sorted by delay.">
+  <meta name="twitter:title" content="Live US border crossing wait times | MileCheck">
+  <meta name="twitter:description" content="Live wait times at US land crossings with Canada and Mexico. Passenger and commercial delays from CBP, sorted by wait. Is San Ysidro backed up right now?">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
 
   <link rel="icon" type="image/png" href="../images/favicon.png">
@@ -102,7 +102,7 @@
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
-  <link rel="stylesheet" href="/assets/site-nav.css?v=20261117-1">
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
 </head>
@@ -169,7 +169,7 @@
     </div>
     <div class="bw-group" style="flex:1;min-width:230px;">
       <span class="glab">Find a crossing</span>
-      <input class="bw-search" id="bwSearch" placeholder="San Ysidro, Blaine, Laredo…">
+      <input class="bw-search" id="bwSearch" aria-label="Find a crossing" placeholder="San Ysidro, Blaine, Laredo…">
     </div>
   </div>
 
@@ -531,5 +531,6 @@ setInterval(load,300000);
 </script>
 <!-- shared hamburger toggle (was missing on this page; the global collapse in style.css needs it) -->
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

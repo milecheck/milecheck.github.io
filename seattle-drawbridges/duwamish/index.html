@@ -7,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Duwamish Waterway drawbridge status and rules</title>
   <meta name="description" content="The three drawbridges on the Duwamish Waterway, live status for the 1st Ave S and South Park bridges, and the weekday and night rules that govern them.">
-  <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://milecheckapp.com/seattle-drawbridges/duwamish/">
   <meta property="og:title" content="Duwamish Waterway drawbridge status and rules">
   <meta property="og:description" content="The three drawbridges on the Duwamish Waterway, live status for the 1st Ave S and South Park bridges, and the weekday and night rules that govern them.">
@@ -80,7 +79,7 @@
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
-  <link rel="stylesheet" href="/assets/site-nav.css?v=20261117-1">
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
 </head><body>
@@ -115,7 +114,7 @@
     <div class="sd-get">
       <div class="sd-stamp">The app</div>
       <h3>Seattle Drawbridges</h3>
-      <p>One view a day needs no payment. Premium, $9.99 a year (about 83 cents a month) or $0.99 month to month, checks as often as you like and adds CarPlay, every bridge's own page, the rule, alerts and lift history. No ads in the app.</p>
+      <p>The Now screen shows which bridge is up, any time. Premium, $9.99 once, adds CarPlay, every bridge's own page, the rule, alerts and lift history. No ads in the app.</p>
       <a href="https://apps.apple.com/us/app/id6811393568?pt=128447811&ct=seattle-drawbridges-web&mt=8" class="btn btn-primary" data-store="ios" rel="noopener">Get it on the App Store</a>
       <a href="https://play.google.com/store/apps/details?id=app.milecheck.seattledrawbridges&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dseattle-drawbridges" class="sd-play" data-store="play" rel="noopener">Get it on Google Play</a>
     </div>
@@ -131,7 +130,7 @@
       </div>
       <div class="sd-card">
         <h3>Seattle Drawbridges</h3>
-        <p>One view a day needs no payment. It shows which of the five monitored bridges is up right now, and for how long. Premium, $9.99 a year (about 83 cents a month) or $0.99 month to month, checks as often as you like and adds CarPlay and every bridge's own page: its opening rule, its live status detail, a push when a bridge you chose goes up, the lift history MileCheck keeps for it, and four more colour schemes. No account needed. No ads in the app. Your location stays on your phone.</p>
+        <p>The Now screen shows which of the five monitored bridges is up right now, and for how long. Premium, $9.99 once, adds CarPlay and every bridge's own page: its opening rule, its live status detail, a push when a bridge you chose goes up, the lift history MileCheck keeps for it, and four more colour schemes. No account needed. No ads in the app. Your location stays on your phone.</p>
         <div class="sd-cta"><a href="https://apps.apple.com/us/app/id6811393568?pt=128447811&ct=seattle-drawbridges-web&mt=8" class="btn btn-primary" data-store="ios" rel="noopener">Get it on the App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.seattledrawbridges&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dseattle-drawbridges" class="sd-play" data-store="play" rel="noopener">Get it on Google Play</a></div>
       </div></div>
   </div>
@@ -175,7 +174,7 @@
   function block(){
     if(poll){clearInterval(poll);poll=null;}
     document.querySelectorAll('[data-kv]').forEach(function(el){el.className=el.className.replace(/\b(UP|DOWN|NONE|WAIT)\b/g,'')+' NONE';el.textContent=el.classList.contains('sd-v')?'IN THE APP':'in the app';});
-    document.querySelectorAll('[data-line]').forEach(function(el){el.innerHTML='No views left today. Subscribe to check as often as you like. <span style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"><a href="https://apps.apple.com/us/app/id6811393568?pt=128447811&ct=free-check&mt=8" class="btn btn-primary" data-store="ios" rel="noopener" style="display:inline-block;">Get it on the App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.seattledrawbridges&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dlimit%26utm_campaign%3Dfree-check" class="sd-play" data-store="play" rel="noopener">Get it on Google Play</a></span>';});
+    document.querySelectorAll('[data-line]').forEach(function(el){el.innerHTML='No views left today. Unlock in the app to check as often as you like. <span style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;"><a href="https://apps.apple.com/us/app/id6811393568?pt=128447811&ct=free-check&mt=8" class="btn btn-primary" data-store="ios" rel="noopener" style="display:inline-block;">Get it on the App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.seattledrawbridges&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dlimit%26utm_campaign%3Dfree-check" class="sd-play" data-store="play" rel="noopener">Get it on Google Play</a></span>';});
     var n=document.getElementById('sd-count'); if(n){n.textContent='No views left today';}
     document.querySelectorAll('.sd-meta').forEach(function(m){m.style.display='none';});
     stores();
@@ -194,12 +193,12 @@
   go(); poll=setInterval(go,120000);
 })();
 </script>
-  <!-- qlinks:start -->
-<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/how-do-boats-ask-a-drawbridge-to-open/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do boats ask a drawbridge to open?</a> &middot; <a href="/is-there-a-drawbridge-status-api/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there a drawbridge status API?</a></p>
-<!-- qlinks:end -->
-<!-- dq:start -->
+  <!-- supportline:start --><div class="mc-supportline" style="max-width:760px;margin:18px auto;padding:12px 16px;border-top:1px solid #e6e8ec;border-bottom:1px solid #e6e8ec;font:15px/1.5 Inter,-apple-system,system-ui,sans-serif;color:#3b414c"><p style="margin:0">Beat the bridge? Chip in to help cover our data and server costs. <a href="https://buy.stripe.com/aFabJ39gobe40DAe18aAw08" data-mc-support="drawbridge" rel="noopener" style="color:#0f7a4f;font-weight:600">Support MileCheck &rarr;</a></p><p data-mc-goal hidden style="margin:6px 0 0;font-size:14px;color:#0f7a4f;font-weight:600"></p></div><!-- supportline:end --><!-- dq:start -->
 <aside class="dq" aria-label="Get MileCheck on your phone"><style>.dq{display:none}@media (min-width:900px) and (hover:hover) and (pointer:fine){.dq{display:flex;align-items:center;gap:18px;max-width:760px;margin:8px auto 28px;padding:16px 20px;border:1px solid #E5E5E5;border-radius:14px;background:#fff}.dq img{width:112px;height:112px;flex:none}.dq b{display:block;font-size:17px;margin-bottom:4px;color:#0E1116}.dq span{font-size:14.5px;line-height:1.5;color:#3a444d}}</style><img src="/assets/qr/get-seattle-drawbridges.svg" width="112" height="112" alt="QR code to get MileCheck" loading="lazy"><div><b>On a computer? Scan to get MileCheck on your phone.</b><span>Your mile marker works with no signal. Live DOT alerts and cameras need a connection. iPhone and Android.</span></div></aside>
 <!-- dq:end -->
+<!-- qlinks:start -->
+<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/how-do-boats-ask-a-drawbridge-to-open/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do boats ask a drawbridge to open?</a> &middot; <a href="/is-there-a-drawbridge-status-api/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there a drawbridge status API?</a></p>
+<!-- qlinks:end -->
 <!-- footer-hub:start -->
 <nav class="mc-hub" aria-label="Browse road conditions, cameras, chain laws and passes">
   <style>
@@ -323,11 +322,36 @@
           <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
         </ul>
       </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </details>
     </div>
   </div>
   <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
 </nav>
 <!-- footer-hub:end -->
+<!-- gear-card -->
+<section class="mc-gear" aria-label="Gear guides" style="max-width:760px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box">
+  <div style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.5">
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px">Gear for this drive</div>
+    <p style="margin:0 0 6px">Our pick for a front and rear dash cam: <a href="https://www.amazon.com/s?k=Viofo+A139+Pro+2CH&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Viofo A139 Pro 2CH on Amazon</a></p>
+    <p style="margin:0 0 6px">Our pick for a dash phone mount: <a href="https://www.amazon.com/s?k=iOttie+Easy+One+Touch+5+dash+phone+mount&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">iOttie Easy One Touch 5 dash phone mount on Amazon</a></p>
+    <div style="font-size:14px;font-weight:700;margin:10px 0 4px">More picks, compared</div>
+    <ul style="margin:0 0 8px;padding-left:20px;list-style:disc">
+      <li style="margin:2px 0"><a href="/best-dash-cams-for-your-car/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best dash cams for your car</a></li>
+    </ul>
+    <div style="font-size:14px;opacity:.75">Product links go to Amazon. MileCheck earns a commission if you buy through them. The price is the same for you.</div>
+  </div>
+</section>
+<!-- /gear-card -->
+
 <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -370,5 +394,6 @@
     </div>
   </footer>
   <script></script>
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>

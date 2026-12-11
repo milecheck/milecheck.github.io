@@ -48,6 +48,7 @@
   }
   // One renderer for a found marker and for a road the reader picked from the close-roads list.
   function show(q,picked){
+    try{window.dispatchEvent(new CustomEvent("mc:found"));}catch(e){}
     var post=q.post;
     var st0=states.find(function(s){return s.code===post.code;})||{},km=!!st0.km;
     // BC posts kilometre markers: the number is already km, only the label changes. Distance goes to metres/km.
@@ -69,7 +70,7 @@
     result.hidden=false;next.hidden=false;if(root.scrollTo)root.scrollTo(0,0);finish('Nearest recorded marker. '+post.route+(km?', kilometre ':', mile ')+pm(post,post.mile)+', '+state.name+'.',true);event(picked?'picked':'result');
   }
   button.addEventListener('click',function(){
-    var request=++revision;clear();event('start');
+    var request=++revision;clear();status.classList.remove('err');event('start');
     if(root.isSecureContext===false){fail('Open this page over HTTPS to use your location.');return;}
     if(!root.navigator.geolocation){fail('This browser cannot share your location. You can choose a highway on the map.');return;}
     button.disabled=true;button.textContent='Finding your location…';status.textContent='Allow location access when your browser asks.';
@@ -91,7 +92,7 @@
         if(!current())return;
         lastAll=[].concat.apply([],lists);lastCoords=p;
         var outcome=core.locate(p,lastAll);
-        if(outcome.kind==='empty'||outcome.kind==='distant'){fail('No recorded mile marker found within a mile of you. You can choose a highway on the map.');return;}
+        if(outcome.kind==='empty'||outcome.kind==='distant'){fail('It looks like you\u2019re off the highway.');status.className='err';status.innerHTML='It looks like you\u2019re off the highway. You can <a href="/maps/mile-markers/" data-marker-action="manual_map" style="text-decoration:underline">choose a highway on the map</a>.';return;}
         if(outcome.kind==='ambiguous'){
           finish('Which highway are you on?');
           // Each choice keeps its map link (no-JS and long-press), but a tap shows that road's answer here.
@@ -110,7 +111,9 @@
     try{root.navigator.geolocation.getCurrentPosition(onPosition,onError,{enableHighAccuracy:true,timeout:15000,maximumAge:0});}catch(error){onError(error);}
   });
   var copyText='',copyBtn=doc.getElementById('marker-copy'),copied=doc.getElementById('marker-copied');
-  if(copyBtn)copyBtn.addEventListener('click',function(){var ok=function(){copied.textContent='Copied: '+copyText;},no=function(){copied.textContent=copyText;};try{root.navigator.clipboard.writeText(copyText).then(ok,no);}catch(e){no();}});
+  // Clear feedback (Dec 7 UX pass): the button itself says Copied for a moment, then goes back.
+  var copyTimer=0;
+  if(copyBtn)copyBtn.addEventListener('click',function(){var ok=function(){copied.textContent='Copied: '+copyText;var label=copyBtn.getAttribute('data-label')||copyBtn.textContent;copyBtn.setAttribute('data-label',label);copyBtn.textContent='Copied \u2713';clearTimeout(copyTimer);copyTimer=setTimeout(function(){if(copyBtn.textContent==='Copied \u2713')copyBtn.textContent=label;copyBtn.removeAttribute('data-label');},1600);},no=function(){copied.textContent=copyText;};try{root.navigator.clipboard.writeText(copyText).then(ok,no);}catch(e){no();}});
   // Arrived from a 'Find my mile marker' button (?go=1): the reader already tapped once, start now.
   if(root.location&&/[?&]go=1\b/.test(root.location.search||""))button.click();
   doc.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-marker-action]');if(a)event(a.getAttribute('data-marker-action'));});
