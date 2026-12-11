@@ -7,6 +7,7 @@
 // page kept promising weekly updates for a month. A date can't go stale; a schedule claim can.
 //   node scripts/refresh-sponsor-page.mjs            rewrite the block, print the numbers
 //   APP_REPO=/path/to/MILECHECKAPP node scripts/refresh-sponsor-page.mjs
+console.error('Retired 12/11/2026: /sponsor/ numbers now come from data/audience.json via scripts/update-audience.mjs.'); process.exit(0);
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve, dirname } from 'node:path';
