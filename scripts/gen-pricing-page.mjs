@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const tpl = readFileSync(resolve(ROOT, 'api/plan/index.html'), 'utf8');
-const PRICES = { annual: 19.99, monthly: 4.99, trial: '2-week' };
+const PRICES = { annual: 19.99, monthly: 4.99, trial: '2-week', trialLength: 'Two weeks' };
 const twelveMonthly = +(PRICES.monthly * 12).toFixed(2); // 59.88
 const money = (n) => '$' + n.toFixed(2);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -22,7 +22,8 @@ const URL = 'https://milecheckapp.com/pricing/';
 const faq = [
   ['What do I get without paying?', 'Your current mile marker, offline in all 50 states, and the car screen on CarPlay and Android Auto. These stay included without a subscription, with no trial needed. You also get 3 camera views a day.'],
   ['What does Premium add?', 'The live map, alerts from state DOT feeds, alerts on your planned route, route planning, unlimited camera views, the camera list ahead of you with share, steep-grade warnings, and trip logging with CSV export.'],
-  ['How long is the trial?', `${PRICES.trial[0].toUpperCase()}${PRICES.trial.slice(1)}. You can cancel any time before it ends in your App Store or Google Play subscription settings and you are not charged.`],
+  ['How long is the trial?', `${PRICES.trialLength}. When it ends, it turns into the paid plan you picked unless you cancel at least 24 hours before. Cancel in your App Store or Google Play subscription settings and you are not charged.`],
+  ['Can I get a refund?', 'Apple or Google takes the payment, so ask them for a refund: Apple through Report a Problem, Google through your Google Play order history. They decide under their own refund policies.'],
   ['Do I pay more if I started earlier?', 'No. People who subscribed at an earlier price keep that price.'],
   ['Is there a plan for companies?', 'Yes. Fleet, dispatch and software teams buy the API and data licenses instead. See the plans for businesses.'],
 ];
@@ -45,7 +46,7 @@ const body = `
       <p style="margin:10px 0 0;font-size:14px">${PRICES.trial[0].toUpperCase()}${PRICES.trial.slice(1)} trial.</p></div>
   </div>
   <div class="btns" style="margin-top:18px"><a class="primary" href="/get/" style="display:inline-block;background:#0f7a4f;color:#fff;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;min-height:44px;box-sizing:border-box">Get the app</a></div>
-  <p class="lead" style="margin-top:14px">Cancel any time in your App Store or Google Play subscription settings. Early subscribers keep their price. Prices are in US dollars and can vary by country in the stores.</p>
+  <p class="lead" style="margin-top:14px">Premium renews automatically each month or year until you cancel. Cancel at least 24 hours before the renewal date in your App Store or Google Play subscription settings, and you keep Premium until the end of the period you paid for. Apple or Google takes the payment, so refunds go through them under their refund policies. Early subscribers keep their price. Prices are in US dollars and can vary by country in the stores.</p>
 </section>
 <section class="api-section faq" style="max-width:820px;margin:0 auto">
   <h2>Questions</h2>
