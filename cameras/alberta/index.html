@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../style.css?v=20261111-1">
+  <link rel="stylesheet" href="../../style.css?v=20261015-2">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
@@ -106,7 +106,7 @@
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
-  <link rel="stylesheet" href="/assets/site-nav.css?v=20261207-1">
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
 </head>
@@ -141,7 +141,7 @@
 
     <div class="co-stats">
       <div class="co-stat"><div class="n live" id="statCams">—</div><div class="l">live cameras in Alberta</div></div>
-      <div class="co-stat"><div class="n" style="font-size:16px;padding-top:4px"><a href="https://511.alberta.ca" target="_blank" rel="noopener" aria-label="Official camera source: Alberta Transportation (511 Alberta)" style="color:inherit;text-decoration:underline">511 Alberta</a></div><div class="l">camera source</div></div>
+      <div class="co-stat"><div class="n" style="font-size:16px;padding-top:4px"><a href="https://511.alberta.ca" aria-label="Official camera source: Alberta Transportation (511 Alberta)" style="color:inherit;text-decoration:underline">511 Alberta</a></div><div class="l">camera source</div></div>
       <div class="co-stat"><div class="n live" id="statPlows">—</div><div class="l">511 Alberta trucks reporting</div><div class="l" id="plowCamNote" style="color:#0369A1;margin-top:4px"></div></div>
     </div>
   </div>
@@ -227,7 +227,7 @@
     <div class="mc-signup-inner">
       <p class="mc-eyebrow">The Monthly Highway Report</p>
       <h2>Get MileCheck's monthly Highway Report</h2>
-      <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-october-2026.html">See the October report</a>. No spam.</p>
+      <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-november-2026.html">See the November report</a>. No spam.</p>
       <div class="ml-embedded" data-form="LjADY8"></div>
       <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>
     </div>
@@ -453,7 +453,7 @@ function camCard(c){
   // whenever the Worker sends one so the label doesn't read as a single
   // unambiguous statewide mile the way it does in every other state (2026-09-26).
   var loc=esc(c.route||'')+(c.county?' · '+esc(c.county)+' Co.':'')+(c.mp>0?' · '+MKR+' '+Math.round(c.mp):'');
-  if(c.stream){return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+loc+' · live video from '+DOT+'</div><video class="cc-img" id="ccVid" controls muted playsinline autoplay preload="none"'+(c.img?' poster="'+c.img+'" data-img="'+c.img+'"':'')+' aria-label="Live video: '+esc(c.title)+'"></video><div class="cc-meta">A live stream, a few seconds behind the road. Tap play if it does not start.</div>';}const bust=c.img+(c.img.includes('?')?'&':'?')+'t='+Date.now();return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+loc+' · '+DOT+'</div><div class="cc-app" style="display:flex;gap:8px;margin:6px 0"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=cameras-alberta-card&mt=8" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dcameras-alberta-card" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">Google Play</a></div><a href="'+c.img+'" target="_blank" rel="noopener" title="Open full image"><img class="cc-img" src="'+bust+'" alt="Live: '+esc(c.title)+'" onerror="this.alt=\'image unavailable\'"></a>';}
+  if(c.stream){return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+loc+' · live video from '+DOT+'</div><video class="cc-img" id="ccVid" controls muted playsinline autoplay preload="none"'+(c.img?' poster="'+c.img+'" data-img="'+c.img+'"':'')+' aria-label="Live video: '+esc(c.title)+'"></video><div class="cc-meta">A live stream, a few seconds behind the road. Tap play if it does not start.</div>';}const bust=c.img+(c.img.includes('?')?'&':'?')+'t='+Date.now();return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+loc+' · '+DOT+'</div><div class="cc-app" style="display:flex;gap:8px;margin:6px 0"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=cameras-alberta&mt=8" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcameras-alberta" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">Google Play</a></div><a href="'+c.img+'" target="_blank" rel="noopener" title="Open full image"><img class="cc-img" src="'+bust+'" alt="Live: '+esc(c.title)+'" onerror="this.alt=\'image unavailable\'"></a>';}
 // HLS playback for stream cameras (DelDOT publishes video only, 2026-09-25): hls.js wherever the browser has Media Source Extensions (every desktop and Android browser), loaded once on the first stream card; iPhone Safari plays the playlist itself, with play retried once the metadata arrives (the first call stalled in testing). One player at a time; closing the card stops it.
 var hlsInst=null,hlsLoading=null,streamGeneration=0;function loadHls(){if(window.Hls)return Promise.resolve();if(hlsLoading)return hlsLoading;hlsLoading=new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.15/hls.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);}).catch(function(e){hlsLoading=null;throw e;});return hlsLoading;}
 function stopStream(){streamGeneration++;if(hlsInst){try{hlsInst.destroy();}catch(e){}hlsInst=null;}var v=document.getElementById('ccVid');if(v){try{v.pause();v.removeAttribute('src');v.load();}catch(e){}}}
