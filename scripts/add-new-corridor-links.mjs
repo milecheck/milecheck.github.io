@@ -1,5 +1,5 @@
 // Link the corridor pages added 2026-11-11 (I-205, I-76, I-17, I-85, I-84, I-26) from the camera pages that sit on
-// those roads. A plain list item in the existing "Nearby on MileCheck" list, same pattern as add-i4-camera-links.mjs.
+// those roads. A plain list item in the existing "Keep exploring" list, same pattern as add-i4-camera-links.mjs.
 // Runs after add-related-links.mjs, which rebuilds that list. Idempotent.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const LINKS = {
@@ -12,8 +12,8 @@ const LINKS = {
 };
 let changed = 0;
 for (const [slug, { label, pages }] of Object.entries(LINKS)) {
-  const LI = `<li><a href="/corridors/${slug}/">${label}</a></li>`;
-  const re = new RegExp(`<li><a href="/corridors/${slug}/">[^<]*</a></li>`);
+  const LI = `<li><a href="/corridors/${slug}/" data-k="Interstate corridor">${label}</a></li>`;
+  const re = new RegExp(`<li><a href="/corridors/${slug}/"(?: data-k="[^"]*")?>[^<]*</a></li>`);
   for (const p of pages) {
     const f = `${p}/index.html`;
     if (!existsSync(f)) continue;
@@ -21,9 +21,9 @@ for (const [slug, { label, pages }] of Object.entries(LINKS)) {
     let s = o;
     if (re.test(s)) s = s.replace(re, LI);
     else {
-      const i = s.indexOf('<h2>Nearby on MileCheck</h2>');
+      const i = s.indexOf('<!-- related:start -->');
       const j = i < 0 ? -1 : s.indexOf('</ul>', i);
-      if (j < 0) { console.log(`no Nearby list: ${p}`); continue; }
+      if (j < 0) { console.log(`no Keep exploring list: ${p}`); continue; }
       s = s.slice(0, j) + '  ' + LI + '\n    ' + s.slice(j);
     }
     if (s !== o) { writeFileSync(f, s); changed++; }

@@ -212,11 +212,14 @@ for (const job of jobs) {
   if (job.chains) out = RE.test(html) ? html.replace(RE, block) : html;
   else {
     // Above the hero paragraph, so it sits in the first screen on a phone. Remove the old block first.
-    const bare = html.replace(/\n?<!-- passnow:start -->[\s\S]*?<!-- passnow:end -->/, '');
+    // A Mount Rainier/Hood card right under the answer (add-mountain-card.mjs) moves with it, so it stays second.
+    const card = html.match(/<!-- passnow:end -->[ \t]*(<!-- mountain-card:start -->[\s\S]*?<!-- mountain-card:end -->)/)?.[1] || '';
+    let bare = html.replace(/\n?<!-- passnow:start -->[\s\S]*?<!-- passnow:end -->/, '');
+    if (card) bare = bare.replace(card, '');
     const m = bare.match(/<p class="sub">/);
     if (!m) { skipped.push(`${job.page} (no hero paragraph)`); continue; }
     const k = bare.indexOf(m[0]);
-    out = bare.slice(0, k) + block + '\n    ' + bare.slice(k);
+    out = bare.slice(0, k) + block + card + '\n    ' + bare.slice(k);
   }
   // The map's loading text is what a crawler sees first. Say what the map is.
   out = out.replace(/(<div class="co-bs" id="coStatus">)Loading live [^<]*?…(<\/div>)/, '$1Live cameras and alerts$2');
