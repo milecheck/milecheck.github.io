@@ -545,9 +545,9 @@
 
           <a class="door" href="/milepost-dataset/">
             <p class="door-who">Mapping, analytics, insurers</p>
-            <h3>Data licences</h3>
+            <h3>Data licenses</h3>
             <p>Files for your own systems, not API calls. The mile marker dataset for all 50 states and Canada as GeoJSON and CSV, and the historical archive of road reports and bridge lifts.</p>
-            <p class="door-price">Flat yearly fee, quoted · No call limits</p>
+            <p class="door-price">Flat yearly fee from $600 · No call limits</p>
             <span class="door-go">See what you can buy &rarr;</span>
           </a>
 
@@ -563,7 +563,7 @@
             <p class="door-who">Fleets and dispatch</p>
             <h3>Fleet tools</h3>
             <p>Drivers report "I-80, mile 184." Your telematics logs coordinates. MileCheck puts the mile marker beside the vehicle. On Geotab today as an Add-In. Any other platform through the API.</p>
-            <p class="door-price">Geotab Add-In · API plans · Fleet licences quoted</p>
+            <p class="door-price">Geotab Add-In · API plans · Fleet file license from $2,500</p>
             <span class="door-go">See the fleet page &rarr;</span>
           </a>
 
@@ -596,20 +596,20 @@
       </div>
     </section>
 
-    <!-- ============== API VS LICENCE ============== -->
+    <!-- ============== API VS LICENSE ============== -->
     <section class="ent-section ent-section-alt" id="which-fits">
       <div class="container">
-        <p class="ent-section-label">API or data licence</p>
+        <p class="ent-section-label">API or data license</p>
         <h2>Two ways to buy the data. The difference is how you pay.</h2>
         <div class="fit-wrap">
           <table class="fit-table">
-            <thead><tr><th></th><th>API</th><th>Data licence</th></tr></thead>
+            <thead><tr><th></th><th>API</th><th>Data license</th></tr></thead>
             <tbody>
               <tr><th>What you get</th><td>Live mile marker lookups, live state DOT feeds, wildfires, drawbridge status, border wait times and lift history</td><td>The mile marker dataset, or the historical archive of road reports, as files</td></tr>
               <tr><th>Your software</th><td>Requests data when it needs it</td><td>Stores the file and draws its own map layer</td></tr>
-              <tr><th>How you pay</th><td>Per day of calls. Free 14-day test key, 100 calls a day. Business is quoted by the feeds you connect, up to 100,000. More is quoted.</td><td>Flat yearly fee, quoted from how you use it. No call limits.</td></tr>
+              <tr><th>How you pay</th><td>Per day of calls. Free 14-day test key, 100 calls a day. Business is quoted by the feeds you connect, up to 100,000. More is quoted.</td><td>Flat yearly fee. Starter $600, fleets from $2,500, apps from $750. Supported adds 25%. No call limits.</td></tr>
               <tr><th>Best for</th><td>Dispatch screens, routing and anything that needs live data</td><td>Map layers, lookups that only need a GPS position, analytics and claims</td></tr>
-              <tr><th>Start</th><td><a href="/api/">API page</a></td><td><a href="/api/plan/">Data licence page</a></td></tr>
+              <tr><th>Start</th><td><a href="/api/">API page</a></td><td><a href="/api/plan/">Data license page</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -624,7 +624,7 @@
         <h2>Real output, on real screens.</h2>
         <div class="proof-shots">
           <figure><a href="/images/mockups/01-fleet-dispatch-mile-marker.webp" target="_blank" rel="noopener"><img src="/images/mockups/01-fleet-dispatch-mile-marker.webp" width="1200" height="686" loading="lazy" alt="Fleet dispatch screen reading a truck's highway and mile marker from the MileCheck lookup"></a><figcaption><strong>API.</strong> A dispatch tool reads the truck's highway and mile from <code>/v1/locate</code>. <a href="/api/">Endpoints &rarr;</a></figcaption></figure>
-          <figure><a href="/images/mockups/07-data-license-delivery.webp" target="_blank" rel="noopener"><img src="/images/mockups/07-data-license-delivery.webp" width="1200" height="686" loading="lazy" alt="Data portal listing mile marker files by state in GeoJSON and CSV"></a><figcaption><strong>Data licence.</strong> Mile marker files by state in GeoJSON and CSV, plus monthly archive files. <a href="/api/plan/">What you can buy &rarr;</a></figcaption></figure>
+          <figure><a href="/images/mockups/07-data-license-delivery.webp" target="_blank" rel="noopener"><img src="/images/mockups/07-data-license-delivery.webp" width="1200" height="686" loading="lazy" alt="Data portal listing mile marker files by state in GeoJSON and CSV"></a><figcaption><strong>Data license.</strong> Mile marker files by state in GeoJSON and CSV, plus monthly archive files. <a href="/api/plan/">What you can buy &rarr;</a></figcaption></figure>
           <figure><a href="/images/sponsors/board-pendleton.webp" target="_blank" rel="noopener"><img src="/images/sponsors/board-pendleton.webp" width="900" height="506" loading="lazy" alt="Corridor board for I-84 near Pendleton with live ODOT reports, a camera and a sponsor space"></a><figcaption><strong>Corridor board.</strong> I-84 near Pendleton with live ODOT reports and a sponsor space along the bottom. <a href="/partners/corridor-boards.html">For stores &rarr;</a> · <a href="/sponsor/boards/">For sponsors &rarr;</a></figcaption></figure>
         </div>
         <p style="margin-top:20px;font-size:15px;"><a href="/api/plan/#screens" style="color:#00A86B;font-weight:700;">All eight example screens &rarr;</a> &nbsp;·&nbsp; <a href="/api/errors/" style="color:#00A86B;font-weight:700;">API limits, errors and versioning &rarr;</a> &nbsp;·&nbsp; <a href="/geotab/milecheck-addin.html" target="_blank" rel="noopener" style="color:#00A86B;font-weight:700;">The live Geotab Add-In demo &rarr;</a></p>
@@ -636,7 +636,7 @@
       <div class="container">
         <p class="ent-section-label">Why buy it instead of building it</p>
         <h2>The data is harder to build than the app.</h2>
-        <p class="ent-section-intro">Every state publishes road data its own way. MileCheck already did the 53 integrations across 19 formats, keeps them running and fixes them when a state changes its format. With a file licence, lookups never leave your systems. An API lookup sends only the coordinates in that request. MileCheck has no driver accounts and keeps no trip history.</p>
+        <p class="ent-section-intro">Every state publishes road data its own way. MileCheck already did the 53 integrations across 19 formats, keeps them running and fixes them when a state changes its format. With a file license, lookups never leave your systems. An API lookup sends only the coordinates in that request. MileCheck has no driver accounts and keeps no trip history.</p>
         <div class="proof-grid">
           <div class="proof-cell"><div class="proof-cell-num">50</div><div class="proof-cell-label"><strong>state mile marker files</strong>, from official DOT and GIS records</div></div>
           <div class="proof-cell"><div class="proof-cell-num">53</div><div class="proof-cell-label"><strong>live feeds</strong>, 50 states and 3 provinces</div></div>
@@ -700,9 +700,9 @@
           <div>
             <p class="ent-section-label">One address</p>
             <h2>Tell us what you need.</h2>
-            <p class="cta-body">Say which product, which roads or states, and how you will use it. For the API you get a key. For a data licence you get a sample file and a price. For a board or a sponsorship you get the next open slot.</p>
+            <p class="cta-body">Say which product, which roads or states, and how you will use it. For the API you get a key. For a data license you get a sample file and a price. For a board or a sponsorship you get the next open slot.</p>
             <p class="cta-body" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a href="mailto:sales@milecheckapp.com?subject=MileCheck%20for%20business&body=Product%3A%20(API%20%2F%20data%20licence%20%2F%20fleet%20%2F%20corridor%20board%20%2F%20advertising)%0ARoads%20or%20states%3A%0AHow%20we%20will%20use%20it%3A%20" style="display:inline-block;font-size:15px;font-weight:700;color:#0F1419;background:#00C880;border-radius:8px;padding:11px 20px;text-decoration:none;min-height:44px;line-height:22px;">Email sales@milecheckapp.com &rarr;</a>
+              <a href="mailto:sales@milecheckapp.com?subject=MileCheck%20for%20business&body=Product%3A%20(API%20%2F%20data%20license%20%2F%20fleet%20%2F%20corridor%20board%20%2F%20advertising)%0ARoads%20or%20states%3A%0AHow%20we%20will%20use%20it%3A%20" style="display:inline-block;font-size:15px;font-weight:700;color:#0F1419;background:#00C880;border-radius:8px;padding:11px 20px;text-decoration:none;min-height:44px;line-height:22px;">Email sales@milecheckapp.com &rarr;</a>
               <a href="#doors" style="display:inline-block;font-size:15px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,0.28);border-radius:8px;padding:11px 20px;text-decoration:none;min-height:44px;line-height:22px;">Back to the five doors &uarr;</a>
             </p>
           </div>
