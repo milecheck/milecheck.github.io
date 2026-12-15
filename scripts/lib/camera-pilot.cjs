@@ -6,7 +6,7 @@ function pilot(dir, source) {
     .replace(/<!-- supportline:start -->[\s\S]*?<!-- supportline:end -->/g,'');
   if (s.includes('/assets/camera-pilot.js')) return s;
   if (!s.includes('function camCard(') || (dir.startsWith('passes/') && !s.includes('function loadCamImg('))) throw Error('Camera entry changed: '+dir);
-  return s.replace(/<head[^>]*>/, '$&\n  <script src="/assets/camera-pilot.js?v=1" defer></script>')
+  return s.replace(/<head[^>]*>/, '$&\n  <script src="/assets/camera-pilot.js?v=3" defer></script>')
     .replace(/(function camCard\([^)]*\)\{)/, '$1if(window.mcCameraPilot && mcCameraPilot.locked())return mcCameraPilot.offer();')
     .replace(/(function loadCamImg\([^)]*\)\{)/, '$1if(window.mcCameraPilot && mcCameraPilot.locked()){mcCameraPilot.listOffer();return;}')
     .replace('map-kit.js?v=20261121b107','map-kit.js?v=20261215pilot');

@@ -30,7 +30,7 @@
   }
   function locked() { return preview || !!start && day(start)===day(Date.now()) && Date.now()-start>=duration; }
   function offer() {
-    return '<div class="mc-limit"><strong>You’ve used today’s 3 minutes on this page.</strong><p>In the MileCheck app, open 3 cameras a day for free. Revisit those cameras all day. Premium includes unlimited cameras.</p><a data-cam-store href="'+link+'" target="_blank" rel="noopener">'+(ios?'View on the App Store':'Get it on Google Play')+'</a><small>Cameras reset at midnight. You can still use the map.</small></div>';
+    return '<div class="mc-limit"><strong>You’ve used today’s 3 minutes on this page.</strong><p>In the MileCheck app, open 3 cameras a day for free. Revisit those cameras all day. Premium includes unlimited cameras.</p><a data-cam-store href="'+link+'" target="_blank" rel="noopener">'+(ios?'View on the App Store':'Get it on Google Play')+'</a><small>Cameras reset at midnight on your phone. You can still use the map.</small></div>';
   }
   const css=document.createElement('style');
   css.textContent='.mc-clock,.mc-limit{font:14px/1.4 system-ui,sans-serif;color:#18342e;background:#eef7f3;padding:10px 12px;border-radius:9px}.mc-clock{margin:8px 0}.mc-limit p{margin:7px 0}.mc-limit small{display:block;margin-top:7px}.mc-limit a{display:block;background:#075841;color:white!important;text-align:center;padding:12px 8px;font-weight:700;border-radius:8px;text-decoration:none}#coCard:has(.mc-limit){width:calc(100% - 24px);max-width:360px;padding:30px 10px 10px}#coCard .mc-limit{background:white;padding:0}.mc-app-block{display:none!important}';
