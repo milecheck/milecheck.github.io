@@ -65,9 +65,23 @@
     setTimeout(function () { b.style.opacity = '0'; setTimeout(gone, reduce ? 0 : 700); }, 5000);
   }
 
-  var DRIVE = /^\/(passes|closures|road-closures-today|road-conditions|corridors|cameras)\//.test(location.pathname);
-  var SUB = 'I run MileCheck on my own. When a storm rolls in, I want everyone to be able to check the roads for free. If you can chip in, it helps me keep the maps and cameras online. Thank you!';
+  var DRIVE = /^\/(passes|ski|closures|road-closures-today|road-conditions|corridors|cameras)\//.test(location.pathname);
   var FINDER = false;
+  function supportNote() {
+    var section = location.pathname.split('/')[1];
+    var why;
+    if (FINDER || section === 'what-mile-marker-am-i-at' || section === 'what-highway-am-i-on') {
+      why = 'If you ever have to call for help, I want you to be able to tell someone exactly where you are.';
+    } else if (section === 'passes' || section === 'ski') {
+      why = 'My stepdad drove a snowplow in Oregon. I wanted anyone heading over a pass to be able to check the road before leaving home.';
+    } else if (section === 'closures' || section === 'road-closures-today') {
+      why = 'I’d much rather you find out a road is closed while you’re still in your driveway than halfway there.';
+    } else if (section === 'cameras') {
+      why = 'I put these cameras in one place so you can see the stretch of road you’ll be driving, even across state lines.';
+    }
+    if (!why) return 'I run MileCheck on my own. When a storm rolls in, I want everyone to be able to check the roads for free. If you can chip in, it helps me keep the maps and cameras online. Thank you!';
+    return 'I run MileCheck on my own. ' + why + ' If you can chip in, it helps me keep this site free for everyone. Thank you!';
+  }
   function init() {
     style();
     var variant = ls('mc_support_variant');
@@ -127,7 +141,7 @@
     function openCard(corner) {
       if (card) return;
       fromCorner = !!corner; removeFab();
-      var head = (FINDER ? 'You found your mile marker.' : 'A note from MileCheck’s founder');
+      var head = 'A note from MileCheck’s founder';
       var amts = [[1, '$1'], [3, '$3'], [5, '$5'], [10, '$10']].map(function (a) {
         return '<a href="' + LINKS[a[0]] + '" data-amt="' + a[0] + '"' + (a[0] === 3 ? ' class="hot"' : '') + '>' + a[1] + '</a>';
       }).join('');
@@ -138,7 +152,7 @@
       var ask = '<div class="mcs-ask" hidden><p class="mcs-d">Ask Roy is in beta. Answers come from live DOT feeds and can be wrong or out of date. Check the linked page and posted signs before you drive.</p>' +
         '<button type="button" class="mcs-back">&larr; Back</button><form><textarea rows="3" maxlength="300" placeholder="Is there ice on Snoqualmie Pass?" aria-label="Your question"></textarea><button class="mcs-go" type="submit">Ask</button></form>' +
         '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day. Ask a follow-up any time.</p></div>';
-      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><div class="mcs-menu"><p class="mcs-h">' + head + '</p><p class="mcs-s">' + (FINDER ? 'MileCheck is the only site that finds your mile marker from your live location, anywhere in the US. Chip in to keep it free for everyone, or get the app for $19.99 a year.' : SUB) + '</p>' + '<div class="mcs-a">' + amts + '</div>' + rows + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div>' + ask + '</div></div>');
+      card = el('<div class="mcs-card" role="dialog" aria-label="Support MileCheck"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b"><div class="mcs-menu"><p class="mcs-h">' + head + '</p><p class="mcs-s">' + supportNote() + '</p>' + '<div class="mcs-a">' + amts + '</div>' + rows + '<div class="mcs-f"><button type="button" class="mcs-no">Not now</button><a href="/sponsor/">Business? Sponsor MileCheck →</a></div></div>' + ask + '</div></div>');
       D.body.appendChild(card);
       track('support_view', { variant: variant, goal: 0 });
       wireAsk(card);
