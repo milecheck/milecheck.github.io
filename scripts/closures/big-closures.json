@@ -1,7 +1,7 @@
 [
  {
   "slug": "us-101-hoh-river-bridge",
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-15",
   "title": "US 101 closed at the Hoh River Bridge",
   "when": "5 a.m. Oct 1 to noon Oct 6, 2026",
   "source": {
@@ -60,7 +60,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 198,
+   "missedChecks": 199,
    "note": null
   },
   "lat": 39.0618,
@@ -93,7 +93,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 14,
+   "missedChecks": 15,
    "note": "past-scheduled-end"
   },
   "lat": 48.0305,
@@ -114,7 +114,7 @@
   "id": "CARSy-595",
   "dot": "INDOT TrafficWise",
   "dotUrl": "https://indot.carsprogram.org/",
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-15",
   "source": {
    "state": "IN",
    "recordId": "CARSy-595"
@@ -147,7 +147,7 @@
   "id": "CARSy-717",
   "dot": "INDOT TrafficWise",
   "dotUrl": "https://indot.carsprogram.org/",
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-15",
   "source": {
    "state": "IN",
    "recordId": "CARSy-717"
@@ -192,7 +192,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 209,
+   "missedChecks": 210,
    "note": null
   },
   "lat": 38.6899,
@@ -225,7 +225,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 181,
+   "missedChecks": 182,
    "note": null
   },
   "lat": 41.6106,
@@ -263,7 +263,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 52,
+   "missedChecks": 53,
    "note": "past-scheduled-end"
   },
   "lat": 40.624,
@@ -284,7 +284,7 @@
   "id": "KY-TOC-24686",
   "dot": "goKY",
   "dotUrl": "https://goky.ky.gov/",
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-15",
   "source": {
    "state": "KY",
    "recordId": "KY-TOC-24686"
@@ -334,7 +334,9 @@
   "status": {
    "state": "unconfirmed",
    "missedChecks": 266,
-   "note": null
+   "note": null,
+   "lastCheckFailed": "2026-12-15T12:43:33.423Z",
+   "failReason": "empty feed"
   },
   "lat": 34.0173,
   "lon": -107.0364
@@ -366,7 +368,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 103,
+   "missedChecks": 104,
    "note": null
   },
   "lat": 36.4547,
@@ -399,7 +401,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 78,
+   "missedChecks": 79,
    "note": "past-scheduled-end"
   },
   "lat": 39.4976,
@@ -432,7 +434,7 @@
   },
   "status": {
    "state": "unconfirmed",
-   "missedChecks": 218,
+   "missedChecks": 219,
    "note": null
   },
   "lat": 39.3044,
@@ -453,7 +455,7 @@
   "id": "SD-12907881",
   "dot": "SD511",
   "dotUrl": "https://www.sd511.org/",
-  "verifiedAt": "2026-12-14",
+  "verifiedAt": "2026-12-15",
   "source": {
    "state": "SD",
    "recordId": "SD-12907881"
