@@ -1,0 +1,32 @@
+.sk-hero .eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sk-hero .eyebrow a{display:inline-flex;gap:9px;align-items:center;background:#0c353d;color:white;text-decoration:none;padding:8px 13px;border-radius:7px;letter-spacing:.08em}
+.sk-hero .eyebrow a:before{content:"";width:23px;height:16px;background:#00e094;clip-path:polygon(0 100%,37% 10%,51% 47%,68% 0,100% 100%)}
+#ski-buttons:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+#ski-buttons input,#ski-buttons button,#ski-buttons a{font:600 16px/1.35 -apple-system,BlinkMacSystemFont,sans-serif;min-height:46px;border-radius:10px;border:1px solid #8ba6a2;padding:11px 16px;color:#103d40;background:white;text-decoration:none;box-sizing:border-box}
+#ski-buttons input{flex:1 1 300px;min-width:0;max-width:600px;font-weight:400}
+#ski-buttons button{cursor:pointer}
+#ski-buttons button[aria-pressed=true],#ski-buttons button:hover{background:#083e41;color:white}
+#ski-result{display:block;font-size:14px;margin-top:9px;color:#325459;overflow-wrap:anywhere}
+.sk-states [hidden]{display:none!important}
+.sk-states .ski-star b:before{content:"★ ";color:#08754e}
+.sk-hero{padding-top:20px}
+.sk-hero .sub{margin:8px 0;max-width:920px}
+.ski-links{display:flex;flex-wrap:wrap;column-gap:18px}
+.ski-links a,.ski-get a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:#075945;text-underline-offset:3px}
+.ski-get{margin:0 auto;max-width:1160px;padding:0 20px}
+#ski-result:empty{display:none}
+#ski-app,#road-alerts,#comap{scroll-margin-top:90px}
+#ski-app{max-width:960px;margin:20px auto;padding:20px;background:#eef8f4;border-color:#cde9dd}
+#ski-app a{box-sizing:border-box;min-height:46px;display:inline-flex;align-items:center}
+.sk-hero .ski-links + #ski-buttons{margin-top:4px}
+.sk-stats .sk-stat{min-width:0;flex:1 1 0;max-width:225px;padding:10px}
+@media(max-width:650px){
+  .sk-hero .sub{font-size:15px;line-height:1.45}
+  .sk-hero .eyebrow{font-size:11px}
+  .ski-links{column-gap:12px;font-size:14px}
+  #ski-buttons button,#ski-buttons a{padding:8px 10px;font-size:14px}
+  #ski-app{margin:16px;padding:16px}
+  #ski-app h2{font-size:21px}
+  #ski-app a{padding:10px 14px}
+}
+.sk-stats .sk-stat .n{font-size:clamp(14px,3.4vw,21px);overflow-wrap:anywhere}

@@ -117,7 +117,7 @@
       <div class="lh"><span style="color:#0E1116;font-size:14px;">Chain and traction reports right now</span><span>WSDOT via MileCheck · <span id="clWhen">loading</span></span></div>
       <div class="sc-status" id="clStatus">Reading the WSDOT feed&hellip;</div>
       <div id="clRows"></div>
-      <div class="sc-note">Reports whose text names a chain control, chain law or traction rule. Reloads every five minutes.</div>
+      <div class="sc-note"><a href="https://wsdot.com/travel/real-time/mountainpasses/">WSDOT pass reports by direction</a> · <a href="/best-tire-chains-for-mountain-passes/">Where to buy tire chains</a></div>
     </div>
   </div>
 
@@ -397,28 +397,7 @@
   ml('account', '2507175');
   </script>
   <!-- End MailerLite Universal -->
-<script>
-(function(){
-var ST="WA",DOT="WSDOT",WORKER="https://api.milecheckapp.com";
-var status=document.getElementById('clStatus'),rows=document.getElementById('clRows'),when=document.getElementById('clWhen');
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function clean(t){return String(t||'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ').trim().slice(0,200);}
-function isChain(r){var t=((r.headline||'')+' '+(r['impact-desc']||'')+' '+(r.description||'')+' '+(r['road-surface-condition']||'')+' '+(r['location-name']||'')).toLowerCase();
-  if(/chain[- ]?link/.test(t))return false;
-  return /\bchains?\b[^.]{0,40}\b(required|control|controls|law|in effect)\b|\bchain control\b|traction (law|device|tire|tyre)s?\b|\br-[123]\b/.test(t);}
-function get(path,key){return fetch(WORKER+path+'?state='+ST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){if(!Array.isArray(d[key]))throw new Error('payload');return d[key];});}
-function load(){
-  Promise.all([get('/incidents','incident-reports'),get('/conditions','road-weather-reports').catch(function(){return [];})]).then(function(res){
-    var cond=res[1].map(function(r){return Object.assign({},r,{headline:((r['location-name']||'')+': '+(r['road-surface-condition']||'')).trim(),location:r.location||{'route-id':r['route-id']}});});
-    var list=res[0].concat(cond).filter(isChain).map(function(r){var loc=r.location||{},sl=loc['start-location']||{};return {route:(loc['route-id']||'').trim(),mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Chain rule posted')};});
-    if(list.length){status.className='sc-status on';status.innerHTML=list.length+(list.length===1?' chain or traction report':' chain or traction reports')+' in the '+esc(DOT)+' feed right now.<small>The DOT posting and the sign on the road are the record.</small>';}
-    else{status.className='sc-status';status.innerHTML='No chain or traction report in the '+esc(DOT)+' feed right now.<small>This is what the feed holds. Some rules are posted only on signs or on the DOT site.</small>';}
-    rows.innerHTML=list.slice(0,40).map(function(a){return '<div class="sc-row"><div class="rt">'+esc(a.route||'Report')+(a.mp?' · MP '+esc(a.mp):'')+'</div><div class="sub">'+esc(a.head)+'</div></div>';}).join('');
-    when.textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
-  }).catch(function(){status.className='sc-status err';status.innerHTML='The '+esc(DOT)+' feed could not be reached. That is an outage, not an all-clear.<small>Check the official links on this page.</small>';rows.innerHTML='';});
-}
-load();setInterval(load,300000);
-})();</script>
+<script src="/assets/wa-pass-reports.js" defer></script>
   <script src="/assets/state-pick.js" defer></script>
 <script src="/assets/support-card.js" defer></script>
 </body>

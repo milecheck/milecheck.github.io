@@ -676,6 +676,8 @@
   // with ×, and does not come back for 14 days. Page views are what the site earns
   // on, so this is a nudge, not a wall.
   (function appCard() {
+    // Ski pages have one permanent, route-specific store card below the map.
+    if (document.querySelector('[data-ski-app]')) return;
     var KEY = 'mcAppCard', seen = {}, n = 0;
     function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
     var last = +store(KEY) || 0;
@@ -694,7 +696,7 @@
       return 'Get the app';
     }
     // Page-tied headline (Leah 11-18 plan item 3): name the pass, road or state the page is about.
-    function place() {
+    function alertArea() {
       var path = location.pathname, m, h;
       var title = function (x) { return x.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); };
       if ((m = path.match(/^\/corridors\/(i-\d+[a-z]?)\/?$/i))) return m[1].toUpperCase() + ' alerts';
@@ -707,7 +709,7 @@
     }
     function show(inline) {
       if (document.getElementById('mcAppCard')) return;
-      var where = place();
+      var where = alertArea();
       var d = document.createElement('div');
       d.id = 'mcAppCard';
       d.setAttribute('role', 'dialog');
