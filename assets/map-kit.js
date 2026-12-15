@@ -677,7 +677,7 @@
   // on, so this is a nudge, not a wall.
   (function appCard() {
     // Ski pages have one permanent, route-specific store card below the map.
-    if (document.querySelector('[data-ski-app]')) return;
+    if (window.mcCameraPilot || document.querySelector('[data-ski-app]')) return;
     var KEY = 'mcAppCard', seen = {}, n = 0;
     function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
     var last = +store(KEY) || 0;
