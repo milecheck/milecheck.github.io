@@ -16,6 +16,10 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDi
 for (const f of FAM) for (const file of walk(f.dir)) {
   let s = fs.readFileSync(file, 'utf8'); const o = s;
   s = s.replace(/<!-- supportline:start -->[\s\S]*?<!-- supportline:end -->/g, '');
+  if (s.includes('/assets/camera-pilot.js')) {
+    if (s !== o) { fs.writeFileSync(file, s); n++; }
+    continue;
+  }
   const i = s.indexOf(f.before); if (i < 0) continue;
   s = s.slice(0, i) + f.html + s.slice(i);
   if (s !== o) { fs.writeFileSync(file, s); n++; }

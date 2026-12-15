@@ -573,7 +573,7 @@ for(const s of STATES){
   if(only.length&&!only.includes(s.slug))continue;
   const dir=path.join('cameras',s.slug);
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),page(s));
+  fs.writeFileSync(path.join(dir,'index.html'),require('./lib/camera-pilot.cjs')(dir,page(s)));
   n++;
   console.log('wrote cameras/'+s.slug+'/index.html  ('+s.name+', '+s.dot+')');
 }
