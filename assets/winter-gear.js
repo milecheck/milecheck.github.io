@@ -1,6 +1,12 @@
 (() => {
   const form = document.getElementById('winter-fit');
   const models = {
+    Audi:[
+      'A3','A4','A4 allroad','A5','A5 Sportback','A6','A6 allroad','A6 e-tron','A7','A8',
+      'Q3','Q4 e-tron','Q4 Sportback e-tron','Q5','Q5 Sportback','Q6 e-tron','Q7','Q8','Q8 e-tron','Q8 Sportback e-tron',
+      'S3','S4','S5','S6','S7','S8','SQ5','SQ6 e-tron','SQ7','SQ8','SQ8 e-tron',
+      'RS 3','RS 5','RS 6 Avant','RS 7','RS Q8','TT','TTS','TT RS','R8','e-tron','e-tron Sportback','e-tron GT','RS e-tron GT'
+    ],
     Chevrolet:['Silverado 1500','Silverado 2500HD','Suburban','Tahoe','Equinox'],
     Ford:['F-150','F-250','F-350','Escape','Explorer','Bronco','Transit'],
     GMC:['Sierra 1500','Sierra 2500HD','Yukon'], Honda:['CR-V','Pilot','Civic','Accord'],
