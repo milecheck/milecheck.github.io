@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="/assets/camera-pilot.js?v=2" defer></script>
+  <script src="/assets/camera-pilot.js?v=3" defer></script>
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
@@ -161,7 +161,11 @@
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
-</head>
+<style>
+.pass-links{display:flex;flex-wrap:wrap;gap:0 14px}
+.pass-links a{color:#096944;font-size:15px;font-weight:700;line-height:44px;text-decoration:underline}
+#comap,#lstCams,#snowBox,#snForecast{scroll-margin-top:96px}
+</style></head>
 <body>
 
   <header class="site-header">
@@ -189,6 +193,7 @@
   <div class="co-hero">
     <div class="eyebrow">I-90 · Washington · Elevation 3,022 ft</div>
     <h1>Snoqualmie Pass weather and road conditions</h1>
+    <nav class="pass-links" aria-label="Pass shortcuts"><a href="#comap">Map & alerts</a><a href="#lstCams">Cameras</a><a href="#snowBox">Snow</a><a href="#snForecast">Forecast</a></nav>
     
     
     
@@ -203,7 +208,7 @@
 <p style="margin:10px 0 0;font-size:14px;color:#5b6670">Read from the WSDOT feed on <span class="mc-pn-when">Dec 15, 7:27 AM PT</span>. A pass with no closure listed is not a promise it is open, and a camera picture does not show the gates. Confirm on the <a href="https://wsdot.com/travel/real-time/mountainpasses/snoqualmie" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">WSDOT page</a> before you leave. The map below updates live.</p>
 </section>
 <script src="/assets/passnow-live.js?v=1" defer></script>
-<!-- passnow:end --><!-- mountain-card:start --><div class="mc-mountain-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b">Is Mount Rainier visible right now? <a href="/mountains/rainier/" target="_blank" rel="noopener" style="color:#0E1116;font-weight:600">See Mount Rainier now</a></span><span class="mc-store-btns" style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6810003955?pt=128447811&amp;ct=mc-passes-snoqualmie-mtn&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.rainier&amp;referrer=utm_source%3Dmilecheck%26utm_medium%3Dweb%26utm_campaign%3Dmc-passes-snoqualmie-mtn" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Google Play</a></span></div><!-- mountain-card:end -->
+<!-- passnow:end -->
     <p class="sub">See the summit before you drive it. Live WSDOT cameras and real-time conditions on I-90 over Snoqualmie Pass. Snow, chains, and closures as they happen. WSDOT reports about 28,000 vehicles a day over the pass, on the main route between Seattle and Eastern Washington.</p>
     
     <div class="co-stats">
@@ -231,8 +236,8 @@
     <div class="co-list" id="snowBox"><h2>Snow at Snoqualmie Pass</h2><p class="hint">USDA SNOTEL station Olallie Meadows, 4,010 ft, 3.7 miles from the summit and about 1,000 feet above it. Depth and temperature are hourly readings from the station, not the resort's report.</p>
       <div class="co-stats sn-stats"><div class="co-stat"><div class="n" id="snDepth">—</div><div class="l">snow depth now</div></div><div class="co-stat"><div class="n" id="snDelta">—</div><div class="l">change, 24 h</div></div><div class="co-stat"><div class="n" id="snSwe">—</div><div class="l">snow water</div></div><div class="co-stat"><div class="n" id="snTemp">—</div><div class="l">temperature</div></div></div>
       <p class="m sn-asof" id="snAsOf">Reading the station.</p>
-      <h3>Forecast at the pass</h3><ul id="snFc"><li class="empty">Loading the NWS forecast.</li></ul>
-      <h3>Avalanche danger</h3><p class="m sn-avy" id="snAvy">Loading.</p>
+      <h3 id="snForecast">Forecast at the pass</h3><ul id="snFc"><li class="empty">Loading the NWS forecast.</li></ul>
+      <h3>Backcountry avalanche danger</h3><p class="m sn-avy" id="snAvy">Loading.</p>
       <h3>The Summit at Snoqualmie</h3><p class="m sn-resort">The resort posts its own snow report and lift status. <a href="https://www.summitatsnoqualmie.com/mountain-report" target="_blank" rel="noopener">Mountain report</a> · <a href="https://www.summitatsnoqualmie.com/tickets" target="_blank" rel="noopener">Tickets</a></p>
     </div>
   </section>
@@ -254,7 +259,7 @@
     <div class="co-seg"><h3>Before you leave</h3><p>Read the <a href="https://wsdot.com/travel/real-time/mountainpasses/snoqualmie" target="_blank" rel="noopener">WSDOT Snoqualmie report</a> for your direction, then look at the cameras and closure map. Check fuel, bring warm layers, charge your phone and carry chains that fit your vehicle. Practice fitting them before the trip. If you drive a truck or tow a trailer, check the separate commercial chaining rules and the posted oversize restriction.</p><p>For updates, open the WSDOT mobile app and select <strong>Notifications → Snoqualmie Pass I-90</strong>. WSDOT ended the separate I-90 text-alert service on August 31, 2026. The pass report and WSDOT’s <strong>@SnoqualmiePass</strong> account on X are other places to check. Recheck the restriction line before the climb.</p><p class="seg-src">Sources: <a href="https://www.wsdot.wa.gov/publications/fulltext/winter/winter-driving-guide.pdf" target="_blank" rel="noopener">WSDOT winter driving guide</a>, <a href="https://apps.wsdot.wa.gov/about/news/2026/i-90-text-message-alerts-are-taking-new-route-wsdot-mobile-app" target="_blank" rel="noopener">WSDOT alert migration notice</a>, <a href="https://wsdot.wa.gov/travel/mobile-app-and-social-media" target="_blank" rel="noopener">WSDOT mobile app and social media</a>.</p></div>
   </section>
 
-  <section class="co-faq">
+  <!-- mountain-card:start --><div class="mc-mountain-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b">Is Mount Rainier visible right now? <a href="/mountains/rainier/" target="_blank" rel="noopener" style="color:#0E1116;font-weight:600">See Mount Rainier now</a></span><span class="mc-store-btns" style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6810003955?pt=128447811&amp;ct=mc-passes-snoqualmie-mtn&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.rainier&amp;referrer=utm_source%3Dmilecheck%26utm_medium%3Dweb%26utm_campaign%3Dmc-passes-snoqualmie-mtn" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Google Play</a></span></div><!-- mountain-card:end --><section class="co-faq">
     <h2>Snoqualmie Pass questions, answered</h2>
     <details><summary>Is Snoqualmie Pass open right now?</summary><p>The <a href="#comap">live map above</a> shows active closures and incidents on I-90 over the pass as red and orange markers, straight from WSDOT. For closures across the whole US, see the <a href="../../closures/">road closures map</a>. The pass shuts for avalanche control and heavy snow several times each winter.</p></details>
     <details><summary>Are chains required on Snoqualmie Pass?</summary><p>Requirements change with conditions and are set by WSDOT for each direction. Read the restriction lines above, watch the <a href="#comap">live cameras</a> for snow and ice, and follow the posted signs. See what each restriction line means below.</p></details>
