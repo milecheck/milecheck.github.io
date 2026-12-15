@@ -156,7 +156,7 @@
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <script src="/assets/map-kit.js?v=20261215ski" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -188,14 +188,19 @@
   </header>
 <!-- /site-nav:header -->
 
+  <link rel="stylesheet" href="/assets/ski-roads.css">
+  <script defer src="/assets/ski-roads.js"></script>
   <div class="sk-hero">
-    <div class="eyebrow">Ski resort roads · Washington · WSDOT</div>
-    <h1>What is the road to The Summit at Snoqualmie like right now?</h1>
-    <p class="sub">I-90 at the top of Snoqualmie Pass, exits 52 to 54. This page puts WSDOT's cameras and its closure and crash reports for that road on one map. Washington publishes no plow positions, and the page says so instead of guessing. The resort's own <a href="https://www.summitatsnoqualmie.com/mountain-report" target="_blank" rel="noopener">Summit mountain report</a> covers the mountain itself.</p>
+
+    <div class="eyebrow"><a href="/ski/">All ski roads</a> Washington · WSDOT</div>
+    <h1>The Summit at Snoqualmie road conditions</h1>
+    <p class="sub">I-90 at the top of Snoqualmie Pass, exits 52 to 54. </p>
+    <div class="ski-links"><a href="#comap">Map</a><a href="#road-alerts">Road alerts</a><a href="https://wsdot.wa.gov/travel/real-time/map" target="_blank" rel="noopener">WSDOT</a><a href="https://www.summitatsnoqualmie.com/mountain-report" target="_blank" rel="noopener">Resort report</a></div>
+    <div id="ski-buttons" hidden><button type="button" id="ski-save" aria-pressed="false">Save resort</button><button type="button" id="ski-share">Share road link</button></div>
+    <span id="ski-result" role="status"></span>
     <div class="co-stats sk-stats">
-      <div class="co-stat sk-stat"><div class="n" style="font-size:15px;padding-top:5px">none published</div><div class="l">WSDOT plow positions</div></div>
-      <div class="co-stat sk-stat"><div class="n live" id="statCams">—</div><div class="l">cameras within 15 miles</div></div>
-      <div class="co-stat sk-stat"><div class="n" id="statAlerts">—</div><div class="l">closures and crashes on the road</div></div>
+      <div class="co-stat sk-stat"><div class="n live" id="statCams">Loading</div><div class="l">cameras within 15 miles</div></div>
+      <div class="co-stat sk-stat"><div class="n" id="statAlerts">Loading</div><div class="l">closures and crashes on the road</div></div>
     </div>
   </div>
 
@@ -213,6 +218,16 @@
     <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span><span><i style="background:#0f7a4f"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
   </div>
 
+  <div class="co-cta" id="ski-app" data-ski-app>
+    <h2>MileCheck for iPhone and Android</h2>
+    <p>See your mile marker offline. With a connection, MileCheck also shows road alerts ahead. Supports CarPlay and Android Auto.</p>
+    <div class="btns">
+      <a class="primary" href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=ski-summit-at-snoqualmie&mt=8" target="_blank" rel="noopener">iOS App Store</a>
+      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dski-summit-at-snoqualmie" target="_blank" rel="noopener">Google Play</a>
+    </div>
+  </div>
+
+  <p class="ski-get"><a href="/best-tire-chains-for-mountain-passes/">Compare tire chains, snow socks and winter gear</a></p>
   <div class="sk-grid">
       <div class="sk-box">
         <h2>Cameras on the way to The Summit at Snoqualmie</h2>
@@ -221,8 +236,8 @@
         <p class="pnote">Plow trucks are not shown because WSDOT does not publish where its plows are. For the states and provinces that do, see the <a href="/snowplows/">snowplow map</a>. Closures and crashes are in the next box.</p>
       </div>
       <div class="sk-box">
-        <h2>Closures and crashes on the road</h2>
-        <p class="hint">WSDOT reports on I-90 within 45 miles of the base, or on any road inside the 15 miles ring: full closures, crashes, weather, hazards and lane or ramp closures. Scheduled closures are marked. Nothing listed means nothing posted, not an all-clear.</p>
+        <h2 id="road-alerts">Road alerts</h2>
+        <p class="hint">WSDOT reports on I-90 within 45 miles of the base, or on any road within 15 miles of the base: full closures, crashes, weather, hazards and lane or ramp closures. Scheduled closures are marked. Nothing listed means nothing posted, not an all-clear.</p>
         <ul id="alertList"><li class="none">Loading the WSDOT feed&hellip;</li></ul>
       </div>
       <div class="sk-box sk-wide">
@@ -254,7 +269,7 @@
   <section class="sk-guide">
     <h2>What this page can and cannot tell you</h2>
     <p>WSDOT publishes its cameras and its closure and crash reports, and that is what this page shows. It does not publish where its trucks are, so no page can show that for Washington. The closure list is WSDOT's own feed, read every five minutes and converted to the format MileCheck uses for every state. A quiet list means WSDOT has posted nothing for these roads, which is different from a road being open.</p>
-    <p>The 15 miles ring is the search area for trucks and cameras. A truck reporting on I-90 is kept out to 45 miles from the base, the stretch a driver is actually on; anything inside the ring is kept whatever road it is on, so a truck on a side road near the base still shows. The resort's own <a href="https://www.summitatsnoqualmie.com/mountain-report" target="_blank" rel="noopener">Summit mountain report</a> is the source for snowfall, lifts and the parking lots.</p>
+    <p>Nearby cameras can show other roads. Check the road name and the time on the image. The resort's own <a href="https://www.summitatsnoqualmie.com/mountain-report" target="_blank" rel="noopener">Summit mountain report</a> is the source for snowfall, lifts and the parking lots.</p>
   </section>
 
   <section class="sk-faq">
@@ -265,14 +280,6 @@
     <details><summary>How often does this page update?</summary><p>Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the WSDOT and WSDOT feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it.</p></details>
   </section>
 
-  <div class="co-cta">
-    <h2>The same alerts on your route, as you drive</h2>
-    <p>MileCheck shows your mile marker and the WSDOT alerts ahead of you on I-90, offline in dead zones, on CarPlay and Android Auto. Premium starts with a trial.</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=ski-summit-at-snoqualmie&mt=8" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dski-summit-at-snoqualmie" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
 
   <p class="sk-related">More: <a href="/ski/">every ski resort road</a> · <a href="/snowplows/">snowplow map</a> · <a href="/passes/">mountain passes</a> · <a href="/cameras/washington/">Washington cameras</a> · <a href="/road-conditions/washington/">Washington road conditions</a> · <a href="/maps/">all maps</a></p>
 
@@ -520,7 +527,7 @@ ACCESS.forEach(function(a){L.polyline(a.pts,{color:'#ffffff',weight:8,opacity:.9
 L.circle([RES.lat,RES.lon],{radius:RES.radius*1609.34,color:'#0f7a4f',weight:1.5,dashArray:'4 5',fill:false,interactive:false}).addTo(map);
 L.marker([RES.lat,RES.lon],{icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:'<div class="sk-base" title="'+esc(RES.name)+' base">⛷</div>'}),zIndexOffset:1200,interactive:false}).addTo(map);
 var camLayer=L.layerGroup().addTo(map),alertLayer=L.layerGroup().addTo(map),plowLayer=L.layerGroup().addTo(map);
-var CAMS=[],ALERTS=[],PLOWLIST=[],plowErr=false,alertErr=false,camErr=false,plowStatewide=0,plowMarkers=[],alertMarkers=[],GROUPS=[];
+var CAMS=[],ALERTS=[],PLOWLIST=[],plowErr=false,alertErr=null,camErr=null,plowStatewide=0,plowMarkers=[],alertMarkers=[],GROUPS=[];
 var cardEl=document.getElementById('skCard'),status=document.getElementById('skStatus');
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function showCard(html){stopStream();cardEl.innerHTML='<button class="cx" aria-label="Close">×</button>'+html;cardEl.style.display='block';cardEl.querySelector('.cx').onclick=function(){cardEl.style.display='none';stopStream();};}
@@ -595,10 +602,10 @@ function draw(){
   if(PLOWS&&showPlow)PLOWLIST.forEach(function(t,i){plowMarkers[i]=L.marker([t.lat,t.lon],{icon:MCPlows.icon(t,L),zIndexOffset:t.stale?400:700}).on('click',function(){showCard(MCPlows.card(t));}).addTo(plowLayer);});
   var bits=[];
   if(PLOWS)bits.push(plowErr?'plow feed unavailable':'\uD83D\uDE9A '+MCPlows.summary(PLOWLIST));
-  bits.push(camErr?'cameras unavailable':'\uD83D\uDCF7 '+CAMS.length+(CAMS.length===1?' camera':' cameras'));
+  bits.push(camErr===null?'loading cameras':camErr?'cameras unavailable':'\uD83D\uDCF7 '+CAMS.length+(CAMS.length===1?' camera':' cameras'));
   var cc=ALERTS.filter(function(a){return !a.future&&(a.k==='closure'||a.k==='crash');}).length;
-  bits.push(alertErr?'alerts unavailable':(cc?cc+(cc===1?' closure or crash':' closures and crashes'):'no closures or crashes'));
-  status.className='co-bs sk-bs'+(plowErr&&alertErr?' err':'');status.textContent=bits.join(' · ')+' on the road';
+  bits.push(alertErr===null?'checking road alerts':alertErr?'alerts unavailable':(cc?cc+(cc===1?' closure or crash':' closures and crashes'):'no closures or crashes reported'));
+  status.className='co-bs sk-bs'+(plowErr&&alertErr?' err':'');status.textContent=bits.join(' · ');
 }
 window.skAlertGo=function(i,d){var ids=[];ALERTS.forEach(function(x,k){if(alertMarkers[k])ids.push(k);});var p=ids.indexOf(i);if(p<0)return;var j=ids[(p+d+ids.length)%ids.length],m=alertMarkers[j];map.panTo(m.getLatLng());m.openPopup();};
 var tg=function(id,fn){var el=document.getElementById(id);if(el)el.onchange=function(e){fn(e.target.checked);draw();};};
@@ -608,15 +615,24 @@ function fetchJSON(url,tries){return new Promise(function(resolve){var i=0;(func
 // A resort with a cams rule (ski-resorts.cjs) keeps the cameras on its access routes inside a milepost range, and only
 // the listed roads inside the ring; the rest keep every camera inside the ring.
 var CR=RES.cams;function camKeep(c){var d=hav(RES.lat,RES.lon,+c.lat,+c.lon),rt=(c.route||'').trim();if(!CR)return d<=RES.radius;if(CR.routes&&CR.routes.some(function(x){return normKey(x[0],RES.state)===normKey(rt,RES.state)&&isFinite(+c.mile)&&+c.mile>=x[1]&&+c.mile<=x[2];}))return true;return d<=RES.radius&&(CR.ring||[]).indexOf(rt)>=0;}
-function loadCams(){fetchJSON(WORKER+'/cameras?state='+RES.state,4).then(function(d){
-  if(!d){camErr=true;draw();return;}camErr=false;
-  CAMS=(d.cameras||[]).filter(function(c){return c.isActive!==false&&isFinite(+c.lat)&&+c.lat&&(c.imageUrl||c.streamUrl)&&camKeep(c);}).map(function(c){return {lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:(c.route||'').trim(),mp:c.mile,img:c.imageUrl||'',stream:c.imageUrl?'':(c.streamUrl||''),src:c.source==='NPS'?'National Park Service'+(c.park?', '+c.park:''):TRAFFIC,d:hav(RES.lat,RES.lon,+c.lat,+c.lon)};}).sort(function(a,b){return a.d-b.d;});
+function loadCams(){Promise.all([fetchJSON(WORKER+'/cameras?state='+RES.state,4),resortCams()]).then(function(v){var d=v[0];
+  if(!d||!Array.isArray(d.cameras)){feedUnavailable('Cams');return;}camErr=false;
+  CAMS=(d.cameras||[]).filter(function(c){return c.isActive!==false&&isFinite(+c.lat)&&+c.lat&&(c.imageUrl||c.streamUrl)&&camKeep(c);}).map(function(c){return {lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:(c.route||'').trim(),mp:c.mile,img:c.imageUrl||'',stream:c.imageUrl?'':(c.streamUrl||''),src:c.source==='NPS'?'National Park Service'+(c.park?', '+c.park:''):TRAFFIC,d:hav(RES.lat,RES.lon,+c.lat,+c.lon)};}).concat(v[1]).sort(function(a,b){return a.d-b.d;});
   GROUPS=groupCams();
   var el=document.getElementById('statCams');if(el)el.textContent=CAMS.length;
   var ul=document.getElementById('camList');if(ul)ul.innerHTML=CAMS.length?CAMS.slice(0,12).map(function(c){return '<li class="sk-go" data-cam="'+c.lat.toFixed(4)+','+c.lon.toFixed(4)+'" title="Show on the map">'+esc(c.title)+'<span class="m">'+esc(c.route||'')+(c.mp>0?' · '+MKR+' '+Math.round(c.mp):'')+' · '+(KM?Math.round(c.d*1.609)+' km':c.d.toFixed(1)+' mi')+' from the base · '+esc(c.src||TRAFFIC)+'</span></li>';}).join('')+(CAMS.length>12?'<li class="none">'+(CAMS.length-12)+' more on the map.</li>':''):'<li class="none">'+(CR?'No public camera is on the access road right now.':esc(TRAFFIC)+' has no camera within '+(KM?Math.round(RES.radius*1.609)+' km':RES.radius+' miles')+' of the base.')+'</li>';
-  draw();});}
+  draw();}).catch(function(){feedUnavailable('Cams');});}
+function feedUnavailable(type){
+  var isCam=type==='Cams';
+  if(isCam){camErr=true;CAMS=[];GROUPS=[];}else{alertErr=true;ALERTS=[];}
+  var stat=document.getElementById('stat'+type),list=document.getElementById(isCam?'camList':'alertList');
+  if(stat)stat.textContent='Unavailable';
+  if(list)list.innerHTML='<li class="none">'+(isCam?'Cameras':'Road alerts')+' unavailable. <a href="'+esc(TRAFFICURL)+'">Check '+esc(TRAFFIC)+'</a></li>';
+  if(!isCam){var cap=document.getElementById('alertCap');if(cap)cap.textContent='';}
+  draw();
+}
 function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(function(d){
-  if(!d||!Array.isArray(d['incident-reports'])){alertErr=true;draw();return;}alertErr=false;
+  if(!d||!Array.isArray(d['incident-reports'])){feedUnavailable('Alerts');return;}alertErr=false;
   var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,end:ends(r),bl:bullets(r),future:future};})
     .filter(function(a){return LISTED[a.k]&&onRoad(RES,KEYS,a.lat,a.lon,a.route);});
   var order={closure:0,crash:1,weather:2,hazard:3,partial:4};
@@ -631,7 +647,7 @@ function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(fun
     if(rows.length>SHOWN){var h=0;for(var q=0;q<SHOWN;q++)h+=rows[q].offsetHeight;ul.style.maxHeight=(h+2)+'px';ul.setAttribute('data-h',h+2);ul.style.overflowY='auto';ul.style.overscrollBehavior='contain';ul.style.borderBottom='1px solid #E5E5E5';cap.textContent='Showing 3 of '+rows.length+'. Scroll this box for the rest.';}
     else{ul.style.maxHeight='';ul.style.overflowY='';ul.style.borderBottom='';cap.textContent='';}}
   var cc=list.filter(function(a){return !a.future&&(a.k==='closure'||a.k==='crash');}).length;var el=document.getElementById('statAlerts');if(el)el.textContent=cc;
-  draw();}).catch(function(){alertErr=true;draw();});}
+  draw();}).catch(function(){feedUnavailable('Alerts');});}
 function loadPlows(){if(!PLOWS)return;fetchJSON(WORKER+'/plows?state='+RES.state,3).then(function(d){
   var el=document.getElementById('statPlows'),ul=document.getElementById('plowList'),sm=document.getElementById('plowSummary'),cn=document.getElementById('plowCamNote');
   if(!d||!Array.isArray(d.plows)){plowErr=true;if(el)el.textContent='—';if(ul)ul.innerHTML='<li class="none">The '+esc(DOT)+' plow feed is not answering right now. That is an outage, not an empty road.</li>';draw();return;}
@@ -693,7 +709,7 @@ async function snotel(){var el=document.getElementById('stBody');if(!C.snotel||!
 // WSDOT mountain pass reports for the named stretches, from the Worker's /conditions feed.
 async function passes(){var ul=document.getElementById('prList');if(!C.passReports||!ul)return;var d=await J(WORKER+'/conditions?state='+C.tzState,3);var list=d&&d['road-weather-reports'];
   ul.innerHTML=C.passReports.map(function(p){var x=(list||[]).filter(function(y){return y['location-name']===p.name;})[0];if(!x)return '<li><b>'+esc(p.label)+'</b><span class="m">'+(list?'No report in the WSDOT feed right now.':'The WSDOT feed did not load.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener">WSDOT page</a></span></li>';
-    var r=[x['restriction-one'],x['restriction-two']].filter(function(y,i,a){return y&&a.indexOf(y)===i;}).join(' / ');var txt=String(x['road-surface-condition']||'').slice(0,240);
+    var r=['restriction-one','restriction-two'].map(function(k){return x[k]&&x[k+'-direction']?x[k+'-direction']+': '+x[k]:x[k];}).filter(function(y,i,a){return y&&a.indexOf(y)===i;}).join(' / ');var txt=String(x['road-surface-condition']||'').slice(0,240);
     return '<li><b>'+esc(p.label)+'</b><span class="m">'+esc(txt)+(r?' Restrictions: '+esc(r)+'.':'')+(x['air-temperature']!=null?' '+x['air-temperature']+'°F.':'')+(x['date-updated']?' WSDOT updated '+new Date(x['date-updated']).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':'')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener">WSDOT page</a></span></li>';}).join('');}
 forecast();snotel();passes();setInterval(passes,600000);
 })();</script>

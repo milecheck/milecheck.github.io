@@ -494,6 +494,7 @@ const CTA = (campaign, dot) => `    <div class="cta">
 
 // Live block: same feeds and the same chain test as /chains/.
 function liveJs(code, dot) {
+  if (code === 'WA') return '<script src="/assets/wa-pass-reports.js" defer></script>';
   return `<script>
 (function(){
 var ST=${JSON.stringify(code)},DOT=${JSON.stringify(dot)},WORKER="https://api.milecheckapp.com";
@@ -584,7 +585,7 @@ ${sp.html}
       <div class="lh"><span style="color:#0E1116;font-size:14px;">Chain and traction reports right now</span><span>${esc(s.dot)} via MileCheck · <span id="clWhen">loading</span></span></div>
       <div class="sc-status" id="clStatus">Reading the ${esc(s.dot)} feed&hellip;</div>
       <div id="clRows"></div>
-      <div class="sc-note">Reports whose text names a chain control, chain law or traction rule. Reloads every five minutes.</div>
+      ${p.code === 'WA' ? `<div class="sc-note"><a href="https://wsdot.com/travel/real-time/mountainpasses/">WSDOT pass reports by direction</a> · <a href="/best-tire-chains-for-mountain-passes/">Where to buy tire chains</a></div>` : `<div class="sc-note">Reports whose text names a chain control, chain law or traction rule. Reloads every five minutes.</div>`}
     </div>`}
   </div>
 
