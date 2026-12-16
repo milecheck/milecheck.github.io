@@ -3,11 +3,11 @@
  "updated": "2026-12-16",
  "us": {
   "name": "Total",
-  "locations": 84908,
-  "ports": 268435,
-  "l1": 643,
-  "l2": 185669,
-  "dc": 82111
+  "locations": 84874,
+  "ports": 268300,
+  "l1": 642,
+  "l2": 185536,
+  "dc": 82110
  },
  "states": [
   {
@@ -28,10 +28,10 @@
   },
   {
    "name": "Arizona",
-   "locations": 1594,
-   "ports": 4956,
+   "locations": 1593,
+   "ports": 4954,
    "l1": 2,
-   "l2": 3300,
+   "l2": 3298,
    "dc": 1654
   },
   {
@@ -52,11 +52,11 @@
   },
   {
    "name": "Colorado",
-   "locations": 3012,
-   "ports": 8147,
+   "locations": 3008,
+   "ports": 8141,
    "l1": 55,
-   "l2": 6348,
-   "dc": 1744
+   "l2": 6343,
+   "dc": 1743
   },
   {
    "name": "Connecticut",
@@ -116,18 +116,18 @@
   },
   {
    "name": "Illinois",
-   "locations": 2018,
-   "ports": 6742,
+   "locations": 2015,
+   "ports": 6736,
    "l1": 3,
-   "l2": 3414,
+   "l2": 3408,
    "dc": 3325
   },
   {
    "name": "Indiana",
-   "locations": 730,
-   "ports": 2258,
+   "locations": 723,
+   "ports": 2232,
    "l1": 0,
-   "l2": 1170,
+   "l2": 1144,
    "dc": 1088
   },
   {
@@ -172,18 +172,18 @@
   },
   {
    "name": "Maryland",
-   "locations": 1689,
-   "ports": 5672,
+   "locations": 1688,
+   "ports": 5670,
    "l1": 12,
-   "l2": 4005,
+   "l2": 4003,
    "dc": 1655
   },
   {
    "name": "Massachusetts",
-   "locations": 4677,
-   "ports": 12077,
+   "locations": 4666,
+   "ports": 12000,
    "l1": 6,
-   "l2": 10005,
+   "l2": 9928,
    "dc": 2066
   },
   {
@@ -268,10 +268,10 @@
   },
   {
    "name": "New York",
-   "locations": 5757,
-   "ports": 22401,
-   "l1": 8,
-   "l2": 18725,
+   "locations": 5753,
+   "ports": 22395,
+   "l1": 7,
+   "l2": 18720,
    "dc": 3668
   },
   {
@@ -348,10 +348,10 @@
   },
   {
    "name": "Tennessee",
-   "locations": 1163,
-   "ports": 3210,
+   "locations": 1162,
+   "ports": 3208,
    "l1": 1,
-   "l2": 2096,
+   "l2": 2094,
    "dc": 1113
   },
   {
@@ -380,10 +380,10 @@
   },
   {
    "name": "Virginia",
-   "locations": 1856,
-   "ports": 5616,
+   "locations": 1855,
+   "ports": 5614,
    "l1": 17,
-   "l2": 3701,
+   "l2": 3699,
    "dc": 1898
   },
   {
@@ -404,10 +404,10 @@
   },
   {
    "name": "Wisconsin",
-   "locations": 912,
-   "ports": 2435,
+   "locations": 911,
+   "ports": 2429,
    "l1": 5,
-   "l2": 1451,
+   "l2": 1445,
    "dc": 979
   },
   {
