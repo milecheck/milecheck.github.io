@@ -400,13 +400,13 @@ var ST="OR",DOT="TripCheck",WORKER="https://api.milecheckapp.com";
 var status=document.getElementById('clStatus'),rows=document.getElementById('clRows'),when=document.getElementById('clWhen');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function clean(t){return String(t||'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ').trim().slice(0,200);}
-function isChain(r){var t=((r.headline||'')+' '+(r['impact-desc']||'')+' '+(r.description||'')+' '+(r['road-surface-condition']||'')+' '+(r['location-name']||'')).toLowerCase();
+function isChain(r){var t=((r.headline||'')+' '+(r['impact-desc']||'')+' '+(r.description||'')+' '+(r['road-surface-condition']||'')+' '+(r['location-name']||'')+' '+(r['restriction-one']||'')+' '+(r['restriction-two']||'')).toLowerCase();
   if(/chain[- ]?link/.test(t))return false;
-  return /\bchains?\b[^.]{0,40}\b(required|control|controls|law|in effect)\b|\bchain control\b|traction (law|device|tire|tyre)s?\b|\br-[123]\b/.test(t);}
+  return /\bchains?\b[^.]{0,40}\b(required|control|controls|law|in effect)\b|\bchain control\b|traction (law|device)s?\b|traction (tire|tyre)s? (required|in effect)\b|\br-[123]\b/.test(t);}
 function get(path,key){return fetch(WORKER+path+'?state='+ST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){if(!Array.isArray(d[key]))throw new Error('payload');return d[key];});}
 function load(){
   Promise.all([get('/incidents','incident-reports'),get('/conditions','road-weather-reports').catch(function(){return [];})]).then(function(res){
-    var cond=res[1].map(function(r){return Object.assign({},r,{headline:((r['location-name']||'')+': '+(r['road-surface-condition']||'')).trim(),location:r.location||{'route-id':r['route-id']}});});
+    var cond=res[1].map(function(r){return Object.assign({},r,{headline:((r['location-name']||'')+': '+([r['restriction-one-direction']?r['restriction-one-direction']+': '+(r['restriction-one']||''):r['restriction-one'],r['restriction-two']&&r['restriction-two']!==r['restriction-one']?(r['restriction-two-direction']?r['restriction-two-direction']+': ':'')+r['restriction-two']:''].filter(Boolean).join(' · ')||r['road-surface-condition']||'')).trim(),location:r.location||{'route-id':r['route-id']}});});
     var list=res[0].concat(cond).filter(isChain).map(function(r){var loc=r.location||{},sl=loc['start-location']||{};return {route:(loc['route-id']||'').trim(),mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Chain rule posted')};});
     if(list.length){status.className='sc-status on';status.innerHTML=list.length+(list.length===1?' chain or traction report':' chain or traction reports')+' in the '+esc(DOT)+' feed right now.<small>The DOT posting and the sign on the road are the record.</small>';}
     else{status.className='sc-status';status.innerHTML='No chain or traction report in the '+esc(DOT)+' feed right now.<small>This is what the feed holds. Some rules are posted only on signs or on the DOT site.</small>';}
