@@ -2,11 +2,13 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 17, 2026)
+# Website: everything open from Duet (updated Dec 18, 2026)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-Checked on GitHub on Dec 17, 2026 at about 5 PM Pacific. Every branch with work not on main is pushed and has a PR (new draft #50 for the Nov 25 API docs). No new comments or reviews on any open PR in either repo since Dec 11.
+Checked on GitHub on Dec 18, 2026 at about 8:50 AM Pacific (first full check Dec 17 at 5 PM). Every branch with work not on main is pushed and has a PR (new draft #50 for the Nov 25 API docs). No new comments or reviews on any open PR in either repo since Dec 11.
+
+Since the Dec 17 check: desktop merged #51 (chain law pages read the DOT pass restriction fields), opened draft #52 (sponsor top bar and device-mix block, marked preview only), and committed straight to main an About page change that replaces the ads section with a sponsor slot and an affiliate link disclosure. Conflicts are unchanged. dot-jobs passes again.
 
 Main moved again since Dec 14. Desktop merged #41 to #49 (WSDOT pass restrictions and ski area search, dash cam and Audi pages, support goal removed and founder note added, mobile camera-minutes pilot, tire-size winter shopping). Desktop also opened #40 (tap targets) and labeled #10, 12, 13, 14, 15, 16, 18, 21, 36 and 38 `needs-conflict-review` on Dec 16. Section 2 says what conflicts now and how to fix each.
 
@@ -54,15 +56,16 @@ Privacy main hasn't changed since Dec 9.
 | 11 | #21 (draft) | Article: what trucker light flashes mean | **Conflicts with main** (`search-index.json`) | Forum citation is Leah's call (section 3). |
 | 12 | #36 (draft) | Article: are snow socks legal instead of chains, state by state | **Conflicts with main** (`blog/index.html`, `search-index.json`) | Picks and checks in section 3. |
 | 13 | #38 (draft) | Article: snow blocking your exhaust | **Conflicts with main** (`search-index.json`, new since Dec 14) | Picks in section 3. |
+| hold | #52 (draft, desktop's, new Dec 18) | Sponsor top bar on /sponsor/ and /sponsor/highway-report/, device-mix block from `data/audience.json` | Can merge | Its description says "Preview only, do not merge". Leah looks at the preview first. |
 | hold | #37 (draft, desktop's) | Milepost dataset prices | Can merge | Waits for Leah to say "push pricing". Conflicts with #19 on `pricing/index.html` (section 2). |
 | close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Ask Leah whether to close it. |
 | last | #20 (draft) | This notes file (`published: false`) | Can merge | Merge or close once everything here is handled. |
 
-Merged since Dec 14 (by desktop), nothing to do here: #41, #42, #43, #44, #45, #46, #47, #48, #49.
+Merged since Dec 14 (by desktop), nothing to do here: #41 to #49, and #51 (Dec 18).
 
 ## 2. Conflicts and how to fix them
 
-Duet test-merged every open PR against main, and the pairs that overlap, on Dec 17. Duet didn't refresh any branch this time because the ask was to merge nothing; it can on request.
+Duet test-merged every open PR against main, and the pairs that overlap, on Dec 17, and every PR against main again on Dec 18 (same result). Duet didn't refresh any branch this time because the ask was to merge nothing; it can on request.
 
 - **#18 vs main (64 pages, new):** #41 rebuilt every `ski/*/index.html` page. #18 adds a skip link and puts `id="main-content"` on the `sk-hero` div. Keep main's pages and re-run #18's `add-skip-link.mjs` on them. The ski pages are built by `scripts/gen-ski-resort-pages.js`, so add the skip link and `id="main-content"` there too, or the next rebuild drops them.
 - **#16 vs main (12 pages):** the scheduled jobs rewrote these since #16 was made.
@@ -73,6 +76,7 @@ Duet test-merged every open PR against main, and the pairs that overlap, on Dec 
 - **#15 vs main (9 pages):** `passes/snoqualmie/index.html` (new, from #41) and `road-conditions/{california,colorado,idaho,montana,oregon,utah,washington,wyoming}/index.html` (rewritten by the state-status job). Keep main's version and re-run `node scripts/add-numbered-sources.mjs`. The state-status job runs `scripts/bake-state-status.mjs` and not `finish-pages.mjs` (where #15 adds its numbered-sources step), so check whether its next run puts the old "Source:" lines back. If it does, add `add-numbered-sources.mjs` to that job.
 - **#15 after #16 (1 page):** `how-to-put-on-tire-chains/index.html`. Keep #16's `<picture>` markup and add #15's `<sup class="cite">` after the last chain figure.
 - **Articles #10, #12, #13, #21, #36, #38:** each adds its own card to `blog/index.html` and entries to `sitemap.xml`, `search-index.json`, `data/article-dates.json` and `data/seo-meta.json`. Each conflicts with main on `search-index.json` now, and with each other once one merges. Keep every side's entries (newest card first under "More posts"), then run `node scripts/build-search-index.mjs` and `node scripts/add-mediavine.mjs` (it now strips any ad markup).
+- **#15, #17, #18 and the chain law pages:** they merge cleanly after #51, but each edits the `chain-laws/` pages by script through `finish-pages.mjs`, and #51 changed `scripts/gen-chain-law-pages.js`. Whenever the chain law pages are rebuilt from that generator, run `finish-pages.mjs` after it, or the numbered sources, footer and skip link drop off those pages.
 - **#14 vs main:** `blog/thanksgiving-2026.html`. Only matters if Leah keeps it.
 - **#37 after #19:** both change `pricing/index.html`. #19 also changes `scripts/gen-pricing-page.mjs`; #37 edits the page only. Put #37's prices in the generator too, or the next pricing rebuild undoes them.
 
@@ -98,6 +102,7 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
   - Desktop checks: the ITD source link (swap in the normal address if it redirects), CDC source 11 still loads, phone check.
 - **#39 storm page (nine picks, each with My suggestion in the PR):** lasting page at `/storms/oregon-idaho/` (My suggestion) vs dated article; storm link on chain law, road conditions and pass pages only while alerts are active; add Idaho highways (US-12, US-95, SH-55) to the road conditions today pages; social post linking Cabbage Hill, the Oregon chain law page and Lookout Pass; read alerts automatically; no new map; say "warning" and "advisory," not "severe"; say plainly there are no chain codes in Oregon or Idaho; move `/storms/` (still "updated Nov 9"; runs only on Leah's Mac) to the scheduled site job. App claims wait on app PR 254. Check the $800 vs $880 Oregon fine wording before quoting a number.
 - **#37 dataset prices:** waits for "push pricing".
+- **#52 sponsor top bar (desktop's preview):** look at the preview, then merge or change it. My suggestion: check the device-mix numbers on a phone, since sponsors will read that block first.
 
 ### From PRs merged Dec 7 to Dec 11
 
@@ -136,7 +141,7 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 ### Compliance (Duet project file `compliance/milecheck-website-gaps.md`)
 
 - **Leah:** postal address for the newsletter (required in every issue); consent settings for EU/UK visitors and Google Consent Mode before GA loads. The pilot's new GA4 events make the consent question more pressing.
-- **Lawyer:** terms sections on website, sponsors and copyright complaints (privacy #3); state privacy rights wording and the 45-day promise; sponsor and store-board terms and refund policy (none today); "we never sell your data" wording on 12 pages; whether GA needs consent first for EU/UK; Google Fonts loading before consent; privacy policy not naming Cloudflare Web Analytics, MailerLite or the map code CDNs; Do Not Track wording; retention wording that differs across forms. The Amazon links added in #41 and #49 may need an affiliate disclosure line if they're affiliate links.
+- **Lawyer:** terms sections on website, sponsors and copyright complaints (privacy #3); state privacy rights wording and the 45-day promise; sponsor and store-board terms and refund policy (none today); "we never sell your data" wording on 12 pages; whether GA needs consent first for EU/UK; Google Fonts loading before consent; privacy policy not naming Cloudflare Web Analytics, MailerLite or the map code CDNs; Do Not Track wording; retention wording that differs across forms. The About page got an affiliate link disclosure on Dec 18. If the Amazon links added in #41 and #49 are affiliate links, the pages that show them may need a short disclosure line too, not only About.
 - City camera pages say the app is a paid subscription though the mile marker is free (fix in the page generator after #16).
 - **Compliance checklist for the drawbridges and mountain pages:** made for the main site only. Run it on those pages too?
 
@@ -148,8 +153,8 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 
 - **Phone checks** on merged pages: Snoqualmie Pass and `/closures/` first, then PR 22 forms, PR 23 tap targets and motion, PRs 27, 32, 33 and 34 (Live maps, Keep exploring, road conditions today), PR 35 pass answer.
 - **9 stale closure pages still live.** The `/closures/` list is fine, but these pages are still live at their own addresses, marked "Status unconfirmed", last checked Oct 1 to Dec 5: `i-70-topeka`, `il-9-mississippi-river-bridge-niota`, `sr-116-chimacum`, `us-421-greensburg`, `us-50-slide-repair-mile-47`, `us-52-metamora-brookville`, `us-6-andover-bridge`, `us-60-magdalena-bridge-damage`, `us-62-st-francis-river-bridge`. The other 5 closure pages were checked Dec 17. Ask Leah: keep them as "unconfirmed", mark them ended, or remove them with redirects? My suggestion: once a closure's end date has passed and the state feed no longer lists it, mark it "Ended" with the date and noindex it, in the closure generator, rather than deleting.
-- **data-health job is failing every run.** All 8 runs since Dec 14 failed (9 of 10 before that). Latest (Dec 17): New Mexico cameras and alerts at 0 and its crash log not written for 76 hours (the DOT feed isn't answering; the alert feed is a saved copy); Mississippi cameras at 0 (feed says unavailable). Warnings: Iowa, Maryland and New York alerts more than 30% below normal. On Dec 14 it was Nebraska alerts capped at exactly 100, and Texas and West Virginia cameras low. Find out whether NM and MS changed their feeds, and whether the site shows "0 cameras" on those state pages.
-- **dot-jobs failed 5 of 6 runs since Dec 14.** Latest cause: Oregon's jobs site answered "429 too many requests", so it kept the last good rows and the job failed on purpose. Consider slowing the Oregon requests or treating 429 as a warning.
+- **data-health job is failing every run.** It runs once a day; its next run is due Dec 18 around 12:45 PM Pacific. All 8 runs from Dec 14 to Dec 17 failed (9 of 10 before that). Latest (Dec 17): New Mexico cameras and alerts at 0 and its crash log not written for 76 hours (the DOT feed isn't answering; the alert feed is a saved copy); Mississippi cameras at 0 (feed says unavailable). Warnings: Iowa, Maryland and New York alerts more than 30% below normal. On Dec 14 it was Nebraska alerts capped at exactly 100, and Texas and West Virginia cameras low. Find out whether NM and MS changed their feeds, and whether the site shows "0 cameras" on those state pages.
+- **dot-jobs failed 5 of 6 runs from Dec 14 to Dec 17, and passed both runs on Dec 18.** The Dec 17 cause: Oregon's jobs site answered "429 too many requests", so it kept the last good rows and the job failed on purpose. Consider slowing the Oregon requests or treating 429 as a warning.
 - **Pass job:** passing. Spot-check one pass page's answer is current.
 - **`/storms/`** still says "updated Nov 9". See #39 pick 9.
 
