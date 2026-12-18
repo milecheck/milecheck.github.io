@@ -315,7 +315,7 @@
   <main class="content">
     <p class="doc-label">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated <span class="mono">October 17, 2026</span></p>
+    <p class="last-updated">Last updated <span class="mono">December 14, 2026</span></p>
 
     <p class="intro">This policy covers <strong>Mountain Visibility Forecast</strong> and its single-mountain editions, each named &ldquo;Mt ___ Visibility Forecast&rdquo; (together, &ldquo;the app&rdquo;). The app is published by <strong>MileCheck LLC</strong> and is sold on the Apple App Store and Google Play. It replaces the general <a href="https://milecheckapp.com/milecheck-privacy/">MileCheck privacy policy</a> for this app.</p>
 
@@ -342,6 +342,9 @@
     <h3>Purchase and install analytics (RevenueCat)</h3>
     <p>The app uses the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat</a> SDK to confirm your purchase and count installs. RevenueCat receives an anonymous app user ID and device identifiers. It does not receive your name or email address. Apple and Google handle the purchase itself, and we never see your payment details.</p>
 
+    <h3>Crash reports and app usage (Sentry)</h3>
+    <p>When the app crashes or hits an error, a report goes to <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry</a> with the device model, the operating system version, the app version and the steps that led to it. The app also records which screens are opened and which main buttons are tapped (for example, opening a viewpoint or a camera, or seeing the unlock screen), so we can see what is used and what breaks. These records carry an anonymous app ID, the same one RevenueCat uses, and never your name, email, location, IP address or anything you type. Expo measures how long the app takes to start, with no ID that points to you.</p>
+
     <h3>Ordinary network requests</h3>
     <p>When the app loads a forecast it makes a normal web request to our server on Cloudflare. Like any web request, it carries your device&rsquo;s IP address. We do not use it to build a profile of you.</p>
 
@@ -358,7 +361,7 @@
     <ul>
       <li>No account, name or email address.</li>
       <li>No location data.</li>
-      <li>No advertising identifiers and no ad networks.</li>
+      <li>No advertising identifiers, no ad networks and no cross-app tracking.</li>
       <li>No contacts, photos, calendar, health data or files.</li>
     </ul>
 
@@ -369,9 +372,10 @@
     <p>We do not sell your data, and we do not share it for advertising. These providers handle data only to make the app work.</p>
     <ul>
       <li><strong>Cloudflare</strong> hosts the app&rsquo;s servers.</li>
-      <li><strong>Expo</strong> runs the push service that relays alerts to Apple and Google.</li>
+      <li><strong>Expo</strong> runs the push service that relays alerts to Apple and Google and measures app start time.</li>
       <li><strong>RevenueCat</strong> confirms purchases and counts installs.</li>
       <li><strong>Mapbox</strong> supplies the 3D map.</li>
+      <li><strong>Sentry</strong> receives crash reports and app usage records.</li>
       <li><strong>Apple and Google</strong> process purchases and deliver notifications.</li>
     </ul>
 
