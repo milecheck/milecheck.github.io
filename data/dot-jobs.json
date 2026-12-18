@@ -2,7 +2,7 @@
  "sources": {
   "OR": {
    "fetchedAt": "2026-12-18T13:05:07.688Z",
-   "ok": true,
+   "ok": false,
    "rows": [
     {
      "id": "REQ-207063",
@@ -77,9 +77,22 @@
    ]
   },
   "MN": {
-   "fetchedAt": "2026-12-18T13:05:07.688Z",
+   "fetchedAt": "2026-12-18T22:13:42.862Z",
    "ok": true,
    "rows": [
+    {
+     "id": "99113",
+     "state": "MN",
+     "agency": "Minnesota Department of Transportation",
+     "title": "Road Surface/Roadside Maintenance, Snow & Ice",
+     "location": "Albert Lea, MN",
+     "pay": "$52,596 - $65,980 a year",
+     "closes": "2027-01-04",
+     "closesNote": null,
+     "kind": "Appointment type not confirmed",
+     "url": "https://careers.mn.gov/psp/mnjob/MNCAREERS/HRCR/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_JBPST_FL&Action=U&FOCUS=Applicant&SiteId=1001&JobOpeningId=99113&PostingSeq=1",
+     "recruiter": null
+    },
     {
      "id": "98788",
      "state": "MN",
@@ -109,5 +122,5 @@
    ]
   }
  },
- "updatedAt": "2026-12-18T13:05:07.688Z"
+ "updatedAt": "2026-12-18T22:13:42.862Z"
 }
