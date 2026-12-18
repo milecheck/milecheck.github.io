@@ -178,7 +178,7 @@
   <div class="three-lines">
     <p><strong>What we sell.</strong> Live road alerts and GPS-to-mile-marker lookups for your software. Also files of mile markers and past road alerts.</p>
     <p><strong>Who buys it.</strong> Fleet, dispatch, navigation, freight, insurance, media and government teams.</p>
-    <p><strong>What it costs.</strong> The API has a Developer tier for testing (100 calls a day for 14 days) and a Business plan quoted by the feeds you connect. Data licenses are a flat yearly fee, quoted.</p>
+    <p><strong>What it costs.</strong> The API has a Developer tier for testing (100 calls a day for 14 days) and a Business plan quoted by the feeds you connect. The mile marker dataset is a flat yearly license from $600 a year. The Historical archive is quoted.</p>
   </div>
   <div class="defs">
     <p><strong>API.</strong> Your software asks MileCheck for data when it needs it. Each request counts toward your daily limit. Plans have a fixed monthly price based on how many calls you need a day.</p>
@@ -202,9 +202,9 @@
     <thead><tr><th>Product</th><th>What you get</th><th>How you buy it</th></tr></thead>
     <tbody>
       <tr><td><strong>Mile marker lookup</strong></td><td>Send a GPS point, get the nearest highway and mile marker. Direction is included when we have it.</td><td><span class="badge">API</span><br>14-day test key or Business by quote</td></tr>
-      <tr><td><strong>Milepost dataset</strong></td><td>Route, mile, latitude and longitude for all 50 states, plus kilometre markers for ten Canadian provinces and territories, as GeoJSON and CSV. Updated when a state changes its markers.</td><td><span class="badge dl">Data license</span><br>Yearly quote</td></tr>
+      <tr><td><strong>Milepost dataset</strong></td><td>Route, mile, latitude and longitude for all 50 states, plus kilometre markers for ten Canadian provinces and territories, as GeoJSON and CSV. Updated when a state changes its markers.</td><td><span class="badge dl">Data license</span><br>Flat yearly price from $600. Fleets from $2,500, apps from $750. <a href="/milepost-dataset/#pricing">See the prices</a></td></tr>
       <tr><td><strong>Live conditions API</strong></td><td>Road reports from all 50 states, British Columbia, Alberta and Manitoba in one format. Reports include closures, crashes, construction, chain controls and weather. Ten state feeds do not report crashes. Business adds wildfires, drawbridge status and border wait times.</td><td><span class="badge">API only</span><br>14-day test key, 100 calls a day. Business by quote for every endpoint.</td></tr>
-      <tr><td><strong>Seattle bridge lift history</strong></td><td>Each raise and lower of Seattle's five drawbridges, with how long each lasted.</td><td><span class="badge">API</span> Business by quote<br><span class="badge dl">Data license</span> included in the Historical archive, priced by yearly quote</td></tr>
+      <tr><td><strong>Seattle bridge lift history</strong></td><td>Each raise and lower of Seattle's five drawbridges, with how long each lasted.</td><td><span class="badge">API</span> Business by quote<br><span class="badge dl">Data license</span> included in the Historical archive, quoted yearly</td></tr>
       <tr><td><strong>Historical archive</strong></td><td>Records of when road alerts appeared in our checks, by state, plus Seattle bridge lifts. Crashes and closures are logged for all 50 states and for British Columbia, Alberta and Manitoba, from September 25, 2026. Date ranges vary by source, so ask for yours.</td><td><span class="badge dl">Data license</span><br>Yearly quote</td></tr>
     </tbody></table></div>
 </section>
@@ -245,7 +245,16 @@
       <a class="price-cta" href="mailto:sales@milecheckapp.com?subject=Fleet%20and%20enterprise%20plan">Email for a quote</a></div>
   </div></div>
   <h3 style="margin:26px 0 8px">Data licenses <span class="badge dl">Data license</span></h3>
-  <p class="lead">The Milepost dataset and the Historical archive are each a flat yearly fee. We quote it from how you use the data and how often you want updates. There are no call limits. Ask for a sample file before you decide.</p>
+  <p class="lead">The Milepost dataset and the Historical archive are each a flat yearly fee. There are no call limits. Ask for a sample file before you decide.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Milepost dataset</th><th>Per year</th><th>With Supported</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Starter.</strong> One small fleet or one app. Download plus email help only.</td><td>$600</td><td>Not offered</td></tr>
+      <tr><td><strong>Fleets.</strong> Up to 200, 1,000, 2,500 or 5,000 vehicles.</td><td>$2,500 / $4,000 / $5,500 / $7,000</td><td>$3,125 / $5,000 / $6,875 / $8,750</td></tr>
+      <tr><td><strong>Apps.</strong> Up to 10,000, 50,000, 250,000 or 1,000,000 monthly active users.</td><td>$750 / $1,750 / $4,000 / $8,000</td><td>$938 / $2,188 / $5,000 / $10,000</td></tr>
+    </tbody>
+  </table></div>
+  <p>Supported adds 25% of the tier price, with no minimum and a $4,000 cap. Under $4,000 it is email help only. From $4,000 it adds a named contact and integration hours. Larger fleets and apps are quoted. The <a href="/milepost-dataset/#pricing">dataset page</a> has every tier. The Historical archive is quoted from how you use the data and how often you want updates.</p>
   <div class="btns" style="justify-content:flex-start"><a class="primary" style="background:#0f7a4f;color:#fff;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:700" href="mailto:sales@milecheckapp.com?subject=Data%20license%20sample">Email for a sample and a price</a></div>
 </section>
 
@@ -286,7 +295,7 @@
 <section class="api-section">
   <p class="lead">Fleet tools, corridor boards and advertising are on <a href="/partners/">MileCheck for business</a>. Everything there goes to the same address: sales@milecheckapp.com.</p>
   <p class="lead">Building against the API? Read the <a href="/api/errors/" style="color:#0f7a4f;font-weight:700;">errors and limits</a>, <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:700;">data and accuracy</a>, <a href="/api/data-quality/" style="color:#0f7a4f;font-weight:700;">data quality by state</a>, <a href="/api/versioning/" style="color:#0f7a4f;font-weight:700;">versioning</a> and the <a href="/api/changelog/" style="color:#0f7a4f;font-weight:700;">changelog</a>.</p>
-  <div class="cta"><h3>Tell us what you need.</h3><p>Say which states, routes or bridges you need, and whether you want the API or a data license. We reply with a price.</p><a class="price-cta" style="display:inline-block;background:#0f7a4f;color:#fff;padding:10px 22px" href="mailto:sales@milecheckapp.com?subject=Road%20data">Email sales@milecheckapp.com</a></div>
+  <div class="cta"><h3>Tell us what you need.</h3><p>Say which states, routes or bridges you need, and whether you want the API or a data license. We reply with a price, or send you to the <a href="/milepost-dataset/#pricing">published dataset prices</a>.</p><a class="price-cta" style="display:inline-block;background:#0f7a4f;color:#fff;padding:10px 22px" href="mailto:sales@milecheckapp.com?subject=Road%20data">Email sales@milecheckapp.com</a></div>
 </section>
 
 <section class="mc-values" style="max-width:760px;margin:34px auto 30px;padding:24px 20px 6px;border-top:1px solid #e3e0d6">

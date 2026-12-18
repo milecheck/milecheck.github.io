@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://milecheckapp.com/milepost-dataset/#dataset","name":"MileCheck Milepost Dataset","description":"Every US highway mile marker position as CSV and GeoJSON: about 390,000 markers on about 9,050 routes in all 50 states, a monthly snapshot with a change list, and a yearly license priced by size and support.","url":"https://milecheckapp.com/milepost-dataset/","creator":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isAccessibleForFree":false,"spatialCoverage":{"@type":"Place","name":"United States"},"temporalCoverage":"2026-11-02/..","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"},{"@type":"DataDownload","encodingFormat":"application/geo+json","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"}],"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://milecheckapp.com/milepost-dataset/#dataset","name":"MileCheck Milepost Dataset","description":"Every US highway mile marker position as CSV and GeoJSON: about 390,000 markers on about 9,050 routes in all 50 states, a monthly snapshot with a change list, and a flat yearly license from $600 a year.","url":"https://milecheckapp.com/milepost-dataset/","creator":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isAccessibleForFree":false,"spatialCoverage":{"@type":"Place","name":"United States"},"temporalCoverage":"2026-11-02/..","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"},{"@type":"DataDownload","encodingFormat":"application/geo+json","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"}],"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
 
   <style>
@@ -225,7 +225,7 @@
 <main class="ds-wrap">
   <div class="eyebrow"><a href="/partners/">MileCheck for business</a> &rsaquo; <a href="/api/">API</a> &rsaquo; Milepost dataset</div>
   <h1>How do I license mile marker data for all 50 states?</h1>
-  <p class="lede">Every highway mile marker position we have in the United States, as CSV and GeoJSON files you run on your own systems. It is a yearly license, priced by size and support. There are no API calls to count, and lookups work without a cell signal.</p>
+  <p class="lede">Every highway mile marker position we have in the United States, as CSV and GeoJSON files you run on your own systems. It is a flat yearly license from $600 a year. There are no API calls to count, and lookups work without a cell signal.</p>
   <div class="ds-btns"><a class="primary" href="/milepost-dataset/milecheck-mileposts-sample-UT.zip" download>Download the Utah sample</a><a class="ghost" href="#pricing">Pricing</a></div>
 
   <h2 id="how">How it works</h2>
@@ -296,9 +296,47 @@ UT-I_15-1-SB,UT,US,I-15,,1,mi,37.013145,-113.614777,physical
   <p class="ds-small">Related questions: <a href="/mile-marker-database/">Is there a database of every highway mile marker in the US?</a> &middot; <a href="/mile-marker-api/">Is there an API that gives the mile marker for a GPS location?</a> &middot; <a href="/mile-marker-lookup-for-dispatch/">How do dispatchers find the mile marker for a caller's location?</a></p>
 
   <h2 id="pricing">Pricing</h2>
-  <p>The Milepost Dataset is a yearly license, not a one-time purchase. While your license is active you can use the files in your products, and you get every monthly snapshot and update. Price depends on how many vehicles or people see the mile markers, and on how much support your team wants, from self-serve to a named contact who helps with integration and delivery. Tell us what you are building and we'll send a quote.</p>
+  <p>It is a yearly license for the files. One flat price, set by size. There are no API calls to count. Which table you use depends on who sees the mile markers. If they drive for work, use the vehicle table. If they are the public, use the app table. If you have both, you pay the higher one, not both.</p>
+  <h3>Fleets and dispatch</h3>
+  <p>Set by the number of vehicles on your platform. There is no per-vehicle charge.</p>
+  <div class="ds-tbl-wrap"><table class="ds-tbl">
+    <thead><tr><th>Tier</th><th>Vehicles</th><th>Per year</th><th>With Supported</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Up to 200</td><td class="num">$2,500</td><td class="num">$3,125</td></tr>
+      <tr><td>2</td><td>201 to 1,000</td><td class="num">$4,000</td><td class="num">$5,000</td></tr>
+      <tr><td>3</td><td>1,001 to 2,500</td><td class="num">$5,500</td><td class="num">$6,875</td></tr>
+      <tr><td>4</td><td>2,501 to 5,000</td><td class="num">$7,000</td><td class="num">$8,750</td></tr>
+      <tr><td>5</td><td>More than 5,000</td><td class="num">Quoted</td><td class="num">Quoted</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Apps for the public</h3>
+  <p>Set by your monthly active users. That is one person who opens your app in a calendar month. Companies with more than $10 million in yearly revenue start at tier 3.</p>
+  <div class="ds-tbl-wrap"><table class="ds-tbl">
+    <thead><tr><th>Tier</th><th>Monthly active users</th><th>Per year</th><th>With Supported</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Up to 10,000</td><td class="num">$750</td><td class="num">$938</td></tr>
+      <tr><td>2</td><td>10,001 to 50,000</td><td class="num">$1,750</td><td class="num">$2,188</td></tr>
+      <tr><td>3</td><td>50,001 to 250,000</td><td class="num">$4,000</td><td class="num">$5,000</td></tr>
+      <tr><td>4</td><td>250,001 to 1,000,000</td><td class="num">$8,000</td><td class="num">$10,000</td></tr>
+      <tr><td>5</td><td>More than 1,000,000</td><td class="num">Quoted</td><td class="num">Quoted</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Starter</h3>
+  <p><b>$600 a year</b> for one small fleet or one app. Download plus email help only. There is no Supported option on Starter.</p>
+  <h3>Supported</h3>
+  <p>Same files, plus help from a person. Supported adds 25% of your tier price. There is no minimum, and the most it adds is $4,000. For fleets it adds $625, $1,000, $1,375 or $1,750. For apps it adds $188, $438, $1,000 or $2,000.</p>
+  <p>On plans priced under $4,000 (fleet tier 1, app tiers 1 and 2), Supported is email help only, with a reply within 2 business days. On plans of $4,000 and up, Supported also includes:</p>
+  <ul class="ds-list">
+    <li>A named contact.</li>
+    <li>A reply within 2 business days.</li>
+    <li>Delivery to your own S3 bucket.</li>
+    <li>One check-in after each monthly release.</li>
+    <li>Up to 8 hours of integration help in your first year.</li>
+  </ul>
+  <p class="ds-small">Supported has no emergency line and no uptime promise. It is for a data file, so neither applies.</p>
+  <p>Every plan includes all 50 states, the monthly snapshot and change list, corrections between snapshots, and the right to show the mile markers to your own users and drivers. It does not include selling, publishing or handing out the files themselves.</p>
   <p><a href="#contact">Ask for a quote</a> &middot; <a href="/milepost-dataset/milecheck-mileposts-sample-UT.zip" download>Download the free Utah sample</a></p>
-  <p>Every license includes all 50 states, the monthly snapshot and change list, updates between snapshots, and the right to show mile markers to your own users and drivers. It does not include selling, publishing or handing out the files themselves.</p>
+  <p class="ds-small">Billed yearly in advance. Your tier is checked once a year at renewal, from the vehicle count or the highest month of active users you report. There is no monthly reporting. Prices are in US dollars, before tax.</p>
 
   <h3>Nonprofits and public safety</h3>
   <p>We offer separate pricing for eligible nonprofits and public safety agencies buying for their own use. Email <a href="mailto:sales@milecheckapp.com">sales@milecheckapp.com</a> with your organization and what you are building. Software companies that sell to these groups use the prices above.</p>
