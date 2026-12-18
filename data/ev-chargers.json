@@ -1,422 +1,422 @@
 {
  "source": "https://afdc.energy.gov/stations/states",
- "updated": "2026-12-09",
+ "updated": "2026-12-16",
  "us": {
   "name": "Total",
-  "locations": 84723,
-  "ports": 267697,
-  "l1": 685,
-  "l2": 185421,
-  "dc": 81579
+  "locations": 84874,
+  "ports": 268300,
+  "l1": 642,
+  "l2": 185536,
+  "dc": 82110
  },
  "states": [
   {
    "name": "Alabama",
-   "locations": 580,
-   "ports": 1801,
+   "locations": 579,
+   "ports": 1806,
    "l1": 2,
-   "l2": 855,
-   "dc": 944
+   "l2": 853,
+   "dc": 951
   },
   {
    "name": "Alaska",
-   "locations": 70,
-   "ports": 194,
+   "locations": 63,
+   "ports": 183,
    "l1": 0,
-   "l2": 106,
-   "dc": 88
+   "l2": 96,
+   "dc": 87
   },
   {
    "name": "Arizona",
-   "locations": 1596,
+   "locations": 1593,
    "ports": 4954,
    "l1": 2,
-   "l2": 3300,
-   "dc": 1652
+   "l2": 3298,
+   "dc": 1654
   },
   {
    "name": "Arkansas",
-   "locations": 384,
-   "ports": 1133,
+   "locations": 386,
+   "ports": 1136,
    "l1": 0,
-   "l2": 813,
-   "dc": 320
+   "l2": 814,
+   "dc": 322
   },
   {
    "name": "California",
-   "locations": 20708,
-   "ports": 70272,
-   "l1": 284,
-   "l2": 50079,
-   "dc": 19897
+   "locations": 20747,
+   "ports": 70373,
+   "l1": 270,
+   "l2": 50077,
+   "dc": 20014
   },
   {
    "name": "Colorado",
-   "locations": 3006,
-   "ports": 8116,
+   "locations": 3008,
+   "ports": 8141,
    "l1": 55,
-   "l2": 6332,
-   "dc": 1729
+   "l2": 6343,
+   "dc": 1743
   },
   {
    "name": "Connecticut",
-   "locations": 1662,
-   "ports": 4965,
+   "locations": 1670,
+   "ports": 4974,
    "l1": 9,
-   "l2": 4185,
-   "dc": 771
+   "l2": 4190,
+   "dc": 775
   },
   {
    "name": "Delaware",
    "locations": 237,
-   "ports": 759,
+   "ports": 760,
    "l1": 1,
-   "l2": 441,
+   "l2": 442,
    "dc": 317
   },
   {
    "name": "District of Columbia",
-   "locations": 311,
-   "ports": 1079,
+   "locations": 310,
+   "ports": 1066,
    "l1": 2,
-   "l2": 1008,
+   "l2": 995,
    "dc": 69
   },
   {
    "name": "Florida",
-   "locations": 4489,
-   "ports": 15694,
+   "locations": 4493,
+   "ports": 15721,
    "l1": 33,
-   "l2": 10011,
-   "dc": 5650
+   "l2": 10010,
+   "dc": 5678
   },
   {
    "name": "Georgia",
-   "locations": 2407,
-   "ports": 7751,
+   "locations": 2406,
+   "ports": 7750,
    "l1": 76,
-   "l2": 5248,
-   "dc": 2427
+   "l2": 5237,
+   "dc": 2437
   },
   {
    "name": "Hawaii",
-   "locations": 415,
-   "ports": 1075,
+   "locations": 406,
+   "ports": 1054,
    "l1": 0,
-   "l2": 886,
-   "dc": 189
+   "l2": 873,
+   "dc": 181
   },
   {
    "name": "Idaho",
-   "locations": 259,
-   "ports": 746,
+   "locations": 261,
+   "ports": 766,
    "l1": 0,
-   "l2": 428,
-   "dc": 318
+   "l2": 434,
+   "dc": 332
   },
   {
    "name": "Illinois",
-   "locations": 2010,
-   "ports": 6712,
+   "locations": 2015,
+   "ports": 6736,
    "l1": 3,
-   "l2": 3420,
-   "dc": 3289
+   "l2": 3408,
+   "dc": 3325
   },
   {
    "name": "Indiana",
-   "locations": 737,
-   "ports": 2268,
+   "locations": 723,
+   "ports": 2232,
    "l1": 0,
-   "l2": 1183,
-   "dc": 1085
+   "l2": 1144,
+   "dc": 1088
   },
   {
    "name": "Iowa",
-   "locations": 482,
-   "ports": 1294,
+   "locations": 488,
+   "ports": 1317,
    "l1": 0,
-   "l2": 716,
-   "dc": 578
+   "l2": 720,
+   "dc": 597
   },
   {
    "name": "Kansas",
-   "locations": 592,
-   "ports": 1482,
+   "locations": 585,
+   "ports": 1469,
    "l1": 0,
-   "l2": 1049,
+   "l2": 1036,
    "dc": 433
   },
   {
    "name": "Kentucky",
-   "locations": 409,
-   "ports": 1203,
+   "locations": 415,
+   "ports": 1219,
    "l1": 4,
-   "l2": 730,
-   "dc": 469
+   "l2": 732,
+   "dc": 483
   },
   {
    "name": "Louisiana",
-   "locations": 260,
-   "ports": 854,
+   "locations": 263,
+   "ports": 865,
    "l1": 0,
-   "l2": 427,
-   "dc": 427
+   "l2": 428,
+   "dc": 437
   },
   {
    "name": "Maine",
-   "locations": 657,
-   "ports": 1650,
+   "locations": 661,
+   "ports": 1654,
    "l1": 3,
-   "l2": 1226,
+   "l2": 1230,
    "dc": 421
   },
   {
    "name": "Maryland",
-   "locations": 1689,
-   "ports": 5663,
+   "locations": 1688,
+   "ports": 5670,
    "l1": 12,
-   "l2": 4001,
-   "dc": 1650
+   "l2": 4003,
+   "dc": 1655
   },
   {
    "name": "Massachusetts",
-   "locations": 4676,
-   "ports": 12050,
+   "locations": 4666,
+   "ports": 12000,
    "l1": 6,
-   "l2": 9994,
-   "dc": 2050
+   "l2": 9928,
+   "dc": 2066
   },
   {
    "name": "Michigan",
-   "locations": 2105,
-   "ports": 5828,
+   "locations": 2112,
+   "ports": 5881,
    "l1": 4,
-   "l2": 3969,
-   "dc": 1855
+   "l2": 3997,
+   "dc": 1880
   },
   {
    "name": "Minnesota",
-   "locations": 1172,
-   "ports": 3382,
+   "locations": 1178,
+   "ports": 3407,
    "l1": 13,
-   "l2": 2277,
-   "dc": 1092
+   "l2": 2303,
+   "dc": 1091
   },
   {
    "name": "Mississippi",
-   "locations": 226,
-   "ports": 710,
+   "locations": 222,
+   "ports": 703,
    "l1": 0,
    "l2": 360,
-   "dc": 350
+   "dc": 343
   },
   {
    "name": "Missouri",
-   "locations": 1333,
-   "ports": 3324,
+   "locations": 1331,
+   "ports": 3327,
    "l1": 0,
-   "l2": 2418,
-   "dc": 906
+   "l2": 2408,
+   "dc": 919
   },
   {
    "name": "Montana",
    "locations": 155,
-   "ports": 483,
+   "ports": 489,
    "l1": 0,
    "l2": 215,
-   "dc": 268
+   "dc": 274
   },
   {
    "name": "Nebraska",
    "locations": 339,
-   "ports": 800,
+   "ports": 802,
    "l1": 0,
-   "l2": 494,
+   "l2": 496,
    "dc": 306
   },
   {
    "name": "Nevada",
-   "locations": 643,
-   "ports": 2900,
+   "locations": 644,
+   "ports": 2902,
    "l1": 3,
-   "l2": 1567,
-   "dc": 1330
+   "l2": 1568,
+   "dc": 1331
   },
   {
    "name": "New Hampshire",
-   "locations": 313,
-   "ports": 855,
+   "locations": 312,
+   "ports": 856,
    "l1": 2,
-   "l2": 487,
-   "dc": 366
+   "l2": 484,
+   "dc": 370
   },
   {
    "name": "New Jersey",
-   "locations": 2196,
-   "ports": 7341,
+   "locations": 2213,
+   "ports": 7406,
    "l1": 8,
-   "l2": 5049,
-   "dc": 2284
+   "l2": 5109,
+   "dc": 2289
   },
   {
    "name": "New Mexico",
-   "locations": 503,
-   "ports": 1300,
+   "locations": 516,
+   "ports": 1325,
    "l1": 2,
-   "l2": 674,
-   "dc": 624
+   "l2": 689,
+   "dc": 634
   },
   {
    "name": "New York",
-   "locations": 5765,
-   "ports": 22399,
-   "l1": 8,
-   "l2": 18733,
-   "dc": 3658
+   "locations": 5753,
+   "ports": 22395,
+   "l1": 7,
+   "l2": 18720,
+   "dc": 3668
   },
   {
    "name": "North Carolina",
-   "locations": 1921,
-   "ports": 5964,
+   "locations": 1944,
+   "ports": 6023,
    "l1": 9,
-   "l2": 3980,
-   "dc": 1975
+   "l2": 4012,
+   "dc": 2002
   },
   {
    "name": "North Dakota",
-   "locations": 107,
-   "ports": 284,
+   "locations": 108,
+   "ports": 285,
    "l1": 1,
    "l2": 137,
-   "dc": 146
+   "dc": 147
   },
   {
    "name": "Ohio",
-   "locations": 1947,
-   "ports": 5446,
+   "locations": 1941,
+   "ports": 5454,
    "l1": 4,
-   "l2": 3843,
-   "dc": 1599
+   "l2": 3854,
+   "dc": 1596
   },
   {
    "name": "Oklahoma",
-   "locations": 380,
-   "ports": 1594,
+   "locations": 378,
+   "ports": 1592,
    "l1": 1,
-   "l2": 609,
+   "l2": 607,
    "dc": 984
   },
   {
    "name": "Oregon",
    "locations": 1695,
-   "ports": 4393,
+   "ports": 4398,
    "l1": 36,
-   "l2": 2977,
-   "dc": 1380
+   "l2": 2976,
+   "dc": 1386
   },
   {
    "name": "Pennsylvania",
-   "locations": 2090,
-   "ports": 5963,
+   "locations": 2176,
+   "ports": 6134,
    "l1": 12,
-   "l2": 3848,
-   "dc": 2103
+   "l2": 4014,
+   "dc": 2108
   },
   {
    "name": "Rhode Island",
    "locations": 360,
-   "ports": 889,
-   "l1": 20,
-   "l2": 715,
+   "ports": 865,
+   "l1": 0,
+   "l2": 711,
    "dc": 154
   },
   {
    "name": "South Carolina",
-   "locations": 716,
-   "ports": 2270,
+   "locations": 724,
+   "ports": 2296,
    "l1": 3,
-   "l2": 1284,
-   "dc": 983
+   "l2": 1286,
+   "dc": 1007
   },
   {
    "name": "South Dakota",
-   "locations": 118,
-   "ports": 335,
+   "locations": 116,
+   "ports": 332,
    "l1": 0,
-   "l2": 175,
-   "dc": 160
+   "l2": 173,
+   "dc": 159
   },
   {
    "name": "Tennessee",
-   "locations": 1177,
-   "ports": 3224,
+   "locations": 1162,
+   "ports": 3208,
    "l1": 1,
-   "l2": 2112,
-   "dc": 1111
+   "l2": 2094,
+   "dc": 1113
   },
   {
    "name": "Texas",
-   "locations": 3881,
-   "ports": 13398,
+   "locations": 3896,
+   "ports": 13514,
    "l1": 1,
-   "l2": 7443,
-   "dc": 5954
+   "l2": 7468,
+   "dc": 6045
   },
   {
    "name": "Utah",
-   "locations": 1047,
-   "ports": 3299,
+   "locations": 1039,
+   "ports": 3284,
    "l1": 4,
-   "l2": 2206,
-   "dc": 1089
+   "l2": 2190,
+   "dc": 1090
   },
   {
    "name": "Vermont",
-   "locations": 552,
-   "ports": 1396,
+   "locations": 557,
+   "ports": 1409,
    "l1": 16,
-   "l2": 1048,
-   "dc": 332
+   "l2": 1054,
+   "dc": 339
   },
   {
    "name": "Virginia",
-   "locations": 1859,
-   "ports": 5624,
-   "l1": 22,
-   "l2": 3704,
+   "locations": 1855,
+   "ports": 5614,
+   "l1": 17,
+   "l2": 3699,
    "dc": 1898
   },
   {
    "name": "Washington",
-   "locations": 3264,
-   "ports": 9223,
-   "l1": 15,
-   "l2": 6712,
-   "dc": 2496
+   "locations": 3267,
+   "ports": 9225,
+   "l1": 13,
+   "l2": 6706,
+   "dc": 2506
   },
   {
    "name": "West Virginia",
-   "locations": 182,
-   "ports": 554,
-   "l1": 2,
-   "l2": 326,
+   "locations": 178,
+   "ports": 537,
+   "l1": 1,
+   "l2": 310,
    "dc": 226
   },
   {
    "name": "Wisconsin",
-   "locations": 913,
-   "ports": 2444,
+   "locations": 911,
+   "ports": 2429,
    "l1": 5,
-   "l2": 1461,
-   "dc": 978
+   "l2": 1445,
+   "dc": 979
   },
   {
    "name": "Wyoming",
-   "locations": 128,
-   "ports": 360,
+   "locations": 129,
+   "ports": 362,
    "l1": 1,
    "l2": 160,
-   "dc": 199
+   "dc": 201
   }
  ]
 }

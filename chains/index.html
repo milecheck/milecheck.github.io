@@ -421,12 +421,12 @@ async function closuresFor(st){
   if(f&&Date.now()-f<20000)return {ok:false,list:(c&&c.list)||[]};
   try{
     const d=await fetchFeed(WORKER+"/incidents?state="+st,{cache:"no-store"},pd=>Array.isArray(pd["incident-reports"]));
-    let cond=[];try{const dc=await fetchFeed(WORKER+"/conditions?state="+st,{cache:"no-store"},pd=>Array.isArray(pd["road-weather-reports"]));cond=(dc["road-weather-reports"]||[]).map(r=>Object.assign({},r,{headline:((r["location-name"]||"")+": "+(r["road-surface-condition"]||"")).trim(),location:r.location||{"route-id":r["route-id"],"start-location":{"start-lat":r.latitude,"start-long":r.longitude}}}));}catch(e){}
+    let cond=[];try{const dc=await fetchFeed(WORKER+"/conditions?state="+st,{cache:"no-store"},pd=>Array.isArray(pd["road-weather-reports"]));cond=(dc["road-weather-reports"]||[]).map(r=>Object.assign({},r,{headline:[r["location-name"],...new Set(["restriction-one","restriction-two"].map(k=>r[k]&&r[k+"-direction"]?r[k+"-direction"]+": "+r[k]:r[k])),r["road-surface-condition"]].filter(Boolean).join(" · "),location:r.location||{"route-id":r["route-id"],"start-location":{"start-lat":r.latitude,"start-long":r.longitude}}}));}catch(e){if(st==="WA")throw e;}
     const list=(d["incident-reports"]||[]).concat(cond).filter(isClosed).map(r=>{
       const sl=(r.location||{})["start-location"]||{};
       const lat=+sl["start-lat"],lon=+sl["start-long"];
       if(!isFinite(lat)||!isFinite(lon)||!lat)return null;
-      return {lat,lon,head:(r.headline||"Chain rule posted").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,180),
+      return {lat,lon,head:(r.headline||"Chain rule posted").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,st==="WA"?2000:180),
         route:((r.location||{})["route-id"]||"").trim(),mp:sl["start-mile-marker"],st};
     }).filter(Boolean);
     clCache[st]={t:Date.now(),list};

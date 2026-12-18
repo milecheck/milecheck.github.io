@@ -17,6 +17,7 @@ let changed = 0, already = 0, noBody = 0;
     if (st.isDirectory()) { walk(p); continue; }
     if (f !== 'index.html') continue;
     const s = readFileSync(p, 'utf8');
+    if (s.includes('/assets/camera-pilot.js')) continue;
     if (s.includes('/assets/support-card.js')) { already++; continue; }
     const i = s.lastIndexOf('</body>');
     if (i < 0) { noBody++; continue; }

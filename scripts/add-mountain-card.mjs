@@ -26,6 +26,7 @@ for (const [m, list] of Object.entries(pages)) for (const p of list) {
   let at = -1;
   // Pass pages: under the "Is the pass open today?" answer, so the pass info comes first (12/11).
   for (const k of (s.includes('<!-- passnow:end -->') ? ['<!-- passnow:end -->'] : ['<!-- app-block:end -->', '<!-- toplinks:end -->', '</h1>'])) { at = s.indexOf(k); if (at >= 0) { at += k.length; break; } }
+  if (p === 'passes/snoqualmie') at = s.indexOf('<section class="co-faq">');
   if (at < 0) continue;
   s = s.slice(0, at) + card(m, p.replace(/\//g, '-')) + s.slice(at);
   if (s !== o) { writeFileSync(f, s); changed++; }

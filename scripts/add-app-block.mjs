@@ -11,6 +11,8 @@ let changed = 0;
 for (const f of pages) {
   if (!existsSync(f)) continue;
   const o = readFileSync(f, 'utf8');
+  // A card that carries the desktop QR (class="mc-qr", maps/mile-markers 12/13) is hand-kept: leave it alone.
+  if ((o.match(STRIP) || []).some(b => b.includes('class="mc-qr"'))) continue;
   let s = o.replace(STRIP, '');
   const slug = f.replace(/\/index\.html$/, '').replace(/\//g, '-');
   // after the related-links chips if present, else right after the h1

@@ -1842,7 +1842,7 @@ for(const p of [...PASSES, ...AREAS]){
   if(only.length&&!only.includes(p.slug))continue;
   const dir=p.out||path.join('passes',p.slug);
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),page(p));
+  fs.writeFileSync(path.join(dir,'index.html'),require('./lib/camera-pilot.cjs')(dir,require('./lib/pass-shortcuts.cjs')(dir,page(p))));
   n++;
   console.log('wrote '+dir+'/index.html  ('+p.name+', '+p.route+')');
 }

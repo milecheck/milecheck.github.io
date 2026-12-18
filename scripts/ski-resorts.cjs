@@ -258,6 +258,8 @@ module.exports = [
   // then the Anthony Lake Highway / Forest Road 73 for 16 mi (anthonylakes.com; same facts as passes/anthony-lakes/).
   // The pass page for the same road already exists; the resort's report is "Bert's Daily Report".
   R({ name: 'Anthony Lakes', slug: 'anthony-lakes', state: 'OR', lat: 44.9600, lon: -118.2400, routes: ['I-84', 'OR-237'], road: 'I-84 exit 285 at North Powder, OR-237 for 4 miles, then the Anthony Lake Highway for 16', radius: 20, report: 'https://anthonylakes.com/berts-daily-report/', reportName: "Bert's Daily Report", pass: 'anthony-lakes', note: 'ODOT cameras and alerts stop at I-84 and OR-237 near North Powder. The Anthony Lake Highway and Forest Road 73, the last 16 miles, are county and Forest Service roads with no DOT feed.' }),
+  // Oregon DEQ station GVT36, SKIBOWL BASE (Sandy QAPP p. 96). ODOT OR-418 on US 26.
+  R({ name: 'Mt. Hood Skibowl', slug: 'mt-hood-skibowl', state: 'OR', lat: 45.3016, lon: -121.772, routes: ['US-26'], road: 'US-26 at Government Camp, near the west base', radius: 10, report: 'https://skibowl.com/winter-condition-and-lift-status/', reportName: 'Mt. Hood Skibowl conditions and lifts' }),
   // Hoodoo: OSM search 2026-10-15. Access: US-20 at Santiam Pass (skihoodoo.com/directions).
   R({ name: 'Hoodoo', slug: 'hoodoo', state: 'OR', lat: 44.4034, lon: -121.8818, routes: ['US-20', 'OR-22', 'OR-126'], road: 'US-20 at the top of Santiam Pass', radius: 20, report: 'https://hoodoo.com/the-mountain/mountain-conditions/', reportName: 'Hoodoo mountain conditions' }),
 ];
