@@ -129,6 +129,17 @@
     .ms-top{font-size:15px;line-height:1.8;padding-left:20px;margin:0 0 10px;}
     .ms-btn{display:inline-flex;align-items:center;min-height:44px;background:#0f7a4f;color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;max-width:100%;}
     @media(max-width:560px){.sp-hero,.sp-section{padding-left:18px;padding-right:18px;}}
+  
+    .mc-sponsor-bar{background:#0f172a;color:#fff;padding:9px 16px;font-size:14px;line-height:1.4;text-align:center;}
+    .mc-sponsor-bar a{color:#93c5fd;font-weight:600;display:inline-block;padding:6px 2px;}
+    .dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 8px;}
+    .dm-card{border:1px solid #E5E5E5;border-radius:14px;background:#fff;padding:14px 16px;}
+    .dm-card h3{font-size:14px;margin:0 0 8px;color:#0E1116;}
+    .dm-card ul{list-style:none;margin:0;padding:0;}
+    .dm-card li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #eef0f2;font-size:15px;}
+    .dm-card li:last-child{border-bottom:0;}
+    .dm-card li b{font-family:'JetBrains Mono',monospace;color:#0f7a4f;}
+    .dm-src{font-size:12.5px;color:#5b6670;margin:8px 0 0;line-height:1.45;}
   </style>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
@@ -138,6 +149,7 @@
   <!-- /site-nav:assets -->
 </head>
 <body>
+<div class="mc-sponsor-bar" role="region" aria-label="Sponsor">A local business can sponsor this spot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div>
 <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
     <div class="mc-header-inner">
@@ -213,6 +225,26 @@
       <li><span data-aud="top_5_name">I-70 cameras and conditions</span>: <b><span data-aud="top_5_views">3,170</span></b> views</li>
     </ul>
     <p class="sp-note" style="font-size:13px;color:#5b6670">Site numbers read <span data-aud="site_read">Dec 11, 2026</span>. App numbers read <span data-aud="app_read">Dec 11, 2026</span>. These are sitewide and app-wide totals, not counts of views of the sponsor spot.</p>
+    <!-- devicemix:start -->
+    <div class="dm-wrap" id="device-mix">
+    <p class="sp-label" style="margin-top:22px">Who is on the site and in the app</p>
+    <div class="dm-grid">
+      <div class="dm-card"><h3>Device</h3><ul><li><span>Phone</span><b><span data-aud="mix_phone">68</span>%</b></li><li><span>Desktop</span><b><span data-aud="mix_desktop">30</span>%</b></li><li><span>Tablet</span><b><span data-aud="mix_tablet">2</span>%</b></li></ul>
+        <p class="dm-src"><span data-aud="mix_source">Google Analytics</span>, <span data-aud="mix_window">Nov 17 to Dec 16, 2026</span></p></div>
+      <div class="dm-card"><h3>Operating system</h3><ul><li><span>iPhone and iPad (iOS)</span><b><span data-aud="mix_ios">45</span>%</b></li><li><span>Android</span><b><span data-aud="mix_android">25</span>%</b></li><li><span>Windows</span><b><span data-aud="mix_windows">22</span>%</b></li><li><span>Mac</span><b><span data-aud="mix_mac">7</span>%</b></li></ul>
+        <p class="dm-src"><span data-aud="mix_source">Google Analytics</span>, <span data-aud="mix_window">Nov 17 to Dec 16, 2026</span></p></div>
+      <div class="dm-card"><h3>Country</h3><ul><li><span>United States</span><b><span data-aud="mix_us">93</span>%</b></li><li><span>Canada</span><b><span data-aud="mix_ca">3</span>%</b></li></ul>
+        <p class="dm-src"><span data-aud="mix_source">Google Analytics</span>, <span data-aud="mix_window">Nov 17 to Dec 16, 2026</span>. Bot traffic from Singapore is not listed, so the US share is a little higher.</p></div>
+      <div class="dm-card"><h3>Top states, share of US users</h3><ul><li><span>California</span><b><span data-aud="mix_st_ca">21</span>%</b></li><li><span>Washington</span><b><span data-aud="mix_st_wa">11</span>%</b></li><li><span>Colorado</span><b><span data-aud="mix_st_co">9</span>%</b></li><li><span>Florida</span><b><span data-aud="mix_st_fl">6</span>%</b></li><li><span>Oregon</span><b><span data-aud="mix_st_or">5</span>%</b></li><li><span>Texas</span><b><span data-aud="mix_st_tx">5</span>%</b></li><li><span>Arizona</span><b><span data-aud="mix_st_az">5</span>%</b></li></ul>
+        <p class="dm-src"><span data-aud="mix_source">Google Analytics</span>, <span data-aud="mix_window">Nov 17 to Dec 16, 2026</span></p></div>
+      <div class="dm-card"><h3>How they find the site</h3><ul><li><span>Google search</span><b><span data-aud="mix_google">86</span>%</b></li></ul>
+        <p class="dm-src">Share of users. <span data-aud="mix_source">Google Analytics</span>, <span data-aud="mix_window">Nov 17 to Dec 16, 2026</span></p></div>
+      <div class="dm-card"><h3>The app</h3><ul><li><span>Active users</span><b><span data-aud="mix_app_active">3,337</span></b></li><li><span>New users on iPhone</span><b><span data-aud="mix_app_new_ios">62</span>%</b></li><li><span>New users on Android</span><b><span data-aud="mix_app_new_android">38</span>%</b></li></ul>
+        <p class="dm-src"><span data-aud="mix_app_source">RevenueCat</span>. Active: <span data-aud="mix_app_active_window">28 days, read Dec 17, 2026</span>. New users: <span data-aud="mix_app_new_window">Nov 17 to Dec 16, 2026</span>.</p></div>
+    </div>
+    </div>
+    <!-- devicemix:end -->
+
   </section>
   <section class="sp-section" id="reach">
     <p class="sp-label">Who the pages are for</p>
