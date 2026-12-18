@@ -276,7 +276,7 @@ q('[data-x]').onclick=function(){p.hidden=true};q('[data-go]').addEventListener(
 const LINK = (from) => `<a href="/report/?from=${encodeURIComponent(from)}" target="_blank" rel="opener">`;
 const setTitle = (h, T) => h.replace(/<title>[^<]*<\/title>/, `<title>${esc(T)}</title>`)
   .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"/g, (m, a) => `${a}${esc(T)}"`);
-const SPON_STRIP = `<p class="spon-strip" id="spon" data-slot="article:highway-report" data-sponsor="house">Sponsor next month's Highway Report for only $99. <a href="mailto:sales@milecheckapp.com?subject=Sponsor%20the%20next%20Highway%20Report" data-spon-link>Email us</a>.</p>`;
+const SPON_STRIP = `<p class="spon-strip" id="spon" data-slot="article:highway-report" data-sponsor="house">Be MileCheck's monthly sponsor: this report, a banner on every page and the app Menu, $2,000 a month. <a href="mailto:sales@milecheckapp.com?subject=Sponsor%20the%20next%20Highway%20Report" data-spon-link>Email us</a>.</p>`;
 const finish = (h, from) => {
   h = h.replace(/<p class="mc-cta-line"[\s\S]*?<\/p>/, ''); // the old top line
   h = h.replace(/(<p class="mc-cta-sub">)<a href="#subscribe"[^>]*>[^<]*/g, `$1${LINK(from)}Get the next report &rarr;`); // national: link under the state picker
@@ -299,7 +299,7 @@ const finish = (h, from) => {
     .replace(/The longest border wait in November was ([^,]+) at /g, 'The highest hourly border-wait reading in November was $1 at ')
     .replace(/ <span style="color:#5C6670;font-weight:400">\((?:no segment text on page|segment not given on page)\)<\/span>/g, '');
   // Leah 11/12: the sponsor slot was too tall and pushed the headline down. One slim line, no Roy, no Stripe:
-  // "Sponsor next month's Highway Report for only $99. Email us." with "Email us" as a mailto (inbound only, 11/9).
+  // "Be MileCheck's monthly sponsor: this report, a banner on every page and the app Menu, $2,000 a month. Email us." with "Email us" as a mailto (inbound only, 11/9).
   h = h.replace(/<aside class="spon[^"]*" id="spon"[\s\S]*?<\/aside>/, SPON_STRIP);
   return h.replace('</body>', `${POPUP(from)}\n</body>`);
 };

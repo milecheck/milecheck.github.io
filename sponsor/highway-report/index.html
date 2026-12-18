@@ -129,6 +129,17 @@
     .ms-top{font-size:15px;line-height:1.8;padding-left:20px;margin:0 0 10px;}
     .ms-btn{display:inline-flex;align-items:center;min-height:44px;background:#0f7a4f;color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;max-width:100%;}
     @media(max-width:560px){.sp-hero,.sp-section{padding-left:18px;padding-right:18px;}}
+  
+    .mc-sponsor-bar{background:#0f172a;color:#fff;padding:9px 16px;font-size:14px;line-height:1.4;text-align:center;}
+    .mc-sponsor-bar a{color:#93c5fd;font-weight:600;display:inline-block;padding:6px 2px;}
+    .dm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 8px;}
+    .dm-card{border:1px solid #E5E5E5;border-radius:14px;background:#fff;padding:14px 16px;}
+    .dm-card h3{font-size:14px;margin:0 0 8px;color:#0E1116;}
+    .dm-card ul{list-style:none;margin:0;padding:0;}
+    .dm-card li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #eef0f2;font-size:15px;}
+    .dm-card li:last-child{border-bottom:0;}
+    .dm-card li b{font-family:'JetBrains Mono',monospace;color:#0f7a4f;}
+    .dm-src{font-size:12.5px;color:#5b6670;margin:8px 0 0;line-height:1.45;}
   </style>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
@@ -138,6 +149,7 @@
   <!-- /site-nav:assets -->
 </head>
 <body>
+<div class="mc-sponsor-bar" role="region" aria-label="Sponsor">A local business can sponsor this spot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div>
 <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
     <div class="mc-header-inner">
@@ -195,49 +207,20 @@
       <div class="ms-row">Trips</div><div class="ms-row">Appearance</div><div class="ms-row">Map &amp; directions</div><div class="ms-row">Notifications</div><div class="ms-row">Premium</div></div>
     <p class="ms-lbl">One row above Trips. No pop-ups, and nothing on the Mile or Map screens.</p></div>
   </section>
-  <section class="sp-section">
+  <section class="sp-section" id="audience">
     <p class="sp-label">Who sees it</p>
     <h2>The audience</h2>
     <div class="ms-stats">
-      <div class="ms-stat"><div class="n"><span data-aud="views">127,257</span></div><div class="l">page views on milecheckapp.com, <span data-aud="site_window">Nov 11 to Dec 10, 2026</span> (<span data-aud="site_source">Google Analytics</span>)</div></div>
-      <div class="ms-stat"><div class="n"><span data-aud="users">62,062</span></div><div class="l">site users in the same window. <span data-aud="us_pct">92</span>% in the US (<span data-aud="us_users">57,193</span>).</div></div>
-      <div class="ms-stat"><div class="n"><span data-aud="pages">1,465</span></div><div class="l">pages on milecheckapp.com, each one carries the banner</div></div>
-      <div class="ms-stat"><div class="n"><span data-aud="app_active">3,093</span></div><div class="l">active app users, <span data-aud="app_window">28 days to Dec 11, 2026</span> (<span data-aud="app_source">RevenueCat</span>). <span data-aud="app_new">2,552</span> of them were new.</div></div>
+      <div class="ms-stat"><div class="n"><span data-aud="views">127,257</span></div><div class="l">page views on milecheckapp.com, <span data-aud="site_window">Nov 11 to Dec 10, 2026</span> (<span data-aud="site_source">Google Analytics</span>, read <span data-aud="site_read">Dec 11, 2026</span>)</div></div>
+      <div class="ms-stat"><div class="n"><span data-aud="pages">1,465</span></div><div class="l">pages on milecheckapp.com, each one carries the banner (sitemap, read <span data-aud="reach_read">Dec 11, 2026</span>)</div></div>
     </div>
-    <p class="ms-lbl" style="margin-top:16px">Top pages, <span data-aud="site_window">Nov 11 to Dec 10, 2026</span></p>
-    <ul class="ms-top">
-      <li><span data-aud="top_1_name">Mile marker map</span>: <b><span data-aud="top_1_views">14,757</span></b> views</li>
-      <li><span data-aud="top_2_name">California cameras</span>: <b><span data-aud="top_2_views">8,281</span></b> views</li>
-      <li><span data-aud="top_3_name">Home page</span>: <b><span data-aud="top_3_views">4,305</span></b> views</li>
-      <li><span data-aud="top_4_name">Siskiyou Pass</span>: <b><span data-aud="top_4_views">3,377</span></b> views</li>
-      <li><span data-aud="top_5_name">I-70 cameras and conditions</span>: <b><span data-aud="top_5_views">3,170</span></b> views</li>
-    </ul>
-    <p class="sp-note" style="font-size:13px;color:#5b6670">Site numbers read <span data-aud="site_read">Dec 11, 2026</span>. App numbers read <span data-aud="app_read">Dec 11, 2026</span>. These are sitewide and app-wide totals, not counts of views of the sponsor spot.</p>
-  </section>
-  <section class="sp-section" id="reach">
-    <p class="sp-label">Who the pages are for</p>
-    <ul style="line-height:1.7;padding-left:20px">
-<li><span data-aud="reach_pass">634</span> mountain pass and ski pages</li>
-<li><span data-aud="reach_cams">209</span> camera pages, state and city</li>
-<li><span data-aud="reach_trip">173</span> road trip and RV pages</li>
-<li><span data-aud="reach_markers">84</span> mile marker pages and maps</li>
-<li><span data-aud="reach_cond">76</span> road conditions pages</li>
-<li><span data-aud="reach_resp">60</span> first responder and DOT crew pages</li>
-<li><span data-aud="reach_reports">59</span> monthly reports and state Highway Reports</li>
-<li><span data-aud="reach_lang">29</span> pages in other languages</li>
-<li><span data-aud="reach_fleet">23</span> fleet and business pages</li>
-<li><span data-aud="reach_truck">14</span> trucker pages</li>
-<li><span data-aud="reach_commute">9</span> commuter pages</li>
-    </ul>
-    <p style="line-height:1.6"><span data-aud="reach_states">All 50 states plus DC</span> have their own pages, and so do <span data-aud="reach_prov">7</span> Canadian provinces.</p>
-    <p style="line-height:1.6">Pages in six languages: Spanish <span data-aud="reach_es">8</span>, French <span data-aud="reach_fr">7</span>, Punjabi <span data-aud="reach_pa">5</span> (for Punjabi-speaking truck drivers), Portuguese <span data-aud="reach_pt">5</span>, Vietnamese <span data-aud="reach_vi">2</span>, Chinese <span data-aud="reach_zh">2</span>.</p>
-    <p style="font-size:14px;color:#555">Source: milecheckapp.com sitemap, read <span data-aud="reach_read">Dec 11, 2026</span>. Each page counted once.</p>
+    <p style="margin-top:14px;line-height:1.6"><a href="/sponsor/#audience">See the full audience</a>: site users, the app, devices, states, top pages and who the pages are for, each with its date and source. Sitewide totals, not counts of views of the sponsor spot.</p>
   </section>
   <section class="sp-section">
     <p class="sp-label">Price</p>
     <div class="sp-price"><span class="big">$2,000</span><span class="for">a month. One sponsor per month.</span></div>
     <p style="margin-top:18px"><a class="ms-btn" href="mailto:sales@milecheckapp.com?subject=Monthly%20sponsor">Email sales@milecheckapp.com to book a month</a></p>
-    <p class="sp-note" style="margin-top:12px">Tell us the month you want. Want a single truck-stop TV instead? See <a href="/sponsor/">corridor boards</a>.</p>
+    <p class="sp-note" style="margin-top:12px">Tell us the month you want. Want a single truck-stop TV instead? See <a href="/sponsor/boards/">corridor boards</a>, $99 a month per screen.</p>
   </section>
 </main>
 <!-- footer-hub:start -->
