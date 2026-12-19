@@ -16,5 +16,5 @@ var ra=MCRadar.loop(ma).addTo(ma);
 // ?old=1 pretends the clock is 30 minutes ahead, so the newest scan reads as old (idea D).
 if(/old=1/.test(location.search)){var realNow=Date.now; Date.now=function(){return realNow()+30*60000;};}
 var rb=MCRadar.loop(mb,{extras:{pause:false}}).addTo(mb);
-setInterval(function(){var tags=[].map.call(document.querySelectorAll('.mc-radar-tag'),function(t){return t.textContent+' bg='+t.style.background;});document.title=tags.join(' | ');},500);
+setInterval(function(){var tags=[].map.call(document.querySelectorAll('.mc-radar-tag'),function(t){return t.textContent+' bg='+t.style.background;});var v=performance.getEntriesByType('resource').filter(function(e){return /\?v=/.test(e.name);});document.title=tags.join(' | ')+' | refreshed tiles='+v.length+(v.length?' '+v[0].name.split('?')[1]+' '+Math.round(v[0].duration)+'ms':'');},500);
 </script></body></html>
