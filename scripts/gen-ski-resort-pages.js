@@ -28,7 +28,7 @@ const NEARBY = fs.existsSync(path.join(__dirname, '..', 'data', 'ski-nearby-came
 const CHAIN_LEDE = (() => { try { return Object.fromEntries(require('./gen-chain-law-pages.js').PAGES.map((p) => [p.code, p.lede])); } catch (e) { return {}; } })();
 const ACCESS = require('./ski-access.json'); // solid access-road lines per slug (2026-10-23)
 // US resorts get the NWS snow forecast (api.weather.gov covers the US only).
-const NWS = new Set(['CO', 'UT', 'PA', 'MN', 'MI', 'MT', 'AK', 'WV', 'IN', 'IA', 'ND', 'WA', 'OR', 'ID', 'WY', 'NM', 'CA', 'NV', 'VT', 'NH', 'ME', 'NY', 'WI', 'MA', 'AZ', 'CT']);
+const NWS = new Set(['CO', 'UT', 'PA', 'MN', 'MI', 'MT', 'AK', 'WV', 'IN', 'IA', 'ND', 'WA', 'OR', 'ID', 'WY', 'NM', 'CA', 'NV', 'VT', 'NH', 'ME', 'NY', 'WI', 'MA', 'AZ', 'CT', 'IL', 'OH', 'MO', 'SD', 'NJ', 'MD', 'VA', 'NC', 'TN', 'AL']);
 
 const ROOT = path.resolve(__dirname, '..');
 const rel = (p) => path.join(ROOT, p);
@@ -67,6 +67,17 @@ const REGION = {
   ME: { name: 'Maine', slug: 'maine', dot: 'MaineDOT', trafficName: 'New England 511', traffic: 'https://newengland511.org/' },
   NY: { name: 'New York', slug: 'new-york', dot: 'NYSDOT', trafficName: '511NY', traffic: 'https://511ny.org' },
   MA: { name: 'Massachusetts', slug: 'massachusetts', dot: 'MassDOT', trafficName: 'Mass511', traffic: 'https://www.mass511.com' },
+  WI: { name: 'Wisconsin', slug: 'wisconsin', dot: 'WisDOT', trafficName: '511 Wisconsin', traffic: 'https://511wi.gov/' },
+  IL: { name: 'Illinois', slug: 'illinois', dot: 'IDOT', trafficName: 'Getting Around Illinois', traffic: 'https://www.gettingaroundillinois.com/' },
+  OH: { name: 'Ohio', slug: 'ohio', dot: 'ODOT', trafficName: 'OHGO', traffic: 'https://www.ohgo.com/' },
+  MO: { name: 'Missouri', slug: 'missouri', dot: 'MoDOT', trafficName: 'MoDOT Traveler', traffic: 'https://traveler.modot.org/' },
+  SD: { name: 'South Dakota', slug: 'south-dakota', dot: 'SDDOT', trafficName: 'SD511', traffic: 'https://www.sd511.org/' },
+  NJ: { name: 'New Jersey', slug: 'new-jersey', dot: 'NJDOT', trafficName: '511NJ', traffic: 'https://www.511nj.org/' },
+  MD: { name: 'Maryland', slug: 'maryland', dot: 'MDOT SHA', trafficName: 'CHART', traffic: 'https://chart.maryland.gov' },
+  VA: { name: 'Virginia', slug: 'virginia', dot: 'VDOT', trafficName: '511 Virginia', traffic: 'https://511.vdot.virginia.gov/' },
+  NC: { name: 'North Carolina', slug: 'north-carolina', dot: 'NCDOT', trafficName: 'DriveNC', traffic: 'https://drivenc.gov/' },
+  TN: { name: 'Tennessee', slug: 'tennessee', dot: 'TDOT', trafficName: 'SmartWay', traffic: 'https://smartway.tn.gov/traffic' },
+  AL: { name: 'Alabama', slug: 'alabama', dot: 'ALDOT', trafficName: 'ALGO Traffic', traffic: 'https://algotraffic.com' },
   BC: { name: 'British Columbia', slug: 'british-columbia', dot: 'DriveBC', trafficName: 'DriveBC', traffic: 'https://www.drivebc.ca' },
   QC: { name: 'Quebec', slug: 'quebec', dot: 'Québec 511', trafficName: 'Québec 511', traffic: 'https://www.quebec511.info' },
   CT: { name: 'Connecticut', slug: 'connecticut', dot: 'CTDOT', trafficName: 'CTroads', traffic: 'https://www.ctroads.org' },
@@ -467,7 +478,7 @@ if(al)al.addEventListener('click',function(e){var li=e.target.closest('li.sk-row
 function goCam(key){for(var gi=0;gi<GROUPS.length;gi++){var g=GROUPS[gi];if(g[0].lat.toFixed(4)+','+g[0].lon.toFixed(4)===key){if(!showCam){showCam=true;var t=document.getElementById('tgCam');if(t)t.checked=true;draw();}document.getElementById('comap').scrollIntoView({behavior:'smooth',block:'start'});map.setView([g[0].lat,g[0].lon],Math.max(map.getZoom(),13),{animate:true});setTimeout(function(){openCam(gi,false);},350);return true;}}return false;}
 ['camList','camStatic'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',function(e){var li=e.target.closest('li[data-cam]');if(li&&e.target.tagName!=='A')goCam(li.getAttribute('data-cam'));});});
 var sc=document.getElementById('statCams');if(sc){var box=sc.closest('.sk-stat');if(box){box.classList.add('sk-tap');box.setAttribute('role','button');box.setAttribute('tabindex','0');var go=function(){var t=document.getElementById('camStatic')||document.getElementById('camList');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});else document.getElementById('comap').scrollIntoView({behavior:'smooth',block:'start'});};box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});}}
-loadCams();loadAlerts();loadPlows();
+function stampNow(ok){var el=document.getElementById('liveStamp'),b=document.getElementById('liveStale');window.__lastOk=ok?Date.now():(window.__lastOk||0);if(el&&!window.__lastOk)el.textContent='Road data could not load. Trying again in 10 minutes.';if(el&&window.__lastOk)el.textContent='Road data updated '+new Date(window.__lastOk).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' your time. Refreshes every 10 minutes while this page is open.';if(b)b.hidden=!!(window.__lastOk&&Date.now()-window.__lastOk<3*3600000);}function refreshAll(){loadCams();loadAlerts();loadPlows();fetchJSON(WORKER+'/incidents?state='+RES.state,2).then(function(d){stampNow(!!d);});}refreshAll();setInterval(refreshAll,600000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-(window.__lastOk||0)>600000)refreshAll();});
 setInterval(loadAlerts,300000);setInterval(loadPlows,60000);setInterval(loadCams,600000);
 })();</script>`;
 }
@@ -694,7 +705,9 @@ ${plowBox}
         <ul id="alertList"><li class="none">Loading the ${reg.trafficName} feed&hellip;</li></ul>
       </div>
 ${extraBoxes(r, reg)}
-${staticFacts(r, reg, km, radiusTxt)}${r.checked ? `\n      <p class="pnote">Resort name, location, access roads and links last checked ${esc(r.checked)}.</p>` : ''}
+${staticFacts(r, reg, km, radiusTxt)}
+      <p class="pnote" id="liveStamp">Loading road data…</p>
+      <p class="st-stale" id="liveStale" hidden style="border:1px solid #e3c98a;background:#fff8e6;border-radius:10px;padding:12px 14px">The road data on this page could not be refreshed. Check the DOT link above before you drive.</p>${r.checked ? `\n      <p class="pnote">Resort name, location, access roads and links last checked ${esc(r.checked)}.</p>` : ''}
   </div>
 
   <div class="sk-links">
