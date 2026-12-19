@@ -6,7 +6,7 @@
   var DIRS = { NB: 'northbound', SB: 'southbound', EB: 'eastbound', WB: 'westbound' };
   var COLOR = { closed: '#b91c1c', open: '#15803d', unknown: '#6b7280' };
   var HEAD = {
-    closed: 'Closure reported. Full or partial closure not confirmed.',
+    closed: 'Closure reported.',
     open: 'No closures listed.',
     unknown: 'Current road status unknown.'
   };
@@ -54,8 +54,10 @@
   function html(m, now) {
     var st = HEAD[m.state] ? m.state : 'unknown', t = isFinite(m.updAt) ? m.updAt : m.readAt;
     var upd = '<span class="mc-pa-ago" data-t="' + (isFinite(t) ? new Date(t).toISOString() : '') + '">' + esc(isFinite(t) ? ago(t, now) : '') + '</span>';
-    var sub;
+    var sub, head = HEAD[st];
     if (st === 'closed') {
+      var hm = mile(m.mile), on = [m.route ? 'on ' + m.route : '', DIRS[m.dir] || '', hm ? 'near mile ' + Math.round(+hm) : ''].filter(Boolean).join(' ');
+      if (on) head = 'Closure reported ' + on + '.';
       var where = [m.route, DIRS[m.dir] || '', mile(m.mile) ? 'at mile marker ' + mile(m.mile) : ''].filter(Boolean).join(' ');
       var what = String(m.text || '').replace(/\.+\s*$/, '');
       sub = esc((where ? where + '. ' : '') + (what ? what + '. ' : '')) + 'Updated ' + upd + '.';
@@ -71,7 +73,7 @@
     if (isFinite(m.readAt)) more.push('Source ' + esc(m.dot) + '. Last checked ' + esc(stamp(m.readAt)) + '.');
     return '<h2 style="font-size:17px;margin:0 0 4px;color:#5b6670;font-weight:600">Is ' + esc(m.q) + ' open today?</h2>' +
       '<p class="mc-pa-head" data-state="' + st + '" style="margin:0;font-size:22px;line-height:1.3;font-weight:800;color:' + COLOR[st] + '">' +
-      '<span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' + COLOR[st] + ';margin-right:8px;vertical-align:2px"></span>' + esc(HEAD[st]) + '</p>' +
+      '<span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:' + COLOR[st] + ';margin-right:8px;vertical-align:2px"></span>' + esc(head) + '</p>' +
       '<p class="mc-pa-sub" style="margin:6px 0 0;font-size:15px">' + sub + '</p>' +
       '<details class="mc-pa-more" style="margin:10px 0 0"><summary style="cursor:pointer;font-weight:700;color:#0f7a4f;min-height:44px;line-height:44px">More details</summary>' +
       '<ul style="margin:0 0 0 18px;padding:0;font-size:15px">' + more.map(function (x) { return '<li style="margin:4px 0">' + x + '</li>'; }).join('') + '</ul></details>' +
