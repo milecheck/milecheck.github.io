@@ -1519,3 +1519,46 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
   };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
+
+/* Gesture handling (Leah 12/18: "when you're scrolling down, it scrolls out on the map").
+   Computer: the wheel scrolls the page; hold Ctrl or Cmd to zoom the map.
+   Phone: one finger scrolls the page; two fingers move and zoom the map.
+   In full screen the map takes every gesture, as before. */
+(function () {
+  if (typeof L === 'undefined') return;
+  var touch = window.matchMedia('(pointer:coarse)').matches;
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  function full(el) {
+    return !!(document.fullscreenElement && document.fullscreenElement.contains(el)) || !!el.closest('.cm-fs-on,.cm-fs');
+  }
+  function apply(m) {
+    if (!m || m._mcGest || !m.getContainer) return;
+    m._mcGest = true;
+    var el = m.getContainer(), hint = document.createElement('div'), t = 0;
+    hint.className = 'cm-gest-hint';
+    hint.textContent = touch ? 'Use two fingers to move the map' : 'Use ' + (mac ? '\u2318' : 'Ctrl') + ' + scroll to zoom the map';
+    el.appendChild(hint);
+    function show() { hint.classList.add('on'); clearTimeout(t); t = setTimeout(function () { hint.classList.remove('on'); }, 1400); }
+    function sync() {
+      var f = full(el);
+      el.classList.toggle('cm-gest', !f && touch);
+      if (touch && m.dragging) { if (f) m.dragging.enable(); else m.dragging.disable(); }
+    }
+    el.addEventListener('wheel', function (e) {
+      if (full(el) || e.ctrlKey || e.metaKey) return;
+      e.stopPropagation(); show();
+    }, { capture: true, passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!full(el) && e.touches.length === 1) show();
+    }, { passive: true });
+    document.addEventListener('fullscreenchange', sync);
+    new MutationObserver(sync).observe(el.parentElement || el, { attributes: true, attributeFilter: ['class'], subtree: true });
+    sync();
+  }
+  function scan() {
+    if (window.MCMaps && MCMaps.each) MCMaps.each(apply);
+    if (typeof map !== 'undefined' && map instanceof L.Map) apply(map);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scan(); setTimeout(scan, 1500); });
+  else { scan(); setTimeout(scan, 1500); }
+})();
