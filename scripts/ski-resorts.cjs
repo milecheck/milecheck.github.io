@@ -263,3 +263,29 @@ module.exports = [
   // Hoodoo: OSM search 2026-10-15. Access: US-20 at Santiam Pass (skihoodoo.com/directions).
   R({ name: 'Hoodoo', slug: 'hoodoo', state: 'OR', lat: 44.4034, lon: -121.8818, routes: ['US-20', 'OR-22', 'OR-126'], road: 'US-20 at the top of Santiam Pass', radius: 20, report: 'https://hoodoo.com/the-mountain/mountain-conditions/', reportName: 'Hoodoo mountain conditions' }),
 ];
+
+// ── Fact-check fixes, 2026-12-18 (ChatGPT + Gemini review, chatgpt-reviews/ski-resort-pages-2026-12-18 in the app repo).
+// Report URLs replaced only where the new page answered HTTP 200 on 12/18.
+const FIX = {
+  'deer-valley': { road: 'SR-224 south from I-80 at Kimball Junction, or SR-248 west from US-40 at Quinns Junction' },
+  'arapahoe-basin': { road: 'US-6 east from I-70 exit 205 at Silverthorne, or US-6 west over Loveland Pass from exit 216' },
+  'seven-springs': { routes: ['I-76', 'PA-31', 'PA-711'], road: 'PA Turnpike exit 91 at Donegal, then PA-31 and PA-711 to Champion' },
+  'huff-hills': { lat: 46.6271, lon: -100.7229, road: 'ND-1806 south of Mandan, then County Road 80', report: 'https://www.huffhills.com/snowreport' },
+  'snowshoe': { road: 'US-219 to Slatyfork, then WV-66 and Snowshoe Drive up the mountain' },
+  'mount-st-louis-moonstone': { road: 'ON-400 exit 131, Mount St. Louis Road', report: 'https://www.mountstlouis.com/status/' },
+  'aspen-snowmass': { lat: 39.2086, lon: -106.9484 },
+  'bridger-bowl': { lat: 45.8163, lon: -110.8835 },
+  'discovery': { lat: 46.2496, lon: -113.2385 },
+  'canaan-valley': { lat: 39.0082, lon: -79.4382, report: 'https://www.canaanresort.com/trail-report' },
+  'crystal-mountain': { lat: 46.9354, lon: -121.4748 },
+  'white-pass': { lat: 46.6374, lon: -121.3913 },
+  'castle-mountain': { report: 'https://www.skicastle.ca/snowreport/' },
+  'boyne-mountain': { report: 'https://www.boynemountain.com/mountain-report' },
+  'the-highlands': { report: 'https://www.highlandsharborsprings.com/mountain-report' },
+  'paoli-peaks': { report: 'https://www.paolipeaks.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx' },
+  'crested-butte': { report: 'https://www.skicb.com/the-mountain/mountain-conditions/weather-report.aspx' },
+  'park-city': { report: 'https://www.parkcitymountain.com/the-mountain/mountain-conditions/weather-report.aspx' },
+  'stevens-pass': { report: 'https://www.stevenspass.com/the-mountain/mountain-conditions/weather-report.aspx' },
+};
+for (const r of module.exports) if (FIX[r.slug]) Object.assign(r, FIX[r.slug]);
+for (const r of module.exports) r.checked = r.checked || 'December 18, 2026';

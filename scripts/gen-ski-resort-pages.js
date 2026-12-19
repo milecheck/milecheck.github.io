@@ -28,7 +28,7 @@ const NEARBY = fs.existsSync(path.join(__dirname, '..', 'data', 'ski-nearby-came
 const CHAIN_LEDE = (() => { try { return Object.fromEntries(require('./gen-chain-law-pages.js').PAGES.map((p) => [p.code, p.lede])); } catch (e) { return {}; } })();
 const ACCESS = require('./ski-access.json'); // solid access-road lines per slug (2026-10-23)
 // US resorts get the NWS snow forecast (api.weather.gov covers the US only).
-const NWS = new Set(['CO', 'UT', 'PA', 'MN', 'MI', 'MT', 'AK', 'WV', 'IN', 'IA', 'ND', 'WA', 'OR', 'ID', 'WY', 'NM', 'CA', 'NV', 'VT', 'NH', 'ME', 'NY', 'WI', 'MA']);
+const NWS = new Set(['CO', 'UT', 'PA', 'MN', 'MI', 'MT', 'AK', 'WV', 'IN', 'IA', 'ND', 'WA', 'OR', 'ID', 'WY', 'NM', 'CA', 'NV', 'VT', 'NH', 'ME', 'NY', 'WI', 'MA', 'AZ', 'CT']);
 
 const ROOT = path.resolve(__dirname, '..');
 const rel = (p) => path.join(ROOT, p);
@@ -38,7 +38,7 @@ const only = process.argv.slice(2);
 
 // Regions whose DOT publishes truck positions (cloudflare-worker.js PLOW_STATE_FETCHERS; assets/plows.js AGENCY).
 const PLOW_FEEDS = new Set(['UT', 'CO', 'DE', 'MT', 'WV', 'MI', 'NE', 'IN', 'IA', 'MN', 'KS', 'MB', 'AK', 'ND', 'AB', 'PA', 'ON']);
-const KM = new Set(['AB', 'MB', 'ON']);
+const KM = new Set(['AB', 'MB', 'ON', 'BC', 'QC']);
 const REGION = {
   CO: { name: 'Colorado', slug: 'colorado', dot: 'CDOT', trafficName: 'COtrip', traffic: 'https://www.cotrip.org' },
   UT: { name: 'Utah', slug: 'utah', dot: 'UDOT', trafficName: 'UDOT Traffic', traffic: 'https://udottraffic.utah.gov' },
@@ -56,6 +56,20 @@ const REGION = {
   MB: { name: 'Manitoba', slug: 'manitoba', dot: 'Manitoba 511', trafficName: 'Manitoba 511', traffic: 'https://www.manitoba511.ca' },
   WA: { name: 'Washington', slug: 'washington', dot: 'WSDOT', trafficName: 'WSDOT', traffic: 'https://wsdot.wa.gov/travel/real-time/map' },
   OR: { name: 'Oregon', slug: 'oregon', dot: 'ODOT', trafficName: 'TripCheck', traffic: 'https://tripcheck.com' },
+  CA: { name: 'California', slug: 'california', dot: 'Caltrans', trafficName: 'QuickMap', traffic: 'https://quickmap.dot.ca.gov/' },
+  NV: { name: 'Nevada', slug: 'nevada', dot: 'NDOT', trafficName: 'NVRoads', traffic: 'https://www.nvroads.com' },
+  ID: { name: 'Idaho', slug: 'idaho', dot: 'ITD', trafficName: 'Idaho 511', traffic: 'https://511.idaho.gov' },
+  WY: { name: 'Wyoming', slug: 'wyoming', dot: 'WYDOT', trafficName: 'WyoRoad', traffic: 'https://wyoroad.info' },
+  NM: { name: 'New Mexico', slug: 'new-mexico', dot: 'NMDOT', trafficName: 'NMRoads', traffic: 'https://nmroads.com/' },
+  AZ: { name: 'Arizona', slug: 'arizona', dot: 'ADOT', trafficName: 'AZ511', traffic: 'https://az511.gov' },
+  VT: { name: 'Vermont', slug: 'vermont', dot: 'VTrans', trafficName: 'New England 511', traffic: 'https://newengland511.org/' },
+  NH: { name: 'New Hampshire', slug: 'new-hampshire', dot: 'NHDOT', trafficName: 'New England 511', traffic: 'https://newengland511.org/' },
+  ME: { name: 'Maine', slug: 'maine', dot: 'MaineDOT', trafficName: 'New England 511', traffic: 'https://newengland511.org/' },
+  NY: { name: 'New York', slug: 'new-york', dot: 'NYSDOT', trafficName: '511NY', traffic: 'https://511ny.org' },
+  MA: { name: 'Massachusetts', slug: 'massachusetts', dot: 'MassDOT', trafficName: 'Mass511', traffic: 'https://www.mass511.com' },
+  BC: { name: 'British Columbia', slug: 'british-columbia', dot: 'DriveBC', trafficName: 'DriveBC', traffic: 'https://www.drivebc.ca' },
+  QC: { name: 'Quebec', slug: 'quebec', dot: 'Québec 511', trafficName: 'Québec 511', traffic: 'https://www.quebec511.info' },
+  CT: { name: 'Connecticut', slug: 'connecticut', dot: 'CTDOT', trafficName: 'CTroads', traffic: 'https://www.ctroads.org' },
 };
 // /chain-laws/<page>/ for the states that have one (scripts/gen-chain-law-pages.js); the rest link the hub.
 const CHAIN_PAGE = { CO: 'colorado', UT: 'utah', MT: 'montana', WA: 'washington', OR: 'oregon', AK: 'arizona-new-mexico-alaska' };
@@ -680,7 +694,7 @@ ${plowBox}
         <ul id="alertList"><li class="none">Loading the ${reg.trafficName} feed&hellip;</li></ul>
       </div>
 ${extraBoxes(r, reg)}
-${staticFacts(r, reg, km, radiusTxt)}
+${staticFacts(r, reg, km, radiusTxt)}${r.checked ? `\n      <p class="pnote">Resort name, location, access roads and links last checked ${esc(r.checked)}.</p>` : ''}
   </div>
 
   <div class="sk-links">
