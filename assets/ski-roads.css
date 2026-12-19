@@ -42,3 +42,5 @@
 @media(max-width:700px){#ski-app.ski-app{flex-wrap:wrap;padding:14px 16px}#ski-app.ski-app .btns{margin-left:0;width:100%}#ski-app.ski-app h2{font-size:18px}}
 /* Box layout (Leah 12/18): cameras tall on the left; snow report, then road alerts, on the right. */
 @media(min-width:861px){.sk-grid{grid-auto-flow:row dense}.sk-grid .sk-cams,.sk-grid .sk-plows{grid-column:1;grid-row:span 2}.sk-grid .sk-snow,.sk-grid .sk-alerts{grid-column:2;align-self:start}}
+/* Phones and small tablets (Leah 12/18): snow report, then road alerts, then cameras. */
+@media(max-width:860px){.sk-grid>*{order:4}.sk-grid .sk-snow{order:1}.sk-grid .sk-alerts{order:2}.sk-grid .sk-cams,.sk-grid .sk-plows{order:3}}
