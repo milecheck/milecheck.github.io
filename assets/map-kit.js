@@ -99,68 +99,190 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   });
 
   function frameLayer(step, opts) {
-    var e = edge();
-    return new FallbackTiles(e ? edgeUrl(step) : iemUrl(step), L.extend({
-      fallbackUrl: e ? iemUrl(step) : null,
+    var e = edge(), q = opts && opts.bust ? '?v=' + opts.bust : '';
+    return new FallbackTiles((e ? edgeUrl(step) : iemUrl(step)) + q, L.extend({
+      fallbackUrl: e ? iemUrl(step) + q : null,
       maxNativeZoom: 8, updateWhenZooming: false, opacity: 0
     }, opts || {}));
+  }
+
+  // Visible extras from the radar mockup (Leah, 12/19, "do all"). Each one is a single
+  // switch here, so any of them can be turned off on its own:
+  //   clock   A: the tag shows the time of each scan ("Radar 12:05 PM"), not "now".
+  //   dots    B: six dots in the tag fill in as frames arrive and mark the one playing.
+  //   pause   C: tap the tag to stop the loop on the newest scan; tap again to play.
+  //   stale   D: the tag turns amber and says "Older radar" when the newest scan is more
+  //              than 15 minutes old (the radar feed stalls now and then).
+  //   refresh E: every 5 minutes while the map is open, load the newest scans in the
+  //              background and swap them in once they are ready, so the map never blanks.
+  var EXTRAS = { clock: false, dots: false, pause: false, stale: false, refresh: false };
+  var SCAN_URL = IEM_HOST + '/data/gis/images/4326/USCOMP/n0q_0.json';
+  var STALE_MS = 15 * 60000, REFRESH_MS = 5 * 60000, STEP_MS = 10 * 60000;
+  // Time of the newest radar scan, or null when it can't be read (then the tag falls back
+  // to "Radar now" / "Radar 20 min ago" as before).
+  function readScan(cb) {
+    if (!window.fetch) return cb(null);
+    fetch(SCAN_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { var d = j && j.meta && j.meta.valid ? new Date(j.meta.valid) : null; cb(d && !isNaN(d) ? d : null); })
+      .catch(function () { cb(null); });
+  }
+  function clock(d) {
+    try { return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); }
+    catch (e) { return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
   }
 
   // The loop. Same look as before: 55% opacity, a small "Radar now" / "Radar 20 min ago"
   // tag at the bottom right, "now" held a little longer than the older frames.
   function loop(map, o) {
     o = o || {};
+    var X = L.extend({}, EXTRAS, o.extras || {});
     var OP = o.opacity || 0.55, N = STEPS.length - 1;
-    var frames = STEPS.map(function (st, i) {
-      return frameLayer(st, { zIndex: 300 + i, attribution: i === N ? (o.attribution || 'Radar: NWS NEXRAD via Iowa Environmental Mesonet') : '' });
-    });
-    var ready = frames.map(function () { return false; });
-    var g = L.layerGroup(), timer = null, tag = null, k = N, on = false, started = false;
-    frames.forEach(function (f, i) {
-      // A frame counts as ready when its tiles for the current view are in. After a pan
-      // or zoom it is ready again once the new tiles arrive.
-      f.on('loading', function () { if (i !== N) ready[i] = false; });
-      f.on('load', function () { ready[i] = true; if (i === N && on) older(); maybeStart(); });
-    });
-    function show(n) {
-      frames.forEach(function (f, i) { f.setOpacity(i === n ? OP : 0); });
-      if (tag) tag.textContent = n === N ? 'Radar now' : 'Radar ' + (50 - n * 10) + ' min ago';
+    var ATT = o.attribution || 'Radar: NWS NEXRAD via Iowa Environmental Mesonet';
+    var g = L.layerGroup(), cur = null, nxt = null, timer = null, rtimer = null;
+    var tag = null, txt = null, icon = null, dots = [], k = N, on = false, paused = false, scan = null;
+
+    // One set of six frames. A refresh builds a second set out of sight and swaps it in.
+    function makeSet(bust) {
+      var s = { started: false };
+      s.frames = STEPS.map(function (st, i) {
+        return frameLayer(st, { zIndex: 300 + i, attribution: i === N ? ATT : '', bust: bust });
+      });
+      s.ready = s.frames.map(function () { return false; });
+      s.frames.forEach(function (f, i) {
+        // A frame counts as ready when its tiles for the current view are in. After a pan
+        // or zoom it is ready again once the new tiles arrive.
+        f.on('loading', function () { if (i !== N) s.ready[i] = false; draw(); });
+        f.on('load', function () { s.ready[i] = true; if (i === N && on) older(s); settled(s); });
+      });
+      return s;
     }
-    function older() {
+    function older(s) {
       // Newest first, so the loop fills in from the end you look at.
-      for (var i = N - 1; i >= 0; i--) if (!g.hasLayer(frames[i])) g.addLayer(frames[i]);
+      for (var i = N - 1; i >= 0; i--) if (!g.hasLayer(s.frames[i])) g.addLayer(s.frames[i]);
+    }
+    function settled(s) {
+      if (s === nxt) {
+        if (!s.ready.every(Boolean)) return;
+        var old = cur; cur = nxt; nxt = null; cur.started = old.started;
+        show(k);
+        old.frames.forEach(function (f) { g.removeLayer(f); });
+        return;
+      }
+      if (s === cur) { draw(); maybeStart(); }
+    }
+    function stale() { return X.stale && scan && Date.now() - scan.getTime() > STALE_MS; }
+    function label(n) {
+      var old = stale();
+      if (X.clock && scan) return (old ? 'Older radar ' : 'Radar ') + clock(new Date(scan.getTime() - (N - n) * STEP_MS));
+      if (old) return 'Older radar';
+      return n === N ? 'Radar now' : 'Radar ' + (50 - n * 10) + ' min ago';
+    }
+    function draw() {
+      if (!tag) return;
+      txt.textContent = label(k);
+      var old = stale();
+      tag.style.background = old ? '#fff3dc' : 'rgba(255,255,255,.92)';
+      tag.style.boxShadow = old ? 'inset 0 0 0 2px #e08a00' : 'none';
+      dots.forEach(function (d, i) {
+        d.style.background = i === k ? '#1240e0' : (cur && cur.ready[i] ? '#8fa3c9' : '#c3c9d2');
+      });
+      if (icon) {
+        icon.textContent = paused ? '\u25B6' : '\u275A\u275A';
+        tag.setAttribute('aria-label', paused ? 'Play radar loop' : 'Pause radar loop');
+        tag.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      }
+    }
+    function show(n) {
+      cur.frames.forEach(function (f, i) { f.setOpacity(i === n ? OP : 0); });
+      draw();
     }
     function tick() {
+      clearTimeout(timer);
       timer = setTimeout(function () {
-        if (!on) return;
+        if (!on || paused) return;
         if (document.hidden) return tick();
         var n = k;
-        for (var s = 0; s <= N; s++) { n = (n + 1) % (N + 1); if (ready[n]) break; }
+        for (var s = 0; s <= N; s++) { n = (n + 1) % (N + 1); if (cur.ready[n]) break; }
         k = n; show(k); tick();
       }, k === N ? 1800 : 700);
     }
     function maybeStart() {
-      if (started || !on) return;
-      if (!ready.every(Boolean)) return;
-      started = true;
-      setTimeout(function () { if (on) tick(); }, 1500);
+      if (cur.started || !on) return;
+      if (!cur.ready.every(Boolean)) return;
+      cur.started = true;
+      timer = setTimeout(function () { if (on && !paused) tick(); }, 1500);
+    }
+    function refresh() {
+      clearTimeout(rtimer);
+      rtimer = setTimeout(function () {
+        if (!on) return;
+        if (document.hidden || nxt) return refresh();
+        readScan(function (d) {
+          if (!on) return;
+          var same = d && scan && d.getTime() === scan.getTime();
+          if (d) scan = d;
+          draw();
+          if (!same) {
+            var stamp = d ? d.toISOString().slice(0, 16).replace(/\D/g, '') : String(Math.floor(Date.now() / REFRESH_MS));
+            nxt = makeSet(stamp);
+            g.addLayer(nxt.frames[N]);
+          }
+          refresh();
+        });
+      }, REFRESH_MS);
+    }
+    function makeTag() {
+      var c = map.getContainer();
+      tag = document.createElement(X.pause ? 'button' : 'div');
+      tag.className = 'mc-radar-tag';
+      tag.style.cssText = 'position:absolute;right:8px;bottom:22px;z-index:800;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font:600 12px/1.6 system-ui,sans-serif;color:#1d1f1c;pointer-events:none';
+      if (X.pause || X.dots) tag.style.cssText += ';display:flex;align-items:center;gap:6px';
+      if (X.pause) {
+        tag.type = 'button';
+        tag.style.cssText += ';pointer-events:auto;cursor:pointer;min-height:36px;min-width:36px;padding:0 10px;border:0;margin:0';
+        icon = document.createElement('span');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.style.cssText = 'font-size:10px;letter-spacing:-1px;color:#1240e0';
+        tag.appendChild(icon);
+        L.DomEvent.disableClickPropagation(tag);
+        L.DomEvent.disableScrollPropagation(tag);
+        tag.addEventListener('click', function () {
+          paused = !paused;
+          if (paused) { clearTimeout(timer); k = N; show(N); }
+          else { draw(); if (cur.started) tick(); else maybeStart(); }
+        });
+      }
+      txt = document.createElement('span');
+      if (X.clock) txt.style.fontVariantNumeric = 'tabular-nums';
+      tag.appendChild(txt);
+      if (X.dots) {
+        var box = document.createElement('span');
+        box.setAttribute('aria-hidden', 'true');
+        box.style.cssText = 'display:flex;gap:3px';
+        dots = STEPS.map(function () {
+          var d = document.createElement('i');
+          d.style.cssText = 'display:block;width:7px;height:7px;border-radius:50%;background:#c3c9d2';
+          box.appendChild(d); return d;
+        });
+        tag.appendChild(box);
+      }
+      c.appendChild(tag);
     }
     g.on('add', function () {
       on = true; warm();
-      if (!g.hasLayer(frames[N])) g.addLayer(frames[N]);
-      if (ready[N]) older();
-      if (o.tag !== false) {
-        var c = map.getContainer();
-        tag = document.createElement('div');
-        tag.style.cssText = 'position:absolute;right:8px;bottom:22px;z-index:800;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font:600 12px/1.6 system-ui,sans-serif;color:#1d1f1c;pointer-events:none';
-        c.appendChild(tag);
-      }
+      if (!cur) cur = makeSet('');
+      if (!g.hasLayer(cur.frames[N])) g.addLayer(cur.frames[N]);
+      if (cur.ready[N]) older(cur);
+      if (o.tag !== false) makeTag();
       k = N; show(N);
+      if (X.clock || X.stale || X.refresh) readScan(function (d) { if (d) scan = d; draw(); });
+      if (X.refresh) refresh();
     });
     g.on('remove', function () {
-      on = false; started = false; clearTimeout(timer);
-      if (tag) tag.remove(); tag = null; k = N;
-      frames.forEach(function (f, i) { g.removeLayer(f); ready[i] = false; });
+      on = false; paused = false; clearTimeout(timer); clearTimeout(rtimer);
+      if (tag) tag.remove(); tag = null; txt = null; icon = null; dots = []; k = N;
+      if (nxt) { nxt.frames.forEach(function (f) { g.removeLayer(f); }); nxt = null; }
+      if (cur) { cur.started = false; cur.frames.forEach(function (f, i) { g.removeLayer(f); cur.ready[i] = false; }); }
     });
     g.mcRadar = true;
     return g;
