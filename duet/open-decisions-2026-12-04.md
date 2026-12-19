@@ -169,6 +169,10 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 - **`/storms/`** was refreshed Dec 18 and now has its own scheduled job (added Dec 18 evening). It hadn't run on schedule yet at 10:20 PM; check its first runs pass.
 - **New ski pages:** about 220 resort pages added Dec 18. Phone-check a few, and check the sitemap and search index list them.
 
+- **GoFundMe profile (Leah's account setting, not code).** Leah, Dec 18 10:18 PM: "I thought I had asked my Claude desktop to make my profile not private, and now it's still private, so add that to the PRs to like make sure we do that. GoFundMe is a way that I'm going to get, revenue money in, so we should take it seriously." To do: set her GoFundMe profile to public in GoFundMe's settings, then confirm it while signed out (private window).
+  - Found on Dec 18: the website repo has no link to GoFundMe on main or any branch. The only mention in the milecheck GitHub org is a doc in `milecheck-ai-handoff` (`docs/ai-roles-2026-12-17.md`), not the site. The app wasn't checked from here.
+  - My suggestions (Leah decides): add a GoFundMe link where readers already chip in (the support card and the About page), once the profile is public, and check the app's link if it has one; make sure the fundraiser page says plainly what the money pays for; check GoFundMe's inbox regularly, since donor messages land there, and ignore scam patterns such as vague offers for "your organization", asks to move off GoFundMe, or asks for payment details.
+
 ## 5. Branches with commits not on main and no PR
 
 - `api-docs-2026-11-25`: now draft PR #50.
