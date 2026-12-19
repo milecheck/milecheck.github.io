@@ -1,0 +1,30 @@
+# Rebuild /storms/ from live NWS + DOT feeds (Leah 12/18: people check the evening before and the morning of a trip).
+# Every 3 hours, plus 5 AM and 6 PM Pacific (13:00 and 02:00 UTC in winter). The page shows a stale banner after 20 h.
+# The ski resort pages need no bake: they read the live feeds in the browser and refresh every 10 minutes.
+name: storms-page
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+    - cron: '0 13 * * *'
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: storms-page
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/build-storms-page.mjs
+      - run: node scripts/add-mediavine.mjs && (node scripts/check-mediavine.mjs || echo "::warning::Mediavine check failed")
+      - name: Commit if changed
+        run: |
+          git config user.name "milecheck-bot"
+          git config user.email "info@milecheckapp.com"
+          git add storms
+          git diff --cached --quiet && exit 0
+          git commit -m "Storms page refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash origin main && git push origin HEAD:main
