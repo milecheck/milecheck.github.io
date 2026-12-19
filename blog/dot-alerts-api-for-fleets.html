@@ -6,11 +6,11 @@
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The State DOT Feeds API for live closures in 50 states</title>
-  <meta name="description" content="Every state DOT publishes live road alerts, and no two do it the same way. This post covers what it takes to build or license one feed for all 50 states.">
+  <title>What it takes to get live closures from 50 state DOTs</title>
+  <meta name="description" content="Every state DOT publishes live road alerts, and no two do it the same way. This post covers what it takes to build one feed for all 50 states.">
 
-  <meta property="og:title" content="The State DOT Feeds API for live closures in 50 states">
-  <meta property="og:description" content="Every state DOT publishes live road alerts, and no two do it the same way. This post covers what it takes to build or license one feed for all 50 states.">
+  <meta property="og:title" content="What it takes to get live closures from 50 state DOTs">
+  <meta property="og:description" content="Every state DOT publishes live road alerts, and no two do it the same way. This post covers what it takes to build one feed for all 50 states.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/blog/dot-alerts-api-for-fleets.html">
   <meta property="og:type" content="article">
@@ -18,11 +18,11 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@milecheckapp">
-  <meta name="twitter:title" content="The State DOT Feeds API for live closures in 50 states">
-  <meta name="twitter:description" content="Every state DOT publishes live road alerts, and no two do it the same way. This post covers what it takes to build or license one feed for all 50 states.">
+  <meta name="twitter:title" content="What it takes to get live closures from 50 state DOTs">
+  <meta name="twitter:description" content="Every state DOT publishes live road alerts, and no two do it the same way. This post covers what it takes to build one feed for all 50 states.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The State DOT Feeds API: What It Takes to Get Live Closures From 50 States","description":"Every state DOT publishes live road alerts. No two publish them the same way. Here's what building — or licensing — one normalized feed from all 50 actually involves.","datePublished":"2026-09-25","author":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/","logo":{"@type":"ImageObject","url":"https://milecheckapp.com/apple-touch-icon.png","width":180,"height":180}},"url":"https://milecheckapp.com/blog/dot-alerts-api-for-fleets.html","@id":"https://milecheckapp.com/blog/dot-alerts-api-for-fleets.html#article","isPartOf":{"@id":"https://milecheckapp.com/#website"},"image":"https://milecheckapp.com/images/og-banner-light.png","dateModified":"2026-10-31"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What It Takes to Get Live Closures From 50 States","description":"Every state DOT publishes live road alerts. No two publish them the same way. Here's what building one normalized feed from all 50 actually involves.","datePublished":"2026-09-25","author":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/","logo":{"@type":"ImageObject","url":"https://milecheckapp.com/apple-touch-icon.png","width":180,"height":180}},"url":"https://milecheckapp.com/blog/dot-alerts-api-for-fleets.html","@id":"https://milecheckapp.com/blog/dot-alerts-api-for-fleets.html#article","isPartOf":{"@id":"https://milecheckapp.com/#website"},"image":"https://milecheckapp.com/images/og-banner-light.png","dateModified":"2026-12-19"}</script>
 
   <link rel="icon" type="image/png" href="../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +71,7 @@
       <a href="./" class="article-back">All articles</a>
 
 <p class="article-eyebrow">Partnerships</p>
-      <h1 class="article-title">The State DOT Feeds API: What It Takes to Get Live Closures From 50 States</h1>
+      <h1 class="article-title">What It Takes to Get Live Closures From 50 States</h1>
       <div class="article-meta">
         <span>September 25, 2026</span>
         <span>4 min read</span>
@@ -79,6 +79,7 @@
 
       <div class="article-body">
 
+        <p><strong>Update, December 2026:</strong> MileCheck no longer sells road alert data to businesses. It sells mile marker data. The app still shows state DOT alerts to drivers.</p>
         <p>Every state DOT publishes live road alerts &mdash; closures, crashes, construction, chain controls. That data is public, current, and free to read. Getting all 50 states into one feed a product can actually use is a different problem, and it's a bigger one than most teams expect going in.</p>
 
         <h2>Fifty agencies, no shared standard</h2>
@@ -91,17 +92,17 @@
         <p>Route names, mile-marker formats, and direction codes vary by state and change without notice. One state's alert system calls a road &ldquo;101-LOOP&rdquo; while its own mile-marker data calls the same road &ldquo;SR-101,&rdquo; and a translation rule that works for one state's platform can break silently on the next state's. A feed that goes stale or moves its endpoint fails quietly, unless something is watching every source, continuously, not just at launch.</p>
 
         <h2>What's on the other side of that work</h2>
-        <p>MileCheck already did this once, in production, for a consumer app live on iOS and Android: mile markers in all 50 states, live state DOT feeds in 50 states (some publish work zones only), normalized into one schema regardless of which upstream platform format the state actually publishes in. It's available two ways. As a licensed data feed a platform integrates into its own product &mdash; API access, a static or continuously synced dataset, or a white-label SDK, depending on what fits. Or already built into a fleet tool: MileCheck is live on the <a href="https://marketplace.geotab.com/solutions/milecheck/" target="_blank" rel="noopener">Geotab Marketplace</a> as an Add-In for MyGeotab and Geotab Drive today &mdash; see <a href="geotab-marketplace.html">how it works inside Geotab</a>.</p>
+        <p>MileCheck already did this once, in production, for a consumer app live on iOS and Android: mile markers in all 50 states, live state DOT feeds in 50 states (some publish work zones only), normalized into one schema regardless of which upstream platform format the state actually publishes in. That work powers the app. What MileCheck sells to businesses is the mile marker side: a GPS-to-mile-marker lookup API and the mile marker file for all 50 states and 10 Canadian provinces and territories. MileCheck is also live on the <a href="https://marketplace.geotab.com/solutions/milecheck/" target="_blank" rel="noopener">Geotab Marketplace</a> as an Add-In for MyGeotab and Geotab Drive. See <a href="geotab-marketplace.html">how it works inside Geotab</a>.</p>
 
         <h2>Keep reading</h2>
         <p><strong>Related:</strong> <a href="how-one-app-reads-fifty-dot-systems.html">How one app reads 50 different state DOT systems</a> &nbsp;&middot;&nbsp; <a href="fleet-dispatch-mile-markers.html">Why fleet dispatch still runs on mile markers</a> &nbsp;&middot;&nbsp; <a href="../fleets/">The fleets page</a> &nbsp;&middot;&nbsp; <a href="../partners/#build-vs-license">Build vs. license, in detail</a></p>
       </div>
 
       <div class="article-cta">
-        <h3>Building this yourself, or licensing it?</h3>
-        <p>The 50-state milepost corpus and live DOT alert layer are already built, monitored, and running in production. The API is documented with live endpoints and published pricing: a free 14-day test key at 100 calls a day, Business quoted by the feeds you connect, up to 100,000, fleet and enterprise API plans quoted. The mile marker file license is a flat yearly fee from $600.</p>
+        <h3>Need mile markers in your software?</h3>
+        <p>MileCheck sells mile marker data: a GPS-to-mile-marker lookup API and the mile marker file. A free 14-day test key runs at 100 calls a day. Business is by quote, up to 100,000 calls a day. Fleet and enterprise plans are quoted. The mile marker file license is a flat yearly fee from $600.</p>
         <a href="../api/" class="btn btn-primary">Read the API docs</a>
-        <a href="../partners/" class="btn">See build vs. license</a>
+        <a href="../partners/" class="btn">MileCheck for business</a>
         <a href="../api/plan/" class="btn">API or data license: what each costs</a>
       </div>
     </div>
