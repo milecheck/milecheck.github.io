@@ -23,6 +23,7 @@ const STEPS = [
   'add-footer-hub.mjs', 'noindex-old-reports.mjs', 'fix-lang-hreflang.mjs', 'add-social-tags.mjs',
   ...(PAGES_ONLY ? [] : ['build-search-index.mjs', 'build-sitemap.mjs']),
   'add-analytics.mjs',
+  'add-tap-targets.mjs',
   'link-jsonld.mjs',
   'ga4-check.mjs',
   'check-mediavine.mjs', // fails the run if any page has the wrong ad markup (data/ad-pages.json)

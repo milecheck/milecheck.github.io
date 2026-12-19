@@ -1,3 +1,5 @@
+@import url("/assets/tap-targets.css?v=20261214") screen;
+
 /* The printable map sheets under /passes/<slug>/map/ and /mountains/<key>/roads/map/.
    Written by scripts/gen-map-sheets.mjs. One sheet is 10.3in by 7.8in, which is letter
    landscape inside a 0.35in margin. Map sizes are in px because the generator places

@@ -151,7 +151,6 @@ html .co-card{z-index:1100;}
 @media (max-height:520px){
   /* Landscape phone: card on the right half so the left button column stays usable. */
   html .co-card{left:auto;right:8px;top:26px;bottom:8px;width:min(340px,48%);max-height:none;}
-  html .leaflet-control-zoom a,html .cm-locate a,html .cm-layers-btn a,html .cm-fs-btn a{width:28px!important;height:28px!important;line-height:28px!important;}
   html .leaflet-top.leaflet-left .leaflet-control{margin-top:6px;margin-left:6px;}
 }
 .cm-attr-top{display:none;font-size:10px;line-height:1.4;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.8);padding:0 5px;margin:0!important;color:#333;cursor:pointer;}
@@ -214,10 +213,9 @@ html .co-layers .co-key{margin-top:8px;}
 .cc-age .cc-age-t{flex:1 1 180px;min-width:0;}
 .cc-refresh{min-height:44px;padding:0 14px;border:1px solid #c9d0d6;border-radius:8px;background:#fff;color:#0E1116;font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;}
 .cc-refresh:disabled{opacity:.6;cursor:default;}
-/* Touch targets (audit 11/11): map buttons and the credit link are at least 44px on touch screens.
-   Last in the file so it wins over the landscape-phone 28px rule above. */
+/* Map controls keep a 44px target at every viewport size. */
+html .leaflet-bar a,html .leaflet-control-zoom a,html .cm-locate a,html .cm-layers-btn a,html .cm-fs-btn a{width:44px!important;height:44px!important;line-height:44px!important;}
 @media (pointer:coarse){
-  html .leaflet-bar a,html .leaflet-control-zoom a,html .cm-locate a,html .cm-layers-btn a,html .cm-fs-btn a{width:44px!important;height:44px!important;line-height:44px!important;}
   html .leaflet-container .leaflet-control-attribution a,html .cm-attr-top a{display:inline-block;min-height:44px;line-height:44px;padding:0 4px;}
 }
 /* Header brand link and closure list buttons: 44px tall everywhere. */
