@@ -288,4 +288,5 @@ const FIX = {
   'stevens-pass': { report: 'https://www.stevenspass.com/the-mountain/mountain-conditions/weather-report.aspx' },
 };
 for (const r of module.exports) if (FIX[r.slug]) Object.assign(r, FIX[r.slug]);
-for (const r of module.exports) r.checked = r.checked || 'December 18, 2026';
+module.exports.push(...require('./ski-resorts-added-2026-12.json'));
+for (const r of module.exports) if (!r.pending) r.checked = r.checked || 'December 18, 2026';

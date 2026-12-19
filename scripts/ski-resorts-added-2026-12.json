@@ -1,0 +1,609 @@
+[
+ {
+  "name": "Palisades Tahoe",
+  "slug": "palisades-tahoe",
+  "state": "CA",
+  "lat": 39.1962,
+  "lon": -120.2357,
+  "routes": [
+   "CA-89",
+   "I-80"
+  ],
+  "road": "Olympic Valley Rd off CA-89, 5 mi north of Tahoe City or south from I-80 at Truckee",
+  "radius": 15,
+  "report": "https://www.palisadestahoe.com/mountain-information/mountain-report",
+  "reportName": "mountain report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Northstar California",
+  "slug": "northstar",
+  "state": "CA",
+  "lat": 39.2746,
+  "lon": -120.1211,
+  "routes": [
+   "CA-267",
+   "I-80"
+  ],
+  "road": "CA-267 south from I-80 at Truckee",
+  "radius": 12,
+  "report": "https://www.northstarcalifornia.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Heavenly Mountain Resort",
+  "slug": "heavenly",
+  "state": "CA",
+  "lat": 38.9355,
+  "lon": -119.9395,
+  "routes": [
+   "US-50",
+   "CA-89",
+   "NV-207"
+  ],
+  "road": "US-50 at South Lake Tahoe; Nevada side by NV-207 Kingsbury Grade",
+  "radius": 15,
+  "report": "https://www.skiheavenly.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Kirkwood Mountain Resort",
+  "slug": "kirkwood",
+  "state": "CA",
+  "lat": 38.6757,
+  "lon": -120.0659,
+  "routes": [
+   "CA-88"
+  ],
+  "road": "CA-88 between Carson Pass and Carson Spur, west of Picketts Junction",
+  "radius": 20,
+  "report": "https://www.kirkwood.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sierra-at-Tahoe",
+  "slug": "sierra-at-tahoe",
+  "state": "CA",
+  "lat": 38.7961,
+  "lon": -120.0758,
+  "routes": [
+   "US-50"
+  ],
+  "road": "US-50 over Echo Summit, 12 mi west of South Lake Tahoe",
+  "radius": 15,
+  "report": "https://sierraattahoe.com/weather-snow-report/",
+  "reportName": "weather and snow report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sugar Bowl Resort",
+  "slug": "sugar-bowl",
+  "state": "CA",
+  "lat": 39.3006,
+  "lon": -120.3355,
+  "routes": [
+   "I-80"
+  ],
+  "road": "I-80 at Soda Springs exit, then Donner Pass Rd",
+  "radius": 10,
+  "report": "https://www.sugarbowl.com/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Boreal Mountain Resort",
+  "slug": "boreal",
+  "state": "CA",
+  "lat": 39.3361,
+  "lon": -120.3502,
+  "routes": [
+   "I-80"
+  ],
+  "road": "I-80 at Castle Peak/Boreal exit near Donner Summit",
+  "radius": 10,
+  "report": "https://www.rideboreal.com/explore/status-conditions/recent-snowfall/",
+  "reportName": "recent snowfall",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Donner Ski Ranch",
+  "slug": "donner-ski-ranch",
+  "state": "CA",
+  "lat": 39.3183,
+  "lon": -120.3301,
+  "routes": [
+   "I-80"
+  ],
+  "road": "I-80 to Donner Pass Rd near Donner Summit",
+  "radius": 10,
+  "report": "https://www.donnerskiranch.com/liftstatus",
+  "reportName": "lift status",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Homewood Mountain Resort",
+  "slug": "homewood",
+  "state": "CA",
+  "lat": 39.0774,
+  "lon": -120.1734,
+  "routes": [
+   "CA-89"
+  ],
+  "road": "CA-89 on the west shore of Lake Tahoe, 6 mi south of Tahoe City",
+  "radius": 12,
+  "report": "https://skihomewood.com/snowreport/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Tahoe Donner Downhill Ski Area",
+  "slug": "tahoe-donner",
+  "state": "CA",
+  "lat": 39.3509,
+  "lon": -120.2636,
+  "routes": [
+   "I-80"
+  ],
+  "road": "I-80 at Truckee, then Donner Pass Rd and Northwoods Blvd",
+  "radius": 10,
+  "report": "https://www.tahoedonner.com/amenities/amenities/downhill-ski/trails-conditions/snow-weather/",
+  "reportName": "snow and weather",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Dodge Ridge",
+  "slug": "dodge-ridge",
+  "state": "CA",
+  "lat": 38.1895,
+  "lon": -119.956,
+  "routes": [
+   "CA-108"
+  ],
+  "road": "CA-108 east of Sonora, then Dodge Ridge Rd",
+  "radius": 20,
+  "report": "https://dodgeridge.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bear Valley Mountain Resort",
+  "slug": "bear-valley",
+  "state": "CA",
+  "lat": 38.4837,
+  "lon": -120.0533,
+  "routes": [
+   "CA-4",
+   "CA-207"
+  ],
+  "road": "CA-4 east from Arnold to the Bear Valley turnoff (CA-207), west of Ebbetts Pass",
+  "radius": 20,
+  "report": "https://www.bearvalley.com/weather",
+  "reportName": "weather page",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mammoth Mountain",
+  "slug": "mammoth-mountain",
+  "state": "CA",
+  "lat": 37.651,
+  "lon": -119.037,
+  "routes": [
+   "CA-203",
+   "US-395"
+  ],
+  "road": "CA-203 west from US-395 at Mammoth Lakes",
+  "radius": 15,
+  "report": "https://www.mammothmountain.com/on-the-mountain/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "June Mountain",
+  "slug": "june-mountain",
+  "state": "CA",
+  "lat": 37.755,
+  "lon": -119.0752,
+  "routes": [
+   "CA-158",
+   "US-395"
+  ],
+  "road": "CA-158 June Lake Loop off US-395",
+  "radius": 15,
+  "report": "https://www.junemountain.com/mountain-information/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Shasta Ski Park",
+  "slug": "mount-shasta-ski-park",
+  "state": "CA",
+  "lat": 41.3214,
+  "lon": -122.2034,
+  "routes": [
+   "CA-89",
+   "I-5"
+  ],
+  "road": "CA-89 east from I-5 at Mt Shasta toward McCloud, then Ski Park Hwy",
+  "radius": 15,
+  "report": "https://www.skipark.com/winter/conditions",
+  "reportName": "weather and conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mountain High",
+  "slug": "mountain-high",
+  "state": "CA",
+  "lat": 34.3766,
+  "lon": -117.6912,
+  "routes": [
+   "CA-2",
+   "CA-138",
+   "I-15"
+  ],
+  "road": "CA-2 Angeles Crest Hwy west of Wrightwood, from I-15 via CA-138",
+  "radius": 15,
+  "report": "https://www.mthigh.com/site/trails-and-conditions/conditions/snow-and-weather-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Baldy Resort",
+  "slug": "mt-baldy",
+  "state": "CA",
+  "lat": 34.2735,
+  "lon": -117.6137,
+  "routes": [
+   "I-210"
+  ],
+  "road": "Mt Baldy Rd north from Upland, 13 mi",
+  "radius": 12,
+  "report": "https://tickets.mtbaldyresort.com/mountain-report",
+  "reportName": "mountain report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Snow Summit",
+  "slug": "snow-summit",
+  "state": "CA",
+  "lat": 34.2284,
+  "lon": -116.8917,
+  "routes": [
+   "CA-18",
+   "CA-330",
+   "CA-38",
+   "I-10",
+   "I-215"
+  ],
+  "road": "CA-18 in Big Bear Lake, up CA-330 or CA-38 from I-10",
+  "radius": 10,
+  "report": "https://www.bigbearmountainresort.com/mountain-information",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bear Mountain",
+  "slug": "bear-mountain",
+  "state": "CA",
+  "lat": 34.2198,
+  "lon": -116.8596,
+  "routes": [
+   "CA-18",
+   "CA-330",
+   "CA-38",
+   "I-10",
+   "I-215"
+  ],
+  "road": "CA-18 in Big Bear Lake, up CA-330 or CA-38 from I-10",
+  "radius": 10,
+  "report": "https://www.bigbearmountainresort.com/mountain-information",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Snow Valley",
+  "slug": "snow-valley",
+  "state": "CA",
+  "lat": 34.2134,
+  "lon": -117.0368,
+  "routes": [
+   "CA-18",
+   "CA-330"
+  ],
+  "road": "CA-18 at Running Springs, up CA-330 from Highland",
+  "radius": 10,
+  "report": "https://www.bigbearmountainresort.com/mountain-information",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Lee Canyon",
+  "slug": "lee-canyon",
+  "state": "NV",
+  "lat": 36.3004,
+  "lon": -115.6799,
+  "routes": [
+   "NV-156",
+   "US-95"
+  ],
+  "road": "NV-156 Lee Canyon Rd west from US-95 north of Las Vegas",
+  "radius": 15,
+  "report": "https://www.leecanyonlv.com/weather/",
+  "reportName": "weather and conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Rose Ski Tahoe",
+  "slug": "mt-rose",
+  "state": "NV",
+  "lat": 39.3192,
+  "lon": -119.8832,
+  "routes": [
+   "NV-431",
+   "US-395",
+   "I-580"
+  ],
+  "road": "NV-431 Mt Rose Hwy between Reno and Incline Village",
+  "radius": 12,
+  "report": "https://skirose.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Diamond Peak",
+  "slug": "diamond-peak",
+  "state": "NV",
+  "lat": 39.2547,
+  "lon": -119.914,
+  "routes": [
+   "NV-28",
+   "NV-431"
+  ],
+  "road": "NV-28 at Incline Village on the north shore of Lake Tahoe",
+  "radius": 10,
+  "report": "https://www.diamondpeak.com/the-mountain/mountain-report/",
+  "reportName": "conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sun Valley",
+  "slug": "sun-valley",
+  "state": "ID",
+  "lat": 43.6679,
+  "lon": -114.3347,
+  "routes": [
+   "SR-75",
+   "US-20",
+   "US-93"
+  ],
+  "road": "SR-75 north to Ketchum, then local roads to the River Run and Warm Springs bases",
+  "radius": 15,
+  "report": "https://www.sunvalley.com/the-mountain/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Schweitzer",
+  "slug": "schweitzer",
+  "state": "ID",
+  "lat": 48.3787,
+  "lon": -116.6131,
+  "routes": [
+   "US-95"
+  ],
+  "road": "US-95 north of Sandpoint, then Schweitzer Mountain Road (about 11 miles)",
+  "radius": 15,
+  "report": "https://www.schweitzer.com/mountain-info/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Tamarack Resort",
+  "slug": "tamarack",
+  "state": "ID",
+  "lat": 44.6698,
+  "lon": -116.1241,
+  "routes": [
+   "SR-55"
+  ],
+  "road": "SR-55 to Donnelly, then west on Roseberry Road and south on West Mountain Road",
+  "radius": 10,
+  "report": "https://tamarackidaho.com/the-mountain/snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Silver Mountain",
+  "slug": "silver-mountain",
+  "state": "ID",
+  "lat": 47.5403,
+  "lon": -116.1326,
+  "routes": [
+   "I-90"
+  ],
+  "road": "I-90 exit 49 at Kellogg, gondola from town",
+  "radius": 10,
+  "report": "https://www.silvermt.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Lookout Pass",
+  "slug": "lookout-pass",
+  "state": "ID",
+  "lat": 47.4561,
+  "lon": -115.6977,
+  "routes": [
+   "I-90"
+  ],
+  "road": "I-90 at Lookout Pass on the Idaho-Montana line (exit 0 Idaho side)",
+  "radius": 10,
+  "report": "https://skilookout.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Jackson Hole",
+  "slug": "jackson-hole",
+  "state": "WY",
+  "lat": 43.5882,
+  "lon": -110.8288,
+  "routes": [
+   "WY-390",
+   "WY-22",
+   "US-26",
+   "US-89",
+   "US-191"
+  ],
+  "road": "WY-22 west from Jackson, then WY-390 north to Teton Village. From Idaho, over Teton Pass",
+  "radius": 15,
+  "report": "https://www.jacksonhole.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Grand Targhee",
+  "slug": "grand-targhee",
+  "state": "ID",
+  "lat": 43.785,
+  "lon": -110.947,
+  "routes": [
+   "SR-33"
+  ],
+  "road": "SR-33 to Driggs, Idaho, then east on Ski Hill Road through Alta, Wyoming",
+  "radius": 15,
+  "report": "https://www.grandtarghee.com/mountain/reports-hours/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Snowy Range",
+  "slug": "snowy-range",
+  "state": "WY",
+  "lat": 41.3386,
+  "lon": -106.1795,
+  "routes": [
+   "WY-130"
+  ],
+  "road": "WY-130 about 5 miles west of Centennial, from the east",
+  "radius": 15,
+  "report": "https://snowyrangeski.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Taos Ski Valley",
+  "slug": "taos",
+  "state": "NM",
+  "lat": 36.596,
+  "lon": -105.4545,
+  "routes": [
+   "NM-150",
+   "NM-522"
+  ],
+  "road": "NM-150 north from Arroyo Seco up the Rio Hondo",
+  "radius": 15,
+  "report": "https://www.skitaos.com/weather",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Angel Fire",
+  "slug": "angel-fire",
+  "state": "NM",
+  "lat": 36.3865,
+  "lon": -105.2719,
+  "routes": [
+   "US-64",
+   "NM-434"
+  ],
+  "road": "US-64 over Cimarron Canyon, then NM-434 to Angel Fire",
+  "radius": 15,
+  "report": "https://www.angelfireresort.com/snow-report-scraper/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Santa Fe",
+  "slug": "ski-santa-fe",
+  "state": "NM",
+  "lat": 35.7912,
+  "lon": -105.7902,
+  "routes": [
+   "NM-475"
+  ],
+  "road": "NM-475 (Hyde Park Rd) northeast from Santa Fe, about 16 miles",
+  "radius": 15,
+  "report": "https://www.skisantafe.com/conditions/snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sipapu",
+  "slug": "sipapu",
+  "state": "NM",
+  "lat": 36.1495,
+  "lon": -105.5536,
+  "routes": [
+   "NM-518"
+  ],
+  "road": "NM-518 southeast of Taos at Vadito, in Rio Pueblo canyon",
+  "radius": 10,
+  "report": "https://www.sipapu.ski/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Pajarito Mountain",
+  "slug": "pajarito",
+  "state": "NM",
+  "lat": 35.8932,
+  "lon": -106.3952,
+  "routes": [
+   "NM-501",
+   "NM-4"
+  ],
+  "road": "NM-501 and NM-4 west of Los Alamos, then Camp May Rd",
+  "radius": 15,
+  "report": "https://www.pajarito.ski/weather-conditions-webcams/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sandia Peak",
+  "slug": "sandia-peak",
+  "state": "NM",
+  "lat": 35.2013,
+  "lon": -106.4227,
+  "routes": [
+   "NM-536",
+   "NM-14"
+  ],
+  "road": "NM-536 Sandia Crest Highway from NM-14 near Cedar Crest",
+  "radius": 15,
+  "report": "https://sandia.ski/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Apache",
+  "slug": "ski-apache",
+  "state": "NM",
+  "lat": 33.3972,
+  "lon": -105.7897,
+  "routes": [
+   "NM-532",
+   "NM-48",
+   "US-70"
+  ],
+  "road": "NM-532 from NM-48 above Ruidoso, on the Mescalero Apache Reservation",
+  "radius": 15,
+  "report": "https://www.skiapache.com/mountain-info/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Arizona Snowbowl",
+  "slug": "arizona-snowbowl",
+  "state": "AZ",
+  "lat": 35.33,
+  "lon": -111.7053,
+  "routes": [
+   "US-180"
+  ],
+  "road": "US-180 north of Flagstaff, then Snowbowl Road (about 7 miles)",
+  "radius": 15,
+  "report": "https://www.snowbowl.ski/the-mountain/weather-conditions-webcams/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sunrise Park",
+  "slug": "sunrise-park",
+  "state": "AZ",
+  "lat": 33.9734,
+  "lon": -109.564,
+  "routes": [
+   "SR-273",
+   "SR-260",
+   "SR-73"
+  ],
+  "road": "SR-273 off SR-260 near Greer / SR-73 on the Fort Apache Reservation",
+  "radius": 20,
+  "report": "https://sunrise.ski/winter/snow-report/",
+  "checked": "December 18, 2026"
+ }
+]
