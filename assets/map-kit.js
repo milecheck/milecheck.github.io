@@ -1564,3 +1564,80 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scan(); setTimeout(scan, 1500); });
   else { scan(); setTimeout(scan, 1500); }
 })();
+
+/* 12. Phone map sheets (Leah, 2026-12-19). On a phone a Leaflet popup was a white box over most of
+   the map: it covered the search box, ran off the right edge, clipped its text and sat on the map
+   credit. On screens up to 600px wide or 520px high, the popup's content now moves into one sheet
+   at the bottom of the map (map-kit.css section 12), with a close button on the prev/next row.
+   The content node itself moves, so buttons inside it (prev/next, links) keep working; it goes back
+   into the popup when the popup closes. While a sheet or camera card is open, <html> carries
+   mc-sheet-open, which support-card.js reads to hide its Support tab and Roy. */
+(function () {
+  if (typeof L === 'undefined' || !L.Popup || L.Popup.prototype._mcSheet) return;
+  var mq = window.matchMedia ? window.matchMedia('(max-width:600px),(max-height:520px)') : { matches: false };
+  var root = document.documentElement;
+  function cardOpen() {
+    var c = document.querySelectorAll('.co-card,.sk-card');
+    for (var i = 0; i < c.length; i++) if (c[i].offsetParent !== null && getComputedStyle(c[i]).display !== 'none') return true;
+    return false;
+  }
+  // A card's box can include rows under the map (the layers list on phones), so 60% of the box is more
+  // than 60% of the map. Cap it at 60% of the map itself.
+  function capCards() {
+    if (!mq.matches) return;
+    var wide = window.innerHeight <= 520;
+    Array.prototype.forEach.call(document.querySelectorAll('.co-card,.sk-card'), function (c) {
+      var m = c.parentNode && c.parentNode.querySelector('.leaflet-container');
+      if (!m) return;
+      var mr = m.getBoundingClientRect(), pr = c.parentNode.getBoundingClientRect();
+      var v = wide ? '' : Math.round(mr.height * 0.6) + 'px', bt = Math.max(0, Math.round(pr.bottom - mr.bottom)) + 22 + 'px';
+      if (c.style.maxHeight !== v) c.style.maxHeight = v;
+      if (c.style.bottom !== bt) c.style.bottom = bt;
+    });
+  }
+  function sync() { capCards(); root.classList.toggle('mc-sheet-open', !!(document.querySelector('.mc-sheet.mc-on') || cardOpen())); }
+  var P = L.Popup.prototype, onAdd = P.onAdd, onRemove = P.onRemove, adjust = P._adjustPan;
+  P._mcSheet = true;
+  P._adjustPan = function () { if (this._mcInSheet) return; return adjust.apply(this, arguments); };
+  P.onAdd = function (map) {
+    var r = onAdd.apply(this, arguments);
+    if (!mq.matches || !this._contentNode || !this._container) return r;
+    var box = map.getContainer(), sheet = box.querySelector(':scope > .mc-sheet');
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.className = 'mc-sheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Map details');
+      sheet.innerHTML = '<button type="button" class="mc-sheet-x" aria-label="Close">\u00d7</button>';
+      L.DomEvent.disableClickPropagation(sheet); L.DomEvent.disableScrollPropagation(sheet);
+      box.appendChild(sheet);
+    }
+    var self = this;
+    sheet.querySelector('.mc-sheet-x').onclick = function () { map.closePopup(self); };
+    Array.prototype.slice.call(sheet.querySelectorAll('.leaflet-popup-content')).forEach(function (n) { n.parentNode.removeChild(n); });
+    sheet.appendChild(this._contentNode);
+    sheet.scrollTop = 0;
+    sheet.classList.add('mc-on');
+    L.DomUtil.addClass(this._container, 'mc-hidden');
+    this._mcInSheet = sheet;
+    sync();
+    return r;
+  };
+  P.onRemove = function (map) {
+    var sheet = this._mcInSheet;
+    if (sheet) {
+      this._mcInSheet = null;
+      if (this._contentNode && this._contentNode.parentNode === sheet && this._wrapper) this._wrapper.appendChild(this._contentNode);
+      L.DomUtil.removeClass(this._container, 'mc-hidden');
+      if (!sheet.querySelector('.leaflet-popup-content')) sheet.classList.remove('mc-on');
+    }
+    var r = onRemove.apply(this, arguments);
+    setTimeout(sync, 0);
+    return r;
+  };
+  // Camera cards are plain divs the page shows and hides with style.display; watch them too.
+  function watch() {
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(sync);
+    Array.prototype.forEach.call(document.querySelectorAll('.co-card,.sk-card'), function (c) { mo.observe(c, { attributes: true, attributeFilter: ['style', 'class'] }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();

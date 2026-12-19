@@ -244,3 +244,47 @@ html .co-card .cc-img-off{margin-top:8px;aspect-ratio:4/3;display:flex;align-ite
 .leaflet-container.cm-gest,.leaflet-container.cm-gest .leaflet-pane,.leaflet-container.cm-gest .leaflet-tile{touch-action:pan-x pan-y!important}
 .cm-gest-hint{position:absolute;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;background:rgba(0,0,0,.45);color:#fff;font:600 18px/1.3 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s}
 .cm-gest-hint.on{opacity:1}
+
+/* 12. Phone map sheets (Leah, 2026-12-19, /ski/crystal-mountain/ on an iPhone: "see the clunkyness of the
+   cameras and of the format and even the margin on the download app space"). One rule for every map page.
+   - A tapped camera card or alert popup is a sheet across the bottom of the map, never taller than 60%
+     of it, so the search box and controls at the top stay visible. It stops 22px above the bottom so
+     the map credit is never under it.
+   - The camera picture shows whole, at its own shape.
+   - Prev, the "2 of 5" counter and next share one row with the close button.
+   - Text wraps; nothing is cut off with "...".
+   map-kit.js section 12 moves Leaflet popups into the .mc-sheet box on phones. */
+.mc-sheet{display:none;}
+@media (max-width:600px),(max-height:520px){
+  html .co-card,html .sk-card{left:8px;right:8px;top:auto;bottom:22px;width:auto;max-height:60%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:14px;padding:12px 12px 10px;}
+  html .co-card .cc-title,html .sk-card .cc-title{padding-right:40px;overflow-wrap:anywhere;}
+  html .co-card .cc-meta,html .sk-card .cc-meta{overflow-wrap:anywhere;}
+  html .co-card .cx,html .sk-card .cx{width:36px;height:36px;top:6px;right:6px;font-size:20px;}
+  html .co-card img.cc-img,html .sk-card img.cc-img,html .co-card video.cc-img,html .sk-card video.cc-img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:#f0f0ee;}
+  html .co-card .cc-nav,html .sk-card .cc-nav,html .co-card .fp-nav,html .sk-card .fp-nav{display:flex;align-items:center;gap:8px;margin-right:44px;}
+  .mc-sheet{position:absolute;left:8px;right:8px;bottom:22px;z-index:1100;max-height:60%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fff;border:1px solid #E5E5E5;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:12px 12px 10px;font:14px/1.4 'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:#15171c;}
+  .mc-sheet.mc-on{display:block;}
+  .mc-sheet .mc-sheet-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:50%;background:#f0f0ee;color:#5b6670;font-size:20px;line-height:1;cursor:pointer;z-index:1;}
+  .mc-sheet .leaflet-popup-content{margin:0;width:auto!important;max-height:none!important;overflow:visible!important;}
+  .mc-sheet *{overflow-wrap:anywhere;white-space:normal!important;text-overflow:clip!important;}
+  .mc-sheet img,.mc-sheet video{max-width:100%;height:auto;}
+  .mc-sheet .fp-nav{display:flex;align-items:center;gap:10px;min-height:36px;margin:0 44px 6px 0;}
+  .mc-sheet .fp-nav button{min-width:44px;min-height:36px;border:1px solid #dfe3e6;border-radius:8px;background:#fff;font-size:20px;line-height:1;}
+  .mc-sheet > .leaflet-popup-content > :first-child:not(.fp-nav),.mc-sheet .fpop > :first-child:not(.fp-nav){padding-right:44px;}
+  html .leaflet-container .leaflet-popup.mc-hidden{display:none!important;}
+}
+@media (max-height:520px){
+  /* Landscape phone: the sheet takes the right half so the left buttons stay usable. */
+  html .co-card,html .sk-card,.mc-sheet{left:auto;right:8px;top:58px;bottom:22px;width:min(360px,50%);max-height:none;}
+}
+
+/* 13. Under-map rows on phones: the legend is one row you can swipe sideways, and the app row has even
+   16px sides. The inline style on .co-app sets margin:16px auto, so this needs !important. */
+@media (max-width:600px){
+  html .sk-legend,html .co-legend,html .rc-legend{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;padding:2px 0 6px;}
+  html .sk-legend::-webkit-scrollbar,html .co-legend::-webkit-scrollbar,html .rc-legend::-webkit-scrollbar{display:none;}
+  html .sk-legend span,html .co-legend span,html .rc-legend span{flex:none;}
+  html .co-app{margin:16px 16px 20px!important;padding:12px 14px!important;max-width:none!important;width:auto!important;}
+  html .co-app a{min-height:44px;display:inline-flex;align-items:center;}
+  body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));}
+}
