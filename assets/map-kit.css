@@ -272,10 +272,25 @@ html .co-card .cc-img-off{margin-top:8px;aspect-ratio:4/3;display:flex;align-ite
   .mc-sheet .fp-nav button{min-width:44px;min-height:36px;border:1px solid #dfe3e6;border-radius:8px;background:#fff;font-size:20px;line-height:1;}
   .mc-sheet > .leaflet-popup-content > :first-child:not(.fp-nav),.mc-sheet .fpop > :first-child:not(.fp-nav){padding-right:44px;}
   html .leaflet-container .leaflet-popup.mc-hidden{display:none!important;}
+  /* One app prompt per page (Leah 12/18): the page's app row is it, so no store buttons in the sheet.
+     map-kit.js section 12 sets the picture's max-height so header, picture, caption and time fit
+     without scrolling. */
+  html .co-card .cc-app,html .sk-card .cc-app,.mc-sheet .cc-app{display:none!important;}
+  html .co-card a:has(> .cc-img),html .sk-card a:has(> .cc-img){display:block;}
+  html .co-card .cc-img,html .sk-card .cc-img{display:block;width:100%;height:auto;object-fit:contain;}
 }
 @media (max-height:520px){
   /* Landscape phone: the sheet takes the right half so the left buttons stay usable. */
-  html .co-card,html .sk-card,.mc-sheet{left:auto;right:8px;top:58px;bottom:22px;width:min(360px,50%);max-height:none;}
+  /* Capped at 60% of the map like portrait (12-19 fix): it sits low on the right, so the search box stays clear. */
+  html .co-card,html .sk-card,.mc-sheet{left:auto;right:8px;top:auto;bottom:22px;width:min(360px,50%);max-height:60%;}
+  /* Too short for picture-over-text, so the picture sits left and the text right. */
+  html .co-card,html .sk-card{width:min(460px,58%);}
+  html .co-card[style*="display: block"],html .sk-card[style*="display: block"]{display:grid!important;grid-template-columns:46% 1fr;column-gap:10px;align-content:start;}
+  html .co-card > *,html .sk-card > *{grid-column:2;min-width:0;}
+  html .co-card > a:has(> .cc-img),html .sk-card > a:has(> .cc-img),html .co-card > .cc-img,html .sk-card > .cc-img{grid-column:1;grid-row:1 / span 12;align-self:start;margin:0;}
+  html .co-card .cm-camnav button,html .sk-card .cm-camnav button{height:32px;width:36px;}
+  html .co-card .cm-camnav span,html .sk-card .cm-camnav span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;}
+  html .co-card .cc-title,html .sk-card .cc-title{font-size:14px;}
 }
 
 /* 13. Under-map rows on phones: the legend is one row you can swipe sideways, and the app row has even
