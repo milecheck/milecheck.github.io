@@ -123,8 +123,12 @@
     .sk-fc th,.sk-fc td{padding:7px 6px;border-top:1px solid #F0F0EE;text-align:left;white-space:nowrap;}
     .sk-fc th{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5b6670;}
     .sk-fc td.sn{font-weight:800;color:#0369A1;} .sk-fc td.z{color:#8A939B;font-weight:600;}
+    .sk-fc .n{text-align:right;font-variant-numeric:tabular-nums;} .sk-fc td.big{background:#E0F2FE;color:#075985;} .sk-fc td.hl{color:#3a444d;}
+    .sk-fc tr.tot td{border-top:2px solid #D6E4EE;font-weight:800;}
+    @media(max-width:600px){ .sk-fc th,.sk-fc td{padding:7px 4px;} }
     .sk-fcw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
     .sk-src{font-size:12.5px;color:#5b6670;margin:8px 0 0;line-height:1.5;} .sk-src a{color:#0f7a4f;font-weight:700;text-decoration:none;}
+    details.sk-src summary{cursor:pointer;color:#0f7a4f;font-weight:700;list-style:none;} details.sk-src summary::-webkit-details-marker{display:none;} details.sk-src>span{display:block;margin-top:6px;}
     .sk-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0;}
     .sk-kv div{border:1px solid #F0F0EE;border-radius:10px;padding:8px 10px;} .sk-kv b{display:block;font-size:20px;color:#0E1116;} .sk-kv span{font-size:12px;color:#5b6670;}
     .sk-btn{display:inline-block;margin-top:10px;padding:11px 14px;border-radius:9px;background:#0f7a4f;color:#fff !important;font-weight:700;font-size:14px;text-decoration:none;}
@@ -183,17 +187,7 @@
     <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span><span><i style="background:#0f7a4f"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
   </div>
 
-  <div class="ski-app" id="ski-app" data-ski-app>
-    <img src="/assets/roy-cta.webp" width="120" height="180" alt="Roy, the MileCheck road crew guy, holding a clipboard" loading="lazy">
-    <div>
-      <h2>Check the mountain roads before you go.</h2>
-      <p>Download the MileCheck app.</p>
-    </div>
-      <div class="btns">
-        <a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-      </div>
-  </div>
+  <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <p class="ski-get"><a href="/best-tire-chains-for-mountain-passes/">Compare tire chains, snow socks and winter gear</a></p>
   <div class="sk-grid">
@@ -478,10 +472,14 @@ async function forecast(){var box=document.getElementById('fcBody');if(!C.foreca
     if(ci===0){['maxTemperature','minTemperature'].forEach(function(n,j){(P[n]&&P[n].values||[]).forEach(function(v){var k=dayKey(v.validTime.split('/')[0]);if(days[k])days[k][j?'lo':'hi']=Math.round(v.value*9/5+32);});});}});
   if(!cols.length){box.innerHTML='<p class="hint">The National Weather Service forecast did not load. <a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Open it on weather.gov</a>.</p>';return;}
   order.sort();var today=dayKey(Date.now());order=order.filter(function(k){return k>=today;}).slice(0,7);
-  var inch=function(mm){if(mm==null)return '<td class="z">no data</td>';var x=mm/25.4;return x<0.05?'<td class="z">0 in</td>':'<td class="sn">'+(x<1?x.toFixed(1):Math.round(x))+' in</td>';};
-  var hd='<tr><th>Day</th>'+cols.map(function(c){return '<th>'+esc(c.label)+(c.ft?' · '+c.ft.toLocaleString()+' ft':'')+'</th>';}).join('')+'<th>High / low'+(cols.length>1?' (base)':'')+'</th></tr>';
-  var rows=order.map(function(k){var d=days[k],dt=new Date(k+'T12:00:00');return '<tr><td>'+dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+'</td>'+cols.map(function(c){return inch(d.s[c.ci]);}).join('')+'<td>'+(d.hi!=null?d.hi+'°':'–')+' / '+(d.lo!=null?d.lo+'°':'–')+'</td></tr>';}).join('');
-  box.innerHTML='<div class="sk-fcw"><table class="sk-fc">'+hd+rows+'</table></div><p class="sk-src">Snowfall is the National Weather Service gridded forecast for each 2.5 km cell; the elevation shown is the cell average, which is lower than a summit. Totals are summed by local day. '+(updated?'NWS updated it '+new Date(updated).toLocaleString('en-US',{timeZone:tz,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. ':'')+'<a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Full forecast on weather.gov</a>.</p>';}
+  // Leah 2026-12-19 (draft, waits on her pick): one row per day with no sideways scroll on a phone. Short headers, elevations on the line under the title, big snow days filled, 7-day total, short NWS note.
+  var one=cols.length===1,shortLbl=function(c){return one?'Snow':/^upper/i.test(c.label)?'Upper':/^base/i.test(c.label)?'Base':esc(c.label);};
+  var inch=function(mm,t){if(mm==null)return '<td class="n z">–</td>';var x=mm/25.4;return x<0.05?'<td class="n z">0</td>':'<td class="n sn'+(!t&&x>=5.5?' big':'')+'">'+(x<1?x.toFixed(1):Math.round(x))+'&Prime;</td>';};
+  var hn=box.previousElementSibling;if(hn&&hn.classList.contains('hint'))hn.innerHTML=cols.map(function(c){return '<b>'+(one?esc(c.label):shortLbl(c))+'</b>'+(c.ft?' '+c.ft.toLocaleString()+' ft':'');}).join(' · ')+' · National Weather Service';
+  var hd='<tr><th>Day</th>'+cols.map(function(c){return '<th class="n">'+shortLbl(c)+'</th>';}).join('')+'<th class="n">Hi / Lo</th></tr>';
+  var rows=order.map(function(k){var d=days[k],dt=new Date(k+'T12:00:00');return '<tr><td>'+(k===today?'<b>Today</b>':dt.toLocaleDateString('en-US',{weekday:'short'})+' '+dt.getDate())+'</td>'+cols.map(function(c){return inch(d.s[c.ci]);}).join('')+'<td class="n hl">'+(d.hi!=null?d.hi+'°':'–')+' / '+(d.lo!=null?d.lo+'°':'–')+'</td></tr>';}).join('');
+  var tot='<tr class="tot"><td>7 days</td>'+cols.map(function(c){var s=0;order.forEach(function(k){s+=days[k].s[c.ci]||0;});return inch(s,1);}).join('')+'<td></td></tr>';
+  box.innerHTML='<div class="sk-fcw"><table class="sk-fc">'+hd+rows+tot+'</table></div><details class="sk-src"><summary>'+(updated?'NWS updated it '+new Date(updated).toLocaleString('en-US',{timeZone:tz,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · ':'')+'More about this forecast ›</summary><span>Snowfall is the National Weather Service gridded forecast for each 2.5 km cell; the elevation shown is the cell average, which is lower than a summit. Totals are summed by local day. Days with 6 inches or more are shaded. <a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Full forecast on weather.gov</a>.</span></details>';}
 // Nearby SNOTEL snow depth (NRCS, hourly, inches). Depth change is not the same as new snow: snow settles.
 async function snotel(){var el=document.getElementById('stBody');if(!C.snotel||!el)return;
   var pad=function(n){return (n<10?'0':'')+n;},fmt=function(d){var x=new Date(d.getTime()-8*3600000);return x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate())+'%20'+pad(x.getUTCHours())+':00';};
@@ -500,5 +498,6 @@ async function passes(){var ul=document.getElementById('prList');if(!C.passRepor
 forecast();snotel();passes();setInterval(passes,600000);
 })();</script>
 
+<script src="/assets/support-card.js" defer></script>
 </body>
 </html>
