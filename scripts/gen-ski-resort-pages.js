@@ -666,11 +666,6 @@ ${sp.html}
     <div class="ski-links"><a href="#comap">Map</a><a href="#road-alerts">Road alerts</a><a href="${esc(reg.traffic)}" target="_blank" rel="noopener">${esc(reg.trafficName)}</a><a href="${esc(r.report)}" target="_blank" rel="noopener">Resort report</a></div>
     <div id="ski-buttons" hidden><button type="button" id="ski-save" aria-pressed="false">Save resort</button><button type="button" id="ski-share">Share road link</button></div>
     <span id="ski-result" role="status"></span>
-    <div class="co-stats sk-stats">${plows ? `
-      <div class="co-stat sk-stat"><div class="n plow" id="statPlows">—</div><div class="l">${reg.dot} plows reporting on the road</div></div>` : ''}
-      <div class="co-stat sk-stat"><div class="n live" id="statCams">Loading</div><div class="l">${r.cams ? 'road and resort cameras' : `cameras within ${radiusTxt}`}</div></div>
-      <div class="co-stat sk-stat"><div class="n" id="statAlerts">Loading</div><div class="l">closures and crashes on the road</div></div>
-    </div>
   </div>
 
   <div class="sk-wrap">
