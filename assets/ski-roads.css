@@ -31,12 +31,12 @@
 }
 .sk-stats .sk-stat .n{font-size:clamp(14px,3.4vw,21px);overflow-wrap:anywhere}
 
-/* App card with Roy (Leah 12/18: the old banner looked AI and boring). */
-#ski-app.ski-app{display:flex;align-items:center;gap:22px;background:#123d2c;color:#fff;border-radius:16px;padding:18px 26px;margin:24px auto;max-width:1120px;box-sizing:border-box;overflow:hidden}
-.ski-app img{width:110px;height:auto;flex:none;margin:-6px 0 -24px}
-.ski-app h2{margin:0;font-size:26px;line-height:1.15;color:#fff}
-.ski-app p{margin:6px 0 14px;font-size:17px;color:#cfe8dc}
-.ski-app .btns{display:flex;flex-wrap:wrap;gap:10px}
-.ski-app .btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:#fff;color:#123d2c;font-weight:700;text-decoration:none}
-.ski-app .btns a+a{background:transparent;color:#fff;border:2px solid #fff}
-@media(max-width:600px){.ski-app{padding:16px 18px;gap:14px}.ski-app img{width:78px}.ski-app h2{font-size:20px}}
+/* App card with Roy (Leah 12/18). Light card, same width as the boxes below. */
+#ski-app.ski-app{display:flex;align-items:center;gap:18px;box-sizing:border-box;width:calc(min(1160px,100%) - 40px);max-width:none;margin:28px auto;padding:14px 22px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;color:#1f2a24;overflow:hidden}
+#ski-app.ski-app img{width:64px;height:auto;flex:none;margin:0}
+#ski-app.ski-app h2{margin:0;font-size:20px;line-height:1.2;color:#1f2a24}
+#ski-app.ski-app p{margin:2px 0 0;font-size:15px;color:#5b6670}
+#ski-app.ski-app .btns{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+#ski-app.ski-app .btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0f7a4f;color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+#ski-app.ski-app .btns a+a{background:#fff;color:#0f7a4f;border:1.5px solid #0f7a4f}
+@media(max-width:700px){#ski-app.ski-app{flex-wrap:wrap;padding:14px 16px}#ski-app.ski-app .btns{margin-left:0;width:100%}#ski-app.ski-app h2{font-size:18px}}
