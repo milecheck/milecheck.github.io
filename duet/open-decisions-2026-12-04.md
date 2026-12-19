@@ -6,9 +6,11 @@ published: false
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-Checked on GitHub on Dec 18, 2026 at about 11:30 AM Pacific (full checks Dec 17 at 5 PM and Dec 18 at 8:50 AM). Nothing new on GitHub between 8:50 and 11:30 AM except the data-health run in section 4. Every branch with work not on main is pushed and has a PR (new draft #50 for the Nov 25 API docs). No new comments or reviews on any open PR in either repo since Dec 11.
+Checked on GitHub on Dec 18, 2026 at about 4:45 PM Pacific (full checks Dec 17 at 5 PM and Dec 18 at 8:50 AM and 11:30 AM). Every branch with work not on main is pushed and has a PR (new draft #50 for the Nov 25 API docs). No new comments or reviews on any open PR in either repo since Dec 11.
 
 Since the Dec 17 check: desktop merged #51 (chain law pages read the DOT pass restriction fields), opened draft #52 (sponsor top bar and device-mix block, marked preview only), and committed straight to main an About page change that replaces the ads section with a sponsor slot and an affiliate link disclosure. Conflicts are unchanged. dot-jobs passes again.
+
+Since 11:30 AM Dec 18: desktop merged #52 (sponsor top bar and device mix) and #37 (dataset prices), and committed a sponsor page update and a Mountain Visibility privacy section straight to main. Because #37 merged, #19 now conflicts with main on `pricing/index.html`, and #18 and #15 now also conflict on the sponsor pages (section 2). data-health passed.
 
 Main moved again since Dec 14. Desktop merged #41 to #49 (WSDOT pass restrictions and ski area search, dash cam and Audi pages, support goal removed and founder note added, mobile camera-minutes pilot, tire-size winter shopping). Desktop also opened #40 (tap targets) and labeled #10, 12, 13, 14, 15, 16, 18, 21, 36 and 38 `needs-conflict-review` on Dec 16. Section 2 says what conflicts now and how to fix each.
 
@@ -43,42 +45,40 @@ Privacy main hasn't changed since Dec 9.
 |---|---|---|---|---|
 | any time | #39 (draft) | Oregon and Idaho storm page: notes file and a noindex mockup only | Can merge | Two new files. Nine picks for Leah (section 3). Merging it doesn't build the page. |
 | any time | #50 (draft, new) | API docs from Leah's Nov 25 desktop commit: `POST /v1/bridges/subscribe`, `GET /v1/health`, changelog entry | Can merge | The branch never had a PR. Confirm both endpoints are live before merging, or close. |
-| 1 | #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | Can merge | Small. |
+| 1 | #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | **Conflicts with main** on `pricing/index.html` (new Dec 18, after #37 merged) | Small fix, see section 2. |
 | 2 | #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
 | 3 | #40 (desktop's) | 44×44 tap targets and 16px phone text, 49 files | Can merge | Its tests: 122 pass, 14 fail (main: 119 pass, 14 fail, so no new failures). Merging it first adds no conflicts to any other PR. |
 | 4 | #17 | Footer road-safety line, full legal links, /accessibility/ page | Can merge | About 1,600 files. Check on a phone that the footer doesn't show links twice. |
-| 5 | #18 | Skip link, visible keyboard focus, readable label contrast | **Conflicts with main** on 64 ski area pages (new) | See section 2. |
-| 6 | #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP photos | **Conflicts with main** on 12 job pages | See section 2. Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
-| 7 | #15 | Numbered sources at the bottom of every page that has them | **Conflicts with main** on 9 pages (now includes Snoqualmie Pass), and 1 more after #16 | See section 2. |
+| 5 | #18 | Skip link, visible keyboard focus, readable label contrast | **Conflicts with main** on the ski pages (from #41) and the 2 sponsor pages (from #52) | See section 2. |
+| 6 | #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP photos | **Conflicts with main** on 11 job pages | See section 2. Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
+| 7 | #15 | Numbered sources at the bottom of every page that has them | **Conflicts with main** on 10 pages (Snoqualmie Pass, 8 road conditions state pages, `sponsor/highway-report/`), and 1 more after #16 | See section 2. |
 | 8 | #10 | Articles: full moon crashes, king tides | **Conflicts with main** (`search-index.json`) | See section 2 for all the articles. |
 | 9 | #12 | Article: federal road data rule | **Conflicts with main** (`search-index.json`) | |
 | 10 | #13 | Article: Cascadia earthquake | **Conflicts with main** (`search-index.json`) | |
 | 11 | #21 (draft) | Article: what trucker light flashes mean | **Conflicts with main** (`search-index.json`) | Forum citation is Leah's call (section 3). |
 | 12 | #36 (draft) | Article: are snow socks legal instead of chains, state by state | **Conflicts with main** (`blog/index.html`, `search-index.json`) | Picks and checks in section 3. |
 | 13 | #38 (draft) | Article: snow blocking your exhaust | **Conflicts with main** (`search-index.json`, new since Dec 14) | Picks in section 3. |
-| hold | #52 (draft, desktop's, new Dec 18) | Sponsor top bar on /sponsor/ and /sponsor/highway-report/, device-mix block from `data/audience.json` | Can merge | Its description says "Preview only, do not merge". Leah looks at the preview first. |
-| hold | #37 (draft, desktop's) | Milepost dataset prices | Can merge | Waits for Leah to say "push pricing". Conflicts with #19 on `pricing/index.html` (section 2). |
 | close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Ask Leah whether to close it. |
 | last | #20 (draft) | This notes file (`published: false`) | Can merge | Merge or close once everything here is handled. |
 
-Merged since Dec 14 (by desktop), nothing to do here: #41 to #49, and #51 (Dec 18).
+Merged since Dec 14 (by desktop), nothing to do here: #41 to #49, #51, #52 and #37 (Dec 18).
 
 ## 2. Conflicts and how to fix them
 
 Duet test-merged every open PR against main, and the pairs that overlap, on Dec 17, and every PR against main again on Dec 18 (same result). Duet didn't refresh any branch this time because the ask was to merge nothing; it can on request.
 
-- **#18 vs main (64 pages, new):** #41 rebuilt every `ski/*/index.html` page. #18 adds a skip link and puts `id="main-content"` on the `sk-hero` div. Keep main's pages and re-run #18's `add-skip-link.mjs` on them. The ski pages are built by `scripts/gen-ski-resort-pages.js`, so add the skip link and `id="main-content"` there too, or the next rebuild drops them.
-- **#16 vs main (12 pages):** the scheduled jobs rewrote these since #16 was made.
+- **#18 vs main (ski and sponsor pages):** #41 rebuilt every `ski/*/index.html` page and `ski/index.html`, and #52 changed `sponsor/index.html` and `sponsor/highway-report/index.html`. #18 adds a skip link and puts `id="main-content"` on the main block. Keep main's pages and re-run #18's `add-skip-link.mjs` on them. The ski pages are built by `scripts/gen-ski-resort-pages.js`, so add the skip link and `id="main-content"` there too, or the next rebuild drops them.
+- **#16 vs main (11 pages):** the scheduled jobs rewrote these since #16 was made. The exact list shifts with each job run.
   - 5 closure pages (`closures/us-101-hoh-river-bridge`, `us-16a-keystone-bridge`, `us-31-southbound-106th-street`, `us-35-la-porte`, `us-62-simon-kenton-bridge-maysville`): keep main's version, then change the Leaflet links from `https://unpkg.com/leaflet@1.9.4/dist/` to `/assets/vendor/leaflet@1.9.4/`, as #16 did elsewhere. #16 also changes `scripts/closures/gen-closure-pages.mjs`, so later closure runs write the self-hosted links themselves.
-  - 7 highway pages under `road-conditions/oregon/` and `road-conditions/washington/`: #16 only wrapped the Ask Roy image in `<picture>`. Keep main's version. The pass job rebuilds these every run from `scripts/gen-road-today-pages.mjs`, which #16 doesn't change, so if the `<picture>` wrap is wanted there, add it to that script.
+  - 6 highway pages under `road-conditions/oregon/` and `road-conditions/washington/`: #16 only wrapped the Ask Roy image in `<picture>`. Keep main's version. The pass job rebuilds these every run from `scripts/gen-road-today-pages.mjs`, which #16 doesn't change, so if the `<picture>` wrap is wanted there, add it to that script.
 - **#16 photos:** sharp wasn't installed in Duet, so no new AVIF/WebP copies were made there; photos that already had copies use them. The images workflow makes copies for new photos. Check it runs after merge.
 - **#16 and PageSpeed:** #16 is the speed PR. After it merges, run PageSpeed Insights on the home page, one pass page, one road conditions page and one article on mobile, and compare with the scores before. Self-hosting Google Fonts is the next speed step.
-- **#15 vs main (9 pages):** `passes/snoqualmie/index.html` (new, from #41) and `road-conditions/{california,colorado,idaho,montana,oregon,utah,washington,wyoming}/index.html` (rewritten by the state-status job). Keep main's version and re-run `node scripts/add-numbered-sources.mjs`. The state-status job runs `scripts/bake-state-status.mjs` and not `finish-pages.mjs` (where #15 adds its numbered-sources step), so check whether its next run puts the old "Source:" lines back. If it does, add `add-numbered-sources.mjs` to that job.
+- **#15 vs main (10 pages):** `passes/snoqualmie/index.html` (from #41), `sponsor/highway-report/index.html` (from #52) and `road-conditions/{california,colorado,idaho,montana,oregon,utah,washington,wyoming}/index.html` (rewritten by the state-status job). Keep main's version and re-run `node scripts/add-numbered-sources.mjs`. The state-status job runs `scripts/bake-state-status.mjs` and not `finish-pages.mjs` (where #15 adds its numbered-sources step), so check whether its next run puts the old "Source:" lines back. If it does, add `add-numbered-sources.mjs` to that job.
 - **#15 after #16 (1 page):** `how-to-put-on-tire-chains/index.html`. Keep #16's `<picture>` markup and add #15's `<sup class="cite">` after the last chain figure.
 - **Articles #10, #12, #13, #21, #36, #38:** each adds its own card to `blog/index.html` and entries to `sitemap.xml`, `search-index.json`, `data/article-dates.json` and `data/seo-meta.json`. Each conflicts with main on `search-index.json` now, and with each other once one merges. Keep every side's entries (newest card first under "More posts"), then run `node scripts/build-search-index.mjs` and `node scripts/add-mediavine.mjs` (it now strips any ad markup).
 - **#15, #17, #18 and the chain law pages:** they merge cleanly after #51, but each edits the `chain-laws/` pages by script through `finish-pages.mjs`, and #51 changed `scripts/gen-chain-law-pages.js`. Whenever the chain law pages are rebuilt from that generator, run `finish-pages.mjs` after it, or the numbered sources, footer and skip link drop off those pages.
 - **#14 vs main:** `blog/thanksgiving-2026.html`. Only matters if Leah keeps it.
-- **#37 after #19:** both change `pricing/index.html`. #19 also changes `scripts/gen-pricing-page.mjs`; #37 edits the page only. Put #37's prices in the generator too, or the next pricing rebuild undoes them.
+- **#19 vs main (`pricing/index.html`):** #37 merged on Dec 18 with the new dataset prices, edited on the page only. Keep main's prices and add #19's auto-renew, trial and refund wording. #19 also changes `scripts/gen-pricing-page.mjs`, so put #37's prices into that generator too, or the next pricing rebuild puts the old prices back.
 
 ## 3. Every open question and pick (Leah's call)
 
@@ -101,8 +101,8 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
   - Keep the social post consistent with the five safety points in the PR description.
   - Desktop checks: the ITD source link (swap in the normal address if it redirects), CDC source 11 still loads, phone check.
 - **#39 storm page (nine picks, each with My suggestion in the PR):** lasting page at `/storms/oregon-idaho/` (My suggestion) vs dated article; storm link on chain law, road conditions and pass pages only while alerts are active; add Idaho highways (US-12, US-95, SH-55) to the road conditions today pages; social post linking Cabbage Hill, the Oregon chain law page and Lookout Pass; read alerts automatically; no new map; say "warning" and "advisory," not "severe"; say plainly there are no chain codes in Oregon or Idaho; move `/storms/` (still "updated Nov 9"; runs only on Leah's Mac) to the scheduled site job. App claims wait on app PR 254. Check the $800 vs $880 Oregon fine wording before quoting a number.
-- **#37 dataset prices:** waits for "push pricing".
-- **#52 sponsor top bar (desktop's preview):** look at the preview, then merge or change it. My suggestion: check the device-mix numbers on a phone, since sponsors will read that block first.
+- **#37 dataset prices:** merged by desktop Dec 18. Check the pricing page on a phone.
+- **#52 sponsor top bar:** merged by desktop Dec 18. My suggestion: check the device-mix block on a phone, since sponsors read it first.
 
 ### From PRs merged Dec 7 to Dec 11
 
@@ -153,8 +153,9 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 
 - **Phone checks** on merged pages: Snoqualmie Pass and `/closures/` first, then PR 22 forms, PR 23 tap targets and motion, PRs 27, 32, 33 and 34 (Live maps, Keep exploring, road conditions today), PR 35 pass answer.
 - **9 stale closure pages still live.** The `/closures/` list is fine, but these pages are still live at their own addresses, marked "Status unconfirmed", last checked Oct 1 to Dec 5: `i-70-topeka`, `il-9-mississippi-river-bridge-niota`, `sr-116-chimacum`, `us-421-greensburg`, `us-50-slide-repair-mile-47`, `us-52-metamora-brookville`, `us-6-andover-bridge`, `us-60-magdalena-bridge-damage`, `us-62-st-francis-river-bridge`. The other 5 closure pages were checked Dec 17. Ask Leah: keep them as "unconfirmed", mark them ended, or remove them with redirects? My suggestion: once a closure's end date has passed and the state feed no longer lists it, mark it "Ended" with the date and noindex it, in the closure generator, rather than deleting.
-- **data-health job: the state feeds recovered on Dec 18.** Its Dec 18 run (10:56 AM Pacific) checked 53 areas with 0 problems; New Mexico and Mississippi are back, and only Iowa alerts are low (warning). It still shows as failed, for a different reason: its live "no ad script" check couldn't load `mountains/baker/sunset-glow/` (the page is in the repo). Open that page on a phone. If it loads, this was a one-off and the next run should pass; if it doesn't, find out why. From Dec 14 to Dec 17 all 8 runs failed on New Mexico and Mississippi feeds at 0 and low alert counts.
-- **dot-jobs failed 5 of 6 runs from Dec 14 to Dec 17, and passed both runs on Dec 18.** The Dec 17 cause: Oregon's jobs site answered "429 too many requests", so it kept the last good rows and the job failed on purpose. Consider slowing the Oregon requests or treating 429 as a warning.
+- **data-health job passed on Dec 18 (second run).** The state feeds recovered (New Mexico and Mississippi are back; only Iowa alerts low, a warning). Its first Dec 18 run failed only because its live "no ad script" check couldn't load `mountains/baker/sunset-glow/`; the second run passed, so that was a one-off. From Dec 14 to Dec 17 all 8 runs failed on New Mexico and Mississippi feeds at 0 and low alert counts.
+- **dot-jobs keeps failing on Oregon.** It failed 5 of 6 runs Dec 14 to 17, passed twice on Dec 18 morning, and failed again Dec 18 at 2:13 PM Pacific for the same reason: Oregon's jobs site answered "429 too many requests", so it kept the last good rows and failed on purpose. My suggestion: slow the Oregon requests and treat a 429 as a warning, not a failure.
+- **state-status failed once (Dec 18, 12:07 PM Pacific):** the runner couldn't reach github.com to push. A GitHub network blip, not a data problem; check the next run passes.
 - **Pass job:** passing. Spot-check one pass page's answer is current.
 - **`/storms/`** still says "updated Nov 9". See #39 pick 9.
 
