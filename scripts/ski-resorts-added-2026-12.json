@@ -605,5 +605,933 @@
   "radius": 20,
   "report": "https://sunrise.ski/winter/snow-report/",
   "checked": "December 18, 2026"
+ },
+ {
+  "name": "Eldora",
+  "slug": "eldora",
+  "state": "CO",
+  "lat": 39.9375,
+  "lon": -105.5836,
+  "routes": [
+   "SH-119",
+   "SH-72"
+  ],
+  "road": "SH-119 from Boulder to Nederland, then Eldora Road",
+  "radius": 15,
+  "report": "https://www.eldora.com/the-mountain/current-conditions/snow-report-weather/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Monarch Mountain",
+  "slug": "monarch",
+  "state": "CO",
+  "lat": 38.5125,
+  "lon": -106.3325,
+  "routes": [
+   "US-50"
+  ],
+  "road": "US-50 on the west side of Monarch Pass",
+  "radius": 15,
+  "report": "https://skimonarch.com/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Purgatory",
+  "slug": "purgatory",
+  "state": "CO",
+  "lat": 37.6297,
+  "lon": -107.8144,
+  "routes": [
+   "US-550"
+  ],
+  "road": "US-550 about 25 miles north of Durango",
+  "radius": 15,
+  "report": "https://www.purgatory.ski/mountain/weather-conditions-webcams/",
+  "reportName": "Purgatory weather, conditions and webcams",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sunlight Mountain",
+  "slug": "sunlight",
+  "state": "CO",
+  "lat": 39.3998,
+  "lon": -107.3393,
+  "routes": [
+   "SH-82",
+   "I-70"
+  ],
+  "road": "I-70 or SH-82 at Glenwood Springs, then County Road 117 about 12 miles",
+  "radius": 15,
+  "report": "https://sunlightmtn.com/explore/mountain-status/",
+  "reportName": "Sunlight mountain status",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Powderhorn",
+  "slug": "powderhorn",
+  "state": "CO",
+  "lat": 39.0631,
+  "lon": -108.1556,
+  "routes": [
+   "SH-65",
+   "I-70"
+  ],
+  "road": "SH-65, the Grand Mesa Scenic Byway, up from I-70",
+  "radius": 15,
+  "report": "https://powderhorn.com/conditions/",
+  "reportName": "Powderhorn conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Cooper",
+  "slug": "ski-cooper",
+  "state": "CO",
+  "lat": 39.36,
+  "lon": -106.302,
+  "routes": [
+   "US-24"
+  ],
+  "road": "US-24 at Tennessee Pass north of Leadville",
+  "radius": 15,
+  "report": "https://www.skicooper.com/snow-trail-report/",
+  "reportName": "Ski Cooper snow and trail report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Echo Mountain",
+  "slug": "echo-mountain",
+  "state": "CO",
+  "lat": 39.685,
+  "lon": -105.5194,
+  "routes": [
+   "SH-103",
+   "I-70"
+  ],
+  "road": "SH-103 from I-70 at Idaho Springs, on the Mount Blue Sky Scenic Byway",
+  "radius": 12,
+  "report": "https://echomtn.com/mountain-conditions",
+  "reportName": "Echo Mountain conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Silverton Mountain",
+  "slug": "silverton-mountain",
+  "state": "CO",
+  "lat": 37.8847,
+  "lon": -107.6653,
+  "routes": [
+   "US-550"
+  ],
+  "road": "US-550 to Silverton, then County Road 110 about 6 miles north",
+  "radius": 15,
+  "report": "https://silvertonmountain.com/mountain/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Brian Head",
+  "slug": "brian-head",
+  "state": "UT",
+  "lat": 37.6833,
+  "lon": -112.8333,
+  "routes": [
+   "SR-143",
+   "I-15"
+  ],
+  "road": "I-15 to Parowan, then SR-143 up Parowan Canyon",
+  "radius": 15,
+  "report": "https://www.brianhead.com/weather-conditions-webcams/",
+  "reportName": "Brian Head weather and conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Lookout Pass",
+  "slug": "lookout-pass",
+  "state": "ID",
+  "lat": 47.453,
+  "lon": -115.707,
+  "routes": [
+   "I-90"
+  ],
+  "road": "I-90 at the Idaho-Montana line, Lookout Pass",
+  "radius": 10,
+  "report": "https://skilookout.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Montana Snowbowl",
+  "slug": "montana-snowbowl",
+  "state": "MT",
+  "lat": 47.02,
+  "lon": -114,
+  "routes": [
+   "US-93",
+   "I-90"
+  ],
+  "road": "Snowbowl Road north of Missoula, reached from I-90 and US-93",
+  "radius": 20,
+  "report": "https://www.montanasnowbowl.com/report.php",
+  "reportName": "Snowbowl report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Great Divide",
+  "slug": "great-divide",
+  "state": "MT",
+  "lat": 46.7497,
+  "lon": -112.3043,
+  "routes": [
+   "I-15"
+  ],
+  "road": "I-15 to Marysville Road (MT-279), northwest of Helena",
+  "radius": 20,
+  "report": "https://www.skigd.com/weather-and-conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Blacktail Mountain",
+  "slug": "blacktail",
+  "state": "MT",
+  "lat": 48.0091,
+  "lon": -114.3634,
+  "routes": [
+   "US-93"
+  ],
+  "road": "US-93 at Lakeside, then Blacktail Road west to the summit lodge",
+  "radius": 15,
+  "report": "https://adventure.blacktailmountain.com/mountain-report/",
+  "reportName": "Blacktail mountain report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Lost Trail Powder Mountain",
+  "slug": "lost-trail",
+  "state": "MT",
+  "lat": 45.692,
+  "lon": -113.952,
+  "routes": [
+   "US-93"
+  ],
+  "road": "US-93 at Lost Trail Pass on the Idaho-Montana line",
+  "radius": 15,
+  "report": "https://losttrail.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Turner Mountain",
+  "slug": "turner-mountain",
+  "state": "MT",
+  "lat": 48.605,
+  "lon": -115.63,
+  "routes": [
+   "US-2",
+   "MT-37"
+  ],
+  "road": "MT-567 (Pipe Creek Road), 22 miles north of Libby",
+  "radius": 20,
+  "report": "https://www.skiturner.com/",
+  "note": "report is homepage, no report subpage found",
+  "reportName": "resort website",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "49 Degrees North",
+  "slug": "49-degrees-north",
+  "state": "WA",
+  "lat": 48.301,
+  "lon": -117.563,
+  "routes": [
+   "SR 395"
+  ],
+  "road": "US-395 at Chewelah, then Flowery Trail Road about 10 miles",
+  "radius": 15,
+  "report": "https://ski49n.com/mountain-info/expanded-conditions",
+  "reportName": "49 Degrees North conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Spokane",
+  "slug": "mt-spokane",
+  "state": "WA",
+  "lat": 47.922,
+  "lon": -117.097,
+  "routes": [
+   "SR 206"
+  ],
+  "road": "SR 206 up Mt. Spokane Park Drive from Colbert",
+  "radius": 15,
+  "report": "https://mtspokane.com/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bluewood",
+  "slug": "bluewood",
+  "state": "WA",
+  "lat": 46.082,
+  "lon": -117.851,
+  "routes": [
+   "SR 12"
+  ],
+  "road": "US-12 at Dayton, then Touchet Road about 20 miles",
+  "radius": 20,
+  "report": "https://bluewood.com/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Loup Loup",
+  "slug": "loup-loup",
+  "state": "WA",
+  "lat": 48.3947,
+  "lon": -119.9128,
+  "routes": [
+   "SR 20"
+  ],
+  "road": "SR-20 between Twisp and Okanogan over Loup Loup Pass",
+  "radius": 15,
+  "report": "https://skitheloup.org/mountain/conditions-weather/",
+  "reportName": "Loup Loup conditions and weather",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Ashland",
+  "slug": "mt-ashland",
+  "state": "OR",
+  "lat": 42.0833,
+  "lon": -122.7167,
+  "routes": [
+   "I-5"
+  ],
+  "road": "I-5 exit 6 south of Ashland, then Mt. Ashland Road about 9 miles",
+  "radius": 20,
+  "report": "https://www.mtashland.com/mountain-report/",
+  "reportName": "Mt. Ashland mountain report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Willamette Pass",
+  "slug": "willamette-pass",
+  "state": "OR",
+  "lat": 43.6003,
+  "lon": -122.0381,
+  "routes": [
+   "OR-58"
+  ],
+  "road": "OR-58 at Willamette Pass, east of Oakridge",
+  "radius": 15,
+  "report": "https://www.willamettepass.ski/weather-conditions-webcams/",
+  "reportName": "Willamette Pass weather, conditions and webcams",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Cooper Spur",
+  "slug": "cooper-spur",
+  "state": "OR",
+  "lat": 45.4123,
+  "lon": -121.605,
+  "routes": [
+   "OR-35"
+  ],
+  "road": "OR-35 south of Hood River, then Cooper Spur Road",
+  "radius": 15,
+  "report": "https://cooperspur.com/conditions-report/",
+  "reportName": "Cooper Spur conditions report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Warner Canyon",
+  "slug": "warner-canyon",
+  "state": "OR",
+  "lat": 42.2375,
+  "lon": -120.2958,
+  "routes": [
+   "US-395",
+   "OR-140"
+  ],
+  "road": "US-395 and OR-140 at Lakeview, then Warner Canyon Road",
+  "radius": 12,
+  "report": "https://www.warner-canyon.com/",
+  "note": "report is homepage, no report subpage found",
+  "reportName": "resort website",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ferguson Ridge",
+  "slug": "ferguson-ridge",
+  "state": "OR",
+  "lat": 45.2821,
+  "lon": -117.1129,
+  "routes": [
+   "OR-82"
+  ],
+  "road": "OR-82 to Joseph, then local roads and Forest Road 3920",
+  "radius": 15,
+  "report": "https://skifergi.com/",
+  "note": "report is homepage; weekends only; status unclear",
+  "reportName": "resort website",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Eaglecrest",
+  "slug": "eaglecrest",
+  "state": "AK",
+  "lat": 58.2761,
+  "lon": -134.5153,
+  "routes": [
+   "Fish Creek Road/Eaglecrest Road",
+   "Egan Drive/Glacier Highway"
+  ],
+  "road": "Douglas Highway, then Fish Creek Road and Eaglecrest Road, from downtown Juneau",
+  "radius": 12,
+  "report": "https://skieaglecrest.com/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Arctic Valley",
+  "slug": "arctic-valley",
+  "state": "AK",
+  "lat": 61.2467,
+  "lon": -149.5345,
+  "routes": [
+   "Glenn Highway"
+  ],
+  "road": "Arctic Valley Road off the Glenn Highway at Anchorage",
+  "radius": 12,
+  "report": "https://arcticvalley.org/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Hilltop",
+  "slug": "hilltop",
+  "state": "AK",
+  "lat": 61.1408,
+  "lon": -149.745,
+  "routes": [
+   "Seward Highway"
+  ],
+  "road": "Abbott Road and Hillside Drive in south Anchorage, off the Seward Highway",
+  "radius": 10,
+  "report": "https://www.hilltopskiarea.org/",
+  "note": "report is homepage, no report subpage found",
+  "reportName": "resort website",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Whistler Blackcomb",
+  "slug": "whistler-blackcomb",
+  "state": "BC",
+  "lat": 50.1127,
+  "lon": -122.9544,
+  "routes": [
+   "BC-99"
+  ],
+  "road": "BC-99 Sea to Sky Highway north from Squamish to Whistler",
+  "radius": 10,
+  "report": "https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Revelstoke Mountain Resort",
+  "slug": "revelstoke",
+  "state": "BC",
+  "lat": 50.9583,
+  "lon": -118.1642,
+  "routes": [
+   "BC-1"
+  ],
+  "road": "BC-1 Trans-Canada at Revelstoke, then Camozzi Road south to the resort",
+  "radius": 15,
+  "report": "https://www.revelstokemountainresort.com/mountain/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Big White",
+  "slug": "big-white",
+  "state": "BC",
+  "lat": 49.7379,
+  "lon": -118.9459,
+  "routes": [
+   "BC-33",
+   "BC-97"
+  ],
+  "road": "BC-33 east and southeast from Kelowna, then Big White Road",
+  "radius": 20,
+  "report": "https://www.bigwhite.com/daily-snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Fernie Alpine Resort",
+  "slug": "fernie",
+  "state": "BC",
+  "lat": 49.4555,
+  "lon": -115.1015,
+  "routes": [
+   "BC-3"
+  ],
+  "road": "BC-3 Crowsnest Highway at Fernie, then Fernie Ski Hill Road",
+  "radius": 15,
+  "report": "https://skifernie.com/conditions/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "RED Mountain Resort",
+  "slug": "red-mountain",
+  "state": "BC",
+  "lat": 49.1056,
+  "lon": -117.8463,
+  "routes": [
+   "BC-3B",
+   "BC-3"
+  ],
+  "road": "BC-3B north from Rossland, then Red Mountain Road",
+  "radius": 15,
+  "report": "https://www.redresort.com/report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sun Peaks Resort",
+  "slug": "sun-peaks",
+  "state": "BC",
+  "lat": 50.8781,
+  "lon": -119.8797,
+  "routes": [
+   "BC-5",
+   "BC-1"
+  ],
+  "road": "BC-5 north from Kamloops to Heffley Creek, then Sun Peaks Road",
+  "radius": 20,
+  "report": "https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/weather-snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Kicking Horse Mountain Resort",
+  "slug": "kicking-horse",
+  "state": "BC",
+  "lat": 51.2976,
+  "lon": -117.0485,
+  "routes": [
+   "BC-1"
+  ],
+  "road": "BC-1 Trans-Canada at Golden, then Kicking Horse Trail",
+  "radius": 15,
+  "report": "https://kickinghorseresort.com/conditions/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Panorama Mountain Resort",
+  "slug": "panorama",
+  "state": "BC",
+  "lat": 50.457,
+  "lon": -116.2377,
+  "routes": [
+   "BC-95",
+   "BC-93"
+  ],
+  "road": "Toby Creek Road west from Invermere, off BC-95 and BC-93",
+  "radius": 20,
+  "report": "https://www.panoramaresort.com/panorama-today/daily-snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Cypress Mountain",
+  "slug": "cypress",
+  "state": "BC",
+  "lat": 49.3977,
+  "lon": -123.2011,
+  "routes": [
+   "BC-1",
+   "BC-99"
+  ],
+  "road": "BC-1 exit 8 in West Vancouver, then Cypress Bowl Road",
+  "radius": 12,
+  "report": "https://www.cypressmountain.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Grouse Mountain",
+  "slug": "grouse",
+  "state": "BC",
+  "lat": 49.3722,
+  "lon": -123.099,
+  "routes": [
+   "BC-1"
+  ],
+  "road": "Nancy Greene Way up from Capilano Road off BC-1 in North Vancouver",
+  "radius": 10,
+  "report": "https://www.grousemountain.com/current_conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt Seymour",
+  "slug": "mt-seymour",
+  "state": "BC",
+  "lat": 49.3961,
+  "lon": -122.9444,
+  "routes": [
+   "BC-1"
+  ],
+  "road": "Mount Seymour Parkway then Mt Seymour Road from BC-1 at Dollarton",
+  "radius": 10,
+  "report": "https://mtseymour.ca/today",
+  "reportName": "mountain report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Apex Mountain Resort",
+  "slug": "apex",
+  "state": "BC",
+  "lat": 49.3838,
+  "lon": -119.911,
+  "routes": [
+   "BC-3",
+   "BC-97"
+  ],
+  "road": "Apex Mountain Road from Keremeos area off BC-3, or from Penticton off BC-97",
+  "radius": 20,
+  "report": "https://apexresort.com/weather/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Kimberley Alpine Resort",
+  "slug": "kimberley",
+  "state": "BC",
+  "lat": 49.6882,
+  "lon": -116.0285,
+  "routes": [
+   "BC-95A",
+   "BC-95"
+  ],
+  "road": "BC-95A into Kimberley, then Ski Hill Road",
+  "radius": 12,
+  "report": "https://skikimberley.com/conditions/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mount Washington Alpine Resort",
+  "slug": "mount-washington",
+  "state": "BC",
+  "lat": 49.7505,
+  "lon": -125.3021,
+  "routes": [
+   "BC-19",
+   "BC-19A"
+  ],
+  "road": "Strathcona Parkway west from Courtenay, off BC-19",
+  "radius": 20,
+  "report": "https://www.mountwashington.ca/the-mountain/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Manning Park Resort",
+  "slug": "manning-park",
+  "state": "BC",
+  "lat": 49.0687,
+  "lon": -120.9156,
+  "routes": [
+   "BC-3"
+  ],
+  "road": "BC-3 Crowsnest Highway through Manning Park, Gibson Pass Road to the ski area",
+  "radius": 15,
+  "report": "https://manningpark.com/weather-webcams-trail-stats/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sasquatch Mountain Resort",
+  "slug": "sasquatch-mountain",
+  "state": "BC",
+  "lat": 49.3839,
+  "lon": -121.9387,
+  "routes": [
+   "BC-7"
+  ],
+  "road": "Hemlock Valley Road north from BC-7 near Agassiz",
+  "radius": 20,
+  "report": "https://sasquatchmountain.ca/Snow-Report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Powder King Mountain Resort",
+  "slug": "powder-king",
+  "state": "BC",
+  "lat": 55.3642,
+  "lon": -122.6119,
+  "routes": [
+   "BC-97"
+  ],
+  "road": "BC-97 John Hart Highway north of Prince George, Pine Pass summit",
+  "radius": 15,
+  "report": "https://www.powderking.com/mountain/ski-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Canyon Ski Resort",
+  "slug": "canyon",
+  "state": "AB",
+  "lat": 52.3045,
+  "lon": -113.6829,
+  "routes": [
+   "AB-2"
+  ],
+  "road": "Range Road 264A east of Red Deer, off AB-2 via Red Deer city",
+  "radius": 12,
+  "report": "https://canyonski.ca/about-the-resort/hours-condtions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Rabbit Hill Snow Resort",
+  "slug": "rabbit-hill",
+  "state": "AB",
+  "lat": 53.3795,
+  "lon": -113.6699,
+  "routes": [
+   "AB-2"
+  ],
+  "road": "AB-19 west of AB-2, then local roads to the hill",
+  "radius": 12,
+  "report": "https://www.rabbithill.com/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Snow Valley Ski Club",
+  "slug": "snow-valley-edmonton",
+  "state": "AB",
+  "lat": 53.4839,
+  "lon": -113.5585,
+  "routes": [
+   "AB-216"
+  ],
+  "road": "In Edmonton river valley, off Anthony Henday Drive (AB-216) and Whitemud",
+  "radius": 10,
+  "report": "https://www.snowvalley.ca/hours-conditions-winter/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sunridge Ski Area",
+  "slug": "sunridge",
+  "state": "AB",
+  "lat": 53.5662,
+  "lon": -113.3725,
+  "routes": [
+   "AB-216",
+   "AB-14"
+  ],
+  "road": "Sherwood Park area, off AB-216 and AB-14",
+  "radius": 10,
+  "report": "https://skisunridge.com/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mont Tremblant",
+  "slug": "tremblant",
+  "state": "QC",
+  "lat": 46.2139,
+  "lon": -74.585,
+  "routes": [
+   "QC-117",
+   "A-15"
+  ],
+  "road": "A-15 north into QC-117, then Chemin Duplessis to the resort village",
+  "radius": 12,
+  "report": "https://www.tremblant.ca/mountain-village/mountain-report",
+  "reportName": "mountain report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mont-Sainte-Anne",
+  "slug": "mont-sainte-anne",
+  "state": "QC",
+  "lat": 47.0877,
+  "lon": -70.9261,
+  "routes": [
+   "QC-138",
+   "A-40"
+  ],
+  "road": "QC-138 east of Quebec City, Beaupre",
+  "radius": 15,
+  "report": "https://mont-sainte-anne.com/en/alpine-skiing-snow-conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mont Sutton",
+  "slug": "sutton",
+  "state": "QC",
+  "lat": 45.1036,
+  "lon": -72.5618,
+  "routes": [
+   "A-10"
+  ],
+  "road": "A-10 to Cowansville, then QC-139 south to Sutton",
+  "radius": 20,
+  "report": "https://montsutton.com/en/the-mountain/ski-conditions-2",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mont Orford",
+  "slug": "orford",
+  "state": "QC",
+  "lat": 45.3151,
+  "lon": -72.2318,
+  "routes": [
+   "A-10"
+  ],
+  "road": "A-10 exit for Orford, then QC-141 to the park entrance",
+  "radius": 15,
+  "report": "https://montorford.com/en-ca/winter/conditions-ski",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sommet Saint-Sauveur",
+  "slug": "saint-sauveur",
+  "state": "QC",
+  "lat": 45.8775,
+  "lon": -74.1448,
+  "routes": [
+   "A-15",
+   "QC-117"
+  ],
+  "road": "A-15 exit 60 or 64 into Saint-Sauveur",
+  "radius": 10,
+  "report": "https://www.sommets.com/en/weather-and-winter-conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Camp Fortune",
+  "slug": "camp-fortune",
+  "state": "QC",
+  "lat": 45.5108,
+  "lon": -75.8435,
+  "routes": [
+   "A-5"
+  ],
+  "road": "A-5 exit 12 at Chelsea, then Chemin Old Chelsea and Chemin du Lac-Meech to Chemin Dunlop",
+  "radius": 12,
+  "report": "https://campfortune.com/en/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Chantecler",
+  "slug": "chantecler",
+  "state": "QC",
+  "lat": 45.9566,
+  "lon": -74.1719,
+  "routes": [
+   "A-15",
+   "QC-117"
+  ],
+  "road": "A-15 exit 69 Sainte-Adele, Chemin du Mont-Loup-Garou",
+  "radius": 10,
+  "report": "https://www.skichantecler.com/en/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Centre de ski Le Relais",
+  "slug": "le-relais",
+  "state": "QC",
+  "lat": 46.9343,
+  "lon": -71.2952,
+  "routes": [
+   "A-73"
+  ],
+  "road": "A-73 north of Quebec City, Lac-Beauport, Boulevard du Lac",
+  "radius": 15,
+  "report": "https://www.skirelais.com/en/winter/trails-snow-conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Georgian Peaks",
+  "slug": "georgian-peaks",
+  "state": "ON",
+  "lat": 44.5307,
+  "lon": -80.3767,
+  "routes": [
+   "ON-26"
+  ],
+  "road": "ON-26 west of Collingwood toward Thornbury, Wensley Drive",
+  "radius": 12,
+  "report": "https://www.georgianpeaks.com/Winter_Operations/Conditions_Hours",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Searchmont Resort",
+  "slug": "searchmont",
+  "state": "ON",
+  "lat": 46.7684,
+  "lon": -84.0416,
+  "routes": [
+   "ON-532",
+   "ON-17"
+  ],
+  "road": "ON-532 north from ON-17 east of Sault Ste. Marie",
+  "radius": 25,
+  "report": "https://searchmont.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Calabogie Peaks Resort",
+  "slug": "calabogie-peaks",
+  "state": "ON",
+  "lat": 45.2749,
+  "lon": -76.7747,
+  "routes": [
+   "ON-417"
+  ],
+  "road": "ON-508 from Arnprior, off ON-417",
+  "radius": 20,
+  "report": "https://calabogie.com/trail-status/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Dagmar Ski Resort",
+  "slug": "dagmar",
+  "state": "ON",
+  "lat": 44.0117,
+  "lon": -79.0597,
+  "routes": [
+   "ON-404"
+  ],
+  "road": "Lake Ridge Road south of Uxbridge, from Highway 401 or 407",
+  "radius": 20,
+  "report": "https://www.skidagmar.com/trailmap/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Lakeridge Ski Resort",
+  "slug": "lakeridge",
+  "state": "ON",
+  "lat": 44.0279,
+  "lon": -79.0627,
+  "routes": [
+   "ON-404"
+  ],
+  "road": "Chalk Lake Road near Uxbridge, from ON-404 via Regional Road 47",
+  "radius": 20,
+  "report": "https://ski-lakeridge.com/skiing-snowboarding/trail-status/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Chicopee Ski & Summer Resort",
+  "slug": "chicopee",
+  "state": "ON",
+  "lat": 43.4338,
+  "lon": -80.4198,
+  "routes": [
+   "ON-401"
+  ],
+  "road": "Chicopee Ski Club Road in Kitchener, off ON-401",
+  "radius": 12,
+  "report": "https://www.discoverchicopee.com/activity-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Batawa Ski Hill",
+  "slug": "batawa",
+  "state": "ON",
+  "lat": 44.1665,
+  "lon": -77.5969,
+  "routes": [
+   "ON-401"
+  ],
+  "road": "ON-401 exit 525, then Highway 33 north toward Batawa",
+  "radius": 12,
+  "report": "https://www.batawaskihill.com/",
+  "checked": "December 18, 2026"
  }
 ]

@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
   <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
   <script src="/assets/plows.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The road to Lookout Pass right now","url":"https://milecheckapp.com/ski/lookout-pass/","description":"Idaho 511 cameras, closures and crashes on I-90, the road to Lookout Pass. Idaho publishes no plow positions; this page shows what ITD does publish.","isPartOf":{"@type":"WebSite","name":"MileCheck","url":"https://milecheckapp.com/"},"about":{"@type":"SkiResort","name":"Lookout Pass","geo":{"@type":"GeoCoordinates","latitude":47.4561,"longitude":-115.6977}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The road to Lookout Pass right now","url":"https://milecheckapp.com/ski/lookout-pass/","description":"Idaho 511 cameras, closures and crashes on I-90, the road to Lookout Pass. Idaho publishes no plow positions; this page shows what ITD does publish.","isPartOf":{"@type":"WebSite","name":"MileCheck","url":"https://milecheckapp.com/"},"about":{"@type":"SkiResort","name":"Lookout Pass","geo":{"@type":"GeoCoordinates","latitude":47.453,"longitude":-115.707}}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the road to Lookout Pass open right now?","acceptedAnswer":{"@type":"Answer","text":"The map shows every closure and crash Idaho 511 is publishing on I-90 as a red or orange marker, and the list under it says when the DOT last updated each one. No marker means Idaho 511 has not posted a closure, not that the road is open. It reloads every five minutes. For the official word, open Idaho 511."}},{"@type":"Question","name":"Why are there no plows on this map?","acceptedAnswer":{"@type":"Answer","text":"ITD does not publish its trucks' positions. Seventeen states and provinces do, and the snowplow map shows them. For Idaho, the cameras and the Idaho 511 reports on this page are what exists."}},{"@type":"Question","name":"Are chains required on the road to Lookout Pass?","acceptedAnswer":{"@type":"Answer","text":"Winter traction rules in Idaho come from ITD and the provincial or state code, not from this page. Restrictions Idaho 511 posts as alerts appear in the list above when they are on I-90. Which states have chain laws? covers the states that post one. Always follow the posted signs."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the ITD and Idaho 511 feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Ski resort roads","item":"https://milecheckapp.com/ski/"},{"@type":"ListItem","position":3,"name":"Lookout Pass","item":"https://milecheckapp.com/ski/lookout-pass/"}]}</script>
   <style>
@@ -163,7 +163,7 @@
 
     <div class="eyebrow"><a href="/ski/">All ski roads</a> Idaho · ITD</div>
     <h1>Lookout Pass road conditions</h1>
-    <p class="sub">I-90 at Lookout Pass on the Idaho-Montana line (exit 0 Idaho side). </p>
+    <p class="sub">I-90 at the Idaho-Montana line, Lookout Pass. </p>
     <div class="ski-links"><a href="#comap">Map</a><a href="#road-alerts">Road alerts</a><a href="https://511.idaho.gov" target="_blank" rel="noopener">Idaho 511</a><a href="https://skilookout.com/snow-report/" target="_blank" rel="noopener">Resort report</a></div>
     <div id="ski-buttons" hidden><button type="button" id="ski-save" aria-pressed="false">Save resort</button><button type="button" id="ski-share">Share road link</button></div>
     <span id="ski-result" role="status"></span>
@@ -293,7 +293,7 @@
 // Page-level `map`: assets/map-kit.js (deferred) reads it for the phone layers popout and the near-me button.
 const map=L.map('comap',{gestureHandling:('ontouchstart' in window),scrollWheelZoom:true,preferCanvas:true,renderer:L.canvas({tolerance:('ontouchstart' in window)?14:6})});
 (function(){
-var RES={"slug":"lookout-pass","name":"Lookout Pass","state":"ID","lat":47.4561,"lon":-115.6977,"radius":10,"routes":["I-90"],"cams":null,"roundshot":null};
+var RES={"slug":"lookout-pass","name":"Lookout Pass","state":"ID","lat":47.453,"lon":-115.707,"radius":10,"routes":["I-90"],"cams":null,"roundshot":null};
 var DOT="ITD",TRAFFIC="Idaho 511",TRAFFICURL="https://511.idaho.gov",PLOWS=false,KM=false;
 var WORKER='https://api.milecheckapp.com';
 function normKey(r,st){var s=String(r||'').toUpperCase().replace(/\s+/g,' ').trim();if(!s)return '';var m=s.match(/^(I|US|SR|SH|S|M|ROUTE|HWY|PTH|PR|[A-Z]{2})[- ]?(\d+[A-Z]?)$/);if(!m)return 'N:'+s.replace(/[^A-Z0-9]+/g,' ').trim();var t=m[1],n=m[2];if(st==='WA')return 'W:'+n;return (t==='I'?'I':t==='US'?'U':'S')+n;}
@@ -466,7 +466,7 @@ setInterval(loadAlerts,300000);setInterval(loadPlows,60000);setInterval(loadCams
 })();</script>
 <script>
 (function(){
-var C={"tzState":"ID","forecast":[{"label":"Base area","grid":null}],"snotel":null,"passReports":null},LAT=47.4561,LON=-115.6977,WORKER='https://api.milecheckapp.com';
+var C={"tzState":"ID","forecast":[{"label":"Base area","grid":null}],"snotel":null,"passReports":null},LAT=47.453,LON=-115.707,WORKER='https://api.milecheckapp.com';
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function J(u,t){return new Promise(function(res){var i=0;(function go(){fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(res).catch(function(){if(++i<(t||2))setTimeout(go,1500);else res(null);});})();});}
 function hrs(d){var m=/PT?(?:(\d+)D)?T?(?:(\d+)H)?/.exec(d||'');return m?((+m[1]||0)*24+(+m[2]||0)):1;}
