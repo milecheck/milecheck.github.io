@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>radar bench</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>body{margin:0;font:13px system-ui}#stage{position:absolute;left:0;top:0;opacity:.99}#out{position:absolute;right:0;top:0;width:520px;white-space:pre-wrap;background:#fff;z-index:9999;font:12px monospace;padding:6px}</style>
+</head><body><div id="stage"></div><pre id="out">running…</pre>
+<script src="../../assets/map-kit.js"></script>
+<script>
+    function oldRadarLayer(gm) {
+      var steps = ['-m50m', '-m40m', '-m30m', '-m20m', '-m10m', ''];
+      var frames = steps.map(function (st, i) {
+        return L.tileLayer('https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913' + st + '/{z}/{x}/{y}.png',
+          { opacity: 0, zIndex: 300 + i, maxNativeZoom: 8, updateWhenZooming: false,
+            attribution: i === 5 ? 'Radar: NWS NEXRAD via Iowa Environmental Mesonet' : '' });
+      });
+      var g = L.layerGroup(frames), timer = null, tag = null, k = 5;
+      function show(n) {
+        frames.forEach(function (f, i) { f.setOpacity(i === n ? 0.55 : 0); });
+        if (tag) tag.textContent = n === 5 ? 'Radar now' : 'Radar ' + (50 - n * 10) + ' min ago';
+      }
+      g.on('add', function () {
+        var c = gm.getContainer();
+        tag = document.createElement('div');
+        tag.style.cssText = 'position:absolute;right:8px;bottom:22px;z-index:800;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font:600 12px/1.6 system-ui,sans-serif;color:#1d1f1c;pointer-events:none';
+        c.appendChild(tag);
+        show(5);
+        setTimeout(function () {
+          if (!tag) return;
+          (function tick() { timer = setTimeout(function () { if (!tag) return; k = (k + 1) % 6; show(k); tick(); }, k === 5 ? 1800 : 700); })();
+        }, 1500);
+      });
+      g.on('remove', function () { clearTimeout(timer); clearInterval(timer); if (tag) tag.remove(); tag = null; k = 5; });
+      return g;
+    }
+
+var out=document.getElementById('out');
+function log(s){out.textContent+=('\n'+s);}
+var Q=new URLSearchParams(location.search);
+var SIZES={phone:[390,700],desktop:[1280,720]};
+// Distinct spots (zoom 7) so no run reads tiles another run already put in the browser cache.
+var SPOTS=[[47.4,-121.4],[44.3,-121.6],[39.3,-120.3],[40.6,-111.6],[39.7,-105.9],[43.6,-116.2],[46.6,-112.0],[35.1,-111.7],[41.1,-104.8],[45.6,-118.5],[37.5,-119.6],[38.6,-109.5],[42.9,-106.3],[36.2,-115.1],[48.4,-114.3],[33.5,-112.1]];
+var origSetOp=L.TileLayer.prototype.setOpacity;
+async function run(variant,size,spot){
+  var st=document.getElementById('stage');st.innerHTML='';
+  var d=document.createElement('div');d.style.cssText='width:'+size[0]+'px;height:'+size[1]+'px';st.appendChild(d);
+  var map=L.map(d,{zoomControl:false,attributionControl:false,fadeAnimation:false}).setView(spot,7);
+  var rec={layers:[],blank:0};var t0;
+  map.on('layeradd',function(e){var l=e.layer;if(!(l instanceof L.TileLayer))return;
+    var r={now:!/-m\d+m/.test(l._url),first:null,full:null};rec.layers.push(r);
+    l.on('tileload',function(){if(r.first==null)r.first=performance.now()-t0;});
+    l.on('load',function(){if(r.full==null)r.full=performance.now()-t0;r.loaded=true;});
+    l.on('loading',function(){r.loaded=false;});
+    l.setOpacity=function(o){if(o>0&&!r.now&&!r.loaded)rec.blank++;return origSetOp.call(this,o);};
+  });
+  var ents=[];var po=new PerformanceObserver(function(li){li.getEntries().forEach(function(x){if(/mesonet/.test(x.name))ents.push(x);});});
+  po.observe({type:'resource',buffered:false});
+  t0=performance.now();
+  var g=variant==='old'?oldRadarLayer(map):MCRadar.loop(map);
+  g.addTo(map);
+  var deadline=t0+30000;
+  while(performance.now()<deadline){await new Promise(r=>setTimeout(r,100));
+    if(rec.layers.length===6&&rec.layers.every(function(x){return x.full!=null;})&&performance.now()-t0>9000)break;}
+  po.disconnect();
+  var now=rec.layers.find(function(x){return x.now;})||{};
+  var all=Math.max.apply(null,rec.layers.map(function(x){return x.full||99999;}));
+  var before=ents.filter(function(x){return x.startTime-t0< (now.full||0);}).length;
+  var res={variant:variant,size:size.join('x'),nowFirstTile:Math.round(now.first),nowFull:Math.round(now.full),allFull:Math.round(all),tiles:ents.length,reqsBeforeNowDone:before,blankFramesShown:rec.blank,proto:(ents[0]||{}).nextHopProtocol||'?'};
+  map.remove();
+  return res;
+}
+(async function(){
+  // Cache headers on a tile, read through CORS where the server allows it.
+  try{var r=await fetch('https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/5/5/11.png',{mode:'cors'});
+    log('tile headers: status '+r.status+' cache-control='+r.headers.get('cache-control')+' expires='+r.headers.get('expires')+' last-modified='+r.headers.get('last-modified'));}catch(e){log('tile headers: CORS blocked ('+e.message+')');}
+  var reps=+(Q.get('reps')||4),i=0,rows=[];
+  for(var s of ['phone','desktop'])for(var k=0;k<reps;k++){
+    var order=k%2?['new','old']:['old','new'];
+    for(var v of order){var res=await run(v,SIZES[s],SPOTS[i++%SPOTS.length]);rows.push(res);log(JSON.stringify(res));}
+  }
+  function med(a){a=a.slice().sort(function(x,y){return x-y});return a[Math.floor(a.length/2)];}
+  log('\nMEDIANS');
+  for(var s of ['390x700','1280x720'])for(var v of ['old','new']){var r=rows.filter(function(x){return x.size===s&&x.variant===v;});
+    log(v+' '+s+': nowFirstTile '+med(r.map(x=>x.nowFirstTile))+' ms, nowFull '+med(r.map(x=>x.nowFull))+' ms, allFull '+med(r.map(x=>x.allFull))+' ms, tiles '+med(r.map(x=>x.tiles))+', reqsBeforeNowDone '+med(r.map(x=>x.reqsBeforeNowDone))+', blank frames '+r.reduce((a,x)=>a+x.blankFramesShown,0));}
+  log('DONE '+new Date().toISOString());document.title='DONE';
+})();
+</script></body></html>
