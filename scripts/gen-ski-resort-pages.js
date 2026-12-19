@@ -593,6 +593,7 @@ function skiTitle(name) {
   return q.length <= 60 ? q : `${name} road conditions now | MileCheck`;
 }
 
+const MTN_VIS={"crystal-mountain":["rainier","Mount Rainier"],"white-pass":["rainier","Mount Rainier"],"mt-baker":["baker","Mount Baker"],"mt-hood-meadows":["hood","Mount Hood"],"mt-hood-skibowl":["hood","Mount Hood"],"timberline":["hood","Mount Hood"],"mt-bachelor":["bachelor","Mount Bachelor"],"mt-baldy":["baldy","Mount Baldy"]};
 function resortPage(r) {
   const reg = REGION[r.state];
   const plows = PLOW_FEEDS.has(r.state);
@@ -705,7 +706,7 @@ ${plowBox}
       </div>
 ${extraBoxes(r, reg)}
 ${staticFacts(r, reg, km, radiusTxt)}
-      <p class="pnote" id="liveStamp">Loading road data…</p>
+${MTN_VIS[r.slug]?`      <p class="pnote">Will you see ${MTN_VIS[r.slug][1]} today? <a href="/mountains/${MTN_VIS[r.slug][0]}/" target="_blank" rel="noopener">Check the visibility forecast</a>.</p>\n`:''}      <p class="pnote" id="liveStamp">Loading road data…</p>
       <p class="st-stale" id="liveStale" hidden style="border:1px solid #e3c98a;background:#fff8e6;border-radius:10px;padding:12px 14px">The road data on this page could not be refreshed. Check the DOT link above before you drive.</p>${r.checked ? `\n      <p class="pnote">Resort name, location, access roads and links last checked ${esc(r.checked)}.</p>` : ''}
   </div>
 

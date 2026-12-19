@@ -10,7 +10,7 @@ const { activeSection } = require('../assets/site-nav.js');
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const VERSION = '20261102-1';
 export const LINKS = [
-  ['home', 'Home', '/'], ['maps', 'Maps', '/maps/'], ['cameras', 'Cameras', '/cameras/'],
+  ['home', 'Home', '/'], ['maps', 'Maps', '/maps/'], ['cameras', 'Cameras', '/cameras/'], ['ski', 'Ski', '/ski/'],
   ['states', 'United States', '/states/'], ['canada', 'Canada', '/canada/'], ['story', 'Story', '/#story'],
   ['b2b', 'B2B', '/partners/'], ['pricing', 'Pricing', '/pricing/'], ['blog', 'Blog', '/blog/'],
   ['search', 'Search', '/search/'], ['get', 'Get the app', '/get/'],
