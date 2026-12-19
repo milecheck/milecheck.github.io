@@ -1,0 +1,172 @@
+/* Own-map compare pages: LIVE layers (Leah 12/18: "every MileCheck app map layer on WA, OR and FL, but not overwhelming").
+   window.MCLiveLayers.add(map, 'WA'|'OR'|'FL'). Cameras, snowplows, border waits, fires, NWS warnings, radar.
+   Separate from own-layers.js (incidents, bridges, truck stuff). Its toggles live in #livelayers, which this file creates. */
+(function () {
+  var API = 'https://api.milecheckapp.com';
+  var maps = [], state = null, cache = {}, on = {}, info = {};
+  var BBOX = { WA: [-124.9, 45.5, -116.9, 49.1], OR: [-124.7, 41.9, -116.4, 46.4], FL: [-87.7, 24.4, -79.9, 31.1] };
+  // key, label, default on, swatch color
+  var L = [
+    ['cam', 'Cameras', 1, '#0e7490'], ['plow', 'Snowplows', 0, '#0369a1'], ['border', 'Border waits', 1, '#0f7a4f'],
+    ['fire', 'Fires', 1, '#ea580c'], ['warn', 'NWS warnings', 1, '#dc2626'], ['radar', 'Radar', 0, '#16a34a']
+  ];
+  L.forEach(function (l) { on[l[0]] = !!l[2]; });
+  var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var getJ = function (u) { return cache[u] || (cache[u] = fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).catch(function (e) { console.warn('live-layers', e.message); return null; })); };
+  var pt = function (lon, lat, p) { return { type: 'Feature', properties: p, geometry: { type: 'Point', coordinates: [lon, lat] } }; };
+  var fc = function (f) { return { type: 'FeatureCollection', features: f || [] }; };
+  var fin = function (a, b) { return isFinite(a) && isFinite(b) && (a || b); };
+
+  /* ---------- loaders ---------- */
+  function loadCams(S) {
+    return getJ(API + '/cameras?state=' + S).then(function (d) {
+      var out = [];
+      ((d && d.cameras) || []).forEach(function (c) {
+        var la = +c.lat, lo = +c.lon; if (!fin(la, lo) || c.isActive === false) return;
+        out.push(pt(lo, la, { t: c.title || 'Camera', r: [c.route, c.direction].filter(Boolean).join(' ') + (c.mile != null ? ' · mile ' + c.mile : ''), img: c.kind === 'snapshot' ? (c.imageUrl || '') : '' }));
+      });
+      return out;
+    });
+  }
+  function loadPlows(S) {
+    return getJ(API + '/plows?state=' + S).then(function (d) {
+      var out = [];
+      ((d && d.plows) || []).forEach(function (p) {
+        var la = +p.lat, lo = +p.lon; if (!fin(la, lo)) return;
+        out.push(pt(lo, la, { t: /^[A-Z0-9]{17}$/.test(p.name || '') ? 'Snowplow' : (p.name || 'Snowplow'), d: String(p.status || '') }));
+      });
+      info.plow = (!d || d.unavailable) && !out.length ? 'No plow feed in ' + S : '';
+      return out;
+    });
+  }
+  function loadBorder(S) {
+    if (S !== 'WA') { info.border = 'No land border crossings in ' + S; return Promise.resolve([]); }
+    return getJ(API + '/border-crossings').then(function (d) {
+      var out = [];
+      ((d && d['border-crossings']) || []).forEach(function (p) {
+        var la = +p.lat, lo = +p.lon; if (!fin(la, lo)) return;
+        if (la < 45.5 || la > 49.2 || lo < -124.9 || lo > -116.9) return;
+        var pm = p.passenger && p.passenger.standard, cm = p.commercial && p.commercial.standard;
+        var pd = pm && typeof pm.delayMinutes === 'number' ? pm.delayMinutes : null, cd = cm && typeof cm.delayMinutes === 'number' ? cm.delayMinutes : null;
+        out.push(pt(lo, la, { t: (p.portName || 'Border crossing') + (p.crossingName ? ' · ' + p.crossingName : ''), pd: pd == null ? -1 : pd, lab: pd == null ? '' : (pd + ' min'), d: 'Cars into the US: ' + (pd == null ? 'no report' : pd + ' min') + '. Trucks: ' + (cd == null ? 'no report' : cd + ' min') + '. US CBP.' }));
+      });
+      if (!d) info.border = 'Border waits did not load';
+      return out;
+    });
+  }
+  function loadFires(S) {
+    var b = BBOX[S], env = encodeURIComponent(JSON.stringify({ xmin: b[0], ymin: b[1], xmax: b[2], ymax: b[3], spatialReference: { wkid: 4326 } }));
+    var base = 'https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/', q = '/FeatureServer/0/query?geometry=' + env + '&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&inSR=4326&outSR=4326&where=1%3D1&';
+    return Promise.all([
+      getJ(base + 'WFIGS_Incident_Locations_Current' + q + 'outFields=IncidentName,IncidentSize,PercentContained,IncidentTypeCategory,POOCounty&f=json&resultRecordCount=400'),
+      getJ(base + 'WFIGS_Interagency_Perimeters_Current' + q + 'outFields=attr_IncidentName,attr_GISAcres,attr_PercentContained&f=geojson&resultRecordCount=100')
+    ]).then(function (a) {
+      var pts = [];
+      ((a[0] && a[0].features) || []).forEach(function (x) {
+        var t = x.attributes || {}, g = x.geometry || {}; if (g.y == null) return;
+        var ac = t.IncidentSize || 0; if (ac <= 0) return;
+        pts.push(pt(g.x, g.y, { t: (t.IncidentName || 'Fire') + (t.IncidentTypeCategory === 'RX' ? ' (prescribed burn)' : ' Fire'), ac: ac, d: Math.round(ac).toLocaleString() + ' acres. ' + (t.PercentContained != null ? Math.round(t.PercentContained) + '% contained. ' : 'Containment not reported. ') + (t.POOCounty ? t.POOCounty + ' County. ' : '') + 'NIFC.' }));
+      });
+      var per = (((a[1] && a[1].features) || []).map(function (f) { var p = f.properties || {}; f.properties = { t: (p.attr_IncidentName || 'Burned area') + ' perimeter', d: (p.attr_GISAcres ? Math.round(p.attr_GISAcres).toLocaleString() + ' acres. ' : '') + 'NIFC.' }; return f; }));
+      return { pts: pts, per: per };
+    });
+  }
+  var WCOL = [[/tornado/i, '#dc2626'], [/severe thunderstorm/i, '#ea580c'], [/flood|surf|tsunami/i, '#15803d'], [/hurricane|tropical|storm surge/i, '#7e22ce'], [/winter|snow|blizzard|ice|freez/i, '#2563eb'], [/red flag|fire/i, '#db2777'], [/wind|dust|fog/i, '#a16207']];
+  function loadWarn(S) {
+    return getJ('https://api.weather.gov/alerts/active?area=' + S).then(function (d) {
+      var out = [], zones = [], seen = {};
+      ((d && d.features) || []).forEach(function (f) {
+        var p = f.properties || {}; if (!/Warning$/.test(p.event || '')) return;
+        var col = '#ca8a04'; for (var i = 0; i < WCOL.length; i++) if (WCOL[i][0].test(p.event)) { col = WCOL[i][1]; break; }
+        var pr = { t: p.event, c: col, d: (p.areaDesc || '').slice(0, 160) + '. ' + (p.headline || '') + ' National Weather Service.' };
+        if (f.geometry) out.push({ type: 'Feature', properties: pr, geometry: f.geometry });
+        else (p.affectedZones || []).forEach(function (z) { if (!seen[z] && zones.length < 20) { seen[z] = 1; zones.push([z, pr]); } });
+      });
+      return Promise.all(zones.map(function (z) { return getJ(z[0]).then(function (j) { if (j && j.geometry) out.push({ type: 'Feature', properties: z[1], geometry: j.geometry }); }); })).then(function () { return out; });
+    });
+  }
+  function loadAll(S) {
+    info = {};
+    return Promise.all([loadCams(S), loadPlows(S), loadBorder(S), loadFires(S), loadWarn(S)]).then(function (a) {
+      return { cam: a[0], plow: a[1], border: a[2], fire: a[3].pts, per: a[3].per, warn: a[4] };
+    });
+  }
+
+  /* ---------- map layers ---------- */
+  var vis = function (k) { return on[k] ? 'visible' : 'none'; };
+  function addTo(m, d) {
+    var sc = function (id, data, extra) { if (!m.getSource(id)) m.addSource(id, Object.assign({ type: 'geojson', data: fc(data) }, extra || {})); };
+    var ly = function (l) { if (!m.getLayer(l.id)) m.addLayer(l); };
+    var firstSym = (m.getStyle().layers.filter(function (l) { return l.type === 'symbol'; })[0] || {}).id;
+    // radar sits under labels
+    if (!m.getSource('live-radar')) m.addSource('live-radar', { type: 'raster', tileSize: 256, maxzoom: 10, attribution: 'Radar: NOAA / Iowa Environmental Mesonet', tiles: ['https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png'] });
+    if (!m.getLayer('live-radar')) m.addLayer({ id: 'live-radar', type: 'raster', source: 'live-radar', layout: { visibility: vis('radar') }, paint: { 'raster-opacity': 0.6 } }, firstSym);
+    sc('live-warn', d.warn);
+    ly({ id: 'live-warn-f', type: 'fill', source: 'live-warn', layout: { visibility: vis('warn') }, paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.14 } });
+    ly({ id: 'live-warn-l', type: 'line', source: 'live-warn', layout: { visibility: vis('warn') }, paint: { 'line-color': ['get', 'c'], 'line-width': 2, 'line-opacity': 0.8 } });
+    sc('live-per', d.per);
+    ly({ id: 'live-per-f', type: 'fill', source: 'live-per', layout: { visibility: vis('fire') }, paint: { 'fill-color': '#ea580c', 'fill-opacity': 0.28 } });
+    ly({ id: 'live-per-l', type: 'line', source: 'live-per', layout: { visibility: vis('fire') }, paint: { 'line-color': '#c2410c', 'line-width': 1.5 } });
+    sc('live-cam', d.cam, { cluster: true, clusterMaxZoom: 13, clusterRadius: 60 });
+    ly({ id: 'live-cam-c', type: 'circle', source: 'live-cam', minzoom: 9, filter: ['has', 'point_count'], layout: { visibility: vis('cam') }, paint: { 'circle-color': '#0e7490', 'circle-opacity': 0.8, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-radius': ['step', ['get', 'point_count'], 10, 25, 13, 100, 16, 400, 19] } });
+    ly({ id: 'live-cam-n', type: 'symbol', source: 'live-cam', minzoom: 9, filter: ['has', 'point_count'], layout: { visibility: vis('cam'), 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['bold'], 'text-size': 11 }, paint: { 'text-color': '#fff' } });
+    ly({ id: 'live-cam', type: 'circle', source: 'live-cam', minzoom: 9, filter: ['!', ['has', 'point_count']], layout: { visibility: vis('cam') }, paint: { 'circle-color': '#0e7490', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 4, 14, 7], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
+    sc('live-plow', d.plow);
+    ly({ id: 'live-plow', type: 'circle', source: 'live-plow', layout: { visibility: vis('plow') }, paint: { 'circle-color': '#0369a1', 'circle-radius': 6, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+    sc('live-border', d.border);
+    ly({ id: 'live-border', type: 'circle', source: 'live-border', layout: { visibility: vis('border') }, paint: { 'circle-radius': 9, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-color': ['case', ['<', ['get', 'pd'], 0], '#9aa4ad', ['<', ['get', 'pd'], 15], '#0f7a4f', ['<', ['get', 'pd'], 45], '#b45309', '#dc2626'] } });
+    ly({ id: 'live-border-l', type: 'symbol', source: 'live-border', minzoom: 7, layout: { visibility: vis('border'), 'text-field': ['concat', ['get', 't'], '\n', ['get', 'lab']], 'text-font': ['bold'], 'text-size': 11, 'text-offset': [0, 1.5], 'text-anchor': 'top' }, paint: { 'text-color': '#14532d', 'text-halo-color': '#fff', 'text-halo-width': 2 } });
+    sc('live-fire', d.fire);
+    ly({ id: 'live-fire', type: 'circle', source: 'live-fire', layout: { visibility: vis('fire') }, paint: { 'circle-color': '#ea580c', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-radius': ['interpolate', ['linear'], ['get', 'ac'], 1, 5, 1000, 8, 100000, 14] } });
+    if (!m._liveClick) {
+      m._liveClick = 1;
+      m.on('click', function (e) {
+        var q = ['live-cam-c', 'live-cam', 'live-border', 'live-fire', 'live-plow', 'live-per-f', 'live-warn-f'].filter(function (x) { return m.getLayer(x) && m.getLayoutProperty(x, 'visibility') === 'visible'; });
+        var p = e.point, fs = m.queryRenderedFeatures([[p.x - 8, p.y - 8], [p.x + 8, p.y + 8]], { layers: q });
+        if (!fs.length) return; var f = fs[0], pr = f.properties;
+        if (f.layer.id === 'live-cam-c') { m.getSource('live-cam').getClusterExpansionZoom(pr.cluster_id).then(function (z) { m.easeTo({ center: f.geometry.coordinates, zoom: z + 0.5 }); }); return; }
+        var h = '<b>' + esc(pr.t) + '</b>';
+        if (f.layer.id === 'live-cam') h += '<br>' + esc(pr.r) + (pr.img ? '<br><img src="' + esc(pr.img) + '" alt="Camera view" loading="lazy" style="width:240px;max-width:100%;margin-top:6px;border-radius:4px">' : '') + '<br><small>Source: state DOT, via MileCheck</small>';
+        else h += '<br>' + esc(pr.d);
+        new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(h).addTo(m);
+      });
+    }
+  }
+  var GROUP = { cam: ['live-cam-c', 'live-cam-n', 'live-cam'], plow: ['live-plow'], border: ['live-border', 'live-border-l'], fire: ['live-fire', 'live-per-f', 'live-per-l'], warn: ['live-warn-f', 'live-warn-l'], radar: ['live-radar'] };
+  function applyVis() { maps.forEach(function (m) { Object.keys(GROUP).forEach(function (k) { GROUP[k].forEach(function (id) { if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', vis(k)); }); }); }); }
+
+  /* ---------- panel ---------- */
+  function panel() {
+    var box = document.getElementById('livelayers');
+    if (!box) {
+      var anchor = document.getElementById('ownlayers'); if (!anchor) return;
+      box = document.createElement('div'); box.id = 'livelayers'; box.className = 'tools'; anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    }
+    box.innerHTML = '<span class="tl">Live layers (both maps):</span>';
+    L.forEach(function (l) {
+      var k = l[0], lb = document.createElement('label'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = on[k]; cb.dataset.live = k;
+      var sw = document.createElement('span'); sw.style.cssText = 'width:10px;height:10px;border-radius:50%;background:' + l[3] + ';display:inline-block';
+      lb.appendChild(cb); lb.appendChild(sw); lb.appendChild(document.createTextNode(' ' + l[1])); lb.id = 'live-lab-' + k; box.appendChild(lb);
+    });
+    var note = document.createElement('span'); note.id = 'livenote'; note.style.cssText = 'font-size:14px;color:#5b675f;flex-basis:100%'; box.appendChild(note);
+    box.onchange = function (e) { var k = e.target.dataset && e.target.dataset.live; if (!k) return; on[k] = e.target.checked; applyVis(); };
+  }
+  function notes() {
+    var n = document.getElementById('livenote'); if (!n) return;
+    n.textContent = [info.plow, info.border].filter(Boolean).join('. ');
+    ['plow', 'border'].forEach(function (k) { var lb = document.getElementById('live-lab-' + k); if (lb) lb.style.opacity = info[k] ? 0.55 : 1; });
+  }
+
+  window.MCLiveLayers = {
+    add: function (m, st) {
+      if (state !== st) { state = st; maps = []; cache = {}; info = {}; }
+      maps.push(m); panel();
+      return loadAll(st).then(function (d) {
+        if (state !== st) return;
+        notes();
+        var go = function () { try { addTo(m, d); } catch (e) { console.warn('live-layers add', e); } };
+        if (m.isStyleLoaded()) go(); else m.once('idle', go);
+      });
+    }
+  };
+})();
