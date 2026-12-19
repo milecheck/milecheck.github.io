@@ -196,7 +196,7 @@
         <button class="lg-item tog on" id="togStorm" aria-pressed="true" title="Severe thunderstorm, tornado &amp; dust storm warnings"><span class="sw sw-storm"></span> Storms</button>
         <button class="lg-item tog" id="togWind" aria-pressed="false" title="High wind &amp; extreme wind warnings"><span class="sw sw-wind"></span> Wind</button>
         <button class="lg-item tog on" id="togHur" aria-pressed="true" title="Hurricane forecast tracks &amp; cones — National Hurricane Center"><span class="sw-hur"></span> <span id="hurChipTxt">Hurricanes</span></button>
-        <button class="lg-item tog" id="togRadar" aria-pressed="false" title="Live NEXRAD radar composite — NOAA / Iowa Environmental Mesonet"><span class="sw-radar"></span> Radar</button>
+        <button class="lg-item tog" id="togRadar" data-mc-radar aria-pressed="false" title="Live NEXRAD radar composite — NOAA / Iowa Environmental Mesonet"><span class="sw-radar"></span> Radar</button>
         <button class="lg-item tog" id="togClos" aria-pressed="false" title="Live DOT road closures via MileCheck — optional overlay">⛔ Road closed</button>
       </div>
     </div>
@@ -677,13 +677,21 @@ document.getElementById('togHur').onclick=e=>{
 };
 
 // ===== radar (NOAA NEXRAD composite via Iowa Environmental Mesonet) =====
-const radarLayer=L.tileLayer('https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png',
-  {opacity:.55,attribution:'Radar: NOAA / Iowa Environmental Mesonet'});
+// Built on first tap through the shared radar code in map-kit.js (opens the connection
+// early, ready for the MileCheck edge cache). Tiles past zoom 8 are scaled from zoom 8,
+// as on every other map, so zoomed-in views ask for far fewer tiles.
+let radarLayer=null;
+function getRadar(){
+  if(!radarLayer)radarLayer=window.MCRadar?MCRadar.latest({attribution:'Radar: NOAA / Iowa Environmental Mesonet'})
+    :L.tileLayer('https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png',
+      {opacity:.55,maxNativeZoom:8,attribution:'Radar: NOAA / Iowa Environmental Mesonet'});
+  return radarLayer;
+}
 let radarOn=false;
 document.getElementById('togRadar').onclick=e=>{
   radarOn=!radarOn;
   e.currentTarget.classList.toggle('on',radarOn);e.currentTarget.setAttribute('aria-pressed',radarOn);
-  if(radarOn)radarLayer.addTo(map);else map.removeLayer(radarLayer);
+  if(radarOn)getRadar().addTo(map);else if(radarLayer)map.removeLayer(radarLayer);
 };
 
 document.getElementById('nearMe').onclick=()=>{
