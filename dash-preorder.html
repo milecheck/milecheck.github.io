@@ -449,7 +449,7 @@
   </script>
 <script>
 /* GoFundMe link for the Dash. Paste the real campaign URL here (one edit). Until then the section stays hidden. */
-var GOFUNDME_URL = "PASTE_GOFUNDME_URL_HERE";
+var GOFUNDME_URL = "https://www.gofundme.com/f/fund-the-first-dot-pilot-run-of-the-milecheck-display";
 (function(){
   if(/^https:\/\/(www\.)?gofundme\.com\//.test(GOFUNDME_URL)){var a=document.getElementById("gfm-link"),b=document.getElementById("help-build");if(a&&b){a.href=GOFUNDME_URL;b.hidden=false;}}
   fetch("/data/dash-update.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.date||!Array.isArray(d.lines))return;document.getElementById("upd-date").textContent=d.date;document.getElementById("upd-text").textContent=d.lines.join(" ");}).catch(function(){});
