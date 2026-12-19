@@ -1533,5 +1533,776 @@
   "radius": 12,
   "report": "https://www.batawaskihill.com/",
   "checked": "December 18, 2026"
+ },
+ {
+  "name": "Stowe Mountain Resort",
+  "slug": "stowe",
+  "state": "VT",
+  "lat": 44.5298,
+  "lon": -72.7898,
+  "routes": [
+   "VT-108",
+   "VT-100"
+  ],
+  "road": "VT-108 (Mountain Road) northwest of Stowe village, off VT-100",
+  "radius": 15,
+  "report": "https://www.stowe.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Killington Resort",
+  "slug": "killington",
+  "state": "VT",
+  "lat": 43.6112,
+  "lon": -72.7884,
+  "routes": [
+   "US-4",
+   "US-7"
+  ],
+  "road": "US-4 east of Rutland, then Killington Road",
+  "radius": 15,
+  "report": "https://www.killington.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sugarbush Resort",
+  "slug": "sugarbush",
+  "state": "VT",
+  "lat": 44.1358,
+  "lon": -72.8957,
+  "routes": [
+   "VT-100",
+   "VT-17"
+  ],
+  "road": "VT-100 at Warren, Sugarbush Access Road",
+  "radius": 15,
+  "report": "https://www.sugarbush.com/mountain/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mad River Glen",
+  "slug": "mad-river-glen",
+  "state": "VT",
+  "lat": 44.1975,
+  "lon": -72.9245,
+  "routes": [
+   "VT-17",
+   "VT-100"
+  ],
+  "road": "VT-17 west of Waitsfield toward Appalachian Gap",
+  "radius": 15,
+  "report": "https://www.madriverglen.com/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Okemo Mountain Resort",
+  "slug": "okemo",
+  "state": "VT",
+  "lat": 43.4068,
+  "lon": -72.7338,
+  "routes": [
+   "VT-103",
+   "VT-100"
+  ],
+  "road": "VT-103 at Ludlow",
+  "radius": 15,
+  "report": "https://www.okemo.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Stratton Mountain Resort",
+  "slug": "stratton",
+  "state": "VT",
+  "lat": 43.1021,
+  "lon": -72.9061,
+  "routes": [
+   "VT-30",
+   "VT-100"
+  ],
+  "road": "Stratton Mountain Road off VT-30 at Bondville",
+  "radius": 15,
+  "report": "https://www.stratton.com/the-mountain/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mount Snow",
+  "slug": "mount-snow",
+  "state": "VT",
+  "lat": 42.9613,
+  "lon": -72.907,
+  "routes": [
+   "VT-100",
+   "VT-9"
+  ],
+  "road": "VT-100 at West Dover, north of Wilmington on VT-9",
+  "radius": 15,
+  "report": "https://www.mountsnow.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Jay Peak Resort",
+  "slug": "jay-peak",
+  "state": "VT",
+  "lat": 44.9358,
+  "lon": -72.5114,
+  "routes": [
+   "VT-242",
+   "VT-101"
+  ],
+  "road": "VT-242 east of Montgomery Center near the Canadian border",
+  "radius": 20,
+  "report": "https://jaypeakresort.com/skiing-riding/snow-report-maps/snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Smugglers' Notch Resort",
+  "slug": "smugglers-notch",
+  "state": "VT",
+  "lat": 44.5732,
+  "lon": -72.77,
+  "routes": [
+   "VT-108",
+   "VT-15"
+  ],
+  "road": "VT-108 south of Jeffersonville (Notch Road)",
+  "radius": 15,
+  "report": "https://www.smuggs.com/conditions/winter-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bolton Valley Resort",
+  "slug": "bolton-valley",
+  "state": "VT",
+  "lat": 44.4176,
+  "lon": -72.8502,
+  "routes": [
+   "I-89",
+   "US-2"
+  ],
+  "road": "US-2 at Bolton, then the Bolton Valley Access Road. I-89 exit 10 from the south or exit 11 from the north",
+  "radius": 15,
+  "report": "https://www.boltonvalley.com/winter/trail-maps-snow-reports/snow-reports/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Burke Mountain",
+  "slug": "burke-mountain",
+  "state": "VT",
+  "lat": 44.5805,
+  "lon": -71.9009,
+  "routes": [
+   "VT-114",
+   "I-91",
+   "US-5"
+  ],
+  "road": "VT-114 at East Burke, off I-91",
+  "radius": 15,
+  "report": "https://skiburke.com/the-mountain/weather-conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Magic Mountain",
+  "slug": "magic-mountain",
+  "state": "VT",
+  "lat": 43.1955,
+  "lon": -72.7659,
+  "routes": [
+   "VT-11",
+   "VT-100"
+  ],
+  "road": "Magic Mountain Access Road off VT-11 near Londonderry",
+  "radius": 15,
+  "report": "https://www.magicmtn.com/snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Pico Mountain",
+  "slug": "pico",
+  "state": "VT",
+  "lat": 43.6518,
+  "lon": -72.8409,
+  "routes": [
+   "US-4"
+  ],
+  "road": "US-4 at Sherburne Pass, next to Killington",
+  "radius": 15,
+  "report": "https://picomountain.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Saskadena Six",
+  "slug": "saskadena-six",
+  "state": "VT",
+  "lat": 43.6627,
+  "lon": -72.5476,
+  "routes": [
+   "US-4",
+   "VT-12"
+  ],
+  "road": "Stage Road at South Pomfret, north of Woodstock",
+  "radius": 12,
+  "report": "https://www.saskadenasix.com/winter/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bromley Mountain",
+  "slug": "bromley",
+  "state": "VT",
+  "lat": 43.2206,
+  "lon": -72.9378,
+  "routes": [
+   "VT-11",
+   "VT-30"
+  ],
+  "road": "VT-11 at Peru, east of Manchester",
+  "radius": 12,
+  "report": "https://bromley.com/snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Loon Mountain Resort",
+  "slug": "loon",
+  "state": "NH",
+  "lat": 44.045,
+  "lon": -71.6396,
+  "routes": [
+   "I-93"
+  ],
+  "road": "I-93 exit 32 at Lincoln, then NH-112 (Kancamagus Highway)",
+  "radius": 15,
+  "report": "https://www.loonmtn.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bretton Woods",
+  "slug": "bretton-woods",
+  "state": "NH",
+  "lat": 44.2497,
+  "lon": -71.4673,
+  "routes": [
+   "US-302"
+  ],
+  "road": "US-302 at Bretton Woods, east of Twin Mountain",
+  "radius": 15,
+  "report": "https://www.brettonwoods.com/snow-trail-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Waterville Valley Resort",
+  "slug": "waterville-valley",
+  "state": "NH",
+  "lat": 43.9605,
+  "lon": -71.537,
+  "routes": [
+   "I-93"
+  ],
+  "road": "NH-49 east from I-93 exit 28 at Campton",
+  "radius": 15,
+  "report": "https://www.waterville.com/snow-report-maps",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Cannon Mountain",
+  "slug": "cannon",
+  "state": "NH",
+  "lat": 44.1689,
+  "lon": -71.7007,
+  "routes": [
+   "I-93",
+   "US-3"
+  ],
+  "road": "I-93 through Franconia Notch State Park",
+  "radius": 12,
+  "report": "https://www.cannonmt.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Wildcat Mountain",
+  "slug": "wildcat",
+  "state": "NH",
+  "lat": 44.2574,
+  "lon": -71.2334,
+  "routes": [
+   "NH-16"
+  ],
+  "road": "NH-16 through Pinkham Notch",
+  "radius": 15,
+  "report": "https://www.skiwildcat.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Attitash Mountain Resort",
+  "slug": "attitash",
+  "state": "NH",
+  "lat": 44.0742,
+  "lon": -71.2361,
+  "routes": [
+   "US-302",
+   "NH-16"
+  ],
+  "road": "US-302 at Bartlett",
+  "radius": 15,
+  "report": "https://www.attitash.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Gunstock Mountain Resort",
+  "slug": "gunstock",
+  "state": "NH",
+  "lat": 43.535,
+  "lon": -71.3677,
+  "routes": [
+   "NH-11"
+  ],
+  "road": "NH-11A (Cherry Valley Road) at Gilford, off NH-11",
+  "radius": 15,
+  "report": "https://www.gunstock.com/winter/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Cranmore Mountain Resort",
+  "slug": "cranmore",
+  "state": "NH",
+  "lat": 44.0608,
+  "lon": -71.0989,
+  "routes": [
+   "NH-16",
+   "US-302"
+  ],
+  "road": "Kearsarge Road off NH-16 in North Conway",
+  "radius": 12,
+  "report": "https://cranmore.com/snow-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mount Sunapee Resort",
+  "slug": "mount-sunapee",
+  "state": "NH",
+  "lat": 43.3258,
+  "lon": -72.0745,
+  "routes": [
+   "I-89"
+  ],
+  "road": "NH-103 west of I-89 exit 9 at Newbury",
+  "radius": 15,
+  "report": "https://www.mountsunapee.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Black Mountain",
+  "slug": "black-mountain-nh",
+  "state": "NH",
+  "lat": 44.1723,
+  "lon": -71.165,
+  "routes": [
+   "NH-16"
+  ],
+  "road": "Black Mountain Road (NH-16B) at Jackson, off NH-16",
+  "radius": 12,
+  "report": "https://www.blackmt.com/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ragged Mountain Resort",
+  "slug": "ragged-mountain",
+  "state": "NH",
+  "lat": 43.4789,
+  "lon": -71.8449,
+  "routes": [
+   "US-4",
+   "NH-104"
+  ],
+  "road": "Ragged Mountain Road at Danbury, off US-4",
+  "radius": 15,
+  "report": "https://www.raggedmountainresort.com/mountain-report-cams/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Crotched Mountain",
+  "slug": "crotched",
+  "state": "NH",
+  "lat": 43.0088,
+  "lon": -71.8788,
+  "routes": [
+   "NH-101"
+  ],
+  "road": "NH-47 at Bennington, off NH-101",
+  "radius": 15,
+  "report": "https://www.crotchedmtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sunday River",
+  "slug": "sunday-river",
+  "state": "ME",
+  "lat": 44.4737,
+  "lon": -70.8569,
+  "routes": [
+   "US-2",
+   "ME-26"
+  ],
+  "road": "Sunday River Road off US-2 and ME-26 at Bethel, toward Newry",
+  "radius": 15,
+  "report": "https://www.sundayriver.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sugarloaf",
+  "slug": "sugarloaf",
+  "state": "ME",
+  "lat": 45.0496,
+  "lon": -70.3163,
+  "routes": [
+   "ME-27"
+  ],
+  "road": "ME-27 at Carrabassett Valley",
+  "radius": 20,
+  "report": "https://www.sugarloaf.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Saddleback Mountain",
+  "slug": "saddleback",
+  "state": "ME",
+  "lat": 44.9433,
+  "lon": -70.5249,
+  "routes": [
+   "ME-4",
+   "ME-16"
+  ],
+  "road": "ME-4 near Rangeley",
+  "radius": 20,
+  "report": "https://www.saddlebackmaine.com/mountain-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Pleasant Mountain",
+  "slug": "pleasant-mountain",
+  "state": "ME",
+  "lat": 44.0529,
+  "lon": -70.8159,
+  "routes": [
+   "US-302",
+   "ME-93"
+  ],
+  "road": "Mountain Road off US-302 at Bridgton",
+  "radius": 15,
+  "report": "https://www.pleasantmountain.com/mountain-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Whiteface Mountain",
+  "slug": "whiteface",
+  "state": "NY",
+  "lat": 44.3536,
+  "lon": -73.8615,
+  "routes": [
+   "NY-86"
+  ],
+  "road": "NY-86 at Wilmington",
+  "radius": 15,
+  "report": "https://whiteface.com/mountain/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Gore Mountain",
+  "slug": "gore",
+  "state": "NY",
+  "lat": 43.6827,
+  "lon": -74.0189,
+  "routes": [
+   "NY-28"
+  ],
+  "road": "NY-28 at North Creek",
+  "radius": 15,
+  "report": "https://goremountain.com/the-mountain/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Hunter Mountain",
+  "slug": "hunter",
+  "state": "NY",
+  "lat": 42.2048,
+  "lon": -74.21,
+  "routes": [
+   "NY-23A"
+  ],
+  "road": "NY-23A at Hunter",
+  "radius": 15,
+  "report": "https://www.huntermtn.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Windham Mountain Club",
+  "slug": "windham",
+  "state": "NY",
+  "lat": 42.2939,
+  "lon": -74.2564,
+  "routes": [
+   "NY-23"
+  ],
+  "road": "NY-23 at Windham",
+  "radius": 15,
+  "report": "https://www.windhammountainclub.com/mountain-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Holiday Valley",
+  "slug": "holiday-valley",
+  "state": "NY",
+  "lat": 42.2572,
+  "lon": -78.6771,
+  "routes": [
+   "US-219",
+   "NY-242"
+  ],
+  "road": "Holiday Valley Road off US-219, one mile south of Ellicottville",
+  "radius": 15,
+  "report": "https://www.holidayvalley.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bristol Mountain",
+  "slug": "bristol-mountain",
+  "state": "NY",
+  "lat": 42.7426,
+  "lon": -77.4136,
+  "routes": [
+   "NY-64"
+  ],
+  "road": "NY-64 (Bristol Valley Road), south of Canandaigua",
+  "radius": 15,
+  "report": "https://www.bristolmountain.com/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Kissing Bridge",
+  "slug": "kissing-bridge",
+  "state": "NY",
+  "lat": 42.5998,
+  "lon": -78.6587,
+  "routes": [
+   "NY-240"
+  ],
+  "road": "NY-240 at Glenwood",
+  "radius": 15,
+  "report": "https://www.kissingbridge.com/on-the-slopes/slope-conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Titus Mountain",
+  "slug": "titus-mountain",
+  "state": "NY",
+  "lat": 44.7541,
+  "lon": -74.24,
+  "routes": [
+   "NY-30"
+  ],
+  "road": "Johnson Road south of Malone",
+  "radius": 15,
+  "report": "https://www.titusmountain.com/conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Plattekill Mountain",
+  "slug": "plattekill",
+  "state": "NY",
+  "lat": 42.287,
+  "lon": -74.6577,
+  "routes": [
+   "NY-30"
+  ],
+  "road": "Plattekill Road off NY-30 at Roxbury",
+  "radius": 15,
+  "report": "https://plattekill.com/on-the-trail/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Catamount Mountain Resort",
+  "slug": "catamount",
+  "state": "NY",
+  "lat": 42.1659,
+  "lon": -73.4771,
+  "routes": [
+   "NY-23",
+   "MA-23"
+  ],
+  "road": "NY-23/MA-23 on the New York-Massachusetts line at Hillsdale",
+  "radius": 15,
+  "report": "https://catamountski.com/winter/the-mountain/mountain-conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Labrador Mountain",
+  "slug": "labrador",
+  "state": "NY",
+  "lat": 42.7391,
+  "lon": -76.0367,
+  "routes": [
+   "I-81",
+   "NY-91"
+  ],
+  "road": "NY-91 at Truxton, from I-81",
+  "radius": 15,
+  "report": "https://www.skicny.com/labrador/ski-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Song Mountain",
+  "slug": "song-mountain",
+  "state": "NY",
+  "lat": 42.7708,
+  "lon": -76.1617,
+  "routes": [
+   "I-81"
+  ],
+  "road": "Tully, near I-81",
+  "radius": 15,
+  "report": "https://www.skicny.com/song/ski-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Peek'n Peak Resort",
+  "slug": "peek-n-peak",
+  "state": "NY",
+  "lat": 42.0637,
+  "lon": -79.7405,
+  "routes": [
+   "NY-474"
+  ],
+  "road": "NY-474 at Clymer",
+  "radius": 15,
+  "report": "https://www.pknpk.com/conditions-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Wachusett Mountain",
+  "slug": "wachusett",
+  "state": "MA",
+  "lat": 42.4977,
+  "lon": -71.8885,
+  "routes": [
+   "MA-140",
+   "MA-31"
+  ],
+  "road": "Mountain Road off MA-140 at Princeton",
+  "radius": 15,
+  "report": "https://www.wachusett.com/the-mountain/your-visit/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Butternut",
+  "slug": "butternut",
+  "state": "MA",
+  "lat": 42.179,
+  "lon": -73.3187,
+  "routes": [
+   "MA-23"
+  ],
+  "road": "MA-23 at Great Barrington",
+  "radius": 15,
+  "report": "https://skibutternut.com/the-mountain/trails-conditions/condition-report",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Berkshire East",
+  "slug": "berkshire-east",
+  "state": "MA",
+  "lat": 42.6133,
+  "lon": -72.8719,
+  "routes": [
+   "MA-2"
+  ],
+  "road": "MA-2 (Mohawk Trail) at Charlemont",
+  "radius": 12,
+  "report": "https://berkshireeast.com/winter/mountain-conditions",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Nashoba Valley Ski Area",
+  "slug": "nashoba-valley",
+  "state": "MA",
+  "lat": 42.5437,
+  "lon": -71.449,
+  "routes": [
+   "I-495",
+   "MA-119"
+  ],
+  "road": "Powers Road off MA-119 near the Littleton and Westford line, from I-495",
+  "radius": 10,
+  "report": "https://skinashoba.com/snow_report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Bradford",
+  "slug": "ski-bradford",
+  "state": "MA",
+  "lat": 42.7434,
+  "lon": -71.0572,
+  "routes": [
+   "I-495"
+  ],
+  "road": "Haverhill, off I-495",
+  "radius": 10,
+  "report": "https://skibradford.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Otis Ridge",
+  "slug": "otis-ridge",
+  "state": "MA",
+  "lat": 42.1964,
+  "lon": -73.0988,
+  "routes": [
+   "MA-23"
+  ],
+  "road": "MA-23 at Otis",
+  "radius": 15,
+  "report": "https://otisridge.com/conditions/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mohawk Mountain",
+  "slug": "mohawk-mountain",
+  "state": "CT",
+  "lat": 41.8357,
+  "lon": -73.3111,
+  "routes": [
+   "CT-4"
+  ],
+  "road": "Great Hollow Road off CT-4 at Cornwall",
+  "radius": 15,
+  "report": "https://www.mohawkmtn.com/snow-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Sundown",
+  "slug": "ski-sundown",
+  "state": "CT",
+  "lat": 41.883,
+  "lon": -72.9426,
+  "routes": [
+   "CT-219",
+   "US-44"
+  ],
+  "road": "Ratlum Road at New Hartford, off CT-219",
+  "radius": 12,
+  "report": "https://skisundown.com/the-mountain/mountain-information/conditions-report/",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mount Southington",
+  "slug": "mount-southington",
+  "state": "CT",
+  "lat": 41.5814,
+  "lon": -72.9291,
+  "routes": [
+   "I-84",
+   "CT-322"
+  ],
+  "road": "Mount Vernon Road at Plantsville, near I-84 exit 30",
+  "radius": 10,
+  "report": "https://mountsouthington.com/trails-and-conditions",
+  "checked": "December 18, 2026"
  }
 ]
