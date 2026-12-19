@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
   <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
   <script src="/assets/plows.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The road to Devil's Head Resort right now","url":"https://milecheckapp.com/ski/devils-head/","description":"511 Wisconsin cameras, closures and crashes on WI-78, WI-113, the road to Devil's Head Resort. Wisconsin publishes no plow positions; this page shows what WisDOT does publish.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"about":{"@type":"SkiResort","name":"Devil's Head Resort","geo":{"@type":"GeoCoordinates","latitude":43.4189,"longitude":-89.6275}},"@id":"https://milecheckapp.com/ski/devils-head/#webpage"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the road to Devil's Head Resort open right now?","acceptedAnswer":{"@type":"Answer","text":"The map shows every closure and crash 511 Wisconsin is publishing on WI-78, WI-113 as a red or orange marker, and the list under it says when the DOT last updated each one. No marker means 511 Wisconsin has not posted a closure, not that the road is open. It reloads every five minutes. For the official word, open 511 Wisconsin."}},{"@type":"Question","name":"Why are there no plows on this map?","acceptedAnswer":{"@type":"Answer","text":"WisDOT does not publish its trucks' positions. Seventeen states and provinces do, and the snowplow map shows them. For Wisconsin, the cameras and the 511 Wisconsin reports on this page are what exists."}},{"@type":"Question","name":"Are chains required on the road to Devil's Head Resort?","acceptedAnswer":{"@type":"Answer","text":"Winter traction rules in Wisconsin come from WisDOT and the provincial or state code, not from this page. Restrictions 511 Wisconsin posts as alerts appear in the list above when they are on WI-78, WI-113. Which states have chain laws? covers the states that post one. Always follow the posted signs."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the WisDOT and 511 Wisconsin feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it."}}],"@id":"https://milecheckapp.com/ski/devils-head/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The road to Devil's Head Resort right now","url":"https://milecheckapp.com/ski/devils-head/","description":"511 Wisconsin cameras, closures and crashes on WI-78, WI-113, the road to Devil's Head Resort. Wisconsin publishes no plow positions; this page shows what WisDOT does publish.","isPartOf":{"@type":"WebSite","name":"MileCheck","url":"https://milecheckapp.com/"},"about":{"@type":"SkiResort","name":"Devil's Head Resort","geo":{"@type":"GeoCoordinates","latitude":43.4189,"longitude":-89.6275}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the road to Devil's Head Resort open right now?","acceptedAnswer":{"@type":"Answer","text":"The map shows every closure and crash 511 Wisconsin is publishing on WI-78, WI-113 as a red or orange marker, and the list under it says when the DOT last updated each one. No marker means 511 Wisconsin has not posted a closure, not that the road is open. It reloads every five minutes. For the official word, open 511 Wisconsin."}},{"@type":"Question","name":"Why are there no plows on this map?","acceptedAnswer":{"@type":"Answer","text":"WisDOT does not publish its trucks' positions. Seventeen states and provinces do, and the snowplow map shows them. For Wisconsin, the cameras and the 511 Wisconsin reports on this page are what exists."}},{"@type":"Question","name":"Are chains required on the road to Devil's Head Resort?","acceptedAnswer":{"@type":"Answer","text":"Winter traction rules in Wisconsin come from WisDOT and the provincial or state code, not from this page. Restrictions 511 Wisconsin posts as alerts appear in the list above when they are on WI-78, WI-113. Which states have chain laws? covers the states that post one. Always follow the posted signs."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the WisDOT and 511 Wisconsin feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Ski resort roads","item":"https://milecheckapp.com/ski/"},{"@type":"ListItem","position":3,"name":"Devil's Head Resort","item":"https://milecheckapp.com/ski/devils-head/"}]}</script>
   <style>
     .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
@@ -136,34 +136,26 @@
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
   <script src="/assets/map-kit.js?v=20261121b107" defer></script>
-  <!-- site-nav:assets -->
-  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
-  <script src="/assets/site-nav.js?v=20261102-1" defer></script>
-  <!-- /site-nav:assets -->
 </head>
 <body>
 
-  <!-- site-nav:header -->
-  <header class="mc-site-header" data-site-nav="20261102-1">
-    <div class="mc-header-inner">
-      <a href="/" class="mc-brand"><img src="/assets/app-icon-60.png" width="28" height="28" alt="">MileCheck</a>
-      <button class="mc-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="mc-primary-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <nav class="mc-primary-nav" id="mc-primary-nav" aria-label="Main navigation">
-        <a href="/" data-nav-link="home">Home</a>
-        <a href="/maps/" data-nav-link="maps">Maps</a>
-        <a href="/cameras/" data-nav-link="cameras">Cameras</a>
-        <a href="/states/" data-nav-link="states">United States</a>
-        <a href="/canada/" data-nav-link="canada">Canada</a>
-        <a href="/#story" data-nav-link="story">Story</a>
-        <a href="/partners/" data-nav-link="b2b">B2B</a>
-        <a href="/pricing/" data-nav-link="pricing">Pricing</a>
-        <a href="/blog/" data-nav-link="blog">Blog</a>
-        <a href="/search/" data-nav-link="search" class="mc-nav-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search</span></a>
-        <a href="/get/" data-nav-link="get" class="mc-nav-cta">Get the app</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" style="display:inline-flex;align-items:center;gap:9px;"><img src="/assets/app-icon-60.png" alt="" style="width:28px;height:28px;border-radius:7px;flex-shrink:0;">MileCheck</a>
+      <button class="nav-toggle" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1419" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <nav class="primary-nav">
+        <a href="/">Home</a>
+        <a href="/maps/" class="active">Maps</a>
+        <a href="/cameras/">Cameras</a>
+        <a href="/states/">United States</a>
+        <a href="/canada/">Canada</a>
+        <a href="/#story">Story</a>
+        <a href="/partners/">B2B</a>
+        <a href="/blog/">Blog</a>
+        <a href="/get/" class="nav-cta">Get the app</a>
       </nav>
     </div>
   </header>
-<!-- /site-nav:header -->
 
   <link rel="stylesheet" href="/assets/ski-roads.css">
   <script defer src="/assets/ski-roads.js"></script>
@@ -196,11 +188,10 @@
   </div>
 
   <div class="co-cta" id="ski-app" data-ski-app>
-    <h2>MileCheck for iPhone and Android</h2>
-    <p>See your mile marker offline. With a connection, MileCheck also shows road alerts ahead. Supports CarPlay and Android Auto.</p>
+    <h2>Check the mountain roads before you go. Get MileCheck.</h2>
     <div class="btns">
-      <a class="primary" href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=ski-devils-head&mt=8" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dski-devils-head" target="_blank" rel="noopener">Google Play</a>
+      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
+      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
     </div>
   </div>
 
@@ -262,162 +253,7 @@
 
   <p class="sk-related">More: <a href="/ski/">every ski resort road</a> · <a href="/snowplows/">snowplow map</a> · <a href="/passes/">mountain passes</a> · <a href="/cameras/wisconsin/">Wisconsin cameras</a> · <a href="/road-conditions/wisconsin/">Wisconsin road conditions</a> · <a href="/maps/">all maps</a></p>
 
-  <!-- gear-card -->
-<section class="mc-gear" aria-label="Gear guides" style="max-width:760px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box">
-  <div style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.5">
-    <div style="font-weight:700;font-size:16px;margin-bottom:6px">Gear for the ski trip</div>
-    <p style="margin:0 0 6px">Our pick for a ski and snowboard roof rack: <a href="https://www.amazon.com/s?k=Thule+SnowPack+ski+rack&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Thule SnowPack ski rack on Amazon</a></p>
-    <p style="margin:0 0 6px">Our pick for tight wheel-well clearance: <a href="https://www.amazon.com/s?k=Security+Chain+Company+SZ143+Super+Z6+cable+tire+chain&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Security Chain Company SZ143 Super Z6 cable tire chain on Amazon</a></p>
-    <p style="margin:0 0 6px">Our pick for traction on icy parking lots: <a href="https://www.amazon.com/s?k=Yaktrax+Pro+traction+cleats&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Yaktrax Pro traction cleats on Amazon</a></p>
-    <div style="font-size:14px;font-weight:700;margin:10px 0 4px">More picks, compared</div>
-    <ul style="margin:0 0 8px;padding-left:20px;list-style:disc">
-      <li style="margin:2px 0"><a href="/best-tire-chains-for-mountain-passes/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best tire chains for mountain passes</a></li>
-      <li style="margin:2px 0"><a href="/best-winter-car-emergency-kits/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best winter car emergency kits</a></li>
-    </ul>
-    <div style="font-size:14px;opacity:.75">Product links go to Amazon. MileCheck earns a commission if you buy through them. The price is the same for you.</div>
-  </div>
-</section>
-<!-- /gear-card -->
-
-<!-- footer-hub:start -->
-<nav class="mc-hub" aria-label="Browse road conditions, cameras, chain laws and passes">
-  <style>
-    .mc-hub{background:#F4F8F6;border-top:1px solid #E4EAE6;padding:28px 0 22px;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#1b2420;}
-    .mc-hub-in{max-width:1160px;margin:0 auto;padding:0 20px;}
-    .mc-hub-t{font-size:15px;font-weight:800;margin:0 0 12px;}
-    .mc-hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 28px;}
-    .mc-hub-g summary{cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5560;padding:10px 0;min-height:44px;display:flex;align-items:center;list-style:none;}
-    .mc-hub-g summary::-webkit-details-marker{display:none;}
-    .mc-hub-g ul{list-style:none;margin:0 0 14px;padding:0;}
-    .mc-hub-g li{margin:0;}
-    .mc-hub-g a{display:flex;align-items:center;min-height:44px;font-size:14.5px;line-height:1.35;padding:0;color:#0f6b3f;text-decoration:none;}
-    .mc-hub-g a:hover{text-decoration:underline;}
-    @media(max-width:900px){.mc-hub-grid{grid-template-columns:repeat(2,1fr);}}
-    @media(max-width:560px){.mc-hub-grid{grid-template-columns:1fr;gap:0;}.mc-hub-g{border-bottom:1px solid #E4EAE6;}.mc-hub-g summary::after{content:"+";margin-left:auto;font-size:18px;}.mc-hub-g[open] summary::after{content:"\2212";}.mc-hub-g a{padding:11px 0;}}
-  </style>
-  <div class="mc-hub-in">
-    <p class="mc-hub-t">Find your road</p>
-    <div class="mc-hub-grid">
-      <details class="mc-hub-g" open>
-        <summary>Road conditions</summary>
-        <ul>
-          <li><a href="/road-conditions/">Road conditions in all 50 states</a></li>
-          <li><a href="/road-conditions/washington/">Washington road conditions</a></li>
-          <li><a href="/road-conditions/oregon/">Oregon road conditions</a></li>
-          <li><a href="/road-conditions/california/">California road conditions</a></li>
-          <li><a href="/road-conditions/colorado/">Colorado road conditions</a></li>
-          <li><a href="/road-conditions/montana/">Montana road conditions</a></li>
-          <li><a href="/road-conditions/idaho/">Idaho road conditions</a></li>
-          <li><a href="/road-conditions/utah/">Utah road conditions</a></li>
-          <li><a href="/road-conditions/nevada/">Nevada road conditions</a></li>
-          <li><a href="/road-conditions/new-york/">New York road conditions</a></li>
-          <li><a href="/road-conditions/minnesota/">Minnesota road conditions</a></li>
-          <li><a href="/road-conditions/pennsylvania/">Pennsylvania road conditions</a></li>
-        </ul>
-      </details>
-      <details class="mc-hub-g" open>
-        <summary>Highway cameras</summary>
-        <ul>
-          <li><a href="/cameras/">Highway cameras by state and city</a></li>
-          <li><a href="/cameras/washington/">Washington cameras</a></li>
-          <li><a href="/cameras/oregon/">Oregon cameras</a></li>
-          <li><a href="/cameras/california/">California cameras</a></li>
-          <li><a href="/cameras/utah/">Utah cameras</a></li>
-          <li><a href="/cameras/idaho/">Idaho cameras</a></li>
-          <li><a href="/cameras/montana/">Montana cameras</a></li>
-          <li><a href="/cameras/nevada/">Nevada cameras</a></li>
-          <li><a href="/cameras/arizona/">Arizona cameras</a></li>
-          <li><a href="/cameras/new-york/">New York cameras</a></li>
-        </ul>
-      </details>
-      <details class="mc-hub-g" open>
-        <summary>Chain laws</summary>
-        <ul>
-          <li><a href="/chain-laws/">Chain and traction laws by state</a></li>
-          <li><a href="/chain-laws/washington/">Washington chain law</a></li>
-          <li><a href="/chain-laws/oregon/">Oregon chain law</a></li>
-          <li><a href="/chain-laws/california/">California chain law</a></li>
-          <li><a href="/chain-laws/colorado/">Colorado chain law</a></li>
-          <li><a href="/chain-laws/idaho/">Idaho chain law</a></li>
-          <li><a href="/chain-laws/montana/">Montana chain law</a></li>
-          <li><a href="/chain-laws/nevada/">Nevada chain law</a></li>
-          <li><a href="/chain-laws/utah/">Utah chain law</a></li>
-          <li><a href="/chain-laws/wyoming/">Wyoming chain law</a></li>
-          <li><a href="/chain-laws/british-columbia/">British Columbia chain law</a></li>
-        </ul>
-      </details>
-      <details class="mc-hub-g" open>
-        <summary>Mountain passes</summary>
-        <ul>
-          <li><a href="/passes/">Mountain passes</a></li>
-          <li><a href="/passes/snoqualmie/">Snoqualmie Pass</a></li>
-          <li><a href="/passes/stevens/">Stevens Pass</a></li>
-          <li><a href="/passes/donner/">Donner Pass</a></li>
-          <li><a href="/passes/grapevine/">The Grapevine</a></li>
-          <li><a href="/passes/cajon/">Cajon Pass</a></li>
-          <li><a href="/passes/eisenhower/">Eisenhower Tunnel</a></li>
-          <li><a href="/passes/vail/">Vail Pass</a></li>
-          <li><a href="/passes/siskiyou/">Siskiyou Summit</a></li>
-          <li><a href="/passes/parleys/">Parleys Summit</a></li>
-          <li><a href="/passes/little-cottonwood/">Little Cottonwood Canyon</a></li>
-          <li><a href="/passes/loveland/">Loveland Pass</a></li>
-          <li><a href="/passes/berthoud/">Berthoud Pass</a></li>
-          <li><a href="/passes/teton/">Teton Pass</a></li>
-          <li><a href="/passes/togwotee/">Togwotee Pass</a></li>
-          <li><a href="/passes/echo-summit/">Echo Summit</a></li>
-          <li><a href="/passes/blewett/">Blewett Pass</a></li>
-        </ul>
-      </details>
-      <details class="mc-hub-g" open>
-        <summary>Interstate corridors</summary>
-        <ul>
-          <li><a href="/corridors/">Interstate corridors</a></li>
-          <li><a href="/corridors/i-5/">I-5 conditions</a></li>
-          <li><a href="/corridors/i-90/">I-90 conditions</a></li>
-          <li><a href="/corridors/i-80/">I-80 conditions</a></li>
-          <li><a href="/corridors/i-70/">I-70 conditions</a></li>
-          <li><a href="/corridors/i-15/">I-15 conditions</a></li>
-          <li><a href="/corridors/i-95/">I-95 conditions</a></li>
-          <li><a href="/corridors/i-75/">I-75 conditions</a></li>
-          <li><a href="/corridors/i-10/">I-10 conditions</a></li>
-          <li><a href="/corridors/i-40/">I-40 conditions</a></li>
-          <li><a href="/corridors/i-94/">I-94 conditions</a></li>
-        </ul>
-      </details>
-      <details class="mc-hub-g" open>
-        <summary>Closures, rest areas and help</summary>
-        <ul>
-          <li><a href="/closures/">US closures map</a></li>
-          <li><a href="/storms/">Storm conditions by state</a></li>
-          <li><a href="/seasonal/">Roads that close for winter</a></li>
-          <li><a href="/chains/">Chain control map</a></li>
-          <li><a href="/snowplows/">Snowplow map</a></li>
-          <li><a href="/ski/">Ski resort roads</a></li>
-          <li><a href="/rest-areas/">Rest area rules by state</a></li>
-          <li><a href="/how-long-do-crashes-take-to-clear/">How long crashes take to clear</a></li>
-          <li><a href="/border-wait-times/">Border wait times</a></li>
-          <li><a href="/report-location/">How to report your location</a></li>
-          <li><a href="/how-do-i-tell-911-where-i-am-on-the-highway/">How to tell 911 where you are</a></li>
-          <li><a href="/what-should-i-do-if-i-break-down-on-the-interstate/">What to do if you break down</a></li>
-          <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
-        </ul>
-      </details>
-      <details class="mc-hub-g" open>
-        <summary>About MileCheck</summary>
-        <ul>
-          <li><a href="/about/">About MileCheck</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          <li><a href="/data-sources/">Data sources</a></li>
-          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
-          <li><a href="/blog/">Blog</a></li>
-        </ul>
-      </details>
-    </div>
-  </div>
-  <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
-</nav>
-<!-- footer-hub:end -->
-<footer class="site-footer">
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
@@ -427,8 +263,8 @@
         <div class="footer-col">
           <p class="footer-label">Get the app</p>
           <ul class="footer-list">
-            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=ski-devils-head&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dski-devils-head" target="_blank" rel="noopener">Google Play</a></li>
+            <li><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -443,7 +279,6 @@
         <div class="footer-col">
           <p class="footer-label">Help &amp; legal</p>
           <ul class="footer-list">
-            <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
           </ul>

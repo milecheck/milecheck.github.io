@@ -688,8 +688,7 @@ ${sp.html}
   </div>
 
   <div class="co-cta" id="ski-app" data-ski-app>
-    <h2>MileCheck for iPhone and Android</h2>
-    <p>See your mile marker offline. With a connection, MileCheck also shows road alerts ahead. Supports CarPlay and Android Auto.</p>
+    <h2>Check the mountain roads before you go. Get MileCheck.</h2>
     <div class="btns">
       <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
       <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
@@ -784,8 +783,7 @@ ${sections}
   </div>
 
   <div class="co-cta" id="ski-app" data-ski-app>
-    <h2>MileCheck for iPhone and Android</h2>
-    <p>See your mile marker offline. With a connection, MileCheck also shows road alerts ahead. Supports CarPlay and Android Auto.</p>
+    <h2>Check the mountain roads before you go. Get MileCheck.</h2>
     <div class="btns">
       <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
       <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
