@@ -646,8 +646,8 @@ function resortPage(r) {
       : [`Why are there no plows on this map?`, `${reg.dot} does not publish its trucks' positions. Seventeen states and provinces do, and the <a href="/snowplows/">snowplow map</a> shows them. For ${reg.name}, the cameras and the ${reg.trafficName} reports on this page are what exists.`],
     [`Are chains required on the road to ${r.name}?`, CHAIN_PAGE[r.state]
       ? `Chain and traction requirements are set by ${reg.dot} per road and per storm, and they show up in the ${reg.trafficName} feed as restrictions, which this page lists when they are on ${routesTxt}. <a href="/chain-laws/${CHAIN_PAGE[r.state]}/">${reg.name}'s chain law</a> explains the levels and who they apply to. Always follow the posted signs.`
-      : `Winter traction rules in ${reg.name} come from ${reg.dot} and the provincial or state code, not from this page. Restrictions ${reg.trafficName} posts as alerts appear in the list above when they are on ${routesTxt}. <a href="/chain-laws/">Which states have chain laws?</a> covers the states that post one. Always follow the posted signs.`],
-    [`How often does this page update?`, `Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the ${reg.dot} and ${reg.trafficName} feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it.`],
+      : `Winter traction rules in ${reg.name} come from ${reg.dot} and the ${km ? 'provincial' : 'state'} code, not from this page. Restrictions ${reg.trafficName} posts as alerts appear in the list above when they are on ${routesTxt}.${km ? '' : ' <a href="/chain-laws/">Which states have chain laws?</a> covers the states that post one.'} Always follow the posted signs.`],
+    [`How often does this page update?`, `${plows ? 'Plow positions every minute, closures' : 'Closures'} and crashes every five minutes, the camera list every ten. While the page is open it reads them again every 10 minutes. MileCheck's server reads the ${reg.dot === reg.trafficName ? reg.dot : reg.dot + ' and ' + reg.trafficName} feeds and converts them to one format. Each ${plows ? 'truck and each ' : ''}alert carries its own time stamp from the ${km ? 'province' : 'DOT'}, shown next to it.`],
   ];
   const faqHtml = faq.map(([q, a]) => `    <details><summary>${q}</summary><p>${a}</p></details>`).join('\n');
   const ld = [
@@ -684,17 +684,7 @@ ${sp.html}
     <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span>${plows ? `<span><i style="background:#0369A1"></i>Plow truck, last reported position</span>` : ''}<span><i style="background:#0f7a4f"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
   </div>
 
-  <div class="ski-app" id="ski-app" data-ski-app>
-    <img src="/assets/roy-cta.webp" width="120" height="180" alt="Roy, the MileCheck road crew guy, holding a clipboard" loading="lazy">
-    <div>
-      <h2>Check the mountain roads before you go.</h2>
-      <p>Download the MileCheck app.</p>
-    </div>
-      <div class="btns">
-        <a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-      </div>
-  </div>
+  <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <p class="ski-get"><a href="/best-tire-chains-for-mountain-passes/">Compare tire chains, snow socks and winter gear</a></p>
   <div class="sk-grid">
@@ -778,23 +768,11 @@ ${sp.html}
     <div id="ski-buttons" hidden><input type="search" id="ski-query" aria-label="Search by resort, highway, state or province" placeholder="Resort, highway, state or province"><button type="button" id="ski-only" aria-pressed="false">★ Saved</button></div>
     <span id="ski-result" role="status"></span>
   </div>
-
-  <p class="ski-get"><a href="#ski-app">Get MileCheck for iPhone or Android</a></p>
   <div class="sk-states">
 ${sections}
   </div>
 
-  <div class="ski-app" id="ski-app" data-ski-app>
-    <img src="/assets/roy-cta.webp" width="120" height="180" alt="Roy, the MileCheck road crew guy, holding a clipboard" loading="lazy">
-    <div>
-      <h2>Check the mountain roads before you go.</h2>
-      <p>Download the MileCheck app.</p>
-    </div>
-      <div class="btns">
-        <a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-      </div>
-  </div>
+  <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <section class="sk-guide">
     <h2>How to read a resort page</h2>

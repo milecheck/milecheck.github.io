@@ -683,6 +683,8 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   // with ×, and does not come back for 14 days. Page views are what the site earns
   // on, so this is a nudge, not a wall.
   (function appCard() {
+    // Off (Leah 12/18: one app prompt per page). The page's app row is that prompt.
+    return;
     // Ski pages have one permanent, route-specific store card below the map.
     if (window.mcCameraPilot || document.querySelector('[data-ski-app]')) return;
     var KEY = 'mcAppCard', seen = {}, n = 0;
