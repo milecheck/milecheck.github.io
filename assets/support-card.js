@@ -54,6 +54,10 @@
     '@media(min-width:600px){.mcs-card{left:auto;right:84px;width:400px;bottom:20px}.mcs-lab{right:80px}}' +
     '@media(min-width:600px) and (prefers-reduced-motion:no-preference){.mcs-card{animation:mcsup .35s ease-out}@keyframes mcsup{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}}';
 
+  // 12/19 (Leah, Crystal Mountain on a phone): the corners sat on the map legend and the app row.
+  // They now step aside while a map sheet or camera card is open (map-kit.js sets mc-sheet-open on <html>)
+  // and while a legend or app row is in the bottom 170px of the screen.
+  CSS += 'html.mc-sheet-open .mcs-tab,html.mc-sheet-open .mcs-fab,.mcs-tab.mcs-clear,.mcs-fab.mcs-clear{opacity:0;pointer-events:none}html.mc-sheet-open .mcs-tab,.mcs-tab.mcs-clear{transform:translateX(-110%)}html.mc-sheet-open .mcs-fab,.mcs-fab.mcs-clear{transform:translateY(calc(100% + 24px))}';
   // 12/18 layout (Leah): support note opens from a small tab on the LEFT, Ask Roy from Roy on the RIGHT.
   // Nothing opens on its own; only one panel is open at a time.
   CSS += '.mcs-tab{position:fixed;z-index:99980;left:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 14px 0 10px;border:2px solid #0f7a4f;border-left:0;border-radius:0 22px 22px 0;background:#fff;color:#0f7a4f;font:700 14px system-ui,-apple-system,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.2);cursor:pointer}' +
@@ -114,6 +118,16 @@
         D.body.appendChild(fab);
       }
       watchScroll();
+      watchClear();
+    }
+    var clearOn = false, clearSet = [];
+    function watchClear() {
+      if (clearOn || !W.IntersectionObserver) return; clearOn = true;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var i = clearSet.indexOf(e.target); if (e.isIntersecting && i < 0) clearSet.push(e.target); if (!e.isIntersecting && i >= 0) clearSet.splice(i, 1); });
+        [tab, fab].forEach(function (x) { if (x) x.classList.toggle('mcs-clear', clearSet.length > 0); });
+      }, { rootMargin: '-' + Math.max(0, W.innerHeight - 170) + 'px 0px 0px 0px' });
+      Array.prototype.forEach.call(D.querySelectorAll('.sk-legend,.co-legend,.rc-legend,.co-app,.leaflet-control-attribution'), function (n) { io.observe(n); });
     }
     function hideCorners() { [tab, fab].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); tab = fab = null; }
     // Both step aside while the reader scrolls down, so they never sit on the text being read.
