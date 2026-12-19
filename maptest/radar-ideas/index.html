@@ -13,8 +13,8 @@ var log=function(t){document.getElementById('log').textContent+=t+'\n';};
 function mk(id){var m=L.map(id).setView([45.5,-121],6);L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{subdomains:'abcd'}).addTo(m);return m;}
 var ma=mk('a'), mb=mk('b');
 var ra=MCRadar.loop(ma).addTo(ma);
-// Map b: pretend the clock is 30 minutes ahead, so the newest scan reads as old (idea D).
-var realNow=Date.now; Date.now=function(){return realNow()+30*60000;};
-var rb=MCRadar.loop(mb).addTo(mb);
+// ?old=1 pretends the clock is 30 minutes ahead, so the newest scan reads as old (idea D).
+if(/old=1/.test(location.search)){var realNow=Date.now; Date.now=function(){return realNow()+30*60000;};}
+var rb=MCRadar.loop(mb,{extras:{pause:false}}).addTo(mb);
 setInterval(function(){var tags=[].map.call(document.querySelectorAll('.mc-radar-tag'),function(t){return t.textContent+' bg='+t.style.background;});document.title=tags.join(' | ');},500);
 </script></body></html>
