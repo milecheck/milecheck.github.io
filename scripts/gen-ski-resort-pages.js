@@ -178,11 +178,11 @@ const CSS = `    .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
     .sk-cardlink .k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f7a4f;}
     .sk-cardlink h3{font-size:15.5px;margin:4px 0 4px;color:#0E1116;}
     .sk-cardlink p{font-size:13.5px;line-height:1.45;color:#5b6670;margin:0;}
-    .sk-guide{max-width:1000px;margin:36px auto 0;padding:0 20px;}
+    .sk-guide{max-width:1160px;margin:36px auto 0;padding:0 20px;}
     .sk-guide h2{font-size:24px;margin:0 0 6px;}
     .sk-guide p{color:#3a444d;font-size:16px;line-height:1.65;margin:0 0 14px;}
     .sk-guide a{color:#0f7a4f;font-weight:700;text-decoration:none;}
-    .sk-faq{max-width:1000px;margin:24px auto 0;padding:0 20px;}
+    .sk-faq{max-width:1160px;margin:24px auto 0;padding:0 20px;}
     .sk-faq h2{font-size:24px;margin:0 0 14px;}
     .sk-faq details{border:1px solid #E5E5E5;border-radius:12px;background:#fff;padding:14px 18px;margin-bottom:10px;}
     .sk-faq summary{font-weight:700;font-size:16px;cursor:pointer;color:#0E1116;}
@@ -194,7 +194,7 @@ const CSS = `    .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
     .co-cta .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
     .co-cta a{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;font-size:14.5px;text-decoration:none;}
     .co-cta a.primary{background:#0f7a4f;color:#fff;} .co-cta a.ghost{border:1px solid #0F1419;color:#0F1419;}
-    .sk-related{max-width:1000px;margin:0 auto 40px;padding:0 20px;color:#5b6670;font-size:14px;}
+    .sk-related{max-width:1160px;margin:0 auto 40px;padding:0 20px;color:#5b6670;font-size:14px;}
     .sk-related a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .sk-states{max-width:1160px;margin:20px auto 0;padding:0 20px;}
     .sk-states h2{font-size:22px;margin:26px 0 10px;}
@@ -533,7 +533,7 @@ forecast();snotel();passes();setInterval(passes,600000);
 })();</script>`;
 }
 
-function extraBoxes(r, reg) {
+function extraBoxes(r, reg, part) {
   const out = [];
   const nws = NWS.has(r.state);
   if (nws) out.push(`      <div class="sk-box sk-wide">
@@ -567,7 +567,8 @@ function extraBoxes(r, reg) {
         <p class="hint"><b>Drive time.</b> ${r.drives.map((d) => `From ${esc(d.from)}: ${d.miles} miles, about ${hm(d.minutes)} with no traffic and no chain stops`).join('. ')}. Routing by OSRM over OpenStreetMap data.${r.gettingHere ? ` <a href="${esc(r.gettingHere)}" target="_blank" rel="noopener">Resort directions</a>` : ''}</p>` : ''}
       </div>`);
   }
-  return out.join('\n');
+  const isSnow = (x) => x.includes('<h2>Snow report</h2>');
+  return out.filter((x) => part === 'snow' ? isSnow(x) : !isSnow(x)).join('\n');
 }
 
 
@@ -697,6 +698,7 @@ ${sp.html}
 
   <p class="ski-get"><a href="/best-tire-chains-for-mountain-passes/">Compare tire chains, snow socks and winter gear</a></p>
   <div class="sk-grid">
+${extraBoxes(r, reg, 'snow')}
 ${plowBox}
       <div class="sk-box">
         <h2 id="road-alerts">Road alerts</h2>

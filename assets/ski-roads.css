@@ -32,7 +32,7 @@
 .sk-stats .sk-stat .n{font-size:clamp(14px,3.4vw,21px);overflow-wrap:anywhere}
 
 /* App card with Roy (Leah 12/18: the old banner looked AI and boring). */
-#ski-app.ski-app{display:flex;align-items:center;gap:22px;background:#123d2c;color:#fff;border-radius:16px;padding:18px 26px;margin:24px 0;overflow:hidden}
+#ski-app.ski-app{display:flex;align-items:center;gap:22px;background:#123d2c;color:#fff;border-radius:16px;padding:18px 26px;margin:24px auto;max-width:1120px;box-sizing:border-box;overflow:hidden}
 .ski-app img{width:110px;height:auto;flex:none;margin:-6px 0 -24px}
 .ski-app h2{margin:0;font-size:26px;line-height:1.15;color:#fff}
 .ski-app p{margin:6px 0 14px;font-size:17px;color:#cfe8dc}
