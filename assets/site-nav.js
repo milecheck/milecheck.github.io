@@ -98,6 +98,8 @@
    app-rating workflow fills from Apple's public lookup; the text below is only the fallback.
    Google Play has no public rating lookup, so its line is still read from the listing by hand (2026-10-20). */
 (function () {
+  // Off (Leah 12/18: one app prompt per page). The page's app row is that prompt.
+  if (true) return;
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   var w = window, d = document, ua = navigator.userAgent || '';
   var ios = /iphone|ipod/i.test(ua) || (/ipad/i.test(ua)), android = /android/i.test(ua);
