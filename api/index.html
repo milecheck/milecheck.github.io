@@ -10,18 +10,18 @@
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MileCheck API: Mile Markers and Live State DOT Feeds</title>
-  <meta name="description" content="Highway mile-marker lookup and live, normalized state DOT feeds for all 50 US states (some publish work zones only) plus BC, Alberta and Manitoba. One schema, 53 upstream feeds.">
+  <title>MileCheck API: Highway Mile Marker Lookup</title>
+  <meta name="description" content="Turn a GPS point into a highway and the nearest mile marker. Mile markers for all 50 US states and 10 Canadian provinces and territories. Free 14-day test key.">
   <link rel="canonical" href="https://milecheckapp.com/api/">
-  <meta property="og:title" content="MileCheck API — Mile Markers &amp; Live State DOT Feeds">
-  <meta property="og:description" content="Highway mile-marker geocoding and live, normalized state DOT feeds for all 50 US states (some publish work zones only) plus British Columbia, Alberta, Manitoba and Quebec — one API, one schema.">
+  <meta property="og:title" content="MileCheck API: Highway Mile Marker Lookup">
+  <meta property="og:description" content="Turn a GPS point into a highway and the nearest mile marker, for all 50 US states and 10 Canadian provinces and territories. Or license the whole mile marker file.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/api/">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MileCheck API — Mile Markers &amp; Live State DOT Feeds">
-  <meta name="twitter:description" content="Highway mile-marker geocoding and live, normalized state DOT feeds for all 50 US states (some publish work zones only) plus British Columbia, Alberta, Manitoba and Quebec — one API, one schema.">
+  <meta name="twitter:title" content="MileCheck API: Highway Mile Marker Lookup">
+  <meta name="twitter:description" content="Turn a GPS point into a highway and the nearest mile marker, for all 50 US states and 10 Canadian provinces and territories. Or license the whole mile marker file.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <link rel="icon" type="image/png" href="../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's covered by the MileCheck API?","acceptedAnswer":{"@type":"Answer","text":"Highway mile markers and live state DOT feeds for all 50 US states (some publish work zones only) plus British Columbia, Alberta, Manitoba and Quebec. Alert coverage (closures, crashes, construction, road-weather) is normalized from over 50 separate state and provincial DOT feeds into one consistent schema."}},{"@type":"Question","name":"What's the difference between /v1/locate and /v1/alerts?","acceptedAnswer":{"@type":"Answer","text":"/v1/locate turns GPS coordinates into the nearest highway mile marker (route, milepost, direction). /v1/alerts returns live, normalized road conditions and incidents — closures, crashes, construction — for a state or a location."}},{"@type":"Question","name":"How do API keys work?","acceptedAnswer":{"@type":"Answer","text":"Every request needs an API key, passed as a query parameter, an x-api-key header, or an Authorization: Bearer header. Email sales@milecheckapp.com to request one."}},{"@type":"Question","name":"Is there an SLA?","acceptedAnswer":{"@type":"Answer","text":"There is no published SLA. Developer and Business plans carry none. Fleet and enterprise terms, including support, are agreed in the license and invoiced yearly."}},{"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Mile-marker positions come from state DOT reference-marker datasets. Road alerts come directly from each state and provincial DOT's live traffic feed, normalized by MileCheck into one schema."}}],"@id":"https://milecheckapp.com/api/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's covered by the MileCheck API?","acceptedAnswer":{"@type":"Answer","text":"Mile markers for all 50 US states and 10 Canadian provinces and territories. Send a GPS point to /v1/locate and get the highway, the nearest mile marker and the direction. Canada answers in kilometres."}},{"@type":"Question","name":"Should I use the API or the mile marker dataset?","acceptedAnswer":{"@type":"Answer","text":"The API (/v1/locate) answers one GPS point at a time and is priced by calls a day. The dataset license is the whole mile marker file in GeoJSON and CSV, for a flat yearly fee from $600, with a monthly snapshot and no call limits. You can buy both."}},{"@type":"Question","name":"How do API keys work?","acceptedAnswer":{"@type":"Answer","text":"Every request needs an API key, passed as a query parameter, an x-api-key header, or an Authorization: Bearer header. Email sales@milecheckapp.com to request one."}},{"@type":"Question","name":"Is there an SLA?","acceptedAnswer":{"@type":"Answer","text":"There is no published SLA. Developer and Business plans carry none. Fleet and enterprise terms, including support, are agreed in the license and invoiced yearly."}},{"@type":"Question","name":"Where does the data come from?","acceptedAnswer":{"@type":"Answer","text":"Mile-marker positions come from state DOT reference-marker datasets."}}],"@id":"https://milecheckapp.com/api/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
   <style>
     .api-hero{max-width:960px;margin:0 auto;padding:40px 20px 8px;text-align:center;}
@@ -158,14 +158,14 @@
     </div>
   </header>
 <!-- /site-nav:header -->
-<nav class="mc-apistrip" aria-label="API reference" style="max-width:1040px;margin:14px auto 0;padding:0 20px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px"><strong style="color:#1c2420">API</strong> <span style="color:#c5cdc8">·</span> <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:600;text-decoration:none">What it includes</a> <span style="color:#c5cdc8">·</span> <a href="/api/data-quality/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Live feed status</a> <span style="color:#c5cdc8">·</span> <a href="/api/uptime-and-data/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Uptime and data</a> <span style="color:#c5cdc8">·</span> <a href="/data-sources/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Data sources</a></nav>
+<nav class="mc-apistrip" aria-label="API reference" style="max-width:1040px;margin:14px auto 0;padding:0 20px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px"><strong style="color:#1c2420">API</strong> <span style="color:#c5cdc8">·</span> <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:600;text-decoration:none">What it includes</a> <span style="color:#c5cdc8">·</span> <a href="/api/uptime-and-data/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Uptime and data</a> <span style="color:#c5cdc8">·</span> <a href="/data-sources/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Data sources</a></nav>
 
   <!-- HERO -->
   <div class="api-hero">
     <div class="eyebrow">MileCheck for business &rsaquo; For software teams</div>
     <h1>The MileCheck API</h1>
-    <p class="sub">For dispatch, fleet, EMS and routing software that needs to know which highway and mile marker a vehicle is on, and what is happening on the road ahead.</p>
-    <p class="value">It is the same data that runs the MileCheck app: mile markers for all 50 states and 10 Canadian provinces and territories, and live state DOT feeds from every state plus British Columbia, Alberta, Manitoba and Quebec.</p>
+    <p class="sub">For dispatch, fleet, EMS and routing software that needs to know which highway and mile marker a vehicle is on.</p>
+    <p class="value">It is the same mile marker data that runs the MileCheck app: all 50 states and 10 Canadian provinces and territories.</p>
     <div class="btns">
       <a class="primary" href="#get-key">Get a test key</a>
       <a class="ghost" href="#two-prices">How pricing works</a>
@@ -177,28 +177,28 @@
   <div class="api-section">
     <div class="value-grid">
       <div class="value-card">
-        <h3>One format for every state</h3>
-        <p>Each state DOT publishes its data its own way. The API returns all of it in one response shape.</p>
-      </div>
-      <div class="value-card">
         <h3>Mile-marker lookup</h3>
         <p>Send GPS coordinates; get the highway, nearest mile marker, and direction where the state's data has it.</p>
       </div>
       <div class="value-card">
-        <h3>Live state DOT feeds</h3>
-        <p>Closures, crashes, construction, chain controls and road weather, each naming the highway and location, with the mile marker where the state provides one.</p>
+        <h3>Direction and exits</h3>
+        <p>Add a heading to get NB, SB, EB or WB. In Washington and Arizona you also get the nearest exit ahead and behind.</p>
       </div>
       <div class="value-card">
-        <h3>We maintain the integrations</h3>
-        <p>53 upstream feeds in 19 formats, many behind their own registration and rate limits. When one changes, we fix it.</p>
+        <h3>US and Canada</h3>
+        <p>All 50 states and 10 Canadian provinces and territories. Canada answers in kilometres.</p>
+      </div>
+      <div class="value-card">
+        <h3>Or keep the whole file</h3>
+        <p>License the mile marker file in GeoJSON and CSV for a flat yearly fee, with no call limits.</p>
       </div>
     </div>
   </div>
 
   <!-- TWO PRICES -->
   <div class="api-section" id="two-prices">
-    <h2>Two products, two ways of paying</h2>
-    <p class="lead">Mile markers and live road conditions are sold differently, because they behave differently.</p>
+    <h2>Two ways to get mile markers</h2>
+    <p class="lead">Call the lookup API one point at a time, or license the whole mile marker file.</p>
     <div class="value-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
       <div class="value-card">
         <h3>Mile markers: a data license</h3>
@@ -206,13 +206,13 @@
         <p style="margin-top:8px"><a href="/milepost-dataset/" style="color:#00A86B;font-weight:700;">The mile marker dataset, prices and a free sample &rarr;</a></p>
       </div>
       <div class="value-card">
-        <h3>Live conditions: the API, priced by use</h3>
-        <p>Closures, crashes, construction, chain controls, wildfires, drawbridge status and border waits change by the minute, so your software asks for them when it needs them. Each request your software sends to our server is one API call. Plans are priced by how many calls a day you need: a 14-day test key at 100 calls a day, Business is quoted by the feeds you connect, up to 100,000, more by quote.</p>
+        <h3>The lookup API: priced by use</h3>
+        <p>Your software sends a GPS point and gets back the highway, the nearest mile marker and the direction. Each request your software sends to our server is one API call. Plans are priced by how many calls a day you need: a 14-day test key at 100 calls a day, Business by quote up to 100,000 a day, more by quote.</p>
         <p style="margin-top:8px"><a href="#pricing" style="color:#00A86B;font-weight:700;">API plans &darr;</a></p>
       </div>
     </div>
-    <p class="lead" style="margin-top:14px">The mile marker lookup (<code>/v1/locate</code>) is also in the API for teams that only need one point at a time. If you want mile markers on your own map, take the license. You can buy both. Not a developer? Start at <a href="/partners/">MileCheck for business</a>.</p>
-    <p class="lead" style="margin-top:10px">New to this? Read <a href="/one-api-for-every-states-511-road-alerts/">Is there one API for every state's 511 road alerts?</a> &middot; <a href="/iteris-cleardata-road511-alternative/">Is there an alternative to Iteris ClearData or Road511?</a> &middot; <a href="/mile-marker-api/">Is there an API that gives the highway mile marker for a GPS location?</a> &middot; <a href="/mile-marker-database/">Is there a database of every highway mile marker in the US?</a> &middot; <a href="/mile-marker-lookup-for-dispatch/">How do dispatchers find the mile marker for a caller's location?</a></p>
+    <p class="lead" style="margin-top:14px">Use the lookup (<code>/v1/locate</code>) if you need one point at a time. If you want mile markers on your own map, take the license. You can buy both. Not a developer? Start at <a href="/partners/">MileCheck for business</a>.</p>
+    <p class="lead" style="margin-top:10px">New to this? Read <a href="/mile-marker-api/">Is there an API that gives the highway mile marker for a GPS location?</a> &middot; <a href="/mile-marker-database/">Is there a database of every highway mile marker in the US?</a> &middot; <a href="/mile-marker-lookup-for-dispatch/">How do dispatchers find the mile marker for a caller's location?</a></p>
   </div>
 
   <!-- ENDPOINTS -->
@@ -236,9 +236,9 @@
       <pre class="codeblock">{
   "key": { "prefix": "mk_live_ab12…", "plan": "business", "expires_at": null },
   "today": { "date": "2026-10-30", "calls": 412, "limit": 100000, "remaining": 99588, "resets_at": "2026-10-31T00:00:00.000Z" },
-  "last_30_days": { "total": 9120, "by_endpoint": { "/v1/alerts": 8400, "/v1/locate": 720 } }
+  "last_30_days": { "total": 9120, "by_endpoint": { "/v1/locate": 9120 } }
 }</pre>
-      <p class="ep-params">Reference: <a href="/api/errors/" style="color:#0f7a4f;font-weight:700;">errors and limits</a>, <a href="/api/uptime-and-data/" style="color:#0f7a4f;font-weight:700;">uptime and data</a>, <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:700;">data and accuracy</a>, <a href="/api/data-quality/" style="color:#0f7a4f;font-weight:700;">data quality by state</a>, <a href="/api/versioning/" style="color:#0f7a4f;font-weight:700;">versioning</a> and the <a href="/api/changelog/" style="color:#0f7a4f;font-weight:700;">changelog</a>. <code>POST /v1/keys/rotate</code> issues a new key with the same plan and end date; the old key works for 24 more hours.</p>
+      <p class="ep-params">Reference: <a href="/api/errors/" style="color:#0f7a4f;font-weight:700;">errors and limits</a>, <a href="/api/uptime-and-data/" style="color:#0f7a4f;font-weight:700;">uptime and data</a>, <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:700;">data and accuracy</a>, <a href="/api/versioning/" style="color:#0f7a4f;font-weight:700;">versioning</a> and the <a href="/api/changelog/" style="color:#0f7a4f;font-weight:700;">changelog</a>. <code>POST /v1/keys/rotate</code> issues a new key with the same plan and end date; the old key works for 24 more hours.</p>
       </div>
       </div>
     </div>
@@ -275,199 +275,19 @@
   "nearby": [ { "route": "SR 99", "milepost": 34, "unit": "mi", "distance_mi": 0.406 } ],
   "query": { "lat": 47.6062, "lon": -122.33 }
 }</pre>
-      <p class="ep-params">Where two routes share one road, <code>also_signed_as</code> lists the others ("I-90 EB / I-39 / I-94 MP 122"). Canada and Arizona's I-19 answer in kilometres (<code>"unit": "km"</code>). <code>nearest_exit</code> is in Washington and Arizona today. <code>road_name</code> adds the street name where the road has one ("US-60 WB MP 155 / Grand Ave").</p></pre>
+      <p class="ep-params">Where two routes share one road, <code>also_signed_as</code> lists the others ("I-90 EB / I-39 / I-94 MP 122"). Canada and Arizona's I-19 answer in kilometres (<code>"unit": "km"</code>). <code>nearest_exit</code> is in Washington and Arizona today. <code>road_name</code> adds the street name where the road has one ("US-60 WB MP 155 / Grand Ave").</p>
       </div>
       <figure class="ep-visual"><a href="/images/mockups/01-fleet-dispatch-mile-marker.webp" target="_blank" rel="noopener"><img src="/images/mockups/01-fleet-dispatch-mile-marker.webp" width="1200" height="771" loading="lazy" alt="Fleet dispatch screen: a map of I-90 in Montana with a truck at mile 47.3 eastbound and the lookup response beside it"></a><figcaption><span class="badge">API</span> <strong>Mile marker lookup.</strong> A fleet dispatch tool uses the lookup and the truck's GPS to read out its highway and mile. The same markers are also licensed as a file with no call limits.</figcaption></figure>
     </div>
     </div>
 
-    <div class="ep-card">
-      <div class="ep-head"><span class="ep-method">GET</span><span class="ep-path">/v1/alerts</span></div>
-      <p class="ep-desc">Live, normalized DOT road conditions and incidents for a state — closures, crashes, construction, road-weather.</p>
-      <div class="ep-row">
-      <div class="ep-code">
-      <p class="ep-params"><code>state</code> (2-letter code) <em>or</em> <code>lat</code> + <code>lon</code> required · <code>bbox=minLon,minLat,maxLon,maxLat</code> optional · <code>limit=N</code> optional</p>
-
-      <p class="ep-label">Request</p>
-      <pre class="codeblock">curl "https://api.milecheckapp.com/v1/alerts?apikey=YOUR_KEY&amp;state=WA"</pre>
-
-      <p class="ep-label">Response <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#8A939B;">(abridged — arrays truncated)</span></p>
-      <pre class="codeblock">{
-  "state": "WA",
-  "generated_at": "2026-08-31T18:42:00Z",
-  "counts": { "conditions": 16, "incidents": 184 },
-  "conditions": [ <span class="cmt">/* road-weather-reports */</span> ],
-  "incidents": [ <span class="cmt">/* incident-reports: closures, crashes, construction, etc. */</span> ],
-  "source_status": { "conditions": "live", "incidents": "live" }
-}</pre>
-      </div>
-      <figure class="ep-visual phone"><img src="/images/cs-2026-10-alerts.webp" width="660" height="1434" loading="lazy" alt="MileCheck app alerts list for Washington with two southbound crashes on I-5, each with route and mile marker"><figcaption><strong>Real output.</strong> Crashes grouped by road and direction, each with its mile marker, from the Washington DOT feed. The API returns the same alerts.</figcaption></figure>
-    </div>
-    </div>
-
-    <div class="ep-card">
-      <div class="ep-head"><span class="ep-method">GET</span><span class="ep-path">/v1/fires</span></div>
-      <p class="ep-desc">Active wildfires across the U.S. (NIFC/WFIGS) and British Columbia — name, size, containment, cause, and location.</p>
-      <p class="ep-params"><code>state</code> optional · <code>bbox=minLon,minLat,maxLon,maxLat</code> optional · <code>limit=N</code> optional · <code>exclude_rx=1</code> optional (hide prescribed burns)</p>
-
-      <p class="ep-label">Request</p>
-      <pre class="codeblock">curl "https://api.milecheckapp.com/v1/fires?apikey=YOUR_KEY&amp;state=OR"</pre>
-
-      <p class="ep-label">Response <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#8A939B;">(abridged — array truncated)</span></p>
-      <pre class="codeblock">{
-  "generated_at": "2026-08-31T18:42:00Z",
-  "source": "NIFC/WFIGS + BCWS",
-  "count": 37,
-  "fires": [
-    {
-      "id": "2026-ORXYZ-000123",
-      "name": "Cedar Creek Fire",
-      "acres": 4210,
-      "containedPct": 35,
-      "state": "US-OR",
-      "county": "Lane",
-      "cause": "Lightning",
-      "lat": 43.87, "lon": -122.12,
-      "isNew": false, "isRx": false
-    }
-  ]
-}</pre>
-    </div>
-
-    <div class="ep-card">
-      <div class="ep-head"><span class="ep-method">GET</span><span class="ep-path">/v1/borders</span></div>
-      <p class="ep-desc">Live wait times at U.S. land border crossings. Into the U.S. from U.S. Customs and Border Protection (standard, FAST, NEXUS/SENTRI and Ready lanes), and into Canada from the Canada Border Services Agency for the busiest crossings. Each crossing has its port ID, name, state, coordinates, hours and last update time.</p>
-      <p class="ep-params"><code>state</code> optional · <code>country=canada|mexico</code> optional · <code>lat</code> + <code>lon</code> + <code>radius=miles</code> optional (default 50, nearest first) · <code>limit=N</code> optional</p>
-
-      <p class="ep-label">Request</p>
-      <pre class="codeblock">curl "https://api.milecheckapp.com/v1/borders?apikey=YOUR_KEY&amp;state=WA"</pre>
-
-      <p class="ep-label">Response <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#8A939B;">(abridged — one crossing shown, lanes without a report are null)</span></p>
-      <pre class="codeblock">{
-  "generated_at": "2026-10-30T02:45:10Z",
-  "count": 5,
-  "feed_time": "2026-10-30T02:38:19Z",
-  "crossings": [
-    {
-      "port_id": "300402",
-      "port_name": "Blaine",
-      "crossing_name": "Peace Arch",
-      "country": "canada",
-      "state": "WA",
-      "lat": 49.002083, "lon": -122.755889,
-      "status": "Open",
-      "hours": "24 hrs/day",
-      "directions": [
-        {
-          "direction": "into_us", "source": "CBP",
-          "commercial": { "standard": null, "fast": null },
-          "passenger": {
-            "standard": { "delay_minutes": 0, "lanes_open": 2, "status": "no delay" },
-            "nexus_sentri": { "delay_minutes": 0, "lanes_open": 1, "status": "no delay" },
-            "ready": null
-          },
-          "last_updated": "2026-10-30T02:38:18Z", "stale": false
-        },
-        {
-          "direction": "into_canada", "source": "CBSA",
-          "commercial": { "standard": { "delay_minutes": 0 } },
-          "passenger": { "standard": { "delay_minutes": 10 } },
-          "last_updated": "2026-10-30T02:15:00Z"
-        }
-      ]
-    }
-  ],
-  "source_status": "live"
-}</pre>
-    </div>
-
-    <div class="ep-card">
-      <div class="ep-head"><span class="ep-method">GET</span><span class="ep-path">/v1/bridges</span></div>
-      <p class="ep-desc">Every USCG-regulated drawbridge in a state, with its federal opening rule (33 CFR 117) and live up or down status where an agency publishes one. Seattle, Florida and Louisiana today. A bridge nobody reports comes back with <code>live: null</code>, never as closed.</p>
-      <p class="ep-params"><code>state</code> optional (2-letter) · <code>limit=N</code> optional</p>
-
-      <p class="ep-label">Request</p>
-      <pre class="codeblock">curl "https://api.milecheckapp.com/v1/bridges?apikey=YOUR_KEY&amp;state=WA"</pre>
-
-      <p class="ep-label">Response <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#8A939B;">(abridged — one bridge shown)</span></p>
-      <pre class="codeblock">{
-  "generated_at": "2026-09-16T00:31:50Z",
-  "state": "WA",
-  "counts": { "total": 19, "with_live_feed": 5, "live_up": 0 },
-  "source_status": { "WA-SDOT": "ok" },
-  "sign_status": "ok",
-  "bridges": [
-    {
-      "id": "117.1051-d-2",
-      "name": "Fremont Bridge",
-      "waterway": "Lake Washington Ship Canal",
-      "citation": "33 CFR 117.1051(d)",
-      "rule": "The draws of the Ballard Bridge, mile 1.1, Fremont Bridge, mile 2.6 …",
-      "lat": 47.647772, "lon": -122.349759,
-      "live_feed": true,
-      "live": {
-        "state": "down", "source": "WA-SDOT", "fresh": true,
-        "observed_at": "2026-09-16T00:31:50Z",
-        "last_raised_at": "2026-09-15T22:22:19Z",
-        "last_lowered_at": "2026-09-15T22:26:14Z",
-        "last_up_seconds": 235
-      }
-    },
-    {
-      "id": "117.1051-d-1",
-      "name": "Ballard Bridge",
-      "live": { "state": "down", "source": "WA-SDOT", "fresh": true, "observed_at": "2026-09-16T00:31:50Z" },
-      "signs": [
-        { "from": "15th Ave NW & NW 61st St", "to": "Downtown", "seconds": 1044,
-          "observed_at": "2026-09-21T21:35:00Z", "source": "WA-SDOT-signs" }
-      ]
-    }
-  ]
-}</pre>
-      <p class="ep-desc"><code>signs</code> is the minutes posted on SDOT's overhead travel-time signs, for routes whose geometry crosses that bridge (Ballard, University and Montlake today). A dark sign sends nothing. <code>sign_status</code> reports that source separately from the bridge feed.</p>
-    </div>
-
-    <div class="ep-card">
-      <div class="ep-head"><span class="ep-method">GET</span><span class="ep-path">/v1/bridges/history</span></div>
-      <p class="ep-desc">The lift log. MileCheck stamps every raise and lower it sees, so each bridge carries lifts this week and this month, the typical and longest lift, which hours it opens most, and the recent lifts with durations. Seattle today.</p>
-      <div class="ep-row">
-      <div class="ep-code">
-      <p class="ep-params"><code>state=WA</code></p>
-
-      <p class="ep-label">Request</p>
-      <pre class="codeblock">curl "https://api.milecheckapp.com/v1/bridges/history?apikey=YOUR_KEY&amp;state=WA"</pre>
-
-      <p class="ep-label">Response <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#8A939B;">(abridged)</span></p>
-      <pre class="codeblock">{
-  "state": "WA",
-  "since": "2026-08-19T18:38:51Z",
-  "timezone": "America/Los_Angeles",
-  "bridges": [
-    {
-      "id": "117.1051-d-2",
-      "lifts_7d": 31,
-      "lifts_30d": 335,
-      "median_duration_sec": 241,
-      "longest_duration_sec": 601,
-      "lifts_by_hour_30d": [0, 0, 0, …],
-      "recent": [
-        { "raised_at": "2026-09-15T22:22:19Z", "lowered_at": "2026-09-15T22:26:14Z", "duration_sec": 235 }
-      ],
-      "currently_up_since": null
-    }
-  ]
-}</pre>
-    </div>
-      </div>
-      <figure class="ep-visual"><a href="/images/mockups/02-bridge-lift-planner.webp" target="_blank" rel="noopener"><img src="/images/mockups/02-bridge-lift-planner.webp" width="1200" height="677" loading="lazy" alt="Route planner for the Ballard Bridge in Seattle: 259 lifts in 30 days, a typical lift of 4 minutes, a chart of lifts by hour and the five Seattle drawbridges"></a><figcaption><span class="badge">API</span> <strong>Seattle bridge lift history.</strong> A route planner shows how often and how long the Ballard Bridge lifts, and which daytime hours had the fewest lifts in the last 30 days.</figcaption></figure>
-    </div>
     </div>
 
 <!-- TRY IT -->
   <div class="api-section">
     <h2>Usage and keys</h2>
     <div class="mocks" style="grid-template-columns:minmax(0,1fr);max-width:620px"><figure class="mock"><a href="/images/mockups/08-api-console.webp" target="_blank" rel="noopener"><img src="/images/mockups/08-api-console.webp" width="1200" height="651" loading="lazy" alt="API console showing a key, 41,206 of 100,000 calls used today, calls by day and by endpoint, and the latest requests"></a><figcaption><span class="badge">API</span> <strong>Example usage dashboard.</strong> A key, today's calls against the daily limit, calls by day and endpoint, and the latest requests.</figcaption></figure></div>
-    <p class="lead" style="margin-top:12px">See all eight example screens on <a href="/api/plan/#screens">what road data you can buy</a>.</p>
+    <p class="lead" style="margin-top:12px">See all three example screens on <a href="/api/plan/#screens">what mile marker data you can buy</a>.</p>
   </div>
 
   <div class="api-section" id="get-key">
@@ -558,7 +378,7 @@
           <p class="price-desc">14-day test key, 100 calls a day.</p>
           <ul class="price-feat">
             <li>100 calls / day for 14 days</li>
-            <li>Live state DOT feeds and the nearest-mile-marker lookup</li>
+            <li>The nearest-mile-marker lookup</li>
             <li>Attribution required</li>
             <li>No support or SLA</li>
           </ul>
@@ -569,8 +389,8 @@
           <div class="price-amt">By quote</div>
           <p class="price-desc">For a product that depends on the data every day.</p>
           <ul class="price-feat">
-            <li>100,000 calls / day</li>
-            <li>Every endpoint</li>
+            <li>Up to 100,000 calls / day</li>
+            <li>The mile marker lookup and usage tools</li>
             <li>Email support</li>
             <li>Invoiced monthly</li>
           </ul>
@@ -599,7 +419,7 @@
         <li>Updates when a state's markers change</li>
         <li>Yearly license to display it in your product. No resale. Flat fee, no call limits.</li>
       </ul>
-      <div class="mocks" style="grid-template-columns:minmax(0,1fr);max-width:620px;margin:14px 0 6px"><figure class="mock"><a href="/images/mockups/07-data-license-delivery.webp" target="_blank" rel="noopener"><img src="/images/mockups/07-data-license-delivery.webp" width="1200" height="686" loading="lazy" alt="Customer data portal listing mile marker files by state in GeoJSON and CSV, monthly archive files and license terms with no call limits"></a><figcaption><span class="badge dl">Data license</span> <strong>Milepost dataset and Historical archive.</strong> Files by state in GeoJSON and CSV, monthly archive files, and terms with no call limits.</figcaption></figure></div>
+      <div class="mocks" style="grid-template-columns:minmax(0,1fr);max-width:620px;margin:14px 0 6px"><figure class="mock"><a href="/images/mockups/07-data-license-delivery.webp" target="_blank" rel="noopener"><img src="/images/mockups/07-data-license-delivery.webp" width="1200" height="686" loading="lazy" alt="Customer data portal listing mile marker files by state in GeoJSON and CSV and license terms with no call limits"></a><figcaption><span class="badge dl">Data license</span> <strong>Milepost dataset.</strong> Files by state in GeoJSON and CSV, and terms with no call limits.</figcaption></figure></div>
       <a class="price-cta" href="/milepost-dataset/">What is in it, prices and a free sample</a>
     </div>
   </div>
@@ -610,11 +430,11 @@
     <div class="faq">
       <details>
         <summary>What's covered by the MileCheck API?</summary>
-        <p>Mile markers for all 50 US states and 10 Canadian provinces and territories. Live state DOT feeds (closures, crashes, construction, chain controls, road weather) for all 50 states plus British Columbia, Alberta, Manitoba and Quebec, normalized from 54 separate feeds into one schema. Wildfires, drawbridge status and border wait times are on the Business plan.</p>
+        <p>Mile markers for all 50 US states and 10 Canadian provinces and territories. Send a GPS point to <code style="background:#F6F8F7;border:1px solid #E5E5E5;border-radius:5px;padding:1px 6px;font:600 12.5px 'JetBrains Mono',monospace;">/v1/locate</code> and get the highway, the nearest mile marker and the direction. Canada answers in kilometres.</p>
       </details>
       <details>
-        <summary>What's the difference between /v1/locate and /v1/alerts?</summary>
-        <p><code style="background:#F6F8F7;border:1px solid #E5E5E5;border-radius:5px;padding:1px 6px;font:600 12.5px 'JetBrains Mono',monospace;">/v1/locate</code> turns GPS coordinates into the nearest highway mile marker (route, milepost, direction). <code style="background:#F6F8F7;border:1px solid #E5E5E5;border-radius:5px;padding:1px 6px;font:600 12.5px 'JetBrains Mono',monospace;">/v1/alerts</code> returns live, normalized road conditions and incidents — closures, crashes, construction — for a state or a location.</p>
+        <summary>Should I use the API or the mile marker dataset?</summary>
+        <p>The API (<code style="background:#F6F8F7;border:1px solid #E5E5E5;border-radius:5px;padding:1px 6px;font:600 12.5px 'JetBrains Mono',monospace;">/v1/locate</code>) answers one GPS point at a time and is priced by calls a day. The dataset license is the whole mile marker file in GeoJSON and CSV, for a flat yearly fee from $600, with a monthly snapshot and no call limits. You can buy both.</p>
       </details>
       <details>
         <summary>How do API keys work?</summary>
@@ -626,7 +446,7 @@
       </details>
       <details>
         <summary>Where does the data come from?</summary>
-        <p>Mile-marker positions come from state DOT reference-marker datasets. Road alerts come directly from each state and provincial DOT's live traffic feed, normalized by MileCheck into one schema.</p>
+        <p>Mile-marker positions come from state DOT reference-marker datasets.</p>
       </details>
     </div>
   </div>
