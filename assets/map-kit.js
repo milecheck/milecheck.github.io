@@ -115,7 +115,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   //              than 15 minutes old (the radar feed stalls now and then).
   //   refresh E: every 5 minutes while the map is open, load the newest scans in the
   //              background and swap them in once they are ready, so the map never blanks.
-  var EXTRAS = { clock: true, dots: true, pause: true, stale: true, refresh: false };
+  var EXTRAS = { clock: true, dots: true, pause: true, stale: true, refresh: true };
   var SCAN_URL = IEM_HOST + '/data/gis/images/4326/USCOMP/n0q_0.json';
   var STALE_MS = 15 * 60000, REFRESH_MS = 5 * 60000, STEP_MS = 10 * 60000;
   // Time of the newest radar scan, or null when it can't be read (then the tag falls back
