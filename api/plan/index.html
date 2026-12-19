@@ -11,17 +11,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What road data can I buy from MileCheck?</title>
-  <meta name="description" content="What MileCheck sells to companies: mile marker files, a live road alerts API and records of past alerts. API plans start at $0. Data licenses are a yearly fee.">
+  <meta name="description" content="MileCheck sells mile marker data: a GPS-to-mile-marker lookup API and a license to the whole mile marker file. The API starts with a free test key. The dataset is a yearly fee from $600.">
   <link rel="canonical" href="https://milecheckapp.com/api/plan/">
   <meta property="og:title" content="What road data can I buy from MileCheck?">
-  <meta property="og:description" content="What MileCheck sells to companies: mile marker files, a live road alerts API and records of past alerts. API plans start at $0. Data licenses are a yearly fee.">
+  <meta property="og:description" content="MileCheck sells mile marker data: a GPS-to-mile-marker lookup API and a license to the whole mile marker file. The API starts with a free test key. The dataset is a yearly fee from $600.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/api/plan/">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What road data can I buy from MileCheck?">
-  <meta name="twitter:description" content="What MileCheck sells to companies: mile marker files, a live road alerts API and records of past alerts. API plans start at $0. Data licenses are a yearly fee.">
+  <meta name="twitter:description" content="MileCheck sells mile marker data: a GPS-to-mile-marker lookup API and a license to the whole mile marker file. The API starts with a free test key. The dataset is a yearly fee from $600.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,20 +177,17 @@
   <div class="eyebrow"><a href="/partners/" style="color:inherit;text-decoration:none;">MileCheck for business</a> &rsaquo; Data licenses and API plans</div>
   <h1>What road data can I buy from MileCheck?</h1>
   <div class="three-lines">
-    <p><strong>What we sell.</strong> Live road alerts and GPS-to-mile-marker lookups for your software. Also files of mile markers and past road alerts.</p>
-    <p><strong>Who buys it.</strong> Fleet, dispatch, navigation, freight, insurance, media and government teams.</p>
-    <p><strong>What it costs.</strong> The API has a Developer tier for testing (100 calls a day for 14 days) and a Business plan quoted by the feeds you connect. The mile marker dataset is a flat yearly license from $600 a year. The Historical archive is quoted.</p>
+    <p><strong>What we sell.</strong> Mile marker data. A GPS-to-mile-marker lookup for your software, and a license to the whole mile marker file. We do not sell road alert feeds.</p>
+    <p><strong>Who buys it.</strong> Fleet, dispatch, emergency services, navigation and towing teams.</p>
+    <p><strong>What it costs.</strong> The API has a Developer tier for testing (100 calls a day for 14 days) and a Business plan by quote. The mile marker dataset is a flat yearly license from $600 a year.</p>
   </div>
   <div class="defs">
-    <p><strong>API.</strong> Your software asks MileCheck for data when it needs it. Each request counts toward your daily limit. Plans have a fixed monthly price based on how many calls you need a day.</p>
-    <p><strong>Data license.</strong> We deliver a file for your own systems. You pay a flat yearly fee, with no call limits.</p>
+    <p><strong>API.</strong> Your software asks MileCheck for a mile marker when it needs one. Each request counts toward your daily limit. Plans have a fixed monthly price based on how many calls you need a day.</p>
+    <p><strong>Data license.</strong> We deliver the mile marker file for your own systems. You pay a flat yearly fee, with no call limits.</p>
   </div>
   <div class="btns"><a class="primary" href="mailto:sales@milecheckapp.com?subject=Road%20data">Email sales</a><a class="ghost" href="/api/">See the API and test it</a><a class="ghost" href="/api/intake/">Tell us what you need</a></div>
   <div class="proof">
-    <div><b>50 states + 3 provinces</b>Live alerts, with British Columbia, Alberta and Manitoba</div>
     <div><b>50 states + 10 provinces and territories</b>Mile markers, in kilometres in Canada</div>
-    <div><b>19 formats, one schema</b>Each state publishes its own way</div>
-    <div><b>Daily</b>Every state feed is checked</div>
     <div><b>Geotab Marketplace</b>Our fleet add-in runs in MyGeotab</div>
     <div><b>AWS Partner Network</b>Member</div>
   </div>
@@ -198,36 +195,30 @@
 
 <section class="api-section">
   <h2>What can I buy?</h2>
-  <p class="lead">Mile markers come both ways. Live road alerts are an API. Past alerts are a data license. Seattle bridge lift history comes both ways.</p>
+  <p class="lead">Mile markers come two ways: a lookup API and a data license.</p>
   <div class="tbl"><table>
     <thead><tr><th>Product</th><th>What you get</th><th>How you buy it</th></tr></thead>
     <tbody>
       <tr><td><strong>Mile marker lookup</strong></td><td>Send a GPS point, get the nearest highway and mile marker. Direction is included when we have it.</td><td><span class="badge">API</span><br>14-day test key or Business by quote</td></tr>
       <tr><td><strong>Milepost dataset</strong></td><td>Route, mile, latitude and longitude for all 50 states, plus kilometre markers for ten Canadian provinces and territories, as GeoJSON and CSV. Updated when a state changes its markers.</td><td><span class="badge dl">Data license</span><br>Flat yearly price from $600. Fleets from $2,500, apps from $750. <a href="/milepost-dataset/#pricing">See the prices</a></td></tr>
-      <tr><td><strong>Live conditions API</strong></td><td>Road reports from all 50 states, British Columbia, Alberta and Manitoba in one format. Reports include closures, crashes, construction, chain controls and weather. Ten state feeds do not report crashes. Business adds wildfires, drawbridge status and border wait times.</td><td><span class="badge">API only</span><br>14-day test key, 100 calls a day. Business by quote for every endpoint.</td></tr>
-      <tr><td><strong>Seattle bridge lift history</strong></td><td>Each raise and lower of Seattle's five drawbridges, with how long each lasted.</td><td><span class="badge">API</span> Business by quote<br><span class="badge dl">Data license</span> included in the Historical archive, quoted yearly</td></tr>
-      <tr><td><strong>Historical archive</strong></td><td>Records of when road alerts appeared in our checks, by state, plus Seattle bridge lifts. Crashes and closures are logged for all 50 states and for British Columbia, Alberta and Manitoba, from September 25, 2026. Date ranges vary by source, so ask for yours.</td><td><span class="badge dl">Data license</span><br>Yearly quote</td></tr>
     </tbody></table></div>
 </section>
 
 <section class="api-section">
   <h2>What the data looks like</h2>
-  <p class="lead">The same data runs MileCheck's own app, so these screens are real output.</p>
+  <p class="lead">The same mile marker data runs MileCheck's own app, so this screen is real output.</p>
   <div class="shots">
     <figure><img src="/images/cs-2026-10-mile.webp" width="660" height="1434" loading="lazy" alt="MileCheck app showing I-90 East at mile 50.4, with the distance to the markers on each side"><figcaption><strong>Mile marker lookup.</strong> I-90 East, mile 50.4, 0.42 miles past marker 50. This is the answer the lookup returns, shown in our app.</figcaption></figure>
-    <figure><img src="/images/cs-2026-10-alerts.webp" width="660" height="1434" loading="lazy" alt="MileCheck app alerts list for Washington with two southbound crashes on I-5, each with route and mile marker"><figcaption><strong>Live alerts.</strong> Crashes grouped by route and direction, each with its mile marker, from the Washington DOT feed. The API returns the same alerts.</figcaption></figure>
   </div>
 </section>
 
 <section class="api-section" id="screens">
   <h2>How buyers use it</h2>
-  <p class="lead">Eight sample screens showing how road data could be used. Tap a screen to enlarge it. API screens use live access with daily call limits. Data license screens use files for a flat yearly fee. One screen is a concept we do not offer. See also the <a href="/partners/">partners page</a>, the <a href="/api/">API page</a> and the <a href="/geotab/milecheck-addin.html">Geotab add-in</a>.</p>
-  <h3 class="mocks-h">API <span class="badge">Live access. 14-day test key, 100 calls a day. Business is quoted by the feeds you connect, up to 100,000.</span></h3>
-  <div class="mocks"><figure class="mock"><a href="/images/mockups/01-fleet-dispatch-mile-marker.webp" target="_blank" rel="noopener"><img src="/images/mockups/01-fleet-dispatch-mile-marker.webp" width="1200" height="771" loading="lazy" alt="Fleet dispatch screen: a map of I-90 in Montana with a truck at mile 47.3 eastbound and the lookup response beside it"></a><figcaption><span class="badge">API</span> <strong>Mile marker lookup.</strong> A fleet dispatch tool uses the lookup and the truck's GPS to read out its highway and mile. The same markers are also licensed as a file with no call limits.</figcaption></figure><figure class="mock"><a href="/images/mockups/02-bridge-lift-planner.webp" target="_blank" rel="noopener"><img src="/images/mockups/02-bridge-lift-planner.webp" width="1200" height="677" loading="lazy" alt="Route planner for the Ballard Bridge in Seattle: 259 lifts in 30 days, a typical lift of 4 minutes, a chart of lifts by hour and the five Seattle drawbridges"></a><figcaption><span class="badge">API</span> <strong>Seattle bridge lift history.</strong> A route planner shows how often and how long the Ballard Bridge lifts, and which daytime hours had the fewest lifts in the last 30 days.</figcaption></figure><figure class="mock"><a href="/images/mockups/05-work-zone-routing-app.webp" target="_blank" rel="noopener"><img src="/images/mockups/05-work-zone-routing-app.webp" width="1200" height="737" loading="lazy" alt="Routing app map of New Jersey with five numbered reported work zones and a list of each one"></a><figcaption><span class="badge">API</span> <strong>Work zones.</strong> A routing app shows reported work zones across part of New Jersey. Data from NJIT and TRANSCOM.</figcaption></figure><figure class="mock"><a href="/images/mockups/08-api-console.webp" target="_blank" rel="noopener"><img src="/images/mockups/08-api-console.webp" width="1200" height="651" loading="lazy" alt="API console showing a key, 41,206 of 100,000 calls used today, calls by day and by endpoint, and the latest requests"></a><figcaption><span class="badge">API</span> <strong>Example usage dashboard.</strong> A key, today's calls against the daily limit, calls by day and endpoint, and the latest requests.</figcaption></figure></div>
+  <p class="lead">Three sample screens showing how mile marker data could be used. Tap a screen to enlarge it. API screens use calls with daily limits. Data license screens use files for a flat yearly fee. See also the <a href="/partners/">partners page</a>, the <a href="/api/">API page</a> and the <a href="/geotab/milecheck-addin.html">Geotab add-in</a>.</p>
+  <h3 class="mocks-h">API <span class="badge">14-day test key, 100 calls a day. Business by quote, up to 100,000 a day.</span></h3>
+  <div class="mocks"><figure class="mock"><a href="/images/mockups/01-fleet-dispatch-mile-marker.webp" target="_blank" rel="noopener"><img src="/images/mockups/01-fleet-dispatch-mile-marker.webp" width="1200" height="771" loading="lazy" alt="Fleet dispatch screen: a map of I-90 in Montana with a truck at mile 47.3 eastbound and the lookup response beside it"></a><figcaption><span class="badge">API</span> <strong>Mile marker lookup.</strong> A fleet dispatch tool uses the lookup and the truck's GPS to read out its highway and mile. The same markers are also licensed as a file with no call limits.</figcaption></figure><figure class="mock"><a href="/images/mockups/08-api-console.webp" target="_blank" rel="noopener"><img src="/images/mockups/08-api-console.webp" width="1200" height="651" loading="lazy" alt="API console showing a key, 41,206 of 100,000 calls used today, calls by day and by endpoint, and the latest requests"></a><figcaption><span class="badge">API</span> <strong>Example usage dashboard.</strong> A key, today's calls against the daily limit, calls by day and endpoint, and the latest requests.</figcaption></figure></div>
   <h3 class="mocks-h">Data license <span class="badge dl">Files for a flat yearly fee. No call limits.</span></h3>
-  <div class="mocks"><figure class="mock"><a href="/images/mockups/03-insurer-claim-view.webp" target="_blank" rel="noopener"><img src="/images/mockups/03-insurer-claim-view.webp" width="1200" height="617" loading="lazy" alt="Claims workbench: a crash on I-90 westbound near Snoqualmie Pass on a timeline from first seen to no longer on the feed"></a><figcaption><span class="badge dl">Data license</span> <strong>Historical archive.</strong> A claims workbench shows what was on the state feed near a loss, and when we first and last saw each alert.</figcaption></figure><figure class="mock"><a href="/images/mockups/06-news-desk-incident-archive.webp" target="_blank" rel="noopener"><img src="/images/mockups/06-news-desk-incident-archive.webp" width="1200" height="566" loading="lazy" alt="Newsroom archive desk listing Colorado I-70 incident records with first seen, last seen and minutes on the feed. Camera images are not part of the license"></a><figcaption><span class="badge dl">Data license</span> <strong>Historical archive.</strong> A newsroom desk searches archived incident records. Camera images are not part of the license.</figcaption></figure><figure class="mock"><a href="/images/mockups/07-data-license-delivery.webp" target="_blank" rel="noopener"><img src="/images/mockups/07-data-license-delivery.webp" width="1200" height="686" loading="lazy" alt="Customer data portal listing mile marker files by state in GeoJSON and CSV, monthly archive files and license terms with no call limits"></a><figcaption><span class="badge dl">Data license</span> <strong>Milepost dataset and Historical archive.</strong> Files by state in GeoJSON and CSV, monthly archive files, and terms with no call limits.</figcaption></figure></div>
-  <h3 class="mocks-h">Concept <span class="badge" style="background:#eceff0;color:#4a545b">Not offered</span></h3>
-  <div class="mocks"><figure class="mock"><a href="/images/mockups/04-plow-dashboard.webp" target="_blank" rel="noopener"><img src="/images/mockups/04-plow-dashboard.webp" width="1200" height="771" loading="lazy" alt="Concept screen: a map showing 90 last-reported Iowa snowplow positions and a table of the latest reports. Not offered"></a><figcaption><span class="badge" style="background:#eceff0;color:#4a545b">Concept</span> <strong>Snowplow positions.</strong> Concept only. This shows how a buyer could display last-reported plow positions. We do not offer plow positions.</figcaption></figure></div>
+  <div class="mocks"><figure class="mock"><a href="/images/mockups/07-data-license-delivery.webp" target="_blank" rel="noopener"><img src="/images/mockups/07-data-license-delivery.webp" width="1200" height="686" loading="lazy" alt="Customer data portal listing mile marker files by state in GeoJSON and CSV and license terms with no call limits"></a><figcaption><span class="badge dl">Data license</span> <strong>Milepost dataset.</strong> Files by state in GeoJSON and CSV, and terms with no call limits.</figcaption></figure></div>
 </section>
 
 <section class="api-section">
@@ -236,17 +227,17 @@
   <p class="lead">Each plan has a daily call limit.</p>
   <div class="pricing-scroll"><div class="pricing-grid">
     <div class="price-card"><div class="price-tier">Developer</div><div class="price-amt">For testing</div><div class="price-desc">A 14-day test key, 100 calls a day.</div>
-      <ul class="price-feat"><li>100 calls a day for 14 days</li><li>Live alerts and the mile marker lookup</li><li>You credit MileCheck in your product</li><li>No support or SLA</li></ul>
+      <ul class="price-feat"><li>100 calls a day for 14 days</li><li>The mile marker lookup</li><li>You credit MileCheck in your product</li><li>No support or SLA</li></ul>
       <a class="price-cta" href="mailto:sales@milecheckapp.com?subject=Developer%20key">Email for a key</a></div>
-    <div class="price-card featured"><div class="price-tier">Business</div><div class="price-amt">By quote</div><div class="price-desc">For a product that uses live data every day.</div>
-      <ul class="price-feat"><li>100,000 calls a day</li><li>Every endpoint, including wildfires, drawbridges, border wait times and Seattle bridge lift history</li><li>Email support</li><li>Invoiced monthly</li></ul>
+    <div class="price-card featured"><div class="price-tier">Business</div><div class="price-amt">By quote</div><div class="price-desc">For a product that looks up mile markers every day.</div>
+      <ul class="price-feat"><li>Up to 100,000 calls a day</li><li>The mile marker lookup and usage tools</li><li>Email support</li><li>Invoiced monthly</li></ul>
       <a class="price-cta" href="mailto:sales@milecheckapp.com?subject=Business%20plan">Email to start</a></div>
     <div class="price-card"><div class="price-tier">Fleet and enterprise</div><div class="price-amt">By quote</div><div class="price-desc">For more than 100,000 calls a day.</div>
       <ul class="price-feat"><li>Higher daily limit</li><li>Service-level agreement and priority support</li><li>A named contact</li><li>Invoiced yearly</li></ul>
       <a class="price-cta" href="mailto:sales@milecheckapp.com?subject=Fleet%20and%20enterprise%20plan">Email for a quote</a></div>
   </div></div>
   <h3 style="margin:26px 0 8px">Data licenses <span class="badge dl">Data license</span></h3>
-  <p class="lead">The Milepost dataset and the Historical archive are each a flat yearly fee. There are no call limits. Ask for a sample file before you decide.</p>
+  <p class="lead">The Milepost dataset is a flat yearly fee. There are no call limits. Ask for a sample file before you decide.</p>
   <div class="tbl"><table>
     <thead><tr><th>Milepost dataset</th><th>Per year</th><th>With Supported</th></tr></thead>
     <tbody>
@@ -255,7 +246,7 @@
       <tr><td><strong>Apps.</strong> Up to 10,000, 50,000, 250,000 or 1,000,000 monthly active users.</td><td>$750 / $1,750 / $4,000 / $8,000</td><td>$938 / $2,188 / $5,000 / $10,000</td></tr>
     </tbody>
   </table></div>
-  <p>Supported adds 25% of the tier price, with no minimum and a $4,000 cap. Under $4,000 it is email help only. From $4,000 it adds a named contact and integration hours. Larger fleets and apps are quoted. The <a href="/milepost-dataset/#pricing">dataset page</a> has every tier. The Historical archive is quoted from how you use the data and how often you want updates.</p>
+  <p>Supported adds 25% of the tier price, with no minimum and a $4,000 cap. Under $4,000 it is email help only. From $4,000 it adds a named contact and integration hours. Larger fleets and apps are quoted. The <a href="/milepost-dataset/#pricing">dataset page</a> has every tier.</p>
   <div class="btns" style="justify-content:flex-start"><a class="primary" style="background:#0f7a4f;color:#fff;padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:700" href="mailto:sales@milecheckapp.com?subject=Data%20license%20sample">Email for a sample and a price</a></div>
 </section>
 
@@ -263,18 +254,16 @@
   <h2>Who uses it?</h2>
   <div class="who">
     <div><h3>Dispatch and emergency services</h3><p>Turn a caller's GPS point into the highway and mile marker crews use. Use the API lookup for single calls, or the dataset for your own maps.</p></div>
-    <div><h3>Fleet and routing software</h3><p>Show live closures and crashes in your dispatch screens through one API, instead of one connection per state.</p></div>
-    <div><h3>Navigation and traffic apps</h3><p>Put mile markers on your map from the dataset. Add live alerts from the API.</p></div>
-    <div><h3>State DOTs and agencies</h3><p>See alerts from neighboring states and provinces in the same format as your own.</p></div>
-    <div><h3>Freight, insurers and claims teams</h3><p>Use the archive to see when we saw closure and crash reports on a route or near a place, and how long they stayed on the feed.</p></div>
-    <div><h3>Media, cities and researchers</h3><p>Use the archive to count drawbridge lifts and road alerts by date. In the 30 days to Oct 15, 2026, Seattle's Ballard Bridge lifted 259 times. The median lift was about 4 minutes.</p></div>
+    <div><h3>Fleet and routing software</h3><p>Turn each truck's GPS into a highway and mile for your dispatch screens, or match a driver's "I-80 mile 184" to the right truck.</p></div>
+    <div><h3>Navigation and traffic apps</h3><p>Put mile markers on your map from the dataset.</p></div>
+    <div><h3>Towing and roadside help</h3><p>Find a stranded driver from the mile marker they read off the sign, or from their GPS point.</p></div>
   </div>
 </section>
 
 <section class="api-section">
   <h2>How do I start?</h2>
   <ol class="steps">
-    <li><b>Email us</b>Write to <a href="mailto:sales@milecheckapp.com?subject=Road%20data" style="color:#0f7a4f;font-weight:700">sales@milecheckapp.com</a>. Say which states, routes or bridges you need and how you will use the data.</li>
+    <li><b>Email us</b>Write to <a href="mailto:sales@milecheckapp.com?subject=Road%20data" style="color:#0f7a4f;font-weight:700">sales@milecheckapp.com</a>. Say which states or routes you need and how you will use the mile markers.</li>
     <li><b>We send what fits</b>We reply with the API plan or data license that matches, and a price. For a data license we can send a sample file.</li>
     <li><b>You get a key or a file</b>An API plan comes with a key. A data license comes as a file for your own systems.</li>
   </ol>
@@ -282,21 +271,19 @@
 
 <section class="api-section faq">
   <h2>Questions buyers ask</h2>
-  <details><summary>Do I need the API or a data license?</summary><p>Take the API if your software needs live road reports or one mile marker at a time. Take a data license if you want the whole mile marker file, which you keep and which only needs a GPS position to look up a marker, or past alerts inside your own systems. You can buy both.</p></details>
+  <details><summary>Do I need the API or a data license?</summary><p>Take the API if your software needs one mile marker at a time. Take a data license if you want the whole mile marker file, which you keep and which only needs a GPS position to look up a marker. You can buy both.</p></details>
   <details><summary>How are API calls counted?</summary><p>An API call is one request your software sends to our server. Only requests that reach our server count toward your daily limit.</p></details>
-  <p style="max-width:820px;margin:18px auto;padding:0 20px;font-size:15px">Comparing options? <a href="/iteris-cleardata-road511-alternative/">Is there an alternative to Iteris ClearData or Road511?</a></p>
   <details><summary>Can I try it before I pay?</summary><p>Yes. A test key runs 14 days at 100 calls a day. The <a href="/api/">API page</a> has a live test of the mile marker lookup. For a data license, ask for a sample file.</p></details>
   <details><summary>How do I get an API key?</summary><p>Email <a href="mailto:sales@milecheckapp.com?subject=API%20key">sales@milecheckapp.com</a> with what you are building. We send a key. The <a href="/api/">API page</a> shows how to send it with each request.</p></details>
   <details><summary>Can I resell the data?</summary><p>No. The dataset license lets you show the data in your product. It does not cover resale.</p></details>
-  <details><summary>What if a state's feed has no crash data?</summary><p>Ten states' live feeds do not carry crashes. The API says so for those states. It does not return a zero that looks like a quiet road.</p></details>
-  <details><summary>Do you cover Canada?</summary><p>Live alerts cover British Columbia, Alberta and Manitoba. The Milepost dataset also has kilometre markers for ten Canadian provinces and territories.</p></details>
-  <details><summary>Where does the data come from?</summary><p>Mile marker positions come from state DOT reference-marker datasets. Road alerts come from each state and provincial DOT feed. The <a href="/data-sources/">data sources page</a> lists each one.</p></details>
+  <details><summary>Do you cover Canada?</summary><p>Yes. The mile marker lookup and the Milepost dataset have kilometre markers for ten Canadian provinces and territories.</p></details>
+  <details><summary>Where does the data come from?</summary><p>Mile marker positions come from state DOT reference-marker datasets. The <a href="/data-sources/">data sources page</a> lists each one.</p></details>
 </section>
 
 <section class="api-section">
   <p class="lead">Fleet tools, corridor boards and advertising are on <a href="/partners/">MileCheck for business</a>. Everything there goes to the same address: sales@milecheckapp.com.</p>
-  <p class="lead">Building against the API? Read the <a href="/api/errors/" style="color:#0f7a4f;font-weight:700;">errors and limits</a>, <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:700;">data and accuracy</a>, <a href="/api/data-quality/" style="color:#0f7a4f;font-weight:700;">data quality by state</a>, <a href="/api/versioning/" style="color:#0f7a4f;font-weight:700;">versioning</a> and the <a href="/api/changelog/" style="color:#0f7a4f;font-weight:700;">changelog</a>.</p>
-  <div class="cta"><h3>Tell us what you need.</h3><p>Say which states, routes or bridges you need, and whether you want the API or a data license. We reply with a price, or send you to the <a href="/milepost-dataset/#pricing">published dataset prices</a>.</p><a class="price-cta" style="display:inline-block;background:#0f7a4f;color:#fff;padding:10px 22px" href="mailto:sales@milecheckapp.com?subject=Road%20data">Email sales@milecheckapp.com</a></div>
+  <p class="lead">Building against the API? Read the <a href="/api/errors/" style="color:#0f7a4f;font-weight:700;">errors and limits</a>, <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:700;">data and accuracy</a>, <a href="/api/versioning/" style="color:#0f7a4f;font-weight:700;">versioning</a> and the <a href="/api/changelog/" style="color:#0f7a4f;font-weight:700;">changelog</a>.</p>
+  <div class="cta"><h3>Tell us what you need.</h3><p>Say which states or routes you need, and whether you want the API or a data license. We reply with a price, or send you to the <a href="/milepost-dataset/#pricing">published dataset prices</a>.</p><a class="price-cta" style="display:inline-block;background:#0f7a4f;color:#fff;padding:10px 22px" href="mailto:sales@milecheckapp.com?subject=Road%20data">Email sales@milecheckapp.com</a></div>
 </section>
 
 <section class="mc-values" style="max-width:760px;margin:34px auto 30px;padding:24px 20px 6px;border-top:1px solid #e3e0d6">
