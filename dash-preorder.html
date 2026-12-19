@@ -70,6 +70,7 @@
     .proto{margin:0 0 8px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#000}
     .proto img{width:100%;height:auto;display:block;aspect-ratio:4/3}
     .proto figcaption{background:var(--paper2);font:500 13px var(--mono);color:var(--ink2);padding:12px 16px}
+    .gfm-btn{display:inline-block;min-height:44px;padding:11px 18px;border:1.5px solid var(--green);color:var(--green);border-radius:8px;text-decoration:none;font-weight:600}
     .section{padding:8px 0 40px}
     .section h2{font-family:var(--serif);font-weight:650;font-size:24px;margin:0 0 10px}
     ul.checks{list-style:none;padding:0;margin:0 0 8px}
@@ -200,6 +201,12 @@
       <p>Bluetooth is only for occasional updates. Every so often it pairs with your phone to pull the latest milepost data and any software updates. Day to day it runs on its own.</p>
     </div>
 
+    <div class="section" id="latest-update">
+      <h2>Latest update</h2>
+      <p class="fine" id="upd-date" style="margin:0 0 8px">December 18, 2026</p>
+      <p id="upd-text">We've wired the boards. We've ordered parts for the first 25 units, including the screens. Next up is the case molding, then the battery or GPS. That order may change.</p>
+    </div>
+
     <div class="section" id="signup">
       <h2>Sign up to help make it real</h2>
       <p>We need sign-ups to get the funding to build this. The more people who sign up, the stronger the case. Signing up costs nothing. We'll email you about the prototype and when you can order one.</p>
@@ -229,6 +236,12 @@
         <p class="fine">No spam, no charge today. We'll only email you about this device. <a href="/milecheck-privacy/">How we handle your details</a></p>
         <div id="msg" role="status" aria-live="polite"></div>
       </form>
+    </div>
+
+    <div class="section" id="help-build" hidden>
+      <h2>Help us build it</h2>
+      <p>You can support MileCheck LLC on GoFundMe to help pay for parts and testing. A donation is not a preorder. It doesn't guarantee a unit or a date, and it doesn't make you a partner or owner. Donations aren't tax-deductible and are non-refundable, except under GoFundMe's policies or as the law requires.</p>
+      <a class="gfm-btn" id="gfm-link" href="#" target="_blank" rel="noopener">Donate on GoFundMe</a>
     </div>
 
     <div class="section">
@@ -419,6 +432,8 @@
         msg.textContent = data.alreadyOnList
           ? "You're already signed up. We'll be in touch."
           : "You're on the list. We'll email you when there's news.";
+        var hb=document.getElementById('help-build');
+        if(hb&&!hb.hidden&&!data.alreadyOnList) msg.textContent += " If you'd like to help fund it, see Help us build it below.";
         msg.style.display = 'block';
         form.reset();
         if (window.gtag) gtag('event', 'dash_preorder_signup');
@@ -432,6 +447,14 @@
     });
     (function(){var t=document.querySelector('.nav-toggle'),n=document.querySelector('.primary-nav');if(t&&n){t.addEventListener('click',function(){n.classList.toggle('open');});document.addEventListener('click',function(e){if(!e.target.closest('.header-inner'))n.classList.remove('open');});}})();
   </script>
+<script>
+/* GoFundMe link for the Dash. Paste the real campaign URL here (one edit). Until then the section stays hidden. */
+var GOFUNDME_URL = "https://www.gofundme.com/f/fund-the-first-dot-pilot-run-of-the-milecheck-display";
+(function(){
+  if(/^https:\/\/(www\.)?gofundme\.com\//.test(GOFUNDME_URL)){var a=document.getElementById("gfm-link"),b=document.getElementById("help-build");if(a&&b){a.href=GOFUNDME_URL;b.hidden=false;}}
+  fetch("/data/dash-update.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.date||!Array.isArray(d.lines))return;document.getElementById("upd-date").textContent=d.date;document.getElementById("upd-text").textContent=d.lines.join(" ");}).catch(function(){});
+})();
+</script>
 <script>(function(){var r=document.getElementById("role"),o=document.getElementById("role-other");if(!r||!o)return;r.addEventListener("change",function(){o.hidden=r.value!=="other";if(!o.hidden)o.focus();});})();</script>
 </body>
 </html>
