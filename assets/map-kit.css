@@ -236,3 +236,7 @@ html .co-card .cc-img-off{margin-top:8px;aspect-ratio:4/3;display:flex;align-ite
 
 /* Leah 2026-12-18: no count boxes on any page; they push the map down. */
 .co-stats,.sk-stats{display:none!important}
+/* Map layers button pulses until first opened (Leah 12/18). */
+@keyframes cmPulse{0%{box-shadow:0 0 0 0 rgba(15,122,79,.55)}70%{box-shadow:0 0 0 12px rgba(15,122,79,0)}100%{box-shadow:0 0 0 0 rgba(15,122,79,0)}}
+.cm-layers-btn.cm-pulse{animation:cmPulse 1.8s ease-out 0s 6}
+@media (prefers-reduced-motion:reduce){.cm-layers-btn.cm-pulse{animation:none;outline:2px solid #0f7a4f}}

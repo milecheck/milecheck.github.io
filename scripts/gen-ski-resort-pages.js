@@ -683,11 +683,15 @@ ${sp.html}
     <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span>${plows ? `<span><i style="background:#0369A1"></i>Plow truck, last reported position</span>` : ''}<span><i style="background:#0f7a4f"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
   </div>
 
-  <div class="co-cta" id="ski-app" data-ski-app>
-    <h2>Check the mountain roads before you go. Get MileCheck.</h2>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
+  <div class="ski-app" id="ski-app" data-ski-app>
+    <img src="/assets/roy-cta.webp" width="120" height="180" alt="Roy, the MileCheck road crew guy, holding a clipboard" loading="lazy">
+    <div>
+      <h2>Check the mountain roads before you go.</h2>
+      <p>Download the MileCheck app.</p>
+      <div class="btns">
+        <a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
+      </div>
     </div>
   </div>
 
@@ -778,11 +782,15 @@ ${sp.html}
 ${sections}
   </div>
 
-  <div class="co-cta" id="ski-app" data-ski-app>
-    <h2>Check the mountain roads before you go. Get MileCheck.</h2>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
+  <div class="ski-app" id="ski-app" data-ski-app>
+    <img src="/assets/roy-cta.webp" width="120" height="180" alt="Roy, the MileCheck road crew guy, holding a clipboard" loading="lazy">
+    <div>
+      <h2>Check the mountain roads before you go.</h2>
+      <p>Download the MileCheck app.</p>
+      <div class="btns">
+        <a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
+      </div>
     </div>
   </div>
 

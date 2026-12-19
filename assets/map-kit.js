@@ -13,6 +13,7 @@
       The position stays in the browser. Nothing is sent anywhere.
    Each page declares `const map` in its own inline script, which runs before this
    deferred file. If a page has no map, this does nothing. */
+var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 
 /* 0. Every Leaflet map on the page, for the sections that work on any map (full screen).
    Most pages declare `map` where this file can read it. The road-conditions, closures,
@@ -435,7 +436,7 @@
       { key: 'exits', label: 'Exits', color: '#1d4ed8', skip: all },
       { key: 'fires', label: 'Wildfires', color: '#EA580C' }
     ];
-    var on = X.on || [];
+    var on = (X.on || []).concat(SNOWY ? ['weather'] : []);
     var dup = function (r) { return own.some(function (t) { return SAME[r.key].test(t); }); };
     return rows.filter(function (r) { return !r.skip && X[r.key] !== false && !dup(r); }).map(function (r) {
       r.layer = G[r.key];
@@ -557,6 +558,7 @@
       var first = own.querySelector('.co-layer');
       own.insertBefore(lab, first || null);
       lab.querySelector('input').onchange = function (e) { if (e.target.checked) rl.addTo(gm); else gm.removeLayer(rl); };
+      if (SNOWY) { lab.querySelector('input').checked = true; rl.addTo(gm); }
       var ownLabels = [].map.call(own.querySelectorAll('.co-layer'), function (l) { return l.textContent; });
       extraLayers(ownLabels).forEach(function (x) {
         var l2 = document.createElement('label');
@@ -574,6 +576,8 @@
     // Weather radar on every map, off by default (Leah, 10-24). Same NEXRAD composite the
     // app's map uses (Iowa State Mesonet, refreshed about every 5 minutes upstream).
     layers.unshift({ label: 'Weather radar', color: '#2563EB', layer: radarLayer() });
+    // Ski resorts and mountain passes open with radar and road weather on (Leah 12/18).
+    if (SNOWY) layers[0].layer.addTo(gm);
     var bases = O.bases || {};
     var baseNames = Object.keys(bases);
     var Opts = L.Control.extend({
@@ -586,6 +590,9 @@
         btn.title = 'Map options';
         btn.setAttribute('role', 'button');
         btn.setAttribute('aria-label', 'Map options');
+        // Pulse until the visitor opens the layers once (Leah 12/18), remembered per browser.
+        try { if (!localStorage.getItem('mc.layers.seen')) bar.classList.add('cm-pulse'); } catch (e) {}
+        btn.addEventListener('click', function () { bar.classList.remove('cm-pulse'); try { localStorage.setItem('mc.layers.seen', '1'); } catch (e) {} });
         btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg>';
         var panel = L.DomUtil.create('div', 'cm-opts-panel', wrap);
         panel.setAttribute('role', 'group');
