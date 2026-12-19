@@ -2304,5 +2304,1179 @@
   "radius": 10,
   "report": "https://mountsouthington.com/trails-and-conditions",
   "checked": "December 18, 2026"
+ },
+ {
+  "name": "Nub's Nob",
+  "slug": "nubs-nob",
+  "state": "MI",
+  "lat": 45.4714,
+  "lon": -84.9044,
+  "routes": [
+   "M-119",
+   "US-31"
+  ],
+  "road": "M-119 north from US-31 at Petoskey toward Harbor Springs, then Nub's Nob Rd",
+  "radius": 15,
+  "report": "https://www.nubsnob.com/conditions-new/",
+  "offCorpus": [
+   "M-119"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Caberfae Peaks",
+  "slug": "caberfae-peaks",
+  "state": "MI",
+  "lat": 44.2433,
+  "lon": -85.72,
+  "routes": [
+   "M-55"
+  ],
+  "road": "M-55 west of Cadillac, then Caberfae Rd near Wellston",
+  "radius": 15,
+  "report": "https://caberfaepeaks.com/snow-report/",
+  "offCorpus": [
+   "M-55"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mount Bohemia",
+  "slug": "mount-bohemia",
+  "state": "MI",
+  "lat": 47.3871,
+  "lon": -88.02,
+  "routes": [
+   "US-41"
+  ],
+  "road": "US-41 north of Calumet toward Mohawk, then Mount Bohemia Rd",
+  "radius": 20,
+  "report": "https://www.mtbohemia.com/current-conditions/",
+  "reportName": "current conditions",
+  "offCorpus": [
+   "US-41"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mont Ripley",
+  "slug": "mont-ripley",
+  "state": "MI",
+  "lat": 47.128,
+  "lon": -88.5598,
+  "routes": [
+   "US-41",
+   "M-26"
+  ],
+  "road": "US-41 and M-26 at Hancock, Keweenaw Peninsula",
+  "radius": 15,
+  "report": "https://www.mtu.edu/mont-ripley/about/snow-report/",
+  "offCorpus": [
+   "US-41",
+   "M-26"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Big Powderhorn Mountain",
+  "slug": "big-powderhorn",
+  "state": "MI",
+  "lat": 46.5094,
+  "lon": -90.0944,
+  "routes": [
+   "US-2"
+  ],
+  "road": "US-2 at Bessemer, then Black River Rd (CR-513) north",
+  "radius": 20,
+  "report": "https://bigpowderhorn.net/mountain-report/",
+  "reportName": "daily ski report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Snowriver Mountain Resort",
+  "slug": "snowriver",
+  "state": "MI",
+  "lat": 46.5002,
+  "lon": -89.9758,
+  "routes": [
+   "US-2"
+  ],
+  "road": "US-2 at Wakefield, then Indianhead Rd (Indianhead and Blackjack mountains)",
+  "radius": 20,
+  "report": "https://www.snowriver.com/mountain-info/mountain-report",
+  "reportName": "mountain report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Porcupine Mountains Ski Area",
+  "slug": "porcupine-mountains",
+  "state": "MI",
+  "lat": 46.8186,
+  "lon": -89.6499,
+  "routes": [
+   "M-64",
+   "M-107"
+  ],
+  "road": "M-64 to M-107 at Silver City; winter access from the east only",
+  "radius": 25,
+  "report": "https://www.michigan.gov/skitheporkies/the-mountain/trail-and-snow-report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. Page says the official 2026-27 opening date is not yet announced. | ChatGPT + Gemini check 2026-12-18.",
+  "offCorpus": [
+   "M-64"
+  ],
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Marquette Mountain",
+  "slug": "marquette-mountain",
+  "state": "MI",
+  "lat": 46.5082,
+  "lon": -87.42,
+  "routes": [
+   "M-553",
+   "M-28",
+   "US-41"
+  ],
+  "road": "M-553 south of Marquette, off US-41/M-28",
+  "radius": 15,
+  "report": "https://www.marquettemountain.com/the-mountain/lift-terrain-status/",
+  "reportName": "snow report and lift status",
+  "offCorpus": [
+   "M-553",
+   "US-41"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Holly",
+  "slug": "mt-holly",
+  "state": "MI",
+  "lat": 42.8305,
+  "lon": -83.5643,
+  "routes": [
+   "I-75"
+  ],
+  "road": "Dixie Hwy off I-75 near Holly, north of Detroit",
+  "radius": 12,
+  "report": "https://skimtholly.com/snow-report/",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Alpine Valley Michigan",
+  "slug": "alpine-valley-michigan",
+  "state": "MI",
+  "lat": 42.6541,
+  "lon": -83.5225,
+  "routes": [
+   "M-59"
+  ],
+  "road": "M-59 (Highland Rd) between Milford and Highland",
+  "radius": 12,
+  "report": "https://skialpinevalley.com/snow-report/",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bittersweet Ski Resort",
+  "slug": "bittersweet",
+  "state": "MI",
+  "lat": 42.4665,
+  "lon": -85.7588,
+  "routes": [
+   "M-89",
+   "US-131"
+  ],
+  "road": "M-89 at Otsego, near US-131 (River Rd)",
+  "radius": 12,
+  "report": "https://skibittersweet.com/snow-report/",
+  "offCorpus": [
+   "M-89"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Cannonsburg Ski Area",
+  "slug": "cannonsburg",
+  "state": "MI",
+  "lat": 43.0533,
+  "lon": -85.503,
+  "routes": [
+   "M-44",
+   "US-131"
+  ],
+  "road": "Cannonsburg Rd off M-44, north of Grand Rapids",
+  "radius": 12,
+  "report": "https://cannonsburg.com/",
+  "reportName": "weather report on the home page",
+  "offCorpus": [
+   "M-44"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Brighton",
+  "slug": "mt-brighton",
+  "state": "MI",
+  "lat": 42.54,
+  "lon": -83.8114,
+  "routes": [
+   "I-96",
+   "US-23"
+  ],
+  "road": "Bauer Rd at Brighton, near I-96 and US-23",
+  "radius": 12,
+  "report": "https://www.mtbrighton.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "reportName": "snow and weather report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Swiss Valley Ski Area",
+  "slug": "swiss-valley",
+  "state": "MI",
+  "lat": 41.9539,
+  "lon": -85.8264,
+  "routes": [
+   "M-60",
+   "M-40"
+  ],
+  "road": "Near Jones in southwest Michigan, between M-60 and M-40",
+  "radius": 15,
+  "report": "https://skiswissvalley.com/snow-report/",
+  "offCorpus": [
+   "M-60",
+   "M-40"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ski Brule",
+  "slug": "ski-brule",
+  "state": "MI",
+  "lat": 46.0284,
+  "lon": -88.701,
+  "routes": [
+   "US-2",
+   "M-189"
+  ],
+  "road": "US-2 to M-189 south from Iron River",
+  "radius": 20,
+  "report": "https://skibrule.com/brule-mountain/snow-conditions/",
+  "reportName": "snow conditions",
+  "offCorpus": [
+   "M-73"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Snow Snake Ski & Golf",
+  "slug": "snow-snake",
+  "state": "MI",
+  "lat": 43.9586,
+  "lon": -84.7811,
+  "routes": [
+   "US-127",
+   "M-61"
+  ],
+  "road": "Mannsiding Rd near Harrison, off US-127 and M-61",
+  "radius": 15,
+  "report": "https://snowsnake.net/snow-report/",
+  "offCorpus": [
+   "M-61"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Alpine Valley Resort",
+  "slug": "alpine-valley-wisconsin",
+  "state": "WI",
+  "lat": 42.7351,
+  "lon": -88.4288,
+  "routes": [
+   "WI-120",
+   "I-43",
+   "WI-20"
+  ],
+  "road": "County Rd D near East Troy, off WI-120 south of I-43",
+  "radius": 15,
+  "report": "https://www.alpinevalleyresort.com/snow-report/",
+  "offCorpus": [
+   "WI-120"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Cascade Mountain",
+  "slug": "cascade-mountain",
+  "state": "WI",
+  "lat": 43.5033,
+  "lon": -89.5186,
+  "routes": [
+   "WI-33",
+   "I-39",
+   "I-90",
+   "I-94"
+  ],
+  "road": "Cascade Mountain Rd east of Portage, off WI-33 near I-39/90/94",
+  "radius": 12,
+  "report": "https://www.cascademountain.com/snow-report/",
+  "offCorpus": [
+   "WI-33"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Devil's Head Resort",
+  "slug": "devils-head",
+  "state": "WI",
+  "lat": 43.4189,
+  "lon": -89.6275,
+  "routes": [
+   "WI-78",
+   "WI-113"
+  ],
+  "road": "County DL at Merrimac, off WI-78 and WI-113",
+  "radius": 15,
+  "report": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/snow-report/",
+  "offCorpus": [
+   "WI-78",
+   "WI-113"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Granite Peak",
+  "slug": "granite-peak",
+  "state": "WI",
+  "lat": 44.9292,
+  "lon": -89.6822,
+  "routes": [
+   "US-51",
+   "WI-29",
+   "I-39"
+  ],
+  "road": "Rib Mountain Dr off US-51 and WI-29 at Wausau",
+  "radius": 12,
+  "report": "https://www.skigranitepeak.com/mountain-info/mountain-report",
+  "reportName": "mountain report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Wilmot Mountain",
+  "slug": "wilmot-mountain",
+  "state": "WI",
+  "lat": 42.5008,
+  "lon": -88.1909,
+  "routes": [
+   "IL-173"
+  ],
+  "road": "County W (Fox River Rd) at Wilmot, just north of the Illinois line near IL-173",
+  "radius": 15,
+  "report": "https://www.wilmotmountain.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "reportName": "snow and weather report",
+  "offCorpus": [
+   "IL-173"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Tyrol Basin",
+  "slug": "tyrol-basin",
+  "state": "WI",
+  "lat": 43.0454,
+  "lon": -89.7835,
+  "routes": [
+   "US-18",
+   "US-151"
+  ],
+  "road": "Bohn Rd off US-18/US-151 at Mount Horeb",
+  "radius": 12,
+  "report": "https://tyrolbasin.com/slope-report/",
+  "reportName": "slope report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Nordic Mountain",
+  "slug": "nordic-mountain",
+  "state": "WI",
+  "lat": 44.1212,
+  "lon": -89.1814,
+  "routes": [
+   "WI-152"
+  ],
+  "road": "County Rd G area near Wautoma, off WI-152",
+  "radius": 15,
+  "report": "https://www.nordicmountain.com/mountain-info/snow-report-0",
+  "offCorpus": [
+   "WI-152"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Trollhaugen",
+  "slug": "trollhaugen",
+  "state": "WI",
+  "lat": 45.3507,
+  "lon": -92.6188,
+  "routes": [
+   "WI-35"
+  ],
+  "road": "WI-35 at Dresser, across the St. Croix from Taylors Falls",
+  "radius": 15,
+  "report": "https://trollhaugen.com/snow-report/",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Christie Mountain",
+  "slug": "christie-mountain",
+  "state": "WI",
+  "lat": 45.5091,
+  "lon": -91.3809,
+  "routes": [
+   "US-8"
+  ],
+  "road": "County Rd O near Bruce, from US-8",
+  "radius": 20,
+  "report": "https://www.christiemountain.com/trail-map",
+  "reportName": "trail map and snow report",
+  "offCorpus": [
+   "US-8"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. La Crosse",
+  "slug": "mt-la-crosse",
+  "state": "WI",
+  "lat": 43.7436,
+  "lon": -91.1822,
+  "routes": [
+   "WI-35",
+   "US-14",
+   "US-61"
+  ],
+  "road": "WI-35 (Great River Rd) south of La Crosse, near US-14/61",
+  "radius": 12,
+  "report": "https://mtlacrosse.com/trail-map-conditions/",
+  "reportName": "trail map and conditions",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mt. Ashwabay",
+  "slug": "mt-ashwabay",
+  "state": "WI",
+  "lat": 46.7772,
+  "lon": -90.8945,
+  "routes": [
+   "WI-13"
+  ],
+  "road": "WI-13 between Washburn and Bayfield, Apostle Islands area",
+  "radius": 20,
+  "report": "https://mtashwabay.org/conditions/",
+  "reportName": "conditions report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. Page showed 0 runs open and no snow on 2026-12-11. | ChatGPT + Gemini check 2026-12-18.",
+  "offCorpus": [
+   "WI-13"
+  ],
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Andes Tower Hills",
+  "slug": "andes-tower-hills",
+  "state": "MN",
+  "lat": 45.8506,
+  "lon": -95.6301,
+  "routes": [
+   "MN-27",
+   "I-94"
+  ],
+  "road": "MN-27 near Kensington, west of Alexandria",
+  "radius": 15,
+  "report": "https://www.andestowerhills.com/downhill-conditions",
+  "reportName": "downhill conditions",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Welch Village",
+  "slug": "welch-village",
+  "state": "MN",
+  "lat": 44.5605,
+  "lon": -92.7313,
+  "routes": [
+   "MN-19",
+   "MN-316",
+   "US-61"
+  ],
+  "road": "MN-19 at Welch, southeast of Hastings, near MN-316 and US-61",
+  "radius": 15,
+  "report": "https://www.welchvillage.com/snow-report/",
+  "reportName": "snow report and open runs",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Wild Mountain",
+  "slug": "wild-mountain",
+  "state": "MN",
+  "lat": 45.4884,
+  "lon": -92.7057,
+  "routes": [
+   "MN-95",
+   "US-8"
+  ],
+  "road": "MN-95 and US-8 at Taylors Falls",
+  "radius": 15,
+  "report": "https://wildmountain.com/mountain-info/snow-report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mount Kato",
+  "slug": "mount-kato",
+  "state": "MN",
+  "lat": 44.1327,
+  "lon": -94.0329,
+  "routes": [
+   "US-169",
+   "MN-60"
+  ],
+  "road": "County Rd 90 off US-169/MN-60 south of Mankato",
+  "radius": 15,
+  "report": "https://mountkato.com/pages/public/mountain/snow-report/",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Powder Ridge",
+  "slug": "powder-ridge",
+  "state": "MN",
+  "lat": 45.3435,
+  "lon": -94.3066,
+  "routes": [
+   "MN-15",
+   "MN-55"
+  ],
+  "road": "MN-15 at Kimball, west of St. Cloud",
+  "radius": 15,
+  "report": "https://powderridge.com/ski-ride/trail-map/",
+  "reportName": "trail map and status updates",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Buena Vista Ski Area",
+  "slug": "buena-vista",
+  "state": "MN",
+  "lat": 47.6583,
+  "lon": -94.879,
+  "routes": [
+   "US-71"
+  ],
+  "road": "County Rd 15 near Bemidji, from US-71",
+  "radius": 20,
+  "report": "https://buenavistaskiarea.blogspot.com/",
+  "reportName": "ski report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mount Ski Gull",
+  "slug": "mount-ski-gull",
+  "state": "MN",
+  "lat": 46.4469,
+  "lon": -94.3772,
+  "routes": [
+   "MN-371"
+  ],
+  "road": "MN-371 north of Brainerd, Gull Lake area",
+  "radius": 15,
+  "report": "https://www.mountskigull.com/",
+  "reportName": "current updates (home page)",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Chestnut Mountain Resort",
+  "slug": "chestnut-mountain",
+  "state": "IL",
+  "lat": 42.3174,
+  "lon": -90.3961,
+  "routes": [
+   "IL-84",
+   "US-20",
+   "US-52"
+  ],
+  "road": "Chestnut Mountain Rd off IL-84 north of Galena, near US-20 and US-52",
+  "radius": 12,
+  "report": "https://www.chestnutmtn.com/slope-report/",
+  "reportName": "slope report",
+  "offCorpus": [
+   "IL-84",
+   "US-52"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mad River Mountain",
+  "slug": "mad-river-mountain",
+  "state": "OH",
+  "lat": 40.3173,
+  "lon": -83.677,
+  "routes": [
+   "US-33",
+   "OH-292"
+  ],
+  "road": "Snow Valley Rd off US-33 and OH-292 near Zanesfield",
+  "radius": 15,
+  "report": "https://www.skimadriver.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "reportName": "snow and weather report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Boston Mills",
+  "slug": "boston-mills",
+  "state": "OH",
+  "lat": 41.2641,
+  "lon": -81.5639,
+  "routes": [
+   "OH-303",
+   "I-271",
+   "I-80"
+  ],
+  "road": "Riverview Rd at Peninsula, near OH-303, I-271 and I-80",
+  "radius": 12,
+  "report": "https://www.bmbw.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "reportName": "snow and weather report (shared with Brandywine)",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Brandywine",
+  "slug": "brandywine",
+  "state": "OH",
+  "lat": 41.2847,
+  "lon": -81.5553,
+  "routes": [
+   "I-271",
+   "OH-82",
+   "OH-8"
+  ],
+  "road": "W Highland Rd at Sagamore Hills, near I-271, OH-82 and OH-8",
+  "radius": 12,
+  "report": "https://www.bmbw.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "reportName": "snow and weather report (shared with Boston Mills)",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Hidden Valley",
+  "slug": "hidden-valley-missouri",
+  "state": "MO",
+  "lat": 38.5358,
+  "lon": -90.6521,
+  "routes": [
+   "MO-109",
+   "I-44"
+  ],
+  "road": "MO-109 south of I-44 at Wildwood and Eureka",
+  "radius": 12,
+  "report": "https://www.hiddenvalleyski.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "reportName": "snow and weather report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Snow Creek",
+  "slug": "snow-creek",
+  "state": "MO",
+  "lat": 39.4665,
+  "lon": -94.9697,
+  "routes": [
+   "MO-45",
+   "MO-273",
+   "I-29"
+  ],
+  "road": "MO-45 and MO-273 at Weston, north of Kansas City near I-29",
+  "radius": 15,
+  "report": "https://www.skisnowcreek.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "reportName": "snow and weather report",
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Terry Peak",
+  "slug": "terry-peak",
+  "state": "SD",
+  "lat": 44.3343,
+  "lon": -103.8407,
+  "routes": [
+   "SD-473",
+   "US-85",
+   "US-14A"
+  ],
+  "road": "Terry Peak Rd (SD-473) off US-85 near Lead, Black Hills",
+  "radius": 20,
+  "report": "https://terrypeak.com/snow-report",
+  "reportName": "ski report",
+  "offCorpus": [
+   "US-14A"
+  ],
+  "sources": "lat/lon: OpenStreetMap lift data (Overpass, 2026-12-18), mean of the bottom terminals of the lifts clustered at the base, treated as the base lodge area; access highways from OSM road refs within a few miles plus area knowledge; report URL fetched 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Jack Frost",
+  "slug": "jack-frost",
+  "state": "PA",
+  "lat": 41.1104,
+  "lon": -75.6519,
+  "routes": [
+   "I-80",
+   "I-476",
+   "PA-940",
+   "PA-115"
+  ],
+  "road": "PA-940 west of PA-115, from I-80 exit 284 or I-476 exit 95",
+  "radius": 15,
+  "report": "https://www.jfbb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "offCorpus": [
+   "PA-940",
+   "PA-115"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Jack Frost Mountain Resort\" on Jack Frost Mountain Rd; access from resort directions page (jfbb.com/directions); report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Big Boulder",
+  "slug": "big-boulder",
+  "state": "PA",
+  "lat": 41.0502,
+  "lon": -75.6012,
+  "routes": [
+   "I-80",
+   "I-476",
+   "PA-903",
+   "PA-115"
+  ],
+  "road": "PA-903 south from PA-115 at Lake Harmony, from I-80 exit 284",
+  "radius": 15,
+  "report": "https://www.jfbb.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "offCorpus": [
+   "PA-903",
+   "PA-115"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Big Boulder Lodge\"; access from resort directions page (jfbb.com/directions); shares a report page with Jack Frost; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Montage Mountain",
+  "slug": "montage-mountain",
+  "state": "PA",
+  "lat": 41.3509,
+  "lon": -75.6622,
+  "routes": [
+   "I-81"
+  ],
+  "road": "Montage Mountain Road at I-81 exit 182, Scranton",
+  "radius": 10,
+  "report": "https://www.montagemountainresorts.com/trails/",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Montage Mountain Ski Lodge\"; access from resort site (5 min off I-81 exit 182); report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Whitetail Resort",
+  "slug": "whitetail",
+  "state": "PA",
+  "lat": 39.7432,
+  "lon": -77.9375,
+  "routes": [
+   "I-70",
+   "I-81"
+  ],
+  "road": "Blairs Valley Road near Mercersburg, west of I-81 and north of I-70",
+  "radius": 20,
+  "report": "https://www.skiwhitetail.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 13805 Blairs Valley Rd; access from regional geography (resort directions page not read, confirm exit); report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Liberty Mountain Resort",
+  "slug": "liberty",
+  "state": "PA",
+  "lat": 39.7606,
+  "lon": -77.3685,
+  "routes": [
+   "US-30",
+   "PA-116",
+   "US-15"
+  ],
+  "road": "Country Club Trail at Carroll Valley, south of US-30 near Gettysburg",
+  "radius": 15,
+  "report": "https://www.libertymountainresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "offCorpus": [
+   "US-30"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 78 Country Club Trail; access from regional geography (about 8 mi from Gettysburg), confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Roundtop Mountain Resort",
+  "slug": "roundtop",
+  "state": "PA",
+  "lat": 40.1084,
+  "lon": -76.9287,
+  "routes": [
+   "I-83",
+   "US-15",
+   "PA-177"
+  ],
+  "road": "Roundtop Road at Lewisberry, west of I-83 near York Haven",
+  "radius": 15,
+  "report": "https://www.skiroundtop.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 925 Roundtop Rd; access from regional geography, confirm exit; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Hidden Valley Resort",
+  "slug": "hidden-valley",
+  "state": "PA",
+  "lat": 40.059,
+  "lon": -79.2529,
+  "routes": [
+   "I-76",
+   "PA-31"
+  ],
+  "road": "PA-31 west from I-76 exit 110 at Somerset, then Craighead Road",
+  "radius": 15,
+  "report": "https://www.hiddenvalleyresort.com/the-mountain/mountain-conditions/snow-and-weather-report.aspx",
+  "offCorpus": [
+   "PA-31"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 1 Craighead Rd; access per resort help page (turnpike exits 91 or 110) and realty directions; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Laurel Mountain",
+  "slug": "laurel-mountain",
+  "state": "PA",
+  "lat": 40.1641,
+  "lon": -79.1665,
+  "routes": [
+   "I-76",
+   "US-30",
+   "PA-711"
+  ],
+  "road": "PA-381 south of US-30 at Ligonier, from I-76 exit 91",
+  "radius": 15,
+  "report": "https://www.laurelmountainski.com/ski-ride/snow-report",
+  "offCorpus": [
+   "PA-381",
+   "US-30"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Laurel Mountain Ski Resort, Summit Ski Road\"; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bear Creek Mountain Resort",
+  "slug": "bear-creek",
+  "state": "PA",
+  "lat": 40.4761,
+  "lon": -75.6252,
+  "routes": [
+   "I-78",
+   "PA-100",
+   "US-222"
+  ],
+  "road": "Doe Mountain Lane off PA-100 north of Macungie, near I-78",
+  "radius": 12,
+  "report": "https://www.bcmountainresort.com/activities/ski-snowboarding/ski-conditions/",
+  "offCorpus": [
+   "PA-100"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 101 Doe Mountain Ln; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Tussey Mountain",
+  "slug": "tussey-mountain",
+  "state": "PA",
+  "lat": 40.7685,
+  "lon": -77.7506,
+  "routes": [
+   "US-322"
+  ],
+  "road": "Bear Meadows Road near Boalsburg, off US-322 and PA-45",
+  "radius": 12,
+  "report": "https://tusseymountain.com/mountain-stats",
+  "offCorpus": [
+   "US-322",
+   "PA-45"
+  ],
+  "reportName": "snow report",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Tussey Mountain\" (301 Bear Meadows Rd); access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Mountain Creek",
+  "slug": "mountain-creek",
+  "state": "NJ",
+  "lat": 41.1903,
+  "lon": -74.505,
+  "routes": [
+   "NJ-94",
+   "NJ-23",
+   "I-80"
+  ],
+  "road": "NJ-94 at Vernon, from NJ-23 and I-80",
+  "radius": 15,
+  "report": "https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Mountain Creek, 123 Lower Greenhorn\"; resort address 200 Route 94, Vernon (resort site); report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Wisp Resort",
+  "slug": "wisp",
+  "state": "MD",
+  "lat": 39.5505,
+  "lon": -79.3669,
+  "routes": [
+   "I-68",
+   "US-219"
+  ],
+  "road": "US-219 south from I-68 exit 22 to McHenry, then Marsh Hill Road",
+  "radius": 15,
+  "report": "https://www.wispresort.com/mountain-report-cams/",
+  "offCorpus": [
+   "US-219"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 296 Marsh Hill Rd; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Bryce Resort",
+  "slug": "bryce",
+  "state": "VA",
+  "lat": 38.8137,
+  "lon": -78.7662,
+  "routes": [
+   "I-81",
+   "VA-263"
+  ],
+  "road": "VA-263 west from I-81 to Basye, then Fairway Drive",
+  "radius": 15,
+  "report": "https://bryceresort.com/mountain-info/conditions",
+  "offCorpus": [
+   "VA-263"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 1982 Fairway Dr; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Massanutten Resort",
+  "slug": "massanutten",
+  "state": "VA",
+  "lat": 38.4067,
+  "lon": -78.7162,
+  "routes": [
+   "I-81",
+   "US-33"
+  ],
+  "road": "US-33 east from Harrisonburg and I-81, then Resort Drive",
+  "radius": 15,
+  "report": "https://www.massresort.com/snow-sports/conditions-webcams/",
+  "offCorpus": [
+   "US-33"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 1822 Resort Dr; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Wintergreen Resort",
+  "slug": "wintergreen",
+  "state": "VA",
+  "lat": 37.9149,
+  "lon": -78.9423,
+  "routes": [
+   "I-64",
+   "VA-151",
+   "VA-664"
+  ],
+  "road": "VA-151 south from I-64 near Afton, then Wintergreen Drive",
+  "radius": 15,
+  "report": "https://www.wintergreenresort.com/mountain-report-cams/",
+  "offCorpus": [
+   "VA-151"
+  ],
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Wintergreen Resort Ticketing and Ski Rental, Mountain Inn Loop\"; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Winterplace Ski Resort",
+  "slug": "winterplace",
+  "state": "WV",
+  "lat": 37.5976,
+  "lon": -81.1212,
+  "routes": [
+   "I-77",
+   "US-19"
+  ],
+  "road": "Old Flat Top Mountain Road off I-77 at Flat Top near Beckley",
+  "radius": 15,
+  "report": "https://winterplace.com/real-time-snow-report-mountain-conditions-winterplace",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Winterplace Ski Resort, 100 Old Flat Top Mountain Rd\"; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Timberline Mountain",
+  "slug": "timberline-wv",
+  "state": "WV",
+  "lat": 39.0369,
+  "lon": -79.3969,
+  "routes": [
+   "WV-32",
+   "US-48"
+  ],
+  "road": "Four Seasons Drive off WV-32 between Davis and Canaan Valley, from US-48",
+  "radius": 15,
+  "report": "https://timberlinemountain.com/snow-report/",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Timberline Mountain, New Winterhaven Rd\"; resort address 254 Four Seasons Dr, Davis (resort site); report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Beech Mountain Resort",
+  "slug": "beech-mountain",
+  "state": "NC",
+  "lat": 36.1961,
+  "lon": -81.8778,
+  "routes": [
+   "US-321",
+   "NC-105",
+   "NC-184"
+  ],
+  "road": "Beech Mountain Parkway (NC-184) from Banner Elk and US-321",
+  "radius": 15,
+  "report": "https://www.beechmountainresort.com/mountain/winter-trail-map/",
+  "offCorpus": [
+   "NC-184"
+  ],
+  "reportName": "conditions and trail report",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 1007 Beech Mountain Pkwy (resort address; geocodes to the fire station at that number, base lodge area within a few hundred yards, confirm); access from regional geography; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Sugar Mountain Resort",
+  "slug": "sugar-mountain",
+  "state": "NC",
+  "lat": 36.1278,
+  "lon": -81.8692,
+  "routes": [
+   "US-321",
+   "NC-105",
+   "NC-184"
+  ],
+  "road": "NC-184 (Tynecastle Highway) south of Banner Elk, then Sugar Mountain",
+  "radius": 15,
+  "report": "https://skisugar.com/trailmap/",
+  "offCorpus": [
+   "NC-184"
+  ],
+  "reportName": "trail report",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 1009 Norwood Hollow Rd; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Appalachian Ski Mountain",
+  "slug": "appalachian-ski-mountain",
+  "state": "NC",
+  "lat": 36.1744,
+  "lon": -81.6624,
+  "routes": [
+   "US-321"
+  ],
+  "road": "Ski Mountain Road off US-321 at Blowing Rock",
+  "radius": 12,
+  "report": "https://appskimtn.com/slope-report",
+  "reportName": "slope report",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Appalachian Ski Mtn\"; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Hatley Pointe",
+  "slug": "hatley-pointe",
+  "state": "NC",
+  "lat": 35.9547,
+  "lon": -82.5089,
+  "routes": [
+   "I-26"
+  ],
+  "road": "NC-213 from Mars Hill to Wolf Laurel, off I-26 and US-23",
+  "radius": 20,
+  "report": "https://hatleypointe.com/slope-report/",
+  "offCorpus": [
+   "NC-213",
+   "US-23"
+  ],
+  "reportName": "slope report",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 578 Valley View Circle (resort address, resort site); access from regional geography, confirm. Formerly Wolf Ridge; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Cataloochee Ski Area",
+  "slug": "cataloochee",
+  "state": "NC",
+  "lat": 35.5623,
+  "lon": -83.0903,
+  "routes": [
+   "I-40",
+   "US-19",
+   "US-276"
+  ],
+  "road": "Ski Lodge Road off US-19 at Maggie Valley, from I-40 exit 20",
+  "radius": 15,
+  "report": "https://cataloochee.com/the-mountain/snow-report/",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim \"Cataloochee Ski Area, Ski Lodge Road\"; access from regional geography, confirm; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
+ },
+ {
+  "name": "Ober Mountain",
+  "slug": "ober-mountain",
+  "state": "TN",
+  "lat": 35.7032,
+  "lon": -83.5588,
+  "routes": [
+   "US-441"
+  ],
+  "road": "US-441 in Gatlinburg, then Ski Mountain Road up to the ski area (or the Aerial Tramway)",
+  "radius": 10,
+  "report": "https://www.obergatlinburg.com/slope-report",
+  "reportName": "slope report",
+  "sources": "lat/lon: OpenStreetMap Nominatim geocode of the resort street address / base-area facility (2026-12-18); Nominatim of 1001 Parkway (resort address, resort site); public lift tickets confirmed on resort site; report URL fetched 200 on 2026-12-18. | ChatGPT + Gemini check 2026-12-18.",
+  "checked": "December 18, 2026"
  }
 ]
