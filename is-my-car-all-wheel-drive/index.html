@@ -349,14 +349,14 @@ f.addEventListener('submit',function(e){
   var r=(j.Results||[])[0]||{};var name=[r.ModelYear,r.Make,r.Model,r.Trim].filter(Boolean).join(' ');
   if(!r.Make){o.innerHTML='<p class="none">NHTSA could not decode that VIN. Check each character and try again.</p>';return;}
   var dt=drive(r.DriveType);var ax=parseInt(r.Axles,10);
-  last={drivetrain:dt,axles:ax>=3?'3+':(ax===2?'2':'')};
+  last={drivetrain:dt,axles:ax>=3?'3plus':(ax===2?'2':'')};
   if(dt==='NOT_SURE'){o.innerHTML='<div class="none"><strong>'+esc(name)+'</strong><br>NHTSA has no drivetrain on file for this VIN. That does not mean the car is not AWD. Check your owner\'s manual or the window sticker.</div>';}
   else{var w=WORD[dt==='4WD'?'FOURWD':dt];o.innerHTML='<div class="res"><strong>'+esc(name)+'</strong><br>NHTSA lists this VIN as <strong>'+w+'</strong> ('+esc(r.DriveType)+').'+(dt==='AWD'||dt==='4WD'?'<br>You still need chains in the car in chain areas. <a href="../do-all-wheel-drive-cars-need-chains/">See the rules</a>.':'')+'</div>';}
-  if(inApp)s.style.display='inline-block';
+  if(inApp&&dt!=='NOT_SURE')s.style.display='inline-block';
  }).catch(function(){o.innerHTML='<p class="none">NHTSA did not answer. Try again in a minute.</p>';});
 });
 s.addEventListener('click',function(){
- if(!last||!inApp)return;var dt=last.drivetrain==='NOT_SURE'?'not_sure':last.drivetrain;
+ if(!last||!inApp||last.drivetrain==='NOT_SURE')return;var dt=last.drivetrain;
  var msg={type:'milecheck-vehicle',drivetrain:dt,axles:last.axles};
  if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(JSON.stringify(msg));}
  else{location.href='milecheck://vehicle?drivetrain='+encodeURIComponent(dt)+(last.axles?'&axles='+encodeURIComponent(last.axles):'');}
