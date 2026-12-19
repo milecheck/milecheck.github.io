@@ -541,7 +541,7 @@ function extraBoxes(r, reg, part) {
         <p class="hint">Snowfall by day from the National Weather Service${(r.forecast || []).length > 1 ? ', for the base area and the upper mountain' : ' for the base area'}.</p>
         <div id="fcBody"><p class="hint">Loading the NWS forecast&hellip;</p></div>
       </div>`);
-  out.push(`      <div class="sk-box">
+  out.push(`      <div class="sk-box sk-snow">
         <h2>Snow report</h2>
         <p class="hint">Base depth, new snow in the last 24 and 48 hours, and lifts open come from ${esc(r.name)} itself. MileCheck has no licensed feed for the resort's numbers, so it links to them instead of copying them.</p>
         <a class="sk-btn" href="${esc(r.report)}" target="_blank" rel="noopener">Open the ${r.reportName ? esc(r.reportName) : esc(r.name) + ' snow report'}</a>${r.snotel ? `
@@ -626,13 +626,13 @@ function resortPage(r) {
   cards.push(['Official source', reg.trafficName, `${reg.name}'s traveler information site. The list of record for closures, restrictions and detours.`, reg.traffic, true]);
   const cardsHtml = cards.map(([k, h, p, href, ext]) => `      <a class="sk-cardlink" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="k">${k}</span><h3>${esc(h)}</h3><p>${p}</p></a>`).join('\n');
 
-  const plowBox = plows ? `      <div class="sk-box">
+  const plowBox = plows ? `      <div class="sk-box sk-plows">
         <h2>Plows on the road right now</h2>
         <p class="hint">${reg.dot} trucks reporting a position on ${esc(routesTxt)} within ${farTxt} of the base, or on any road within ${radiusTxt}. A pin is a position, not proof the road is open or bare. Trucks not heard from in 60 minutes are faded. <span id="plowSummary"></span></p>
         <ul id="plowList"><li class="none">Loading the ${reg.dot} feed&hellip;</li></ul>
         <p class="pn" id="plowCamNote" style="display:none"></p>
         <p class="pnote">Positions come from the trucks' own GPS, through ${reg.dot}, and refresh here every minute. "Last reported" is the truck's time, not ours.</p>
-      </div>` : `      <div class="sk-box">
+      </div>` : `      <div class="sk-box sk-cams">
         <h2>Cameras on the way to ${esc(r.name)}</h2>
         <p class="hint">The cameras on ${esc(routesTxt)} along the way up, plus any others within ${radiusTxt}, nearest to the base first. Tap one to find it on the map.</p>
         <ul id="camList"><li class="none">Loading ${reg.trafficName} cameras&hellip;</li></ul>
@@ -700,7 +700,7 @@ ${sp.html}
   <div class="sk-grid">
 ${extraBoxes(r, reg, 'snow')}
 ${plowBox}
-      <div class="sk-box">
+      <div class="sk-box sk-alerts">
         <h2 id="road-alerts">Road alerts</h2>
         <p class="hint">${reg.trafficName} reports on ${esc(routesTxt)} within ${farTxt} of the base, or on any road within ${radiusTxt} of the base: full closures, crashes, weather, hazards and lane or ramp closures. Scheduled closures are marked. Nothing listed means nothing posted, not an all-clear.</p>
         <ul id="alertList"><li class="none">Loading the ${reg.trafficName} feed&hellip;</li></ul>
