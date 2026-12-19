@@ -6,7 +6,9 @@ published: false
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-Checked on GitHub on Dec 18, 2026 at about 10:20 PM Pacific (full checks Dec 17 at 5 PM and Dec 18 at 8:50 AM, 11:30 AM and 4:45 PM). Every branch with work not on main is pushed and has a PR. No comments or reviews from anyone but Duet's own notes on any open PR in either repo since Dec 11.
+Checked on GitHub on Dec 19, 2026 at about 12:15 AM Pacific (full checks Dec 17 at 5 PM and Dec 18 at 8:50 AM, 11:30 AM, 4:45 PM and 10:20 PM).
+
+Since 10:20 PM Dec 18: desktop merged #58 (declutter: one small app row per page, support tab left, Ask Roy right) and committed a Grapevine winter storm note to main. Desktop opened #59 (draft, pass pages instant answer; conflicts with main on 13 pass pages), #60 (draft, dash page update block and hidden GoFundMe section), #61 (four pre-trip check articles; conflicts with #55 on `search-index.json` only) and #62 (Support tab and Ask Roy on all 284 ski pages). #18 now conflicts on 69 ski pages. No new comments. Every branch with work not on main is pushed and has a PR. No comments or reviews from anyone but Duet's own notes on any open PR in either repo since Dec 11.
 
 Since 4:45 PM Dec 18: Duet opened two drafts from Leah's Duet decisions that evening, #55 (sell only MileCheck's own data, take the DOT feed offers off the business pages) and #57 (short "Sponsor this slot" page for the app's sponsor card). Desktop merged #53, #54 and #56 (own map test pages and live layers) and committed straight to main: about 220 new ski resort pages (283 now, was 63), a Ski item in the site menu, new ski page layouts, count boxes removed from every page, map scrolling that passes over the map, and a scheduled `/storms/` rebuild (every 3 hours plus 5 AM and 6 PM Pacific). #18's conflicts are now only on ski pages (67); it no longer conflicts on the sponsor pages. dot-jobs failed again on Oregon 429s at 9:29 PM. Privacy repo unchanged since Dec 9.
 
@@ -48,6 +50,10 @@ Privacy main hasn't changed since Dec 9.
 | any time | #39 (draft) | Oregon and Idaho storm page: notes file and a noindex mockup only | Can merge | Two new files. Nine picks for Leah (section 3). Merging it doesn't build the page. |
 | any time, or close | #50 (draft) | API docs from Leah's Nov 25 desktop commit: `POST /v1/bridges/subscribe`, `GET /v1/health`, changelog entry | Can merge alone; conflicts with #55 on `api/index.html` and `api/changelog/index.html` | The subscribe endpoint is a drawbridge feed product, which Leah ruled out on Dec 18 ("not reselling API feeds"). My suggestion: close #50; if the health check should be documented, add only `/v1/health` to #55 once it's confirmed live. |
 | a | #55 (draft, new) | Sell only MileCheck's own data: DOT feed offers removed from /api/, /api/plan/, /partners/, /fleets/, home FAQ, 11 articles and 120 pass and road condition pages (169 files) | Can merge | Merge after #39 and before #19. 11 questions in the PR (section 3). Phone preview: https://claude.ai/artifact/9LrFkL6SiNZb57WoNodckg |
+| any time | #61 (desktop's) | Four pre-trip check articles the app's Pre-trip Check links to | Can merge | Conflicts with #55 on `search-index.json` only: keep both, run `node scripts/build-search-index.mjs`. |
+| any time | #62 (desktop's) | Support tab and Ask Roy on the 284 ski pages | Can merge | Merge before #18; then #18 re-runs its skip link script on the ski pages. |
+| hold | #59 (desktop draft) | Pass pages: instant answer first | **Conflicts with main** on 13 pass pages (the pass job rewrites them) | Waits on Leah's go. Change the pass page generator, not the pages. |
+| hold | #60 (desktop draft) | Dash page: latest update block and GoFundMe section | Can merge | GoFundMe section stays hidden until a real GoFundMe address is set. Merge once the profile is public and the address is in. |
 | b | #57 (draft, new) | "Sponsor this slot" page at /sponsor/slot/ (noindex) and the sponsor banner says "slot" and links there | Can merge (also with #55) | Merge after #55, only once the price and Stripe link are filled in. 10 questions in the PR. The app needs a link change too. Mockup: https://claude.ai/artifact/72isU2Eyv9zywpKzpFnvK2 |
 | 1 | #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | **Conflicts with main** on `pricing/index.html` (new Dec 18, after #37 merged) | Small fix, see section 2. |
 | 2 | #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
@@ -65,7 +71,7 @@ Privacy main hasn't changed since Dec 9.
 | close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Ask Leah whether to close it. |
 | last | #20 (draft) | This notes file (`published: false`) | Can merge | Merge or close once everything here is handled. |
 
-Merged since Dec 14 (by desktop), nothing to do here: #41 to #49, #51, #52, #37, #53, #54 and #56 (Dec 18).
+Merged since Dec 14 (by desktop), nothing to do here: #41 to #49, #51, #52, #37, #53, #54, #56 (Dec 18) and #58 (Dec 19).
 
 ## 2. Conflicts and how to fix them
 
@@ -170,7 +176,7 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 - **New ski pages:** about 220 resort pages added Dec 18. Phone-check a few, and check the sitemap and search index list them.
 
 - **GoFundMe profile (Leah's account setting, not code).** Leah, Dec 18 10:18 PM: "I thought I had asked my Claude desktop to make my profile not private, and now it's still private, so add that to the PRs to like make sure we do that. GoFundMe is a way that I'm going to get, revenue money in, so we should take it seriously." To do: set her GoFundMe profile to public in GoFundMe's settings, then confirm it while signed out (private window).
-  - Found on Dec 18: the website repo has no link to GoFundMe on main or any branch. The only mention in the milecheck GitHub org is a doc in `milecheck-ai-handoff` (`docs/ai-roles-2026-12-17.md`), not the site. The app wasn't checked from here.
+  - Found on Dec 18: the website repo had no link to GoFundMe on main or any branch. Since then desktop's draft #60 adds a GoFundMe section to the dash page, hidden until its GoFundMe address is set. The only mention in the milecheck GitHub org is a doc in `milecheck-ai-handoff` (`docs/ai-roles-2026-12-17.md`), not the site. The app wasn't checked from here.
   - Leah, Dec 18 11:58 PM: "it's good that we don't charge anyone online, and the website's completely free, because it's like donations go to the website, like server costs, because basically we aren't reselling the DOT data, we're providing it for free." So: (1) the fundraiser page and any site wording about donations say they cover server costs and keep the site free; (2) never call donations tax-deductible anywhere, since MileCheck LLC isn't a charity; (3) the lawyer reviews that wording together with the API terms (#55).
   - My suggestion (pushback): MileCheck does charge some people online. The app has a paid subscription, #55 keeps the mile marker API and file license for sale, and #57 adds a paid sponsor slot through Stripe. So say "free for drivers" or "the website is free to use", not "we don't charge anyone", or the fundraiser wording won't match the pricing and sponsor pages.
   - My suggestions (Leah decides): add a GoFundMe link where readers already chip in (the support card and the About page), once the profile is public, and check the app's link if it has one; make sure the fundraiser page says plainly what the money pays for; check GoFundMe's inbox regularly, since donor messages land there, and ignore scam patterns such as vague offers for "your organization", asks to move off GoFundMe, or asks for payment details.
