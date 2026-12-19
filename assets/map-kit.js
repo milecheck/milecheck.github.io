@@ -818,9 +818,13 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     layers = layers.filter(function (l) { return /camera/i.test(l.label); }).concat(layers.filter(function (l) { return !/camera/i.test(l.label); }));
     // Weather radar on every map, off by default (Leah, 10-24). Same NEXRAD composite the
     // app's map uses (Iowa State Mesonet, refreshed about every 5 minutes upstream).
-    layers.unshift({ label: 'Weather radar', color: '#2563EB', layer: radarLayer() });
-    // Ski resorts and mountain passes open with radar and road weather on (Leah 12/18).
-    if (SNOWY) layers[0].layer.addTo(gm);
+    // A page with its own radar switch sets mcMapOptions.radar = false, so the map keeps a
+    // single radar switch (the weather page, idea F of the radar mockup, 12/19).
+    if (O.radar !== false) {
+      layers.unshift({ label: 'Weather radar', color: '#2563EB', layer: radarLayer() });
+      // Ski resorts and mountain passes open with radar and road weather on (Leah 12/18).
+      if (SNOWY) layers[0].layer.addTo(gm);
+    }
     var bases = O.bases || {};
     var baseNames = Object.keys(bases);
     var Opts = L.Control.extend({
