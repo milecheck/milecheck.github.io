@@ -1590,10 +1590,27 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
       var m = c.parentNode && c.parentNode.querySelector('.leaflet-container');
       if (!m) return;
       var mr = m.getBoundingClientRect(), pr = c.parentNode.getBoundingClientRect();
-      var v = wide ? '' : Math.round(mr.height * 0.6) + 'px', bt = Math.max(0, Math.round(pr.bottom - mr.bottom)) + 22 + 'px';
+      var cap = Math.floor(mr.height * 0.6) - 1, v = cap + 'px', bt = Math.max(0, Math.round(pr.bottom - mr.bottom)) + 22 + 'px';
       if (c.style.maxHeight !== v) c.style.maxHeight = v;
       if (c.style.bottom !== bt) c.style.bottom = bt;
+      if (c.offsetParent !== null) fitImage(c, cap);
     });
+    Array.prototype.forEach.call(document.querySelectorAll('.mc-sheet.mc-on'), function (s) {
+      var m = s.parentNode; if (m) fitImage(s, Math.floor(m.getBoundingClientRect().height * 0.6) - 1);
+    });
+  }
+  // The camera picture gets whatever height is left after the title, nav, caption and time, so the
+  // whole card fits inside the cap without scrolling (12-19: the picture was cut off at 375-430).
+  function fitImage(c, cap) {
+    var img = c.querySelector('.cc-img') || c.querySelector('img');
+    if (!img) return;
+    img.style.maxHeight = '';
+    var cs = getComputedStyle(c), padB = parseFloat(cs.borderBottomWidth) || 0;
+    var ih = img.getBoundingClientRect().height;
+    var t = c.querySelector('.cc-title'), side = t && t.getBoundingClientRect().left > img.getBoundingClientRect().right - 1;
+    var other = side ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + padB + (parseFloat(cs.borderTopWidth) || 0) : c.scrollHeight + padB - ih;
+    var v = Math.max(60, Math.floor(cap - other - 2)) + 'px';
+    img.style.maxHeight = v;
   }
   function sync() { capCards(); root.classList.toggle('mc-sheet-open', !!(document.querySelector('.mc-sheet.mc-on') || cardOpen())); }
   var P = L.Popup.prototype, onAdd = P.onAdd, onRemove = P.onRemove, adjust = P._adjustPan;
@@ -1638,6 +1655,11 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
     if (!window.MutationObserver) return;
     var mo = new MutationObserver(sync);
     Array.prototype.forEach.call(document.querySelectorAll('.co-card,.sk-card'), function (c) { mo.observe(c, { attributes: true, attributeFilter: ['style', 'class'] }); });
+    // New card content and late-loading pictures change the heights, so fit again.
+    var mo2 = new MutationObserver(function () { requestAnimationFrame(sync); });
+    Array.prototype.forEach.call(document.querySelectorAll('.co-card,.sk-card,.leaflet-container'), function (c) { mo2.observe(c, { childList: true, subtree: true }); });
+    document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest && t.closest('.co-card,.sk-card,.mc-sheet')) sync(); }, true);
+    window.addEventListener('resize', function () { requestAnimationFrame(sync); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();
