@@ -197,7 +197,7 @@ function slot({ kind, slug, state, name, size }) {
   const { key, sponsor } = resolve(cfg, keysFor(kind, { slug, state }), day);
   const house = Object.assign({ url: '/sponsor/', cta: 'Learn more', title: 'Want to advertise with us?', copy: '' }, cfg.house || {});
   // Monthly Highway Report pages sell the NEXT report, not the page (Leah 10/1).
-  if (/road-report|highway-report/.test(slug)) Object.assign(house, { title: "Be MileCheck's one sponsor next month.", copy: 'A bar on every page of the site and the top of the app Menu. $1,499 a month.', sub: true, newTab: true, url: '/sponsor/slot/', cta: 'Book it' }); // 2026-12-19 (Leah): one global monthly sponsor, site + app, sold at /sponsor/slot/ // monthly sponsor page; price lives on that page (12/11 soft launch)
+  if (/road-report|highway-report/.test(slug)) Object.assign(house, { title: "Monthly sponsor spot. $1,499 a month.", copy: 'Your business on every page of the site and the top of the app Menu. The site had 91,739 visits in the last 30 days.', sub: true, newTab: true, url: '/sponsor/slot/', cta: 'Click here for more information' }); // 2026-12-19 (Leah): one global monthly sponsor, site + app, sold at /sponsor/slot/ // monthly sponsor page; price lives on that page (12/11 soft launch)
   placed.push({ slotKey, name, via: key, sponsorId: sponsor ? sponsor.id : 'house' });
   return {
     key: slotKey,
