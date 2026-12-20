@@ -45,6 +45,7 @@
     '.mcs-beta{font-size:11px;font-weight:700;color:#0f7a4f;border:1px solid #0f7a4f;border-radius:4px;padding:0 4px;margin-left:4px}' +
     '.mcs-ask p.mcs-d{margin:0 0 6px;font-size:13px;color:#5d6370}.mcs-back{min-height:44px;border:0;background:none;color:#0f7a4f;font:inherit;cursor:pointer;padding:0}' +
     '.mcs-ask form{display:flex;flex-direction:column;gap:8px}.mcs-ask textarea{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #c9ced6;border-radius:10px}' +
+    '.mcs-dots i{display:inline-block;font-style:normal;animation:mcsDot 1.2s infinite}.mcs-dots i:nth-child(2){animation-delay:.2s}.mcs-dots i:nth-child(3){animation-delay:.4s}@keyframes mcsDot{0%,60%,100%{opacity:.2}30%{opacity:1}}@media (prefers-reduced-motion:reduce){.mcs-dots i{animation:none;opacity:1}}' +
     '.mcs-go{min-height:44px;border:0;border-radius:10px;background:#0f7a4f;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}.mcs-go:disabled{opacity:.6}' +
     '.mcs-ans{margin-top:10px;padding:10px 12px;background:#f1f7f4;border-radius:10px;font-size:14px}.mcs-ans a{display:inline-flex;align-items:center;min-height:44px;color:#0f7a4f;font-weight:600}.mcs-qc{color:#5d6370;font-size:13px;margin:6px 0 0}' +
     '.mcs-fab{position:fixed;z-index:99980;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:#fff;border:2px solid #0f7a4f;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0;overflow:hidden;cursor:pointer}.mcs-fab img{width:100%;height:100%;object-fit:cover;object-position:top}.mcs-fab.map{bottom:calc(96px + env(safe-area-inset-bottom,0px))}' +
@@ -210,7 +211,7 @@
         e.preventDefault();
         var q = ta.value.trim();
         if (!q || go.disabled) return;
-        go.disabled = true; out.hidden = false; out.textContent = 'Checking the DOT feeds...';
+        go.disabled = true; out.hidden = false; out.innerHTML = 'Checking the DOT feeds<span class="mcs-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>';
         track('ask_roy_question', { variant: variant });
         fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q }) })
           .then(function (r) { return r.json(); })
