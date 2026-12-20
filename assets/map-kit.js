@@ -1468,7 +1468,7 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
     if (st.busy) return;
     st.busy = true;
     st.btn.disabled = true;
-    st.btn.textContent = 'Refreshing…';
+    st.btn.classList.add('is-busy');
     var u = st.base + (st.base.indexOf('?') < 0 ? '?' : '&') + 'fresh=1&t=' + Date.now();
     fetch(u, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1491,7 +1491,7 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
       st.busy = false;
       st.last = Date.now();
       st.btn.disabled = false;
-      st.btn.textContent = 'Refresh picture';
+      st.btn.classList.remove('is-busy');
       render(st);
     });
   }
@@ -1511,7 +1511,7 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cc-refresh';
-    btn.textContent = 'Refresh picture';
+    btn.textContent = '\u21BB'; btn.setAttribute('aria-label', 'Refresh picture'); btn.title = 'Refresh picture';
     row.appendChild(text);
     row.appendChild(btn);
     var a = img.closest ? img.closest('a') : null;

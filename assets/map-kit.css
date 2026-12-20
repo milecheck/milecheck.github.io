@@ -214,7 +214,12 @@ html .co-layers .co-key{margin-top:8px;}
 /* Camera pictures: age line and Refresh button (map-kit.js section 8, 11-02) */
 .cc-age{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;}
 .cc-age .cc-age-t{flex:1 1 180px;min-width:0;}
-.cc-refresh{min-height:44px;padding:0 14px;border:1px solid #c9d0d6;border-radius:8px;background:#fff;color:#0E1116;font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;}
+.cc-refresh{width:32px;height:32px;min-height:32px;padding:0;flex:0 0 32px;border:1px solid #c9d0d6;border-radius:50%;background:#fff;color:#0E1116;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;}
+/* No store buttons on camera cards at any size (Leah 12/19: cluttery). The page app row is the one prompt. */
+.cc-app{display:none!important;}
+.cc-refresh.is-busy{animation:cc-spin 1s linear infinite;}
+@keyframes cc-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cc-refresh.is-busy{animation:none;opacity:.6}}
 .cc-refresh:disabled{opacity:.6;cursor:default;}
 /* Touch targets (audit 11/11): map buttons and the credit link are at least 44px on touch screens.
    Last in the file so it wins over the landscape-phone 28px rule above. */
