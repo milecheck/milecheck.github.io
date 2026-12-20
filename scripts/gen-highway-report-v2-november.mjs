@@ -108,8 +108,8 @@ const CSS = `<style data-v2>
 .v2-ann b{display:block;font-size:16px;margin-bottom:6px}.v2-ann p{margin:0 0 8px;font-size:15px;line-height:1.55}.v2-ann a{font-weight:700;color:#0f7a4f}
 .v2-rel{margin:4px 0 22px;font-size:13px;line-height:1.6;color:#5C6670}.v2-rel a{color:#0f7a4f;font-weight:600}
 @media (max-width:420px){.v2-rank a{grid-template-columns:96px 1fr 56px;font-size:13.5px}}
-  .v2-recap{background:#F4F8F6;border-left:4px solid #0f7a4f;border-radius:8px;padding:14px 16px;margin:18px 0 22px}.v2-recap strong{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0f7a4f;margin-bottom:6px}.v2-recap p{margin:0;font-size:17px;line-height:1.6}.spon-strip{margin:0 0 14px;padding:7px 12px;border:1px solid #cfe3d7;border-radius:8px;background:#f3f7f4;font-size:13.5px;line-height:1.35;color:#1f3b2d;}
-  .spon-strip a{color:#0f7a4f;font-weight:700;}
+  .v2-recap{background:#F4F8F6;border-left:4px solid #0f7a4f;border-radius:8px;padding:14px 16px;margin:18px 0 22px}.v2-recap strong{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0f7a4f;margin-bottom:6px}.v2-recap p{margin:0;font-size:17px;line-height:1.6}.spon-strip{margin:0 0 16px;border:1px solid #cfe3d7;border-radius:12px;background:linear-gradient(90deg,#f3f7f4,#fff 45%);}.spon-strip a{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px 12px 10px;text-decoration:none;color:#1f3b2d;box-sizing:border-box;}.spon-strip img{flex:none;height:52px;width:auto;margin:0}.spon-strip .st{flex:1;min-width:0;font-size:14px;line-height:1.35}.spon-strip .st strong{display:block;color:#0f7a4f;font-weight:800}.spon-strip .cta{flex:none;font-size:13.5px;font-weight:700;color:#0f7a4f;white-space:nowrap}.spon-strip a:hover .cta{text-decoration:underline}@media(max-width:600px){.spon-strip a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:3px;padding:12px 12px 12px 8px;min-height:76px}.spon-strip img{height:46px;grid-row:1/3;align-self:center}.spon-strip .st{font-size:12.5px}.spon-strip .st strong{font-size:14px}.spon-strip .cta{grid-column:2}}
+  
 </style>`;
 
 const mixBar = (c, k, r, o) => { const t = c + k + r + o || 1; return `<div class="v2-mix" role="img" aria-label="${c} crash, ${k} closure, ${r} roadwork, ${o} other"><i class="c" style="flex:${c}"></i><i class="k" style="flex:${k}"></i><i class="r" style="flex:${r}"></i><i class="o" style="flex:${o}"></i></div>`; };
@@ -276,7 +276,7 @@ q('[data-x]').onclick=function(){p.hidden=true};q('[data-go]').addEventListener(
 const LINK = (from) => `<a href="/report/?from=${encodeURIComponent(from)}" target="_blank" rel="opener">`;
 const setTitle = (h, T) => h.replace(/<title>[^<]*<\/title>/, `<title>${esc(T)}</title>`)
   .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"/g, (m, a) => `${a}${esc(T)}"`);
-const SPON_STRIP = `<p class="spon-strip" id="spon" data-slot="article:highway-report" data-sponsor="house">Be MileCheck's monthly sponsor: this report, a banner on every page and the app Menu, $1,499 a month. <a href="mailto:sales@milecheckapp.com?subject=Sponsor%20the%20next%20Highway%20Report" data-spon-link>Email us</a>.</p>`;
+const SPON_STRIP = `<div class="spon-strip" id="spon" data-slot="article:highway-report" data-sponsor="house"><a href="/sponsor/slot/" target="_blank" rel="noopener" data-spon-link><img src="/images/sponsors/roy-sponsor.png" width="276" height="235" alt="" loading="lazy" decoding="async"><span class="st"><strong>Be MileCheck's one sponsor next month.</strong>A bar on every page of the site and the top of the app Menu. $1,499 a month.</span><span class="cta">Book it →</span></a></div>`;
 const finish = (h, from) => {
   h = h.replace(/<p class="mc-cta-line"[\s\S]*?<\/p>/, ''); // the old top line
   h = h.replace(/(<p class="mc-cta-sub">)<a href="#subscribe"[^>]*>[^<]*/g, `$1${LINK(from)}Get the next report &rarr;`); // national: link under the state picker
