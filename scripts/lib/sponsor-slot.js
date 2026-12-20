@@ -119,7 +119,7 @@ function slotHtml(slotKey, sponsor, house, size) {
     // House version: Roy on the left, pointing at the message (Leah, 2026-09-24).
     // The placeholder is a crop of roy-crew.png until the pointing Roy arrives.
     return `  <aside class="spon spon-house${mini}" id="spon" data-slot="${esc(slotKey)}" data-sponsor="house" aria-label="Sponsor">
-    <img class="spon-roy" src="${esc(safeHref(house.roy, { tel: false }) || '/images/sponsors/roy-sponsor.png')}" width="276" height="235" alt="" loading="lazy" decoding="async">
+    ${house.logoSlot ? '<span class="spon-roy spon-logo-slot" style="flex:none;display:flex;align-items:center;justify-content:center;width:120px;min-height:60px;border:2px dashed #0f7a4f;border-radius:10px;color:#0f7a4f;font-weight:800;font-size:13px;text-align:center;padding:6px;">Your logo here</span>' : `<img class="spon-roy" src="${esc(safeHref(house.roy, { tel: false }) || '/images/sponsors/roy-sponsor.png')}" width="276" height="235" alt="" loading="lazy" decoding="async">`}
     <a class="spon-body" href="${esc(safeHref(house.url, { tel: false }) || '/sponsor/')}"${house.newTab ? ' target="_blank" rel="noopener"' : ''} data-spon-link>
       <span class="spon-text"><strong>${esc(house.title || 'Want to advertise with us?')}</strong>${house.copy ? (house.sub ? '<span class="spon-sub">' + esc(house.copy) + '</span>' : ' ' + esc(house.copy)) : ''}</span>
       <span class="spon-cta">${esc(house.cta)} →</span>
@@ -197,7 +197,7 @@ function slot({ kind, slug, state, name, size }) {
   const { key, sponsor } = resolve(cfg, keysFor(kind, { slug, state }), day);
   const house = Object.assign({ url: '/sponsor/', cta: 'Learn more', title: 'Want to advertise with us?', copy: '' }, cfg.house || {});
   // Monthly Highway Report pages sell the NEXT report, not the page (Leah 10/1).
-  if (/road-report|highway-report/.test(slug)) Object.assign(house, { title: "Monthly sponsor spot. $1,499 a month.", copy: 'Your business on every page of the site and the top of the app Menu. The site had 91,739 visits in the last 30 days.', sub: true, newTab: true, url: '/sponsor/slot/', cta: 'Click here for more information' }); // 2026-12-19 (Leah): one global monthly sponsor, site + app, sold at /sponsor/slot/ // monthly sponsor page; price lives on that page (12/11 soft launch)
+  if (/road-report|highway-report/.test(slug)) Object.assign(house, { title: "See your logo here!", copy: 'One sponsor a month on every page of milecheckapp.com and inside the MileCheck app. $1,499 a month. 91,739 site visits in the last 30 days.', sub: true, newTab: true, url: '/sponsor/slot/', cta: 'Click here for more information', logoSlot: true }); // 2026-12-19 (Leah): one global monthly sponsor, site + app, sold at /sponsor/slot/ // monthly sponsor page; price lives on that page (12/11 soft launch)
   placed.push({ slotKey, name, via: key, sponsorId: sponsor ? sponsor.id : 'house' });
   return {
     key: slotKey,
