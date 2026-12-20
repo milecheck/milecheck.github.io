@@ -733,7 +733,7 @@ for (const st of Object.keys(NAMES)) {
   }
   const rf = RF && RF.facts[st];
   if (rf && rf.text) parts.push(  // shown whether or not the Instagram post has run (Leah 2026-11-06: "there's no fun fact for UT")
-    `<aside class="road-fact"><p class="rf-k">${name} road fact</p><p class="rf-h">Did you know?</p><p class="rf-t">${esc(rf.text).replace(/\b((?:I|US|H)-\d+)/g, '<span style="white-space:nowrap">$1</span>')}</p><p class="rf-s"><a href="${RF.instagram}" target="_blank" rel="noopener">More road facts on Instagram</a></p></aside>`);
+    `<aside class="road-fact"><p class="rf-k">${name} road fact</p><p class="rf-h">Did you know?</p><p class="rf-t">${esc(rf.text).replace(/\b((?:I|US|H)-\d+)/g, '<span style="white-space:nowrap">$1</span>')}</p></aside>`);
   parts.push(`<p style="margin-top:34px;">See the <a href="../road-report-${KEY}.html">national report</a> or <a href="index.html">another state or province</a>.</p>`);
   const h1 = `MileCheck Highway Report: ${name}, ${MONTH_NAME} ${YEAR}`;
   const h1Html = `MileCheck Highway Report:<br>${esc(name)}, ${MONTH_NAME} ${YEAR}`; // Leah 2026-11-06: break after the colon
