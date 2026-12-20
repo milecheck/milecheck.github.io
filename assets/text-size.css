@@ -1,0 +1,17 @@
+/* Text size (Normal, Larger 112%, Largest 125%). text-size-adjust grows every piece of text,
+   px-sized included, and leaves images and map tiles alone. iPhone Safari and Android Chrome honor it.
+   Desktop browsers ignore it; desktop readers already have Ctrl/Cmd + for page zoom. */
+html[data-ts="1"]{-webkit-text-size-adjust:112%;text-size-adjust:112%}
+html[data-ts="2"]{-webkit-text-size-adjust:125%;text-size-adjust:125%}
+html[data-ts="1"] .site-footer,html[data-ts="2"] .site-footer{overflow-wrap:anywhere}
+html[data-ts="2"] table{overflow-wrap:anywhere}
+.mc-ts{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;padding:0 10px;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;font:700 15px/1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mc-ts small{font-size:11px;margin-right:1px}
+.mc-ts[aria-pressed="true"]{background:#e8a013;color:#23261f;border-color:#e8a013}
+.mc-ts:focus-visible{outline:3px solid #ffd479;outline-offset:2px}
+.mc-ts-wrap{margin-left:auto;margin-right:8px;display:inline-flex}
+.mc-ts-group{display:flex;gap:8px;align-items:center;margin:12px 0 0}
+.mc-ts-group span{font-size:14px}
+.mc-ts-wrap + .mc-nav-toggle,.mc-ts-wrap + .nav-toggle{margin-left:0}
+/* Laptop browsers ignore text-size-adjust and already zoom with Ctrl/Cmd +, so the button is phone and tablet only. */
+@media (hover:hover) and (pointer:fine){.mc-ts-wrap{display:none}}
