@@ -276,7 +276,7 @@ q('[data-x]').onclick=function(){p.hidden=true};q('[data-go]').addEventListener(
 const LINK = (from) => `<a href="/report/?from=${encodeURIComponent(from)}" target="_blank" rel="opener">`;
 const setTitle = (h, T) => h.replace(/<title>[^<]*<\/title>/, `<title>${esc(T)}</title>`)
   .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"/g, (m, a) => `${a}${esc(T)}"`);
-const SPON_STRIP = `<div class="spon-strip" id="spon" data-slot="article:highway-report" data-sponsor="house"><a href="/sponsor/slot/" target="_blank" rel="noopener" data-spon-link><img src="/images/sponsors/roy-sponsor.png" width="276" height="235" alt="" loading="lazy" decoding="async"><span class="st"><strong>See your logo here!</strong>One sponsor a month on every page of milecheckapp.com and inside the MileCheck app. $1,499 a month. 91,739 site visits in the last 30 days.</span><span class="cta">Click here for more information →</span></a></div>`;
+const SPON_STRIP = `<div class="spon-strip" id="spon" data-slot="article:highway-report" data-sponsor="house"><a href="/sponsor/slot/" target="_blank" rel="noopener" data-spon-link><img src="/images/sponsors/roy-sponsor.png" width="276" height="235" alt="" loading="lazy" decoding="async"><span class="st"><strong>MileCheck had 127,257 page views last month, plus 3,337 active app users.</strong>Sponsor this slot to get your name in front of drivers this winter.</span><span class="cta">Learn more →</span></a></div>`;
 const finish = (h, from) => {
   h = h.replace(/<p class="mc-cta-line"[\s\S]*?<\/p>/, ''); // the old top line
   h = h.replace(/(<p class="mc-cta-sub">)<a href="#subscribe"[^>]*>[^<]*/g, `$1${LINK(from)}Get the next report &rarr;`); // national: link under the state picker
