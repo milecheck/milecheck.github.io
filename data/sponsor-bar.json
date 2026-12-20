@@ -1,0 +1,16 @@
+{
+  "_readme": [
+    "The sponsor bar at the top of every page on milecheckapp.com, sold at /sponsor/slot/ (Leah, 2026-12-19). One sponsor at a time.",
+    "Leave name empty and no bar shows anywhere. That is the normal state between sponsors.",
+    "To switch a sponsor on: fill name, url, start and end, then commit and push this one file. No page rebuild. The bar shows on the start date and stops after the end date, both inclusive, by Pacific time.",
+    "name: the business name as they want it shown, up to 60 characters. url: their link, must start with https://. line: optional, one short sentence, up to 90 characters. cta: optional link words, defaults to Visit.",
+    "A bad link (not https), a missing date or an end date before the start date shows no bar at all, so check the page after pushing.",
+    "Clicks on the bar are counted in Google Analytics as the event sponsor_click, with the sponsor's name. Page views between start and end are the bar's views."
+  ],
+  "name": "",
+  "url": "",
+  "line": "",
+  "cta": "",
+  "start": "",
+  "end": ""
+}
