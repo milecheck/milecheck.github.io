@@ -9,8 +9,10 @@ const STRIP = /<!-- app-block:start -->[\s\S]*?<!-- app-block:end -->/g;
 const block = slug => `<!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=${slug}-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3D${slug}-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end -->`;
 function dropCoApp(s) { const i = s.indexOf('<div class="co-app"'); if (i < 0) return s; const re = /<div\b|<\/div>/g; re.lastIndex = i; let d = 0, m; while ((m = re.exec(s))) { d += m[0] === '</div>' ? -1 : 1; if (!d) return s.slice(0, i) + s.slice(m.index + 6); } return s; }
 let changed = 0;
+// Highway Report pages already carry their one app box ("The live version is in the app"); never add a second (Leah 12/18).
+const HR = /^blog\/(highway-report-|road-report-)/;
 for (const f of pages) {
-  if (!existsSync(f)) continue;
+  if (HR.test(f) || !existsSync(f)) continue;
   const o = readFileSync(f, 'utf8');
   // A card that carries the desktop QR (class="mc-qr", maps/mile-markers 12/13) is hand-kept: leave it alone.
   if ((o.match(STRIP) || []).some(b => b.includes('class="mc-qr"'))) continue;

@@ -113,7 +113,8 @@ const ICON_PATHS = {
 const svgIcon = (k, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[k] || ''}</svg>`;
 const iconTile = (w) => w.img ? `<img src="${esc(w.img)}" width="44" height="44" alt="" loading="lazy" style="flex:none;width:44px;height:44px;object-fit:contain;aspect-ratio:1/1;border-radius:10px;">` : `<span class="wn-ic">${svgIcon(w.icon)}</span>`;
 // Call-to-action block at the end of the national report (Leah 2026-11-02): the app, the email report,
-// sharing, the dash display, the other apps and social. Replaces the single "live version" box there.
+// sharing, the dash display, the other apps and social. No app download card here: the "live version" box above
+// is the page's one app prompt (Leah 2026-12-18).
 function nextSteps(rel) {
   // List rows like What's new, not tiles (Leah 2026-11-02).
   const card = (title, text, actions, lead = '', big = false) => `<div class="wn-card${big ? ' wn-card--big' : ''}">${lead ? `<span style="flex:none;display:flex;gap:6px;">${lead}</span>` : ''}<div style="min-width:0;flex:1;"><span class="wn-t">${title}</span><p>${text}</p><span style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">${actions}</span></div></div>`;
@@ -130,7 +131,6 @@ function nextSteps(rel) {
   return `<section style="margin:20px 0 48px;">
         <h2 class="rc" style="margin:0 0 14px;">Keep up with MileCheck</h2>
         <div class="wn-grid">
-        ${card('Get the app, or pass it on', 'If the report is useful, we would be glad if you downloaded MileCheck or shared it with a friend who drives. Live state DOT feeds in all 50 states (some publish work zones only), British Columbia, Alberta and Manitoba, with your nearest mile marker.', btn('https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=highway-report-cta&amp;mt=8', 'App Store') + btn('https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dhighway-report-cta', 'Google Play') + shareApp, `<img src="${rel}images/app-icons/milecheck.png" width="44" height="44" alt="" loading="lazy" style="width:44px;height:44px;border-radius:10px;">`)}
         ${card('Get the Highway Report by email', 'Once a month, plus special reports like Thanksgiving travel. No spam.', btn('#subscribe', 'Sign up').replace('<a ', '<a onclick="var c=document.querySelector(\'.mc-cta-line a\');if(c){c.click();return false}" '), `<span class="wn-ic">${svgIcon('mail')}</span>`, true)}
         ${card('Share this report', 'Send it to someone who drives for work. On a phone, Share opens your text and email apps. On a computer, email it or copy the link.', share, `<span class="wn-ic">${svgIcon('share')}</span>`)}
         ${card('Request a map or a feature', 'Want a map we do not have yet, or something in the app? Tell us. Every note gets read.', btn('mailto:feedback@milecheckapp.com?subject=Request%3A%20a%20map%20or%20a%20feature', 'Email feedback@milecheckapp.com'), `<span class="wn-ic">${svgIcon('mail')}</span>`)}
@@ -280,12 +280,14 @@ function pageHtml({ rel, canonical, pageTitle, description, h1, h1Html, byline, 
 
 ${body}
 
-${wide ? nextSteps(rel) : `      <div class="article-cta">
+      <!-- One app download prompt per page (Leah 2026-12-18): this box is it. nextSteps carries no app card. -->
+      <div class="article-cta">
         <h3>The live version is in the app.</h3>
         <p>MileCheck shows state DOT feeds for crashes, closures, and delays in all 50 states, British Columbia, Alberta and Manitoba as they are published, with your nearest mile marker, or kilometre marker in Canada.</p>
         <a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&mt=8" class="btn btn-primary" target="_blank" rel="noopener">App Store</a>
         <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" class="btn btn-primary" target="_blank" rel="noopener">Google Play</a>
-      </div>`}
+      </div>
+${wide ? nextSteps(rel) : ''}
 ${wide ? pickBlock('-3') : ''}
 
       <p class="article-note">Built from MileCheck's archive of state DOT road feeds. A new Highway Report comes out at the start of every month.</p>

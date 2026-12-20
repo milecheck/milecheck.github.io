@@ -29,6 +29,6 @@ export function fix(s) {
 }
 if (process.argv[2] === 'run') {
   let n = 0; const by = {};
-  (function walk(d){ for (const f of readdirSync(d,{withFileTypes:true})) { if (['.git','node_modules','maptest'].includes(f.name)) continue; const p=d+'/'+f.name; if (f.isDirectory()) walk(p); else if (f.name==='index.html') { const s=readFileSync(p,'utf8'); if (!s.includes('co-cta') && !s.includes('ski-app')) continue; const [o,c]=fix(s); if (c) { writeFileSync(p,o); n++; const k=p.split('/')[1]; by[k]=(by[k]||0)+1; } } } })('.');
+  (function walk(d){ for (const f of readdirSync(d,{withFileTypes:true})) { if (['.git','node_modules','maptest'].includes(f.name)) continue; const p=d+'/'+f.name; if (/^\.\/blog\/(highway-report-|road-report-)/.test(p)) continue; if (f.isDirectory()) walk(p); else if (f.name==='index.html') { const s=readFileSync(p,'utf8'); if (!s.includes('co-cta') && !s.includes('ski-app')) continue; const [o,c]=fix(s); if (c) { writeFileSync(p,o); n++; const k=p.split('/')[1]; by[k]=(by[k]||0)+1; } } } })('.');
   console.log(n, JSON.stringify(by));
 }
