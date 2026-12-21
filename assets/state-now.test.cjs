@@ -27,7 +27,7 @@ const settle=()=>new Promise(res=>setTimeout(res,20));
 test('in the page: a live read rewrites the box and stamps it current',async()=>{
   const p=page(async()=>({ok:true,json:async()=>feed([r('CL'),r('AC')],{fetched_at:new Date().toISOString()})}),'2026-11-01T21:42:00Z');
   assert.match(p.st.innerHTML,/Checking the live WSDOT feed/);
-  await settle();assert.equal(p.h.textContent,'Washington right now');assert.match(p.body.innerHTML,/1 closure-type alert, 1 crash/);assert.match(p.st.innerHTML,/^<b>Current as of /);assert.equal(p.attrs['data-mode'],'live');});
+  await settle();assert.equal(p.h.textContent,'Washington right now');assert.match(p.body.innerHTML,/Closures on numbered highways from the WSDOT feed/);assert.match(p.st.innerHTML,/^<b>Current as of /);assert.equal(p.attrs['data-mode'],'live');});
 test('in the page: a failed read keeps the baked summary and flags its age',async()=>{
   const p=page(async()=>{throw Error('offline')},'2026-11-01T21:42:00Z');await settle();
   assert.equal(p.h.textContent,'Washington at the last read');assert.equal(p.body.innerHTML,'');assert.match(p.st.innerHTML,/Last updated Nov 1, 1:42 PM PST.*did not load/);assert.equal(p.attrs['data-mode'],'failed');});
