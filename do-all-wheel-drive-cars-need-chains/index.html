@@ -138,6 +138,7 @@
 <style>
 .cf h2{margin-top:28px}.cf label{display:block;font-weight:700;font-size:15px;margin:10px 0 6px}
 .cf-in{display:flex;gap:8px;flex-wrap:wrap}.cf-in input{flex:1 1 180px;min-width:0;min-height:46px;font-size:17px;padding:0 12px;border:1px solid #c9d1d6;border-radius:10px;font-family:inherit;text-transform:uppercase}
+.cf-ib{flex:0 0 44px;width:44px;min-height:46px;padding:0;border:1px solid #c9d1d6;border-radius:10px;background:#fff;color:#0f6b3f;font-size:20px;line-height:1;cursor:pointer}.cf-pnl{background:#f4f8f6;border:1px solid #e3e6e4;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px}.cf-pnl svg{max-width:100%;height:auto;display:block;margin:0 auto 6px}
 .cf-in button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#0f7a4f;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .cf-hint{font-size:13.5px;color:#5b6670;margin:6px 0 10px}.cf-err{color:#9a3412;font-size:14.5px;margin:6px 0}
 .cf-picks{border:1px solid #e3e6e4;border-radius:10px;padding:8px 14px;margin:10px 0;background:#fff}
@@ -153,16 +154,17 @@
 <p>Chains must fit your tire size and have room around the tire on your car. Check the size printed on the side of your tire. The sticker inside the driver's door lists the original size, which may differ. A VIN does not give a tire size.</p>
 <form class="cf-form" id="cf-form" autocomplete="off" novalidate>
 <label for="cf-size">Your tire size</label>
-<div class="cf-in"><input id="cf-size" inputmode="text" placeholder="225/65R17" maxlength="14" aria-describedby="cf-hint"><button type="submit">Show chains</button></div>
-<p class="cf-hint" id="cf-hint">Looks like 225/65R17. Tire width in millimeters, sidewall height as a percent of width, wheel size in inches.</p>
+<div class="cf-in"><input id="cf-size" inputmode="text" placeholder="225/65R17" maxlength="14" aria-describedby="cf-hint"><button type="button" class="cf-ib" id="cf-ti" aria-label="Where to find your tire size" aria-expanded="false">&#9432;</button><button type="submit">Show chains</button></div><div id="cf-tp" class="cf-pnl" hidden><svg viewBox="0 0 300 150" role="img" aria-label="Tire sidewall with the size printed on the outside edge"><defs><path id="cf-arc" d="M40 140 A110 110 0 0 1 260 140"/></defs><circle cx="150" cy="150" r="135" fill="#2b2f33"/><circle cx="150" cy="150" r="75" fill="#c9d1d6"/><circle cx="150" cy="150" r="30" fill="#8a949c"/><text font-size="19" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#cf-arc" startOffset="50%" text-anchor="middle">225/65R17</textPath></text></svg>It&#39;s printed on the side of the tire. The sticker in the driver&#39;s door frame lists the original size.</div>
+<p class="cf-hint" id="cf-hint">Looks like 225/65R17. Tire width in millimeters, sidewall height as a percent of width, wheel size in inches. Check the sidewall or door sticker before you buy.</p>
 <div id="cf-out" aria-live="polite"></div>
 </form>
 <div class="cf-warn">Many AWD crossovers have little room between the tire and the car. Their owner's manuals often say Class S cables only. Check yours before you buy. Some states do not accept socks as chains.</div>
 <h2>Not sure of your size? Common sizes</h2>
 <details><summary>Small cars and sedans (15 to 16 inch wheels)</summary><div class="cf-picks"><a href="https://www.amazon.com/s?k=tire+chains+205%2F55R16&amp;tag=trailapps-20" target="_blank" rel="noopener">205/55R16 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=class+S+cable+chains+215%2F60R16&amp;tag=trailapps-20" target="_blank" rel="noopener">215/60R16 cables <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=snow+socks+195%2F65R15&amp;tag=trailapps-20" target="_blank" rel="noopener">195/65R15 socks <span>Amazon &rsaquo;</span></a></div></details><details><summary>SUVs and crossovers (17 to 18 inch wheels)</summary><div class="cf-picks"><a href="https://www.amazon.com/s?k=class+S+cable+chains+225%2F65R17&amp;tag=trailapps-20" target="_blank" rel="noopener">225/65R17 cables <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=tire+chains+235%2F65R17&amp;tag=trailapps-20" target="_blank" rel="noopener">235/65R17 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=snow+socks+225%2F60R18&amp;tag=trailapps-20" target="_blank" rel="noopener">225/60R18 socks <span>Amazon &rsaquo;</span></a></div></details><details><summary>Pickups and large SUVs (17 to 20 inch wheels)</summary><div class="cf-picks"><a href="https://www.amazon.com/s?k=tire+chains+265%2F70R17&amp;tag=trailapps-20" target="_blank" rel="noopener">265/70R17 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=tire+chains+275%2F65R18&amp;tag=trailapps-20" target="_blank" rel="noopener">275/65R18 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=tire+chains+275%2F55R20&amp;tag=trailapps-20" target="_blank" rel="noopener">275/55R20 chains <span>Amazon &rsaquo;</span></a></div></details>
-<p class="cf-disc">These are Amazon searches by tire size, not tested picks. MileCheck earns a small commission if you buy.</p>
+<p class="cf-disc">US only for now. These are Amazon searches by tire size, not tested picks. MileCheck earns a small commission if you buy.</p>
 <script>
 (function(){
+var tb=document.getElementById('cf-ti'),tpn=document.getElementById('cf-tp');tb.addEventListener('click',function(){tpn.hidden=!tpn.hidden;tb.setAttribute('aria-expanded',String(!tpn.hidden))});
 var f=document.getElementById('cf-form'),i=document.getElementById('cf-size'),o=document.getElementById('cf-out');
 function lnk(t,l){var a=document.createElement('a');a.href='https://www.amazon.com/s?k='+encodeURIComponent(t).replace(/%20/g,'+')+'&tag=trailapps-20';a.target='_blank';a.rel='noopener';a.appendChild(document.createTextNode(l+' '));var s=document.createElement('span');s.textContent='Amazon \u203A';a.appendChild(s);return a}
 f.addEventListener('submit',function(e){
@@ -176,6 +178,7 @@ f.addEventListener('submit',function(e){
  var l=document.createElement('p');l.className='cf-lbl';l.textContent='For '+s;b.appendChild(l);
  b.appendChild(lnk('tire chains '+s,'Chains'));b.appendChild(lnk('class S cable chains '+s,'Class S cables'));b.appendChild(lnk('snow socks '+s,'Snow socks'));
  o.appendChild(b);
+ var n=document.createElement('p');n.className='cf-hint';n.textContent='Check the sidewall or door sticker before you buy. US only for now.';o.appendChild(n);
 });
 })();
 </script>
