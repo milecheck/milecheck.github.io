@@ -180,6 +180,20 @@ ${LIVE}
 <!-- passnow:end -->`;
 }
 
+// The Grapevine has its own answer block ("Is the Grapevine closed right now?", Leah approved the mockup 2026-12-21).
+// It is filled in the browser by assets/grapevine-now.js from the Caltrans incident feed, so the bake only writes the shell.
+// This keeps the block between the same passnow markers so the other scripts that anchor on them still work, and so a
+// bake never puts the generic "Is the Grapevine open today?" block back.
+const GV_CSS = '.mc-gv{max-width:1000px;margin:12px auto 16px;box-sizing:border-box;background:#fff;border:2px solid #0f7a4f;border-radius:12px;padding:14px 16px 12px;font:15px/1.45 Inter,-apple-system,"Segoe UI",sans-serif;color:#0F1419;overflow-wrap:anywhere}.mc-gv p{margin:0}.mc-gv .mc-gv-q{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f7a4f;margin:0 0 6px}.mc-gv .mc-gv-a{font-size:20px;font-weight:800;margin:0 0 6px;line-height:1.25}.mc-gv .mc-gv-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:1px}.mc-gv .mc-gv-d{margin:0 0 8px}.mc-gv .mc-gv-c{font-size:14px;color:#3b4650;margin:0 0 6px}.mc-gv .mc-gv-s{font-size:13px;color:#5A6670;margin:0 0 6px}.mc-gv .mc-gv-l{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#0f7a4f;text-decoration:none}.mc-gv.closed{border-color:#b91c1c}.mc-gv.closed .mc-gv-q{color:#b91c1c}.mc-gv.none{border-color:#d1d5db}.mc-gv.none .mc-gv-q{color:#4a5560}.mc-gv.down{border-color:#9ca3af;background:#fafafa}.mc-gv.down .mc-gv-q{color:#6b7280}';
+function renderGrapevine(s) {
+  const { meta, P } = s;
+  const data = esc(JSON.stringify({ lat: P.lat, lon: P.lon, radiusKm: P.radiusKm, route: P.route }));
+  return `<!-- passnow:start -->
+<style>${GV_CSS}</style><section class="mc-gv" aria-live="polite" data-gv="${data}"><p class="mc-gv-q">Is the Grapevine closed right now?</p><p class="mc-gv-a">Checking the road report…</p><p class="mc-gv-d">Reading ${esc(meta.dot)} for ${esc(P.route)} near Tejon Pass.</p><p class="mc-gv-c" style="display:none"></p><p class="mc-gv-s"></p><a class="mc-gv-l" href="${esc(meta.url)}" target="_blank" rel="noopener">Check ${esc(meta.dot)} QuickMap before you go →</a></section>
+<script src="/assets/grapevine-now.js?v=1" defer></script>
+<!-- passnow:end -->`;
+}
+
 const RE = /<!-- passnow:start -->[\s\S]*?<!-- passnow:end -->/;
 const only = process.argv.slice(2);
 const jobs = [];
@@ -195,9 +209,9 @@ for (const job of jobs) {
   const passHtml = job.chains ? fs.readFileSync(path.join(SITE, 'passes', slug, 'index.html'), 'utf8') : html;
   const P = parsePass(passHtml, slug);
   if (!P) { skipped.push(`${job.page} (no PASS)`); continue; }
-  const s = await status(slug, P);
+  const s = (slug === 'grapevine' && !job.chains) ? { meta: META[slug], P } : await status(slug, P); // the Grapevine shell needs no feed read
   if (!s) { skipped.push(`${job.page} (feed not live)`); continue; }
-  const block = job.chains ? renderChains(slug, s, now) : render(slug, META[slug].q, s, now);
+  const block = job.chains ? renderChains(slug, s, now) : slug === 'grapevine' ? renderGrapevine(s) : render(slug, META[slug].q, s, now);
   let out;
   if (job.chains) out = RE.test(html) ? html.replace(RE, block) : html;
   else {
