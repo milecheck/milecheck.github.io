@@ -6,7 +6,9 @@ published: false
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-Checked on GitHub on Dec 19, 2026 at about 2:35 PM Pacific (full checks Dec 17 at 5 PM, Dec 18 at 8:50 AM, 11:30 AM, 4:45 PM and 10:20 PM, and Dec 19 at 12:15 AM and 11:55 AM).
+Checked on GitHub on Dec 20, 2026 at about 4:50 PM Pacific (earlier full checks Dec 17 to Dec 19).
+
+Since 2:35 PM Dec 19: desktop merged #57 (Sponsor this slot), #65 (faster radar), #68 (snow table on phones), #72 (sponsor bar on every page, empty until `data/sponsor-bar.json` is filled), #73 to #84 (sponsor price now $1,499 a month flat with a new Stripe link, Christmas corridor and state page work, text size button), #87 to #104 (November report, Highway Report sponsor strip, sponsor strip wording, newsletter form, Ask Roy dots, "Is it icy right now?" block). Open new: #71 (draft, radar ideas A to F) and #85 (desktop's draft crash records page, do not merge). Main moved a lot, so #11, #17 and #40 now conflict too, and #15 and #16 conflict on many more pages. Privacy: #6 merged, so #5 now conflicts.
 
 Since 11:55 AM Dec 19: Duet opened draft #65 (faster weather radar) and draft #68 (snow forecast table fits a phone). Desktop merged #66 (oil article title), #67 (phone map sheets), #69 (all-wheel drive articles) and #70 (camera sheet on phones). Because of #69, the articles #10, #12, #13 and #21 now also conflict on `sitemap.xml`. #65 conflicts with #11 on `assets/map-kit.js`. No new comments; privacy repo unchanged.
 
@@ -37,41 +39,40 @@ All PRs in both repos target `main`.
 
 ### Privacy repo (milecheck/milecheck-privacy)
 
-Privacy main hasn't changed since Dec 9.
+Privacy main changed Dec 20: #6 (Sentry usage events and anonymous app ID) merged. #5, #2 and #4 now conflict on `index.html`; #3 still merges cleanly. Branch `sentry-usage-events-2026-12-19` is fully on main (suggest deleting). Branch `support-card` is fully on main too.
 
 | Order | PR | What it does | State Dec 17 | Notes |
 |---|---|---|---|---|
 | close | #2 | Google ad-cookie disclosures, names Mediavine | Conflicts | No ads on the website any more. Replaced by #5. Close without merging. |
-| 1 | #5 (draft) | Search snippet, summary box and location line say the website shows no ads | Can merge | The live policy still says the website shows Mediavine ads in two places. Merge first. |
+| 1 | #5 (draft) | Search snippet, summary box and location line say the website shows no ads | **Conflicts** on `index.html` since #6 (Sentry usage events) merged Dec 20 | The live policy still says the website shows Mediavine ads in two places. Merge first. |
 | 2 | #3 | Terms and privacy cover the website, state privacy rights, copyright complaints | Can merge (also after #5) | Lawyer items in section 3. Check it says nothing about website ads. |
 | hold | #4 (draft) | Live Traffic, Expo Observe, upgrade-screen errors | Conflicts on `index.html` | Hold until the app build with those features ships, then rebase. |
 | hold | branch `turn-by-turn-stadia` (no PR) | One line: Stadia Maps for turn-by-turn directions | Merges cleanly | Desktop pushed it Dec 13 with "hold until the feature ships". Open a PR when turn-by-turn ships. |
 
 ### Website repo (milecheck/milecheck.github.io)
 
-| Order | PR | What it does | State Dec 17 | Notes |
+| Order | PR | What it does | State Dec 20 | Notes |
 |---|---|---|---|---|
-| any time | #39 (draft) | Oregon and Idaho storm page: notes file and a noindex mockup only | Can merge | Two new files. Nine picks for Leah (section 3). Merging it doesn't build the page. |
-| any time | #65 (draft, new) | Faster weather radar: the frame you see loads first (phone load 391 to 119 ms, tiles 72 to 6 in Duet's test) | Can merge | Picks in section 3. Conflicts with #11 on `assets/map-kit.js`: merge #11 first, or keep both changes in that file. |
-| any time | #68 (draft, new) | Snow forecast table fits a phone, no sideways scroll, on 238 ski pages through one generator (290 files) | Can merge | Picks in section 3. Merge before #18, then #18 re-runs its skip link script on the ski pages. |
-| next | #57 (draft) | "Sponsor this slot" page at /sponsor/slot/ (noindex) and the sponsor banner says "slot" and links there | Can merge (also with #55) | #55 is merged, so this is next, but only once the price and Stripe link are filled in. 10 questions in the PR. The app needs a link change too. Mockup: https://claude.ai/artifact/72isU2Eyv9zywpKzpFnvK2 |
-| 1 | #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | **Conflicts with main** on `pricing/index.html` (new Dec 18, after #37 merged) | Small fix, see section 2. |
-| 2 | #11 | Website maps no longer go blank when zoomed in | Can merge | Not tested live. |
-| 3 | #40 (desktop's) | 44×44 tap targets and 16px phone text, 49 files | Can merge | Its tests: 122 pass, 14 fail (main: 119 pass, 14 fail, so no new failures). Merging it first adds no conflicts to any other PR. |
-| 4 | #17 | Footer road-safety line, full legal links, /accessibility/ page | Can merge | About 1,600 files. Check on a phone that the footer doesn't show links twice. |
-| 5 | #18 | Skip link, visible keyboard focus, readable label contrast | **Conflicts with main** on 73 files: 64 ski pages, 4 API pages, cameras, closures, storms and both sponsor pages | See section 2. The 220 new ski pages don't have the skip link either. |
-| 6 | #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP photos | **Conflicts with main** on 10 job pages | See section 2. Right after it merges: self-host Google Fonts (lawyer item from #22, also faster). |
-| 7 | #15 | Numbered sources at the bottom of every page that has them | **Conflicts with main** on 10 pages (Snoqualmie Pass, 8 road conditions state pages, `sponsor/highway-report/`), and 1 more after #16 | See section 2. |
-| 8 | #10 | Articles: full moon crashes, king tides | **Conflicts with main** (`search-index.json`) | See section 2 for all the articles. |
-| 9 | #12 | Article: federal road data rule | **Conflicts with main** (`search-index.json`) | |
-| 10 | #13 | Article: Cascadia earthquake | **Conflicts with main** (`search-index.json`) | |
-| 11 | #21 (draft) | Article: what trucker light flashes mean | **Conflicts with main** (`search-index.json`) | Forum citation is Leah's call (section 3). |
-| 12 | #36 (draft) | Article: are snow socks legal instead of chains, state by state | **Conflicts with main** (`blog/index.html`, `search-index.json`) | Picks and checks in section 3. |
+| any time | #39 (draft) | Oregon and Idaho storm page: notes file and a noindex mockup only | Can merge | Nine picks for Leah (section 3). Merging it doesn't build the page. |
+| after phone check | #71 (draft) | Radar ideas A to F (clock time, progress dots, tap to pause, amber tag for old radar, refresh every 5 minutes, one radar switch on the weather page), one commit each | Can merge | Leah: drop any idea you didn't mean (revert its commit), then phone-check a pass page and the weather page before merging. F is untested. |
+| hold | #85 (draft, desktop's) | /crash-records/ sales page | Can merge | Its own note says "Do not merge." |
+| 1 | #19 | Pricing page: auto-renew, trial turns paid, refunds through Apple or Google | **Conflicts with main** on `pricing/index.html` | Keep main's prices, add #19's wording (section 2). |
+| 2 | #11 | Website maps no longer go blank when zoomed in | **Conflicts with main** on `assets/map-kit.js` (new Dec 19, after #65) | Keep #65's radar code and add #11's zoom fix. Merge before #71, or #71 conflicts too. |
+| 3 | #40 (desktop's) | 44×44 tap targets and 16px phone text | **Conflicts with main** on 5 pages (`get/`, `get/drawbridges/`, `get/mountains/`, `what-highway-am-i-on/`, `what-mile-marker-am-i-at/`) | New Dec 20. Keep main's pages and re-apply #40's tap target change. |
+| 4 | #17 | Footer road-safety line, full legal links, /accessibility/ page | **Conflicts with main** on `scripts/finish-pages.mjs` | New Dec 20: keep both sides' steps in that script, then re-run it. |
+| 5 | #18 | Skip link, visible keyboard focus, readable label contrast | **Conflicts with main** on 79 files (mostly ski pages, 4 API pages, 6 I-75 corridor pages, cameras, closures, storms, both sponsor pages) | Re-run its skip link script on main's pages. After it merges, re-run the sponsor bar script for the 6 I-75 pages. |
+| 6 | #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP photos | **Conflicts with main** on 179 files (160 Highway Report state pages for Sep, Oct and Nov, plus road condition, closure and blog pages) | Re-run its scripts on main rather than resolving by hand (section 2). |
+| 7 | #15 | Numbered sources at the bottom of every page that has them | **Conflicts with main** on about 184 pages across the site | Same: re-run `add-numbered-sources.mjs` on main. |
+| 8 | #10 | Articles: full moon crashes, king tides | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | Section 2 covers all the articles. |
+| 9 | #12 | Article: federal road data rule | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | |
+| 10 | #13 | Article: Cascadia earthquake | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | |
+| 11 | #21 (draft) | Article: what trucker light flashes mean | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | Forum citation is Leah's call. |
+| 12 | #36 (draft) | Article: snow socks instead of chains, state by state | **Conflicts with main** (`blog/index.html`, `search-index.json`) | Picks in section 3. |
 | 13 | #38 (draft) | Article: snow blocking your exhaust | **Conflicts with main** (`blog/index.html`, `search-index.json`) | Picks in section 3. |
-| close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Ask Leah whether to close it. |
+| close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Close it? |
 | last | #20 (draft) | This notes file (`published: false`) | Can merge | Merge or close once everything here is handled. |
 
-Merged since Dec 14 (by desktop), nothing to do here: #41 to #49, #51, #52, #37, #53, #54, #56 (Dec 18), #58, #55, #59, #60, #61, #62, #63, #64, #66, #67, #69 and #70 (Dec 19). #50 closed Dec 19.
+Merged since Dec 14 (by desktop), nothing to do here: #37, #41 to #49, #51 to #70 except #50 (closed), #72 to #84, #87 to #104 (Dec 20). #86 closed (folded into #87).
 
 ## 2. Conflicts and how to fix them
 
@@ -93,16 +94,24 @@ Duet test-merged every open PR against main, and the pairs that overlap, on Dec 
 - **#57 and #15, #17, #18:** those carry older copies of the sponsor pages. Keep main's version, including #57's banner line.
 - **#19 vs main (`pricing/index.html`):** #37 merged on Dec 18 with the new dataset prices, edited on the page only. Keep main's prices and add #19's auto-renew, trial and refund wording. #19 also changes `scripts/gen-pricing-page.mjs`, so put #37's prices into that generator too, or the next pricing rebuild puts the old prices back.
 
+- **New Dec 20, #11 vs main (`assets/map-kit.js`):** #65 changed the radar code in that file. Keep #65's code and add #11's zoom fix. Merge #11 before #71, which also edits that file.
+- **New Dec 20, #17 vs main (`scripts/finish-pages.mjs`):** desktop added steps to the finishing script. Keep both sides' steps, then re-run it.
+- **New Dec 20, #40 vs main (5 pages):** the app download prompt work changed `get/`, `get/drawbridges/`, `get/mountains/`, `what-highway-am-i-on/` and `what-mile-marker-am-i-at/`. Keep main's pages and re-apply the tap target change.
+- **#15 and #16 now touch far more pages:** the sponsor bar (#72) and Highway Report work changed most pages. Don't resolve by hand: start from main, re-run #15's and #16's scripts, and commit the result.
+- **After #18 merges:** re-run the sponsor bar script so the bar comes back on the 6 I-75 corridor pages.
+
 ## 3. Every open question and pick (Leah's call)
 
 Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 
 ### In open PRs
 
-- **#65 faster radar.** Leah, Dec 19: "How can we creatively get the weather Doppler to be faster on both mobile and web? There's got to be a way that we can make it like magically seamless." Mockup: https://claude.ai/artifact/Y1AQ3vBkQmQgkDniLt8EHD. Picks: which of ideas A to F to build (see the PR); keep the `/maptest/` radar timing page or remove it after? The Cloudflare Worker has no radar route yet; the site switch is one line and the route proposal is in the PR notes. App side is in the app channel.
-- **#68 snow table on phones.** Leah, Dec 19, on the mountain page 7-day snow forecast: "Can we optimize this for mobile better?" Mockup: https://claude.ai/artifact/X5WPMtrDes3ugRmQoMKCkb. Picks: layout (A, My suggestion; B cards; C frozen first column); shade big days of 6 inches or more; add a 7-day total; short NWS footnote; "Upper" vs "Top" label; "Today" label. Phone check after merge.
+- **#71 radar ideas A to F (draft).** Built all six from a secondhand "do all"; Leah: keep all six, or which to drop? Then phone-check a pass page and the weather page. F (one radar switch on the weather page) is untested.
+- **#85 crash records page (desktop's draft):** marked do not merge; nothing from Duet.
+- **#65 faster radar (merged Dec 19).** Leah, Dec 19: "How can we creatively get the weather Doppler to be faster on both mobile and web? There's got to be a way that we can make it like magically seamless." Mockup: https://claude.ai/artifact/Y1AQ3vBkQmQgkDniLt8EHD. Picks: which of ideas A to F to build (see the PR); keep the `/maptest/` radar timing page or remove it after? The Cloudflare Worker has no radar route yet; the site switch is one line and the route proposal is in the PR notes. App side is in the app channel.
+- **#68 snow table on phones (merged Dec 19 as option A; phone check Crystal Mountain and Mt Baker on the smallest iPhone).** Leah, Dec 19, on the mountain page 7-day snow forecast: "Can we optimize this for mobile better?" Mockup: https://claude.ai/artifact/X5WPMtrDes3ugRmQoMKCkb. Picks: layout (A, My suggestion; B cards; C frozen first column); shade big days of 6 inches or more; add a 7-day total; short NWS footnote; "Upper" vs "Top" label; "Today" label. Phone check after merge.
 - **#55 own data only (merged by desktop Dec 19; its questions still stand).** Leah, Dec 18 7:15 PM: "Mile markers yes but not reselling API feeds", then "Yes on all that". Questions in the PR: (1) turn the feed endpoints off on the API server itself, and when for existing keys; (2) Geotab Add-In: paid, and does it count as selling feeds; (3) corridor boards treated as advertising, agree; (4) bridge lift history removed from sale, keep removed; (5) two mockup images still show feed products; (6) test key "instant" vs "by email"; (7) Canadian coverage, 3 provinces or 10; (8) two /api/errors/ rows; (9) wording picks on /api/plan/, /fleets/, /partners/; (10) old classic home page; (11) dateModified. My suggestions: add "Ask about chain-up areas, pull-offs and grade data" once those files are ready; keep the six feed question articles for now and check GA in a month; close #50.
-- **#57 Sponsor this slot.** Leah, Dec 18 9:49 PM on: "This is a terrible page to go to when you click the sponsor thing... just make it super duper easy. Sometimes too much information is not a good thing.", "don't worry about the corridor boards and stuff right now", "make it like a no-brainer for them to buy", "Put slot but I love this banner location. Might change color later to make it pop but let's see how the blue trust color goes", and keep the analytics. Questions in the PR: (1) price for 30 days; (2) one sponsor at a time (My suggestion) or shared; (3) app card plus website bar (My suggestion) or app only; (4) which pages carry the bar; (5) what ads she'd refuse and refunds; (6) Stripe Payment Link with 3 fields (My suggestion); (7) total downloads; (8) fresh audience numbers; (9) keep the small contact line; (10) banner color. The app's sponsor card still opens /sponsor/; it needs the new link, and My suggestion is the app reads the sponsor's name and link from a small file on the site.
+- **#57 Sponsor this slot (merged Dec 19; desktop set the price and Stripe link in #74). Still open from its questions: shared or one sponsor, what ads to refuse and refunds, fresh audience numbers, banner color; the app's sponsor card still opens the old /sponsor/ address.** Leah, Dec 18 9:49 PM on: "This is a terrible page to go to when you click the sponsor thing... just make it super duper easy. Sometimes too much information is not a good thing.", "don't worry about the corridor boards and stuff right now", "make it like a no-brainer for them to buy", "Put slot but I love this banner location. Might change color later to make it pop but let's see how the blue trust color goes", and keep the analytics. Questions in the PR: (1) price for 30 days; (2) one sponsor at a time (My suggestion) or shared; (3) app card plus website bar (My suggestion) or app only; (4) which pages carry the bar; (5) what ads she'd refuse and refunds; (6) Stripe Payment Link with 3 fields (My suggestion); (7) total downloads; (8) fresh audience numbers; (9) keep the small contact line; (10) banner color. The app's sponsor card still opens /sponsor/; it needs the new link, and My suggestion is the app reads the sponsor's name and link from a small file on the site.
 - **#50 API docs:** closed by desktop Dec 19 (feed for sale, against the licensing decision). If the health check should be documented, add only `/v1/health` to #55 once it's confirmed live.
 - **#21 trucker light flashes:** keep the forum citation? Slug OK?
 - **#14:** close it?
