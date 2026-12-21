@@ -132,6 +132,54 @@
       <div id="vin-out" aria-live="polite"></div>
       <button type="button" id="vin-save" class="vin-save" style="min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#0f7a4f;color:#fff;font-weight:700;font-size:15px">Save to my vehicle</button>
     </form>
+<!-- chains-fit:start -->
+<section class="cf" id="chains-fit">
+<style>
+.cf h2{margin-top:28px}.cf label{display:block;font-weight:700;font-size:15px;margin:10px 0 6px}
+.cf-in{display:flex;gap:8px;flex-wrap:wrap}.cf-in input{flex:1 1 180px;min-width:0;min-height:46px;font-size:17px;padding:0 12px;border:1px solid #c9d1d6;border-radius:10px;font-family:inherit;text-transform:uppercase}
+.cf-in button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#0f7a4f;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.cf-hint{font-size:13.5px;color:#5b6670;margin:6px 0 10px}.cf-err{color:#9a3412;font-size:14.5px;margin:6px 0}
+.cf-picks{border:1px solid #e3e6e4;border-radius:10px;padding:8px 14px;margin:10px 0;background:#fff}
+.cf-picks a{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid #eee;color:#0f6b3f;font-weight:600;text-decoration:none}
+.cf-picks a:last-child{border-bottom:0}.cf-picks a span{font-weight:400;color:#5b6670;font-size:13px;margin-left:8px;white-space:nowrap}
+.cf-lbl{font-size:12px;font-weight:700;color:#5b6670;text-transform:uppercase;letter-spacing:.5px;margin:4px 0}
+.cf-warn{background:#fff7e6;border-left:3px solid #e0a100;padding:10px 12px;font-size:15px;margin:12px 0;border-radius:0 8px 8px 0}
+.cf details{border-top:1px solid #e3e6e4}.cf details:last-of-type{border-bottom:1px solid #e3e6e4}
+.cf summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.cf details .cf-picks{margin-top:0}.cf-disc{font-size:13px;color:#5b6670;margin-top:10px}
+</style>
+<h2>What chains fit your car?</h2>
+<p>Chains must fit your tire size and have room around the tire on your car. Check the size printed on the side of your tire. The sticker inside the driver's door lists the original size, which may differ. A VIN does not give a tire size.</p>
+<form class="cf-form" id="cf-form" autocomplete="off" novalidate>
+<label for="cf-size">Your tire size</label>
+<div class="cf-in"><input id="cf-size" inputmode="text" placeholder="225/65R17" maxlength="14" aria-describedby="cf-hint"><button type="submit">Show chains</button></div>
+<p class="cf-hint" id="cf-hint">Looks like 225/65R17. Tire width in millimeters, sidewall height as a percent of width, wheel size in inches.</p>
+<div id="cf-out" aria-live="polite"></div>
+</form>
+<div class="cf-warn">Many AWD crossovers have little room between the tire and the car. Their owner's manuals often say Class S cables only. Check yours before you buy. Some states do not accept socks as chains.</div>
+<h2>Not sure of your size? Common sizes</h2>
+<details><summary>Small cars and sedans (15 to 16 inch wheels)</summary><div class="cf-picks"><a href="https://www.amazon.com/s?k=tire+chains+205%2F55R16&amp;tag=trailapps-20" target="_blank" rel="noopener">205/55R16 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=class+S+cable+chains+215%2F60R16&amp;tag=trailapps-20" target="_blank" rel="noopener">215/60R16 cables <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=snow+socks+195%2F65R15&amp;tag=trailapps-20" target="_blank" rel="noopener">195/65R15 socks <span>Amazon &rsaquo;</span></a></div></details><details><summary>SUVs and crossovers (17 to 18 inch wheels)</summary><div class="cf-picks"><a href="https://www.amazon.com/s?k=class+S+cable+chains+225%2F65R17&amp;tag=trailapps-20" target="_blank" rel="noopener">225/65R17 cables <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=tire+chains+235%2F65R17&amp;tag=trailapps-20" target="_blank" rel="noopener">235/65R17 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=snow+socks+225%2F60R18&amp;tag=trailapps-20" target="_blank" rel="noopener">225/60R18 socks <span>Amazon &rsaquo;</span></a></div></details><details><summary>Pickups and large SUVs (17 to 20 inch wheels)</summary><div class="cf-picks"><a href="https://www.amazon.com/s?k=tire+chains+265%2F70R17&amp;tag=trailapps-20" target="_blank" rel="noopener">265/70R17 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=tire+chains+275%2F65R18&amp;tag=trailapps-20" target="_blank" rel="noopener">275/65R18 chains <span>Amazon &rsaquo;</span></a><a href="https://www.amazon.com/s?k=tire+chains+275%2F55R20&amp;tag=trailapps-20" target="_blank" rel="noopener">275/55R20 chains <span>Amazon &rsaquo;</span></a></div></details>
+<p class="cf-disc">These are Amazon searches by tire size, not tested picks. MileCheck earns a small commission if you buy.</p>
+<script>
+(function(){
+var f=document.getElementById('cf-form'),i=document.getElementById('cf-size'),o=document.getElementById('cf-out');
+function lnk(t,l){var a=document.createElement('a');a.href='https://www.amazon.com/s?k='+encodeURIComponent(t).replace(/%20/g,'+')+'&tag=trailapps-20';a.target='_blank';a.rel='noopener';a.appendChild(document.createTextNode(l+' '));var s=document.createElement('span');s.textContent='Amazon \u203A';a.appendChild(s);return a}
+f.addEventListener('submit',function(e){
+ e.preventDefault();o.textContent='';
+ var v=i.value.toUpperCase().replace(/^\s*(LT|P)\s*/,'').replace(/[^0-9R]/g,' ').trim();
+ var m=/^(\d{3})\s*(\d{2})\s*R?\s*(\d{2})$/.exec(v);
+ var w=m&&+m[1],a=m&&+m[2],d=m&&+m[3];
+ if(!m||w<135||w>355||a<25||a>85||d<12||d>24){var p=document.createElement('p');p.className='cf-err';p.textContent='That does not look like a tire size. Use the format 225/65R17, as printed on the side of your tire.';o.appendChild(p);return}
+ var s=m[1]+'/'+m[2]+'R'+m[3];
+ var b=document.createElement('div');b.className='cf-picks';
+ var l=document.createElement('p');l.className='cf-lbl';l.textContent='For '+s;b.appendChild(l);
+ b.appendChild(lnk('tire chains '+s,'Chains'));b.appendChild(lnk('class S cable chains '+s,'Class S cables'));b.appendChild(lnk('snow socks '+s,'Snow socks'));
+ o.appendChild(b);
+});
+})();
+</script>
+</section>
+<!-- chains-fit:end -->
     <h2>If NHTSA has no answer</h2>
     <p>Some VINs come back without a drivetrain. Some models came both ways, so the model name alone is not enough. Your owner's manual or the window sticker will say. Badges like quattro, xDrive, 4MATIC or AWD on the back of the car are another clue.</p>
     <h2>Does AWD mean I don't need chains?</h2>
