@@ -130,8 +130,11 @@
     .spon-mini .spon-text strong{display:block;}
     .spon-mini .spon-sub{display:block;font-weight:400;margin-top:2px;font-size:13px;line-height:1.3;}
     .spon-mini .spon-body{min-height:44px;}
+    .spon-logo-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;}
+    .spon-cta.spon-cta-m{display:none;}
     @media(max-width:600px){ .spon.spon-mini{padding:12px 12px 12px 8px;min-height:76px;} .spon-mini .spon-roy{height:46px;} .spon-mini .spon-text strong{font-size:14px;} .spon-mini .spon-sub{font-size:12.5px;} }
     @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:50px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
+    @media(max-width:600px){ .spon.spon-house .spon-body.spon-body-logo{flex-direction:row;align-items:center;gap:12px;} .spon-body-logo .spon-cta.spon-cta-d{display:none;} .spon-body-logo .spon-cta.spon-cta-m{display:block;margin:0;text-align:center;} }
 /* /spon:css */
   </style>
 <meta name="robots" content="noindex">
@@ -201,10 +204,10 @@
 
       <!-- spon:start -->
   <aside class="spon spon-house" id="spon" data-slot="article:road-report-november-2026-preview" data-sponsor="house" aria-label="Sponsor">
-    <span class="spon-roy spon-logo-slot" style="flex:none;display:flex;align-items:center;justify-content:center;width:120px;min-height:60px;border:2px dashed #0f7a4f;border-radius:10px;color:#0f7a4f;font-weight:800;font-size:13px;text-align:center;padding:6px;">Your logo here</span>
-    <a class="spon-body" href="/sponsor/slot/" target="_blank" rel="noopener" data-spon-link>
+    <a class="spon-body spon-body-logo" href="/sponsor/slot/" target="_blank" rel="noopener" data-spon-link>
+      <span class="spon-logo-col"><span class="spon-roy spon-logo-slot" style="flex:none;display:flex;align-items:center;justify-content:center;width:120px;min-height:60px;border:2px dashed #0f7a4f;border-radius:10px;color:#0f7a4f;font-weight:800;font-size:13px;text-align:center;padding:6px;">Your logo here</span><span class="spon-cta spon-cta-m">Learn more →</span></span>
       <span class="spon-text"><strong>MileCheck had 127,257 page views last month, plus 3,337 active app users.</strong><span class="spon-sub">Sponsor this slot to get your name in front of drivers this winter.</span></span>
-      <span class="spon-cta">Learn more →</span>
+      <span class="spon-cta spon-cta-d">Learn more →</span>
     </a>
   </aside>
 <!-- spon:end -->
