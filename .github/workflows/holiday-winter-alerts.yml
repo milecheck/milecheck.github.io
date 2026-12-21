@@ -1,4 +1,4 @@
-# OFF until Leah says turn it on (rename to .yml). hourly NWS winter alerts -> data/holiday-winter-alerts.json
+# Turned on 2026-12-20 (Leah). hourly NWS winter alerts -> data/holiday-winter-alerts.json
 name: holiday-winter-alerts
 on: { schedule: [ { cron: '17 * * * *' } ], workflow_dispatch: {} }
 jobs:
