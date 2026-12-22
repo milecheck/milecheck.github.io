@@ -26,6 +26,7 @@ const STEPS = [
   'link-jsonld.mjs',
   'ga4-check.mjs',
   'check-mediavine.mjs', // fails the run if any page has the wrong ad markup (data/ad-pages.json)
+  'check-page-structure.mjs', // fails the run if a page is doubled or its <html> tag is cut off (Leah 12/22)
 ];
 for (const step of STEPS) {
   if (!existsSync(resolve(SITE, 'scripts', step))) throw new Error(`missing scripts/${step}`);

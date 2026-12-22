@@ -1,0 +1,21 @@
+# Every page must be one page (Leah 12/22/2026). On Dec 19 a one-off edit left the November
+# state-report index repeating inside itself on iPhone. This goes red on any pull request or
+# push to main (scheduled jobs included) that leaves a page with two <html>, <head>, <body>
+# or site headers, or a cut-off <html> tag.
+name: page-structure
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: One page per file
+        run: node scripts/check-page-structure.mjs
