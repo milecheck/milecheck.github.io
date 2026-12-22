@@ -131,12 +131,12 @@ function head({ title, desc, url, ld }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-${GA}
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)} | MileCheck</title>
+${GA}
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${url}">
   <meta property="og:title" content="${esc(title)} | MileCheck">
