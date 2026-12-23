@@ -27,7 +27,7 @@ const W = 'https://milepost-proxy.leahgerber93.workers.dev';
 const UA = 'MileCheck/1.10 CFNetwork road-today';
 const BASE = 'https://milecheckapp.com';
 const esc = RT.esc;
-const V = '20261211';
+const V = '20261223';
 
 // ---- Reading the feeds (bake only) --------------------------------------------------------------------------
 async function getJson(url) {
@@ -249,6 +249,7 @@ function highwayPage(h, st, read) {
 <script type="application/json" id="rt-config">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
 ` + tail(ct, `<script src="/assets/mc-routes.js" defer></script>
 <script src="/assets/nearby-mile-marker.js" defer></script>
+<script src="/assets/pass-answer.js?v=2" defer></script>
 <script src="/assets/road-today.js?v=${V}" defer></script>`);
 }
 
@@ -301,6 +302,7 @@ function statePage(code, st, hws, read) {
 <script type="application/json" id="rt-config">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
 ` + tail(ct, `<script src="/assets/mc-routes.js" defer></script>
 <script src="/assets/nearby-mile-marker.js" defer></script>
+<script src="/assets/pass-answer.js?v=2" defer></script>
 <script src="/assets/road-today.js?v=${V}" defer></script>`);
 }
 

@@ -13,12 +13,12 @@
   var ASOF_OLD = 'margin:0 0 8px;font-size:18px;line-height:1.35;font-weight:700;color:#b45309';
   var JUNK = /^(unknown|n\/a|no current information available\.?)$/i;
   var D = document;
+  var PA = window.MCPassAnswer; // assets/pass-answer.js, loaded first on every page that uses this file: one set of rules for the bake and the browser
 
   function clean(s, n) { return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 140); }
   function useful(x) { var t = clean(x, 120); return t && !JUNK.test(t) ? t : ''; }
   function km(a, b, c, d) { var p = Math.PI / 180, x = Math.pow(Math.sin((c - a) * p / 2), 2) + Math.cos(a * p) * Math.cos(c * p) * Math.pow(Math.sin((d - b) * p / 2), 2); return 12742 * Math.asin(Math.sqrt(x)); }
   function rnum(r) { var m = String(r || '').match(/(\d+)/); return m ? String(+m[1]) : ''; }
-  function sameRoute(a, b) { return !rnum(b) || !rnum(a) || rnum(a) === rnum(b); }
   function rtext(r) {
     var all = [r['restriction-one'], r['restriction-two']].map(function (x) { return clean(x, 120); }).filter(Boolean);
     var real = all.filter(function (x, i) { return !/^no restrict/i.test(x) && all.indexOf(x) === i; });
@@ -33,7 +33,7 @@
     var to = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
     return fetch(API + '/' + kind + '?state=' + encodeURIComponent(st), ctl ? { signal: ctl.signal } : {})
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return j && (!j.source_status || j.source_status === 'live') ? j : null; })
+      .then(function (j) { return PA.usable(kind, j); })
       .catch(function () { return null; })
       .then(function (j) { clearTimeout(to); return j; });
   }
@@ -43,7 +43,7 @@
     return e;
   }
 
-  function read(P, conds, incs) {
+  function read(P, conds, incs, q) {
     var reports = [], closures = [], other = 0, now = Date.now();
     conds.forEach(function (c) {
       ((c && c['road-weather-reports']) || []).forEach(function (r) {
@@ -52,11 +52,13 @@
         if (!isFinite(lat) || !isFinite(lon)) return;
         var upd = Date.parse(r['date-updated'] || '');
         var onRoute = !rnum(P.route) || new RegExp('(^|\\D)' + rnum(P.route) + '(\\D|$)').test((r['location-name'] || '') + ' ' + (r['route-id'] || ''));
-        var closedText = onRoute && /\bclosed\b|\bclosure\b/i.test([r['road-surface-condition'], r['weather-condition'], r['restriction-one'], r['restriction-two']].join(' ')) && !/\bno (road )?closure/i.test(String(r['road-surface-condition']));
+        if (P.skip && new RegExp(P.skip, 'i').test(r['location-name'] || '')) return;
+        var words = [r['road-surface-condition'], r['weather-condition'], r['restriction-one'], r['restriction-two']].join('\n');
+        var closedText = onRoute && PA.closedNow(words);
         var hasTemp = r['air-temperature'] != null && r['air-temperature'] !== '' && isFinite(+r['air-temperature']);
         var fresh = isFinite(upd) ? now - upd <= FRESH_MS : hasTemp;
         if (!fresh && !closedText) return;
-        var d = km(P.lat, P.lon, lat, lon); if (d <= P.radiusKm) reports.push({ r: r, d: d, closedText: closedText });
+        var d = km(P.lat, P.lon, lat, lon); if (d <= P.radiusKm) reports.push({ r: r, d: d, closedText: closedText, notice: onRoute ? PA.notice(words) : '' });
       });
     });
     incs.forEach(function (i) {
@@ -64,8 +66,7 @@
         var sl = a.location && a.location['start-location']; if (!sl) return;
         var lat = +sl['start-lat'], lon = +sl['start-long']; if (!isFinite(lat) || !isFinite(lon)) return;
         if (km(P.lat, P.lon, lat, lon) > P.radiusKm) return;
-        if (P.only && P.only.length && P.only.indexOf(a.location['route-id']) < 0) return;
-        if (!(P.only && P.only.length) && !sameRoute(P.route, a.location['route-id'])) return;
+        if (!PA.onRoad(P, q, a)) return;
         var t0 = Date.parse(a['start-time'] || ''); if (isFinite(t0) && t0 > now) return;
         var end = Date.parse(a['end-time'] || ''); if (isFinite(end) && end < now) return;
         if (a['event-type-id'] === 'CL' && !/rest area/i.test((a.headline || '') + ' ' + (a.description || ''))) closures.push(a); else other++;
@@ -97,12 +98,12 @@
   function run(sec) {
     var P; try { P = JSON.parse(sec.getAttribute('data-pass') || 'null'); } catch (e) { P = null; }
     var t = Date.parse(sec.getAttribute('data-read') || '');
-    if (sec.querySelector('.mc-pa') && window.MCPassAnswer) window.MCPassAnswer.wire(sec);
-    if (!P || !P.states || (isFinite(t) && Date.now() - t < SKIP_MS)) return;
+    if (sec.querySelector('.mc-pa') && PA) PA.wire(sec);
+    if (!PA || !P || !P.states || (isFinite(t) && Date.now() - t < SKIP_MS)) return;
     var q = sec.getAttribute('data-q') || 'the pass', dot = sec.getAttribute('data-dot') || 'DOT', chains = sec.getAttribute('data-kind') === 'chains';
     var rMi = Math.round(P.radiusKm / 1.609344), asof = sec.querySelector('.mc-pn-asof');
     // The feeds did not answer: keep the baked read and say plainly, in large orange type, when it was taken.
-    var pa = sec.querySelector('.mc-pa'), PA = window.MCPassAnswer;
+    var pa = sec.querySelector('.mc-pa');
     function old() {
       if (asof && isFinite(t) && Date.now() - t > OLD_MS) asof.style.cssText = ASOF_OLD;
       // The answer block: a read over 6 hours old with no live answer is "unknown", not a stale "no closures".
@@ -113,7 +114,7 @@
       var condsOk = P.conds === false || conds.every(Boolean), incsOk = incs.every(Boolean);
       // Rewrite only when every feed answered, so a half read never mixes with the baked one.
       if (!condsOk || !incsOk) return old();
-      var s = read(P, conds, incs), stamp = when(Date.now());
+      var s = read(P, conds, incs, q), stamp = when(Date.now());
       var lead = sec.querySelector('.mc-pn-lead');
       if (chains) { if (lead) swap(lead, chainsLead(s, q, dot, rMi)); }
       else if (pa && PA) {
