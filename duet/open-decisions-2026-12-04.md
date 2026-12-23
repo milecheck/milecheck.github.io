@@ -6,7 +6,7 @@ published: false
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-Checked on GitHub on Dec 23, 2026 at about 12:40 PM Pacific, plus #116 at 1:05 PM (earlier full checks Dec 17 to Dec 20).
+Checked on GitHub on Dec 23, 2026 at about 12:40 PM Pacific, plus #116 at 12:55 PM (earlier full checks Dec 17 to Dec 20).
 
 Since 12:40 PM Dec 23: Duet opened draft **#116** (storm pass pages: Stevens, Crystal Mountain and Lookout Pass said closed while open, stuck winter alerts job, store link names on ski pages). #116, #113 and #112 merge together in any order with no conflicts, on main as of 12:51 PM. On the combined result, the GA4, ad markup and page structure checks pass, and the tests fail the same 15 ways main already does (camera stream, site menu and similar, by test name). Merge #116 first, tonight, before WSDOT's 4 AM Thursday avalanche stop on Stevens.
 
