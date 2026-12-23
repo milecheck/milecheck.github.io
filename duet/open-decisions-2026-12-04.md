@@ -2,11 +2,13 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 18, 2026)
+# Website: everything open from Duet (updated Dec 23, 2026)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-Checked on GitHub on Dec 20, 2026 at about 4:50 PM Pacific (earlier full checks Dec 17 to Dec 19).
+Checked on GitHub on Dec 23, 2026 at about 12:40 PM Pacific (earlier full checks Dec 17 to Dec 20).
+
+Since 4:50 PM Dec 20: desktop merged #105 to #111 (Christmas corridor winter warnings map and hourly warnings, AWD chains that fit your car and info icons, road-conditions boxes without alert counts, Highway Report Learn more and state picker, Grapevine live answer box). Privacy: #7 (build 140) and #8 (vehicle size sent with route planning) merged Dec 21. Duet opened four drafts: **#113** (doubled November Highway Report by-state page, plus a page structure check), **#112** (Google Analytics tag after the title, so views stop showing as "(not set)"), **#114** (Highway Report phone mockup, picks open) and **#115** (ski day "Should I go tomorrow?" mockup, picks open). #112 conflicted on the 4 gas and EV price pages after the weekly price job ran Dec 22; Duet merged main into #112 on Dec 23 and it is clean again (section 2). Every other PR is in the same state as Dec 20. No new comments or reviews from anyone.
 
 Since 2:35 PM Dec 19: desktop merged #57 (Sponsor this slot), #65 (faster radar), #68 (snow table on phones), #72 (sponsor bar on every page, empty until `data/sponsor-bar.json` is filled), #73 to #84 (sponsor price now $1,499 a month flat with a new Stripe link, Christmas corridor and state page work, text size button), #87 to #104 (November report, Highway Report sponsor strip, sponsor strip wording, newsletter form, Ask Roy dots, "Is it icy right now?" block). Open new: #71 (draft, radar ideas A to F) and #85 (desktop's draft crash records page, do not merge). Main moved a lot, so #11, #17 and #40 now conflict too, and #15 and #16 conflict on many more pages. Privacy: #6 merged, so #5 now conflicts.
 
@@ -39,7 +41,7 @@ All PRs in both repos target `main`.
 
 ### Privacy repo (milecheck/milecheck-privacy)
 
-Privacy main changed Dec 20: #6 (Sentry usage events and anonymous app ID) merged. #5, #2 and #4 now conflict on `index.html`; #3 still merges cleanly. Branch `sentry-usage-events-2026-12-19` is fully on main (suggest deleting). Branch `support-card` is fully on main too.
+Privacy main changed Dec 21 too (#7 and #8 merged); the conflicts below are unchanged. Dec 20: #6 (Sentry usage events and anonymous app ID) merged. #5, #2 and #4 now conflict on `index.html`; #3 still merges cleanly. Branch `sentry-usage-events-2026-12-19` is fully on main (suggest deleting). Branch `support-card` is fully on main too.
 
 | Order | PR | What it does | State Dec 17 | Notes |
 |---|---|---|---|---|
@@ -51,8 +53,12 @@ Privacy main changed Dec 20: #6 (Sentry usage events and anonymous app ID) merge
 
 ### Website repo (milecheck/milecheck.github.io)
 
-| Order | PR | What it does | State Dec 20 | Notes |
+| Order | PR | What it does | State Dec 23 | Notes |
 |---|---|---|---|---|
+| first | #113 (draft) | November Highway Report by-state page no longer shows its ending, stray text and a second copy; new page structure check; 10px gap between store buttons on phones | Can merge; its check passed | No pick. Goes live on merge. Merge before #112. Then branch `claude/report-fix-shots` (its screenshots) can be deleted. |
+| second | #112 (draft) | Google Analytics tag right after the page title on every page, so views stop showing as "(not set)"; About and Contact stop counting views twice | Can merge, also after #113 (re-merged with main Dec 23) | No pick. About and Contact numbers will drop after merge; that's a correction. Two days after merge, re-run the "(not set)" check in #112's checklist. Merge before Tue Dec 29 7:30 AM Pacific, or the weekly gas price job makes it conflict again (section 2). Its two open questions are in section 3. |
+| hold (picks) | #114 (draft) | Mockup only: easier Highway Report page on phones | Can merge | Four picks for Leah (section 3). Build nothing until she picks. |
+| hold (picks) | #115 (draft) | Mockup only: ski pages and Ask Roy answer "Should I ski tomorrow?" with Go, Maybe or Skip | Can merge | Picks for Leah (section 3). Build nothing until she picks. |
 | any time | #39 (draft) | Oregon and Idaho storm page: notes file and a noindex mockup only | Can merge | Nine picks for Leah (section 3). Merging it doesn't build the page. |
 | after phone check | #71 (draft) | Radar ideas A to F (clock time, progress dots, tap to pause, amber tag for old radar, refresh every 5 minutes, one radar switch on the weather page), one commit each | Can merge | Leah: drop any idea you didn't mean (revert its commit), then phone-check a pass page and the weather page before merging. F is untested. |
 | hold | #85 (draft, desktop's) | /crash-records/ sales page | Can merge | Its own note says "Do not merge." |
@@ -72,7 +78,7 @@ Privacy main changed Dec 20: #6 (Sentry usage events and anonymous app ID) merge
 | close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Close it? |
 | last | #20 (draft) | This notes file (`published: false`) | Can merge | Merge or close once everything here is handled. |
 
-Merged since Dec 14 (by desktop), nothing to do here: #37, #41 to #49, #51 to #70 except #50 (closed), #72 to #84, #87 to #104 (Dec 20). #86 closed (folded into #87).
+Merged since Dec 14 (by desktop), nothing to do here: #37, #41 to #49, #51 to #70 except #50 (closed), #72 to #84, #87 to #104 (Dec 20), #105 to #111 (Dec 20 to 21). #86 closed (folded into #87).
 
 ## 2. Conflicts and how to fix them
 
@@ -94,6 +100,8 @@ Duet test-merged every open PR against main, and the pairs that overlap, on Dec 
 - **#57 and #15, #17, #18:** those carry older copies of the sponsor pages. Keep main's version, including #57's banner line.
 - **#19 vs main (`pricing/index.html`):** #37 merged on Dec 18 with the new dataset prices, edited on the page only. Keep main's prices and add #19's auto-renew, trial and refund wording. #19 also changes `scripts/gen-pricing-page.mjs`, so put #37's prices into that generator too, or the next pricing rebuild puts the old prices back.
 
+- **New Dec 23, #112 vs main (4 gas and EV pages), fixed:** the weekly price job (`gas-prices.yml`, Tuesdays and Wednesdays 7:30 AM Pacific) rewrote `gas-prices/`, `ev-chargers/`, `ev-charging-cost/` and `gas-vs-electric-car/` on Dec 22. Duet merged main into #112, kept main's pages and re-ran `scripts/add-analytics.mjs`, which moved only the tag line; ga4-check and #112's tests pass. If the job runs again before #112 merges, do the same. After #112 merges the job is safe: its generators drop the tag, and `finish-pages.mjs` adds it back after the title.
+- **#113 and #17:** #113 adds its page structure check as the last step of `scripts/finish-pages.mjs`, which #17 also conflicts on. Keep every step from both.
 - **New Dec 20, #11 vs main (`assets/map-kit.js`):** #65 changed the radar code in that file. Keep #65's code and add #11's zoom fix. Merge #11 before #71, which also edits that file.
 - **New Dec 20, #17 vs main (`scripts/finish-pages.mjs`):** desktop added steps to the finishing script. Keep both sides' steps, then re-run it.
 - **New Dec 20, #40 vs main (5 pages):** the app download prompt work changed `get/`, `get/drawbridges/`, `get/mountains/`, `what-highway-am-i-on/` and `what-mile-marker-am-i-at/`. Keep main's pages and re-apply the tap target change.
@@ -106,6 +114,10 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 
 ### In open PRs
 
+- **#113 doubled report page (draft):** no pick. Merge first.
+- **#112 Google tag after the title (draft):** no pick to merge. Two open questions: (1) ten TV board pages in `boards/` carry the tag, though boards shouldn't, since a screen left on counts as traffic. Take it off? My suggestion: yes. (2) 28 closure and road conditions pages lost the text size button because their scheduled rebuild doesn't add it back. My suggestion: add `add-text-size.mjs` to those two jobs.
+- **#114 Highway Report phone mockup (draft).** Leah, Dec 22: "That whole page looks awful." Picks, one at a time: (1) sponsor box: under the state picker (my suggestion) or above the title like today; (2) Support and Ask Roy: a row near the end (my suggestion) or a slim bar along the bottom; (3) email pop-up on report pages: drop it and keep one sign-up box at the end (my suggestion; this reverses her Nov 9 call and may cost some sign-ups) or keep it; (4) which reports: December first in early January, leave older ones (my suggestion), or redo November too. Mockup: https://claude.ai/artifact/MxDkCbiipSp748hQwgnY3K
+- **#115 ski day mockup (draft).** Leah, Dec 23: "should I go tomorrow or is there another day that I should go". Build with these picks? My suggestions: the answer goes on the existing `/ski/<slug>/` pages, not new ones; Go, Maybe or Skip; chains required = Maybe; Washington and Oregon areas first (18); Ask Roy asks up to 2 free follow-ups; Roy's row sits in the page. The wind limits (35 and 55 mph gusts) are cautious guesses and should be per mountain. The live forecast fields (wind, gusts) aren't confirmed yet. Mockup: https://claude.ai/artifact/WomM1DqQiCYsqxW5sGB1Db
 - **#71 radar ideas A to F (draft).** Built all six from a secondhand "do all"; Leah: keep all six, or which to drop? Then phone-check a pass page and the weather page. F (one radar switch on the weather page) is untested.
 - **#85 crash records page (desktop's draft):** marked do not merge; nothing from Duet.
 - **#65 faster radar (merged Dec 19).** Leah, Dec 19: "How can we creatively get the weather Doppler to be faster on both mobile and web? There's got to be a way that we can make it like magically seamless." Mockup: https://claude.ai/artifact/Y1AQ3vBkQmQgkDniLt8EHD. Picks: which of ideas A to F to build (see the PR); keep the `/maptest/` radar timing page or remove it after? The Cloudflare Worker has no radar route yet; the site switch is one line and the route proposal is in the PR notes. App side is in the app channel.
@@ -196,6 +208,7 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 
 - `api-docs-2026-11-25`: now draft PR #50.
 - Already on main or replaced; Duet suggests deleting these branches (Leah's call, nothing is lost): `claude/ad-wording-only` (old ad-review wording; ads are off), `mv-adams-2026-11-11`, `mv-photo2-2026-11-11`, `mv-seo-2026-11-11`, `mv-xlinks-2026-11-11`, `new-pages-2026-11-11` (its corridor pages are on main), `storms-page-2026-10-30` (its `/storms/` page is on main).
+- `claude/report-fix-shots` (screenshots for #113): delete after #113 merges. `claude/pr110-shots` (screenshots for #110, merged): can be deleted now.
 - Privacy: `turn-by-turn-stadia` (hold, see section 1).
 
 ## 6. For desktop Claude
