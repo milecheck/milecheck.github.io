@@ -1,11 +1,10 @@
-import { createRequire } from 'node:module';
-const fix=createRequire(import.meta.url)('../assets/caltrans-lanes.js').fix;
-const g=async u=>(await fetch(u,{headers:{'User-Agent':'MileCheck-ClosureCheck/1.0'}})).json();
-const f=fix(await g('https://api.milecheckapp.com/incidents?state=CA'));
-const m=new Map(f['incident-reports'].map(a=>[a.id,a]));
-const rows=(await Promise.all([1,2,3,4,5,6,7,8,9,10,11,12].map(async d=>(await g(`https://cwwp2.dot.ca.gov/data/d${d}/lcs/lcsStatusD${String(d).padStart(2,'0')}.json`)).data))).flat().map(r=>r.lcs);
-const now=Date.now()/1e3; let st={};
-for(const l of rows){const c=l.closure,t=c.closureTimestamp;const act=+t.closureStartEpoch<=now&&(t.isClosureEndIndefinite==='true'||+t.closureEndEpoch>=now);if(!act)continue;const k=[c.code1097?.isCode1097,c.code1098?.isCode1098,c.code1022?.isCode1022].join('/');st[k]=(st[k]||0)+1;
- const a=m.get('CA-LCS-'+l.index); if(a&&a['event-type-id']==='CL') console.log(l.index,l.location.begin.beginRoute,l.location.travelFlowDirection,l.location.begin.beginLocationName,'|',c.typeOfClosure,c.lanesClosed,c.totalExistingLanes,c.facility,c.typeOfWork,'|',JSON.stringify([t,c.code1097,c.code1098,c.code1022,l.recordTimestamp]));}
-console.log('active 1097/1098/1022',st);
-const x=rows.find(l=>l.index.startsWith('C5HA'));console.log(JSON.stringify(x,null,1));
+const S='AL AK AZ AR CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY BC AB ON'.split(' ');
+const LANE=/\b(one|two|right|left|center|middle|single|outside|inside|\d+(?:st|nd|rd|th)?|\d+ of \d+) (?:\w+ )?lanes? (?:is |are |will be )?(?:closed|blocked|closure)|\blane (?:closure|closed|restriction)|\bshoulder (?:closed|closure|work)|alternating (?:lanes|traffic)|one[- ]lane (?:road|traffic|bridge)|open to one lane/i;
+const FULL=/\b(?:road|roadway|highway|hwy|route|pass|bridge|all lanes|both directions|both lanes)\b[^.;]{0,40}\b(?:closed|closure|blocked)|closed (?:to (?:all )?traffic|in both|for (?:the )?(?:winter|season))|full closure|all (?:\w+ )?lanes|road closed|closed road|detour/i;
+for(const s of S){try{const j=await (await fetch('https://api.milecheckapp.com/incidents?state='+s,{headers:{'User-Agent':'MileCheck-ClosureCheck/1.0'},signal:AbortSignal.timeout(60000)})).json();
+const now=Date.now();const cl=(j['incident-reports']||[]).filter(a=>a['event-type-id']==='CL');
+const bad=cl.filter(a=>{const t=[a.headline,a.description,a['impact-desc']].join(' | ');return LANE.test(t)&&!FULL.test(t)});
+const old=cl.filter(a=>Date.parse(a['end-time']||'')<now);
+console.log(s,j.source_status,'closures',cl.length,'lane-only words',bad.length,'past end',old.length);
+for(const a of bad.slice(0,6))console.log('   ',a.location?.['route-id'],a.location?.['location-name'],'|',a.headline,'|',String(a.description).slice(0,220),'|',a['impact-desc'],'|',a['start-time'],a['end-time']);
+}catch(e){console.log(s,'ERR',e.message)}}

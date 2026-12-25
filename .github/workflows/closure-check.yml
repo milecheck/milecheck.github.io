@@ -13,4 +13,5 @@ jobs:
         with: { node-version: 22 }
       - run: |
           git fetch -q origin claude/caltrans-lane-closure-fix && git show FETCH_HEAD:assets/caltrans-lanes.js > assets/caltrans-lanes.js
+          node scripts/check-closures.mjs || true
           node scripts/_probe.mjs
