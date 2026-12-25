@@ -11,10 +11,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: What the feed sends
-        continue-on-error: true
-        run: node scripts/check-closures.mjs --raw
-      - name: With the correction from PR 118
-        run: |
+      - run: |
           git fetch -q origin claude/caltrans-lane-closure-fix && git show FETCH_HEAD:assets/caltrans-lanes.js > assets/caltrans-lanes.js
-          node scripts/check-closures.mjs
+          node scripts/_probe.mjs
