@@ -167,7 +167,7 @@ const CSS = `    .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
     .sk-box ul.sk-bl,.fpop ul.sk-bl{list-style:disc;margin:4px 0 0;padding-left:20px;} .sk-box ul.sk-bl li,.fpop ul.sk-bl li{border:0;padding:1px 0;margin:0 0 3px;}
     .kd.delay{color:#b4231a;} .sk-stat.sk-tap{cursor:pointer;}
     .sk-box .kd{font-weight:800;font-size:11px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;margin-left:8px;}
-    .kd.closure{color:#cf3320;} .kd.crash{color:#d9640f;} .kd.weather{color:#2563eb;} .kd.hazard{color:#7C3AED;} .kd.partial{color:#a16207;}
+    .kd.closure{color:#cf3320;} .kd.crash{color:#d9640f;} .kd.weather{color:#2563eb;} .kd.hazard{color:#7C3AED;} .kd.sign{color:#475569;} .kd.partial{color:#a16207;}
     .sk-box .pn{font-size:13px;color:#0369A1;font-weight:600;margin:6px 0 0;}
     .sk-box .pnote{font-size:13px;color:#5b6670;margin:8px 0 0;line-height:1.5;font-style:italic;}
     .sk-links{max-width:1160px;margin:22px auto 0;padding:0 20px;}
@@ -396,6 +396,7 @@ function bulletsHtml(a,max){return a.bl&&a.bl.length?'<ul class="sk-bl">'+a.bl.s
 function what(a){var t=(a.fh+' '+(a.fd||'')).toLowerCase(),m;
   if(a.k==='closure')return 'Road closed';
   if(a.k==='crash')return 'Crash';
+  if(a.k==='sign')return 'Sign mentions a closure';
   if(/ramp[^.]{0,30}clos|clos[^.]{0,20}ramp/.test(t))return 'Ramp closed';
   if(/shoulders?[^.]{0,12}clos|clos[^.]{0,25}shoulder/.test(t))return /both shoulders/.test(t)?'Both shoulders closed':(m=t.match(/\b(left|right) shoulder/))?m[1][0].toUpperCase()+m[1].slice(1)+' shoulder closed':'Shoulder closed';
   if(m=t.match(/\b(left|right|center|centre|middle) lanes?[^.]{0,12}(clos|block)/))return m[1][0].toUpperCase()+m[1].slice(1)+' lane closed';
@@ -406,9 +407,9 @@ function what(a){var t=(a.fh+' '+(a.fd||'')).toLowerCase(),m;
   if(/snow|\bice\b|icy|slick/.test(t))return 'Snow or ice';
   if(/construction|road ?work|maintenance|paving|repair/.test(t))return 'Road work';
   return LABEL[a.k];}
-var COLOR={closure:'#cf3320',crash:'#f97316',weather:'#3B82F6',hazard:'#7C3AED',partial:'#a16207',work:'#F59E0B',other:'#6B7280'};
-var LABEL={closure:'Closed',crash:'Crash',weather:'Weather',hazard:'Hazard',partial:'Ramp / lane',work:'Work zone',other:'Alert'};
-var LISTED={closure:1,crash:1,weather:1,hazard:1,partial:1};
+var COLOR={closure:'#cf3320',crash:'#f97316',weather:'#3B82F6',hazard:'#7C3AED',partial:'#a16207',work:'#F59E0B',sign:'#475569',other:'#6B7280'};
+var LABEL={closure:'Closed',crash:'Crash',weather:'Weather',hazard:'Hazard',partial:'Ramp / lane',work:'Work zone',sign:'Road sign',other:'Alert'};
+var LISTED={closure:1,crash:1,weather:1,hazard:1,partial:1,sign:1};
 function aIcon(k){return L.divIcon({className:'',html:'<span class="rc-dot'+(k==='closure'?' big':'')+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
 var showCam=true,showPlow=true,showAlert=true;
 function draw(){
@@ -453,7 +454,7 @@ function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(fun
   if(!d||!Array.isArray(d['incident-reports'])){feedUnavailable('Alerts');return;}alertErr=false;
   var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,end:ends(r),bl:bullets(r),future:future};})
     .filter(function(a){return LISTED[a.k]&&onRoad(RES,KEYS,a.lat,a.lon,a.route);});
-  var order={closure:0,crash:1,weather:2,hazard:3,partial:4};
+  var order={closure:0,crash:1,weather:2,hazard:3,sign:4,partial:5};
   list.sort(function(a,b){return (a.future-b.future)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
   ALERTS=list;
   var ul=document.getElementById('alertList');

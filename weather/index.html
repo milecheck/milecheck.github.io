@@ -729,6 +729,7 @@ async function closuresFor(st){
     const d=await fetch(WORKER+"/incidents?state="+st,{cache:"no-store"}).then(r=>r.json());
     const isClosed=r=>{
       if((r["event-type-id"]||"")==="CL")return true;
+      if(/-(cms|dms|vms)-/i.test(r.id||""))return false;   // a message sign (Caltrans ids are CA-CMS-<n>) reports another road
       const t=((r.headline||"")+" "+(r["impact-desc"]||"")).toLowerCase();
       return /\bclos(ed|ure)\b/.test(t)&&!/rest area|lane|shoulder|ramp|sidewalk/.test(t);
     };

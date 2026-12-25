@@ -25,7 +25,7 @@
       var t = r['event-type-id'], loc = r.location || {}, sl = loc['start-location'] || {};
       var la = +sl['start-lat'], lo = +sl['start-long']; if (!ok(la, lo)) return;
       var txt = clean(r.headline || r.description || r['impact-desc']);
-      var closed = (t === 'CL') || (/\b(closed|closure)\b/i.test(txt) && !/\b(ramp|exit|rest area|shoulder|lane)\b/i.test(txt));
+      var closed = (t === 'CL') || (/\b(closed|closure)\b/i.test(txt) && !/-(cms|dms|vms)-/i.test(String(r.id || '')) && !/\b(ramp|exit|rest area|shoulder|lane)\b/i.test(txt));
       var cat = t === 'AC' || /\b(crash|collision|wreck|overturned)\b/i.test(txt) ? 'crash' : closed ? 'closed' : t === 'RW' ? 'work' : 'hazard';
       var rt = (loc['route-id'] || '').trim(), mp = parseFloat(sl['start-mile-marker']);
       out.push(pt(lo, la, { cat: cat, t: (cat === 'crash' ? 'Crash' : cat === 'closed' ? 'Closure' : cat === 'work' ? 'Work zone' : t === 'WE' ? 'Weather' : 'Hazard') + (rt ? ' · ' + rt : ''), d: (mp > 0 ? 'Mile ' + mp + '. ' : '') + txt.slice(0, 260) }));
