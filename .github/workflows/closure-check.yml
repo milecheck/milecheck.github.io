@@ -1,9 +1,18 @@
+# Twice a day: compare every California road we show as closed with Caltrans's own closure files, and check the words behind
+# closures in the other pass states. Goes red (GitHub emails the repo owner) when a page would call a road closed and the state doesn't.
+# Added 2026-12-25 after a visitor told us the Grapevine was open. How to read a red run: the last step lists each road.
 name: closure-check
 on:
   push:
     branches: [claude/closure-check]
+  schedule:
+    # 6:37 AM and 4:37 PM Pacific in winter, before the morning and evening drives.
+    - cron: '37 14 * * *'
+    - cron: '37 0 * * *'
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency: closure-check
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -11,7 +20,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: |
-          git fetch -q origin claude/caltrans-lane-closure-fix && git show FETCH_HEAD:assets/caltrans-lanes.js > assets/caltrans-lanes.js
-          node scripts/check-closures.mjs || true
-          node scripts/_probe.mjs
+      - run: git fetch -q origin claude/caltrans-lane-closure-fix && git show FETCH_HEAD:assets/caltrans-lanes.js > assets/caltrans-lanes.js
+      - name: Test the rules, the Grapevine case first
+        run: node --test scripts/check-closures.test.mjs $(ls assets/caltrans-lanes.test.cjs 2>/dev/null)
+      - name: Compare our closures with the states
+        if: always()
+        run: node scripts/check-closures.mjs

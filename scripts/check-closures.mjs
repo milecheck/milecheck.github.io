@@ -4,13 +4,14 @@
 // "4 lanes". A visitor found it, not us. This reads Caltrans's own lane closure files and compares record by record.
 //   node scripts/check-closures.mjs          compare, exit 1 and list what disagrees
 //   node scripts/check-closures.mjs --raw    the same, without the correction in assets/caltrans-lanes.js (shows what the feed sends)
+// The other states with a pass page have no second file to compare with. There it reads the feed's own words (lanesOnly below).
 // Red means a page tells drivers something Caltrans doesn't. A Caltrans file that can't be read is a warning, unless most can't.
 // The rules are in compare(), tested in scripts/check-closures.test.mjs.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const FEED = 'https://api.milecheckapp.com/incidents?state=CA';
+const FEED = 'https://api.milecheckapp.com/incidents?state=';
 const CALTRANS = (d) => `https://cwwp2.dot.ca.gov/data/d${d}/lcs/lcsStatusD${String(d).padStart(2, '0')}.json`;
 const UA = 'MileCheck-ClosureCheck/1.0 (+https://milecheckapp.com)';
 const THROUGH = /^(Mainline|Conventional Hwy|Toll Bridge|Tunnels\/Tubes)$/i; // the road itself, not a ramp or a connector
@@ -55,6 +56,19 @@ export function compare(reports, records, now = Date.now()) {
   return { wrong, missed, maybe, ended, checked };
 }
 
+// The other states and provinces with a pass page. They have no second file to compare with, so this reads our feed's own words:
+// a record we mark as a closed road whose text only ever mentions a lane or a shoulder.
+export const PASS_STATES = ['WA', 'OR', 'ID', 'MT', 'WY', 'NV', 'UT', 'CO', 'NM', 'AZ', 'BC'];
+const LANE_WORDS = /\blanes? (?:is |are |will be )?(?:closed|closures?|blocked|restrictions?)\b|\bshoulders? (?:is |are )?(?:closed|closures?)\b|\balternating (?:lanes?|traffic)\b|\bone[- ]lane (?:road|traffic)\b/i;
+const ROAD_WORDS = /\ball (?:\w+ )?lanes\b|\bboth (?:lanes|directions)\b|\bfull closure\b|\bdetour\b|\bclosed (?:to|for|in both)\b|\b(?:road|roadway|highway|hwy|route|pass|bridge|freeway)\b[^.;|]{0,40}\bclos(?:ed|ure)\b/i;
+export function lanesOnly(reports) {
+  return reports.filter((a) => {
+    if (!a || a['event-type-id'] !== 'CL') return false;
+    const text = [a.headline, a['impact-desc'], a.description].join(' | ');
+    return LANE_WORDS.test(text) && !ROAD_WORDS.test(text);
+  });
+}
+
 async function getJson(url) {
   let last;
   for (let i = 0; i < 3; i++) {
@@ -70,7 +84,7 @@ async function getJson(url) {
 async function main() {
   const fixFile = fileURLToPath(new URL('../assets/caltrans-lanes.js', import.meta.url));
   const fix = !process.argv.includes('--raw') && fs.existsSync(fixFile) ? createRequire(import.meta.url)(fixFile).fix : (x) => x;
-  const feed = fix(await getJson(FEED));
+  const feed = fix(await getJson(FEED + 'CA'));
   const records = [], unread = [];
   await Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(async (d) => {
     try { const j = await getJson(CALTRANS(d)); if (!Array.isArray(j.data)) throw new Error('no data list'); records.push(...j.data); } catch (e) { unread.push(`district ${d}: ${e.message}`); }
@@ -83,8 +97,13 @@ async function main() {
   if (maybe.length) console.log(`::warning::${maybe.length} closed by lane count, though Caltrans calls it a lane closure. Not on our pages as closed:\n${maybe.map(line).join('\n')}`);
   if (missed.length) console.log(`\nCLOSED at Caltrans, not on our pages: ${missed.length}\n${missed.map(line).join('\n')}`);
   if (wrong.length) console.log(`\nWe say CLOSED, Caltrans has a lane open: ${wrong.length} (${wrong.filter((x) => x.active).length} now)\n${wrong.map(line).join('\n')}`);
+  for (const st of PASS_STATES) {
+    let list; try { list = (await getJson(FEED + st))['incident-reports'] || []; } catch (e) { console.log(`::warning::${st} not read: ${e.message}`); continue; }
+    const bad = lanesOnly(list), text = (a) => `  ${(a.location || {})['route-id'] || '?'}. ${String(a.headline || '').slice(0, 90)}. ${String(a.description || '').slice(0, 160)}`;
+    if (bad.length) { console.log(`\n${st}: marked as a closed road, but the state's own words only mention a lane or a shoulder: ${bad.length}\n${bad.map(text).join('\n')}`); process.exitCode = 1; }
+  }
   if (unread.length > 6) { console.log('\nMost of Caltrans could not be read, so this check proves nothing today.'); process.exitCode = 1; }
   if (wrong.length || missed.length || ended.length) process.exitCode = 1;
-  else if (!process.exitCode) console.log('Caltrans agrees with every closure we show.');
+  else if (!process.exitCode) console.log('Every closure we show holds up.');
 }
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) await main();
