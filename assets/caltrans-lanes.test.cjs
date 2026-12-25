@@ -13,7 +13,9 @@ const rec = (o = {}) => ({
   'start-time': iso(-900), 'end-time': iso(1500), 'last-updated': iso(-0.1),
   location: { 'route-id': 'I-5', 'location-name': 'Lebec Rd Over-Crossing', direction: 'NB',
     'start-location': { 'start-lat': 34.866872, 'start-long': -118.884033, 'start-mile-marker': 4.2, 'start-county': 'Kern' } }, ...o });
-const feed = (rows) => ({ 'incident-reports': rows, source_status: 'live', fetched_at: iso(-0.05), errors: [], source_counts: { 'lcs D06': 5, 'lcs D07': 5 } });
+// Ordinary lane work, worded the way only the feed with the bug words it. fix() corrects nothing without it.
+const work = () => rec({ id: 'CA-LCS-W1AA-0001', 'event-type-id': 'RW', headline: 'Caltrans lane closure W1AA', 'impact-desc': '1', description: 'Paving Mainline 1 of 4 lanes closed.' });
+const feed = (rows) => ({ 'incident-reports': [...rows, work()], source_status: 'live', fetched_at: iso(-0.05), errors: [], source_counts: { 'lcs D06': 5, 'lcs D07': 5 } });
 const real = () => rec({ id: 'CA-LCS-X5AA-0001', 'impact-desc': 'All', description: 'Snow Mainline Roadway is closed.' });
 
 test('the Grapevine record is a lane closure, and says which lanes', () => {
@@ -29,8 +31,27 @@ test('when the lane list cannot prove a lane is open, it stays closed', () => {
   for (const list of ['', '  ', null, undefined, '1', '1, 2', '1, 2, RShoulder', 'Unknown', '4 of 4', '4; 5', '4, something new']) assert.equal(L.isLaneOnly(rec({ 'impact-desc': list })), false, String(list));
 });
 test('other lane lists seen in the feed on 2026-12-25', () => {
-  for (const list of ['2', '3', '2, RShoulder', 'RShoulder', 'LShoulder, 2']) assert.equal(L.isLaneOnly(rec({ 'impact-desc': list })), true, list);
-  assert.equal(L.isLaneOnly(rec({ headline: 'Caltrans lane closure C1AA', 'impact-desc': '1, 2' })), true, 'the feed already calls it a lane closure');
+  for (const list of ['2', '3', '5', '2, RShoulder', '4, Auxiliary, RShoulder', '4, 3']) assert.equal(L.isLaneOnly(rec({ 'impact-desc': list })), true, list);
+});
+// From here to the next test: a closed road must never come out open (2026-12-25, second look).
+const lane = (list, description) => rec({ headline: 'Caltrans lane closure C1AA', 'impact-desc': list, description });
+test('a Full closure listed by lane or shoulder instead of All stays closed', () => {
+  // The old feed says "full closure" for "2, 3" only when Caltrans typed it Full: lane 3 proves the road has more than 2 lanes.
+  for (const list of ['RShoulder', 'LShoulder', 'RShoulder, 2', 'LShoulder, 2, 3', '2, 3', '2, 3, 4', '2, 3, RShoulder', 'HOV, 2']) assert.equal(L.isLaneOnly(rec({ 'impact-desc': list })), false, list);
+});
+test('an open-ended lane closure that names every lane stays closed', () => {
+  assert.equal(L.isLaneOnly(lane('1, 2', 'Slide Removal Conventional Hwy 1 of 2 lanes closed.')), false);
+  assert.equal(L.isLaneOnly(lane('1, 2, RShoulder', 'x 1 of 2 lanes closed.')), false);
+  assert.equal(L.isLaneOnly(lane('LShoulder, 1, 2', 'x Lanes closed: LShoulder, 1, 2.')), false, 'the text gives no lane count');
+  assert.equal(L.isLaneOnly(lane('1', 'Slide Removal Conventional Hwy 1 of 2 lanes closed.')), true, 'one of two lanes, as listed on 2026-12-25');
+  assert.equal(L.isLaneOnly(lane('RShoulder', 'x Lanes closed: RShoulder.')), true);
+});
+test('once the corrected feed is live nothing is changed, so every closure it sends stays closed', () => {
+  // The corrected feed: "Lanes closed: 1." for lane work, a count only from 3 lanes up, and CL only when the road is closed.
+  const sent = ['4, RShoulder', '2', '4, 3', 'RShoulder', '2, 3', 'All', ''].map((l) => rec({ 'impact-desc': l }));
+  const now = { 'incident-reports': [...sent, rec({ ...work(), description: 'Paving Mainline Lanes closed: 1.' }), rec({ ...work(), description: 'Paving Mainline 3 of 4 lanes closed.' })] };
+  assert.equal(L.countsWrong(now['incident-reports']), false); assert.equal(L.fix(now)['incident-reports'].filter((a) => a['event-type-id'] === 'CL').length, sent.length);
+  assert.equal(L.countsWrong(feed([])['incident-reports']), true);
 });
 test('CHP reports, other states and other types are not touched', () => {
   assert.equal(L.isLaneOnly(rec({ id: 'CHP-1' })), false); assert.equal(L.isLaneOnly(rec({ id: 'WA-9', source: 'WA' })), false);
@@ -39,7 +60,7 @@ test('CHP reports, other states and other types are not touched', () => {
 });
 test('the state summary counts only the real closure', () => {
   const s = SN.summarize(L.fix(feed([rec(), real()])), NOW);
-  assert.equal(s.closures.length, 1); assert.equal(s.work, 1);
+  assert.equal(s.closures.length, 1); assert.equal(s.work, 2);
 });
 test('in the browser only a California incidents answer is corrected', async () => {
   const w = { fetch: async () => ({ ok: true, json: async () => feed([rec()]) }) }; L.install(w); L.install(w);
@@ -70,7 +91,7 @@ async function grapevine(rows, withFix) {
 }
 test('the Grapevine page: says closed without the fix, not closed with it, and still closed for a real closure', async () => {
   const before = await grapevine([rec()], false); assert.match(before.answer, /reports a closure on I-5/, 'this is the bug');
-  const after = await grapevine([rec()], true); assert.match(after.answer, /^No current closure listed by Caltrans on I-5/); assert.match(after.detail, /1 lane, ramp or incident report/);
+  const after = await grapevine([rec()], true); assert.match(after.answer, /^No current closure listed by Caltrans on I-5/); assert.match(after.detail, /2 lane, ramp or incident reports/);
   const closed = await grapevine([rec(), real()], true); assert.match(closed.answer, /reports a closure on I-5/); assert.match(closed.cls, /closed/);
 });
 test('the red banner on pass and corridor pages follows the same record', () => {
@@ -85,9 +106,9 @@ test('the red banner on pass and corridor pages follows the same record', () => 
 test('the Geotab add-in carries the same rule', () => {
   const g = read('geotab/milecheck-addin.html'), i = g.indexOf('function caLaneFix('), j = g.indexOf('function minsAgo(');
   const f = vm.runInNewContext(`(function(){${g.slice(i, j)}\nreturn caLaneFix;})()`);
-  for (const list of ['4, RShoulder', '2', 'RShoulder', 'All', '', '1, 2', 'Unknown']) { const a = rec({ 'impact-desc': list });
-    assert.equal(f(a)['event-type-id'], L.fix(feed([a]))['incident-reports'][0]['event-type-id'], list); }
-  assert.match(g, /list\.map\(caLaneFix\)\.forEach/);
+  for (const list of ['4, RShoulder', '2', '4, 3', '2, 3', 'RShoulder, 2', 'HOV, 1', 'RShoulder', 'All', '', '1', '1, 2', 'Unknown']) for (const a of [rec({ 'impact-desc': list }), lane(list, 'x 1 of 2 lanes closed.'), lane(list, 'x')])
+    assert.equal(f(a)['event-type-id'], L.fix(feed([a]))['incident-reports'][0]['event-type-id'], `${a.headline} ${list}`);
+  assert.match(g, /\(caCountsWrong\(list\)\?list\.map\(caLaneFix\):list\)\.forEach/);
 });
 test('every page that reads California closures loads the fix before its other scripts', () => {
   const pages = ['closures', 'weather', 'fire', 'road-closures-today', 'grades', 'road-conditions/california',
