@@ -282,10 +282,11 @@
     if(m&&WA_INTERSTATES[m[1]]) return "I-"+m[1]; if(m) return "SR-"+m[1]; return h; }
 
   // Map MileCheck classification → the 4 native UI buckets + a human label.
-  function classify(text, eventType){
+  // id: a message sign (Caltrans ids are CA-CMS-<n>) reports another road, not a closure where it stands.
+  function classify(text, eventType, id){
     var s=(text||"").toLowerCase();
     if(/crash|accident|collision|wreck|rollover|overturn/.test(s)||eventType==="AC") return {cls:"closure",label:"Crash",sev:"high"};
-    if((/\bclosed\b|closure|road closed/.test(s))&&!/lane|ramp|rest area/.test(s)) return {cls:"closure",label:"Closure",sev:"high"};
+    if((/\bclosed\b|closure|road closed/.test(s))&&!/-(cms|dms|vms)-/i.test(id||"")&&!/lane|ramp|rest area/.test(s)) return {cls:"closure",label:"Closure",sev:"high"};
     if(/snow|ice|icy|chain|blizzard|freezing|black ice/.test(s)) return {cls:"weather",label:"Winter",sev:"med"};
     if(/construction|roadwork|work zone|lane clos|paving/.test(s)||eventType==="RW") return {cls:"construction",label:"Construction",sev:"med"};
     if(/flood|wind|fog|storm|weather|rock|slide|debris/.test(s)||eventType==="WE"||eventType==="HZ") return {cls:"weather",label:"Weather",sev:"med"};
@@ -568,7 +569,7 @@
           var dist=(la!=null&&lo!=null)?haversine(lat,lon,la,lo):null;
           if(dist!=null&&dist>ALERT_RADIUS_MI) return;
           var txt=(inc.headline||"")+" "+(inc["impact-desc"]||"")+" "+(inc.description||"");
-          var c=classify(txt, inc["event-type-id"]);
+          var c=classify(txt, inc["event-type-id"], inc.id);
           out.alerts.push({ cls:c.cls, label:c.label, sev:c.sev,
             route:normalizeRoad(loc["route-id"]||loc["location-name"]||""),
             mp:sl["start-mile-marker"],

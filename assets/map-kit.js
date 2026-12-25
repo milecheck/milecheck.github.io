@@ -364,12 +364,14 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         var t = r['event-type-id'], loc = r.location || {}, sl = loc['start-location'] || {}, el = loc['end-location'] || {};
         var txt = clean(r.headline || r.description || r['impact-desc']), la = +sl['start-lat'], lo = +sl['start-long'];
         if (!ok(la, lo)) return;
-        var isClos = (t === 'CL' || t === 'AC' || /\b(closed|closure|crash)\b/i.test(txt)) && !/\b(ramp|exit|rest area|shoulder)\b/i.test(txt);
+        // A message sign (Caltrans ids are CA-CMS-<n>) reports another road, so its words never make its own spot a closure.
+        var says = /\b(closed|closure|crash)\b/i.test(txt), sign = says && /-(cms|dms|vms)-/i.test(String(r.id || ''));
+        var isClos = (t === 'CL' || t === 'AC' || (says && !sign)) && !/\b(ramp|exit|rest area|shoulder)\b/i.test(txt);
         if (isClos !== wantClos) return;
         var rt = (loc['route-id'] || '').trim(), m1 = parseFloat(sl['start-mile-marker']), m2 = parseFloat(el['end-mile-marker']);
         // Vehicle fires are a high hazard, as in app build 107 (classifyAlert.ts): red, larger dot.
         var vfire = !isClos && /\b(vehicle|car|truck|semi|rv|bus|auto)\s+fire\b/i.test(txt);
-        var kind = isClos ? (t === 'AC' ? 'Crash' : 'Closure') : vfire ? 'Vehicle fire' : (t === 'RW' ? 'Work zone' : t === 'WE' ? 'Weather' : t === 'HZ' ? 'Hazard' : 'Alert');
+        var kind = isClos ? (t === 'AC' ? 'Crash' : 'Closure') : vfire ? 'Vehicle fire' : sign ? 'Road sign' : (t === 'RW' ? 'Work zone' : t === 'WE' ? 'Weather' : t === 'HZ' ? 'Hazard' : 'Alert');
         var span = m1 > 0 && m2 > 0 && Math.abs(m2 - m1) >= 0.3 ? 'Mile ' + mpLabel(Math.min(m1, m2)) + ' to ' + mpLabel(Math.max(m1, m2)) : '';
         out.push({ hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, m1: m1, m2: m2,
           html: '<b>' + e(kind) + (rt ? ' · ' + e(rt) : '') + '</b>' + (span ? '<br><span style="font-weight:600">' + e(span) + '</span>' : '') + '<br>' + e(txt.slice(0, 280)) + src(st) });

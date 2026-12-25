@@ -304,6 +304,8 @@ html .co-card .cc-img-off{margin-top:8px;aspect-ratio:4/3;display:flex;align-ite
   html .sk-legend,html .co-legend,html .rc-legend{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;padding:2px 0 6px;}
   html .sk-legend::-webkit-scrollbar,html .co-legend::-webkit-scrollbar,html .rc-legend::-webkit-scrollbar{display:none;}
   html .sk-legend span,html .co-legend span,html .rc-legend span{flex:none;}
+  /* Without this the one-row key stretches the map and the list to its full width, wider than the phone. */
+  html .rc-live > *{min-width:0;}
   html .co-app{margin:16px 16px 20px!important;padding:12px 14px!important;max-width:none!important;width:auto!important;}
   html .co-app a{min-height:44px;display:inline-flex;align-items:center;}
   body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));}

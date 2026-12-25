@@ -134,7 +134,7 @@ const CSS = `    .rc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;
     .rc-row .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
     .rc-row .rt{font-weight:800;font-size:14px;}
     .rc-row .kd{font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;}
-    .rc-row .kd.closure{color:#cf3320;} .rc-row .kd.crash{color:#d9640f;} .rc-row .kd.weather{color:#2563eb;} .rc-row .kd.hazard{color:#7C3AED;} .rc-row .kd.work{color:#a16207;}
+    .rc-row .kd.closure{color:#cf3320;} .rc-row .kd.crash{color:#d9640f;} .rc-row .kd.weather{color:#2563eb;} .rc-row .kd.hazard{color:#7C3AED;} .rc-row .kd.sign{color:#475569;} .rc-row .kd.work{color:#a16207;}
     .rc-row .sub{color:#5b6670;font-size:14px;margin-top:3px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
     .rc-empty{padding:28px 14px;text-align:center;color:#5b6670;font-size:14px;line-height:1.5;}
     .rc-empty b{color:#0f7a4f;font-size:15px;display:block;margin-bottom:4px;}
@@ -298,12 +298,14 @@ var layer=L.layerGroup().addTo(map),workLayer=L.layerGroup(),plowLayer=L.layerGr
 // Snowplows (2026-10-15): only for states whose DOT publishes truck positions. assets/plows.js owns the pin and card.
 var PLOWS=!!(window.MCPlows&&MCPlows.AGENCY&&MCPlows.AGENCY[ST]),plowToggle=document.getElementById('rcPlows'),plowNote='';
 var status=document.getElementById('rcStatus'),rows=document.getElementById('rcRows'),count=document.getElementById('rcCount'),workToggle=document.getElementById('rcWork');
-var COLOR={closure:'#cf3320',crash:'#f97316',weather:'#3B82F6',hazard:'#7C3AED',partial:'#a16207',work:'#F59E0B',other:'#6B7280'};
-var LABEL={closure:'Closed',crash:'Crash',weather:'Weather',hazard:'Hazard',partial:'Ramp / lane',work:'Work zone',other:'Alert'};
+var COLOR={closure:'#cf3320',crash:'#f97316',weather:'#3B82F6',hazard:'#7C3AED',partial:'#a16207',work:'#F59E0B',sign:'#475569',other:'#6B7280'};
+var LABEL={closure:'Closed',crash:'Crash',weather:'Weather',hazard:'Hazard',partial:'Ramp / lane',work:'Work zone',sign:'Road sign',other:'Alert'};
 var ON_TOGGLE={partial:1,work:1,other:1};
 function clean(t,n){var x=(t||'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').replace(/\\s+/g,' ').replace(/(\\s*\\|)+\\s*(Status:\\s*\\w+)?\\s*$/i,'').trim();n=n||200;if(x.length<=n)return x;var c=x.slice(0,n),sp=c.lastIndexOf(' ');return (sp>n*0.6?c.slice(0,sp):c).replace(/[\\s,;:.|-]+$/,'')+'…';}
 function partial(txt){return /\\b(ramp|shoulder|sidewalk|rest area)\\b/.test(txt)||/\\b(right|left|center|middle|one|two|three|hov|express|inside|outside|slow|fast) lanes?\\b/.test(txt)||/\\blane (closed|closure|blocked|restriction)/.test(txt)||/\\blanes? (is|are) (closed|blocked)/.test(txt)||/\\bsingle lane\\b|\\balternating\\b|\\breduced to one lane\\b/.test(txt);}
 function fullWords(txt){return /\\b(freeway|roadway|highway|road|route|interstate|bridge|tunnel|pass) (is )?closed\\b|\\bclosed (in )?both directions\\b|\\bfull closure\\b|\\bclosed to (all|thru|through) traffic\\b/.test(txt);}
+// A roadside message sign (Caltrans ids are CA-CMS-<n>) reports what some other road is doing, not its own spot.
+function isSign(r){return /-(cms|dms|vms)-/i.test(String(r.id||''));}
 function kind(r){var t=String(r['event-type-id']||'').toUpperCase(),txt=(clean(r.headline)+' '+clean(r['impact-desc'])+' '+clean(r.description)).toLowerCase();
   // Explicit negation is handled first: "not closed", "no full closure is required", "no longer closed".
   var neg=/\\b(not|no|without|never)\\s+(?:(?:yet|been|be|longer|full|complete|road|lane|highway|any)\\s+)*clos(?:ed|ure|ures)\\b|\\bopen to traffic\\b/.test(txt);
@@ -311,7 +313,7 @@ function kind(r){var t=String(r['event-type-id']||'').toUpperCase(),txt=(clean(r
   var isCL=t==='CL'&&!neg;
   if(closedText&&partial(txt))return 'partial';
   if(isCL&&!partial(txt))return 'closure';
-  if(closedText&&fullWords(txt))return 'closure';
+  if(closedText&&fullWords(txt))return isSign(r)?'sign':'closure';
   if(t==='AC'||/\\b(crash|collision|accident|overturn|rollover|jackknif)/.test(txt))return 'crash';
   if(t==='WE'||/\\b(snow|ice|icy|flood|fog|high wind|chain|blizzard|slick)/.test(txt))return 'weather';
   if(t==='HZ')return 'hazard';
@@ -355,7 +357,7 @@ function load(){
   fetch(WORKER+'/incidents?state='+ST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
     if(!Array.isArray(d['incident-reports']))throw new Error('unexpected payload');
     var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,future:future};});
-    var order={closure:0,crash:1,weather:2,hazard:3,partial:4,other:5,work:6};
+    var order={closure:0,crash:1,weather:2,hazard:3,sign:4,partial:5,other:6,work:7};
     list.sort(function(a,b){return (a.future-b.future)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
     last=list;render(list);
   }).catch(function(e){
@@ -464,7 +466,7 @@ ${sp.html}
         <div id="rcmap" role="region" aria-label="${s.name} road alerts map"></div>
       </div>
       <div class="rc-side">
-        <div class="rc-legend" style="margin:0"><span class="rc-work">More on the map: tap the layers button at the top left of the map.</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#7C3AED"></i>Hazard</span><span><i style="background:#a16207"></i>Ramp or lane</span><span><i style="background:#F59E0B"></i>Work zone</span><span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
+        <div class="rc-legend" style="margin:0"><span class="rc-work">More on the map: tap the layers button at the top left of the map.</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#7C3AED"></i>Hazard</span><span><i style="background:#a16207"></i>Ramp or lane</span><span><i style="background:#F59E0B"></i>Work zone</span>${s.code === 'CA' ? '<span><i style="background:#475569"></i>Road sign</span>' : ''}<span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
         <div class="rc-list">
           <div class="lh"><span>Closures and crashes <span id="rcCount" style="color:#8A939B;font-weight:600;font-size:14px;"></span></span></div>${PLOW_FEEDS.has(s.code) ? `
           <div class="lh" style="margin-top:6px"><span>Snowplows <span id="rcPlowCount" style="color:#0369A1;font-weight:600;font-size:14px;">loading</span></span><label><input type="checkbox" id="rcPlows" checked> Show trucks</label></div><div id="rcPlowNote" style="display:none;padding:4px 14px 8px;font-size:14px;color:#0369A1;font-weight:600"></div>` : ''}

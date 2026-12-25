@@ -358,7 +358,8 @@ function kind(r){var t=String(r['event-type-id']||'').toUpperCase(),txt=(clean(r
   if(closed&&/\b(ramp|on-ramp|off-ramp|exit|interchange)\b/.test(txt))return 'ramp';
   if((closed||t==='CL')&&(/\blanes?\b|\bshoulder\b|\balternat|\bflagg/.test(txt)))return 'lane';
   if(/\balternat(e|ing) (traffic|lanes?|one-way)|\bflagger|\bsingle lane|\bone lane\b|\blane restriction/.test(txt))return 'lane';
-  if((t==='CL'&&!neg)||(closed&&/\b(road|roadway|highway|route|freeway|interstate|bridge|tunnel|pass|street)\b/.test(txt)))return 'closure';
+  // A message sign (Caltrans ids are CA-CMS-<n>) reports another road, not a closure where it stands.
+  if((t==='CL'&&!neg)||(closed&&!/-(cms|dms|vms)-/i.test(String(r.id||''))&&/\b(road|roadway|highway|route|freeway|interstate|bridge|tunnel|pass|street)\b/.test(txt)))return 'closure';
   if(t==='RW'||/\b(construction|roadwork|road work|paving|maintenance|work zone)\b/.test(txt))return 'work';
   return null;}
 function hourIn(tz,d){return +new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',hour:'2-digit'}).format(d);}
