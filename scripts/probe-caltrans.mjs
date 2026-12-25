@@ -12,3 +12,5 @@ for (const r of rows) { const c = (r.lcs || r).closure || {}; if (!T.test(c.faci
 console.log('TYPES ' + zlib.gzipSync(JSON.stringify(n)).toString('base64'));
 const full = rows.map((r) => r.lcs || r).filter((l) => T.test((l.closure || {}).facility || '') && /full/i.test(l.closure.typeOfClosure || ''));
 console.log('FULL through', full.length, 'not All', full.filter((l) => !/\ball\b/i.test(l.closure.lanesClosed || '')).length);
+const dump = (name, x) => { const b = zlib.gzipSync(JSON.stringify(x), { level: 9 }).toString('base64'); for (let i = 0; i < b.length; i += 6000) console.log(`@@${name} ` + b.slice(i, i + 6000)); };
+dump('LCS', rows); dump('FEED', feed);
