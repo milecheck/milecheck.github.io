@@ -280,6 +280,13 @@ ${lanes ? '  <script src="/assets/caltrans-lanes.js?v=1"></script>\n' : ''}  <sc
 `;
 }
 
+// Store links carry the page's name, like every other page, so App Store Connect and Play Console can say which ski page
+// brought a download (2026-12-23).
+function tagStore(html, page) {
+  return html.split('https://apps.apple.com/us/app/milecheck/id6759212851"').join(`https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=${page}&mt=8"`)
+    .split('https://play.google.com/store/apps/details?id=app.milecheck.mobile"').join(`https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3D${page}"`);
+}
+
 function footer(fineprint) {
   return `  <footer class="site-footer">
     <div class="container">
@@ -821,11 +828,11 @@ for (const r of RESORTS) {
   if (only.length && !only.includes(r.slug)) continue;
   const dir = rel(`ski/${r.slug}`);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), resortPage(r));
+  fs.writeFileSync(path.join(dir, 'index.html'), tagStore(resortPage(r), 'ski-' + r.slug));
   n++;
   console.log(`wrote ski/${r.slug}/index.html  (${r.name}, ${r.state}${PLOW_FEEDS.has(r.state) ? '' : ', no plow feed'})`);
 }
-if (!only.length) { fs.writeFileSync(rel('ski/index.html'), hubPage()); console.log('wrote ski/index.html'); }
+if (!only.length) { fs.writeFileSync(rel('ski/index.html'), tagStore(hubPage(), 'ski')); console.log('wrote ski/index.html'); }
 console.log(SPON.summary());
 const byState = {};
 for (const r of RESORTS) byState[r.state] = (byState[r.state] || 0) + 1;

@@ -56,9 +56,13 @@ const META = {
   'kootenay-pass': { q: 'Kootenay Pass', dot: 'DriveBC', url: 'https://drivebc.ca/' },
 };
 // Pages whose JS has no PASS constant (hand-built layout).
-const MANUAL = { 'crystal-mountain': { states: ['WA'], lat: 46.9355, lon: -121.4743, radiusKm: 30, only: null } };
+// Crystal Mountain (2026-12-23): the turnoff is at SR 410 mile 57, and SR 410 closes for the winter from there east over
+// Chinook Pass. That closure is not on the way to the resort, so only SR 410 short of mile 57 counts, and the Chinook and
+// Cayuse Pass reports are left out. Before this the page said "Closure reported on SR 410" all winter.
+const MANUAL = { 'crystal-mountain': { states: ['WA'], lat: 46.9355, lon: -121.4743, radiusKm: 30, only: null, route: 'SR 410', maxMile: 57, skip: 'chinook|cayuse' } };
 
 const km = (a, b, c, d) => { const p = Math.PI / 180, x = Math.sin((c - a) * p / 2) ** 2 + Math.cos(a * p) * Math.cos(c * p) * Math.sin((d - b) * p / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+const PA = createRequire(import.meta.url)('../assets/pass-answer.js'); // the rules and the answer block, shared with the browser
 const feeds = new Map();
 async function feed(kind, st) {
   const key = kind + st;
@@ -67,9 +71,7 @@ async function feed(kind, st) {
       try {
         const r = await fetch(`${W}/${kind}?state=${st}`, { headers: { 'User-Agent': UA } });
         if (!r.ok) return null;
-        const j = await r.json();
-        if (j.source_status && j.source_status !== 'live') return null;
-        return j;
+        return PA.usable(kind, await r.json());
       } catch { return null; }
     })());
   }
@@ -79,9 +81,7 @@ const PT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', m
 const stamp = (d) => PT.format(d).replace(',', ',') + ' PT';
 const clean = (s, n = 140) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
-// Same highway if the numbers match (WA reports "090", we hold "I-90"). No route on the alert = keep it.
 const routeNum = (r) => { const m = String(r || '').match(/(\d+)/); return m ? String(+m[1]) : ''; };
-const sameRoute = (mine, theirs) => !routeNum(theirs) || !routeNum(mine) || routeNum(mine) === routeNum(theirs);
 const FRESH_MS = 36 * 3600e3;
 const JUNK = /^(unknown|n\/a|no current information available\.?)$/i;
 const useful = (x) => { const t = clean(x, 120); return t && !JUNK.test(t) ? t : ''; };
@@ -105,7 +105,7 @@ async function status(slug, P) {
   const reports = []; const closures = []; let other = 0;
   for (const st of P.states) {
     const [c, i] = await Promise.all([P.conds === false ? null : feed('conditions', st), feed('incidents', st)]);
-    if (c) { anyFeed = true; for (const r of c['road-weather-reports'] || []) {
+    if (c) { if (!c.none) anyFeed = true; for (const r of c['road-weather-reports'] || []) {
       const sl = r.location && r.location['start-location'];
       const lat = +(r.latitude != null ? r.latitude : sl && sl['start-lat']); const lon = +(r.longitude != null ? r.longitude : sl && sl['start-long']);
       if (!isFinite(lat) || !isFinite(lon)) continue;
@@ -113,18 +113,19 @@ async function status(slug, P) {
       // An undated report counts only if it carries a live air-temperature reading.
       const upd = Date.parse(r['date-updated'] || '');
       const onRoute = !routeNum(P.route) || new RegExp('(^|\\D)' + routeNum(P.route) + '(\\D|$)').test(`${r['location-name'] || ''} ${r['route-id'] || ''}`);
-      const closedText = onRoute && /\bclosed\b|\bclosure\b/i.test(`${r['road-surface-condition']} ${r['weather-condition']} ${r['restriction-one']} ${r['restriction-two']}`) && !/\bno (road )?closure/i.test(String(r['road-surface-condition']));
+      if (P.skip && new RegExp(P.skip, 'i').test(r['location-name'] || '')) continue;
+      const words = [r['road-surface-condition'], r['weather-condition'], r['restriction-one'], r['restriction-two']].join('\n');
+      const closedText = onRoute && PA.closedNow(words);
       const hasTemp = r['air-temperature'] != null && r['air-temperature'] !== '' && isFinite(+r['air-temperature']);
       const fresh = isFinite(upd) ? Date.now() - upd <= FRESH_MS : hasTemp;
       if (!fresh && !closedText) continue;
-      const d = km(P.lat, P.lon, lat, lon); if (d <= P.radiusKm) reports.push({ r, d, closedText });
+      const d = km(P.lat, P.lon, lat, lon); if (d <= P.radiusKm) reports.push({ r, d, closedText, notice: onRoute ? PA.notice(words) : '' });
     } }
     if (i) { anyFeed = true; for (const a of i['incident-reports'] || []) {
       const sl = a.location && a.location['start-location']; if (!sl) continue;
       const lat = +sl['start-lat'], lon = +sl['start-long']; if (!isFinite(lat) || !isFinite(lon)) continue;
       if (km(P.lat, P.lon, lat, lon) > P.radiusKm) continue;
-      if (P.only && P.only.length && !P.only.includes(a.location['route-id'])) continue;
-      if (!P.only && !sameRoute(P.route, a.location['route-id'])) continue;
+      if (!PA.onRoad(P, meta.q, a)) continue;
       const t0 = Date.parse(a['start-time'] || ''); if (isFinite(t0) && t0 > Date.now()) continue; // scheduled for later, not closed now
       const end = Date.parse(a['end-time'] || ''); if (isFinite(end) && end < Date.now()) continue;
       if (a['event-type-id'] === 'CL' && !/rest area/i.test(`${a.headline} ${a.description}`)) closures.push(a); else other++;
@@ -139,8 +140,9 @@ async function status(slug, P) {
 // (2026-12-11). GitHub runs this job about twice a day, not every 3 hours, so the baked read can be 12 hours old.
 // The block opens with "Last updated <time>". If the live read fails and the bake is over an hour old, that line turns
 // large and orange. There is no "out of date" box (Leah, 12/10: "Just say when last updated in larger like orange letters").
-const LIVE = '<script src="/assets/passnow-live.js?v=2" defer></script>';
-export const liveAttrs = (P, meta, kind) => ` data-kind="${kind}" data-q="${esc(meta.q)}" data-dot="${esc(meta.dot)}" data-pass="${esc(JSON.stringify({ states: P.states, lat: P.lat, lon: P.lon, radiusKm: P.radiusKm, route: P.route || '', only: P.only || null, conds: P.conds === false ? false : undefined }))}"`;
+// pass-answer.js holds the shared rules, so it always loads first.
+const LIVE = '<script src="/assets/pass-answer.js?v=2" defer></script>\n<script src="/assets/passnow-live.js?v=3" defer></script>';
+export const liveAttrs = (P, meta, kind) => ` data-kind="${kind}" data-q="${esc(meta.q)}" data-dot="${esc(meta.dot)}" data-pass="${esc(JSON.stringify({ states: P.states, lat: P.lat, lon: P.lon, radiusKm: P.radiusKm, route: P.route || '', only: P.only || null, conds: P.conds === false ? false : undefined, maxMile: P.maxMile, skip: P.skip }))}"`;
 
 // Chains pages (/chains-required-<pass>/) take the same reading but lead with the restriction line.
 const CHAINS = { 'chains-required-snoqualmie-pass': 'snoqualmie', 'chains-required-stevens-pass': 'stevens', 'chains-required-mt-hood': 'mt-hood' };
@@ -169,7 +171,6 @@ ${LIVE}
 
 // The answer block (rewritten 2026-12-18): instant answer, one line of what and where, "More details", one caveat.
 // The HTML comes from assets/pass-answer.js, the same file the browser uses to rewrite it live.
-const PA = createRequire(import.meta.url)('../assets/pass-answer.js');
 function render(slug, name, s, now) {
   const { meta } = s;
   const inner = PA.html(PA.model(s, meta.q, meta.dot, meta.url, now.getTime()), now.getTime());
@@ -177,7 +178,6 @@ function render(slug, name, s, now) {
 <section class="mc-passnow" aria-label="Is ${esc(meta.q)} open" data-read="${now.toISOString()}"${liveAttrs(s.P, meta, 'pass')} data-url="${esc(meta.url)}" style="max-width:1000px;margin:10px auto 18px;padding:12px 18px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">
 <div class="mc-pa">${inner}</div>
 </section>
-<script src="/assets/pass-answer.js?v=1" defer></script>
 ${LIVE}
 <!-- passnow:end -->`;
 }
