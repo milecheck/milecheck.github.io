@@ -1,0 +1,17 @@
+name: probe-caltrans
+on:
+  push:
+    branches: [claude/probe-caltrans-1225]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts/probe-caltrans.mjs, sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/probe-caltrans.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: caltrans, path: out, retention-days: 3 }
