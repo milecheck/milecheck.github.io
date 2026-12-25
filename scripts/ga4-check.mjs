@@ -51,6 +51,8 @@ export function ga4TagProblem(html) {
   const first = html.indexOf('<!-- ga4 -->');
   if (first < 0) return null;
   if (html.indexOf('<!-- ga4 -->', first + 1) >= 0) return 'double';
+  // A second Google loader without the marker also counts every view twice (found Dec 25 on two pages).
+  if ((html.match(/googletagmanager\.com\/gtag\/js/g) || []).length > 1) return 'double';
   const title = TITLE_RE.exec(html);
   return title && title.index > first ? 'early' : null;
 }
