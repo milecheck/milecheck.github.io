@@ -91,8 +91,9 @@ test('Stevens Pass: a real closure still shows, from the road report or from an 
   assert.equal(b.state, 'closed'); assert.match(b.text, /on US 2 near mile 59/);
 });
 test('Crystal Mountain: the Chinook Pass winter closure past the turnoff does not count, a closure before it does', async () => {
-  const src = fs.readFileSync(new URL('../passes/crystal-mountain/index.html', import.meta.url), 'utf8');
-  const P = JSON.parse(src.match(/data-pass="([^"]*)"/)[1].replace(/&quot;/g, '"'));
+  // Read the rule from the job that writes the page. The page's own copy is refreshed by that job, which runs after this test.
+  const src = fs.readFileSync(new URL('./bake-pass-status.mjs', import.meta.url), 'utf8');
+  const P = new Function(`return (${src.match(/const MANUAL = (\{.*\});/)[1]})`)()['crystal-mountain'];
   const c = cond(report('Chinook Pass SR 410', 46.87, -121.52, CHINOOK, 'Closed for the season', '2026-12-05T18:00:00Z'), report('Cayuse Pass SR 123', 46.87, -121.54, 'SR 123 Cayuse Pass is closed for the season.', 'Closed for the season'));
   const season = closure('SR 410', 46.87, -121.45, '74.5', '57', 'SR 410 Chinook Pass closed for the season');
   assert.equal((await answer(P, 'the road to Crystal Mountain (SR 410)', 'WSDOT', { 'conditions:WA': c, 'incidents:WA': inc(season) })).state, 'open');
