@@ -182,7 +182,7 @@ const CSS = `    .rc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;
     .rc-related a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     @media(max-width:760px){.rc-mapbox{height:52vh;} .leaflet-control-zoom{display:none;} .rc-status{left:56px;font-size:14px;padding:6px 10px;} .rc-list{max-height:none;} .rc-rows{max-height:48vh;}}`;
 
-function head({ title, desc, url, ld, extraHead = '' }) {
+function head({ title, desc, url, ld, extraHead = '', lanes = false }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -212,7 +212,7 @@ ${SLOT_CSS}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+${lanes ? '  <script src="/assets/caltrans-lanes.js?v=1"></script>\n' : ''}  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
 </head>
 <body>
 
@@ -449,7 +449,7 @@ ${factItems.map((i) => '      ' + i).join('\n')}
   ];
 
   const campaign = `road-conditions-${slug}`;
-  const html = head({ title, desc, url, ld, extraHead: LEAFLET }) + `
+  const html = head({ title, desc, url, ld, extraHead: LEAFLET, lanes: slug === 'california' }) + `
   <div class="rc-wrap">
     <!-- spon:start -->
 ${sp.html}
