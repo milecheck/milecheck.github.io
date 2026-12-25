@@ -12,6 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+// One closed lane on a Caltrans road is not a closed pass: correct California's feed as it is read (2026-12-25).
+createRequire(import.meta.url)('../assets/caltrans-lanes.js').install(globalThis);
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 'https://milepost-proxy.leahgerber93.workers.dev';

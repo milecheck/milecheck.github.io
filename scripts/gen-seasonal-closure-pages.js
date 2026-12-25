@@ -247,7 +247,7 @@ const CSS = `    .sc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;
     .sc-related{color:#5b6670;font-size:14px;margin-top:26px;}
     .sc-related a{color:#0f7a4f;font-weight:700;text-decoration:none;}`;
 
-function head({ title, desc, url, ld }) {
+function head({ title, desc, url, ld, lanes = false }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -275,7 +275,7 @@ ${CSS}
 ${SLOT_CSS}
 /* /spon:css */
   </style>
-</head>
+${lanes ? '  <script src="/assets/caltrans-lanes.js?v=1"></script>\n' : ''}</head>
 <body>
 
   <header class="site-header">
@@ -439,7 +439,7 @@ function roadPage(r) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'MileCheck', item: 'https://milecheckapp.com/' }, { '@type': 'ListItem', position: 2, name: 'Seasonal closures', item: 'https://milecheckapp.com/seasonal/' }, { '@type': 'ListItem', position: 3, name: STATE[r.states[0]].name, item: `https://milecheckapp.com/seasonal/${stateSlug(r.states[0])}/` }, { '@type': 'ListItem', position: 4, name: r.q, item: url }] },
   ];
 
-  const html = head({ title, desc, url, ld }) + `
+  const html = head({ title, desc, url, ld, lanes: r.states.includes('CA') }) + `
   <div class="sc-wrap">
     <!-- spon:start -->
 ${sp.html}

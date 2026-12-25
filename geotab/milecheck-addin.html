@@ -291,6 +291,15 @@
     if(/flood|wind|fog|storm|weather|rock|slide|debris/.test(s)||eventType==="WE"||eventType==="HZ") return {cls:"weather",label:"Weather",sev:"med"};
     return {cls:"info",label:"Advisory",sev:"low"};
   }
+  // Caltrans "4, RShoulder" means lane 4, not 4 lanes. Same rule as /assets/caltrans-lanes.js (its test checks both).
+  function caLaneFix(inc){
+    var l=String(inc["impact-desc"]||"").trim(), p=l.split(",").map(function(x){return x.trim();});
+    if(inc["event-type-id"]!=="CL"||String(inc.id||"").indexOf("CA-LCS-")!==0||!/\d|Shoulder|Auxiliary/i.test(l)||/\ball\b/i.test(l)) return inc;
+    if(!/^Caltrans lane closure/i.test(inc.headline||"")&&p.indexOf("1")>=0) return inc;
+    var o={},k; for(k in inc) o[k]=inc[k];
+    o["event-type-id"]="RW"; o.headline=String(inc.headline||"").replace("full closure","lane closure");
+    o.description=String(inc.description||"").replace("Roadway is closed.","Lanes closed: "+l+"."); return o;
+  }
   function minsAgo(ts){ if(!ts) return null; var ms=(""+ts).length>=13?+ts:+ts*1000;
     if(!isFinite(ms)) { var d=Date.parse(ts); if(isNaN(d)) return null; ms=d; }
     var m=Math.round((Date.now()-ms)/60000); return (m>=0&&m<60*24*30)?m:null; }
@@ -562,7 +571,7 @@
     if(out.alertsAvail){
       jobs.push(fetch(MILECHECK_API+"/incidents?state="+state).then(okJson).then(function(j){
         var list=(j&&j["incident-reports"])||[];
-        list.forEach(function(inc){
+        list.map(caLaneFix).forEach(function(inc){
           var loc=inc.location||{}, sl=loc["start-location"]||{};
           var la=sl["start-lat"], lo=sl["start-long"];
           var dist=(la!=null&&lo!=null)?haversine(lat,lon,la,lo):null;

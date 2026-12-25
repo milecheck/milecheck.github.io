@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const SN = createRequire(import.meta.url)('../assets/state-now.js');
+const CL = createRequire(import.meta.url)('../assets/caltrans-lanes.js'); // lane closures are not closed highways
 const SCRIPT_V = '20261124';
 const W = 'https://milepost-proxy.leahgerber93.workers.dev';
 const UA = 'MileCheck/1.10 CFNetwork state-status';
@@ -23,7 +24,7 @@ for (const [slug, [code, name, dot, tz]] of Object.entries(STATES)) {
   const file = `road-conditions/${slug}/index.html`;
   if (!fs.existsSync(file)) continue;
   let j;
-  try { const r = await fetch(`${W}/incidents?state=${code}`, { headers: { 'User-Agent': UA } }); j = r.ok ? await r.json() : null; } catch { j = null; }
+  try { const r = await fetch(`${W}/incidents?state=${code}`, { headers: { 'User-Agent': UA } }); j = r.ok ? CL.fix(await r.json()) : null; } catch { j = null; }
   if (!j || (j.source_status && j.source_status !== 'live')) { skipped.push(`${slug} (feed ${j && j.source_status})`); continue; }
   const at = SN.readTime(j, now);
   const sum = SN.summarize(j, now);
