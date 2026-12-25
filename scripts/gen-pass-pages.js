@@ -1532,7 +1532,7 @@ ${sp.css}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-${(p.states || [p.state]).includes('CA') ? '  <script src="/assets/caltrans-lanes.js?v=1"></script>\n' : ''}  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
 </head>
 <body>
 

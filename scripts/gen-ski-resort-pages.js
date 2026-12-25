@@ -227,7 +227,7 @@ const LEAFLET = `  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/
   <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
   <script src="/assets/plows.js"></script>`;
 
-function head({ title, desc, url, ld, spCss, lanes = false }) {
+function head({ title, desc, url, ld, spCss }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -256,7 +256,7 @@ ${spCss}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-${lanes ? '  <script src="/assets/caltrans-lanes.js?v=1"></script>\n' : ''}  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
 </head>
 <body>
 
@@ -671,7 +671,7 @@ function resortPage(r) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'MileCheck', item: 'https://milecheckapp.com/' }, { '@type': 'ListItem', position: 2, name: 'Ski resort roads', item: 'https://milecheckapp.com/ski/' }, { '@type': 'ListItem', position: 3, name: r.name, item: url }] },
   ];
 
-  return head({ title, desc, url, ld, spCss: sp.css, lanes: r.state === 'CA' }) + `
+  return head({ title, desc, url, ld, spCss: sp.css }) + `
   <link rel="stylesheet" href="/assets/ski-roads.css">
   <script defer src="/assets/ski-roads.js"></script>
   <div class="sk-hero">
