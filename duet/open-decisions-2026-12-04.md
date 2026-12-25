@@ -6,57 +6,62 @@ published: false
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-## Do these first (Dec 25, for Claude Desktop)
+## Start here, all repos (Dec 25, for Claude Desktop)
 
-Leah has little time today. She'll turn the laptop on and let you work. Her words, Dec 25: "push everything, have some instructions to do like whatever is important and quick, so that when I have Claude desktop, pull it, it knows what to do, because I don't have a lot of time today".
+Leah, Dec 25: "push everything, have some instructions to do like whatever is important and quick, so that when I have Claude desktop, pull it, it knows what to do, because I don't have a lot of time today", then "Oh, and not just for the website, but for all of the sessions."
 
-**Before anything:** read each repo's own rules first (`CLAUDE.md` in this repo, and in `milecheck-native`), and follow them over anything here. Leah has **not** said yes to any merge or deploy below. Her Dec 25 yes covered #118, #116, #113 and #112 only, and those are live.
+Each repo has its own "Do these first" list. Work them in this order:
 
-### Ask Leah this one question first, then work
+1. `milecheck-native` PR 367 (main app): `docs/reviews/desktop-start-2026-12-25.md` on its branch. Its Dec 25 list.
+2. `milecheck-native` PR 255 (maps): the two maps jobs at the top of its description.
+3. `milecheck-native` PR 370 (dev-2): "Do these first" in that docs-only draft into `next-build`.
+4. `milecheck-native` PR 308 (licensing): the nine quick jobs at the top.
+5. This repo (website): the list below.
+6. `seattle-drawbridges` PR 41: the list at the top.
+7. `mountain-engine` PR 51: `docs/duet/open-items-2026-12-25.md`.
 
-> "Can I put these live today? 1) The app's road feed fix (milecheck-native PR 369: merge, copy into next-build, deploy the Worker). 2) Website #120 (keeps closed California roads closed). 3) Website #122 (two pages count views twice). 4) Once 369 is live: #121 and #119. Reply yes, or name the numbers you want."
+**How:** read each repo's own rules first (its `CLAUDE.md`) and follow them over anything here. Do every list's no-decision items first, across all repos. Then bring Leah all the yes questions together, in one go. "Push everything" approves no merge or deploy. Business, pricing, legal and people questions live in the private repos' own notes, not here, because this repo is public.
 
-Do only what she names. If she doesn't answer, do group A and stop.
+## Website: do these first
 
-### A) No decision needed (do these now, in this order)
+**Already done Dec 25, on Leah's yes:** #118, #116, #113, #112, #120, #121 and #119 merged and live. The app's road feed fix (`milecheck-native` PR 369) merged at 1:48 PM Pacific; the app channel reports it went live by itself. The storm thread checked the live site at 2:02 PM: the Grapevine shows no closure, and Highway 145 at South Fig Avenue, Madera, shows closed.
 
-1. **Phone check the storm pass pages (#116 is live).** Open https://milecheckapp.com/passes/stevens/ , `/passes/crystal-mountain/`, `/passes/lookout/` and `/passes/echo-summit/` at phone width. *Worked if:* each answer matches the state DOT's own pass page right now (WSDOT for Stevens and Crystal Mountain, Montana and Idaho 511 for Lookout, Caltrans for Echo Summit), and nothing overlaps or scrolls sideways. *If not:* note the pass, what the page says and what the DOT says, in a new draft PR. Don't hand-edit pass pages (a job rewrites them). Fix the generator or `scripts/bake-pass-status.mjs`.
-2. **Phone check the November Highway Report by-state page (#113 is live)** and the Grapevine page (`/passes/grapevine/`, #118 is live). *Worked if:* the report shows one copy, no stray text, and store buttons with a gap. The Grapevine says what Caltrans says. *If not:* same as above.
-3. **Search Console for #117 (needs Leah's Google sign-in; skip if not signed in).** URL Inspection on `https://milecheckapp.com/is-my-car-all-wheel-drive/` and `https://milecheckapp.com/chains-required-snoqualmie-pass/`. If "URL is not on Google", press Request indexing. *Worked if:* it says "URL is on Google" or "Indexing requested". *If not:* write what it says in #117.
-4. **GoFundMe profile to public.** Leah asked for this herself on Dec 18 ("make sure we do that"). In GoFundMe settings, set the profile to public, then open the fundraiser link from the dash page while signed out. *Worked if:* it opens signed out. *If not, or you can't sign in:* tell Leah it's still private, in one line. Don't change anything else on the account.
-5. **Not before Sun Dec 27: Google Analytics "(not set)" check for #112.** Follow the steps in #112's checklist. *Worked if:* "(not set)" page views are near zero from Dec 26. *If not:* list the pages still showing it in #112.
+### The website's yes question for Leah (ask it with the other repos' questions)
 
-### B) Needs Leah's yes (the one question above), in this order
+> "Can I merge #122? Two pages, 'What highway am I on' and 'What mile marker am I at', count every view twice in Analytics."
 
-1. **milecheck-native PR 369, road feed fix (most urgent).** Best live **before Mon Dec 28, 9:01 AM Pacific**. That's when 24 more full closures start that would show as roadwork, Highway 14 in Lancaster first. Its checklist is `docs/reviews/open-roads-shown-closed-2026-12-25.md` in that PR. Steps:
-   - Run `npx jest __tests__/worker` in the Worker checkout. Duet ran it with bun only: 1,912 pass, 11 fail, the same 11 that fail on `worker-live`. *If more fail:* stop, don't deploy, and write which ones in PR 369.
-   - Merge 369 into `worker-live`, and merge the same commits into `next-build` in the same sitting, or the next sync brings the bug back.
-   - Run the usual pre-deploy binding list, then the normal Worker deploy script.
-   - *Worked if:* `/mileposts?state=WA` answers 200; in `/incidents?state=CA`, record `CA-LCS-C5HA-0022-2026-11-13-06:59:00` is `RW` (lane closure); SR-4 Ebbetts still shows `CL` if Caltrans still lists it; KY record `KY-TOC-25013` is `RW`; Oklahoma SH-100 is gone; and on the website **Highway 145 at South Fig Avenue, Madera, shows closed**.
-   - *If not:* roll the Worker back with the normal script, and tell Leah in one line.
-   - Not seen on a phone yet. After it's live, check the map at Lebec, Tejon Pass on the passes list, and a route over the Grapevine. All three should say open.
-2. **#120, closure safeguard.** Safe before or after 369. Steps: Ready for review, then Squash and merge. *Worked if:* `node --test assets/caltrans-lanes.test.cjs` passes on main and `/passes/grapevine/` still reads open. *If not:* revert the merge commit.
-3. **#122, two pages count views twice.** Safe any time, alone. Steps: Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Expect their Analytics views to roughly halve; that's the fix.
-4. **#121, take out #118's patch. Only after 369 is live.** It targets #120's branch, not main. After #120 merges, change its base to `main` and merge main into it (refresh), then check the live CA feed no longer says "1 of 4 lanes closed." Then merge. *If it conflicts:* keep main's pages and redo #121's removal by script.
-5. **#119, closure check twice a day. Only after 369 is live** (before that it goes red every day). After 369 is live, run `node scripts/check-closures.mjs --raw` once (shows what the feed sends, without the website correction), then merge and run the "closure-check" workflow by hand. *Worked if:* both are green. *If red:* read the roads it names and compare with Caltrans before changing anything.
+### A) No decision needed, in this order
+
+1. **Copy PR 369 into `next-build`** (it's in the app repo's list too; do it once). The app channel says it's still owed. Without it, the next sync brings the closure bug back. *Worked if:* `next-build` contains PR 369's commits. *If it conflicts:* stop and add a note to PR 369.
+2. **Check the closure check's first run (#119).** It runs at 4:37 AM and 4:37 PM Pacific, or start the "closure-check" workflow by hand. *Worked if:* green. *If red:* the log names each road. Compare each one with Caltrans before changing anything, and write what you found in a new draft PR or an issue.
+3. **Phone-check the storm pass pages (#116).** Open https://milecheckapp.com/passes/stevens/ , `/passes/crystal-mountain/`, `/passes/lookout/` and `/passes/echo-summit/` at phone width. *Worked if:* each answer matches the state DOT's own pass page (WSDOT for Stevens and Crystal Mountain, Montana and Idaho 511 for Lookout, Caltrans for Echo Summit), and nothing overlaps or scrolls sideways. *If not:* note the pass, what our page says and what the DOT says, in a new draft PR. Don't hand-edit pass pages, because a job rewrites them. Fix the generator or `scripts/bake-pass-status.mjs`.
+4. **Phone-check the November Highway Report by-state page (#113) and `/passes/grapevine/`.** *Worked if:* the report shows one copy, no stray text, and a gap between store buttons; the Grapevine says what Caltrans says. *If not:* same as above.
+5. **Search Console for #117** (needs Leah's Google sign-in; skip if you aren't signed in). Run URL Inspection on `https://milecheckapp.com/is-my-car-all-wheel-drive/` and `https://milecheckapp.com/chains-required-snoqualmie-pass/`. If either says "URL is not on Google", press Request indexing. *Worked if:* it says "URL is on Google" or "Indexing requested". *If not:* write what it says in #117.
+6. **GoFundMe profile to public.** Leah asked for this herself on Dec 18 ("make sure we do that"). In GoFundMe settings, set the profile to public, then open the fundraiser link from the dash page while signed out. *Worked if:* it opens signed out. *If not, or you can't sign in:* tell Leah in one line that it's still private. Change nothing else on the account.
+7. **Not before Sun Dec 27: the Google Analytics "(not set)" check for #112.** Follow the steps in #112's checklist. *Worked if:* "(not set)" views are near zero from Dec 26. *If not:* list the pages in #112.
+
+### B) Needs Leah's yes
+
+1. **#122, two pages count views twice.** Safe any time, on its own. Its check passed and it merges cleanly. Steps: Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Expect their views to roughly halve in Analytics; that's the fix, not a traffic drop. *If not:* revert the merge commit.
+2. **Coming:** the storm thread is drafting a PR for California message signs wrongly labeled "Closed". Add it to this list once it exists. On Dec 25 at 2:05 PM Pacific, no such PR was open.
 
 ### C) Can wait (full list in sections 1 and 3)
 
-- Picks, mockups only, in Leah's order: storm pass pages mockup (https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX) first, then #115 ski day, then #114 December report after the storm, then the VIN link on chain pages (#117's notes). Build nothing until she picks.
-- #39 (9 picks), #71 (picks and a phone check).
-- Leftovers from #112: Google tag on 10 TV board pages, text size button missing on 28 road pages.
-- The 13 conflicted older PRs (section 2) and the privacy repo (#5, #2, #4 conflict on `index.html`; #3 is clean).
+- Picks (mockups only), in Leah's order: the storm pass pages mockup (https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX) first, then #115 (ski day), then #114 (December report, after the storm), then the VIN link on chain pages (#117's notes). Build nothing until she picks.
+- #39 (9 picks) and #71 (picks and a phone check).
+- Left over from #112: the Google tag on 10 TV board pages, and the text size button missing on 28 road pages.
+- The 13 older PRs that conflict with main (section 2), and the privacy repo (#5, #2 and #4 conflict on `index.html`; #3 is clean).
 - Branches `claude/report-fix-shots` and `claude/pr110-shots` (section 5).
 
 ### When you finish
 
-Write Leah a short summary: what's live now, what's left, and any check that failed. Then record what you did here or in the PR it belongs to.
+Write Leah a short summary: what's live now, what's left, and any check that failed. Record what you did here, or in the PR it belongs to.
 
 ## Where things stand
 
-Checked on GitHub on Dec 25, 2026 at about 2:20 PM Pacific (main at `08a1aecec`). Earlier full checks Dec 17 to Dec 23.
+Checked on GitHub on Dec 25, 2026 at about 2:05 PM Pacific (main at `def2bffea`). Earlier full checks Dec 17 to Dec 23.
 
-Since Dec 24: Leah said yes and #118 (Grapevine fix), #116 (storm pass pages), #113 (Highway Report page) and #112 (Google tag after the title) merged and went live on Dec 25 between 12:51 and 1:01 PM Pacific. Duet then opened draft #119 (closure check against Caltrans twice a day), draft #120 (closure safeguard), draft #121 (takes #118's patch out after the feed fix; do not merge before) and draft #122 (two pages counted every view twice; PR 112 missed an older second Google loader near the end of `what-highway-am-i-on/` and `what-mile-marker-am-i-at/`). The app's road feed fix is draft PR 369 in `milecheck-native` (into `worker-live`): not merged, not deployed. Duet read it and its checklist but didn't run its tests or see it on a phone. #119, #120, #121 and #122 each merge cleanly with main and with each other. #122 and #40 overlap on the two where-am-I pages (see section 2).
+Dec 25: on Leah's yes, #118 (Grapevine fix), #116 (storm pass pages), #113 (Highway Report page) and #112 (Google tag after the title) merged between 12:51 and 1:01 PM Pacific. #120 (closure safeguard), #121 (removes #118's patch) and #119 (closure check twice a day) merged between 1:51 and 1:55 PM, after the app's road feed fix (`milecheck-native` PR 369) merged at 1:48 PM. The app channel reports that 369 went live by itself. Duet saw the merge on GitHub but didn't check the deploy. Still open from Dec 25: #122 (two pages counted every view twice: PR 112 missed an older second Google loader near the end of `what-highway-am-i-on/` and `what-mile-marker-am-i-at/`). It merges cleanly, and its check passed.
 
 Since 12:55 PM Dec 23: nothing merged; #116, #113 and #112 are still open drafts. Main's pass status job re-saved the Crystal Mountain answer on Dec 24, so #116 conflicted on `passes/crystal-mountain/index.html`. Duet merged main into #116 on Dec 24, keeping #116's Crystal Mountain settings (the saved answer refreshes when the job runs after the merge). #116, #113 and #112 merge cleanly together again in either order; the GA4, page structure and pass answer checks pass. Duet also opened draft **#117**, notes only (`duet/ai-overview-win-2026-12-24.md`, `published: false`): Google's AI Overview named MileCheck on Snoqualmie AWD and chain rules.
 
@@ -84,7 +89,7 @@ None of the open PRs, and none of the PRs merged Dec 7 to Dec 11, has been check
 
 ## How to work through this (for desktop Claude)
 
-0. Start with "Do these first" at the top. Then, when Leah has time:
+0. Start with "Start here, all repos" and "Website: do these first" at the top. Then, when Leah has time:
 1. Walk Leah through section 1 (merge list) and section 3 (questions). Ask the questions one at a time, short, with "My suggestion" where there is one.
 2. Fix conflicts as section 2 says, one PR at a time, re-checking the next PR after each merge.
 3. Record each answer here or in the PR it belongs to, so Duet and desktop stay in sync.
@@ -110,11 +115,7 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 
 | Order | PR | What it does | State Dec 25 | Notes |
 |---|---|---|---|---|
-| B1 (Leah's yes) | milecheck-native PR 369 (draft, into `worker-live`) | App and website road feed: lane numbers no longer read as lane counts, reopened roads drop off, one-lane traffic control is roadwork; also fixes Kentucky and Oklahoma | Clean, per GitHub; no checks ran | Merge, copy into `next-build`, deploy the Worker. Best live before Mon Dec 28, 9:01 AM Pacific. Steps in "Do these first". Not tested by Duet. |
-| B2 (Leah's yes) | #120 (draft) | Keeps a closed California road closed even if Caltrans words it oddly | Can merge; clean with #119, #121, #122 | Safe before or after 369. No visible change. |
-| B3 (Leah's yes) | #122 (draft) | "What highway am I on" and "What mile marker am I at" stop counting views twice; GA4 check flags any second loader | Can merge; all checks pass, 15 tests fail as on main | Their views roughly halve in Analytics after merge; that's the fix. Overlaps #40 (section 2). |
-| B4, after 369 is live | #121 (draft) | Takes #118's Grapevine patch out | Targets #120's branch, not main | **Do not merge before 369 is live.** After #120 merges: change base to `main`, refresh, then merge. |
-| B5, after 369 is live | #119 (draft) | Checks our California closures against Caltrans twice a day; red run emails Leah | Can merge | Red every day if merged before 369. Its "For Desktop: the feed fix" code is now in PR 369, so skip that part. |
+| B1 (Leah's yes) | #122 (draft) | "What highway am I on" and "What mile marker am I at" stop counting views twice; GA4 check flags any second loader | Can merge; all checks pass, 15 tests fail as on main | Their views roughly halve in Analytics after merge; that's the fix. Overlaps #40 (section 2). |
 | any time | #117 (draft) | Notes only: Google AI Overview named MileCheck on Snoqualmie AWD and chains (Dec 24) | Can merge | Not a page (`published: false`). Search Console steps below in section 4; its suggestions are picks in section 3. |
 | hold (picks) | #114 (draft) | Mockup only: easier Highway Report page on phones | Can merge | Four picks for Leah (section 3). Build nothing until she picks. |
 | hold (picks) | #115 (draft) | Mockup only: ski pages and Ask Roy answer "Should I ski tomorrow?" with Go, Maybe or Skip | Can merge | Picks for Leah (section 3). Build nothing until she picks. |
@@ -137,7 +138,7 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 | close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Close it? |
 | last | #20 (draft) | This notes file (`published: false`) | Can merge | Merge or close once everything here is handled. |
 
-Merged since Dec 14 (by desktop), nothing to do here: #37, #41 to #49, #51 to #70 except #50 (closed), #72 to #84, #87 to #104 (Dec 20), #105 to #111 (Dec 20 to 21), #118, #116, #113 and #112 (Dec 25, on Leah's yes). #86 closed (folded into #87).
+Merged since Dec 14 (by desktop), nothing to do here: #37, #41 to #49, #51 to #70 except #50 (closed), #72 to #84, #87 to #104 (Dec 20), #105 to #111 (Dec 20 to 21), #118, #116, #113, #112, #120, #121 and #119 (Dec 25, on Leah's yes). #86 closed (folded into #87).
 
 ## 2. Conflicts and how to fix them
 
@@ -160,7 +161,7 @@ Duet test-merged every open PR against main, and the pairs that overlap, on Dec 
 - **#19 vs main (`pricing/index.html`):** #37 merged on Dec 18 with the new dataset prices, edited on the page only. Keep main's prices and add #19's auto-renew, trial and refund wording. #19 also changes `scripts/gen-pricing-page.mjs`, so put #37's prices into that generator too, or the next pricing rebuild puts the old prices back.
 
 - **New Dec 23, #112 vs main (4 gas and EV pages), fixed:** the weekly price job (`gas-prices.yml`, Tuesdays and Wednesdays 7:30 AM Pacific) rewrote `gas-prices/`, `ev-chargers/`, `ev-charging-cost/` and `gas-vs-electric-car/` on Dec 22. Duet merged main into #112, kept main's pages and re-ran `scripts/add-analytics.mjs`, which moved only the tag line; ga4-check and #112's tests pass. If the job runs again before #112 merges, do the same. After #112 merges the job is safe: its generators drop the tag, and `finish-pages.mjs` adds it back after the title.
-- **New Dec 25, #122 and #40:** both edit `what-highway-am-i-on/` and `what-mile-marker-am-i-at/`, and #40 already conflicts with main there. Merge #122 first; when redoing #40, keep main's pages (one Google tag each) and re-apply #40's tap target change. #119, #120, #121 and #122 merge with each other in any order with no conflicts.
+- **New Dec 25, #122 and #40:** both edit `what-highway-am-i-on/` and `what-mile-marker-am-i-at/`, and #40 already conflicts with main there. Merge #122 first; when redoing #40, keep main's pages (one Google tag each) and re-apply #40's tap target change. 
 - **#116 and #15 (#116 merged Dec 25):** #15 edits 4 pass pages and 53 road conditions pages that #116 also touches. Merge #116 first; when redoing #15 on main, re-run its script as above.
 - **#113 and #17:** #113 adds its page structure check as the last step of `scripts/finish-pages.mjs`, which #17 also conflicts on. Keep every step from both.
 - **New Dec 20, #11 vs main (`assets/map-kit.js`):** #65 changed the radar code in that file. Keep #65's code and add #11's zoom fix. Merge #11 before #71, which also edits that file.
@@ -175,7 +176,7 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 
 ### In open PRs
 
-- **Grapevine and road closures (Dec 25).** A visitor wrote Dec 23 that the site showed the Grapevine closed while it was open. Leah, Dec 25: "I want to find the cause so that we can fix it right now and for going forward." Cause: the road feed reads Caltrans's lane number 4 as four lanes closed. #118 (website patch) is live. The real fix is milecheck-native PR 369. Leah's yes needed for: PR 369 deploy, #120, #122, then #121 and #119 after 369 (one question in "Do these first"). Known gap, both feeds: a full closure listed by lane number instead of "All" (none on Dec 25). Highway 145 at South Fig Avenue, Madera, shows roadwork though every lane is closed; only 369 fixes it.
+- **Grapevine and road closures (Dec 25).** A visitor wrote Dec 23 that the site showed the Grapevine closed while it was open. Leah, Dec 25: "I want to find the cause so that we can fix it right now and for going forward." The cause: the road feed read Caltrans's lane number 4 as four lanes closed. Fixed Dec 25: the app's road feed fix (`milecheck-native` PR 369) and #118, #119, #120 and #121 are all merged. Still owed: copy PR 369 into `next-build`, and check the first closure-check runs. A known gap was closed by PR 369: a full closure listed by lane number instead of "All". The storm thread is drafting one more PR, for California message signs wrongly labeled "Closed".
 - **#122 double Google tag (draft):** no pick beyond the merge yes.
 - **#117 AI Overview win (notes only, draft).** Leah, Dec 24: "The first thing is pretty awesome about our chain rules coming through, because I know we spent some time on that. Ideally, it would have had the VIN lookup thing too, but that's okay." Five "My suggestion" items in its section 5: a plain answer at the top of the VIN page, a VIN page link on the chains-required and chain law pages, the same link in the pass pages' AWD block, question-and-answer markup on the VIN page, and two wording fixes. The VIN page changes and the chain page links are visible changes, so each needs a mockup Leah approves before anything is built.
 - **#116 storm pass pages (merged and live Dec 25):** its questions are still open, each with my suggestion: (1) snow depth, 24-hour change, snow water and temperature are hidden on 38 pass pages by the Dec 18 rule that removed count boxes (`.co-stats`); bring them back as one line of text? (2) eight pass pages still say "Driving ... at Thanksgiving" (Lookout, Donner, Grapevine, Eisenhower, Parleys, Siskiyou, Snoqualmie, Vail; text in `data/guide-sections.json`); change to Christmas and New Year? (3) **Mockup pick, not built:** on 25 of 38 pass pages the store buttons come after the map, and Snoqualmie, Stevens, White and Mt Hood offer a mountain app on the first screen. The mockup moves MileCheck's store buttons up top and adds a storm warning strip and the snow line: https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX. Build it as a second PR? (4) the homepage says sponsoring costs $1,499 a month, the sponsor page plan says $2,000: which is right? Also in #116: how to see which pages brought store clicks Dec 20 to 23 (Reports, Engagement, Pages and screens, event `store_click`).
