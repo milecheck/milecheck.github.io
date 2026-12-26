@@ -33,6 +33,20 @@ fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;margin-bottom
 textarea,input[type=text],select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}textarea{min-height:80px}
 label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14px;background:var(--g);color:#fff;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:700;min-height:44px;cursor:pointer}
 #msg{margin-top:10px;font-weight:700}
+#dir{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 12px;max-width:720px}
+#dir h2{font-size:16px;margin:0 0 8px}#dir h2 small{font-weight:400;color:var(--mute);font-size:14px}
+#dir .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;align-items:center}
+#dir input[type=text]{flex:1;min-width:200px;min-height:44px;font-size:16px}
+#dir button{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
+#dir button[aria-pressed=true],#dir button.pri{background:var(--g);color:#fff}#dir button:disabled{opacity:.5}
+#dsug{list-style:none;margin:0 0 8px;padding:0;border:1px solid var(--line);border-radius:8px}#dsug:empty{display:none}
+#dsug li button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:#fff;color:var(--ink);font-weight:400;border-bottom:1px solid var(--line)}
+#dmsg{font-size:14px;color:var(--mute);margin:0 0 8px}#dmsg.err{color:#9b1c1c;font-weight:700}
+#dsum{font-weight:700;margin:0 0 6px}#dnext{font-size:14px;font-weight:700;background:#f0f7f2;border-radius:8px;padding:8px;margin:0 0 8px}#dnext:empty{display:none}
+#dsteps{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px}#dsteps:empty{display:none}
+#dsteps li button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font-weight:400}
+#dsteps li button b{flex:0 0 auto;min-width:64px;color:var(--mute);font-weight:400}#dsteps li.cur button{background:#dff2e5;font-weight:700}
+#dattr{font-size:14px;color:var(--mute);margin:8px 0 0}
 #mt-banner{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:var(--g);color:#fff;font-size:13px;padding:6px 12px;text-align:center}
 @media(max-width:760px){.maps{flex-direction:column}.m{height:46vh;min-height:280px}}
 </style><link rel="stylesheet" href="/maptest/glass.css">  <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
@@ -48,6 +62,13 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label></div>
 <div id="ownlayers"></div></div>
 <div class="tools"><button type="button" id="nav" aria-pressed="false">Navigation view</button><button type="button" id="me" aria-pressed="false">Follow my location</button><span id="navmsg" role="status"></span></div>
+<div id="dir" role="group" aria-label="Directions test"><h2>Directions <small>(test)</small></h2>
+<div class="row"><input type="text" id="dq" placeholder="Where to? Address or place" autocomplete="off" aria-label="Destination"></div>
+<ul id="dsug" aria-label="Suggestions"></ul>
+<div class="row"><button type="button" id="dcar" aria-pressed="true">Car</button><button type="button" id="dtruck" aria-pressed="false">Truck</button><button type="button" id="dpick">Pick start on map</button><button type="button" id="dgo" class="pri" disabled>Start</button><button type="button" id="dclr">Clear</button></div>
+<div id="dmsg" role="status">Search for a destination. The start is your location.</div>
+<div id="dsum"></div><div id="dnext" aria-live="polite"></div><ol id="dsteps"></ol>
+<p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Test only, not for real driving.</p></div>
 <div class="maps"><div class="col"><div class="lab">Map A</div><div class="m" id="m0"></div></div>
 <div class="col"><div class="lab">Map B</div><div class="m" id="m1"></div></div></div>
 <form id="f">
@@ -205,4 +226,64 @@ pickState((new URLSearchParams(location.search).get('state')||'wa').toLowerCase(
 var COL={g:{mp:1,county:1,city:1,ev:4},own:{closed:2,crash:2,work:2,hazard:2,wx:3,draw:1,low:1,wt:1,park:4,stop:4,weigh:1,ramp:1,rest:4},live:{cam:2,plow:3,border:2,fire:3,warn:3,radar:3}};
 function place(){lp.querySelectorAll('label').forEach(function(l){var i=l.querySelector('input');if(!i)return;var d=i.dataset,c=d.g?COL.g[d.g]:d.own?COL.own[d.own]:d.live?COL.live[d.live]:1;l.style.gridColumn=(c||1);})}
 new MutationObserver(place).observe(lp,{childList:true,subtree:true});place();})();</script>
+<script>(function(){
+var API='https://api.stadiamaps.com',$=function(i){return document.getElementById(i)};
+var dq=$('dq'),sug=$('dsug'),msg=$('dmsg'),sum=$('dsum'),nxt=$('dnext'),steps=$('dsteps'),goB=$('dgo'),pickB=$('dpick');
+var costing='auto',dest=null,start=null,route=null,picking=false,watch=null,timer=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function say(t,err){msg.textContent=t;msg.className=err?'err':''}
+function M(){return window.__cmpMaps||[]}
+function mi(x){return x<0.1?Math.round(x*5280)+' ft':x.toFixed(1)+' mi'}
+function dur(s){var m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'}
+function dec(str){var i=0,lat=0,lng=0,o=[];while(i<str.length){var b,sh=0,r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);lat+=(r&1)?~(r>>1):(r>>1);sh=0;r=0;do{b=str.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);lng+=(r&1)?~(r>>1):(r>>1);o.push([lng/1e6,lat/1e6])}return o}
+async function api(url,opt){var r;try{r=await fetch(url,opt)}catch(e){throw new Error('Network error. Check your connection and try again.')}
+ if(!r.ok){var h={401:'Stadia did not accept this page (401). The domain setting needs a look.',403:'Stadia refused the request (403).',429:'Too many requests (429). Wait a minute and try again.'}[r.status]||('Stadia returned an error ('+r.status+').');throw new Error(h)}
+ return r.json()}
+dq.addEventListener('input',function(){clearTimeout(timer);var t=dq.value.trim();if(t.length<3){sug.innerHTML='';return}timer=setTimeout(function(){suggest(t)},300)});
+async function suggest(t){var m=M()[0],c=m?m.getCenter():null;
+ try{var d=await api(API+'/geocoding/v2/autocomplete?size=5&text='+encodeURIComponent(t)+(c?'&focus.point.lat='+c.lat+'&focus.point.lon='+c.lng:'')+'&boundary.country=US,CA');if(dq.value.trim()!==t)return;
+  sug._f=d.features;sug.innerHTML=d.features.map(function(f,i){var p=f.properties;return'<li><button type="button" data-i="'+i+'">'+esc(p.name||p.label||'')+(p.coarse_location?' <small>'+esc(p.coarse_location)+'</small>':'')+'</button></li>'}).join('')}
+ catch(e){sug.innerHTML='';say(e.message,true)}}
+sug.onclick=async function(e){var b=e.target.closest('button');if(!b)return;var f=sug._f[+b.dataset.i],p=f.properties;sug.innerHTML='';dq.value=p.name||'';
+ try{var ll=f.geometry&&f.geometry.coordinates;if(!ll){var d=await api(API+'/geocoding/v2/place_details?ids='+encodeURIComponent(p.gid));ll=d.features[0].geometry.coordinates}
+  dest={lon:ll[0],lat:ll[1],name:p.name||'Destination'};say('Destination set: '+dest.name+'.');plan()}catch(e2){say(e2.message,true)}};
+pickB.onclick=function(){picking=true;say('Tap the map where you want to start.')};
+function hook(){M().forEach(function(m){if(m._navClick)return;m._navClick=1;m.on('click',function(e){if(!picking)return;picking=false;start={lon:e.lngLat.lng,lat:e.lngLat.lat,manual:1};say('Start set on the map.');plan()})})}
+setInterval(hook,1000);
+function here(){return new Promise(function(res,rej){if(!navigator.geolocation)return rej(new Error('no geo'));navigator.geolocation.getCurrentPosition(function(p){res({lon:p.coords.longitude,lat:p.coords.latitude})},function(){rej(new Error('denied'))},{enableHighAccuracy:true,timeout:10000,maximumAge:5000})})}
+async function plan(){if(!dest)return;
+ if(!start||!start.manual){try{start=await here()}catch(e){say('Location is off. Tap "Pick start on map", then tap the map.',true);return}}
+ say('Finding a route...');
+ try{var d=await api(API+'/route/v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({locations:[{lat:start.lat,lon:start.lon},{lat:dest.lat,lon:dest.lon}],costing:costing,directions_options:{units:'miles',language:'en-US'}})});
+  var l=d.trip.legs[0];route={line:dec(l.shape),man:l.maneuvers,sum:d.trip.summary};draw();list();goB.disabled=false;say('Route ready ('+costing+').')}
+ catch(e){say(e.message,true)}}
+var SRC='navroute';
+function paint(m){if(!route)return;var g={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:route.line}};
+ if(m.getSource(SRC)){m.getSource(SRC).setData(g)}else{m.addSource(SRC,{type:'geojson',data:g});
+  m.addLayer({id:SRC+'-c',type:'line',source:SRC,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':9}});
+  m.addLayer({id:SRC+'-l',type:'line',source:SRC,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2563eb','line-width':5}})}}
+function draw(){M().forEach(function(m){var go=function(){try{paint(m)}catch(e){}};if(m.isStyleLoaded())go();else m.once('idle',go)});
+ var m0=M()[0],b=new maplibregl.LngLatBounds();route.line.forEach(function(c){b.extend(c)});if(m0)m0.fitBounds(b,{padding:40,duration:600});
+ M().forEach(function(m){(m._navMk||[]).forEach(function(k){k.remove()});m._navMk=[start,dest].map(function(p,i){var el=document.createElement('div');el.style.cssText='width:16px;height:16px;border-radius:50%;border:3px solid #fff;background:'+(i?'#b91c1c':'#14532d');return new maplibregl.Marker({element:el}).setLngLat([p.lon,p.lat]).addTo(m)})})}
+function list(){sum.textContent=mi(route.sum.length)+', about '+dur(route.sum.time)+' ('+costing+')';
+ steps.innerHTML=route.man.map(function(s,i){return'<li data-i="'+i+'"><button type="button"><b>'+mi(s.length)+'</b><span>'+esc(s.instruction)+'</span></button></li>'}).join('');nxt.textContent=''}
+steps.onclick=function(e){var li=e.target.closest('li');if(!li||!route)return;var s=route.man[+li.dataset.i],m=M()[0];if(m)m.flyTo({center:route.line[s.begin_shape_index],zoom:16,duration:700});mark(+li.dataset.i,true)};
+function mark(i,ns){[].forEach.call(steps.children,function(li,k){li.classList.toggle('cur',k===i)});var li=steps.children[i];if(li&&!ns)li.scrollIntoView({block:'nearest'})}
+function setCost(c){costing=c;$('dcar').setAttribute('aria-pressed',c==='auto');$('dtruck').setAttribute('aria-pressed',c==='truck');plan()}
+$('dcar').onclick=function(){setCost('auto')};$('dtruck').onclick=function(){setCost('truck')};
+$('dclr').onclick=function(){stop();route=null;dest=null;start=null;dq.value='';sug.innerHTML='';sum.textContent='';steps.innerHTML='';goB.disabled=true;
+ M().forEach(function(m){['-l','-c'].forEach(function(s){if(m.getLayer(SRC+s))m.removeLayer(SRC+s)});if(m.getSource(SRC))m.removeSource(SRC);(m._navMk||[]).forEach(function(k){k.remove()});m._navMk=[]});say('Search for a destination. The start is your location.')};
+document.getElementById('states').addEventListener('click',function(){setTimeout(function(){if(route)$('dclr').click()},50)});
+function d2(a,b){var dx=(a[0]-b[0])*Math.cos(a[1]*Math.PI/180),dy=a[1]-b[1];return dx*dx+dy*dy}
+function onPos(ll){if(!route)return;var best=0,bd=1e9;route.line.forEach(function(c,i){var d=d2(c,ll);if(d<bd){bd=d;best=i}});
+ var si=0;route.man.forEach(function(s,i){if(s.begin_shape_index<=best)si=i});
+ var nx=route.man[si+1];mark(si);nxt.textContent=nx?'Next: '+nx.instruction:'You are on the last step.';
+ var m=M()[0];if(m)m.easeTo({center:ll,duration:500})}
+window.__navTest=onPos;
+function begin(){if(!route)return;if(!navigator.geolocation){say('This browser cannot share your location.',true);return}
+ goB.textContent='Stop';goB.setAttribute('aria-pressed',true);say('Test mode. Following your position. Not for real driving.');
+ watch=navigator.geolocation.watchPosition(function(p){onPos([p.coords.longitude,p.coords.latitude])},function(){say('Location was not shared, so Start cannot follow you.',true);stop()},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
+function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;goB.textContent='Start';goB.removeAttribute('aria-pressed');nxt.textContent=''}
+goB.onclick=function(){watch==null?begin():stop()};
+})();</script>
 </body></html>
