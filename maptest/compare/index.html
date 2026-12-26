@@ -306,7 +306,9 @@ async function plan(){if(!dest)return;
   var l=d.trip.legs[0];route={line:dec(l.shape),man:l.maneuvers,sum:d.trip.summary};draw();list();goB.disabled=false;say('Route ready ('+costing+').')}
  catch(e){say(e.message,true)}}
 var SRC='navroute';
-function paint(m){if(!route)return;var g={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:route.line}};
+function navTop(m){if(!route||!m.getStyle())return;if(!m.getSource(SRC)){paint(m);return}var ls=m.getStyle().layers,n=ls.length;
+ if(n>1&&ls[n-1].id===SRC+'-l'&&ls[n-2].id===SRC+'-c')return;if(m.getLayer(SRC+'-c'))m.moveLayer(SRC+'-c');if(m.getLayer(SRC+'-l'))m.moveLayer(SRC+'-l')}
+function paint(m){if(!route)return;if(!m._navHook){m._navHook=1;m.on('styledata',function(){try{navTop(m)}catch(e){}})}var g={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:route.line}};
  if(m.getSource(SRC)){m.getSource(SRC).setData(g)}else{m.addSource(SRC,{type:'geojson',data:g});
   m.addLayer({id:SRC+'-c',type:'line',source:SRC,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':9}});
   m.addLayer({id:SRC+'-l',type:'line',source:SRC,layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2563eb','line-width':5}})}}
