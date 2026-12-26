@@ -8,7 +8,7 @@
   // key, label, default on, swatch color
   var L = [
     ['cam', 'Cameras', 1, '#0e7490'], ['plow', 'Snowplows', 0, '#0369a1'], ['border', 'Border waits', 1, '#0f7a4f'],
-    ['fire', 'Fires', 1, '#ea580c'], ['warn', 'NWS warnings', 1, '#dc2626'], ['radar', 'Radar', 0, '#16a34a']
+    ['fire', 'Fires', 0, '#ea580c'], ['warn', 'NWS warnings', 1, '#dc2626'], ['radar', 'Radar', 0, '#16a34a']
   ];
   L.forEach(function (l) { on[l[0]] = !!l[2]; });
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -64,7 +64,7 @@
       var pts = [];
       ((a[0] && a[0].features) || []).forEach(function (x) {
         var t = x.attributes || {}, g = x.geometry || {}; if (g.y == null) return;
-        var ac = t.IncidentSize || 0; if (ac <= 0) return;
+        var ac = t.IncidentSize || 0; if (ac <= 0 || t.IncidentTypeCategory === 'RX') return;
         pts.push(pt(g.x, g.y, { t: (t.IncidentName || 'Fire') + (t.IncidentTypeCategory === 'RX' ? ' (prescribed burn)' : ' Fire'), ac: ac, d: Math.round(ac).toLocaleString() + ' acres. ' + (t.PercentContained != null ? Math.round(t.PercentContained) + '% contained. ' : 'Containment not reported. ') + (t.POOCounty ? t.POOCounty + ' County. ' : '') + 'NIFC.' }));
       });
       var per = (((a[1] && a[1].features) || []).map(function (f) { var p = f.properties || {}; f.properties = { t: (p.attr_IncidentName || 'Burned area') + ' perimeter', d: (p.attr_GISAcres ? Math.round(p.attr_GISAcres).toLocaleString() + ' acres. ' : '') + 'NIFC.' }; return f; }));

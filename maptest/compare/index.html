@@ -20,6 +20,12 @@ h1{font-size:24px;margin:8px 0 4px}p.sub{color:var(--mute);margin:0 0 12px}
 .tools label{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
 .tools button{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
 .tools button[aria-pressed=true]{background:var(--g);color:#fff}#statenote{font-size:14px;color:var(--mute);flex-basis:100%}#navmsg{font-size:14px;color:var(--mute);flex-basis:100%}
+#lp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;column-gap:24px;row-gap:2px;margin:0 0 14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#lp .lh{grid-row:1;margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#layers,#ownlayers,#livelayers{display:contents}#lp .tl,#lp #livenote{display:none}
+#lp label{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;cursor:pointer;border:0;background:none;padding:0;border-radius:0}
+#lp label i.sw{width:8px;height:8px;border-radius:50%;display:inline-block}
+@media(max-width:760px){#lp{grid-template-columns:repeat(2,minmax(0,1fr))}#lp .lh{grid-row:auto}#lp label,#lp .lh{grid-column:auto!important}}
 .me{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 3px rgba(37,99,235,.3)}
 form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px;max-width:720px}
 fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;margin-bottom:6px}
@@ -38,8 +44,9 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <p class="sub"><a href="/maptest/nav/" target="_blank" rel="noopener">Try turn-by-turn on our map</a></p>
 <div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><span id="statenote"></span></div>
 <div class="chips" id="chips"></div>
-<div class="tools" id="layers"><span class="tl">Show on both maps:</span><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county" checked> County lines</label><label><input type="checkbox" data-g="city" checked> City limits</label></div>
-<div class="tools" id="ownlayers"><span class="tl">More layers (both maps):</span></div>
+<div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
+<div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label></div>
+<div id="ownlayers"></div></div>
 <div class="tools"><button type="button" id="nav" aria-pressed="false">Navigation view</button><button type="button" id="me" aria-pressed="false">Follow my location</button><span id="navmsg" role="status"></span></div>
 <div class="maps"><div class="col"><div class="lab">Map A</div><div class="m" id="m0"></div></div>
 <div class="col"><div class="lab">Map B</div><div class="m" id="m1"></div></div></div>
@@ -77,15 +84,15 @@ function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets
  if(cfg.tun)S.tun={type:'geojson',data:{type:'Feature',properties:{n:cfg.tun.name},geometry:{type:'LineString',coordinates:cfg.tun.line}}};
  if(cfg.ln)S.ln={type:'vector',url:'pmtiles://'+cfg.ln};return S}
 function style(d,cfg){const C=d?{land:'#141b17',water:'#0f2a3a',state:'#2f3d35',minor:'#3b4741',local:'#36413b',st:'#8a7a4a',us:'#d9a441',i:'#4fa3ff',ic:'#0d1a2a',txt:'#c8d3cc',halo:'#0e1411',mp:'#00e094',mk:'#cbd5e1'}:
-{land:'#f4f2ec',water:'#aacde3',state:'#9aa79f',minor:'#c9c4b8',local:'#c9c4b8',st:'#dba43a',us:'#e88d14',i:'#2f6fd6',ic:'#ffffff',txt:'#29342e',halo:'#ffffff',mp:'#00875f',mk:'#475569'};
+{land:'#e6efd8',water:'#8fc4e4',state:'#9aa79f',minor:'#c9c4b8',local:'#c9c4b8',st:'#dba43a',us:'#e88d14',i:'#2f6fd6',ic:'#ffffff',txt:'#29342e',halo:'#ffffff',mp:'#00875f',mk:'#475569'};
 const rw=(a,b)=>['interpolate',['exponential',1.5],['zoom'],6,a,12,b];
 const out={version:8,glyphs:abs('fonts/')+'{fontstack}/{range}.pbf',
 sources:srcs(cfg),
-layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relief',type:'raster',source:'rl',paint:{'raster-opacity':d?.12:['interpolate',['linear'],['zoom'],5,.9,13,.55,16,.3]}},
+layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relief',type:'raster',source:'rl',paint:{'raster-opacity':d?.12:['interpolate',['linear'],['zoom'],5,.5,13,.38,16,.22]}},
 {id:'hs',type:'raster',source:'hs',maxzoom:15,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],12,d?.35:.45,15,0],'raster-contrast':d?-.2:0}},
 {id:'ocean',type:'fill',source:'oc','source-layer':'ocean',paint:{'fill-color':C.water}},{id:'countyf',type:'fill',source:'q','source-layer':'countyf',paint:{'fill-color':['match',['get','c'],0,'#7fb3d5',1,'#f5c26b',2,'#9fd3a8',3,'#d7a6c9',4,'#c3b28f','#cccccc'],'fill-opacity':['interpolate',['linear'],['zoom'],5,.32,9,.24,12,.1]}},{id:'water',type:'fill','source':'b','source-layer':'water',maxzoom:10,paint:{'fill-color':C.water}},{id:'water2',type:'fill',source:'w','source-layer':'water',minzoom:9,paint:{'fill-color':C.water}},
 {id:'state',type:'line','source':'b','source-layer':'state',paint:{'line-color':C.state,'line-width':1.2,'line-dasharray':[3,2]}},
-{id:'county',type:'line',source:'q','source-layer':'county',paint:{'line-color':'#5b6b80','line-width':['interpolate',['linear'],['zoom'],5,.8,10,1.4],'line-dasharray':[4,2],'line-opacity':.9}},{id:'city',type:'line',source:'q','source-layer':'city',minzoom:9,paint:{'line-color':C.mp,'line-width':.8,'line-opacity':.35}},{id:'localc',type:'line','source':'l','source-layer':'local',minzoom:14,layout:{'line-cap':'round'},paint:{'line-color':d?'#3a403c':'#c9cdc9','line-width':['interpolate',['exponential',2],['zoom'],14,4.5,17,19]}},{id:'local',type:'line','source':'l','source-layer':'local',layout:{'line-cap':'round'},paint:{'line-color':['step',['zoom'],C.local,14,d?'#2a2f2c':'#ffffff'],'line-width':['interpolate',['exponential',2],['zoom'],11,.5,12,1,14,3,17,16]}},
+{id:'county',type:'line',source:'q','source-layer':'county',paint:{'line-color':'#3f4f66','line-width':['interpolate',['linear'],['zoom'],5,1.2,10,2],'line-dasharray':[4,2],'line-opacity':1}},{id:'city',type:'line',source:'q','source-layer':'city',minzoom:9,paint:{'line-color':'#b45309','line-width':['interpolate',['linear'],['zoom'],9,1,14,2.2],'line-opacity':.85}},{id:'localc',type:'line','source':'l','source-layer':'local',minzoom:14,layout:{'line-cap':'round'},paint:{'line-color':d?'#3a403c':'#c9cdc9','line-width':['interpolate',['exponential',2],['zoom'],14,4.5,17,19]}},{id:'local',type:'line','source':'l','source-layer':'local',layout:{'line-cap':'round'},paint:{'line-color':['step',['zoom'],C.local,14,d?'#2a2f2c':'#ffffff'],'line-width':['interpolate',['exponential',2],['zoom'],11,.5,12,1,14,3,17,16]}},
 {id:'minor',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'minor'],minzoom:9,paint:{'line-color':C.minor,'line-width':['interpolate',['exponential',1.6],['zoom'],6,.4,12,1.6,14,4,17,20]}},
 {id:'sr',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'state'],paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,0.15],'line-color':C.st,'line-width':rw(.8,2.8)}},
 {id:'us',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'us'],layout:{'line-cap':'round'},paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,0.15],'line-color':C.us,'line-width':rw(1,4)}},
@@ -108,7 +115,7 @@ let cur=STATES.wa,S,ESRI;
 function buildStyles(){S=style(false,cur);if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.q)S.sources.q.attribution='Chargers and fuel: US DOE AFDC';
  ESRI={version:8,glyphs:S.glyphs,sources:Object.assign({e:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Esri'}},S.sources.m?{m:S.sources.m}:{},S.sources.q?{q:S.sources.q}:{},{a:S.sources.a}),
  layers:[{id:'bg',type:'background',paint:{'background-color':'#f4f2ec'}},{id:'e',type:'raster',source:'e'}].concat(S.layers.filter(l=>OVER.has(l.id)))}}
-const show={};Object.keys(GROUPS).forEach(k=>show[k]=true);
+const show={};Object.keys(GROUPS).forEach(k=>show[k]=true);show.county=false;show.city=false;
 const img=n=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';
  if(n==='bolt'){x.beginPath();x.moveTo(18,3);x.lineTo(7,18);x.lineTo(15,18);x.lineTo(13,29);x.lineTo(25,13);x.lineTo(17,13);x.lineTo(19,3);x.closePath();x.fill()}
  else{x.fillRect(8,7,11,19);x.fillRect(6,25,15,3);x.lineWidth=2.5;x.beginPath();x.moveTo(19,12);x.lineTo(24,15);x.lineTo(24,23);x.stroke();x.fillStyle='#0e7490';x.fillRect(10,9,7,5)}
@@ -186,4 +193,8 @@ f.onsubmit=async e=>{e.preventDefault();const pk=f.querySelector('input[name=pic
   msg.textContent='Could not send. Your email app will open with your answers.';location.href='mailto:feedback@milecheckapp.com?subject=Map%20test%20vote&body='+encodeURIComponent(t)}};
 pickState((new URLSearchParams(location.search).get('state')||'wa').toLowerCase(),false);
 });
-</script></body></html>
+</script><script>(function(){var lp=document.getElementById('lp');if(!lp)return;
+var COL={g:{mp:1,county:1,city:1,ev:4},own:{closed:2,crash:2,work:2,hazard:2,wx:3,draw:1,low:1,wt:1,park:4,stop:4,weigh:1,ramp:1,rest:4},live:{cam:2,plow:3,border:2,fire:3,warn:3,radar:3}};
+function place(){lp.querySelectorAll('label').forEach(function(l){var i=l.querySelector('input');if(!i)return;var d=i.dataset,c=d.g?COL.g[d.g]:d.own?COL.own[d.own]:d.live?COL.live[d.live]:1;l.style.gridColumn=(c||1);})}
+new MutationObserver(place).observe(lp,{childList:true,subtree:true});place();})();</script>
+</body></html>
