@@ -84,11 +84,11 @@ function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets
  if(cfg.tun)S.tun={type:'geojson',data:{type:'Feature',properties:{n:cfg.tun.name},geometry:{type:'LineString',coordinates:cfg.tun.line}}};
  if(cfg.ln)S.ln={type:'vector',url:'pmtiles://'+cfg.ln};return S}
 function style(d,cfg){const C=d?{land:'#141b17',water:'#0f2a3a',state:'#2f3d35',minor:'#3b4741',local:'#36413b',st:'#8a7a4a',us:'#d9a441',i:'#4fa3ff',ic:'#0d1a2a',txt:'#c8d3cc',halo:'#0e1411',mp:'#00e094',mk:'#cbd5e1'}:
-{land:'#f4f2ec',water:'#aacde3',state:'#9aa79f',minor:'#c9c4b8',local:'#c9c4b8',st:'#dba43a',us:'#e88d14',i:'#2f6fd6',ic:'#ffffff',txt:'#29342e',halo:'#ffffff',mp:'#00875f',mk:'#475569'};
+{land:'#e6efd8',water:'#8fc4e4',state:'#9aa79f',minor:'#c9c4b8',local:'#c9c4b8',st:'#dba43a',us:'#e88d14',i:'#2f6fd6',ic:'#ffffff',txt:'#29342e',halo:'#ffffff',mp:'#00875f',mk:'#475569'};
 const rw=(a,b)=>['interpolate',['exponential',1.5],['zoom'],6,a,12,b];
 const out={version:8,glyphs:abs('fonts/')+'{fontstack}/{range}.pbf',
 sources:srcs(cfg),
-layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relief',type:'raster',source:'rl',paint:{'raster-opacity':d?.12:['interpolate',['linear'],['zoom'],5,.9,13,.55,16,.3]}},
+layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relief',type:'raster',source:'rl',paint:{'raster-opacity':d?.12:['interpolate',['linear'],['zoom'],5,.5,13,.38,16,.22]}},
 {id:'hs',type:'raster',source:'hs',maxzoom:15,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],12,d?.35:.45,15,0],'raster-contrast':d?-.2:0}},
 {id:'ocean',type:'fill',source:'oc','source-layer':'ocean',paint:{'fill-color':C.water}},{id:'countyf',type:'fill',source:'q','source-layer':'countyf',paint:{'fill-color':['match',['get','c'],0,'#7fb3d5',1,'#f5c26b',2,'#9fd3a8',3,'#d7a6c9',4,'#c3b28f','#cccccc'],'fill-opacity':['interpolate',['linear'],['zoom'],5,.32,9,.24,12,.1]}},{id:'water',type:'fill','source':'b','source-layer':'water',maxzoom:10,paint:{'fill-color':C.water}},{id:'water2',type:'fill',source:'w','source-layer':'water',minzoom:9,paint:{'fill-color':C.water}},
 {id:'state',type:'line','source':'b','source-layer':'state',paint:{'line-color':C.state,'line-width':1.2,'line-dasharray':[3,2]}},
