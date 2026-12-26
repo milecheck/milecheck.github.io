@@ -34,7 +34,7 @@
 #ralt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#ralt button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:44px;font:inherit;font-size:13px;text-align:left;cursor:pointer;color:var(--ink)}#ralt button.on{border-color:#16a34a;background:#ecfdf3}#ralt b{display:block;font-size:15px}
 #ron{margin-top:10px}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron button.on{background:#ecfdf3}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
 #rsteps{list-style:none;margin:8px 0 0;padding:0;font-size:14px}#rsteps li{padding:6px 0;border-top:1px solid var(--line)}
-#banner{top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--g);color:#fff;padding:12px 16px;display:none}
+#banner{top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--g)!important;backdrop-filter:none!important;color:#fff;padding:12px 16px;display:none}
 #banner .d{font-size:30px;font-weight:800;line-height:1}#banner .t{font-size:19px;font-weight:700;margin-top:4px}
 #nL{display:none;margin-top:8px;background:#facc15;color:#16201b;border-radius:8px;padding:8px 10px;font-weight:800}
 #foot{bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));padding:12px 14px;display:none;align-items:center;gap:12px}
@@ -48,6 +48,7 @@
 #flt .sw{width:12px;height:12px;border-radius:50%;flex:none}
 #layp button{border:0;background:#f3f6f4;border-radius:10px;padding:10px;font:inherit;font-size:14px;min-height:44px;cursor:pointer}#layp button.on{outline:2px solid var(--g);background:#e7f3ec}
 #camui{position:absolute;left:12px;bottom:max(92px,calc(env(safe-area-inset-bottom) + 92px));z-index:5;display:none;flex-direction:column;gap:6px;align-items:flex-start}#camui button,#camui label{background:#fff;border:0;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.18);min-height:44px;padding:0 12px;font:inherit;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}#recenter{display:none!important}#recenter.show{display:flex!important}#camdbg{background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px;font-size:11px;color:#333}
+#arr{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));padding:14px 16px;display:none;z-index:6}#arrSide{font-size:44px;line-height:1;font-weight:800;color:var(--g)}#arrTxt{font-size:20px;font-weight:800;margin-top:4px}#arrSub{color:var(--mute);font-size:15px;margin-top:2px}.arrB{display:flex;gap:8px;margin-top:10px}.arrB button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}#arrDone{background:var(--g)!important;color:#fff;border-color:var(--g)!important}
 #zm{position:absolute;right:12px;bottom:max(166px,calc(env(safe-area-inset-bottom) + 166px));z-index:4;display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);overflow:hidden}#zm button{width:44px;height:44px;border:0;background:#fff;font:700 22px/1 system-ui;color:#16201b;cursor:pointer}#zm button+button{border-top:1px solid #e5e7e5}#zm #zfit{display:none;font-size:12px;font-weight:800}
 #loc{position:absolute;right:12px;bottom:max(110px,calc(env(safe-area-inset-bottom) + 110px));z-index:4;width:44px;height:44px;border:0;border-radius:12px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);cursor:pointer}
 #test{position:fixed;bottom:0;left:0;right:0;z-index:3;background:rgba(20,83,45,.85);color:#fff;font-size:11px;text-align:center;padding:2px}
@@ -75,7 +76,7 @@
  <div class="ft"><span class="dot" style="background:#dc2626"></span><input id="fTo" aria-label="To"></div>
  <div id="rsum"></div><div id="ralt"></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
 <div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nL"></div></div>
-<div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
+<div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="arr" class="card"><div id="arrSide"></div><div id="arrTxt"></div><div id="arrSub"></div><div class="arrB"><button id="arrDone" type="button">Done</button><button id="arrBack" type="button">I passed it</button></div></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
 <div id="mm"><small id="mmR"></small><span id="mmN"></span></div>
 <div id="test">Map test, not a public page. Routes use Census highway data; not for real driving.</div>
 <script>
@@ -415,7 +416,7 @@ map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-
  new maplibregl.Popup({maxWidth:'320px'}).setLngLat(f.geometry.type==='Point'?f.geometry.coordinates:e.lngLat).setHTML(h).addTo(map);e.preventDefault&&e.preventDefault()});
 // ---- navigation ----
 let nav=null,mpLast=0;
-function stopNav(){if(nav){cancelAnimationFrame(nav.raf);nav=null}$('camui').style.display='none';map.setPadding({top:0,bottom:0,left:0,right:0});$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
+function stopNav(){$('arr').style.display='none';if(nav){cancelAnimationFrame(nav.raf);nav=null}$('camui').style.display='none';map.setPadding({top:0,bottom:0,left:0,right:0});$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
 $('end').onclick=stopNav;
 $('go').onclick=()=>{if(!R)return;try{map.getSource('alts').setData({type:'FeatureCollection',features:[]})}catch(e){}const cum=[0];for(let i=1;i<R.line.length;i++)cum.push(cum[i-1]+hav(R.line[i-1][0],R.line[i-1][1],R.line[i][0],R.line[i][1]));
  nav={said:{},cum,d:0,last:performance.now(),speed:0,z:16,b:0,userUntil:0,peek:false};$('zm').style.display='';$('camui').style.display='flex';
@@ -460,10 +461,28 @@ $('szoom').checked=smartZoom;$('szoom').onchange=e=>{smartZoom=e.target.checked;
 $('recenter').onclick=()=>{if(nav)nav.userUntil=0};
 const peekOn=e=>{if(!nav)return;e.preventDefault();nav.peek=true;fitRoute()},peekOff=()=>{if(nav&&nav.peek){nav.peek=false;nav.userUntil=0}};
 $('peek').addEventListener('pointerdown',peekOn);['pointerup','pointerleave','pointercancel'].forEach(ev=>$('peek').addEventListener(ev,peekOff));
+
+// ---- Arrival (12/26 research: "arrived" too early, wrong side, drove right past it)
+const ARR={APPROACH_M:600,   // start the final-approach card this far out
+ NEAR_M:40,                   // closer than this AND slow = arrived (never by distance alone)
+ STOP_MPS:2.2};               // about 5 mph
+function destSide(){const L=R.line,n=L.length;if(n<3)return null;const B=L[n-1];let k=n-2;while(k>0&&hav(L[k][0],L[k][1],B[0],B[1])<60)k--;const a=L[Math.max(0,k-1)],b=L[k];
+ const cx=(b[0]-a[0])*(B[1]-a[1])-(b[1]-a[1])*(B[0]-a[0]);return Math.abs(cx)<1e-12?null:cx>0?'left':'right'}
+function landmark(){const B=R.line[R.line.length-1];let best=null,bd=1e9;
+ try{const pp=map.project(B);for(const f of map.queryRenderedFeatures([[pp.x-120,pp.y-120],[pp.x+120,pp.y+120]],{layers:['mp']})){const g=f.geometry.coordinates,d=hav(g[0],g[1],B[0],B[1]);if(d<bd){bd=d;best=f}}}catch(e){}
+ if(best&&bd<1500){const r=String(best.properties.r||'');return (bd<80?'At':'Just past')+' '+r+' mile '+best.properties.mp}
+ const st=R.steps[R.steps.length-1];return st&&st.name&&st.name!=='ramp'?'On '+st.name:''}
+function showArr(dn,here){const side=nav.side;$('arr').style.display='block';$('foot').style.display='none';
+ $('arrSide').textContent=side==='left'?'⬅':side==='right'?'➡':'⬆';
+ $('arrTxt').textContent=here?(dest?dest.name:'Your stop')+(side?' is on your '+side:' is here'):(side?'On your '+side+' in '+mi(dn):'Ahead in '+mi(dn));
+ $('arrSub').textContent=(nav.passed&&!here?'Turn around when safe. ':'')+(here?'':(dest?dest.name+'. ':''))+(nav.lm||'');}
+$('arrDone').onclick=()=>{$('arr').style.display='none';stopNav()};
+$('arrBack').onclick=()=>{if(!nav)return;nav.passed=true;nav.d=Math.max(0,nav.cum[nav.cum.length-1]-ARR.APPROACH_M);$('arrTxt').textContent='Turn around when safe. We will bring you back.';$('arrSub').textContent=nav.lm||'';if(!nav.raf){nav.last=performance.now();tick()}};
 function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/1000;nav.last=now;nav.d+=nav.speed*dt;const c=nav.cum,L=c[c.length-1];
- if(nav.d>=L){$('nD').textContent='You have arrived';$('nT').textContent=dest?dest.name:'';$('nL').style.display='none';$('fEta').textContent='Arrived';$('fLeft').textContent='';setTimeout(stopNav,3000);nav.raf=0;return}
+ const left0=L-nav.d;if(left0<ARR.APPROACH_M){if(nav.side===undefined){nav.side=destSide();nav.lm=landmark()}if(!nav.saidArr){nav.saidArr=1;if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance((dest?dest.name:'Your destination')+(nav.side?' will be on your '+nav.side:' is ahead')+'. '+(nav.lm||'')))}}showArr(left0,false)}
+ if(nav.d>=L){nav.d=L;const here=true;showArr(0,here);$('nD').textContent='Arriving';$('nT').textContent=(dest?dest.name:'Your stop')+(nav.side?' on the '+nav.side:'');$('nL').style.display='none';nav.raf=0;return}
  let i=1;while(c[i]<nav.d)i++;const f=(nav.d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),p0=R.line[i-1],p1=R.line[i],pos=[p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f];
- const real=(R.cl&&R.cl[i]!=null?(R.cl[i]===0?29:R.cl[i]===1?24.6:R.cl[i]===2?15.6:13.4):20);nav.speed=real*CAM.PLAY;nav.real=real;
+ const real=(R.cl&&R.cl[i]!=null?(R.cl[i]===0?29:R.cl[i]===1?24.6:R.cl[i]===2?15.6:13.4):20);nav.speed=real*CAM.PLAY;nav.real=real;{const lft=L-nav.d;if(lft<300){nav.real=Math.max(ARR.STOP_MPS*.5,real*lft/300);nav.speed=Math.max(8,nav.speed*lft/300)}}
  camStep(pos,i,dt);
  map.getSource('pts').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{k:'me'},geometry:{type:'Point',coordinates:pos}},{type:'Feature',properties:{k:'B'},geometry:{type:'Point',coordinates:R.line[R.line.length-1]}}]});
  let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=i-1)s++;const nx=R.steps[s+1],lane=$('nL');
