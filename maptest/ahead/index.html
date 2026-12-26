@@ -1,0 +1,291 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Road ahead and exit options | MileCheck map test</title>
+<style>
+:root{--bg:#0f1512;--card:#1a221e;--card2:#212b26;--line:#2e3a34;--ink:#f2f6f3;--mute:#9fb0a6;--g:#14532d;--red:#ef4444;--amb:#f59e0b;--blue:#38a1f5;--grey:#8a9890;--grn:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#0a0f0c;padding:12px 16px;font-weight:700;border-bottom:1px solid var(--line)}
+main{max-width:1100px;margin:0 auto;padding:12px 12px 70px;display:grid;gap:12px}
+@media(min-width:900px){main{grid-template-columns:420px 1fr;align-items:start}.span2{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+h2{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+button,select{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:8px 12px;cursor:pointer}
+button.pri{background:var(--g);border-color:#1f7a44;font-weight:700}
+button[aria-pressed=true]{background:var(--g);border-color:#1f7a44}
+select{flex:1;min-width:150px}
+input[type=range]{width:100%;min-height:36px;accent-color:#22c55e}
+label.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin:0 0 8px}
+.big{font-size:28px;font-weight:800;line-height:1.15}
+.pos{font-size:24px;font-weight:800;margin:0 0 4px}
+/* idea 4 card */
+#out{border-left:6px solid var(--red);background:#2a1616;border-color:#6b2222;border-left-color:var(--red)}
+#out.crash{background:#2a1f12;border-color:#6b4a17;border-left-color:var(--amb)}
+#out .ttl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#ffb4b4;margin:0 0 6px}
+#out.crash .ttl{color:#ffd28a}
+#out .sub{font-size:16px;color:var(--ink);margin:2px 0 10px}
+#out .sub b{font-weight:700}
+.bar{position:relative;height:12px;border-radius:6px;background:#2e3a34;overflow:hidden;margin:10px 0 4px}
+.bar i{position:absolute;top:0;bottom:0;display:block}
+.tick{position:absolute;top:-4px;width:4px;height:20px;background:var(--amb);border-radius:2px;border:1px solid #0f1512;margin-left:-2px}
+.barw{position:relative}
+.barlab{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+#out a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:#f2f6f3;color:#0f1512;font-weight:800;text-decoration:none;margin-top:10px;font-size:16px}
+/* idea 1 strip */
+#strip{list-style:none;margin:0;padding:0;position:relative}
+#strip li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line)}
+#strip li .dot{width:14px;height:14px;border-radius:50%;justify-self:center;box-shadow:0 0 0 3px rgba(255,255,255,.07)}
+#strip li .lab{font-size:16px;font-weight:600;min-width:0}
+#strip li .lab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+#strip li .dist{text-align:right;font-size:16px;font-weight:700;white-space:nowrap}
+#strip li .dist small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+#strip li.nodata .lab{color:var(--mute);font-weight:400}
+#strip li.you{border-bottom:0;border-top:2px solid var(--grn);margin-top:2px;min-height:56px}
+#strip li.you .dot{background:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.35)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin:8px 0 0}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;background:var(--c)}
+#mt-banner{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:var(--g);color:#fff;font-size:13px;padding:6px 12px;text-align:center}
+</style></head><body>
+<header>MileCheck map test: road ahead</header>
+<main>
+ <section class="card" id="ctl">
+  <h2>Where are you</h2>
+  <div class="row"><button class="pri" id="geo" type="button">Use my location</button><span class="note" id="geonote" style="margin:0">or try demo mode</span></div>
+  <div class="row"><select id="spot" aria-label="Demo spot"></select><select id="dir" aria-label="Direction"></select></div>
+  <div class="note" id="slabel">Move your mile</div>
+  <input type="range" id="slide" min="0" max="100" step="0.1" value="0" aria-label="Your position along the highway">
+  <div class="row" style="margin-top:6px"><label class="chk"><input type="checkbox" id="sim"> Simulate closure ahead</label></div>
+  <div class="row"><span class="note" style="margin:0">Closure at</span><input type="range" id="simd" min="2" max="19" step="1" value="9" style="flex:1" aria-label="Simulated closure distance"><b id="simv">9 mi</b></div>
+  <p class="note" id="feeds"></p>
+ </section>
+
+ <section class="card" id="out" hidden aria-live="polite"></section>
+
+ <section class="card span2" id="stripcard">
+  <h2>Road ahead, next 20 miles</h2>
+  <div class="pos" id="where">Loading</div>
+  <p class="note" id="speedn"></p>
+  <ul id="strip"></ul>
+  <div class="legend"><span style="--c:var(--red)">Closure, crash</span><span style="--c:var(--amb)">Construction, chains</span><span style="--c:var(--blue)">Weather</span><span style="--c:var(--grey)">Info</span></div>
+ </section>
+</main>
+<div id="mt-banner">Map test. Not a public page. Washington, Oregon and Florida.</div>
+<script>
+(function(){
+var API='https://api.milecheckapp.com',RANGE=20,DEMO_MPH=60;
+var SPOTS=[
+ {id:'seaN',label:'I-5 NB near Seattle',st:'WA',rt:'I-5',dir:'N',lat:47.60,lon:-122.33},
+ {id:'snoE',label:'I-90 EB Snoqualmie Pass',st:'WA',rt:'I-90',dir:'E',lat:47.40,lon:-121.47},
+ {id:'pdxE',label:'I-84 EB near Portland',st:'OR',rt:'I-84',dir:'E',lat:45.54,lon:-122.55},
+ {id:'orlE',label:'I-4 EB near Orlando',st:'FL',rt:'I-4',dir:'E',lat:28.54,lon:-81.37}
+];
+var COL={red:'var(--red)',amb:'var(--amb)',blue:'var(--blue)',grey:'var(--grey)'};
+var $=function(i){return document.getElementById(i)};
+var esc=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var clean=function(t){return String(t||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()};
+var cut=function(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s};
+var D={},S={st:null,rt:null,dir:'N',s0:0,mph:DEMO_MPH,live:false,line:null,me:null};
+var routeCache={};
+
+/* ---------- geometry ---------- */
+function hav(a,b){var R=3958.8,r=Math.PI/180,dl=(b[0]-a[0])*r,dp=(b[1]-a[1])*r,x=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dl/2)*Math.sin(dl/2);return 2*R*Math.asin(Math.sqrt(x))}
+function num(x){var v=parseFloat(String(x).replace(/[^0-9.]/g,''));return isFinite(v)?v:null}
+function buildLine(st,rt){
+ var k=st+rt;if(routeCache[k])return routeCache[k];
+ var ex=((D[st]&&D[st].exits)||[]).filter(function(e){return e.r===rt&&num(e.x)!=null&&isFinite(e.la)&&isFinite(e.lo)});
+ ex.sort(function(a,b){return num(a.x)-num(b.x)});
+ var seen={},pts=[];ex.forEach(function(e){var n=num(e.x);if(seen[n])return;seen[n]=1;pts.push(e)});
+ var s=0,v=pts.map(function(e,i){if(i)s+=hav([pts[i-1].lo,pts[i-1].la],[e.lo,e.la]);return{s:s,x:e.x,n:e.n,la:e.la,lo:e.lo}});
+ return routeCache[k]={st:st,rt:rt,v:v,len:s,num:(rt.match(/\d+/)||[''])[0]};
+}
+function proj(line,lat,lon){ // nearest point on polyline: {s,d} s=miles along, d=miles off the line
+ var v=line.v,best={s:0,d:1e9};if(v.length<2)return best;
+ var kx=Math.cos(lat*Math.PI/180)*69.17,ky=69.0;
+ for(var i=0;i<v.length-1;i++){
+  var ax=(v[i].lo-lon)*kx,ay=(v[i].la-lat)*ky,bx=(v[i+1].lo-lon)*kx,by=(v[i+1].la-lat)*ky,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;
+  var px=ax+t*dx,py=ay+t*dy,d=Math.sqrt(px*px+py*py);
+  if(d<best.d)best={s:v[i].s+t*(v[i+1].s-v[i].s),d:d,seg:i};
+ }
+ return best;
+}
+function pointAt(line,s){var v=line.v;for(var i=0;i<v.length-1;i++){if(s<=v[i+1].s){var t=(s-v[i].s)/((v[i+1].s-v[i].s)||1);return[v[i].la+t*(v[i+1].la-v[i].la),v[i].lo+t*(v[i+1].lo-v[i].lo)]}}var l=v[v.length-1];return[l.la,l.lo]}
+var sign=function(){return(S.dir==='N'||S.dir==='E')?1:-1};
+var axisOK=function(d){d=String(d||'').toUpperCase();if(!d||/BOTH|ALL/.test(d))return true;var pos=(S.dir==='N'||S.dir==='E');return pos?/^(N|E)/.test(d):/^(S|W)/.test(d)};
+
+/* ---------- data ---------- */
+function getJ(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(e){console.warn('ahead',u,e.message);return null})}
+function loadState(st){
+ if(D[st])return D[st].p;
+ var o=D[st]={};
+ o.p=Promise.all([
+  getJ('/data/exits/'+st+'.json'),getJ(API+'/incidents?state='+st),getJ(API+'/conditions?state='+st),getJ(API+'/cameras?state='+st),
+  getJ('/data/restrictions/bridges/'+st+'.geojson'),getJ('/maptest/compare/drawbridges-static.json')
+ ]).then(function(a){
+  o.exits=a[0]&&a[0].exits;o.inc=a[1]&&a[1]['incident-reports'];o.cond=a[2]&&a[2]['road-weather-reports'];o.cam=a[3]&&a[3].cameras;o.br=a[4]&&a[4].features;
+  o.draw=a[5]&&a[5].bridges?a[5].bridges.filter(function(b){return b.s===st}):null;
+  if(st==='WA'){o.draw=(o.draw||[]).concat([['Fremont Bridge',47.6476,-122.3499],['Ballard Bridge',47.6596,-122.3765],['Montlake Bridge',47.6473,-122.3045],['South Park Bridge',47.529,-122.314],['1st Ave S Bridge',47.542,-122.3343]].map(function(b){return{n:b[0],lat:b[1],lon:b[2]}}))}
+  return o;
+ });
+ return o.p;
+}
+
+/* ---------- items ahead ---------- */
+function classify(r){
+ var t=clean((r.headline||'')+' '+(r['impact-desc']||r.description||'')),ty=r['event-type-id']||'';
+ var crash=/\b(crash|collision|wreck|overturned|jackknif)/i.test(t),closed=ty==='CL'||(/\b(closed|closure)\b/i.test(t)&&!/\b(ramp|exit|rest area|shoulder|lane|lanes|one lane)\b/i.test(t.replace(/reopen/i,'')));
+ var lane=(t.match(/\b(right|left|center|middle|HOV)\s+(lane|lanes)\b[^.]{0,30}\b(blocked|closed)/i)||t.match(/\b(blocked|closed)\b[^.]{0,20}\b(right|left|center|middle)\s+lane/i)||[]);
+ var laneWord=(t.match(/\b(right|left|center|middle)\b/i)||[''])[0].toUpperCase();
+ var blocks=lane.length>0||/lanes? blocked|all lanes|blocking/i.test(t);
+ if(closed&&!crash)return{k:'closed',c:'red',lab:'Road closed',txt:t,blocks:true};
+ if(crash)return{k:'crash',c:'red',lab:'Crash',txt:t,blocks:blocks,lane:laneWord&&lane.length?laneWord:''};
+ if(closed)return{k:'closed',c:'red',lab:'Road closed',txt:t,blocks:true};
+ if(ty==='RW'||/construction|work zone|roadwork|maintenance/i.test(t))return{k:'work',c:'amb',lab:'Construction',txt:t};
+ if(ty==='WE'||/weather|snow|ice|fog|wind|flood/i.test(t))return{k:'wx',c:'blue',lab:'Weather',txt:t};
+ return{k:'info',c:'grey',lab:'Incident',txt:t};
+}
+function compute(){
+ var st=S.st,line=S.line,items=[],miss=[];
+ if(!line||line.v.length<2)return{items:[],miss:['Exit data for this road'],all:[]};
+ var d=D[st],sg=sign(),s0=S.s0;
+ var ahead=function(s){var x=(s-s0)*sg;return x};
+ var add=function(it){var x=ahead(it.s);if(x>0.05&&x<=RANGE+0.0001){it.mi=x;items.push(it)}};
+ // exits
+ line.v.forEach(function(v){var x=ahead(v.s);if(x>0.05&&x<=RANGE)items.push({k:'exit',c:'grey',mi:x,s:v.s,lab:'Exit '+v.x,sub:v.n||'',la:v.la,lo:v.lo})});
+ // incidents
+ if(d.inc){d.inc.forEach(function(r){
+  var sl=(r.location&&r.location['start-location'])||{},la=+sl['start-lat'],lo=+sl['start-long'];if(!isFinite(la)||!isFinite(lo))return;
+  var rid=String((r.location&&r.location['route-id'])||'').replace(/[^0-9]/g,''),p=proj(line,la,lo);
+  if(p.d>(rid&&rid===line.num?2.0:0.6))return;
+  if(!axisOK(r.location&&r.location.direction))return;
+  var c=classify(r);add({k:c.k,c:c.c,s:p.s,lab:c.lab,sub:cut(c.txt,90),blocks:c.blocks,lane:c.lane,la:la,lo:lo,raw:c});
+ })}else miss.push('Incidents');
+ // conditions
+ if(d.cond){d.cond.forEach(function(r){
+  var la=+r.latitude,lo=+r.longitude;if(!isFinite(la)||!isFinite(lo))return;var p=proj(line,la,lo);if(p.d>2.0)return;
+  var cond=clean(r['road-surface-condition']),rs=clean((r['restriction-one']||'')+' '+(r['restriction-two']||'')),all=cond+' '+rs;
+  var chains=/chain|traction|studded/i.test(rs)&&!/no restrictions/i.test(rs);
+  var wet=cond&&!/^(bare|dry|normal|no report)/i.test(cond);
+  if(chains)add({k:'chains',c:'amb',s:p.s,lab:'Chains or traction tires',sub:cut(clean(r['location-name'])+'. '+rs,90)});
+  else if(wet)add({k:'wx',c:'blue',s:p.s,lab:'Road weather',sub:cut(clean(r['location-name'])+'. '+cond,90)});
+ })}else miss.push('Road conditions');
+ // cameras
+ if(d.cam){var cams=[];d.cam.forEach(function(c){
+  if(c.isActive===false)return;var la=+c.lat,lo=+c.lon;if(!isFinite(la)||!isFinite(lo))return;var p=proj(line,la,lo);if(p.d>0.4)return;if(c.route&&String(c.route).replace(/[^0-9]/g,'')!==line.num)return;
+  if(!axisOK(c.direction))return;cams.push({k:'cam',c:'grey',s:p.s,lab:'Camera',sub:cut(c.title||'',60)});
+ });var seenC={};cams.forEach(function(x){var kk=Math.round(x.s);if(seenC[kk])return;seenC[kk]=1;add(x)});
+ }else miss.push('Cameras');
+ // drawbridges
+ if(d.draw){d.draw.forEach(function(b){var p=proj(line,b.lat,b.lon);if(p.d<=0.5)add({k:'draw',c:'grey',s:p.s,lab:'Drawbridge',sub:cut(b.n,60)})})}else miss.push('Drawbridges');
+ // low bridges
+ if(d.br){d.br.forEach(function(f){var p=f.properties||{};if((p.k||'').indexOf('L')<0||!p.u||p.u>174)return;var c=f.geometry.coordinates,q=proj(line,c[1],c[0]);var re=new RegExp('\\b(I|IS|INTERSTATE)[- ]?'+line.num+'\\b','i');if(q.d<=0.12&&re.test(p.x||''))add({k:'low',c:'grey',s:q.s,lab:'Low bridge '+Math.floor(p.u/12)+' ft '+Math.round(p.u%12)+' in',sub:cut((p.on||'')+(p.x?' over '+p.x:''),60)})})}else miss.push('Low bridges');
+ // simulated
+ var sim=null;
+ if($('sim').checked){var n=+$('simd').value,s=s0+sg*n;s=Math.max(0,Math.min(line.len,s));var pt=pointAt(line,s);sim={k:'closed',c:'red',s:s,lab:'Road closed (simulated)',sub:'Test closure, not real',blocks:true,la:pt[0],lo:pt[1],sim:1};add(sim)}
+ // limit cameras: keep nearest 4
+ var cm=items.filter(function(i){return i.k==='cam'}).sort(function(a,b){return a.mi-b.mi}).slice(4);items=items.filter(function(i){return cm.indexOf(i)<0});
+ items.sort(function(a,b){return a.mi-b.mi});
+ // card event: nearest blocking closure/crash within 40 mi (not just 20)
+ var evs=[];
+ [].concat(d.inc||[]).forEach(function(r){var sl=(r.location&&r.location['start-location'])||{},la=+sl['start-lat'],lo=+sl['start-long'];if(!isFinite(la))return;var rid=String((r.location&&r.location['route-id'])||'').replace(/[^0-9]/g,''),p=proj(line,la,lo);if(p.d>(rid&&rid===line.num?2.0:0.6)||!axisOK(r.location&&r.location.direction))return;var c=classify(r);if(!(c.k==='closed'||(c.k==='crash'&&c.blocks)))return;var x=ahead(p.s);if(x>0.05&&x<=40)evs.push({k:c.k,mi:x,s:p.s,lane:c.lane,txt:c.txt,la:la,lo:lo})});
+ if(sim){evs.push({k:'closed',mi:sim.mi!=null?sim.mi:ahead(sim.s),s:sim.s,txt:'Simulated closure',sim:1})}
+ evs.sort(function(a,b){return a.mi-b.mi});
+ var ev=evs[0]||null,exit=null;
+ if(ev){line.v.forEach(function(v){var x=ahead(v.s);if(x>0.05&&x<ev.mi-0.05&&(!exit||x>exit.mi))exit={mi:x,x:v.x,n:v.n,la:v.la,lo:v.lo}})}
+ return{items:items,miss:miss,ev:ev,exit:exit};
+}
+
+/* ---------- render ---------- */
+function fmtMi(m){return m<10?m.toFixed(1):Math.round(m)}
+function mins(m){var v=Math.max(0.1,S.mph),t=m/v*60;return t<1?'<1 min':Math.round(t)+' min'}
+function render(){
+ var r=compute(),line=S.line;
+ var cur=line?S.rt+' '+(S.dir==='N'?'northbound':S.dir==='S'?'southbound':S.dir==='E'?'eastbound':'westbound'):'No road';
+ var nx=null;
+ $('where').textContent=cur+(line?', mile '+nearestMile(S.s0):'');
+ $('speedn').textContent=(S.live&&S.mph!==DEMO_MPH?'Live speed '+Math.round(S.mph)+' mph':'Demo speed '+DEMO_MPH+' mph')+'. Times are distance divided by speed.';
+ var h='';
+ (r.miss||[]).forEach(function(m){h+='<li class="nodata"><span class="dot" style="background:var(--line)"></span><span class="lab">No data: '+esc(m)+'</span><span class="dist"></span></li>'});
+ var it=r.items.slice().reverse();
+ if(!it.length)h+='<li class="nodata"><span class="dot" style="background:var(--line)"></span><span class="lab">Nothing reported in the next '+RANGE+' miles</span><span class="dist"></span></li>';
+ it.forEach(function(i){h+='<li><span class="dot" style="background:'+COL[i.c]+'"></span><span class="lab">'+esc(i.lab)+(i.sub?'<small>'+esc(i.sub)+'</small>':'')+'</span><span class="dist">'+fmtMi(i.mi)+' mi<small>'+mins(i.mi)+'</small></span></li>'});
+ h+='<li class="you"><span class="dot"></span><span class="lab">You are here<small>'+esc(cur)+'</small></span><span class="dist">0 mi</span></li>';
+ $('strip').innerHTML=h;
+ $('feeds').textContent=r.miss&&r.miss.length?'Feeds with no data: '+r.miss.join(', ')+'.':'All feeds loaded.';
+ // idea 4 card
+ var o=$('out');
+ if(!r.ev){o.hidden=true;o.innerHTML='';return}
+ var ev=r.ev,isCrash=ev.k==='crash';
+ o.hidden=false;o.className='card'+(isCrash?' crash':'');
+ var title=isCrash?('CRASH'+(ev.lane?', '+ev.lane+' LANE BLOCKED':', LANES BLOCKED')):'ROAD CLOSED AHEAD';
+ var html='<div class="ttl">'+esc(title)+(ev.sim?' (simulated)':'')+'</div>';
+ var total=ev.mi;
+ if(r.exit){
+  html+='<div class="big">Exit '+esc(r.exit.x)+' in '+fmtMi(r.exit.mi)+' mi</div><div class="sub">'+esc(r.exit.n||'No exit name')+' is the last exit before it.</div>';
+ }else html+='<div class="big">No exit before it</div><div class="sub">There is no exit between you and the '+(isCrash?'crash':'closure')+' in the data.</div>';
+ html+='<div class="sub"><b>'+(isCrash?'Crash':'Closure')+' starts '+fmtMi(ev.mi)+' mi ahead</b>, about '+mins(ev.mi)+'.</div>';
+ var span=total+Math.max(0.6,total*0.12),ep=r.exit?r.exit.mi/span*100:0,cp=total/span*100;
+ html+='<div class="barw"><div class="bar"><i style="left:0;width:'+(r.exit?ep:cp)+'%;background:var(--grn)"></i><i style="left:'+cp+'%;right:0;background:var(--red)"></i></div>'+(r.exit?'<div class="tick" style="left:'+ep+'%"></div>':'')+'</div>';
+ html+='<div class="barlab"><span>You</span><span>'+(r.exit?'Exit '+esc(r.exit.x):'')+'</span><span>'+(isCrash?'Crash':'Closed')+'</span></div>';
+ if(r.exit){
+  var here=S.me||pointAt(line,S.s0);
+  html+='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin='+here[0].toFixed(5)+','+here[1].toFixed(5)+'&destination='+r.exit.la+','+r.exit.lo+'&travelmode=driving">Show detours</a>';
+ }
+ o.innerHTML=html;
+}
+function nearestMile(s){var v=S.line.v;if(v.length<2)return'';var i=0;for(;i<v.length-1&&s>v[i+1].s;i++);var a=v[i],b=v[Math.min(i+1,v.length-1)],t=(b.s-a.s)?(s-a.s)/(b.s-a.s):0,xa=num(a.x),xb=num(b.x);return(xa+t*(xb-xa)).toFixed(1)}
+
+/* ---------- state wiring ---------- */
+function setRoute(st,rt,dir,s0){
+ return loadState(st).then(function(){
+  S.st=st;S.rt=rt;S.dir=dir;S.line=buildLine(st,rt);
+  var sl=$('slide');sl.min=0;sl.max=Math.max(1,Math.floor(S.line.len*10)/10);
+  S.s0=Math.max(0,Math.min(S.line.len,s0));sl.value=S.s0;
+  var d=$('dir');d.innerHTML='';var ax=(parseInt(S.line.num,10)%2===0)?[['E','Eastbound'],['W','Westbound']]:[['N','Northbound'],['S','Southbound']];
+  ax.forEach(function(a){var o=document.createElement('option');o.value=a[0];o.textContent=a[1];d.appendChild(o)});d.value=ax.some(function(a){return a[0]===dir})?dir:ax[0][0];S.dir=d.value;
+  $('slabel').textContent='Move your mile along '+rt+' (0 to '+Math.round(S.line.len)+' mi)';
+  render();
+ });
+}
+function pickSpot(id){
+ var sp=SPOTS.filter(function(x){return x.id===id})[0];S.live=false;S.me=null;S.mph=DEMO_MPH;
+ return loadState(sp.st).then(function(){var l=buildLine(sp.st,sp.rt),p=proj(l,sp.lat,sp.lon);return setRoute(sp.st,sp.rt,sp.dir,p.s)});
+}
+SPOTS.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.label;$('spot').appendChild(o)});
+$('spot').onchange=function(){pickSpot(this.value)};
+$('dir').onchange=function(){S.dir=this.value;render()};
+$('slide').oninput=function(){S.s0=+this.value;S.live=false;S.me=null;render()};
+$('sim').onchange=render;
+$('simd').oninput=function(){$('simv').textContent=this.value+' mi';render()};
+
+/* ---------- geolocation ---------- */
+var STB={WA:[-124.9,45.5,-116.9,49.1],OR:[-124.7,41.9,-116.4,46.4],FL:[-87.7,24.4,-79.9,31.1]},watch=null,lastPos=null;
+function stateOf(la,lo){for(var k in STB){var b=STB[k];if(lo>=b[0]&&lo<=b[2]&&la>=b[1]&&la<=b[3])return k}return null}
+function onFix(p){
+ var la=p.coords.latitude,lo=p.coords.longitude,st=stateOf(la,lo),note=$('geonote');
+ if(!st){note.textContent='You are outside WA, OR and FL. Using demo mode.';return}
+ loadState(st).then(function(){
+  var rts={};((D[st].exits)||[]).forEach(function(e){rts[e.r]=1});
+  var best=null;Object.keys(rts).forEach(function(r){var l=buildLine(st,r);if(l.v.length<2)return;var q=proj(l,la,lo);if(!best||q.d<best.d)best={r:r,l:l,s:q.s,d:q.d}});
+  if(!best||best.d>1.5){note.textContent='Not on a highway with exit data ('+(best?best.d.toFixed(1)+' mi off '+best.r:'none')+'). Demo mode still works.';return}
+  var dir=S.dir;
+  if(p.coords.heading!=null&&isFinite(p.coords.heading)){var seg=best.l.v;var q2=proj(best.l,la,lo),i2=q2.seg||0,a=seg[i2],b=seg[i2+1],br=Math.atan2((b.lo-a.lo)*Math.cos(a.la*Math.PI/180),b.la-a.la)*180/Math.PI,diff=Math.abs(((p.coords.heading-br+540)%360)-180);var fwd=diff<90,even=(parseInt(best.l.num,10)%2===0);dir=fwd?(even?'E':'N'):(even?'W':'S')}
+  S.live=true;S.me=[la,lo];S.mph=(p.coords.speed!=null&&p.coords.speed*2.237>=5)?p.coords.speed*2.237:DEMO_MPH;
+  note.textContent='Live: '+best.r+', '+best.d.toFixed(2)+' mi from the road line.';
+  setRoute(st,best.r,dir,best.s).then(function(){S.live=true;S.me=[la,lo];$('slide').value=S.s0;render()});
+ });
+}
+$('geo').onclick=function(){
+ var note=$('geonote');
+ if(!navigator.geolocation){note.textContent='This browser cannot share your location.';return}
+ if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;$('geo').setAttribute('aria-pressed','false');$('geo').textContent='Use my location';return}
+ note.textContent='Asking for your location';$('geo').setAttribute('aria-pressed','true');$('geo').textContent='Stop following me';
+ watch=navigator.geolocation.watchPosition(onFix,function(){note.textContent='Location was not shared. Demo mode still works.';$('geo').setAttribute('aria-pressed','false');$('geo').textContent='Use my location';watch=null},{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+};
+window.__aheadTest={onFix:onFix};
+pickSpot('seaN');
+})();
+</script>
+</body></html>
