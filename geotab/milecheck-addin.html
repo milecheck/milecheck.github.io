@@ -120,6 +120,19 @@
   .mc-stale{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--warn);}
 
   @media (max-width:900px){ .mc-mid{grid-template-columns:1fr;} .mc-cams{grid-template-columns:repeat(2,1fr);} }
+  /* ---- Map view: the map is the screen, the mile marker is a badge on it ---- */
+  .mc-tabs{display:inline-flex;gap:0;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .mc-tabs button{border:0;background:#fff;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink);min-height:32px;}
+  .mc-tabs button.on{background:var(--sign);color:#fff;}
+  #milecheck.mapview .mc-top{display:block;position:relative;}
+  #milecheck.mapview .mc-map{min-height:430px;}
+  #milecheck.mapview:not(.badge) .mc-sign{display:none;}
+  #milecheck.mapview .mc-sign{position:absolute;z-index:2;top:12px;left:12px;width:210px;padding:8px 10px 8px;border-width:2px;}
+  #milecheck.mapview .mc-sign .spd,#milecheck.mapview .mc-sign .hdg{display:none;}
+  #milecheck.mapview .mc-sign .rt{font-size:12px;letter-spacing:1.5px;margin-top:0;}
+  #milecheck.mapview .mc-sign .mi{font-size:44px;letter-spacing:-2px;margin:2px 0 0;}
+  #milecheck.mapview .mc-sign .lbl{font-size:8.5px;}
+  .mc-sign .mc-line{display:none;}
   @media (max-width:640px){ .mc-top{grid-template-columns:1fr;} .mc-cols{grid-template-columns:1fr;} .mc-map{min-height:170px;} .mc-sign .mi{font-size:64px;} #milecheck{padding:10px 12px;} .mc-vname{white-space:normal;} }
   .mc-sw{display:none;border:1px solid #c4cad2;border-radius:4px;overflow:hidden;background:var(--surface);}
   .mc-sw.on{display:inline-flex;}
@@ -138,6 +151,7 @@
       <select class="mc-veh" id="mc-veh" aria-label="Choose vehicle"></select>
     </div>
     <div class="mc-err" id="mc-err" role="status"></div>
+    <div class="mc-tabs" role="group" aria-label="View"><button type="button" id="mc-v-badge">Mile marker badge</button></div>
     <div id="mc-content"><div class="mc-skeleton">Locating vehicle&hellip;</div></div>
     <div class="mc-foot">
       <span id="mc-updated">&mdash;</span>
@@ -401,6 +415,9 @@
   }
 
   var lastUpdated = null;
+  (function(){ var root=document.getElementById("milecheck"), b=document.getElementById("mc-v-badge");
+    if(!root||!b) return;
+    b.onclick=function(){ var on=root.classList.toggle("badge"); b.className=on?"on":""; }; })();
   function hhmm(d){ return d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}); }
   function showErr(msg){ var e=el("mc-err"); e.textContent=msg||""; e.classList.toggle("on", !!msg); }
   function render(data, isLive){
