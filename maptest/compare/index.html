@@ -161,9 +161,28 @@ function blockLabels(m){if(!m.isStyleLoaded()&&!m.getStyle())return;
   if(!m.getLayer(b)){const n={id:b,type:'symbol',source:l.source,layout:{'icon-image':'blank','icon-size':10,'icon-allow-overlap':true,'icon-ignore-placement':false}};
    if(l['source-layer'])n['source-layer']=l['source-layer'];if(l.filter)n.filter=l.filter;if(l.minzoom)n.minzoom=l.minzoom;m.addLayer(n)}
   const v=m.getLayoutProperty(l.id,'visibility')||'visible';if((m.getLayoutProperty(b,'visibility')||'visible')!==v)m.setLayoutProperty(b,'visibility',v)})}
+// ---- Landmarks: park, forest, golf, airport and university fills and names (Map A only). Self-contained block.
+// Tiles come from PAD-US and Census TIGER (public domain). The file is probed once; if it is not on the Worker yet the layers are skipped.
+const LM_JSON=new URLSearchParams(location.search).get('landmarks')||'https://api.milecheckapp.com/basemap/t/landmarks.json';
+let lmOK=null;
+function landmarks(m){if(!m.getSource('b'))return;
+ (lmOK||(lmOK=fetch(LM_JSON).then(r=>r.ok?r.json():null).then(j=>!!(j&&j.tiles&&j.tiles.length)).catch(()=>false))).then(ok=>{
+  if(!ok||m.getSource('lm')||!m.getStyle())return;
+  const d=m.getPaintProperty('bg','background-color')==='#141b17',K=['get','kind'],isP=['any',['==',K,'park'],['==',K,'forest'],['==',K,'golf']];
+  const PG=['==',['geometry-type'],'Polygon'],PT=['==',['geometry-type'],'Point'];
+  const col=(a,b,c,e)=>['match',K,'forest',a,'golf',b,'airport',c,'university',e,d?'#1f3326':'#c3dda9'];
+  m.addSource('lm',{type:'vector',url:LM_JSON,attribution:'Parks: USGS PAD-US. Landmarks: Census TIGER'});
+  const fillBefore=m.getLayer('state')?'state':undefined,lblBefore=m.getLayer('ref')?'ref':undefined;
+  m.addLayer({id:'lm-fill',type:'fill',source:'lm','source-layer':'landmarks',filter:PG,paint:{'fill-color':d?col('#1a2d21','#223a28','#262b29','#2d2a22'):col('#c6deae','#b8dc9c','#d9d9d2','#e8d6b4'),'fill-opacity':['interpolate',['linear'],['zoom'],6,.5,12,.85,16,.7]}},fillBefore);
+  m.addLayer({id:'lm-line',type:'line',source:'lm','source-layer':'landmarks',minzoom:10,filter:PG,paint:{'line-color':d?'#35503c':col('#9bbf86','#8dbb72','#bdbdb4','#cdb98f'),'line-width':['interpolate',['linear'],['zoom'],10,.4,15,1],'line-opacity':.8}},fillBefore);
+  const big=['step',['zoom'],1e12,8,100000,10,10000,12,100,13,20,14,0];
+  const base={type:'symbol',source:'lm','source-layer':'landmarks',layout:{'text-field':['get','name'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],8,9,12,10.5,16,13],'text-letter-spacing':.08,'text-max-width':7,'text-padding':4,'symbol-sort-key':['-',0,['get','area']],'text-optional':true}};
+  m.addLayer(Object.assign({},base,{id:'lm-park',filter:['all',PT,['!=',['get','name'],''],isP,['>=',['get','area'],big]],paint:{'text-color':d?'#8fb88a':col('#2f5a2b','#2f5a2b','#555','#555'),'text-halo-color':d?'#0e1411':'#f1f7e8','text-halo-width':2,'text-opacity':.95}}),lblBefore);
+  m.addLayer(Object.assign({},base,{id:'lm-site',minzoom:11,layout:Object.assign({},base.layout,{'text-allow-overlap':true,'text-padding':0}),filter:['all',PT,['!=',['get','name'],''],['any',['==',K,'airport'],['==',K,'university']]],paint:{'text-color':d?'#b6b09a':['match',K,'airport','#5a5f66','#7a5c2b'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':1.8,'text-opacity':.92}}),m.getLayer('place')?'place':lblBefore)})}
 const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:false}});
  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
  m.on('styleimagemissing',e=>{if(e.id==='blank'&&!m.hasImage('blank'))m.addImage('blank',{width:2,height:2,data:new Uint8Array(16)});if((e.id==='bolt'||e.id==='pump')&&!m.hasImage(e.id))m.addImage(e.id,img(e.id),{pixelRatio:2})});
+ m.on('load',()=>landmarks(m));
  m.on('load',()=>{m.resize();applyShow(m);liveAdd(m);m.once('idle',()=>addLate(m,pl));setTimeout(()=>addLate(m,pl),2500);m.on('idle',()=>blockLabels(m))});
  m.on('click',e=>{const p=e.point;const fs=m.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['fuel','mp'].filter(x=>m.getLayer(x))});if(!fs.length)return;const q=fs[0].properties;
   const h=fs[0].layer.id==='mp'?'<b>Mile marker '+esc(q.mp)+'</b><br>'+esc(q.r):'<b>'+({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel')+'</b><br>'+esc(q.n)+'<br><small>'+esc(q.d)+'</small><br><small>Source: US DOE AFDC</small>';
