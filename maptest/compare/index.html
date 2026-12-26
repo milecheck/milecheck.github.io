@@ -92,9 +92,9 @@ const W='https://milepost-proxy.leahgerber93.workers.dev/basemap/';
 const STATES={
  wa:{n:'Washington',code:'WA',c:[47.613,-122.19],z:11,t:{b:'wa/base2.pmtiles',w:'water3.pmtiles',m:'mp.pmtiles',q:'poi2.pmtiles',k:'blocks.pmtiles'},ln:'https://api.milecheckapp.com/basemap/wa-lanes-v2.pmtiles',attr:'Data: Census, USGS, FHWA',tun:{name:'SR 99 tunnel',line:[[-122.3356,47.5961],[-122.3364,47.6000],[-122.3380,47.6050],[-122.3396,47.6090],[-122.3420,47.6130],[-122.3448,47.6168],[-122.3454,47.6200],[-122.3446,47.6223]]},
   chips:[['Bellevue',47.613,-122.19,12],['Snoqualmie Pass',47.42,-121.41,12],['Downtown Seattle',47.606,-122.333,15],['I-405 up close',47.59,-122.185,16],['Spokane',47.658,-117.42,13],['Central Washington',46.6,-120.5,9]]},
- or:{n:'Oregon',code:'OR',c:[45.52,-122.68],z:11,t:{b:'or/base2.pmtiles',w:'or/water3.pmtiles',m:'or/mp.pmtiles',q:'or/poi2.pmtiles'},ln:abs('or/lanes.pmtiles'),attr:'Data: Census, USGS, FHWA',
+ or:{n:'Oregon',code:'OR',c:[45.52,-122.68],z:11,t:{b:'or/base2.pmtiles',w:'or/water3.pmtiles',m:'or/mp.pmtiles',q:'or/poi2.pmtiles'},ln:abs('or/lanes.pmtiles'),kk:'https://api.milecheckapp.com/basemap/or-blocks.pmtiles',attr:'Data: Census, USGS, FHWA',
   chips:[['Portland',45.52,-122.68,12],['Downtown Portland',45.519,-122.677,15],['I-5 and I-84',45.528,-122.664,16],['Mount Hood',45.30,-121.75,11],['Columbia Gorge',45.66,-121.9,11],['Bend',44.058,-121.315,13],['Pendleton',45.672,-118.788,13],['Eastern Oregon',44.8,-118.5,8]]},
- fl:{n:'Florida',code:'FL',c:[28.54,-81.38],z:12,t:{b:'fl/base2.pmtiles',w:'fl/water3.pmtiles',m:'fl/mp.pmtiles',q:'fl/poi2.pmtiles'},ln:'https://api.milecheckapp.com/basemap/fl-lanes.pmtiles',attr:'Data: Census, USGS, DOE',
+ fl:{n:'Florida',code:'FL',c:[28.54,-81.38],z:12,t:{b:'fl/base2.pmtiles',w:'fl/water3.pmtiles',m:'fl/mp.pmtiles',q:'fl/poi2.pmtiles'},ln:'https://api.milecheckapp.com/basemap/fl-lanes.pmtiles',kk:'https://api.milecheckapp.com/basemap/fl-blocks.pmtiles',attr:'Data: Census, USGS, DOE',
   chips:[['Miami',25.77,-80.19,13],['Orlando',28.54,-81.38,13],['Tampa',27.95,-82.46,13],['I-4 up close',28.51,-81.43,16],['Jacksonville',30.33,-81.66,13]]}
 };
 function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets.pmtiles'},hs:{type:'raster',url:'pmtiles://'+W+'hillshade.pmtiles',tileSize:256},rl:{type:'raster',url:'https://api.milecheckapp.com/basemap/t/relief-us-2611.json',tileSize:256},
@@ -103,7 +103,7 @@ function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets
  if(t.b)S.b=v(t.b);if(t.w)S.w=v(t.w);if(t.m)S.m=v(t.m);if(t.q)S.q=v(t.q);if(t.k)S.k=v(t.k);
 
  if(cfg.tun)S.tun={type:'geojson',data:{type:'Feature',properties:{n:cfg.tun.name},geometry:{type:'LineString',coordinates:cfg.tun.line}}};
- if(cfg.ln)S.ln={type:'vector',url:'pmtiles://'+cfg.ln};return S}
+ if(cfg.kk&&!S.k)S.k={type:'vector',url:'pmtiles://'+cfg.kk};if(cfg.ln)S.ln={type:'vector',url:'pmtiles://'+cfg.ln};return S}
 function style(d,cfg){const C=d?{land:'#141b17',water:'#0f2a3a',state:'#2f3d35',minor:'#3b4741',local:'#36413b',st:'#8a7a4a',us:'#d9a441',i:'#4fa3ff',ic:'#0d1a2a',txt:'#c8d3cc',halo:'#0e1411',mp:'#00e094',mk:'#cbd5e1'}:
 {land:'#e6efd8',water:'#8fc4e4',state:'#9aa79f',minor:'#c9c4b8',local:'#c9c4b8',st:'#dba43a',us:'#e88d14',i:'#2f6fd6',ic:'#ffffff',txt:'#29342e',halo:'#ffffff',mp:'#00875f',mk:'#475569'};
 const rw=(a,b)=>['interpolate',['exponential',1.5],['zoom'],6,a,12,b];
@@ -150,8 +150,13 @@ const LATE_SRC=new Set(['l','ln','q','m','a','k','hs']);
 function split(st){const late=st.layers.filter(l=>LATE_SRC.has(l.source)),srcs={};Object.keys(st.sources).forEach(k=>{if(LATE_SRC.has(k))srcs[k]=st.sources[k]});
  const first=Object.assign({},st,{sources:Object.fromEntries(Object.entries(st.sources).filter(([k])=>!LATE_SRC.has(k))),layers:st.layers.filter(l=>!LATE_SRC.has(l.source))});
  return{first,late,srcs,all:st.layers.map(l=>l.id)}}
-function addLate(m,pl){if(m._late)return;m._late=true;Object.entries(pl.srcs).forEach(([k,v])=>{if(!m.getSource(k))m.addSource(k,v)});
- pl.late.forEach(l=>{const i=pl.all.indexOf(l.id);const before=pl.all.slice(i+1).find(id=>m.getLayer(id));m.addLayer(l,before)});applyShow(m)}
+// Optional files (lane lines, building blocks) are probed first. If one is not reachable yet, its source and layers are
+// skipped, so there is no tile error spam and the rest of the map still draws.
+const PROBE={};const probe=u=>PROBE[u]||(PROBE[u]=fetch(u,{headers:{Range:'bytes=0-0'}}).then(r=>r.ok||r.status===206).catch(()=>false));
+function addLate(m,pl){if(m._late)return;m._late=true;
+ Promise.all(['k','ln'].filter(k=>pl.srcs[k]).map(k=>probe(pl.srcs[k].url.replace(/^pmtiles:\/\//,'')).then(ok=>{if(!ok)delete pl.srcs[k]}))).then(()=>{
+ Object.entries(pl.srcs).forEach(([k,v])=>{if(!m.getSource(k))m.addSource(k,v)});
+ pl.late.filter(l=>pl.srcs[l.source]||m.getSource(l.source)).forEach(l=>{const i=pl.all.indexOf(l.id);const before=pl.all.slice(i+1).find(id=>m.getLayer(id));m.addLayer(l,before)});applyShow(m)})}
 function liveAdd(m){const go2=()=>{if(window.MCOwnLayers&&!m._own){m._own=1;try{MCOwnLayers.add(m,cur.code)}catch(e){console.warn('own layers',e)}}};go2();if(!m._own)window.addEventListener('load',go2);const go=()=>{if(window.MCLiveLayers&&!m._live){m._live=1;try{MCLiveLayers.add(m,cur.code)}catch(e){console.warn('live layers',e)}}};go();if(!m._live)window.addEventListener('load',go)}
 // Dots are drawn by circle layers, which labels ignore. Each one gets a clear icon on top so street and highway
 // labels move out from under it. The follow-me dot is a page element, so it gets a point source of its own.
