@@ -47,6 +47,7 @@
 #flt label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 4px;font-size:15px;cursor:pointer}#flt input{width:20px;height:20px;accent-color:#14532d}
 #flt .sw{width:12px;height:12px;border-radius:50%;flex:none}
 #layp button{border:0;background:#f3f6f4;border-radius:10px;padding:10px;font:inherit;font-size:14px;min-height:44px;cursor:pointer}#layp button.on{outline:2px solid var(--g);background:#e7f3ec}
+#camui{position:absolute;left:12px;bottom:max(92px,calc(env(safe-area-inset-bottom) + 92px));z-index:5;display:none;flex-direction:column;gap:6px;align-items:flex-start}#camui button,#camui label{background:#fff;border:0;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.18);min-height:44px;padding:0 12px;font:inherit;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}#recenter{display:none!important}#recenter.show{display:flex!important}#camdbg{background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px;font-size:11px;color:#333}
 #zm{position:absolute;right:12px;bottom:max(166px,calc(env(safe-area-inset-bottom) + 166px));z-index:4;display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);overflow:hidden}#zm button{width:44px;height:44px;border:0;background:#fff;font:700 22px/1 system-ui;color:#16201b;cursor:pointer}#zm button+button{border-top:1px solid #e5e7e5}#zm #zfit{display:none;font-size:12px;font-weight:800}
 #loc{position:absolute;right:12px;bottom:max(110px,calc(env(safe-area-inset-bottom) + 110px));z-index:4;width:44px;height:44px;border:0;border-radius:12px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);cursor:pointer}
 #test{position:fixed;bottom:0;left:0;right:0;z-index:3;background:rgba(20,83,45,.85);color:#fff;font-size:11px;text-align:center;padding:2px}
@@ -74,7 +75,7 @@
  <div class="ft"><span class="dot" style="background:#dc2626"></span><input id="fTo" aria-label="To"></div>
  <div id="rsum"></div><div id="ralt"></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
 <div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nL"></div></div>
-<div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
+<div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
 <div id="mm"><small id="mmR"></small><span id="mmN"></span></div>
 <div id="test">Map test, not a public page. Routes use Census highway data; not for real driving.</div>
 <script>
@@ -191,9 +192,9 @@ function routes(A,B){const sa=near3(A),sb=near3(B),cp=closPen(),best=route(sa,sb
  return out.sort((x,y)=>x.secs-y.secs)}
 function geomOf(ei,rev){const p=G.p[G.e[ei][5]],c=[];for(let i=0;i<p.length;i+=2)c.push([p[i],p[i+1]]);return rev?c.reverse():c}
 const brg=(a,b)=>{const r=Math.PI/180,y=Math.sin((b[0]-a[0])*r)*Math.cos(b[1]*r),x=Math.cos(a[1]*r)*Math.sin(b[1]*r)-Math.sin(a[1]*r)*Math.cos(b[1]*r)*Math.cos((b[0]-a[0])*r);return (Math.atan2(y,x)/r+360)%360};
-function build(r){const line=[];const steps=[];let cur=null;
+function build(r){const line=[],cl=[];const steps=[];let cur=null;
  for(const [ei,rev] of r.edges){const e=G.e[ei],g=geomOf(ei,rev),name=G.s[e[4]]||'',len=e[2];
-  const start=line.length;g.forEach((c,i)=>{if(i||!line.length)line.push(c)});
+  const start=line.length;g.forEach((c,i)=>{if(i||!line.length){line.push(c);cl.push(e[3])}});
   const key=name==='ramp'?'ramp'+ei:name;
   if(!cur||cur.key!==key||(name===''&&cur.name==='')){if(cur&&cur.key===key){cur.m+=len;continue}
    const turn=cur?((brg(line[Math.max(0,start-1)],line[Math.min(line.length-1,start+1)])-cur.lastBrg+540)%360-180):0;
@@ -217,7 +218,7 @@ function build(r){const line=[];const steps=[];let cur=null;
   if(prev&&s.m<120&&k<steps.length-1){prev.m+=s.m;continue}
   const txt=!out.length?'Head out on '+nm:(Math.abs(s.turn)<25?'Continue onto ':s.turn>0?'Turn right onto ':'Turn left onto ')+nm;
   out.push({txt,m:s.m,at:s.at,name:s.name,cls:s.cls})}
- return {line,steps:out}}
+ return {line,steps:out,cl}}
 const mi=m=>m<160?Math.round(m*3.28084/50)*50+' ft':(m/1609.34).toFixed(m<16093?1:0)+' mi';
 const hm=s=>{const h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?h+' h '+m+' min':m+' min'};
 
@@ -287,22 +288,23 @@ function nearOn(c,route){let bi=-1,bd=1e18;for(const e of G.e){if(rnorm(G.s[e[4]
 function closOn(x,full){let n=0;const L=x.line,k=Math.cos(L[0][1]*Math.PI/180)*111320,M=111320;
  for(const f of LIVE.clos.features){if(full&&f.properties.t!=='Closure')continue;const c=f.geometry.coordinates;for(let i=0;i<L.length;i+=2){if(Math.hypot((L[i][0]-c[0])*k,(L[i][1]-c[1])*M)<150){n++;break}}}return n}
 function wxOn(x){const L=x.line,k=Math.cos(L[0][1]*Math.PI/180)*111320,M=111320;return LIVE.wx.features.filter(f=>{const c=f.geometry.coordinates;for(let i=0;i<L.length;i++)if(Math.hypot((L[i][0]-c[0])*k,(L[i][1]-c[1])*M)<1500)return true;return false})}
-function altChips(){const el=$('ralt');if(RS.length&&RS.every(x=>x.nFull)){el.innerHTML='<div style="color:#b91c1c;font-weight:700;font-size:14px">Every route we found crosses a reported closure. Check the closure before you go.</div>';if(RS.length<2)return}try{map.getSource('alts').setData({type:'FeatureCollection',features:RS.filter(x=>x!==R).map(x=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:x.line}}))})}catch(e){}
+function altChips(){const el=$('ralt');if(RS.length&&RS.every(x=>x.nFull)){el.innerHTML='<div style="color:#b91c1c;font-weight:700;font-size:14px">All routes cross a closure. Expect a long detour; we can\'t time it yet.</div>';if(RS.length<2)return}try{map.getSource('alts').setData({type:'FeatureCollection',features:RS.filter(x=>x!==R).map(x=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:x.line}}))})}catch(e){}
  if(RS.length<2){if(!RS.every(x=>x.nFull))el.innerHTML='';return}const f=RS[0].secs,minC=Math.min(...RS.map(x=>x.nClos));
  el.innerHTML=RS.map((x,i)=>'<button data-i="'+i+'"'+(x===R?' class="on"':'')+'><b></b><span></span></button>').join('');
  [...el.children].forEach((b,i)=>{const x=RS[i],via=x.steps.map(st=>st.name).filter(n=>n&&n!=='ramp').sort((p,q)=>0).find(n=>!RS.every(y=>y.steps.some(st=>st.name===n)))||'';
   const sv=y=>y.wx&&y.wx.length?y.wx[0].properties.sev:0;
-  const lab=i===0?'Fastest':(x.nFull<RS[0].nFull?'Avoids a closure':sv(x)<sv(RS[0])?'Better road conditions':x.nClos<RS[0].nClos&&x.nClos===minC?'Fewer closures':'+'+Math.round((x.secs-f)/60)+' min');
+  const dl=Math.round((x.secs-f)/60),dlt=dl>=60?Math.floor(dl/60)+' hr '+(dl%60)+' min':dl+' min';const cr=(RS[0].wx[0]||{properties:{}}).properties.r;
+  const lab=i===0?'Fastest':dlt+' longer';const why=i>0&&x.nFull<RS[0].nFull?'Avoids the closure':i>0&&sv(x)<sv(RS[0])&&cr?'Avoids '+cr:'';
   if(x.wx&&x.wx.length){const w=x.wx[0].properties;b.insertAdjacentHTML('beforeend','<em style="display:block;color:'+(w.sev>1?'#b45309':'#6b5d16')+';font-style:normal;font-weight:700"></em>');b.lastChild.textContent=(w.sev>1?(w.rs||'Chains or traction tires required'):'Snow or ice')+' · '+w.r}
   if(x.nFull){b.style.borderColor='#dc2626';b.insertAdjacentHTML('beforeend','<em style="display:block;color:#b91c1c;font-style:normal;font-weight:700">'+x.nFull+' closure'+(x.nFull>1?'s':'')+' on route</em>')}
-  b.querySelector('b').textContent=hm(x.secs);b.querySelector('span').textContent=lab+' · '+mi(x.m)+(via?' · via '+via:'');
+  const na=x.nClos;b.querySelector('b').textContent=(i+1)+'  '+lab+(why?' · '+why:'');b.querySelector('span').textContent=(via?'via '+via+' · ':'')+hm(x.secs)+' · '+mi(x.m)+' · '+(na?na+' major alert'+(na>1?'s':''):'no major alerts');
   b.onclick=()=>pickAlt(i)})}
 function pickAlt(i){R=RS[i];drawRoute(R);altChips();$('rsum').innerHTML=hm(R.secs)+' <small>· '+mi(R.m)+'</small>';$('rsteps').innerHTML=R.steps.map(()=>'<li></li>').join('');[...$('rsteps').children].forEach((li,k)=>li.textContent=R.steps[k].txt+' · '+mi(R.steps[k].m));onRoute()}
 map.on('click','alt',e=>{if(nav)return;const c=e.lngLat;let bi=-1,bd=1e18;RS.forEach((x,i)=>{if(x===R)return;for(const p of x.line){const d=(p[0]-c.lng)**2+(p[1]-c.lat)**2;if(d<bd){bd=d;bi=i}}});if(bi>=0)pickAlt(bi)});
 $('rdet').onclick=()=>{const o=$('routeC').classList.toggle('open');$('rdet').textContent=o?'Hide details':'Details: what\'s on the route and turn list'};
 function fitRoute(){if(!R||!R.line)return;const bb=[].concat(...RS.map(x=>x.line),R.line).reduce((b,c)=>[Math.min(b[0],c[0]),Math.min(b[1],c[1]),Math.max(b[2],c[0]),Math.max(b[3],c[1])],[180,90,-180,-90]);
  const wide=innerWidth>=900;map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:wide?{top:60,bottom:60,left:500,right:70}:{top:90,bottom:Math.min(innerHeight*.55,380),left:30,right:30},duration:700});}
-$('zin').onclick=()=>map.zoomIn({duration:250});$('zout').onclick=()=>map.zoomOut({duration:250});$('zfit').onclick=fitRoute;
+$('zin').onclick=()=>{if(nav)nav.userUntil=performance.now()+CAM.PAUSE_MS;map.zoomIn({duration:250})};$('zout').onclick=()=>{if(nav)nav.userUntil=performance.now()+CAM.PAUSE_MS;map.zoomOut({duration:250})};$('zfit').onclick=fitRoute;
 async function doRoute(){$('rsteps').innerHTML='';$('go').disabled=true;if(!from||!dest){$('rsum').innerHTML='<small>Pick a start: search above, or long-press the map.</small>';return}
  const sa=stAt(from.c[0],from.c[1]),sb=stAt(dest.c[0],dest.c[1]);if(!sa||sa!==sb){$('rsum').innerHTML='<small>This test routes inside one state: Washington, Oregon or Florida.</small>';return}
  if(!G||st!==sa){st=sa;$('rsum').innerHTML='<small>Loading roads...</small>';await loadGraph()}
@@ -311,7 +313,7 @@ async function doRoute(){$('rsteps').innerHTML='';$('go').disabled=true;if(!from
  const rs=(from.route||dest.route)?(()=>{const a=from.route?nearOn(A,from.route):-1,b=dest.route?nearOn(B,dest.route):-1;const r=route(a>=0?[[a,0]]:near3(A),b>=0?[[b,0]]:near3(B),B);return r?[r]:[]})():routes(A,B);
  if(!rs.length){$('rsum').innerHTML='<small>No route found.</small>';return}
  RS=rs.map(r=>{const x=build(r),na=[G.n[2*r.a],G.n[2*r.a+1]],nb=[G.n[2*r.b],G.n[2*r.b+1]];const la=hav(A[0],A[1],na[0],na[1]),lb=hav(B[0],B[1],nb[0],nb[1]);
-  x.line=[A,...x.line,B];x.steps.forEach(st=>st.at+=1);if(la>200&&x.steps[0]){const s0=x.steps[0],nm=s0.name==='ramp'?(s0.to||'the highway'):(s0.name||'the highway');s0.txt=s0.name==='ramp'?'Take the ramp to '+nm:(G.e[r.edges[0][0]][3]===0?'Merge onto ':'Turn onto ')+nm;x.steps.unshift({txt:'Take local streets to '+nm,m:la*1.4,at:0,name:''})}
+  x.line=[A,...x.line,B];x.cl=[3,...x.cl,3];x.steps.forEach(st=>st.at+=1);if(la>200&&x.steps[0]){const s0=x.steps[0],nm=s0.name==='ramp'?(s0.to||'the highway'):(s0.name||'the highway');s0.txt=s0.name==='ramp'?'Take the ramp to '+nm:(G.e[r.edges[0][0]][3]===0?'Merge onto ':'Turn onto ')+nm;x.steps.unshift({txt:'Take local streets to '+nm,m:la*1.4,at:0,name:''})}
   x.secs=r.secs+(la+lb)*1.4/11.2;x.m=r.edges.reduce((s,[ei])=>s+G.e[ei][2],0)+(la+lb)*1.4;return x});
  RS.forEach(x=>{x.nClos=closOn(x);x.nFull=closOn(x,1)+wxOn(x).filter(w=>w.properties.sev===3).length;x.wx=wxOn(x).filter(w=>w.properties.sev>0&&w.properties.sev<3).sort((p,q)=>q.properties.sev-p.properties.sev)});
  R=RS[0];
@@ -377,7 +379,7 @@ function onRoute(){const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML=
  hits.sort((a,b)=>a.at-b.at);
  {let last=-1e9;const keep=[];for(const h of hits){if(h.kind==='cam'){if(h.at-last<800)continue;last=h.at}keep.push(h)}hits.length=0;hits.push(...keep)}
  if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
- el.innerHTML='<h3>On this route ('+hits.length+')</h3>'+hits.slice(0,25).map((h,i)=>'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>').join('');
+ el.innerHTML='<h3>Coming up on this route ('+hits.length+')</h3>'+hits.slice(0,25).map((h,i)=>'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>').join('');
  [...el.querySelectorAll('button')].forEach((b,i)=>{const h=hits[i],q=h.f.properties;b.querySelector('span').textContent=(q.t||'')+(q.r?' · '+q.r:'');b.querySelector('small').textContent=mi(h.at)+' in';
   b.onclick=()=>{[...el.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');openCard(h.f,h.kind);const wd=innerWidth>=900;map.flyTo({center:h.f.geometry.coordinates,zoom:Math.max(map.getZoom(),14),duration:600,padding:wd?{left:480,top:0,right:0,bottom:0}:{bottom:Math.round(innerHeight*.62),top:0,left:0,right:0}})}})}
 // Card for one live item, in the same MCPop style as the compare page; also rings the marker.
@@ -413,16 +415,56 @@ map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-
  new maplibregl.Popup({maxWidth:'320px'}).setLngLat(f.geometry.type==='Point'?f.geometry.coordinates:e.lngLat).setHTML(h).addTo(map);e.preventDefault&&e.preventDefault()});
 // ---- navigation ----
 let nav=null,mpLast=0;
-function stopNav(){if(nav){cancelAnimationFrame(nav.raf);nav=null}$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
+function stopNav(){if(nav){cancelAnimationFrame(nav.raf);nav=null}$('camui').style.display='none';map.setPadding({top:0,bottom:0,left:0,right:0});$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
 $('end').onclick=stopNav;
 $('go').onclick=()=>{if(!R)return;try{map.getSource('alts').setData({type:'FeatureCollection',features:[]})}catch(e){}const cum=[0];for(let i=1;i<R.line.length;i++)cum.push(cum[i-1]+hav(R.line[i-1][0],R.line[i-1][1],R.line[i][0],R.line[i][1]));
- nav={said:{},cum,d:0,last:performance.now(),speed:Math.max(60,cum[cum.length-1]/150)};
+ nav={said:{},cum,d:0,last:performance.now(),speed:0,z:16,b:0,userUntil:0,peek:false};$('zm').style.display='';$('camui').style.display='flex';
  $('top').style.display=$('routeC').style.display=$('loc').style.display=$('layp').style.display='none';$('lay').style.top='auto';$('lay').style.bottom='160px';$('banner').style.display='block';$('foot').style.display='flex';$('mm').style.display='none';pts();
  map.easeTo({center:R.line[0],zoom:16,pitch:55,duration:900});setTimeout(()=>{if(nav){nav.last=performance.now();tick()}},950)};
+
+// ---- Smart zoom (nav camera). Tune these. Leah 12/26: "really smart spatial awareness".
+// Values marked [app] come from the native app's nav camera rules; the rest are first guesses for the web demo.
+const CAM={
+ PLAY:20,          // preview playback speed, x real time
+ HORIZON_S:12,     // show about this many seconds of road ahead at current speed
+ MIN_AHEAD_M:180,  // never show less than this much road ahead
+ DECISION_M:2400,  // keep the next turn/exit/closure in frame when it is closer than this
+ SLOW_MPS:11.2,    // [app] below 25 mph = the app's 'slow' zoom
+ MIN_Z:11.5,       // lowest zoom on long fast stretches (app never goes below 14.55 while following; the web demo zooms out further to show the next decision)
+ MAX_Z:16.5,       // [app] FOLLOW_ZOOM.slow
+
+ PITCH:55,
+ CAR_TOP_PAD:.38,  // [app] heading-up top padding 38% of the window
+ CAR_Y:.33,        // top padding share: puts the car in the lower third
+ EASE_S:.9,        // ease time for zoom and bearing changes (0.5 to 1.2 s)
+ TURN_HOLD_DEG:18, // while the bearing is still turning more than this, hold the zoom (never zoom and rotate together)
+ PAUSE_MS:10000,   // a pinch, scroll, drag or +/- pauses the camera this long, then Recenter
+};
+let smartZoom=localStorage.getItem('mc-smartzoom')!=='0';
+function camTarget(pos,i){const c=nav.cum,v=nav.real||20;let ahead=Math.max(CAM.MIN_AHEAD_M,v*CAM.HORIZON_S);
+ let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=i-1)s++;const nx=R.steps[s+1];const dn=nx?c[Math.min(nx.at,c.length-1)]-nav.d:Infinity;
+ if(dn<CAM.DECISION_M)ahead=Math.max(ahead,dn*1.2);
+ const h=map.getCanvas().clientHeight||600,px=h*(1-CAM.CAR_Y)*.62*1.7;// pixels of road ahead of the car, stretched by the tilt
+ let z=Math.log2(156543*Math.cos(pos[1]*Math.PI/180)*px/ahead);if(v<CAM.SLOW_MPS)z=CAM.MAX_Z;
+ return {z:Math.max(CAM.MIN_Z,Math.min(CAM.MAX_Z,z)),ahead,dn}}
+function camStep(pos,i,dt){const now=performance.now();let j=i+3;while(j<R.line.length-1&&nav.cum[j]-nav.d<120)j++;const tb=brg(pos,R.line[Math.min(j,R.line.length-1)]);
+ const t=camTarget(pos,i),k=1-Math.exp(-dt*3/CAM.EASE_S),db=((tb-nav.b+540)%360)-180;nav.b=(nav.b+db*k+360)%360;
+ if(Math.abs(db)<CAM.TURN_HOLD_DEG)nav.z+=((smartZoom?t.z:16)-nav.z)*k;
+ const dbg=$('camdbg');if(dbg)dbg.textContent=Math.round(nav.real*2.237)+' mph · ahead '+Math.round(t.ahead)+' m · next '+(isFinite(t.dn)?Math.round(t.dn)+' m':'-')+' · z '+nav.z.toFixed(1)+(smartZoom?'':' (fixed)');
+ if(nav.peek)return;
+ if(now<nav.userUntil){$('recenter').classList.add('show');return}$('recenter').classList.remove('show');
+ const h=map.getCanvas().clientHeight||600;map.jumpTo({center:pos,bearing:nav.b,zoom:nav.z,pitch:CAM.PITCH,padding:{top:Math.round(h*CAM.CAR_TOP_PAD),bottom:0,left:0,right:0}})}
+const userCam=e=>{if(nav&&e&&e.originalEvent)nav.userUntil=performance.now()+CAM.PAUSE_MS};
+['dragstart','zoomstart','rotatestart','pitchstart','wheel'].forEach(ev=>map.on(ev,userCam));
+$('szoom').checked=smartZoom;$('szoom').onchange=e=>{smartZoom=e.target.checked;localStorage.setItem('mc-smartzoom',smartZoom?'1':'0')};
+$('recenter').onclick=()=>{if(nav)nav.userUntil=0};
+const peekOn=e=>{if(!nav)return;e.preventDefault();nav.peek=true;fitRoute()},peekOff=()=>{if(nav&&nav.peek){nav.peek=false;nav.userUntil=0}};
+$('peek').addEventListener('pointerdown',peekOn);['pointerup','pointerleave','pointercancel'].forEach(ev=>$('peek').addEventListener(ev,peekOff));
 function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/1000;nav.last=now;nav.d+=nav.speed*dt;const c=nav.cum,L=c[c.length-1];
  if(nav.d>=L){$('nD').textContent='You have arrived';$('nT').textContent=dest?dest.name:'';$('nL').style.display='none';$('fEta').textContent='Arrived';$('fLeft').textContent='';setTimeout(stopNav,3000);nav.raf=0;return}
  let i=1;while(c[i]<nav.d)i++;const f=(nav.d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),p0=R.line[i-1],p1=R.line[i],pos=[p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f];
- let j=i+3;while(j<R.line.length-1&&c[j]-nav.d<120)j++;map.jumpTo({center:pos,bearing:brg(pos,R.line[Math.min(j,R.line.length-1)]),zoom:16,pitch:55});
+ const real=(R.cl&&R.cl[i]!=null?(R.cl[i]===0?29:R.cl[i]===1?24.6:R.cl[i]===2?15.6:13.4):20);nav.speed=real*CAM.PLAY;nav.real=real;
+ camStep(pos,i,dt);
  map.getSource('pts').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{k:'me'},geometry:{type:'Point',coordinates:pos}},{type:'Feature',properties:{k:'B'},geometry:{type:'Point',coordinates:R.line[R.line.length-1]}}]});
  let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=i-1)s++;const nx=R.steps[s+1],lane=$('nL');
  if(nx){const dn=c[Math.min(nx.at,c.length-1)]-nav.d;$('nD').textContent=mi(dn);$('nT').textContent=nx.txt;const side=/right/.test(nx.txt)?'right':/left/.test(nx.txt)?'left':null;
