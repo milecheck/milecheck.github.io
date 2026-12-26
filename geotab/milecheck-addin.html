@@ -177,6 +177,9 @@
      production; each renders ONLY when it has real data for this
      vehicle's position, so a calm dry day correctly shows nothing
      rather than an invented all-clear. */
+  // Cameras only from sources whose own terms allow reuse (Caltrans CCTV, ODOT TripCheck, DriveBC,
+  // Manitoba 511, NPS). Every other state is left out of the Geotab add-in. See docs/camera-image-share-terms.
+  var CAM_OK = /^(CA-d|OR-|BC-|MB-|NPS-)/;
   var CAM_RADIUS_MI = 40, MAX_CAMS = 4;     // nearest cameras worth showing
   var COND_RADIUS_MI = 60;                  // road-surface report relevance
   var BRIDGE_RADIUS_MI = 25;                // drawbridges near the vehicle
@@ -497,7 +500,7 @@
     var hasBr=!!bridgeBlock;
     var midHtml=(camBlock||hasBr)?'<div class="mc-mid'+(hasBr?'':' nobr')+'">'+(camBlock||'<div></div>')+bridgeBlock+'</div>':'';
     el("mc-content").innerHTML = '<div class="mc-top">'+heroHtml+'</div>' + midHtml + safetyBlock
-      + '<div class="mc-section-label">'+(data.km?'Provincial road alerts within '+Math.round(ALERT_RADIUS_MI*KM_PER_MI)+' km':'State DOT alerts within '+ALERT_RADIUS_MI+' mi')+'</div>' + alertsBlock;
+      ;  /* DOT alerts are not shown in the Geotab add-in: the offer is mile markers */
     lastUpdated = new Date();
     el("mc-updated").textContent = "Updated "+hhmm(lastUpdated);
     showErr(data.fetchErr ? "Could not reach MileCheck data. Showing what loaded; retrying in 60 seconds." : "");
@@ -516,7 +519,7 @@
     var state=detectState(lat,lon), meta=state?STATE_META[state]:null;
     if(!state){ render({state:"this area",milepost:null,alerts:[],alertsAvail:false}, isLive); return; }
     var out={state:meta.name,km:!!meta.km,route:"",direction:bearingToDir(bearing),speed:(speed!=null?speed:null),milepost:null,lat:lat,lon:lon,bearing:bearing,
-             alertsAvail:!!meta.alerts,alerts:[]};
+             alertsAvail:false,alerts:[]};
     var jobs=[
       getMileposts(state).then(function(mps){
         // Some states (e.g. AZ) return mileposts grouped by route:
@@ -632,7 +635,7 @@
       .then(function(j){
         var cams=(j&&j.cameras)||[];
         var near=cams.filter(function(c){
-          return c && c.isActive!==false && c.imageUrl && c.lat!=null && c.lon!=null;
+          return c && c.isActive!==false && c.imageUrl && c.lat!=null && c.lon!=null && CAM_OK.test(c.id||"");
         }).map(function(c){
           c._d=haversine(lat,lon,c.lat,c.lon); return c;
         }).filter(function(c){ return c._d<=CAM_RADIUS_MI; })
@@ -656,7 +659,7 @@
       return { b:b, d:haversine(lat,lon,b.lat,b.lon) };
     }).filter(function(x){ return x.d<=BRIDGE_RADIUS_MI; })
       .sort(function(x,y){ return x.d-y.d; });
-    if(nearBridges.length){
+    if(false && nearBridges.length){
       jobs.push(fetch(MILECHECK_API+"/bridge-status")
         .then(function(r){ return r.json(); })
         .then(function(j){
