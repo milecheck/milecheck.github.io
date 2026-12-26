@@ -75,6 +75,21 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <div id="dmsg" role="status">Search for a destination. The start is your location.</div>
 <div id="dsum"></div><div id="dnext" aria-live="polite"></div><ol id="dsteps"></ol>
 <p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Test only, not for real driving.</p></div>
+<!-- LOOKS: Map A look switcher. Self-contained: this block (markup, css, script) restyles Map A only, in place. Remove it to remove the feature. -->
+<style>
+#looks{margin:0 0 10px}#looks select{width:auto;min-height:44px;font-size:16px;padding:8px 10px;max-width:100%}
+#lookcond{display:none;gap:6px;flex-wrap:wrap}#lookcond button{min-height:44px;padding:6px 12px}
+#looknote{font-size:14px;color:var(--mute);flex-basis:100%}
+@media(max-width:760px){#looks select{flex:1 1 60%}}
+.lk-night .maplibregl-popup-content{background:#1a0606;color:#ff8c7d;box-shadow:0 0 0 1px #6b1a14}.lk-night .mcp-l,.lk-night .mcp-d,.lk-night .mcp-s,.lk-night .mcp-v small{color:#d9584a}.lk-night .maplibregl-popup-tip{border-top-color:#1a0606!important;border-bottom-color:#1a0606!important}.lk-night .maplibregl-popup-close-button{color:#ff8c7d}
+.lk-paper .maplibregl-popup-content{background:#f7f0dc;color:#111;font-family:Georgia,'Times New Roman',serif;border-radius:2px;border:1px solid #111}.lk-paper .mcp-t{font-size:16px}.lk-paper .mcp-l,.lk-paper .mcp-d,.lk-paper .mcp-s{color:#333}
+.lk-rcpt .maplibregl-popup-content{background:#fff;color:#000;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:0;border:1px dashed #000;box-shadow:none}.lk-rcpt .mcp-l,.lk-rcpt .mcp-d,.lk-rcpt .mcp-s{color:#000}
+.lk-sten .maplibregl-popup-content{background:#ffd400;color:#000;border-radius:2px;border:3px solid #000;box-shadow:none}.lk-sten .mcp-l,.lk-sten .mcp-d,.lk-sten .mcp-s,.lk-sten .mcp-v small{color:#000}.lk-sten .maplibregl-popup-tip{border-top-color:#ffd400!important;border-bottom-color:#ffd400!important}
+</style>
+<div class="tools" id="looks" role="group" aria-label="Look for Map A"><label class="tl" for="look">Look (Map A only):</label>
+<select id="look" aria-label="Look for Map A"><option value="default">Default</option><option value="c2">C2 Night Red</option><option value="c9">C9 Weather Skin</option><option value="c10">C10 Lane Ribbon</option><option value="a3">A3 Road Anatomy</option><option value="a4">A4 Newspaper</option><option value="g7">G7 Thermal Receipt</option><option value="g10">G10 Hazard Stencil</option></select>
+<span id="lookcond" role="group" aria-label="Weather condition"><button type="button" data-c="auto" aria-pressed="true">Live</button><button type="button" data-c="snow" aria-pressed="false">Snow</button><button type="button" data-c="rain" aria-pressed="false">Rain</button><button type="button" data-c="fog" aria-pressed="false">Fog</button><button type="button" data-c="clear" aria-pressed="false">Clear</button></span>
+<span id="looknote"></span></div>
 <div class="maps"><div class="col"><div class="lab">Map A</div><div class="m" id="m0"></div></div>
 <div class="col"><div class="lab">Map B</div><div class="m" id="m1"></div></div></div>
 <form id="f">
@@ -270,7 +285,195 @@ f.onsubmit=async e=>{e.preventDefault();const pk=f.querySelector('input[name=pic
   msg.textContent='Could not send. Your email app will open with your answers.';location.href='mailto:feedback@milecheckapp.com?subject=Map%20test%20vote&body='+encodeURIComponent(t)}};
 pickState((new URLSearchParams(location.search).get('state')||'wa').toLowerCase(),false);
 });
-</script><script>(function(){var lp=document.getElementById('lp');if(!lp)return;
+</script><script>
+(function(){
+// Each look is a function that restyles Map A in place with setPaintProperty / setLayoutProperty and a few added layers (ids start "look-").
+// Originals are remembered the first time they are touched, so "Default" puts everything back. Data layers and sources are never reloaded.
+var OWN=['closed','crash','work','hazard','wx','draw','low','wt','park','stop','weigh','ramp','rest'].map(function(x){return'own-'+x});
+var LIVEC=['live-cam','live-cam-c','live-plow','live-border','live-fire'];
+var ROADS=['localc','local','minor','sr','us','ic','i'],LANES=['lncs','lnr','lne','lnl','lnc'];
+var LABELS=['stn','rdn','tunl','mpl','countyn','ref','wlab','place','blkn','own-draw-l','live-cam-n','live-border-l'];
+var WATER=['ocean','water','water2'],FILLS=['countyf','live-warn-f','live-per-f'];
+var $=function(i){return document.getElementById(i)};
+var cur='default',cond='auto',ZI=['interpolate',['linear'],['zoom']];
+var W=function(){return['interpolate',['exponential',1.5],['zoom']].concat([].slice.call(arguments))};
+var SZ={stn:[12,9.5,14,11,17,14],rdn:[9.5,9,12,10.5],ref:[6,9.5,12,11.5,16,12],wlab:[8,7.5,14,9],mpl:[11,9,14,11],blkn:[17,10],countyn:[7,9,11,10],tunl:[11,11,15,15]};
+function sizes(X,f){Object.keys(SZ).forEach(function(id){var s=SZ[id].map(function(v,i){return i%2?v*f:v});X.l(id,'text-size',s.length===2?s[1]:ZI.concat(s))});
+ X.l('place','text-size',['interpolate',['linear'],['get','p'],0,10*f,20000,11*f,100000,13*f,500000,15*f])}
+function text(X,col,halo,hw){LABELS.forEach(function(id){X.p(id,'text-color',col);X.p(id,'text-halo-color',halo);X.p(id,'text-halo-width',hw);X.p(id,'text-opacity',1)})}
+function stateCode(){return(new URLSearchParams(location.search).get('state')||'wa').toLowerCase()}
+var DOT={wa:'WSDOT',or:'ODOT',fl:'FDOT'};
+function mapA(){return(window.__cmpMaps||[]).filter(function(m){return m.getLayer&&m.getLayer('ic')})[0]}
+function first(m,ids){for(var i=0;i<ids.length;i++)if(m.getLayer(ids[i]))return ids[i]}
+// ---------- engine
+function mkX(m){var o=m._lk||(m._lk={orig:{},added:[],sig:'',look:null});
+ var X={m:m,
+  p:function(id,k,v){if(!m.getLayer(id))return;var key=id+'|p|'+k;if(!(key in o.orig))o.orig[key]=m.getPaintProperty(id,k);m.setPaintProperty(id,k,v)},
+  l:function(id,k,v){if(!m.getLayer(id))return;var key=id+'|l|'+k;if(!(key in o.orig))o.orig[key]=m.getLayoutProperty(id,k);m.setLayoutProperty(id,k,v)},
+  hide:function(ids){[].concat(ids).forEach(function(id){X.l(id,'visibility','none')})},
+  add:function(spec,before){if(m.getLayer(spec.id))return;if(spec.source&&!m.getSource(spec.source))return;var b=before&&[].concat(before).filter(function(x){return m.getLayer(x)})[0];m.addLayer(spec,b);o.added.push(spec.id)},
+  src:function(id){if(!m.getSource(id))m.addSource(id,{type:'geojson',data:{type:'FeatureCollection',features:[]}})},
+  img:function(id,w,h,draw,opt){if(m.hasImage(id))return;var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');draw(x);m.addImage(id,x.getImageData(0,0,w,h),opt||{pixelRatio:2})}};
+ return X}
+function reset(m){var o=m._lk;if(!o)return;o.added.forEach(function(id){if(m.getLayer(id))m.removeLayer(id)});
+ Object.keys(o.orig).forEach(function(k){var a=k.split('|');if(!m.getLayer(a[0]))return;a[1]==='p'?m.setPaintProperty(a[0],a[2],o.orig[k]):m.setLayoutProperty(a[0],a[2],o.orig[k])});o.orig={};o.added=[];o.sig='';o.look=null;
+ ['lk-night','lk-paper','lk-rcpt','lk-sten'].forEach(function(c){m.getContainer().classList.remove(c)})}
+// ---------- closures: lane level closure data does not exist, so a closure point is snapped to the nearest road line and the
+// right-hand lane of that road is marked. This is a demo stand-in, not real lane data.
+function geoClosures(m){var z=m.getZoom(),c=m.getCenter(),kx=Math.cos(c.lat*Math.PI/180),M=111320,mpp=78271.5*kx/Math.pow(2,z),seen={},pts=[],bb=m.getBounds();
+ var add=function(f){var g=f.geometry;if(!g||g.type!=='Point')return;var k=g.coordinates[0].toFixed(4)+','+g.coordinates[1].toFixed(4);if(seen[k]||!bb.contains(g.coordinates))return;seen[k]=1;pts.push(g.coordinates)};
+ ['own-closed','own-crash','own-work','own-hazard'].forEach(function(id){if(!m.getSource(id))return;m.querySourceFeatures(id).forEach(function(f){var d=(f.properties||{}).d||'';if(id==='own-closed'||/lane/i.test(d)&&/clos|block/i.test(d))add(f)})});
+ if(m.getSource('a'))m.querySourceFeatures('a',{filter:['==',['get','e'],'CL']}).forEach(add);
+ var lanes=(z>=14&&m.getSource('ln'))?m.querySourceFeatures('ln',{sourceLayer:'lanes',filter:['==',['get','k'],'road']}):[];
+ var RL=['i','us','sr','minor','local'].filter(function(x){return m.getLayer(x)});
+ var seg=[],tear=[];
+ pts.slice(0,40).forEach(function(p){var best=null;
+  var test=function(f,n){var cs=f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates];if(f.geometry.type!=='LineString'&&f.geometry.type!=='MultiLineString')return;
+   cs.forEach(function(co){var cum=[0];for(var i=1;i<co.length;i++)cum[i]=cum[i-1]+Math.hypot((co[i][0]-co[i-1][0])*kx*M,(co[i][1]-co[i-1][1])*M);
+    for(var i=0;i<co.length-1;i++){var ax=(co[i][0]-p[0])*kx*M,ay=(co[i][1]-p[1])*M,bx=(co[i+1][0]-p[0])*kx*M,by=(co[i+1][1]-p[1])*M,dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l2)),d=Math.hypot(ax+dx*t,ay+dy*t);
+     if(!best||d<best.d-(n?8*mpp:0))best={d:d,co:co,cum:cum,s:cum[i]+Math.sqrt(l2)*t,dx:dx,dy:dy,n:n}}})};
+  lanes.forEach(function(f){test(f,f.properties.n)});
+  var px=m.project(p),rf=RL.length?m.queryRenderedFeatures([[px.x-28,px.y-28],[px.x+28,px.y+28]],{layers:RL}):[];rf.forEach(function(f){test(f,0)});
+  if(!best||best.d>40*mpp)return;
+  var L=Math.max(110,26*mpp),s0=best.s-L,s1=best.s+L,out=[],co=best.co,cum=best.cum;
+  var at=function(s,i){var t=(s-cum[i])/((cum[i+1]-cum[i])||1);return[co[i][0]+(co[i+1][0]-co[i][0])*t,co[i][1]+(co[i+1][1]-co[i][1])*t]};
+  for(var i=0;i<co.length-1;i++){if(cum[i+1]<s0||cum[i]>s1)continue;if(!out.length)out.push(at(Math.max(s0,cum[i]),i));out.push(cum[i+1]<=s1?co[i+1]:at(s1,i))}
+  if(out.length>1)seg.push({type:'Feature',properties:best.n?{o:(best.n-1)/2,n:best.n}:{},geometry:{type:'LineString',coordinates:out}});
+  var len=Math.hypot(best.dx,best.dy)||1,H=Math.max(40,16*mpp),ux=-best.dy/len*H,uy=best.dx/len*H;
+  tear.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[[p[0]-ux/(kx*M),p[1]-uy/M],[p[0]+ux/(kx*M),p[1]+uy/M]]}})});
+ return{seg:seg,tear:tear}}
+function refreshClosures(m){var o=m._lk;if(!o||!o.look||!o.look.closures||!m.getSource('look-cl'))return;var g;try{g=geoClosures(m)}catch(e){return}
+ var sig=JSON.stringify(g);if(sig===o.csig)return;o.csig=sig;m.getSource('look-cl').setData({type:'FeatureCollection',features:g.seg});m.getSource('look-tear').setData({type:'FeatureCollection',features:g.tear})}
+// closure layers shared by the looks. s = {seg:{color,width,dash,pattern,cap}, lane:{color,opacity,dash}, tear:{color,label,labelColor,halo}}
+function closureLayers(X,s,before){X.src('look-cl');X.src('look-tear');var lw=X._lw||1.1;
+ var segPaint={'line-color':s.seg.color,'line-width':s.seg.width,'line-opacity':.95};if(s.seg.dash)segPaint['line-dasharray']=s.seg.dash;if(s.seg.pattern)segPaint['line-pattern']=s.seg.pattern;
+ X.add({id:'look-cl-seg',type:'line',source:'look-cl',filter:['!',['has','o']],layout:{'line-cap':'butt','line-join':'round'},paint:segPaint},before);
+ if(s.lane){var wd=['interpolate',['exponential',2],['zoom'],14,lw*.92,20,lw*64*.92];var lp={'line-color':s.lane.color,'line-width':wd,'line-opacity':s.lane.opacity||1,'line-offset':['interpolate',['exponential',2],['zoom'],14,['*',['get','o'],lw],20,['*',['get','o'],lw*64]]};if(s.lane.dash)lp['line-dasharray']=s.lane.dash;
+  X.add({id:'look-cl-lane',type:'line',source:'look-cl',filter:['has','o'],layout:{'line-cap':'butt'},paint:lp},before)}
+ else X.add({id:'look-cl-lane',type:'line',source:'look-cl',filter:['has','o'],paint:segPaint},before);
+ if(s.tear){X.add({id:'look-tear',type:'line',source:'look-tear',minzoom:9,paint:{'line-color':s.tear.color,'line-width':2,'line-dasharray':[2,1.5]}},before);
+  X.add({id:'look-tear-l',type:'symbol',source:'look-tear',minzoom:11,layout:{'symbol-placement':'line-center','text-field':s.tear.label||'CLOSED','text-font':['bold'],'text-size':10,'text-letter-spacing':.15,'text-allow-overlap':true,'text-offset':[0,-.9]},paint:{'text-color':s.tear.labelColor||s.tear.color,'text-halo-color':s.tear.halo,'text-halo-width':2}},before)}}
+// lane ribbon: one offset line per lane. o = {id, casing, extra, lane, gap, from}
+function ribbon(X,o,before){var lw=X._lw,wd=function(k,a){return['interpolate',['exponential',2],['zoom'],14,k(lw)+a,17,k(lw*8)+a]},
+ n=['get','n'];
+ X.add({id:o.id+'-c',type:'line',source:'ln','source-layer':'lanes',minzoom:o.from||14,filter:['==',['get','k'],'road'],layout:{'line-cap':'butt','line-join':'round'},paint:{'line-color':o.casing,'line-width':['interpolate',['exponential',2],['zoom'],14,['+',['*',n,lw],o.extra],20,['+',['*',n,lw*64],o.extra*2.2]],'line-opacity':['interpolate',['linear'],['zoom'],o.from||14,0,(o.from||14)+.6,1]}},before);
+ for(var i=0;i<6;i++){var off=function(i,s){return['*',['-',i,['/',['-',n,1],2]],s]};
+  X.add({id:o.id+'-'+i,type:'line',source:'ln','source-layer':'lanes',minzoom:o.from||14,filter:['all',['==',['get','k'],'road'],['>',n,i]],layout:{'line-cap':'butt','line-join':'round'},paint:{'line-color':o.lane,'line-width':['interpolate',['exponential',2],['zoom'],14,lw*o.gap,20,lw*64*o.gap],'line-offset':['interpolate',['exponential',2],['zoom'],14,off(i,lw),20,off(i,lw*64)],'line-opacity':['interpolate',['linear'],['zoom'],o.from||14,0,(o.from||14)+.6,1]}},before)}}
+function fade(X,ids,a,b){ids.forEach(function(id){X.p(id,'line-opacity',['interpolate',['linear'],['zoom'],a,1,b,0])})}
+function rd(X,c,w){Object.keys(c).forEach(function(id){X.p(id,'line-color',c[id])});Object.keys(w||{}).forEach(function(id){X.p(id,'line-width',w[id])})}
+function dots(X,col,stroke,sw){OWN.concat(['alerts']).forEach(function(id){X.p(id,'circle-color',col[id]||col._||col);X.p(id,'circle-stroke-color',stroke);X.p(id,'circle-stroke-width',sw)})}
+// ---------- the looks
+var LOOKS={
+default:{note:'The current Map A, unchanged.'},
+c2:{note:'Night Red. Black ground, red roads, white and bright red for alerts. Type is larger.',cls:'lk-night',apply:function(X){
+ X.p('bg','background-color','#000');['relief','hs'].forEach(function(i){X.p(i,'raster-opacity',0)});X.p('live-radar','raster-opacity',0);
+ WATER.forEach(function(i){X.p(i,'fill-color','#0d0000')});FILLS.forEach(function(i){X.p(i,'fill-opacity',0)});
+ X.p('state','line-color','#4a0f0c');X.p('county','line-color','#4a0f0c');X.p('city','line-color','#6b1a14');
+ rd(X,{localc:'#000',local:'#3d0e0b',minor:'#561410',sr:'#7e1c16',us:'#a8261d',ic:'#000',i:'#d63a2c'},{ic:W(6,1.8,12,6.4),i:W(6,1.1,12,5),us:W(6,1,12,3.8),sr:W(6,.8,12,2.8),minor:W(6,.4,12,1.6,14,4.2,17,20)});
+ X.p('lncs','line-color','#000');X.p('lnr','line-color','#5a1511');X.p('lne','line-color','#a02a20');X.p('lnl','line-color','#7b1d17');X.p('lnc','line-color','#ff5a48');
+ X.p('blk','line-color','#2a0907');text(X,'#ff6b5a','#000',2.4);sizes(X,1.25);
+ X.p('tunc','line-color','#000');X.p('tun','line-color','#ff6b5a');X.p('tunl','text-color','#ff8c7d');
+ X.p('mp','circle-color','#a02a20');X.p('mp','circle-stroke-color','#000');X.p('mpl','text-color','#d9584a');X.l('mpl','text-size',11);
+ dots(X,{closed:'#ff2a1a',crash:'#ffffff',work:'#ff7a5c',hazard:'#ffb3a8',alerts:'#ff2a1a',_:'#7e1c16'},'#000',1.5);
+ X.p('alerts','circle-radius',8);X.p('alerts','circle-stroke-color','#ffffff');X.p('alerts','circle-stroke-width',2.5);
+ ['fuel'].concat(LIVEC).forEach(function(id){X.p(id,'circle-color','#7e1c16');X.p(id,'circle-stroke-color','#000')});X.p('live-cam-c','circle-color','#a02a20');
+ ['live-warn-l','live-per-l'].forEach(function(i){X.p(i,'line-color','#ff2a1a')});X.p('live-warn-f','fill-color','#ff2a1a');X.p('live-per-f','fill-color','#ff2a1a');
+ closureLayers(X,{seg:{color:'#ffffff',width:6,dash:[1.2,.8]},lane:{color:'#ffffff',dash:[1,1]},tear:{color:'#ff2a1a',halo:'#000'}},'mp')}},
+c9:{note:'Weather Skin. The whole base takes on the weather. Live uses active warnings in view, or pick one.',cond:1,apply:function(X){var m=X.m,c=cond;if(c==='auto')c=autoCond(m);var P={
+ snow:{bg:'#eef3f9',w:'#cfdcea',l:'#e3e9f0',mi:'#d3dce6',sr:'#bcc8d6',us:'#a9b8ca',i:'#7f97b6',ic:'#ffffff',t:'#33445c',h:'#f4f8fc',tint:'rgba(226,236,248,.5)'},
+ rain:{bg:'#9ba5a8',w:'#566d7d',l:'#8a9497',mi:'#7b8588',sr:'#667074',us:'#586367',i:'#2f5878',ic:'#c3cbcd',t:'#14202a',h:'#b4bdbf',tint:'rgba(40,58,74,.28)'},
+ fog:{bg:'#dedfdb',w:'#cfd5d6',l:'#d3d4cf',mi:'#cbccc7',sr:'#bfc0bb',us:'#b6b8b4',i:'#a9b0b7',ic:'#e6e7e3',t:'#8b8e8b',h:'#e8e9e5',tint:'rgba(232,233,229,.62)'},
+ clear:{bg:'#f6f0da',w:'#a9d3ea',l:'#e4dcc8',mi:'#e0d2ae',sr:'#e6b24a',us:'#e8902f',i:'#2f6fd0',ic:'#fffaf0',t:'#3a3a32',h:'#fbf7ea',tint:'rgba(255,230,160,.12)'}}[c];
+ X.p('bg','background-color',P.bg);X.p('relief','raster-opacity',c==='snow'?.08:c==='fog'?.06:.2);X.p('hs','raster-opacity',c==='fog'?.05:.3);WATER.forEach(function(i){X.p(i,'fill-color',P.w)});
+ rd(X,{local:P.l,minor:P.mi,sr:P.sr,us:P.us,i:P.i,ic:P.ic});text(X,P.t,P.h,2);
+ X.add({id:'look-c9-tint',type:'background',paint:{'background-color':P.tint}},first(m,['blk','stn','tunc','mp']));
+ if(c==='snow')X.p('lnr','line-color','#aebccd');if(c==='rain')X.p('lnr','line-color','#4f5a5e');if(c==='fog')X.p('lnr','line-color','#bfc2bf');
+ $('looknote').textContent='Weather Skin: showing '+c+(cond==='auto'?' (from live warnings in view, clear if none)':'')+'.'}},
+c10:{note:'Lane Ribbon. Zoom in past 14 on a highway. Lanes drawn with real width. No direction arrows because lane direction data is missing.',closures:1,apply:function(X){var m=X.m;
+ X.p('bg','background-color','#ebe9e2');X.p('relief','raster-opacity',.08);X.p('hs','raster-opacity',.12);WATER.forEach(function(i){X.p(i,'fill-color','#c3d6e2')});
+ rd(X,{local:'#d6d4cc',minor:'#cbc8be',sr:'#b9b6ac',us:'#a8a59a',i:'#8d9199',ic:'#f7f6f1'});fade(X,['sr','us','ic','i'],14,14.8);X.hide(LANES);
+ if(m.getSource('ln'))ribbon(X,{id:'look-rb',casing:'#fbfbf8',extra:2.5,lane:'#3d4248',gap:.9,from:14},first(m,['blk','stn','tunc','mp']));
+ closureLayers(X,{seg:{color:'#d33a2c',width:W(9,2,12,5,14,9),dash:[1,1.2]},lane:{color:'#c4c7cb',opacity:1},tear:{color:'#d33a2c',halo:'#ebe9e2'}},'mp');
+ $('looknote').textContent='Lane Ribbon: zoom to 14 or closer on a road. A closure grays the right-hand lane of the nearest road. That is a stand-in, since lane-level closure data does not exist yet.'}},
+a3:{note:'Road Anatomy. Oversized highways on sandstone, with shoulders and median lines. Closures gray a lane at z14+.',closures:1,apply:function(X){var m=X.m;
+ X.p('bg','background-color','#eadfc8');X.p('relief','raster-opacity',.1);X.p('hs','raster-opacity',.1);WATER.forEach(function(i){X.p(i,'fill-color','#bcd2d3')});
+ rd(X,{localc:'#d5c6a5',local:'#f6efe0',minor:'#fbf6ea',sr:'#c9b88f',us:'#c9b88f',ic:'#d6c59b',i:'#55534f'},
+  {localc:W(6,.4,12,2.4,14,6,17,16),local:W(11,.5,14,3,17,11),minor:W(6,.6,12,3,14,8,17,20),sr:W(6,2.2,10,8,13,15),us:W(6,3,10,10,13,19),ic:W(6,4,10,14,13,26),i:W(6,2.6,10,10.6,13,21)});
+ fade(X,['sr','us','ic','i'],14.4,15);X.hide(LANES);
+ var f=['==',['get','c'],'interstate'],u=['==',['get','c'],'us'],b=first(m,['blk','stn','tunc','mp']);
+ var line=function(id,flt,col,w,o,dash){var p={'line-color':col,'line-width':w,'line-offset':o,'line-opacity':['interpolate',['linear'],['zoom'],14.4,1,15,0]};if(dash)p['line-dasharray']=dash;X.add({id:id,type:'line',source:'b','source-layer':'roads',minzoom:8,filter:flt,layout:{'line-cap':'butt'},paint:p},b)};
+ line('look-a3-med',f,'#e0a82e',W(8,.6,13,1.8),0);line('look-a3-l1',f,'#ffffff',W(8,.5,13,1.3),W(8,1.7,10,2.6,13,5),[3,3]);line('look-a3-l2',f,'#ffffff',W(8,.5,13,1.3),W(8,-1.7,10,-2.6,13,-5),[3,3]);
+ line('look-a3-us',u,'#f4efe2',W(8,.5,13,1.4),0,[3,3]);
+ if(m.getSource('ln'))ribbon(X,{id:'look-rb',casing:'#d6c59b',extra:7,lane:'#55534f',gap:.88,from:14.4},b);
+ closureLayers(X,{seg:{color:'#c0392b',width:W(9,2.5,12,6,14,12),dash:[1,1.2]},lane:{color:'#cfc8bb',opacity:1},tear:{color:'#c0392b',halo:'#eadfc8'}},'mp');
+ text(X,'#4a3f2a','#f2e9d3',2);dots(X,{closed:'#c0392b',crash:'#c0392b',work:'#d98324',hazard:'#d98324',alerts:'#c0392b',_:'#6b5a3a'},'#fff6e0',1.5);
+ $('looknote').textContent='Road Anatomy: shoulder, lanes and a yellow median on interstates, dashed center on US routes. Closed lane is a stand-in.'}},
+a4:{note:'Newspaper. Ivory paper, black ink. Incidents print as headlines. Headline type is the hosted bold face (serif is not hosted).',cls:'lk-paper',apply:function(X){var m=X.m;
+ X.p('bg','background-color','#f4ecd6');['relief','hs'].forEach(function(i){X.p(i,'raster-opacity',0)});X.p('live-radar','raster-opacity',0);
+ WATER.forEach(function(i){X.p(i,'fill-color','#e5dec9')});FILLS.forEach(function(i){X.p(i,'fill-opacity',0)});X.p('state','line-color','#555');X.p('county','line-color','#666');
+ rd(X,{localc:'#f4ecd6',local:'#8a8374',minor:'#444',sr:'#222',us:'#161616',ic:'#f4ecd6',i:'#000'},{ic:W(6,1.8,12,5.8),i:W(6,1.1,12,4),us:W(6,.9,12,2.8),sr:W(6,.6,12,2),minor:W(6,.3,12,.9,14,2.4,17,14),local:W(11,.3,14,1.4,17,7),localc:W(14,0,17,0)});
+ X.p('lncs','line-color','#f4ecd6');X.p('lnr','line-color','#2a2a2a');X.p('lne','line-color','#f4ecd6');X.p('lnl','line-color','#f4ecd6');X.p('lnc','line-color','#f4ecd6');
+ text(X,'#111','#f4ecd6',2);X.p('tun','line-color','#000');X.p('mp','circle-color','#000');X.p('mp','circle-stroke-color','#f4ecd6');X.p('mpl','text-color','#333');
+ dots(X,{closed:'#b3141a',crash:'#b3141a',work:'#111',hazard:'#111',alerts:'#b3141a',_:'#555'},'#f4ecd6',1.4);['fuel'].concat(LIVEC).forEach(function(id){X.p(id,'circle-color','#555');X.p(id,'circle-stroke-color','#f4ecd6')});
+ var code=DOT[stateCode()]||'DOT',sub=['concat',['case',['>',['index-of','.',['coalesce',['get','d'],'']],0],['slice',['get','d'],0,['index-of','.',['get','d']]],''],' · ',code,' · live'];
+ ['closed','crash','work','hazard'].forEach(function(k){X.add({id:'look-news-'+k,type:'symbol',source:'own-'+k,minzoom:9.5,layout:{'text-field':['format',['upcase',['get','t']],{'font-scale':1},'\n',{},sub,{'font-scale':.72,'text-color':'#555'}],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],9.5,10,14,14],'text-anchor':'left','text-offset':[.9,0],'text-max-width':11,'text-justify':'left','text-optional':true,'text-padding':4},paint:{'text-color':k==='closed'||k==='crash'?'#b3141a':'#111','text-halo-color':'#f4ecd6','text-halo-width':2}})});
+ closureLayers(X,{seg:{color:'#b3141a',width:W(9,2,12,4,14,7),dash:[2,1]},tear:{color:'#b3141a',halo:'#f4ecd6'}},'mp');
+ $('looknote').textContent='Newspaper: incident headlines appear from about z10. The data has no timestamp, so the small line shows the mile, the DOT credit and "live".'}},
+g7:{note:'Thermal Receipt. White, 1px black rules, no fills. Incidents print as indented line items. Mono type is not hosted, so tracked bold stands in.',cls:'lk-rcpt',apply:function(X){var m=X.m;
+ X.p('bg','background-color','#ffffff');['relief','hs'].forEach(function(i){X.p(i,'raster-opacity',0)});X.p('live-radar','raster-opacity',0);
+ WATER.concat(FILLS).forEach(function(i){X.p(i,'fill-opacity',0)});X.p('state','line-color','#000');X.p('county','line-color','#000');
+ var b=first(m,['blk','stn','tunc','mp']);if(m.getSource('w'))X.add({id:'look-g7-water',type:'line',source:'w','source-layer':'water',minzoom:9,paint:{'line-color':'#000','line-width':.6,'line-dasharray':[1,2]}},'blk');
+ rd(X,{localc:'#ffffff',local:'#000',minor:'#000',sr:'#000',us:'#000',ic:'#ffffff',i:'#000'},{ic:W(6,2,12,4.4,14,4.4),i:W(6,1,12,1,14,1),us:W(6,.8,12,1),sr:W(6,.8,12,1),minor:W(6,.5,12,.7,14,1),local:W(11,.4,14,.8,17,1),localc:W(14,0,17,0)});
+ X.p('local','line-opacity',.7);X.p('minor','line-opacity',.8);
+ X.p('lncs','line-color','#fff');X.p('lnr','line-color','#fff');X.p('lne','line-color','#000');X.p('lnl','line-color','#000');X.p('lnc','line-color','#000');X.p('lne','line-width',1);
+ text(X,'#000','#fff',2);X.p('tun','line-color','#000');X.p('tunc','line-color','#fff');
+ X.l('place','text-field',['upcase',['get','n']]);X.l('mpl','text-field',['concat','MP ',['to-string',['get','mp']]]);X.l('mpl','text-letter-spacing',.1);X.l('mpl','text-offset',[.8,0]);X.l('mpl','text-anchor','left');X.p('mpl','text-color','#000');X.l('mpl','text-size',10);
+ X.l('ref','text-letter-spacing',.12);X.l('stn','text-letter-spacing',.08);
+ X.p('mp','circle-color','#000');X.p('mp','circle-radius',['interpolate',['linear'],['zoom'],8,1,12,2.2,15,3]);X.p('mp','circle-stroke-width',0);
+ dots(X,'#000','#fff',1.5);X.p('alerts','circle-radius',4);['fuel'].concat(LIVEC).forEach(function(id){X.p(id,'circle-color','#000');X.p(id,'circle-stroke-color','#fff');X.p(id,'circle-opacity',.55)});
+ ['live-warn-l','live-per-l'].forEach(function(i){X.p(i,'line-color','#000');X.p(i,'line-width',1)});
+ var code=DOT[stateCode()]||'DOT',mile=['case',['>',['index-of','.',['coalesce',['get','d'],'']],0],['slice',['get','d'],0,['index-of','.',['get','d']]],''];
+ ['closed','crash','work','hazard'].forEach(function(k){X.add({id:'look-rcpt-'+k,type:'symbol',source:'own-'+k,minzoom:9.5,layout:{'text-field':['concat','> ',['upcase',['get','t']],'\n   ',mile,' ..... ',code],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],9.5,9,14,11],'text-letter-spacing':.06,'text-anchor':'left','text-offset':[1.6,0],'text-justify':'left','text-max-width':16,'text-optional':true,'text-padding':4},paint:{'text-color':'#000','text-halo-color':'#fff','text-halo-width':2}})});
+ closureLayers(X,{seg:{color:'#000',width:W(9,1.5,12,3,14,5),dash:[.6,.9]},tear:{color:'#000',halo:'#fff',label:'- - CLOSED - -'}},'mp');
+ $('looknote').textContent='Thermal Receipt: line items start at about z10. Dashed tear lines cross the road at closures.'}},
+g10:{note:'Hazard Stencil. Safety yellow on graphite. Closures get diagonal caution stripes. Mile markers are pills.',cls:'lk-sten',apply:function(X){var m=X.m;
+ X.p('bg','background-color','#2a2c2e');['relief','hs'].forEach(function(i){X.p(i,'raster-opacity',0)});X.p('live-radar','raster-opacity',0);
+ WATER.forEach(function(i){X.p(i,'fill-color','#1b1d1f')});FILLS.forEach(function(i){X.p(i,'fill-opacity',0)});X.p('state','line-color','#4a4d50');X.p('county','line-color','#4a4d50');
+ rd(X,{localc:'#2a2c2e',local:'#4b4e51',minor:'#5d6063',sr:'#a68c00',us:'#d4b000',ic:'#000',i:'#ffd400'},{ic:W(6,2.2,12,7.6),i:W(6,1.4,12,5.6),us:W(6,1.1,12,3.8),sr:W(6,.9,12,2.8),minor:W(6,.4,12,1.4,14,3.6,17,16)});
+ X.p('lncs','line-color','#000');X.p('lnr','line-color','#3a3d40');X.p('lne','line-color','#ffd400');X.p('lnl','line-color','#8d9094');X.p('lnc','line-color','#ffd400');
+ text(X,'#b4b7ba','#2a2c2e',2.2);X.p('ref','text-color','#ffd400');X.p('ref','text-halo-color','#000');X.p('place','text-color','#e6e8ea');X.p('countyn','text-opacity',.3);X.p('tun','line-color','#ffd400');X.p('tunc','line-color','#000');
+ X.p('mp','circle-opacity',0);X.p('mp','circle-stroke-width',0);X.hide('mpl');
+ X.img('look-pill',44,24,function(c){c.fillStyle='#ffd400';c.strokeStyle='#000';c.lineWidth=3;c.beginPath();c.moveTo(12,1.5);c.lineTo(32,1.5);c.arc(32,12,10.5,-Math.PI/2,Math.PI/2);c.lineTo(12,22.5);c.arc(12,12,10.5,Math.PI/2,Math.PI*1.5);c.closePath();c.fill();c.stroke()},{pixelRatio:2,stretchX:[[14,30]],stretchY:[[10,14]],content:[10,4,34,20]});
+ X.img('look-caution',32,32,function(c){c.fillStyle='#ffd400';c.fillRect(0,0,32,32);c.strokeStyle='#000';c.lineWidth=8;for(var k=-2;k<4;k++){c.beginPath();c.moveTo(k*16-4,36);c.lineTo(k*16+36,-4);c.stroke()}},{pixelRatio:2});
+ if(m.getSource('m'))X.add({id:'look-g10-mp',type:'symbol',source:'m','source-layer':'mp',minzoom:11,layout:{'text-field':['to-string',['get','mp']],'text-font':['bold'],'text-size':10,'icon-image':'look-pill','icon-text-fit':'both','icon-text-fit-padding':[1,4,1,4],'text-padding':3,'text-optional':false},paint:{'text-color':'#000'}},'countyn');
+ dots(X,{closed:'#ff3b30',crash:'#ff3b30',work:'#ffd400',hazard:'#ffd400',alerts:'#ffd400',_:'#6b6e71'},'#000',2);X.p('alerts','circle-radius',6.5);
+ ['fuel'].concat(LIVEC).concat(['own-park','own-stop','own-weigh','own-rest','own-ramp','own-low','own-wt','own-draw','own-wx']).forEach(function(id){X.p(id,'circle-opacity',.35);X.p(id,'circle-stroke-opacity',.35)});X.p('fuell','icon-opacity',.35);X.p('live-cam-n','text-opacity',.4);
+ ['live-warn-l','live-per-l'].forEach(function(i){X.p(i,'line-color','#ffd400');X.p(i,'line-opacity',.4)});
+ closureLayers(X,{seg:{color:'#ffd400',width:W(9,5,12,10,14,18),pattern:'look-caution'},tear:{color:'#ffd400',halo:'#000',label:'ROAD CLOSED'}},'mp');
+ $('looknote').textContent='Hazard Stencil: closures get caution stripes; cameras, parks and chargers fade back.'}}
+};
+function autoCond(m){var t='';try{if(m.getSource('live-warn'))m.querySourceFeatures('live-warn').forEach(function(f){t+=' '+((f.properties||{}).t||'')})}catch(e){}t=t.toLowerCase();
+ if(/snow|winter|blizzard|ice|freez|frost/.test(t))return'snow';if(/fog|visib/.test(t))return'fog';if(/rain|flood|storm|wind|thunder|shower|gale/.test(t))return'rain';return'clear'}
+// ---------- wiring
+function apply(m){if(!m||!m.getLayer('ic'))return;var L=LOOKS[cur];if(!L)return;var o=m._lk;
+ if(cur==='default'){if(o&&o.look)reset(m);return}
+ var sig=cur+'|'+cond+'|'+m.getStyle().layers.length;if(o&&o.sig===sig)return;
+ reset(m);var X=mkX(m);o=m._lk;o.look=L;o.sig=sig;X._lw=3.7/(78271.5*Math.cos(m.getCenter().lat*Math.PI/180)/Math.pow(2,14));
+ if(L.cls)m.getContainer().classList.add(L.cls);
+ try{L.apply(X)}catch(e){console.warn('look '+cur,e)}
+ o.sig=cur+'|'+cond+'|'+m.getStyle().layers.length;refreshClosures(m)}
+function setLook(k,c){cur=k;if(c)cond=c;var sel=$('look');if(sel.value!==k)sel.value=k;$('lookcond').style.display=LOOKS[k].cond?'flex':'none';
+ [].forEach.call($('lookcond').children,function(b){b.setAttribute('aria-pressed',b.dataset.c===cond)});
+ $('looknote').textContent=LOOKS[k].note;var m=mapA();if(m){var o=m._lk;if(o)o.sig='';apply(m)}}
+$('look').onchange=function(){setLook(this.value)};
+$('lookcond').onclick=function(e){var c=e.target.dataset&&e.target.dataset.c;if(c)setLook(cur,c)};
+setInterval(function(){var m=mapA();if(!m)return;if(!m._lkHook){m._lkHook=1;m.on('idle',function(){apply(m);refreshClosures(m)});m.on('moveend',function(){refreshClosures(m)})}
+ if(cur!=='default'&&(!m._lk||!m._lk.look))apply(m)},500);
+window.MCLooks={set:setLook,list:Object.keys(LOOKS)};
+var q=new URLSearchParams(location.search).get('look');if(q&&LOOKS[q])setLook(q,new URLSearchParams(location.search).get('cond')||cond);else $('looknote').textContent=LOOKS.default.note;
+})();
+</script>
+<script>(function(){var lp=document.getElementById('lp');if(!lp)return;
 var COL={g:{mp:1,county:1,city:1,ev:4},own:{closed:2,crash:2,work:2,hazard:2,wx:3,draw:1,low:1,wt:1,park:4,stop:4,weigh:1,ramp:1,rest:4},live:{cam:2,plow:3,border:2,fire:3,warn:3,radar:3}};
 function place(){lp.querySelectorAll('label').forEach(function(l){var i=l.querySelector('input');if(!i)return;var d=i.dataset,c=d.g?COL.g[d.g]:d.own?COL.own[d.own]:d.live?COL.live[d.live]:1;l.style.gridColumn=(c||1);})}
 new MutationObserver(place).observe(lp,{childList:true,subtree:true});place();})();</script>
