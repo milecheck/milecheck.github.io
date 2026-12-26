@@ -420,7 +420,7 @@ const baseSat=L.layerGroup([
 ]);
 const baseStreets=L.tileLayer(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:ATTR,maxZoom:17});
 baseTerrain.addTo(map);   // terrain default for weather (Leah 2026-07-12: events read better than on satellite)
-window.mcMapOptions={layers:[]};
+window.mcMapOptions={layers:[],radar:false}; // one radar switch: the legend's Radar button
 map.setView([39.5,-98.35],4);   // lower 48
 
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -679,12 +679,13 @@ document.getElementById('togHur').onclick=e=>{
 };
 
 // ===== radar (NOAA NEXRAD composite via Iowa Environmental Mesonet) =====
-// Built on first tap through the shared radar code in map-kit.js (opens the connection
-// early, ready for the MileCheck edge cache). Tiles past zoom 8 are scaled from zoom 8,
-// as on every other map, so zoomed-in views ask for far fewer tiles.
+// The legend's Radar button plays the same 50-minute loop as every other map, and the
+// layers panel leaves radar out (mcMapOptions.radar=false), so the page has one radar
+// switch (idea F of the radar mockup, 12/19). Built on first tap through the shared radar
+// code in map-kit.js. Tiles past zoom 8 are scaled from zoom 8, as on every other map.
 let radarLayer=null;
 function getRadar(){
-  if(!radarLayer)radarLayer=window.MCRadar?MCRadar.latest({attribution:'Radar: NOAA / Iowa Environmental Mesonet'})
+  if(!radarLayer)radarLayer=window.MCRadar?MCRadar.loop(map,{attribution:'Radar: NOAA / Iowa Environmental Mesonet'})
     :L.tileLayer('https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913/{z}/{x}/{y}.png',
       {opacity:.55,maxNativeZoom:8,attribution:'Radar: NOAA / Iowa Environmental Mesonet'});
   return radarLayer;
