@@ -50,7 +50,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 #mt-banner{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:var(--g);color:#fff;font-size:13px;padding:6px 12px;text-align:center}
 @media(max-width:760px){.maps{flex-direction:column}.m{height:46vh;min-height:280px}}
 /* Map popups: styled like the app's alert card (chip, bold title, key value, location, muted source) */
-.maplibregl-popup{max-width:280px!important;z-index:5}.maplibregl-popup-content{max-height:min(46vh,calc(var(--mh,600px) - 70px));overflow:auto;overscroll-behavior:contain}.maplibregl-popup-content{padding:12px 14px 11px;border-radius:12px;box-shadow:0 4px 18px rgba(20,30,25,.22);font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;color:#1b2620;min-width:190px}
+.maplibregl-popup{max-width:280px!important;z-index:5}.maplibregl-popup-content{max-height:var(--mh,46vh);overflow:auto;overscroll-behavior:contain}.maplibregl-popup-content{padding:12px 14px 11px;border-radius:12px;box-shadow:0 4px 18px rgba(20,30,25,.22);font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;color:#1b2620;min-width:190px}
 .maplibregl-popup-close-button{width:24px;height:24px;font-size:18px;line-height:22px;padding:0;color:#7b857f;border:0;border-radius:50%;top:6px;right:6px;background:transparent}.maplibregl-popup-close-button:hover{background:#eef1ee;color:#1b2620}.maplibregl-popup-close-button:focus-visible{outline:2px solid #14532d}
 .mcp-chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:4px;padding:2px 7px;margin-bottom:7px}
 .mcp-t{font-size:14px;font-weight:700;margin:0 20px 2px 0;overflow-wrap:anywhere}.mcp-v{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 2px;letter-spacing:-.01em}.mcp-v small{font-size:11px;font-weight:600;color:#5b6470;margin-left:5px;letter-spacing:0}
@@ -201,7 +201,7 @@ const ART={
  alerts:{p:{'circle-radius':5,'circle-stroke-color':'#ffffff','circle-stroke-width':1.5}},
  'live-cam-c':{p:{'circle-radius':['step',['get','point_count'],7,25,9,100,11,400,13],'circle-opacity':.92,'circle-stroke-width':1.5}},
  'live-cam-n':{l:{'text-size':10}},
- 'live-cam':{p:{'circle-radius':['interpolate',['linear'],['zoom'],8,3,14,5],'circle-stroke-width':1.25}},
+ 'live-cam':{l:{'icon-size':['interpolate',['linear'],['zoom'],9,.45,14,.7,17,.85]}},
  'live-warn-f':{p:{'fill-opacity':.05}},'live-warn-l':{p:{'line-width':1,'line-opacity':.7,'line-dasharray':[3,2]}},'live-per-f':{p:{'fill-opacity':.05}},'live-per-l':{p:{'line-width':1,'line-opacity':.7,'line-dasharray':[3,2]}},
  'live-border':{p:{'circle-radius':7,'circle-stroke-width':1.5}},
  'live-border-l':{l:{'text-size':10}}
@@ -229,7 +229,7 @@ function landmarks(m){if(!m.getSource('b'))return;
   m.addLayer({id:'lm-line',type:'line',source:'lm','source-layer':'landmarks',minzoom:10,filter:PG,paint:{'line-color':d?'#35503c':col('#9bbf86','#8dbb72','#bdbdb4','#cdb98f'),'line-width':['interpolate',['linear'],['zoom'],10,.4,15,1],'line-opacity':.8}},fillBefore);
   const big=['step',['zoom'],1e12,8,100000,10,10000,12,100,13,20,14,0];
   const base={type:'symbol',source:'lm','source-layer':'landmarks',layout:{'text-field':['get','name'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],8,9,12,10.5,16,13],'text-letter-spacing':.08,'text-max-width':7,'text-padding':4,'symbol-sort-key':['-',0,['get','area']],'text-optional':true}};
-  m.addLayer(Object.assign({},base,{id:'lm-park',filter:['all',PT,['!=',['get','name'],''],isP,['>=',['get','area'],big]],paint:{'text-color':d?'#8fb88a':col('#2f5a2b','#2f5a2b','#555','#555'),'text-halo-color':d?'#0e1411':'#f1f7e8','text-halo-width':2,'text-opacity':.95}}),lblBefore);
+  m.addLayer(Object.assign({},base,{id:'lm-park',filter:['all',PT,['!=',['get','name'],''],isP,['>=',['get','area'],big]],paint:{'text-color':d?'#a9d2a3':['match',K,'airport','#3f4449','university','#3f4449','#1f4a24'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':2.2,'text-opacity':1}}),lblBefore);
   m.addLayer(Object.assign({},base,{id:'lm-site',minzoom:11,layout:Object.assign({},base.layout,{'text-allow-overlap':true,'text-padding':0}),filter:['all',PT,['!=',['get','name'],''],['any',['==',K,'airport'],['==',K,'university']]],paint:{'text-color':d?'#b6b09a':['match',K,'airport','#5a5f66','#7a5c2b'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':1.8,'text-opacity':.92}}),m.getLayer('place')?'place':lblBefore)})}
 // ---- WA water (NHD): USGS National Hydrography Dataset, public domain. Map A only, WA only. Ponds, lakes, river areas and their names.
 function waterNHD(m){if(cur.code!=='WA'||!m.getSource('b')||m.getSource('nhd')||!m.getStyle())return;
@@ -246,8 +246,9 @@ const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map
  m.on('load',()=>{m.resize();applyShow(m);liveAdd(m);if(full===S){artisan(m);m.on('idle',()=>artisan(m))}m.once('idle',()=>addLate(m,pl));setTimeout(()=>addLate(m,pl),2500);m.on('idle',()=>blockLabels(m));m.on('idle',()=>{const L=m.getStyle().layers;if(m.getLayer('place')&&L[L.length-1].id!=='place'){const syms=L.filter(l=>l.type==='symbol').map(l=>l.id);if(syms[syms.length-1]!=='place')m.moveLayer('place')}})});
  m.on('click',e=>{const p=e.point;const fs=m.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['fuel','mp'].filter(x=>m.getLayer(x))});if(!fs.length)return;const q=fs[0].properties;
   const h=fs[0].layer.id==='mp'?MCPop.html({chip:'Mile marker',color:'#2f7d62',title:'Mile marker',value:String(q.mp),loc:q.r||'',source:''}):MCPop.html({chip:q.t==='EV'?'EV charger':'Fuel and charging',color:q.t==='EVF'||q.t==='EV'?'#7c3aed':'#0e7490',title:q.n||'Station',value:({EVF:'DC fast',EV:'Level 2'}[q.t]||''),loc:({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel'),detail:q.d||'',source:'Source: US DOE AFDC'});
-  const ch=m.getContainer().clientHeight;m.getContainer().style.setProperty('--mh',ch+'px');
-  new maplibregl.Popup({maxWidth:'280px',closeButton:true,focusAfterOpen:false,anchor:e.point.y>ch/2?'bottom':'top'}).setLngLat(e.lngLat).setHTML(h).addTo(m)});
+  const ch=m.getContainer().clientHeight;
+  new maplibregl.Popup({maxWidth:'280px',closeButton:true,focusAfterOpen:false,anchor:(e.point.y>ch/2?'bottom':'top')+(e.point.x<150?'-left':e.point.x>m.getContainer().clientWidth-150?'-right':'')}).setLngLat(e.lngLat).setHTML(h).addTo(m);
+  m.getContainer().style.setProperty('--mh',Math.max(140,(e.point.y>ch/2?e.point.y:ch-e.point.y)-24)+'px')});
  return m};
 let maps=[],dots=[],lock=false;
 function buildMaps(){buildStyles();maps=(order==='OE'?[S,ESRI]:[ESRI,S]).map((st,i)=>mk('m'+i,st));
