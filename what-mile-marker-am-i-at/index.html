@@ -44,13 +44,10 @@ body.found h1,body.found .marker-note{display:none}body.found main{padding-top:1
 .marker-actions .marker-map,#marker-copy{all:unset;cursor:pointer;font:500 15px/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#1f5a33;padding:8px 0;border-bottom:1px solid currentColor}
 #marker-copied{font-size:13px}
 #marker-next{border-top:1px solid #e4e2da!important;margin-top:28px!important;padding-top:24px!important;max-width:420px}
-#marker-next a.marker-app{all:unset;display:block;cursor:pointer;text-align:center;background:#16181a;color:#fff;border-radius:12px;padding:15px 16px;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
-#marker-next a.marker-app span{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:4px}
-.marker-app-note{text-align:center;font-size:12px!important;color:#7a7d74!important;margin:10px 0 18px!important}
 #marker-next a:not(.marker-app){all:unset;display:flex;justify-content:space-between;cursor:pointer;padding:14px 2px;border-top:1px solid #ebe9e2;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#16181a;text-align:left}
 #marker-next a:not(.marker-app)::after{content:"\203A";color:#9a9d94}
-body.found #locate{all:unset;cursor:pointer;font:500 14px/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#5c6156;padding:6px}
-  #marker-fail-app{display:block;max-width:450px;margin:14px auto;text-align:center;background:#16181a;color:#fff;border-radius:12px;padding:15px 16px;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;text-decoration:none}#marker-fail-app span{display:block;font-size:13px;font-weight:500;opacity:.85;margin-top:4px}#marker-fail-app[hidden]{display:none}
+body.found #locate{all:unset;cursor:pointer;font:500 14px/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#5c6156;padding:6px}#marker-fail-app[hidden]{display:none}
+#marker-app-box{max-width:420px;margin:22px auto 0}#marker-app-box a.marker-app{display:block;text-align:center;text-decoration:none;background:#16181a;color:#fff;border-radius:12px;padding:15px 16px;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}#marker-app-box a.marker-app span{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:4px}#marker-app-box .marker-app-note{font-size:14px!important;color:#5c6156!important;margin:8px 0 14px!important}
     </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What mile marker am I at?","url":"https://milecheckapp.com/what-mile-marker-am-i-at/","description":"Find a nearby recorded highway mile marker using your browser's location.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"@id":"https://milecheckapp.com/what-mile-marker-am-i-at/#webpage"}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">  <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
@@ -69,18 +66,19 @@ body.found #locate{all:unset;cursor:pointer;font:500 14px/1 -apple-system,BlinkM
     <p id="location-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <p class="marker-note">U.S. and Canadian highways.<br><small style="font-size:12px">Your coordinates stay in this browser.</small></p>
     
-    <a id="marker-fail-app" class="marker-app" hidden href="/get/?utm_source=site&amp;utm_medium=finder&amp;utm_campaign=what-mile-marker-am-i-at-no-result" data-marker-action="app">Find your marker with no cell service<span>Get the MileCheck app</span></a>
     <section id="marker-result" class="marker-result" aria-label="Nearby mile marker" aria-live="polite" aria-atomic="true" hidden>
       <p class="eyebrow" id="marker-eyebrow">Nearest recorded milepost</p>
       <div class="marker-sign"><small id="marker-unit">MILE</small><strong id="marker-number"></strong></div><div class="marker-post" aria-hidden="true"></div>
       <p id="marker-road"></p>
       <p id="marker-distance"></p>
-      <div class="marker-actions"><a id="marker-map" class="marker-map" data-marker-action="open_map" href="/maps/mile-markers/">Show on map</a><button id="marker-copy" type="button" data-marker-action="copy">Copy milepost</button></div><p id="marker-copied" role="status"></p><p class="mc-offline-cta" style="margin:10px 0 0;font-size:15px;line-height:1.4"><b>Want it offline, with no signal?</b> The MileCheck app finds your nearest marker anywhere, even in dead zones. <a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=what-mile-marker-am-i-at&mt=8" target="_blank" rel="noopener" data-mc-app="ios" style="color:#0f7a4f;font-weight:700">Download now &rarr;</a></p><script>(function(){var a=document.querySelector("[data-mc-app]");if(a&&/Android/.test(navigator.userAgent))a.href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dwhat-mile-marker-am-i-at";})();</script>
+      <div class="marker-actions"><a id="marker-map" class="marker-map" data-marker-action="open_map" href="/maps/mile-markers/">Show on map</a><button id="marker-copy" type="button" data-marker-action="copy">Copy milepost</button></div><p id="marker-copied" role="status"></p>
     </section>
     <ul id="marker-choices" aria-label="Nearby mile markers" hidden></ul>
+    <div id="marker-app-box">
+      <a class="marker-app" href="/get/?utm_source=site&amp;utm_medium=finder&amp;utm_campaign=what-mile-marker-am-i-at" data-marker-action="app">See your mile marker update as you drive<span>Get the MileCheck app</span></a>
+      <p class="marker-app-note">Mile marker lookup works without a subscription. Alerts and cameras need one.</p>
+    </div>
     <nav id="marker-next" aria-label="Check this state" hidden>
-      <a class="marker-app" href="/get/?utm_source=site&amp;utm_medium=finder&amp;utm_campaign=what-mile-marker-am-i-at-result" data-marker-action="app">See your mile marker update as you drive<span>Get the MileCheck app</span></a>
-      <p class="marker-app-note">Your mile marker is free in the app. Alerts and cameras need a subscription.</p>
       <a id="marker-conditions" data-marker-action="conditions" href="/road-conditions/">Road conditions</a>
       <a id="marker-cameras" data-marker-action="cameras" href="/cameras/">Highway cameras</a>
       <a href="/#subscribe" data-marker-action="report">Get your state's monthly road alert report</a>
