@@ -13,6 +13,7 @@
   var COL = {}; L.forEach(function (l) { COL[l[0]] = l[3]; on[l[0]] = !!l[2]; });
   var BR = [['fremont', 'Fremont Bridge', 47.6476, -122.3499], ['ballard', 'Ballard Bridge', 47.6596, -122.3765], ['montlake', 'Montlake Bridge', 47.6473, -122.3045], ['south-park', 'South Park Bridge', 47.529, -122.314], ['first-ave-s', '1st Ave S Bridge', 47.542, -122.3343]];
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var cut = function (s, n) { s = String(s || ''); if (s.length <= n) return s; var c = s.slice(0, n), i = Math.max(c.lastIndexOf('. '), c.lastIndexOf(' ')); return (i > n * 0.5 ? c.slice(0, i) : c).replace(/[ ,;:]+$/, '') + '…'; };
   var clean = function (t) { return String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
   var getJ = function (u) { return cache[u] || (cache[u] = fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).catch(function (e) { console.warn('own-layers', e.message); return null; })); };
   var pt = function (lon, lat, p) { return { type: 'Feature', properties: p, geometry: { type: 'Point', coordinates: [lon, lat] } }; };
@@ -28,7 +29,7 @@
       var closed = (t === 'CL') || (/\b(closed|closure)\b/i.test(txt) && !/\b(ramp|exit|rest area|shoulder|lane)\b/i.test(txt));
       var cat = t === 'AC' || /\b(crash|collision|wreck|overturned)\b/i.test(txt) ? 'crash' : closed ? 'closed' : t === 'RW' ? 'work' : 'hazard';
       var rt = (loc['route-id'] || '').trim(), mp = parseFloat(sl['start-mile-marker']);
-      out.push(pt(lo, la, { cat: cat, t: (cat === 'crash' ? 'Crash' : cat === 'closed' ? 'Closure' : cat === 'work' ? 'Work zone' : t === 'WE' ? 'Weather' : 'Hazard') + (rt ? ' · ' + rt : ''), d: (mp > 0 ? 'Mile ' + mp + '. ' : '') + txt.slice(0, 260) }));
+      out.push(pt(lo, la, { cat: cat, t: (cat === 'crash' ? 'Crash' : cat === 'closed' ? 'Closure' : cat === 'work' ? 'Work zone' : t === 'WE' ? 'Weather' : 'Hazard') + (rt ? ' · ' + rt : ''), d: (mp > 0 ? 'Mile ' + mp + '. ' : '') + cut(txt, 420) }));
     });
     return out;
   }
@@ -38,7 +39,7 @@
       var loc = r.location || {}, sl = loc['start-location'] || {};
       var la = +(r.latitude || sl['start-lat']), lo = +(r.longitude || sl['start-long']), c = clean(r['road-surface-condition']);
       if (!ok(la, lo) || !c || /^(bare|dry|normal|no report)/i.test(c)) return;
-      out.push(pt(lo, la, { t: 'Road weather' + (r['route-id'] ? ' · ' + r['route-id'] : ''), d: clean(r['location-name'] || loc['location-name']).slice(0, 120) + ' ' + c.slice(0, 160) }));
+      out.push(pt(lo, la, { t: 'Road weather' + (r['route-id'] ? ' · ' + r['route-id'] : ''), d: clean(r['location-name'] || loc['location-name']).slice(0, 120) + ' ' + cut(c, 420) }));
     });
     return out;
   }
