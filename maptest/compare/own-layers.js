@@ -86,7 +86,7 @@
         var q = all.filter(function (x) { return m.getLayer(x); });
         var p = e.point, fs = m.queryRenderedFeatures([[p.x - 8, p.y - 8], [p.x + 8, p.y + 8]], { layers: q });
         if (!fs.length) return; var pr = fs[0].properties;
-        new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<b>' + esc(pr.t) + '</b><br>' + esc(pr.d)).addTo(m);
+        var cc = m.getPaintProperty(fs[0].layer.id, 'circle-color'); new maplibregl.Popup({ maxWidth: '280px', focusAfterOpen: false }).setLngLat(e.lngLat).setHTML(window.MCPop ? MCPop.fromTD(pr.t, pr.d, typeof cc === 'string' ? cc : '#d32f2f') : '<b>' + esc(pr.t) + '</b><br>' + esc(pr.d)).addTo(m);
       });
     }
   }
