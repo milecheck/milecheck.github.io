@@ -27,6 +27,7 @@
 .ft{display:flex;align-items:center;gap:10px;margin:6px 0}.ft .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .ft input{flex:1;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:#f7f9f8}
 #rsum{font-size:22px;font-weight:800;margin-top:8px}#rsum small{font-size:15px;font-weight:500;color:var(--mute)}
+#ron{margin-top:10px;max-height:28vh;overflow:auto}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
 #rsteps{list-style:none;margin:8px 0 0;padding:0;max-height:22vh;overflow:auto;font-size:14px}#rsteps li{padding:6px 0;border-top:1px solid var(--line)}
 #banner{top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--g);color:#fff;padding:12px 16px;display:none}
 #banner .d{font-size:30px;font-weight:800;line-height:1}#banner .t{font-size:19px;font-weight:700;margin-top:4px}
@@ -65,7 +66,7 @@
 <div id="routeC" class="card sheet"><button class="x" data-close aria-label="Close">&times;</button>
  <div class="ft"><span class="dot" style="background:#2563eb"></span><input id="fFrom" aria-label="From"></div>
  <div class="ft"><span class="dot" style="background:#dc2626"></span><input id="fTo" aria-label="To"></div>
- <div id="rsum"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
+ <div id="rsum"></div><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
 <div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nL"></div></div>
 <div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
 <div id="mm"><small id="mmR"></small><span id="mmN"></span></div>
@@ -248,7 +249,7 @@ async function doRoute(){$('rsteps').innerHTML='';$('go').disabled=true;if(!from
  R.secs=r.secs+(hav(A[0],A[1],na[0],na[1])+hav(B[0],B[1],nb[0],nb[1]))/9;R.m=r.edges.reduce((s,[ei])=>s+G.e[ei][2],0);
  drawRoute(R);pts();const bb=R.line.reduce((b,c)=>[Math.min(b[0],c[0]),Math.min(b[1],c[1]),Math.max(b[2],c[0]),Math.max(b[3],c[1])],[180,90,-180,-90]);
  const wide=innerWidth>=900;map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:wide?{top:60,bottom:60,left:500,right:70}:{top:90,bottom:Math.min(innerHeight*.55,380),left:30,right:30},duration:700});
- $('rsum').innerHTML=hm(R.secs)+' <small>· '+mi(R.m)+'</small>';$('rsteps').innerHTML=R.steps.map(s=>'<li></li>').join('');[...$('rsteps').children].forEach((li,i)=>li.textContent=R.steps[i].txt+' · '+mi(R.steps[i].m));$('go').disabled=false}
+ $('rsum').innerHTML=hm(R.secs)+' <small>· '+mi(R.m)+'</small>';$('rsteps').innerHTML=R.steps.map(s=>'<li></li>').join('');[...$('rsteps').children].forEach((li,i)=>li.textContent=R.steps[i].txt+' · '+mi(R.steps[i].m));$('go').disabled=false;onRoute()}
 let A=null,B=null;
 // chips: sample block-to-block trips
 $('chips').innerHTML=CHIPS.map((c,i)=>'<button data-i="'+i+'">'+c[0]+'</button>').join('');
@@ -297,6 +298,21 @@ let spanGL=null;async function spanAll(){if(!G&&!spanGL)spanGL=loadGraph().catch
   if(len>straight*1.6+1000)continue;LIVE.span.features.push({type:'Feature',properties:q.P,geometry:{type:'LineString',coordinates:ln}});n++;if(n%10===0)await new Promise(r=>setTimeout(r,0))}
  if(map.getSource('lv-span'))map.getSource('lv-span').setData(LIVE.span)}
 const txt=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+
+// On this route: closures and crashes, other alerts, and cameras (one per half mile) within 150 m of the route line, in driving order.
+function onRoute(){const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}
+ const L=R.line,cum=[0];for(let i=1;i<L.length;i++)cum.push(cum[i-1]+hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]));
+ const k=Math.cos(L[0][1]*Math.PI/180)*111320,M=111320,hits=[];
+ const near=c=>{let bd=1e18,at=0;for(let i=1;i<L.length;i++){const ax=L[i-1][0]*k,ay=L[i-1][1]*M,bx=L[i][0]*k,by=L[i][1]*M,px=c[0]*k,py=c[1]*M,dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;
+  const t=l2?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l2)):0,d=Math.hypot(ax+t*dx-px,ay+t*dy-py);if(d<bd){bd=d;at=cum[i-1]+t*(cum[i]-cum[i-1])}}return [bd,at]};
+ for(const [fc,kind,col] of [[LIVE.clos,'clos','#dc2626'],[LIVE.alerts,'alert','#f59e0b'],[LIVE.cams,'cam','#0e7490']])
+  for(const f of fc.features){const [d,at]=near(f.geometry.coordinates);if(d<=150)hits.push({f,kind,col,at})}
+ hits.sort((a,b)=>a.at-b.at);
+ {let last=-1e9;const keep=[];for(const h of hits){if(h.kind==='cam'){if(h.at-last<800)continue;last=h.at}keep.push(h)}hits.length=0;hits.push(...keep)}
+ if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
+ el.innerHTML='<h3>On this route ('+hits.length+')</h3>'+hits.slice(0,25).map((h,i)=>'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>').join('');
+ [...el.querySelectorAll('button')].forEach((b,i)=>{const h=hits[i],q=h.f.properties;b.querySelector('span').textContent=(q.t||'')+(q.r?' · '+q.r:'');b.querySelector('small').textContent=mi(h.at)+' in';
+  b.onclick=()=>map.flyTo({center:h.f.geometry.coordinates,zoom:Math.max(map.getZoom(),15),duration:600})})}
 async function loadLive(){const S=st.toUpperCase();if(got[S])return;got[S]=1;const j=p=>fetch(API+p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
  const [inc,con,cam,plw]=await Promise.all([j('/incidents?state='+S),j('/conditions?state='+S),j('/cameras?state='+S),j('/plows?state='+S)]);
  for(const x of (inc&&inc['incident-reports'])||[]){const l=x.location||{},s=l['start-location']||{},la=+s['start-lat'],lo=+s['start-long'];if(!la||!lo)continue;const t=x['event-type-id'],clos=t==='CL'||t==='AC';
@@ -308,7 +324,7 @@ async function loadLive(){const S=st.toUpperCase();if(got[S])return;got[S]=1;con
  for(const x of (con&&con['road-weather-reports'])||[]){const la=+x.latitude,lo=+x.longitude;if(!la||!lo)continue;LIVE.wx.features.push({type:'Feature',properties:{t:'Road weather',r:x['location-name']||'',d:txt([x['road-surface-condition'],x['weather-condition'],x['air-temperature']!=null?x['air-temperature']+'°F':''].filter(Boolean).join(' · '))},geometry:{type:'Point',coordinates:[lo,la]}})}
  for(const x of (cam&&cam.cameras)||[]){if(!x.lat||!x.lon||x.isActive===false)continue;LIVE.cams.features.push({type:'Feature',properties:{t:'Camera',r:x.title||'',img:x.imageUrl||''},geometry:{type:'Point',coordinates:[x.lon,x.lat]}})}
  for(const x of (plw&&plw.plows)||[]){if(!x.lat||!x.lon)continue;LIVE.plows.features.push({type:'Feature',properties:{t:'Snowplow, last reported',r:x.route||'',d:x.time||x.updated||''},geometry:{type:'Point',coordinates:[x.lon,x.lat]}})}
- for(const k in LIVE){const sid='lv-'+k;if(map.getSource(sid))map.getSource(sid).setData(LIVE[k])}}
+ for(const k in LIVE){const sid='lv-'+k;if(map.getSource(sid))map.getSource(sid).setData(LIVE[k])};onRoute()}
 map.on('styledata',()=>{if(map.isStyleLoaded()){addLive();}});map.on('load',()=>{addLive();loadLive()});
 map.on('idle',()=>{if(!map.getLayer('lv-alerts'))addLive();loadLive()});
 map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-span-c','lv-span-a','lv-wx','lv-plows','fuel','mp'].filter(i=>map.getLayer(i)&&map.getLayoutProperty(i,'visibility')!=='none');
