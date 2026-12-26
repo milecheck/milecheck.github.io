@@ -125,10 +125,10 @@
         var p = e.point, fs = m.queryRenderedFeatures([[p.x - 8, p.y - 8], [p.x + 8, p.y + 8]], { layers: q });
         if (!fs.length) return; var f = fs[0], pr = f.properties;
         if (f.layer.id === 'live-cam-c') { m.getSource('live-cam').getClusterExpansionZoom(pr.cluster_id).then(function (z) { m.easeTo({ center: f.geometry.coordinates, zoom: z + 0.5 }); }); return; }
-        var h = '<b>' + esc(pr.t) + '</b>';
-        if (f.layer.id === 'live-cam') h += '<br>' + esc(pr.r) + (pr.img ? '<br><img src="' + esc(pr.img) + '" alt="Camera view" loading="lazy" style="width:240px;max-width:100%;margin-top:6px;border-radius:4px">' : '') + '<br><small>Source: state DOT, via MileCheck</small>';
-        else h += '<br>' + esc(pr.d);
-        new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(h).addTo(m);
+        var h;
+        if (f.layer.id === 'live-cam') h = MCPop.html({ chip: 'Camera', color: '#0e7490', title: pr.t, loc: pr.r, img: pr.img, source: 'Source: state DOT, via MileCheck' });
+        else h = MCPop.fromTD(pr.t, pr.d, f.layer.id === 'live-fire' ? '#ea580c' : f.layer.id === 'live-border' ? '#0f7a4f' : '#b45309');
+        new maplibregl.Popup({ maxWidth: '280px', focusAfterOpen: false }).setLngLat(e.lngLat).setHTML(h).addTo(m);
       });
     }
   }
