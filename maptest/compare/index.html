@@ -47,6 +47,8 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 #dsteps li button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font-weight:400}
 #dsteps li button b{flex:0 0 auto;min-width:64px;color:var(--mute);font-weight:400}#dsteps li.cur button{background:#dff2e5;font-weight:700}
 #dattr{font-size:14px;color:var(--mute);margin:8px 0 0}
+.cap{margin:4px 0 0;font-size:11px;line-height:1.4;color:#6b6b6b}.cap .ctx{display:inline}.cap:not(.open) .ctx{display:inline-block;vertical-align:bottom;max-width:calc(100% - 78px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cap .ci{border:0;background:none;color:#4a4a4a;font:inherit;font-size:11px;text-decoration:underline;cursor:pointer;padding:2px 4px;min-height:24px}.cap .ci i{display:inline-block;width:13px;height:13px;border:1px solid currentColor;border-radius:50%;font-size:9px;line-height:11px;text-align:center;font-style:italic;text-decoration:none}.cap a{color:inherit}
+@media(pointer:coarse){.cap .ci{min-height:44px}}
 #mt-banner{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:var(--g);color:#fff;font-size:13px;padding:6px 12px;text-align:center}
 @media(max-width:760px){.maps{flex-direction:column}.m{height:46vh;min-height:280px}.sc-row>.sc-map.m{flex:none}}
 @media(max-width:760px),(max-height:500px){.gr-leg{font-size:11px;padding:4px 7px;max-width:128px}.gr-leg b{font-size:11px}.gr-leg em{display:none}}
@@ -151,7 +153,7 @@ hashLoad();addEventListener('hashchange',hashLoad);
 </form>
 </main>
 <p class="sub" style="text-align:center"><a href="#top">Back to top</a>. Everything map related is on this page now. The old separate links still open on their own.</p>
-<div id="mt-banner">Map test. Not a public page. Washington, Oregon, Florida, California, Colorado, British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Wyoming, Utah, Nevada, Idaho, Montana, Minnesota, North Dakota, South Dakota, Nebraska, Texas, Oklahoma, Kansas, Wisconsin, Michigan, Iowa, Missouri, Illinois, Indiana and Ohio.</div>
+<div id="mt-banner">Map test. Not a public page.</div>
 <script>
 // Runs after the deferred map scripts, so the page text shows before ~1 MB of map code arrives.
 (function(go){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})(function(){
@@ -579,7 +581,10 @@ function evCard(q){let L=[];try{L=JSON.parse(q.j||'[]')}catch(e){}const k=+q.k||
  const lines=L.map(l=>{const b=[];if(l.dc)b.push(l.dc+' DC fast');if(l.l2)b.push(l.l2+' Level 2');if(l.l1)b.push(l.l1+' Level 1');const x=[b.join(', ')];if(l.cx&&l.cx.length)x.push(l.cx.join(', '));if(l.kw)x.push(l.kw+' kW');if(l.hr)x.push(l.hr);return{h:l.n,t:x.filter(Boolean).join(' \u00b7 ')}});
  const adr=String(q.d||'').split(' \u00b7 ')[0];
  return MCPop.html({chip:'EV charging',color:'#7c3aed',title:L.length>1?'Charging site':(q.n||'EV charging'),value:k>1?(tesla?k+' stalls':k+' chargers here'):(+q.dc?'DC fast':'Level 2'),loc:k>1?sum.join(', '):adr,detail:k>1?adr:'',lines:lines,source:'Source: US DOE AFDC'})}
-const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:(innerWidth<=760||innerHeight<=500)}});if(window.MCSideCards)MCSideCards.attach(m);
+function capInit(m,id){const col=document.getElementById(id).closest('.col');if(!col)return;col.querySelectorAll('.cap').forEach(e=>e.remove());const cap=document.createElement('div');cap.className='cap';cap.innerHTML='<button type="button" class="ci" aria-expanded="false" aria-label="Map credits"><i>i</i> Credits</button> <span class="ctx"></span>';col.appendChild(cap);const tx=cap.querySelector('.ctx'),b=cap.querySelector('.ci');b.onclick=()=>{const o=cap.classList.toggle('open');b.setAttribute('aria-expanded',o)};let last='';
+ const upd=()=>{try{const seen=[],st=m.getStyle();if(!st)return;Object.keys(st.sources||{}).forEach(k=>{const so=m.getSource(k),a=(so&&so.attribution)||(st.sources[k]&&st.sources[k].attribution);if(a&&seen.indexOf(a)<0)seen.push(a)});const h=seen.join(' | ');if(h!==last){last=h;tx.innerHTML=h;tx.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'})}}catch(e){}};
+ m.on('sourcedata',upd);m.on('styledata',upd);m.on('idle',upd);upd()}
+const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:false});if(window.MCSideCards)MCSideCards.attach(m);capInit(m,id);
  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
  m.on('styleimagemissing',e=>{if(e.id==='blank'&&!m.hasImage('blank'))m.addImage('blank',{width:2,height:2,data:new Uint8Array(16)});if(/^sh[IUS]$/.test(e.id)&&!m.hasImage(e.id))m.addImage(e.id,shield(e.id),{pixelRatio:2,stretchX:[[8,24]],stretchY:[[8,24]],content:[7,7,25,25]});if(e.id==='larrow'&&!m.hasImage('larrow'))m.addImage('larrow',laneArrow(),{pixelRatio:2});if((e.id==='bolt'||e.id==='pump')&&!m.hasImage(e.id))m.addImage(e.id,img(e.id),{pixelRatio:2})});
  m.on('load',()=>{landmarks(m);m.once('idle',()=>{if(full===S)cityAnchors(m)});if(full===S)boundaries(m);waterNHD(m);clearanceWA(m);notableRoads(m);lanesWA(m);if(full===S){hillsWA(m);if(window.MCContours){MCContours.add(m);MCContours.ui([m])}lanesORFL(m);roughRoads(m);canadaLayers(m);['src','sr'].forEach(id=>{if(m.getLayer(id))m.setLayerZoomRange(id,isCA(cur.code)?9:7.5,24)})}});
