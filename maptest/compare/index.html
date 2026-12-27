@@ -63,7 +63,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <h1>Which map is easier to read?</h1>
 <p class="sub">Two maps of the same place, with the same things drawn on top. They move together, and the switches below change both maps at once. Look around, then tell us which one you would rather use and why.</p>
 <p class="sub"><a href="/maptest/nav/" target="_blank" rel="noopener">Try turn-by-turn on our map</a></p>
-<div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><button type="button" data-s="bc">British Columbia</button><span id="statenote"></span></div>
+<div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><button type="button" data-s="bc">British Columbia</button><button type="button" data-s="on">Ontario</button><span id="statenote"></span></div>
 <div class="chips" id="chips"></div>
 <div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
 <div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label><label><input type="checkbox" data-g="nr" checked> Notable roads</label></div>
@@ -75,7 +75,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <div class="row"><button type="button" id="dcar" aria-pressed="true">Car</button><button type="button" id="dtruck" aria-pressed="false">Truck</button><button type="button" id="dpick">Pick start on map</button><button type="button" id="dgo" class="pri" disabled>Start</button><button type="button" id="dclr">Clear</button></div>
 <div id="dmsg" role="status">Search for a destination. The start is your location.</div>
 <div id="dsum"></div><div id="dnext" aria-live="polite"></div><ol id="dsteps"></ol>
-<p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Test only, not for real driving.</p></div>
+<p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Canada map data: Contains information licensed under the Open Government Licence - Canada. Ontario lane counts: Contains information licensed under the Open Government Licence - Ontario. Test only, not for real driving.</p></div>
 <!-- LOOKS: Map A look switcher. Self-contained: this block (markup, css, script) restyles Map A only, in place. Remove it to remove the feature. -->
 <style>
 #looks{margin:0 0 10px}#looks select{width:auto;min-height:44px;font-size:16px;padding:8px 10px;max-width:100%}
@@ -104,7 +104,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <button class="go" type="submit">Send</button><div id="msg" role="status"></div>
 </form>
 </main>
-<div id="mt-banner">Map test. Not a public page. Washington, Oregon, Florida and British Columbia.</div>
+<div id="mt-banner">Map test. Not a public page. Washington, Oregon, Florida, British Columbia and Ontario.</div>
 <script>
 // Runs after the deferred map scripts, so the page text shows before ~1 MB of map code arrives.
 (function(go){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})(function(){
@@ -120,8 +120,10 @@ const STATES={
   chips:[['Portland',45.52,-122.68,12],['Downtown Portland',45.519,-122.677,15],['I-5 and I-84',45.528,-122.664,16],['Mount Hood',45.30,-121.75,11],['Columbia Gorge',45.66,-121.9,11],['Bend',44.058,-121.315,13],['Pendleton',45.672,-118.788,13],['Eastern Oregon',44.8,-118.5,8]]},
  fl:{n:'Florida',code:'FL',c:[28.54,-81.38],z:12,t:{b:'fl/base2.pmtiles',w:'fl/water3.pmtiles',m:'fl/mp.pmtiles',q:'fl/poi2.pmtiles'},ln:abs('fl/lanes-dir.pmtiles'),kk:'https://api.milecheckapp.com/basemap/fl-blocks.pmtiles',attr:'Data: Census, USGS, DOE',
   chips:[['Miami',25.77,-80.19,13],['Orlando',28.54,-81.38,13],['Tampa',27.95,-82.46,13],['I-4 up close',28.51,-81.43,16],['Jacksonville',30.33,-81.66,13]]},
- bc:{n:'British Columbia',code:'BC',c:[49.25,-123.1],z:10,t:{b:CA+'canada-base.pmtiles'},cl:CA+'canada-local.pmtiles',co:CA+'ocean-na.pmtiles',attr:'Roads: Statistics Canada, National Road Network (Open Government Licence - Canada). Places, borders, ocean: Natural Earth',note:'Canada roads and places from government data (Statistics Canada, Natural Earth). Lakes and rivers are not on this map yet.',
-  chips:[['Vancouver',49.2827,-123.1207,12],['Downtown Vancouver',49.2827,-123.1207,15],['Victoria',48.4284,-123.3656,12],['Downtown Victoria',48.4284,-123.3656,15],['Kamloops',50.6745,-120.3273,12],['Trans-Canada Hwy',49.1,-122.4,11]]}
+ bc:{n:'British Columbia',code:'BC',c:[49.25,-123.1],z:10,t:{b:CA+'canada-base.pmtiles'},cl:CA+'canada-local.pmtiles',co:CA+'ocean-na.pmtiles',attr:'Roads: Statistics Canada, National Road Network (Open Government Licence - Canada). Places, borders, ocean: Natural Earth',note:'Canada roads and places from government data (Statistics Canada, Natural Earth). Lakes, rivers and boundaries are Statistics Canada and Natural Resources Canada. No lane counts for BC yet.',
+  chips:[['Vancouver',49.2827,-123.1207,12],['Downtown Vancouver',49.2827,-123.1207,15],['Victoria',48.4284,-123.3656,12],['Downtown Victoria',48.4284,-123.3656,15],['Kamloops',50.6745,-120.3273,12],['Trans-Canada Hwy',49.1,-122.4,11],['Okanagan Lake',49.95,-119.5,10],['Calgary',51.0447,-114.0719,11]]},
+ on:{n:'Ontario',code:'ON',c:[43.7615,-79.4111],z:12,t:{b:CA+'canada-base.pmtiles'},cl:CA+'canada-local.pmtiles',co:CA+'ocean-na.pmtiles',attr:'Roads: Statistics Canada, National Road Network (Open Government Licence - Canada). Lanes: Ontario Road Network, Contains information licensed under the Open Government Licence - Ontario. Places, borders, ocean: Natural Earth',note:'Canada roads from government data. Lane counts on Ontario highways come from the Ontario Road Network.',
+  chips:[['Toronto 401',43.7615,-79.4111,13],['Lake Simcoe',44.45,-79.35,10],['Ottawa',45.4215,-75.6972,12],['Hwy 401 east',43.87,-78.9,11],['Hwy 417 Ottawa',45.38,-75.75,12]]}
 };
 function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets.pmtiles'},hs:{type:'raster',url:'pmtiles://'+W+'hillshade.pmtiles',tileSize:256},rl:{type:'raster',url:'https://api.milecheckapp.com/basemap/t/relief-us-2611.json',tileSize:256},
  a:{type:'geojson',data:{type:'FeatureCollection',features:[]}},oc:{type:'vector',url:'pmtiles://'+abs('ocean.pmtiles')}};
@@ -227,7 +229,7 @@ function artisan(m){const done=m._art||(m._art={});
 // Tiles come from PAD-US and Census TIGER (public domain). The file is probed once; if it is not on the Worker yet the layers are skipped.
 const LM_JSON=new URLSearchParams(location.search).get('landmarks')||'https://api.milecheckapp.com/basemap/t/landmarks.json';
 let lmOK=null;
-function landmarks(m){if(!m.getSource('b')||cur.code==='BC')return;
+function landmarks(m){if(!m.getSource('b')||cur.code==='BC'||cur.code==='ON')return;
  (lmOK||(lmOK=fetch(LM_JSON).then(r=>r.ok?r.json():null).then(j=>!!(j&&j.tiles&&j.tiles.length)).catch(()=>false))).then(ok=>{
   if(!ok||m.getSource('lm')||!m.getStyle())return;
   const d=m.getPaintProperty('bg','background-color')==='#141b17',K=['get','kind'],isP=['any',['==',K,'park'],['==',K,'forest'],['==',K,'golf']];
@@ -252,7 +254,7 @@ function waterNHD(m){if(cur.code!=='WA'||!m.getSource('b')||m.getSource('nhd')||
 // County lines, county names z7-10, city and town names by population class z5-12, city limits tint z9-12. County seats (USGS courthouses) z7-11, skipped where the seat name is the place label.
 // Where this file loads, the older county/city/place layers from the poi2 and base tiles are hidden so the same names are not drawn twice.
 const BND_URL=new URLSearchParams(location.search).get('boundaries')||'https://api.milecheckapp.com/basemap/us-boundaries-v2.pmtiles';
-function boundaries(m){if(cur.code==='BC'||!m.getSource('b')||m.getSource('bnd')||!m.getStyle())return;
+function boundaries(m){if(cur.code==='BC'||cur.code==='ON'||!m.getSource('b')||m.getSource('bnd')||!m.getStyle())return;
  const d=m.getPaintProperty('bg','background-color')==='#141b17',under=m.getLayer('state')?'state':undefined,lbl=m.getLayer('ref')?'ref':undefined,txt=d?'#c9d3cd':'#4a463b',halo=d?'#0e1411':'#f7f3e9';
  m.addSource('bnd',{type:'vector',url:'pmtiles://'+BND_URL,attribution:'Boundaries: US Census TIGER'});
  m.addLayer({id:'bnd-city-fill',type:'fill',source:'bnd','source-layer':'places',minzoom:9,maxzoom:13,paint:{'fill-color':d?'#8a6a3a':'#e0a64a','fill-opacity':['interpolate',['linear'],['zoom'],9,.12,12,.2],'fill-antialias':false}},under);
@@ -377,10 +379,38 @@ function roughRoads(m){const P=PV[cur.code];if(!P||!m.getStyle()||m.getSource('p
  if(l){if(!l.querySelector('.pv-row'))l.insertAdjacentHTML('beforeend',row)}else{l=document.createElement('div');l.className='gr-leg';l.innerHTML=row;m.getContainer().appendChild(l)}}
 /* laneArrow() now lives in /maptest/lane-arrows.js (shared with the nav page) */
 const shield=id=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),f=id==='shI'?'#2f5fa8':id==='shU'?'#ffffff':'#fff6d6',r=id==='shI'?7:id==='shU'?3:11;g.beginPath();g.roundRect(1.5,1.5,29,29,r);g.fillStyle=f;g.fill();g.lineWidth=2.4;g.strokeStyle=id==='shI'?'#ffffff':'#1b1b16';g.stroke();return g.getImageData(0,0,32,32)};
+// ---- Canada (BC, ON): water, boundaries, Ontario lanes. Map A only. Boundaries: Statistics Canada 2021 (Open Government Licence - Canada). Water: Natural Resources Canada. Ontario lanes: Ontario Road Network (Open Government Licence - Ontario). No BC lanes (BC Digital Road Atlas is access only).
+const CAW_URL=new URLSearchParams(location.search).get('cawater')||'https://api.milecheckapp.com/basemap/canada-water.pmtiles',CAB_URL=new URLSearchParams(location.search).get('caboundaries')||'https://api.milecheckapp.com/basemap/ca-boundaries.pmtiles',ONL_URL=new URLSearchParams(location.search).get('onlanes')||'https://api.milecheckapp.com/basemap/on-roads-lanes.pmtiles';
+function canadaLayers(m){if((cur.code!=='BC'&&cur.code!=='ON')||!m.getSource('b')||m.getSource('caw')||!m.getStyle())return;
+ const d=m.getPaintProperty('bg','background-color')==='#141b17',wc=d?'#0f2a3a':'#b3d2e5',first=['state','minorc','src','minor'].find(x=>m.getLayer(x)),lbl=m.getLayer('ref')?'ref':undefined,txt=d?'#c9d3cd':'#4a463b',halo=d?'#0e1411':'#f7f3e9';
+ m.addSource('caw',{type:'vector',url:'pmtiles://'+CAW_URL,attribution:'Water: Natural Resources Canada. Contains information licensed under the Open Government Licence - Canada'});
+ m.addLayer({id:'caw-fill',type:'fill',source:'caw','source-layer':'water',minzoom:4,paint:{'fill-color':wc,'fill-antialias':true}},first);
+ m.addLayer({id:'caw-river',type:'line',source:'caw','source-layer':'river',minzoom:5,paint:{'line-color':d?'#16405a':'#9cc3dc','line-width':['interpolate',['exponential',1.5],['zoom'],5,.3,9,.9,12,1.8,15,4]}},first);
+ m.addSource('cab',{type:'vector',url:'pmtiles://'+CAB_URL,attribution:'Boundaries: Statistics Canada 2021. Contains information licensed under the Open Government Licence - Canada'});
+ m.addLayer({id:'cab-city-fill',type:'fill',source:'cab','source-layer':'places',minzoom:9,maxzoom:13,paint:{'fill-color':d?'#8a6a3a':'#e0a64a','fill-opacity':['interpolate',['linear'],['zoom'],9,.1,12,.18],'fill-antialias':false}},first);
+ m.addLayer({id:'cab-city-line',type:'line',source:'cab','source-layer':'places',minzoom:10,maxzoom:13,paint:{'line-color':d?'#a98350':'#b8863a','line-width':.7,'line-opacity':.45}},first);
+ m.addLayer({id:'cab-div',type:'line',source:'cab','source-layer':'divisions',minzoom:6,paint:{'line-color':d?'#8a9590':'#6d7872','line-width':['interpolate',['linear'],['zoom'],6,.5,10,1,12,1.2],'line-dasharray':[4,3],'line-opacity':['interpolate',['linear'],['zoom'],6,.5,9,.85]}},first);
+ m.addLayer({id:'cab-prov',type:'line',source:'cab','source-layer':'provinces',minzoom:3,paint:{'line-color':d?'#a4b0aa':'#5d6862','line-width':['interpolate',['linear'],['zoom'],3,.8,8,1.6,12,2],'line-dasharray':[5,2.5],'line-opacity':.9}},first);
+ m.addLayer({id:'cab-div-n',type:'symbol',source:'cab','source-layer':'division_labels',minzoom:7,maxzoom:11,layout:{'text-field':['upcase',['get','n']],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],7,9,10,11],'text-letter-spacing':.14,'text-max-width':8,'text-padding':6,'text-optional':true},paint:{'text-color':txt,'text-opacity':.55,'text-halo-color':halo,'text-halo-width':1.2}},lbl);
+ m.addLayer({id:'cab-prov-n',type:'symbol',source:'cab','source-layer':'province_labels',minzoom:3,maxzoom:7,layout:{'text-field':['upcase',['get','n']],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],3,10,6,14],'text-letter-spacing':.2,'text-max-width':8,'text-padding':8,'text-optional':true},paint:{'text-color':txt,'text-opacity':.6,'text-halo-color':halo,'text-halo-width':1.4}},lbl);
+ [[4,5,0,['interpolate',['linear'],['zoom'],5,11,10,15]],[5,5,1,['interpolate',['linear'],['zoom'],5,12,10,17]],[3,7,0,['interpolate',['linear'],['zoom'],7,11,10,13.5]],[2,9,0,12],[1,10,0,11],[0,11,0,10]].forEach(([c,z,ov,sz])=>
+  m.addLayer({id:'cab-place-'+c+(ov?'o':''),type:'symbol',source:'cab','source-layer':'place_labels',minzoom:z,maxzoom:13,filter:['==',['coalesce',['get','pc'],0],c],layout:{'text-field':['get','n'],'text-font':['bold'],'text-size':sz,'text-letter-spacing':.04,'text-max-width':7,'text-padding':3,'text-optional':true,'text-allow-overlap':!!ov},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':1.7,'text-opacity':.95}},lbl));
+ ['place','county','city','countyn'].forEach(id=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility','none')});
+ if(cur.code==='ON'){
+  m.addSource('onl',{type:'vector',url:'pmtiles://'+ONL_URL,attribution:'Lanes: Ontario Road Network. Contains information licensed under the Open Government Licence - Ontario'});
+  const real=['all',['!=',['get','lanes'],null],['any',['!=',['get','ref'],''],['!=',['get','c'],'']]];
+  m.addLayer({id:'onl-hit',type:'line',source:'onl','source-layer':'lanes',minzoom:11,filter:real,paint:{'line-color':'#000','line-opacity':0,'line-width':12}});
+  m.addLayer({id:'onl-tick',type:'symbol',source:'onl','source-layer':'lanes',minzoom:11,filter:['all',real,['!=',['get','dir'],'Negative']],layout:{'symbol-placement':'line','symbol-spacing':420,'text-field':['case',['==',['get','dir'],'Positive'],['concat',['to-string',['get','lanes']],' lanes each way'],['concat',['to-string',['get','lanes']],' lanes total']],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],11,9,15,11],'text-padding':6,'text-letter-spacing':.04,'text-keep-upright':true},paint:{'text-color':d?'#cfd8d3':'#3d4a43','text-halo-color':d?'#141b17':'#ffffff','text-halo-width':1.6,'text-opacity':.9}});
+  m.on('click','onl-hit',e=>{const p=e.point,fs=m.queryRenderedFeatures([[p.x-8,p.y-8],[p.x+8,p.y+8]],{layers:['onl-hit']});if(!fs.length)return;
+   const q=fs[0].properties,pos=fs.find(f=>f.properties.dir==='Positive'),neg=fs.find(f=>f.properties.dir==='Negative'),a=pos?pos.properties.lanes:null,b=neg?neg.properties.lanes:null;
+   const val=a!=null&&b!=null?(a===b?a+' lanes each way':a+' and '+b+' lanes'):q.dir==='Both'?q.lanes+' lanes total':q.lanes+' lanes one way';
+   const h=MCPop.html({chip:'Lanes',color:'#4b5a52',title:q.ref||q.c||'Road',value:val,loc:'',detail:q.dir==='Both'?'Total through lanes, both directions.':'Through lanes in each direction of a divided road.',source:'Source: Ontario Road Network (Open Government Licence - Ontario)'});
+   wlPop(m,e,h)});
+  m.on('mouseenter','onl-hit',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','onl-hit',()=>m.getCanvas().style.cursor='')}}
 const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:false}});if(window.MCSideCards)MCSideCards.attach(m);
  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
  m.on('styleimagemissing',e=>{if(e.id==='blank'&&!m.hasImage('blank'))m.addImage('blank',{width:2,height:2,data:new Uint8Array(16)});if(/^sh[IUS]$/.test(e.id)&&!m.hasImage(e.id))m.addImage(e.id,shield(e.id),{pixelRatio:2,stretchX:[[8,24]],stretchY:[[8,24]],content:[7,7,25,25]});if(e.id==='larrow'&&!m.hasImage('larrow'))m.addImage('larrow',laneArrow(),{pixelRatio:2});if((e.id==='bolt'||e.id==='pump')&&!m.hasImage(e.id))m.addImage(e.id,img(e.id),{pixelRatio:2})});
- m.on('load',()=>{landmarks(m);if(full===S)boundaries(m);waterNHD(m);clearanceWA(m);notableRoads(m);lanesWA(m);if(full===S){hillsWA(m);lanesORFL(m);roughRoads(m)}});
+ m.on('load',()=>{landmarks(m);if(full===S)boundaries(m);waterNHD(m);clearanceWA(m);notableRoads(m);lanesWA(m);if(full===S){hillsWA(m);lanesORFL(m);roughRoads(m);canadaLayers(m)}});
  m.on('load',()=>{m.resize();applyShow(m);liveAdd(m);if(full===S){artisan(m);m.on('idle',()=>artisan(m))}m.once('idle',()=>addLate(m,pl));setTimeout(()=>addLate(m,pl),2500);m.on('idle',()=>blockLabels(m));m.on('idle',()=>{const L=m.getStyle().layers;if(m.getLayer('place')&&L[L.length-1].id!=='place'){const syms=L.filter(l=>l.type==='symbol').map(l=>l.id);if(syms[syms.length-1]!=='place')m.moveLayer('place')}})});
  m.on('click',e=>{const p=e.point;const fs=m.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['fuel','mp'].filter(x=>m.getLayer(x))});if(!fs.length)return;const q=fs[0].properties;
   const h=fs[0].layer.id==='mp'?MCPop.html({chip:'Mile marker',color:'#2f7d62',title:'Mile marker',value:String(q.mp),loc:q.r||'',source:''}):MCPop.html({chip:q.t==='EV'?'EV charger':'Fuel and charging',color:q.t==='EVF'||q.t==='EV'?'#7c3aed':'#0e7490',title:q.n||'Station',value:({EVF:'DC fast',EV:'Level 2'}[q.t]||''),loc:({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel'),detail:q.d||'',source:'Source: US DOE AFDC'});
