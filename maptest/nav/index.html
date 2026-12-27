@@ -705,7 +705,7 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
     const fm=v=>{const t=tmsOf(v);return t==null?'':new Date(t).toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})};
     add('Starts:',fm(q.st));add('Ends:',fm(q.en));add('Schedule:',q.rc||c.sched);add('Updated:',fm(q.up));
     if(!c.hasDates)add('Dates:','The state has not published start or end dates for this one.');
-    add('Source:','State DOT feed')}
+    add('Source:',q.clr?'WSDOT Vertical Clearance, measured':'State DOT feed')}
    det.hidden=!open;e.currentTarget.textContent=open?'Show less':'Read more';e.currentTarget.setAttribute('aria-expanded',open)};
   b.querySelector('.cloc').onclick=e=>{e.stopPropagation();pick()}});twSum(hits)}
 function twSum(hits){const el=$('whSum');if(TW.mode==='now'||!R){el.hidden=true;return}
