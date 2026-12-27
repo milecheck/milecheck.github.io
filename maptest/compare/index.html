@@ -303,6 +303,8 @@ function artisan(m){const done=m._art||(m._art={});
 // Tiles come from PAD-US and Census TIGER (public domain). The file is probed once; if it is not on the Worker yet the layers are skipped.
 const LM_JSON=new URLSearchParams(location.search).get('landmarks')||'https://api.milecheckapp.com/basemap/t/landmarks.json';
 let lmOK=null;
+// Names hidden from the landmark labels (Leah's call, 12/26). Add more minor colleges here.
+const LM_HIDE=['Seattle Pacific University','Seattle University'];
 function landmarks(m){if(!m.getSource('b')||isCA(cur.code))return;
  (lmOK||(lmOK=fetch(LM_JSON).then(r=>r.ok?r.json():null).then(j=>!!(j&&j.tiles&&j.tiles.length)).catch(()=>false))).then(ok=>{
   if(!ok||m.getSource('lm')||!m.getStyle())return;
@@ -315,8 +317,8 @@ function landmarks(m){if(!m.getSource('b')||isCA(cur.code))return;
   m.addLayer({id:'lm-line',type:'line',source:'lm','source-layer':'landmarks',minzoom:10,filter:PG,paint:{'line-color':d?'#35503c':col('#9bbf86','#8dbb72','#bdbdb4','#cdb98f'),'line-width':['interpolate',['linear'],['zoom'],10,.4,15,1],'line-opacity':.8}},fillBefore);
   const big=['step',['zoom'],1e12,8,100000,10,10000,12,100,13,20,14,0];
   const base={type:'symbol',source:'lm','source-layer':'landmarks',layout:{'text-field':['get','name'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],8,9,12,10.5,16,13],'text-letter-spacing':.08,'text-max-width':7,'text-padding':4,'symbol-sort-key':['-',0,['get','area']],'text-optional':true}};
-  m.addLayer(Object.assign({},base,{id:'lm-park',filter:['all',PT,['!=',['get','name'],''],isP,['>=',['get','area'],big]],paint:{'text-color':d?'#a9d2a3':['match',K,'airport','#3f4449','university','#3f4449','#1f4a24'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':2.2,'text-opacity':1}}),lblBefore);
-  m.addLayer(Object.assign({},base,{id:'lm-site',minzoom:11,layout:Object.assign({},base.layout,{'text-allow-overlap':false,'text-padding':2}),filter:['all',PT,['!=',['get','name'],''],['any',['==',K,'airport'],['==',K,'university']]],paint:{'text-color':d?'#b6b09a':['match',K,'airport','#5a5f66','#7a5c2b'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':1.8,'text-opacity':.92}}),m.getLayer('place')?'place':lblBefore)})}
+  m.addLayer(Object.assign({},base,{id:'lm-park',filter:['all',PT,['!=',['get','name'],''],['!',['in',['get','name'],['literal',LM_HIDE]]],isP,['>=',['get','area'],big]],paint:{'text-color':d?'#a9d2a3':['match',K,'airport','#3f4449','university','#3f4449','#1f4a24'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':2.2,'text-opacity':1}}),lblBefore);
+  m.addLayer(Object.assign({},base,{id:'lm-site',minzoom:11,layout:Object.assign({},base.layout,{'text-allow-overlap':false,'text-padding':2}),filter:['all',PT,['!=',['get','name'],''],['!',['in',['get','name'],['literal',LM_HIDE]]],['any',['==',K,'airport'],['==',K,'university']]],paint:{'text-color':d?'#b6b09a':['match',K,'airport','#5a5f66','#7a5c2b'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':1.8,'text-opacity':.92}}),m.getLayer('place')?'place':lblBefore)})}
 // ---- WA water (NHD): USGS National Hydrography Dataset, public domain. Map A only, WA only. Ponds, lakes, river areas and their names.
 function waterNHD(m){if(cur.code!=='WA'||!m.getSource('b')||m.getSource('nhd')||!m.getStyle())return;
  const d=m.getPaintProperty('bg','background-color')==='#141b17',wc=d?'#0f2a3a':'#b3d2e5',before=m.getLayer('state')?'state':undefined,lblBefore=m.getLayer('ref')?'ref':undefined;
