@@ -48,7 +48,8 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 #dsteps li button b{flex:0 0 auto;min-width:64px;color:var(--mute);font-weight:400}#dsteps li.cur button{background:#dff2e5;font-weight:700}
 #dattr{font-size:14px;color:var(--mute);margin:8px 0 0}
 #mt-banner{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:var(--g);color:#fff;font-size:13px;padding:6px 12px;text-align:center}
-@media(max-width:760px){.maps{flex-direction:column}.m{height:46vh;min-height:280px}}
+@media(max-width:760px){.maps{flex-direction:column}.m{height:46vh;min-height:280px}.sc-row>.sc-map.m{flex:none}}
+@media(max-width:760px),(max-height:500px){.gr-leg{font-size:11px;padding:4px 7px;max-width:128px}.gr-leg b{font-size:11px}.gr-leg em{display:none}}
 /* Map popups: styled like the app's alert card (chip, bold title, key value, location, muted source) */
 .maplibregl-popup{max-width:280px!important;z-index:5}.maplibregl-popup-content{max-height:var(--mh,46vh);overflow:auto;overscroll-behavior:contain}.maplibregl-popup-content{padding:12px 14px 11px;border-radius:12px;box-shadow:0 4px 18px rgba(20,30,25,.22);font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;color:#1b2620;min-width:190px}
 .maplibregl-popup-close-button{width:24px;height:24px;font-size:18px;line-height:22px;padding:0;color:#7b857f;border:0;border-radius:50%;top:6px;right:6px;background:transparent}.maplibregl-popup-close-button:hover{background:#eef1ee;color:#1b2620}.maplibregl-popup-close-button:focus-visible{outline:2px solid #14532d}
@@ -190,7 +191,12 @@ const PROBE={};const probe=u=>PROBE[u]||(PROBE[u]=fetch(u,{headers:{Range:'bytes
 function addLate(m,pl){if(m._late)return;m._late=true;
  Promise.all(['k','ln'].filter(k=>pl.srcs[k]).map(k=>probe(pl.srcs[k].url.replace(/^pmtiles:\/\//,'')).then(ok=>{if(!ok)delete pl.srcs[k]}))).then(()=>{
  Object.entries(pl.srcs).forEach(([k,v])=>{if(!m.getSource(k))m.addSource(k,v)});
- pl.late.filter(l=>pl.srcs[l.source]||m.getSource(l.source)).forEach(l=>{const i=pl.all.indexOf(l.id);const before=pl.all.slice(i+1).find(id=>m.getLayer(id));m.addLayer(l,before)});applyShow(m)})}
+ pl.late.filter(l=>pl.srcs[l.source]||m.getSource(l.source)).forEach(l=>{const i=pl.all.indexOf(l.id);const before=pl.all.slice(i+1).find(id=>m.getLayer(id));m.addLayer(l,before)});applyShow(m);northMask(m)})}
+// The US hillshade tiles end at 50.0017 N. The tile row that straddles it draws no-data as dark grey, a band across BC and ON at z10. Cover everything north of the edge with the land colour, just above the hillshade.
+function northMask(m){if((cur.code!=='BC'&&cur.code!=='ON')||!m.getLayer('ic')||!m.getLayer('hs')||m.getSource('nmask'))return;const c=m.getPaintProperty('bg','background-color')||'#f1ece0';
+ m.addSource('nmask',{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[[[-180,50.0017],[-40,50.0017],[-40,85],[-180,85],[-180,50.0017]]]}}});
+ m.addLayer({id:'hs-mask',type:'fill',source:'nmask',paint:{'fill-color':c,'fill-antialias':false}},m.getLayer('ocean')?'ocean':undefined);
+ m.on('idle',()=>{const k=m.getPaintProperty('bg','background-color');if(k&&m.getLayer('hs-mask')&&m.getPaintProperty('hs-mask','fill-color')!==k)m.setPaintProperty('hs-mask','fill-color',k)})}
 function liveAdd(m){const go2=()=>{if(window.MCOwnLayers&&!m._own){m._own=1;try{MCOwnLayers.add(m,cur.code)}catch(e){console.warn('own layers',e)}}};go2();if(!m._own)window.addEventListener('load',go2);const go=()=>{if(window.MCLiveLayers&&!m._live){m._live=1;try{MCLiveLayers.add(m,cur.code)}catch(e){console.warn('live layers',e)}}};go();if(!m._live)window.addEventListener('load',go)}
 // Dots are drawn by circle layers, which labels ignore. Each one gets a clear icon on top so street and highway
 // labels move out from under it. The follow-me dot is a page element, so it gets a point source of its own.
@@ -198,7 +204,7 @@ function blockLabels(m){if(!m.isStyleLoaded()&&!m.getStyle())return;
  if(!m.getSource('mepos')){m.addSource('mepos',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'mepos-blk',type:'symbol',source:'mepos',layout:{'icon-image':'blank','icon-size':12,'icon-allow-overlap':true,'icon-ignore-placement':false}})}
  m.getStyle().layers.filter(l=>l.type==='circle'&&l.id!=='mp'&&!/-blk$/.test(l.id)).forEach(l=>{const b=l.id+'-blk';
   if(!m.getLayer(b)){const n={id:b,type:'symbol',source:l.source,layout:{'icon-image':'blank','icon-size':10,'icon-allow-overlap':true,'icon-ignore-placement':false}};
-   if(l['source-layer'])n['source-layer']=l['source-layer'];if(l.filter)n.filter=l.filter;if(l.minzoom)n.minzoom=l.minzoom;m.addLayer(n)}
+   if(l['source-layer'])n['source-layer']=l['source-layer'];if(l.filter)n.filter=l.filter;if(l.minzoom)n.minzoom=l.minzoom;const ownLbl={'live-cam-c':'live-cam-n','live-border':'live-border-l','own-draw':'own-draw-l'}[l.id];m.addLayer(n,ownLbl&&m.getLayer(ownLbl)?ownLbl:undefined)}
   const v=m.getLayoutProperty(l.id,'visibility')||'visible';if((m.getLayoutProperty(b,'visibility')||'visible')!==v)m.setLayoutProperty(b,'visibility',v)})}
 // Map A only: quieter, consistent overlay styling. Layers are shared with Map B by id, so this runs after they exist and only touches Map A.
 const ART={
@@ -407,10 +413,10 @@ function canadaLayers(m){if((cur.code!=='BC'&&cur.code!=='ON')||!m.getSource('b'
    const h=MCPop.html({chip:'Lanes',color:'#4b5a52',title:q.ref||q.c||'Road',value:val,loc:'',detail:q.dir==='Both'?'Total through lanes, both directions.':'Through lanes in each direction of a divided road.',source:'Source: Ontario Road Network (Open Government Licence - Ontario)'});
    wlPop(m,e,h)});
   m.on('mouseenter','onl-hit',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','onl-hit',()=>m.getCanvas().style.cursor='')}}
-const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:false}});if(window.MCSideCards)MCSideCards.attach(m);
+const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:(innerWidth<=760||innerHeight<=500)}});if(window.MCSideCards)MCSideCards.attach(m);
  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
  m.on('styleimagemissing',e=>{if(e.id==='blank'&&!m.hasImage('blank'))m.addImage('blank',{width:2,height:2,data:new Uint8Array(16)});if(/^sh[IUS]$/.test(e.id)&&!m.hasImage(e.id))m.addImage(e.id,shield(e.id),{pixelRatio:2,stretchX:[[8,24]],stretchY:[[8,24]],content:[7,7,25,25]});if(e.id==='larrow'&&!m.hasImage('larrow'))m.addImage('larrow',laneArrow(),{pixelRatio:2});if((e.id==='bolt'||e.id==='pump')&&!m.hasImage(e.id))m.addImage(e.id,img(e.id),{pixelRatio:2})});
- m.on('load',()=>{landmarks(m);if(full===S)boundaries(m);waterNHD(m);clearanceWA(m);notableRoads(m);lanesWA(m);if(full===S){hillsWA(m);lanesORFL(m);roughRoads(m);canadaLayers(m)}});
+ m.on('load',()=>{landmarks(m);if(full===S)boundaries(m);waterNHD(m);clearanceWA(m);notableRoads(m);lanesWA(m);if(full===S){hillsWA(m);lanesORFL(m);roughRoads(m);canadaLayers(m);['src','sr'].forEach(id=>{if(m.getLayer(id))m.setLayerZoomRange(id,(cur.code==='BC'||cur.code==='ON')?9:7.5,24)})}});
  m.on('load',()=>{m.resize();applyShow(m);liveAdd(m);if(full===S){artisan(m);m.on('idle',()=>artisan(m))}m.once('idle',()=>addLate(m,pl));setTimeout(()=>addLate(m,pl),2500);m.on('idle',()=>blockLabels(m));m.on('idle',()=>{const L=m.getStyle().layers;if(m.getLayer('place')&&L[L.length-1].id!=='place'){const syms=L.filter(l=>l.type==='symbol').map(l=>l.id);if(syms[syms.length-1]!=='place')m.moveLayer('place')}})});
  m.on('click',e=>{const p=e.point;const fs=m.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['fuel','mp'].filter(x=>m.getLayer(x))});if(!fs.length)return;const q=fs[0].properties;
   const h=fs[0].layer.id==='mp'?MCPop.html({chip:'Mile marker',color:'#2f7d62',title:'Mile marker',value:String(q.mp),loc:q.r||'',source:''}):MCPop.html({chip:q.t==='EV'?'EV charger':'Fuel and charging',color:q.t==='EVF'||q.t==='EV'?'#7c3aed':'#0e7490',title:q.n||'Station',value:({EVF:'DC fast',EV:'Level 2'}[q.t]||''),loc:({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel'),detail:q.d||'',source:'Source: US DOE AFDC'});
