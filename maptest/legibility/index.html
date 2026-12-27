@@ -267,8 +267,8 @@ function lgApply(m){if(!m||!m.getStyle()||!m.getLayer('bg')||!m.getLayer('i'))re
  lab('mpl',16,P.mk);sl('mpl','text-offset',[0,1.15]);zr('mpl',10,24);
  sp('mp','circle-color',P.mk);sp('mp','circle-radius',ZI.concat([8,2.5,12,5,15,6.5]));sp('mp','circle-opacity',1);sp('mp','circle-stroke-color',P.halo);sp('mp','circle-stroke-width',1.5);
  // closures, crashes, work zones, hazards: the shared icons (own-layers.js) drawn larger, with the word shown from z9
- ['closed','crash','work','hazard'].forEach(k=>{const id='own-'+k+'-i';sl(id,'icon-size',ZI.concat([6,.85,10,1.15,14,1.4]));sl(id,'text-size',16);sl(id,'text-field',['step',['zoom'],'',9,MCIncIcons.kinds[k][0]]);sl(id,'text-offset',[0,1.3]);sp(id,'text-halo-color',P.halo);sp(id,'text-halo-width',3.5);sp(id,'text-color',night?'#ff9b8f':MCIncIcons.kinds[k][2]);
-  sl('own-'+k+'-cn','text-size',16);sp('own-'+k+'-cl','circle-radius',['step',['get','point_count'],19,10,23,50,27])});
+ ['closed','crash','work','hazard'].forEach(k=>{const id='own-'+k+'-i';const sm=k==='work'||k==='hazard';sl(id,'icon-size',ZI.concat(sm?[9,.38,12,.55,15,.7]:[9,.55,12,.75,15,.95]));sl(id,'text-size',14);sl(id,'text-field',['step',['zoom'],'',sm?13:11,MCIncIcons.kinds[k][0]]);sl(id,'text-offset',[0,1.1]);sp(id,'text-halo-color',P.halo);sp(id,'text-halo-width',3.5);sp(id,'text-color',night?'#ff9b8f':MCIncIcons.kinds[k][2]);
+  sl('own-'+k+'-cn','text-size',13);sp('own-'+k+'-cl','circle-radius',['step',['get','point_count'],sm?11:15,10,sm?14:19,50,sm?16:22])});
  sl('lg-sample-i','icon-size',ZI.concat([6,.85,10,1.15,14,1.4]));sl('lg-sample-i','text-size',16);sl('lg-sample-i','text-offset',[0,1.3]);sp('lg-sample-i','text-halo-width',3.5);sp('lg-sample-i','text-halo-color',P.halo);
  lgLanes(m,P,night,sp,sl,vis,zr)}
 // ---------- Map A large type: lanes. One fade from the fat road to lane ribbons (z14.5 to 15.5), fewer and larger arrows that yield to labels,

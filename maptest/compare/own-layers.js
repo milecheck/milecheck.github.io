@@ -21,7 +21,7 @@
   var ftin = function (i) { return Math.floor(i / 12) + ' ft ' + Math.round(i % 12) + ' in'; };
 
   function incidents(d, st) {
-    var out = [];
+    var out = [], seenW = {};
     ((d && d['incident-reports']) || []).forEach(function (r) {
       var t = r['event-type-id'], loc = r.location || {}, sl = loc['start-location'] || {};
       var la = +sl['start-lat'], lo = +sl['start-long']; if (!ok(la, lo)) return;
@@ -29,6 +29,7 @@
       var closed = (t === 'CL') || (/\b(closed|closure)\b/i.test(txt) && !/\b(ramp|exit|rest area|shoulder|lane)\b/i.test(txt));
       var cat = t === 'AC' || /\b(crash|collision|wreck|overturned)\b/i.test(txt) ? 'crash' : closed ? 'closed' : t === 'RW' ? 'work' : 'hazard';
       var rt = (loc['route-id'] || '').trim(), mp = parseFloat(sl['start-mile-marker']);
+      if (cat === 'work') { var wk = rt + '|' + txt.slice(0, 50).toLowerCase(); if (seenW[wk]) return; seenW[wk] = 1; }
       out.push(pt(lo, la, { cat: cat, t: (cat === 'crash' ? 'Crash' : cat === 'closed' ? 'Closure' : cat === 'work' ? 'Work zone' : t === 'WE' ? 'Weather' : 'Hazard') + (rt ? ' · ' + rt : ''), d: (mp > 0 ? 'Mile ' + mp + '. ' : '') + cut(txt, 420) }));
     });
     return out;
@@ -72,7 +73,7 @@
   }
 
   // ---- Incident icons (closure, crash, work zone, hazard). Shapes differ so they read without color: red circle with a bar, red-orange burst with "!",
-  // amber diamond with a cone, yellow triangle with "!". White halo, 32 px at size 1. Shared with the legibility page through window.MCIncIcons.
+  // amber diamond with a cone, yellow triangle with "!". White halo, 32 px at size 1 (work and hazard drawn at 10 to 18 px, closed and crash 14 to 24 px). Shared with the legibility page through window.MCIncIcons.
   var INC = { closed: ['Closed', '#d00000', '#9b0000'], crash: ['Crash', '#c2410c', '#9a3412'], work: ['Work', '#f59e0b', '#92400e'], hazard: ['Hazard', '#facc15', '#854d0e'] };
   function incImg(k) {
     var n = 64, c = document.createElement('canvas'); c.width = c.height = n; var x = c.getContext('2d'), col = INC[k][1], i, a, r;
@@ -89,15 +90,17 @@
     return x.getImageData(0, 0, n, n);
   }
   function incEnsure(m) { Object.keys(INC).forEach(function (k) { if (!m.hasImage('mcinc-' + k)) m.addImage('mcinc-' + k, incImg(k), { pixelRatio: 2 }); }); }
-  var ZS = ['interpolate', ['linear'], ['zoom'], 5, .62, 9, .8, 12, .95, 15, 1.05];
+  // Sizes in px = number x 32. Work zones and hazards stay small (10 px at z9 to 18 px at z15). Closures and crashes run a bit larger (14 to 24 px).
+  var ZSM = ['interpolate', ['linear'], ['zoom'], 9, .31, 12, .45, 15, .56], ZSB = ['interpolate', ['linear'], ['zoom'], 6, .38, 9, .44, 12, .6, 15, .75];
   function incLayers(m, k, vis, f) {
     var id = 'own-' + k, src = 'own-inc-' + k;
     if (!m.getSource(src)) m.addSource(src, { type: 'geojson', cluster: true, clusterRadius: 46, clusterMaxZoom: 13, data: { type: 'FeatureCollection', features: f } });
     if (m.getLayer(id + '-i')) return;
-    m.addLayer({ id: id + '-cl', type: 'circle', source: src, filter: ['has', 'point_count'], layout: { visibility: vis }, paint: { 'circle-color': INC[k][1], 'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 50, 23], 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
-    m.addLayer({ id: id + '-cn', type: 'symbol', source: src, filter: ['has', 'point_count'], layout: { visibility: vis, 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['bold'], 'text-size': 14, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': k === 'work' || k === 'hazard' ? '#111' : '#fff' } });
-    m.addLayer({ id: id + '-i', type: 'symbol', source: src, filter: ['!', ['has', 'point_count']], layout: { visibility: vis, 'icon-image': 'mcinc-' + k, 'icon-size': ZS, 'icon-allow-overlap': false, 'icon-padding': 3, 'symbol-sort-key': { closed: 0, crash: 1, work: 2, hazard: 3 }[k],
-      'text-field': ['step', ['zoom'], '', 10.5, INC[k][0]], 'text-font': ['bold'], 'text-size': 12, 'text-anchor': 'top', 'text-offset': [0, 1.15], 'text-optional': true, 'text-padding': 2 },
+    var small = k === 'work' || k === 'hazard', mz = small ? 10 : 0, ZS = small ? ZSM : ZSB;
+    m.addLayer({ id: id + '-cl', type: 'circle', source: src, minzoom: mz, filter: ['has', 'point_count'], layout: { visibility: vis }, paint: { 'circle-color': INC[k][1], 'circle-radius': ['step', ['get', 'point_count'], small ? 9 : 12, 10, small ? 11 : 15, 50, small ? 13 : 18], 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
+    m.addLayer({ id: id + '-cn', type: 'symbol', source: src, minzoom: mz, filter: ['has', 'point_count'], layout: { visibility: vis, 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['bold'], 'text-size': small ? 10 : 12, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': k === 'work' || k === 'hazard' ? '#111' : '#fff' } });
+    m.addLayer({ id: id + '-i', type: 'symbol', source: src, minzoom: mz, filter: ['!', ['has', 'point_count']], layout: { visibility: vis, 'icon-image': 'mcinc-' + k, 'icon-size': ZS, 'icon-allow-overlap': false, 'icon-padding': 3, 'symbol-sort-key': { closed: 0, crash: 1, work: 2, hazard: 3 }[k],
+      'text-field': ['step', ['zoom'], '', small ? 13 : 11, INC[k][0]], 'text-font': ['bold'], 'text-size': small ? 11 : 12, 'text-anchor': 'top', 'text-offset': [0, small ? .9 : 1.1], 'text-optional': true, 'text-padding': 2 },
       paint: { 'text-color': INC[k][2], 'text-halo-color': '#fff', 'text-halo-width': 2.4 } });
   }
   window.MCIncIcons = { ensure: incEnsure, kinds: INC };
