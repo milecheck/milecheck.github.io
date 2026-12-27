@@ -863,6 +863,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  window.__lift={set:n=>setLvl(pv(n),false),get:()=>auto?'auto':lvl,smart:()=>({s:SM.s,t:SM.t,m:SM.m,hz:SM.hz,n:SM.n,why:SM.why,pitch:CAM.PITCH})};
  window.__navBridge={get R(){return R},get nav(){return nav},get G(){return G},get A(){return A},get B(){return B},get from(){return from},get dest(){return dest},route,near3,closPen,build,doRoute,tollPen};
  window.__navT={get RCH(){return RCH},get R(){return R},get nav(){return nav},map,CAM,laneCountAt,pointAt,route:async(f,d)=>{from=f;dest=d;$('routeC').style.display='block';await doRoute()}};
+ if(map.isStyleLoaded())apply()}
 
 // ---- Lane view (experimental), Leah 12/26: "see what lane you are literally driving in, kind of like a Tesla".
 // Off by default. ?lanelevel=1 or the switch in the layers panel turns it on. ?lanelevel=demo runs a mock driver so the look can be judged.
