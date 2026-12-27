@@ -1,8 +1,8 @@
 // Elevation lines (topographic contours) for Map A. Off by default. ?contours=1 or ?elev=1 turns it on, the checkbox remembers the choice.
 // Contours are drawn in the browser from USGS 3DEP based elevation tiles (AWS Terrain Tiles, terrarium) with maplibre-contour (BSD-3-Clause, vendored). Feet.
 (function(){
-var KEY='mcContours',DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',dem=null,url=null;
-function wanted(){var q=new URLSearchParams(location.search);if(q.get('contours')==='0'||q.get('elev')==='0')return false;if(q.get('contours')==='1'||q.get('elev')==='1')return true;try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+var KEY='mcContours2',DEM='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',dem=null,url=null;
+function wanted(){var q=new URLSearchParams(location.search);if(q.get('contours')==='0'||q.get('elev')==='0')return false;if(q.get('contours')==='1'||q.get('elev')==='1'||q.get('layers')==='all')return true;if(q.get('layers')==='none')return false;try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
 function setWanted(on){try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}}
 function ensure(){if(url)return true;if(!window.mlcontour||!window.maplibregl)return false;
  dem=new mlcontour.DemSource({url:DEM,encoding:'terrarium',maxzoom:12,worker:true,cacheSize:100,timeoutMs:10000});dem.setupMaplibre(maplibregl);
@@ -21,7 +21,7 @@ function add(m){if(!ensure()||m.getSource('ctr'))return;
 function apply(m){var on=wanted();['ctr-halo','ctr-minor','ctr-major','ctr-lbl'].forEach(function(id){if(m.getLayer(id))m.setLayoutProperty(id,'visibility',on?'visible':'none')})}
 function ui(maps){var box=document.getElementById('layers');if(!box||document.getElementById('ctrbox'))return;
  var l=document.createElement('label');l.innerHTML='<input type="checkbox" id="ctrbox"> Elevation lines (feet)';box.appendChild(l);var c=l.firstChild;c.checked=wanted();
- c.onchange=function(){setWanted(c.checked);var q=new URLSearchParams(location.search);if(q.has('contours')||q.has('elev')){q.delete('contours');q.delete('elev');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+ c.onchange=function(){setWanted(c.checked);var q=new URLSearchParams(location.search);if(q.has('contours')||q.has('elev')||/^(all|none)$/.test(q.get('layers')||'')){q.delete('contours');q.delete('elev');if(/^(all|none)$/.test(q.get('layers')||''))q.delete('layers');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
   maps.forEach(function(m){try{if(c.checked)add(m);apply(m)}catch(e){}})}}
 window.MCContours={add:function(m){if(wanted())add(m);else if(window.mlcontour)add(m)},apply:apply,ui:ui,wanted:wanted};
 })();
