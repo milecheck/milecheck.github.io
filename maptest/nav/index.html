@@ -78,6 +78,9 @@
 #loc{position:absolute;right:12px;bottom:max(110px,calc(env(safe-area-inset-bottom) + 110px));z-index:4;width:44px;height:44px;border:0;border-radius:12px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);cursor:pointer}
 #test{position:fixed;bottom:0;left:0;right:0;z-index:3;background:rgba(20,83,45,.85);color:#fff;font-size:11px;text-align:center;padding:2px}
 .maplibregl-ctrl-bottom-right{display:none}
+#liftrow{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}#liftsw{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer}#liftsw input{width:20px;height:20px;accent-color:#14532d}
+#liftlv{display:flex;gap:6px}#liftlv button{flex:1;padding:8px 4px;min-height:44px}#liftlv button.on{outline:2px solid var(--g);background:#e7f3ec}
+#liftfog{position:fixed;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none;display:none}
 @media(min-width:900px){#top{left:16px;top:16px}.sheet{left:16px;transform:none;bottom:auto;top:84px}}
 </style><link rel="stylesheet" href="/maptest/glass.css">  <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
@@ -97,6 +100,7 @@
  <div id="chips"></div></div>
 <button id="lay" aria-label="Map views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16201b" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
 <div id="layp" class="card"><button data-v="map" class="on">Map</button><button data-v="terrain">Terrain</button><button data-v="sat">Satellite</button><button data-v="dark">Dark</button>
+<div class="fh">Lane lift</div><div id="liftrow"><label id="liftsw"><input type="checkbox" id="liftOn"> Lane lift</label><div id="liftlv" role="group" aria-label="Lane lift strength"><button type="button" data-l="1">Subtle</button><button type="button" data-l="2">Medium</button><button type="button" data-l="3">Strong</button></div></div>
 <div class="fh">Show on map</div><div id="flt"></div></div>
 <div id="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" aria-label="Show whole route">Route</button></div><button id="loc" aria-label="Show my location"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16201b"><path d="M21 3 3 10.5l7.5 2.6L13 21z"/></svg></button>
 <div id="place" class="card sheet"><button class="x" data-close aria-label="Close">&times;</button><h2 id="pN"></h2><div class="sub" id="pS"></div>
@@ -622,5 +626,42 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  if(now-mpLast>700){mpLast=now;const pp=map.project(pos);const fs=map.getLayer('mp')?map.queryRenderedFeatures([[pp.x-70,pp.y-70],[pp.x+70,pp.y+70]],{layers:['mp']}):[];
   if(fs.length){let best=fs[0],bd=1e9;for(const qq of fs){const g=qq.geometry.coordinates,dd=hav(g[0],g[1],pos[0],pos[1]);if(dd<bd){bd=dd;best=qq}}$('mm').style.display='block';$('mmN').textContent=best.properties.mp;$('mmR').textContent=String(best.properties.r||'').replace(/^SR (5|82|90|182|205|405|705)$/,'I-$1')}}
  nav.raf=requestAnimationFrame(tick)}
+
+// ---- Lane lift (Leah 12/26): your road rises like a raised ribbon, the rest drops back. Default OFF.
+// ?lift=1|2|3 turns it on for this visit, ?lift=0 or no flag = today's look (unless the panel switch saved a level).
+// All fake depth: line layers with blur + offset, one veil layer, one CSS haze. Nothing runs per frame.
+{const LV={1:{veil:.3,pitch:57,sh:[7,10,.34],wall:3,glow:.3,fog:.35,w:1.05},2:{veil:.5,pitch:61,sh:[12,16,.46],wall:5,glow:.45,fog:.58,w:1.15},3:{veil:.58,pitch:65,sh:[18,24,.58],wall:8,glow:.6,fog:.78,w:1.3}};
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,PITCH0=CAM.PITCH;
+ let lvl=0;const qf=new URLSearchParams(location.search).get('lift');
+ if(qf!==null)lvl=Math.max(0,Math.min(3,parseInt(qf,10)||0));else{try{lvl=Math.max(0,Math.min(3,parseInt(localStorage.getItem('mc-lanelift')||'0',10)||0))}catch(e){}}
+ const fog=document.createElement('div');fog.id='liftfog';document.body.appendChild(fog);
+ const W=(a,b)=>['interpolate',['linear'],['zoom'],5,a,15,b],MY=['liftveil','lift-glow','lift-shadow','lift-wall','lift-hi'];
+ function fogUpdate(){if(!lvl){fog.style.display='none';return}const p=map.getPitch(),k=Math.min(1,p/(LV[lvl].pitch||60));const dark=view==='dark';
+  fog.style.display=p>8?'block':'none';fog.style.opacity=reduce?1:k.toFixed(2);
+  const c=dark?'20,27,23':'244,242,236',a=LV[lvl].fog;fog.style.background='linear-gradient(to bottom,rgba('+c+','+a+') 0%,rgba('+c+','+(a*.55).toFixed(2)+') 45%,rgba('+c+',0) 100%)'}
+ function apply(){const hasL=id=>!!map.getLayer(id);MY.forEach(id=>{if(hasL(id))map.removeLayer(id)});
+  const ex=hasL('r');if(ex){map.setPaintProperty('r','line-translate',[0,0]);map.setPaintProperty('rc','line-translate',[0,0]);map.setPaintProperty('r','line-width',['interpolate',['linear'],['zoom'],5,3.5,15,10]);map.setPaintProperty('rc','line-width',['interpolate',['linear'],['zoom'],5,6,15,16]);map.setPaintProperty('r','line-color','#22c55e')}
+  CAM.PITCH=lvl?(reduce?Math.min(LV[lvl].pitch,55):LV[lvl].pitch):PITCH0;try{map.setMaxPitch(lvl?70:60)}catch(e){}
+  if(!lvl||!ex){fogUpdate();return}
+  const L=LV[lvl],dk=view==='dark',land=map.getPaintProperty('bg','background-color')||'#f4f2ec';
+  map.addLayer({id:'liftveil',type:'background',paint:{'background-color':land,'background-opacity':L.veil}},'selr');
+  if(hasL('ref'))map.moveLayer('ref','selr');
+  const wd=(a,b)=>W(a*L.w,b*L.w),sp={'line-cap':'round','line-join':'round'};
+  map.addLayer({id:'lift-glow',type:'line',source:'route',layout:sp,paint:{'line-color':'#4ade80','line-width':W(10*L.w,34*L.w),'line-blur':W(6,16),'line-opacity':L.glow}},'rc');
+  map.addLayer({id:'lift-shadow',type:'line',source:'route',layout:sp,paint:{'line-color':'#000','line-width':W(8*L.w,22*L.w),'line-blur':W(2,L.sh[0]),'line-translate':[L.sh[1]*.7,L.sh[1]],'line-translate-anchor':'viewport','line-opacity':Math.min(.85,L.sh[2]*(dk?1.6:1))}},'rc');
+  map.addLayer({id:'lift-wall',type:'line',source:'route',layout:sp,paint:{'line-color':'#0a3a1c','line-width':W(6*L.w+L.wall*.4,16*L.w+L.wall*.9),'line-translate':[L.wall*.25,L.wall*.6],'line-translate-anchor':'viewport'}},'rc');
+  map.setPaintProperty('rc','line-width',W(5*L.w+2,13*L.w+3));map.setPaintProperty('r','line-width',wd(3.5,10));
+  map.setPaintProperty('rc','line-translate',[0,-L.wall*.2]);map.setPaintProperty('r','line-translate',[-L.wall*.12,-L.wall*.5]);map.setPaintProperty('r','line-color','#2ee06d');
+  map.addLayer({id:'lift-hi',type:'line',source:'route',layout:sp,paint:{'line-color':'#d9ffe6','line-width':W(.6,2.2),'line-translate':[-L.wall*.3,-L.wall*.5-1],'line-translate-anchor':'viewport','line-opacity':.75,'line-blur':.4}},'pts');
+  fogUpdate()}
+ function sync(){const on=$('liftOn');if(!on)return;on.checked=lvl>0;[...$('liftlv').children].forEach(b=>b.classList.toggle('on',+b.dataset.l===lvl))}
+ function setLvl(n,save){lvl=n;if(save){try{localStorage.setItem('mc-lanelift',String(n))}catch(e){}}sync();apply();if(nav)nav.userUntil=0}
+ const lastOn=()=>{let v=2;try{v=parseInt(localStorage.getItem('mc-lanelift-last')||'2',10)||2}catch(e){}return v};
+ $('liftrow').addEventListener('click',e=>e.stopPropagation());
+ $('liftOn').onchange=e=>setLvl(e.target.checked?lastOn():0,true);
+ $('liftlv').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('mc-lanelift-last',b.dataset.l)}catch(x){}setLvl(+b.dataset.l,true)};
+ map.on('style.load',apply);map.on('pitch',fogUpdate);sync();
+ window.__lift={set:n=>setLvl(n,false),get:()=>lvl};
+ if(map.isStyleLoaded())apply()}
 })();
 </script><a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener" style="position:fixed;left:6px;bottom:4px;z-index:5;font:11px -apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:4px;text-decoration:none">Privacy</a></body></html>
