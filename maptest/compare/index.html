@@ -79,20 +79,43 @@ h1{font-size:20px;margin:4px 0 2px}p.sub{margin:0 0 4px;font-size:14px}main{padd
 .tbox.fs{position:fixed;inset:0;z-index:100000;height:100dvh;min-height:0;border-radius:0;border:0;width:100vw;margin:0}
 .tbox.fs .tfs{display:none}.tbox.fs .tex{display:block}.tbox:fullscreen{width:100vw;height:100vh;border-radius:0}
 body.navlock{overflow:hidden}.tph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b675f}
-#toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #d5dad6;margin:0 -16px;padding:6px 16px;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;font-size:14px}
-#toc a{color:#14532d;font-weight:600;min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
-#toc summary{display:none}
-@media(max-width:760px){#toc{display:block;padding:0 16px}#toc summary{display:flex;align-items:center;min-height:44px;font-weight:700;color:#14532d;cursor:pointer}#toc a{display:flex;border-top:1px solid #eef1ee}}
-@media(min-width:761px){#toc details>*{display:contents}}
+/* page polish */
+html{scroll-behavior:smooth}
+#toc{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -16px 8px;padding:8px 16px;display:flex;gap:8px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#toc::-webkit-scrollbar{display:none}
+#toc .tocl{flex:none;font-size:12px;color:var(--mute);margin-right:4px}
+#toc a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:8px 14px;border:1px solid var(--g);border-radius:20px;background:#fff;color:var(--g);font-size:14px;font-weight:700;text-decoration:none}
+#toc a.on{background:var(--g);color:#fff}
+@media(max-width:760px){#toc .tocl,#bar .tl{display:none}}
+main{padding-top:0}
+h1,.tsec h2{font-size:26px;line-height:1.2;margin:0 0 4px}
+h1{margin-top:24px}
+.tsec{margin:40px 0 8px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:56px}
+#maps+#top+h1,h1{scroll-margin-top:56px}
+p.sub{font-size:15px;color:var(--mute);margin:0 0 12px;line-height:1.4}
+#bar,.tools{gap:8px;margin:0 0 10px}
+#bar .tl{font-size:15px}
+#bar select,#bar button,.chips button,#dir button,#lookcond button{font-size:15px;min-height:40px}
+#bar select{padding:6px 10px}
+#bar button,#lookcond button{padding:6px 14px}
+@media(pointer:coarse){#bar select,#bar button,.chips button,#dir button,#lookcond button{min-height:44px}}
+.chips{position:relative;gap:8px;padding:0 24px 4px 0;margin:0 0 12px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);scrollbar-width:thin}
+.chips button{padding:6px 14px}
+.lab{font-size:15px}
+.tfs,.tex{font-size:15px;min-height:44px}
 </style>
 </head><body>
 <header>MileCheck map test</header>
 <main>
-<nav id="toc" aria-label="On this page"><details open><summary>On this page</summary><a href="#maps">Map A vs Map B</a><a href="#legibility">Which map is easier to read?</a><a href="#ahead">The road ahead</a><a href="#exits">Exit options</a><a href="#navtest">Navigation test</a></details></nav>
-<script>if(matchMedia('(max-width:760px)').matches){var d=document.querySelector('#toc details');d.open=false;d.addEventListener('click',function(e){if(e.target.tagName==='A')d.open=false})}</script>
+<nav id="toc" aria-label="On this page"><span class="tocl">On this page</span><a href="#maps">Maps A/B</a><a href="#legibility">Readability</a><a href="#ahead">Road ahead</a><a href="#navtest">Navigation</a></nav>
+
+<script>document.addEventListener('DOMContentLoaded',function(){var l=[].slice.call(document.querySelectorAll('#toc a'));var t={maps:document.querySelector('h1')};l.forEach(function(a){var id=a.hash.slice(1);if(id!=='maps')t[id]=document.getElementById(id)});
+function on(id){l.forEach(function(a){var m=a.hash==='#'+id;a.classList.toggle('on',m);if(m){a.setAttribute('aria-current','true');var n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')})}
+on('maps');if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.dataset.toc)})},{rootMargin:'-25% 0px -65% 0px'});
+Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}})});</script>
 <span id="maps"></span><span id="top"></span><h1>Map A vs Map B</h1>
-<p class="sub">Two maps of the same place, with the same things drawn on top. They move together, and the switches below change both maps at once. Look around, then tell us which one you would rather use and why.</p>
-<p class="sub">Map A against Map B, then four more test views further down this page.</p>
+<p class="sub intro">Two maps of the same place that move together. Look around, then tell us which one you would rather use.</p>
 <div id="bar" role="group" aria-label="Map controls"><label class="tl" for="statesel">State:</label><select id="statesel" aria-label="State or province"><optgroup label="United States"><option value="az">Arizona</option><option value="ca">California</option><option value="co">Colorado</option><option value="fl">Florida</option><option value="id">Idaho</option><option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option><option value="nm">New Mexico</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option><option value="or">Oregon</option><option value="sd">South Dakota</option><option value="tx">Texas</option><option value="ut">Utah</option><option value="wa">Washington</option><option value="wi">Wisconsin</option><option value="wy">Wyoming</option></optgroup><optgroup label="Canada"><option value="ab">Alberta</option><option value="bc">British Columbia</option><option value="mb">Manitoba</option><option value="on">Ontario</option><option value="sk">Saskatchewan</option></optgroup></select>
 <span id="looks" role="group" aria-label="Look for Map A"><label class="tl" for="look">Look:</label>
 <select id="look" aria-label="Look for Map A"><option value="default">Default</option><option value="c2">C2 Night Red</option><option value="c9">C9 Weather Skin</option><option value="c10">C10 Lane Ribbon</option><option value="a3">A3 Road Anatomy</option><option value="a4">A4 Newspaper</option><option value="g7">G7 Thermal Receipt</option><option value="g10">G10 Hazard Stencil</option></select>
@@ -127,9 +150,8 @@ body.navlock{overflow:hidden}.tph{position:absolute;inset:0;display:flex;align-i
 <details id="credits"><summary>Routing and search credits</summary><p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Canada map data: Contains information licensed under the Open Government Licence - Canada. Ontario lane counts: Contains information licensed under the Open Government Licence - Ontario. Alberta roads and lanes: Contains information licensed under the Open Government Licence - Alberta. Saskatchewan highways: Contains information licensed under the Open Government Licence - Canada (Government of Saskatchewan). Manitoba highways and projects: Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB). Test only, not for real driving.</p></details>
 <section class="tsec" id="legibility"><h2>Which map is easier to read?</h2><p class="sub">Readability numbers and side-by-side views, so you can see which map is easier on the eyes.</p>
 <div class="tbox" data-src="/maptest/legibility/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
-<section class="tsec" id="ahead"><h2>The road ahead</h2><p class="sub">The next 20 miles from where you are: crashes, closures, weather, cameras and bridges, in order.</p>
+<section class="tsec" id="ahead"><h2>The road ahead</h2><p class="sub">The next 20 miles from where you are: crashes, closures, weather, cameras and bridges, in order. The exits on that list show the last exit before a crash or closure.</p>
 <div class="tbox" data-src="/maptest/ahead/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
-<div id="exits" class="tsec" style="margin:-6px 0 0"><p class="sub">Exit options: the exits on that same list show the last exit before a crash or closure, with its name and distance. It is part of The road ahead above.</p></div>
 <section class="tsec" id="navtest"><h2>Navigation test</h2><p class="sub">Pick a route chip, press Start, and drive it on our own map. Lane lift is in the layers button on the map. Routes use Census highway data and are not for real driving.</p>
 <div class="tbox" data-src="/maptest/nav/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
 <script>(function(){
