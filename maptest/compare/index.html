@@ -197,7 +197,7 @@ Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}
 var q=new URLSearchParams(location.search);
 function init(box){
  var fsb=box.querySelector('.tfs'),xb=box.querySelector('.tex'),fr=null,native=false;
- function load(){if(fr)return;var o=new URLSearchParams();o.set('embed','1');['lift','lanes','state'].forEach(function(k){if(q.has(k))o.set(k,q.get(k))});
+ function load(){if(fr)return;var o=new URLSearchParams();o.set('embed','1');['lift','lanes','state','layers'].forEach(function(k){if(q.has(k))o.set(k,q.get(k))});
   fr=document.createElement('iframe');fr.src=box.dataset.src+'?'+o;fr.title=box.parentNode.querySelector('h2').textContent;fr.setAttribute('allow','geolocation');fr.setAttribute('allowfullscreen','');
   fr.onload=function(){var p=box.querySelector('.tph');if(p)p.remove()};box.insertBefore(fr,box.firstChild)}
  box._load=load;
@@ -369,7 +369,14 @@ let cur=STATES.wa,S,ESRI;
 function buildStyles(){S=style(false,cur);/* these states' water files have no 'river' layer; drawing riverl there logs a style error */if(/^(WA|OR|FL|ID|MT|CA|CO)$/.test(cur.code))S.layers=S.layers.filter(l=>l.id!=='riverl');if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.f)S.sources.f.attribution='Chargers and fuel: US DOE AFDC';
  ESRI={version:8,glyphs:S.glyphs,sources:Object.assign({e:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Esri'}},S.sources.m?{m:S.sources.m}:{},S.sources.q?{q:S.sources.q}:{},S.sources.f?{f:S.sources.f}:{},{a:S.sources.a}),
  layers:[{id:'bg',type:'background',paint:{'background-color':'#f4f2ec'}},{id:'e',type:'raster',source:'e'}].concat(S.layers.filter(l=>OVER.has(l.id)))}}
-const show={};Object.keys(GROUPS).forEach(k=>show[k]=true);
+// Every optional layer starts off (Leah 12/26). Layers with no checkbox (alerts) keep their old state. ?layers=all or ?layers=none, ?mp=1 style flags per layer.
+const show={};{const Q=new URLSearchParams(location.search),LM=(Q.get('layers')||'').toLowerCase(),boxes=document.querySelectorAll('#layers input[data-g]');
+ Object.keys(GROUPS).forEach(k=>show[k]=true);
+ boxes.forEach(i=>{const k=i.dataset.g;show[k]=['1','true','on'].indexOf(Q.get(k))>-1||(LM==='all'?true:LM==='none'?false:false);i.checked=show[k]});const lpe=document.getElementById('lp');if(lpe)lpe.dispatchEvent(new Event('change',{bubbles:true}))}
+// Switch one layer on from code (preset chips). Finds the checkbox by key in any of the layer groups and fires its own change handler.
+function layerOn(k){const b=document.querySelector('#lp input[data-g="'+k+'"],#lp input[data-own="'+k+'"],#lp input[data-live="'+k+'"],#lp input[data-lyr="'+k+'"]');if(!b)return false;if(!b.checked){b.checked=true;b.dispatchEvent(new Event('change',{bubbles:true}))}return true}
+// Preset chips that show one thing: switch on the layers they are about (keys that are not in the list yet are skipped).
+function chipLayers(t){(/planned lanes/i.test(t)?['planned','newlanes','lanes']:/\(new\)/i.test(t)?['newlanes','lanes']:[]).forEach(layerOn)}
 const img=n=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';
  if(n==='bolt'){x.beginPath();x.moveTo(18,3);x.lineTo(7,18);x.lineTo(15,18);x.lineTo(13,29);x.lineTo(25,13);x.lineTo(17,13);x.lineTo(19,3);x.closePath();x.fill()}
  else{x.fillRect(8,7,11,19);x.fillRect(6,25,15,3);x.lineWidth=2;x.beginPath();x.moveTo(19,12);x.lineTo(24,15);x.lineTo(24,23);x.stroke();x.fillStyle='#0e7490';x.fillRect(10,9,7,5)}
@@ -705,7 +712,7 @@ function buildMaps(){buildStyles();maps=(order==='OE'?[S,ESRI]:[ESRI,S]).map((st
  dots=maps.map(m=>{const d=document.createElement('div');d.className='me';return new maplibregl.Marker({element:d,pitchAlignment:'map',rotationAlignment:'map'})});
  window.__cmpMaps=maps;requestAnimationFrame(()=>maps.forEach(m=>m.resize()))}
 document.getElementById('layers').onchange=e=>{const k=e.target.dataset&&e.target.dataset.g;if(!k)return;show[k]=e.target.checked;maps.forEach(m=>{try{if(m.getStyle())applyShow(m)}catch(x){}})};
-document.getElementById('chips').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;const [a,b,z]=v.split(',').map(Number);if(follow)setFollow(false);maps[0].jumpTo({center:[b,a],zoom:z-1})};
+document.getElementById('chips').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;const [a,b,z]=v.split(',').map(Number);if(follow)setFollow(false);maps[0].jumpTo({center:[b,a],zoom:z-1});chipLayers(e.target.textContent)};
 // Navigation view: tilted and turned so the way you face (or drive) is up.
 const navBtn={setAttribute(){}},meBtn=document.getElementById('me'),nmsg=document.getElementById('navmsg');
 const say=t=>{nmsg.textContent=t};

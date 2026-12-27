@@ -5,12 +5,14 @@
   var maps = [], state = null, on = {}, built = false, cache = {};
   // key, label, default, color
   var L = [
-    ['closed', 'Closures', 1, '#dc2626'], ['crash', 'Crashes', 1, '#b91c1c'], ['work', 'Work zones', 1, '#f59e0b'],
-    ['hazard', 'Hazards', 1, '#f97316'], ['wx', 'Road weather', 0, '#0ea5e9'], ['draw', 'Drawbridges (Seattle)', 1, '#7c3aed'],
+    ['closed', 'Closures', 0, '#dc2626'], ['crash', 'Crashes', 0, '#b91c1c'], ['work', 'Work zones', 0, '#f59e0b'],
+    ['hazard', 'Hazards', 0, '#f97316'], ['wx', 'Road weather', 0, '#0ea5e9'], ['draw', 'Drawbridges (Seattle)', 0, '#7c3aed'],
     ['low', 'Low bridges', 0, '#d32f2f'], ['wt', 'Weight-posted bridges', 0, '#ef6c00'], ['park', 'Truck parking', 0, '#2563eb'],
     ['stop', 'Truck stops', 0, '#0f766e'], ['weigh', 'Weigh stations', 0, '#6d28d9'], ['ramp', 'Runaway truck ramps', 0, '#a16207'], ['rest', 'Rest areas', 0, '#15803d']
   ];
-  var COL = {}; L.forEach(function (l) { COL[l[0]] = l[3]; on[l[0]] = !!l[2]; });
+  // Every layer starts off (Leah 12/26). ?layers=all turns all on, ?layers=none all off, ?<key>=1 (for example ?wx=1) turns one on.
+  var Q = new URLSearchParams(location.search), LM = (Q.get('layers') || '').toLowerCase();
+  var COL = {}; L.forEach(function (l) { COL[l[0]] = l[3]; on[l[0]] = ['1', 'true', 'on'].indexOf(Q.get(l[0])) > -1 || (LM === 'all' ? true : LM === 'none' ? false : !!l[2]); });
   var BR = [['fremont', 'Fremont Bridge', 47.6476, -122.3499], ['ballard', 'Ballard Bridge', 47.6596, -122.3765], ['montlake', 'Montlake Bridge', 47.6473, -122.3045], ['south-park', 'South Park Bridge', 47.529, -122.314], ['first-ave-s', '1st Ave S Bridge', 47.542, -122.3343]];
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var cut = function (s, n) { s = String(s || ''); if (s.length <= n) return s; var c = s.slice(0, n), i = Math.max(c.lastIndexOf('. '), c.lastIndexOf(' ')); return (i > n * 0.5 ? c.slice(0, i) : c).replace(/[ ,;:]+$/, '') + '…'; };
@@ -151,6 +153,7 @@
     box.onchange = function (e) { var k = e.target.dataset && e.target.dataset.own; if (!k) return; on[k] = e.target.checked; applyVis(); };
   }
   window.MCOwnLayers = {
+    set: function (k, v) { if (!(k in on)) return false; on[k] = !!v; panel(); applyVis(); return true; },
     add: function (m, st) {
       if (state !== st) { state = st; maps = []; cache = {}; }
       maps.push(m); panel();

@@ -7,10 +7,12 @@
   var BBOX = { WA: [-124.9, 45.5, -116.9, 49.1], OR: [-124.7, 41.9, -116.4, 46.4], FL: [-87.7, 24.4, -79.9, 31.1], ID: [-117.3, 41.9, -111.0, 49.1], MT: [-116.1, 44.3, -104.0, 49.1] };
   // key, label, default on, swatch color
   var L = [
-    ['cam', 'Cameras', 1, '#0e7490'], ['plow', 'Snowplows', 0, '#0369a1'], ['border', 'Border waits', 1, '#0f7a4f'],
-    ['fire', 'Fires', 0, '#ea580c'], ['warn', 'NWS warnings', 1, '#dc2626'], ['radar', 'Radar', 0, '#16a34a']
+    ['cam', 'Cameras', 0, '#0e7490'], ['plow', 'Snowplows', 0, '#0369a1'], ['border', 'Border waits', 0, '#0f7a4f'],
+    ['fire', 'Fires', 0, '#ea580c'], ['warn', 'NWS warnings', 0, '#dc2626'], ['radar', 'Radar', 0, '#16a34a']
   ];
-  L.forEach(function (l) { on[l[0]] = !!l[2]; });
+  // Every layer starts off (Leah 12/26). ?layers=all turns all on, ?layers=none all off, ?<key>=1 (for example ?cam=1) turns one on.
+  var Q = new URLSearchParams(location.search), LM = (Q.get('layers') || '').toLowerCase();
+  L.forEach(function (l) { on[l[0]] = ['1', 'true', 'on'].indexOf(Q.get(l[0])) > -1 || (LM === 'all' ? true : LM === 'none' ? false : !!l[2]); });
   var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var getJ = function (u) { return cache[u] || (cache[u] = fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).catch(function (e) { console.warn('live-layers', e.message); return null; })); };
   var pt = function (lon, lat, p) { return { type: 'Feature', properties: p, geometry: { type: 'Point', coordinates: [lon, lat] } }; };
@@ -169,6 +171,7 @@
     return g.getImageData(0, 0, S, S);
   }
   window.MCLiveLayers = {
+    set: function (k, v) { if (!(k in on)) return false; on[k] = !!v; panel(); notes(); applyVis(); return true; },
     add: function (m, st) {
       if (state !== st) { state = st; maps = []; cache = {}; info = {}; }
       maps.push(m); panel();

@@ -462,16 +462,25 @@ $('layp').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dat
 
 // ---- on/off filters (the MileCheck app's map layers) ----
 const API='https://api.milecheckapp.com';
-const FL=[['alerts','Road alerts','#f59e0b',1],['closures','Closures and crashes','#dc2626',1],['weather','Road weather','#3b82f6',1],['cams','Traffic cameras','#0f766e',0],['plows','Snowplows','#ea580c',1],
- ['mp','Mile markers','#475569',1],['fuel','EV chargers and fuel','#7c3aed',1],['lanes','Lane lines','#9aa0a0',1],['towns','Town names','#16201b',1],['lakes','Lake and water names','#2b6a99',1],
- ['county','County lines','#9aa79f',1],['city','City limits','#00875f',1],['shade','Terrain shading','#bbb',1]];
+const FL=[['alerts','Road alerts','#f59e0b',0],['closures','Closures and crashes','#dc2626',0],['weather','Road weather','#3b82f6',0],['cams','Traffic cameras','#0f766e',0],['plows','Snowplows','#ea580c',0],
+ ['mp','Mile markers','#475569',0],['fuel','EV chargers and fuel','#7c3aed',0],['lanes','Lane lines','#9aa0a0',0],['towns','Town names','#16201b',1],['lakes','Lake and water names','#2b6a99',1],
+ ['county','County lines','#9aa79f',0],['city','City limits','#00875f',0],['shade','Terrain shading','#bbb',1]];
 const LAY={mp:['mp','mpl'],fuel:['fuel','fuell'],lanes:['lnr','lne','lnl','lnc','lnarr'],towns:['place'],lakes:['wlab'],county:['countyf','county','countyn'],city:['city'],shade:['hs'],alerts:['lv-alerts','lv-span-a'],closures:['lv-clos','lv-span-c','lv-span-o'],weather:['lv-wx'],cams:['lv-cams'],plows:['lv-plows']};
-let ON={};try{ON=JSON.parse(localStorage.getItem('mcNavFilters')||'{}')}catch(e){}
+// Layers start off except base labels and shading (Leah 12/26). Saved choices moved to mcNavFilters2 so everyone starts clean.
+// ?layers=all or ?layers=none, and ?mp=1 style flags per layer. ?wx=1 is road weather, ?lanes=demo or ?lanes=1 is lane lines.
+let ON={};try{ON=JSON.parse(localStorage.getItem('mcNavFilters2')||'{}')}catch(e){}
 FL.forEach(f=>{if(!(f[0] in ON))ON[f[0]]=!!f[3]});
+{const Q=new URLSearchParams(location.search),LM=(Q.get('layers')||'').toLowerCase(),fl=v=>['1','true','on'].indexOf(v)>-1;
+ FL.forEach(f=>{if(LM==='all')ON[f[0]]=true;else if(LM==='none')ON[f[0]]=false});
+ FL.forEach(f=>{if(fl(Q.get(f[0])))ON[f[0]]=true});if(fl(Q.get('wx')))ON.weather=true;if(fl(Q.get('lanes'))||Q.get('lanes')==='demo')ON.lanes=true}
 $('flt').innerHTML=FL.map(f=>'<label><input type="checkbox" data-f="'+f[0]+'"'+(ON[f[0]]?' checked':'')+'><span class="sw" style="background:'+f[2]+'"></span>'+f[1]+'</label>').join('');
-$('flt').addEventListener('change',e=>{const k=e.target.dataset.f;ON[k]=e.target.checked;try{localStorage.setItem('mcNavFilters',JSON.stringify(ON))}catch(x){}applyF();if(ON[k])loadLive()});
+$('flt').addEventListener('change',e=>{const k=e.target.dataset.f;ON[k]=e.target.checked;try{localStorage.setItem('mcNavFilters2',JSON.stringify(ON))}catch(x){}applyF();if(ON[k])loadLive()});
 $('layp').addEventListener('click',e=>e.stopPropagation());
-function applyF(){for(const k in LAY)for(const id of LAY[k])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',ON[k]?'visible':'none')}
+// The route code reads mile markers ('mp') and lane widths ('lnr') back from the drawn map, and a hidden layer cannot be read.
+// So when those two are switched off they stay drawn at zero opacity instead of being hidden.
+const QUIET={mp:['circle',[['circle-opacity',1],['circle-stroke-opacity',1]]],lnr:['line',[['line-opacity',.9]]]};
+function applyF(){for(const k in LAY)for(const id of LAY[k])if(map.getLayer(id)){const on=!!ON[k],q=QUIET[id];
+ if(q){map.setLayoutProperty(id,'visibility','visible');q[1].forEach(p=>map.setPaintProperty(id,p[0],on?p[1]:0))}else map.setLayoutProperty(id,'visibility',on?'visible':'none')}}
 const LIVE={span:{type:'FeatureCollection',features:[]},alerts:{type:'FeatureCollection',features:[]},clos:{type:'FeatureCollection',features:[]},wx:{type:'FeatureCollection',features:[]},cams:{type:'FeatureCollection',features:[]},plows:{type:'FeatureCollection',features:[]}};const got={};
 function addLive(){if(!map.getSource('lv-span'))map.addSource('lv-span',{type:'geojson',data:LIVE.span});
  if(!map.getLayer('lv-span-o'))map.addLayer({id:'lv-span-o',type:'line',source:'lv-span',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],8,6,14,13]}},map.getLayer('rc')?'rc':undefined);
@@ -527,8 +536,8 @@ async function loadLive(){const S=st.toUpperCase();if(got[S])return;got[S]=1;con
  for(const x of (plw&&plw.plows)||[]){if(!x.lat||!x.lon)continue;LIVE.plows.features.push({type:'Feature',properties:{t:'Snowplow, last reported',r:x.route||'',d:x.time||x.updated||''},geometry:{type:'Point',coordinates:[x.lon,x.lat]}})}
  for(const k in LIVE){const sid='lv-'+k;if(map.getSource(sid))map.getSource(sid).setData(LIVE[k])};onRoute()}
 map.on('styledata',()=>{if(map.isStyleLoaded()){addLive();}});map.on('load',()=>{addLive();loadLive()});
-map.on('idle',()=>{if(!map.getLayer('lv-alerts'))addLive();loadLive()});
-map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-span-c','lv-span-a','lv-wx','lv-plows','fuel','mp'].filter(i=>map.getLayer(i)&&map.getLayoutProperty(i,'visibility')!=='none');
+map.on('idle',()=>{if(!map.getLayer('lv-alerts'))addLive();loadLive();applyF()});
+map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-span-c','lv-span-a','lv-wx','lv-plows','fuel','mp'].filter(i=>map.getLayer(i)&&!(i==='mp'&&!ON.mp)&&map.getLayoutProperty(i,'visibility')!=='none');
  const fs=map.queryRenderedFeatures([[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]],{layers:ids});if(!fs.length)return;const f=fs[0],q=f.properties;const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  let h;if(f.layer.id==='lv-cams')h='<b>'+esc(q.r)+'</b><br><img src="'+esc(q.img)+'" alt="" style="width:240px;max-width:70vw;border-radius:6px;margin-top:6px">';
  else if(f.layer.id==='mp')h='<b>Mile marker '+esc(q.mp)+'</b><br>'+esc(q.r);
