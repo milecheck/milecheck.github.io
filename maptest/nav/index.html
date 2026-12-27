@@ -62,6 +62,15 @@
 #banner{top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--g)!important;backdrop-filter:none!important;color:#fff;padding:12px 16px;display:none}
 #banner .d{font-size:30px;font-weight:800;line-height:1}#banner .t{font-size:19px;font-weight:700;margin-top:4px}
 #nL{display:none;margin-top:8px;background:#facc15;color:#16201b;border-radius:8px;padding:8px 10px;font-weight:800}
+#nLanes{display:none;margin-top:10px;gap:0;justify-content:center}#nLanes.on{display:flex}
+#nLanes .ln{flex:0 1 58px;min-width:0;height:46px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.14);border-left:2px dashed rgba(255,255,255,.55);color:rgba(255,255,255,.55)}
+#nLanes .ln:first-child{border-left:3px solid #fff;border-radius:8px 0 0 8px}#nLanes .ln:last-child{border-right:3px solid #fff;border-radius:0 8px 8px 0}#nLanes .ln:only-child{border-radius:8px}
+#nLanes .ln.best{background:#facc15;color:#16201b;box-shadow:0 0 0 2px #fff inset}
+#nLanes svg{width:22px;height:34px}#nLanes .ln.mirror svg{transform:scaleX(-1)}#nLanes .ln.tilt svg{transform:rotate(var(--tilt))}
+#nLcap{display:none;margin-top:6px;font-size:13px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.92)}#nLcap.on{display:block}
+#nLcap b.demo{background:#facc15;color:#16201b;border-radius:4px;padding:1px 6px;margin-right:6px;font-size:12px}
+#banner.demoPrev{top:calc(max(12px,env(safe-area-inset-top)) + 64px)}
+@media(max-height:520px) and (orientation:landscape){#banner{left:12px;transform:none;width:min(360px,calc(52% - 24px));padding:8px 12px}#banner .d{font-size:24px}#banner .t{font-size:16px;margin-top:2px}#nLanes{margin-top:6px}#nLanes .ln{height:34px;flex-basis:46px}#nLanes svg{width:18px;height:26px}#nL{margin-top:6px;padding:6px 8px;font-size:14px}#nLcap:not(.keepL){display:none}body.split #banner{width:min(340px,calc(58% - 24px))}}
 #foot{bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));padding:12px 14px;display:none;align-items:center;gap:12px}
 #foot .eta{flex:1}#foot .eta b{font-size:22px}#end{border:0;background:#dc2626;color:#fff;border-radius:12px;font:inherit;font-weight:800;min-height:48px;padding:0 22px;cursor:pointer}
 #mm{position:absolute;right:12px;bottom:100px;z-index:5;display:none;background:var(--g);color:#fff;border:2px solid #fff;border-radius:6px;padding:6px 10px;text-align:center;font-weight:800}#mm small{display:block;font-weight:600;font-size:11px}
@@ -114,7 +123,7 @@ html.embed #test{display:none}
  <button id="addStop" type="button" style="border:0;background:none;color:#15803d;font:inherit;font-weight:700;min-height:44px;cursor:pointer;padding:0 4px">+ Add a stop</button>
  <div id="rsum"></div><div id="rtoll"></div><label id="avt"><input type="checkbox" id="avoidT"> Avoid tolls</label><div id="ralt"></div><div id="rtabs" role="tablist"><button type="button" role="tab" data-t="on" class="on">On this route</button><button type="button" role="tab" data-t="turns">Turns</button></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
 <div id="byg" role="dialog" aria-modal="true" aria-labelledby="bygH" hidden><div class="bx"><h2 id="bygH"></h2><p class="sub"></p><ul></ul><button type="button" class="more"></button><button class="big" id="bygGo" type="button">Start driving</button><button type="button" class="back">Back to the route</button></div></div>
-<div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nL"></div></div>
+<div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nLanes" role="img"></div><div id="nLcap"></div><div id="nL"></div></div>
 <div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="arr" class="card"><div id="arrSide"></div><div id="arrTxt"></div><div id="arrSub"></div><div class="arrB"><button id="arrDone" type="button">Done</button><button id="arrBack" type="button">I passed it</button></div></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
 <div id="mm"><small id="mmR"></small><span id="mmN"></span></div>
 <div id="test">Map test, not a public page. Routes use Census highway data; not for real driving.</div>
@@ -487,7 +496,7 @@ map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-
  new maplibregl.Popup({maxWidth:'320px'}).setLngLat(f.geometry.type==='Point'?f.geometry.coordinates:e.lngLat).setHTML(h).addTo(map);e.preventDefault&&e.preventDefault()});
 // ---- navigation ----
 let nav=null,mpLast=0;
-function stopNav(){tripOff();$('arr').style.display='none';if(nav){cancelAnimationFrame(nav.raf);nav=null}$('camui').style.display='none';map.setPadding({top:0,bottom:0,left:0,right:0});$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
+function stopNav(){{const v=$('vtog');if(v)v.style.top=''}tripOff();$('arr').style.display='none';if(nav){cancelAnimationFrame(nav.raf);nav=null}$('camui').style.display='none';map.setPadding({top:0,bottom:0,left:0,right:0});$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
 $('end').onclick=stopNav;
 $('go').onclick=()=>{if(!R)return;try{map.getSource('alts').setData({type:'FeatureCollection',features:[]})}catch(e){}const cum=[0];for(let i=1;i<R.line.length;i++)cum.push(cum[i-1]+hav(R.line[i-1][0],R.line[i-1][1],R.line[i][0],R.line[i][1]));
  nav={said:{},cum,d:0,last:performance.now(),speed:0,z:16,b:0,userUntil:0,peek:false};setTimeout(()=>{if(nav)tripOn()},0);$('zm').style.display='';$('camui').style.display='flex';
@@ -612,18 +621,85 @@ function showArr(dn,here){const side=nav.side;$('arr').style.display='block';$('
  $('arrSub').textContent=(nav.passed&&!here?'Turn around when safe. ':'')+(here?'':(dest?dest.name+'. ':''))+(nav.lm||'');}
 $('arrDone').onclick=()=>{$('arr').style.display='none';stopNav()};
 $('arrBack').onclick=()=>{if(!nav)return;nav.passed=true;nav.d=Math.max(0,nav.cum[nav.cum.length-1]-ARR.APPROACH_M);$('arrTxt').textContent='Turn around when safe. We will bring you back.';$('arrSub').textContent=nav.lm||'';if(!nav.raf){nav.last=performance.now();tick()}};
+// ---- Lane guide (Leah 12/26: "I want to see what lane I'm in")
+// Honest version: GPS cannot tell which lane the car is in, so this shows the BEST lane for the next move, never "you are in lane 2".
+// Lane count comes from the lane tiles (state DOT / FHWA, same data as the lane lines). Unknown count = no strip. 1 lane = no strip.
+// Best lane rule (no lane-level guidance in the router): exit on the right = right-most lane, exit on the left = left-most, turn = lane on that side,
+// merge = ramp lane joins from its side, keep/continue = no strip. ?lanes=demo forces a 4-lane example for review.
+const LG={SNAP_M:35,SHOW_M:3219,MAXN:8,EVERY_MS:900};
+const LANES_DEMO=new URLSearchParams(location.search).get('lanes')==='demo';
+const ARW={s:'M12 37V9M4 17l8-9 8 9',b:'M8 37V27C8 19 12 15 18 13M12 6l8 7-7 7'};
+function pointAt(d){const c=nav.cum;let lo=1,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<d)lo=m+1;else hi=m}
+ const i=lo,f=Math.max(0,Math.min(1,(d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]))),a=R.line[i-1],b=R.line[i];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function laneCountAt(pt){let fs;try{fs=map.getSource('ln')?map.querySourceFeatures('ln',{sourceLayer:'lanes',filter:['==',['get','k'],'road']}):[]}catch(e){return null}
+ if(!fs.length)return null;const kx=Math.cos(pt[1]*Math.PI/180)*111320,ky=110540;let best=null,bd=1e9;
+ for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];
+  for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-pt[0])*kx,ay=(ln[k-1][1]-pt[1])*ky,bx=(ln[k][0]-pt[0])*kx,by=(ln[k][1]-pt[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;
+   let t=L2?-(ax*dx+ay*dy)/L2:0;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd){bd=d;best=f.properties}}}
+ if(!best||bd>LG.SNAP_M)return null;let n=+best.n;if(!(n>0))return null;
+ if(best.f===2){if(n%2)return null;n/=2}// two-way record: total lanes, so half per direction. Odd total (center turn lane) = unknown, never guessed
+ return n}
+function laneNeed(nx,cur){const t=nx.txt||'';
+ if(nx.name==='ramp'){const m=t.match(/on the (left|right)/);return{kind:'exit',side:m?m[1]:'right',assumed:!m}}
+ if(/^Turn right/.test(t))return{kind:'turn',side:'right'};if(/^Turn left/.test(t))return{kind:'turn',side:'left'};
+ if(/^Merge/.test(t)){const m=cur&&cur.name==='ramp'&&/on the left/.test(cur.txt||'')?'left':'right';return{kind:'merge',side:m}}
+ return{kind:'keep'}}
+function lanePrompt(need,dn,n){const sd=need.side,D=mi(dn);
+ if(need.kind==='exit'){if(need.assumed)return dn>1609?'Exit in '+D+'. Exits are usually on the right. Check the signs.':'Exit in '+D+'. Check the signs for your lane.';
+  return dn>1609?'Best lane: '+sd+'. Exit in '+D+'.':dn>300?'Move to the '+sd+' lane now. Exit in '+D+'.':'Exit now. Stay in the '+sd+' lane.'}
+ if(need.kind==='turn')return dn>400?'Best lane: '+sd+'. Turn in '+D+'.':'Get in the '+sd+' lane for the turn.';
+ if(need.kind==='merge')return 'Ramp joins from the '+sd+'. Match speed and look for a gap.';
+ return ''}
+function laneStripSvg(kind){return '<svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ARW[kind]+'"/></svg>'}
+let laneKey='';
+function placeVtog(){const v=$('vtog'),b=$('banner');if(!v||!b)return;if(b.style.display==='none'||!b.offsetHeight){v.style.top='';return}v.style.top=Math.round(b.getBoundingClientRect().bottom+8)+'px'}// keep the Trip view button under the taller lane banner
+addEventListener('resize',()=>setTimeout(placeVtog,50));
+function laneHide(){const a=$('nLanes'),c=$('nLcap');a.classList.remove('on');c.classList.remove('on');$('nL').style.display='none';laneKey='';placeVtog()}
+function laneRender(n,need,dn,note,demo){
+ const key=[n,need.kind,need.side,need.assumed,demo,note].join('|');
+ const strip=$('nLanes'),cap=$('nLcap');
+ if(key!==laneKey){laneKey=key;
+  const best=need.kind==='keep'?-1:need.side==='left'?0:n-1;let h='';
+  for(let k=0;k<n;k++){const on=k===best;let cls='ln'+(on?' best':''),sv='s';
+   if(on&&(need.kind==='exit'||need.kind==='turn')){sv='b';if(need.side==='left')cls+=' mirror'}
+   else if(on&&need.kind==='merge'){cls+=' tilt';h+='';}
+   h+='<div class="'+cls+'"'+(on&&need.kind==='merge'?' style="--tilt:'+(need.side==='right'?-28:28)+'deg"':'')+'>'+laneStripSvg(sv)+'</div>'}
+  strip.innerHTML=h;
+  const bl=need.kind==='keep'?'':need.assumed?'. Exit lane: check the signs':'. Best lane: '+need.side+' lane';
+  strip.setAttribute('aria-label',n+' lanes'+bl);
+  cap.innerHTML=(demo?'<b class="demo">DEMO</b>':'')+(demo?n+' lanes, example only. ':n+' lanes here. ')+(demo?'Real trips use the lane data for the road.':"GPS can't tell which lane you're in.")+(note?' '+note:'');
+  cap.classList.toggle('keepL',!!demo)}
+ strip.classList.add('on');cap.classList.add('on');
+ const msg=lanePrompt(need,dn,n),L=$('nL');if(msg){L.style.display='block';L.textContent=msg}else L.style.display='none';placeVtog()}
+function laneGuide(nx,dn,si,ii){
+ $('banner').classList.remove('demoPrev');
+ const need=laneNeed(nx,R.steps[si]);
+ if(LANES_DEMO){laneRender(4,need.kind==='keep'?{kind:'exit',side:'right'}:{kind:need.kind,side:need.side},dn,'',true);return}
+ const g=nav.lg||(nav.lg={t:0,here:null,tgt:{},nar:null});const now=performance.now();
+ if(need.kind==='keep'||dn>LG.SHOW_M){laneHide();return}
+ if(now-g.t>LG.EVERY_MS){g.t=now;
+  const tp=pointAt(Math.max(nav.d,nav.cum[Math.min(nx.at,nav.cum.length-1)]-600));
+  if(g.tgt[si]==null){const v=laneCountAt(tp);if(v)g.tgt[si]=v}
+  g.here=laneCountAt(pointAt(nav.d));
+  g.nar=null;if(dn>900&&g.here&&g.tgt[si]&&g.here!==g.tgt[si]){const dd=g.tgt[si]-g.here;g.nar=(dd<0?'Road narrows from ':'Road widens from ')+g.here+' to '+g.tgt[si]+' lanes ahead.'}}
+ const n=g.tgt[si];
+ if(n>=2&&n<=LG.MAXN){laneRender(n,need,dn,g.nar||'',false)}
+ else{$('nLanes').classList.remove('on');$('nLcap').classList.remove('on');laneKey='';
+  // count unknown or one lane: no strip. Keep the old text prompt for exits only.
+  const L=$('nL');if(need.kind==='exit'){L.style.display='block';L.textContent=lanePrompt(need,dn,0)}else L.style.display='none'}placeVtog()}
+if(LANES_DEMO){const b=$('banner');b.classList.add('demoPrev');b.style.display='block';$('nD').textContent='1.7 mi';$('nT').textContent='Take the ramp on the right to I-405';
+ laneRender(4,{kind:'exit',side:'right'},2735,'',true)}
 function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/1000;nav.last=now;nav.d+=nav.speed*dt;const c=nav.cum,L=c[c.length-1];
  const left0=L-nav.d;if(left0<ARR.APPROACH_M){if(nav.side===undefined){nav.side=destSide();nav.lm=landmark()}if(!nav.saidArr){nav.saidArr=1;if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance((dest?dest.name:'Your destination')+(nav.side?' will be on your '+nav.side:' is ahead')+'. '+(nav.lm||'')))}}showArr(left0,false)}
- if(nav.d>=L){nav.d=L;const here=true;showArr(0,here);$('nD').textContent='Arriving';$('nT').textContent=(dest?dest.name:'Your stop')+(nav.side?' on the '+nav.side:'');$('nL').style.display='none';nav.raf=0;return}
+ if(nav.d>=L){nav.d=L;const here=true;showArr(0,here);$('nD').textContent='Arriving';$('nT').textContent=(dest?dest.name:'Your stop')+(nav.side?' on the '+nav.side:'');laneHide();nav.raf=0;return}
  let i=1;while(c[i]<nav.d)i++;const f=(nav.d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),p0=R.line[i-1],p1=R.line[i],pos=[p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f];
  const real=(R.cl&&R.cl[i]!=null?(R.cl[i]===0?29:R.cl[i]===1?24.6:R.cl[i]===2?15.6:13.4):20);nav.speed=real*CAM.PLAY;nav.real=real;{const lft=L-nav.d;if(lft<300){nav.real=Math.max(ARR.STOP_MPS*.5,real*lft/300);nav.speed=Math.max(8,nav.speed*lft/300)}}
  camStep(pos,i,dt);
  map.getSource('pts').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{k:'me'},geometry:{type:'Point',coordinates:pos}},{type:'Feature',properties:{k:'B'},geometry:{type:'Point',coordinates:R.line[R.line.length-1]}}]});
  let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=i-1)s++;const nx=R.steps[s+1],lane=$('nL');
- if(nx){const dn=c[Math.min(nx.at,c.length-1)]-nav.d;$('nD').textContent=mi(dn);$('nT').textContent=nx.txt;const side=/right/.test(nx.txt)?'right':/left/.test(nx.txt)?'left':null;
-  if(nx.name==='ramp'&&dn<3219){lane.style.display='block';lane.textContent=(side?'Move to the '+side+' lane now. ':'Get ready. ')+'Your exit is in '+mi(dn)+'.'}else lane.style.display='none';
+ if(nx){const dn=c[Math.min(nx.at,c.length-1)]-nav.d;$('nD').textContent=mi(dn);$('nT').textContent=nx.txt;laneGuide(nx,dn,s,i);
   for(const th of [3219,1609,805,250]){if(dn<th&&!(nav.said[s+1]||[]).includes(th)){(nav.said[s+1]=nav.said[s+1]||[]).push(th);if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('In '+mi(dn).replace('mi','miles').replace('ft','feet')+', '+nx.txt))}}}}
- else{$('nD').textContent=mi(L-nav.d);$('nT').textContent='Arrive at '+(dest?dest.name:'your stop');lane.style.display='none'}
+ else{$('nD').textContent=mi(L-nav.d);$('nT').textContent='Arrive at '+(dest?dest.name:'your stop');laneHide()}
  const left=L-nav.d;$('fEta').textContent=hm(R.secs*left/L);$('fLeft').textContent=mi(left)+' to go';
  if(now-mpLast>700){mpLast=now;const pp=map.project(pos);const fs=map.getLayer('mp')?map.queryRenderedFeatures([[pp.x-70,pp.y-70],[pp.x+70,pp.y+70]],{layers:['mp']}):[];
   if(fs.length){let best=fs[0],bd=1e9;for(const qq of fs){const g=qq.geometry.coordinates,dd=hav(g[0],g[1],pos[0],pos[1]);if(dd<bd){bd=dd;best=qq}}$('mm').style.display='block';$('mmN').textContent=best.properties.mp;$('mmR').textContent=String(best.properties.r||'').replace(/^SR (5|82|90|182|205|405|705)$/,'I-$1')}}
@@ -664,6 +740,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  $('liftlv').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('mc-lanelift-last',b.dataset.l)}catch(x){}setLvl(+b.dataset.l,true)};
  map.on('style.load',apply);map.on('pitch',fogUpdate);sync();
  window.__lift={set:n=>setLvl(n,false),get:()=>lvl};
+ window.__navT={get R(){return R},get nav(){return nav},map,CAM,laneCountAt,pointAt,route:async(f,d)=>{from=f;dest=d;$('routeC').style.display='block';await doRoute()}};
  if(map.isStyleLoaded())apply()}
 })();
 </script><a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener" style="position:fixed;left:6px;bottom:4px;z-index:5;font:11px -apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:4px;text-decoration:none">Privacy</a></body></html>
