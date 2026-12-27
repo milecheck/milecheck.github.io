@@ -93,7 +93,9 @@
  <button class="big" id="pDir">Directions</button><div class="two"><button class="big" id="pFrom">Start from here</button></div></div>
 <div id="routeC" class="card sheet"><button class="x" data-close aria-label="Close">&times;</button>
  <div class="ft"><span class="dot" style="background:#2563eb"></span><input id="fFrom" aria-label="From"></div>
+ <div class="ft" id="stopRow" style="display:none"><span class="dot" style="background:#f59e0b"></span><input id="fStop" aria-label="Stop" placeholder="Add a stop: search a place"><button id="stopX" type="button" aria-label="Remove stop" style="border:0;background:none;font-size:20px;min-width:44px;min-height:44px;cursor:pointer;color:#6b7280">×</button></div>
  <div class="ft"><span class="dot" style="background:#dc2626"></span><input id="fTo" aria-label="To"></div>
+ <button id="addStop" type="button" style="border:0;background:none;color:#15803d;font:inherit;font-weight:700;min-height:44px;cursor:pointer;padding:0 4px">+ Add a stop</button>
  <div id="rsum"></div><div id="ralt"></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
 <div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nL"></div></div>
 <div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="arr" class="card"><div id="arrSide"></div><div id="arrTxt"></div><div id="arrSub"></div><div class="arrB"><button id="arrDone" type="button">Done</button><button id="arrBack" type="button">I passed it</button></div></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
@@ -151,7 +153,7 @@ function makeStyle(){styleSt=st;const S=ST[st],s=style(view==='dark');
  s.layers.push({id:'altc',type:'line',source:'alts',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#5b6b62','line-width':['interpolate',['linear'],['zoom'],5,5,15,13],'line-opacity':.55}},{id:'alt',type:'line',source:'alts',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#a7d7b8','line-width':['interpolate',['linear'],['zoom'],5,3,15,8]}});
  s.layers.push({id:'rc',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b3d1f','line-width':['interpolate',['linear'],['zoom'],5,6,15,16]}},
   {id:'r',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#22c55e','line-width':['interpolate',['linear'],['zoom'],5,3.5,15,10]}},
-  {id:'pts',type:'circle',source:'pts',paint:{'circle-radius':['match',['get','k'],'me',9,7],'circle-color':['match',['get','k'],'A','#16a34a','B','#dc2626','#2563eb'],'circle-stroke-color':'#fff','circle-stroke-width':3}});
+  {id:'pts',type:'circle',source:'pts',paint:{'circle-radius':['match',['get','k'],'me',9,7],'circle-color':['match',['get','k'],'A','#16a34a','B','#dc2626','S','#f59e0b','#2563eb'],'circle-stroke-color':'#fff','circle-stroke-width':3}});
  return s}
 
 const Pm=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',Pm.tile);setTimeout(()=>{window.__navMap=map},0);
@@ -287,7 +289,7 @@ $('qx').onclick=()=>{q.value='';q.dispatchEvent(new Event('input'));closeAll();q
 let me=null,dest=null,from=null,R=null;
 function closeAll(){$('place').style.display=$('routeC').style.display='none';R=null;RS=[];try{map.getSource('route').setData({type:'FeatureCollection',features:[]});map.getSource('alts').setData({type:'FeatureCollection',features:[]})}catch(e){}pts()}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{closeAll();$('chips').style.display=q.value?'none':'flex'});
-function pts(){const f=[];if(from)f.push({type:'Feature',properties:{k:'A'},geometry:{type:'Point',coordinates:from.c}});if(dest)f.push({type:'Feature',properties:{k:'B'},geometry:{type:'Point',coordinates:dest.c}});
+function pts(){const f=[];if(from)f.push({type:'Feature',properties:{k:'A'},geometry:{type:'Point',coordinates:from.c}});if(dest)f.push({type:'Feature',properties:{k:'B'},geometry:{type:'Point',coordinates:dest.c}});if(typeof stop!=='undefined'&&stop)f.push({type:'Feature',properties:{k:'S'},geometry:{type:'Point',coordinates:stop.c}});
  if(me&&!nav)f.push({type:'Feature',properties:{k:'me'},geometry:{type:'Point',coordinates:me}});try{map.getSource('pts').setData({type:'FeatureCollection',features:f})}catch(e){}}
 const mi2=m=>m<160?Math.round(m*3.28084/50)*50+' ft':(m/1609.34).toFixed(m<16093?1:0)+' mi';
 function pick(it){if(!it||!it.c)return;sug.style.display='none';q.value=it.name;q.blur();dest=it;$('routeC').style.display='none';
@@ -300,6 +302,11 @@ async function openRoute(){$('place').style.display='none';$('routeC').style.dis
  $('fFrom').value=from?from.name:'';$('fFrom').placeholder='Choose a start (search or long-press the map)';$('fTo').value=dest?dest.name:'';await doRoute()}
 $('fFrom').addEventListener('change',async()=>{const v=$('fFrom').value.trim();if(!v)return;const t=PL.find(p=>p[0].toLowerCase()===v.toLowerCase());
  if(t)from={name:t[0],c:[t[2],t[3]]};else{const p=parse(v);try{const m=await geocode(p.a);if(m[0]){const L=lbl(m[0],p.blk);from={name:L.name,c:[m[0].coordinates.x,m[0].coordinates.y]}}}catch(e){}}doRoute()});
+let stop=null;
+$('addStop').onclick=()=>{$('stopRow').style.display='';$('addStop').style.display='none';$('fStop').focus()};
+$('stopX').onclick=()=>{stop=null;$('fStop').value='';$('stopRow').style.display='none';$('addStop').style.display='';doRoute()};
+$('fStop').addEventListener('change',async()=>{const v=$('fStop').value.trim();if(!v)return;const t=PL.find(p=>p[0].toLowerCase()===v.toLowerCase());
+ if(t)stop={name:t[0],c:[t[2],t[3]]};else{const p=parse(v);try{const m=await geocode(p.a);if(m[0]){const L=lbl(m[0],p.blk);stop={name:L.name,c:[m[0].coordinates.x,m[0].coordinates.y]}}}catch(e){}}if(stop){$('fStop').value=stop.name;doRoute()}});
 $('fFrom').addEventListener('focus',()=>{if($('fFrom').value==='My location')$('fFrom').select()});
 function drawRoute(r){try{map.getSource('route').setData({type:'Feature',geometry:{type:'LineString',coordinates:r.line}})}catch(e){}}
 function nearOn(c,route){let bi=-1,bd=1e18;for(const e of G.e){if(rnorm(G.s[e[4]])!==route)continue;for(const i of [e[0],e[1]]){if(!G.main[i])continue;const dx=(G.n[2*i]-c[0])*Math.cos(c[1]*Math.PI/180),dy=G.n[2*i+1]-c[1],d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i}}}
@@ -331,6 +338,15 @@ async function doRoute(){$('rsteps').innerHTML='';$('go').disabled=true;if(!from
  if(!G||st!==sa){st=sa;$('rsum').innerHTML='<small>Loading roads...</small>';await loadGraph()}
  if(styleSt!==st){const keep=R;map.setStyle(makeStyle());map.once('idle',()=>{if(keep)drawRoute(keep);pts()})}
  A=from.c;B=dest.c;
+ if(stop&&stAt(stop.c[0],stop.c[1])===st){const legs=[[A,stop.c],[stop.c,B]].map(([p,q])=>{const r=route(near3(p),near3(q),q);if(!r)return null;const x=build(r),na=[G.n[2*r.a],G.n[2*r.a+1]],nb=[G.n[2*r.b],G.n[2*r.b+1]],la=hav(p[0],p[1],na[0],na[1]),lb=hav(q[0],q[1],nb[0],nb[1]);
+   x.line=[p,...x.line,q];x.cl=[3,...x.cl,3];x.steps.forEach(z=>z.at+=1);if(la>200&&x.steps[0])x.steps.unshift({txt:'Take local streets to '+(x.steps[0].name&&x.steps[0].name!=='ramp'?x.steps[0].name:'the highway'),m:la*1.4,at:0,name:''});x.secs=r.secs+(la+lb)*1.4/11.2;x.m=r.edges.reduce((a,[ei])=>a+G.e[ei][2],0)+(la+lb)*1.4;return x});
+  if(legs.some(l=>!l)){$('rsum').innerHTML='<small>No route found through that stop.</small>';return}
+  const [l1,l2]=legs,off=l1.line.length;const x={line:l1.line.concat(l2.line),cl:l1.cl.concat(l2.cl),secs:l1.secs+l2.secs,m:l1.m+l2.m,
+   steps:l1.steps.concat([{txt:'Arrive at your stop: '+stop.name+' (Leg 1 of 2)',m:0,at:off-1,name:''}],l2.steps.map(z=>Object.assign({},z,{at:z.at+off})))};
+  RS=[x];x.nClos=closOn(x);x.nFull=closOn(x,1)+wxOn(x).filter(w=>w.properties.sev===3).length;x.wx=wxOn(x).filter(w=>w.properties.sev>0&&w.properties.sev<3);R=x;
+  drawRoute(R);pts();fitRoute();altChips();
+  $('rsum').innerHTML=hm(R.secs)+' <small>· '+mi(R.m)+' · 1 stop</small>';$('rsteps').innerHTML=R.steps.map(()=>'<li></li>').join('');[...$('rsteps').children].forEach((li,i)=>li.textContent=R.steps[i].txt+(R.steps[i].m?' · '+mi(R.steps[i].m):''));$('go').disabled=false;$('zfit').style.display='block';onRoute();return}
+ if(stop){$('rsum').innerHTML='<small>The stop has to be in the same state as the trip.</small>';return}
  const rs=(from.route||dest.route)?(()=>{const a=from.route?nearOn(A,from.route):-1,b=dest.route?nearOn(B,dest.route):-1;const r=route(a>=0?[[a,0]]:near3(A),b>=0?[[b,0]]:near3(B),B);return r?[r]:[]})():routes(A,B);
  if(!rs.length){$('rsum').innerHTML='<small>No route found.</small>';return}
  RS=rs.map(r=>{const x=build(r),na=[G.n[2*r.a],G.n[2*r.a+1]],nb=[G.n[2*r.b],G.n[2*r.b+1]];const la=hav(A[0],A[1],na[0],na[1]),lb=hav(B[0],B[1],nb[0],nb[1]);
