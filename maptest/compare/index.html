@@ -181,7 +181,7 @@ layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relie
 const P=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',P.tile);
 let order;try{order=sessionStorage.getItem('mtOrder')}catch(e){}if(order!=='OE'&&order!=='EO'){order=Math.random()<.5?'OE':'EO';try{sessionStorage.setItem('mtOrder',order)}catch(e){}}
 // Overlays drawn on BOTH maps, so the only difference left is the base map itself.
-const GROUPS={ev:['fuel','fuell'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts'],nr:['nr-dot','nr-lbl']};
+const GROUPS={ev:['fuel','fuell'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts'],nr:['nr-dot','nr-dot-lo']};
 const OVER=new Set(Object.values(GROUPS).flat());
 let cur=STATES.wa,S,ESRI;
 function buildStyles(){S=style(false,cur);if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.q)S.sources.q.attribution='Chargers and fuel: US DOE AFDC';
@@ -223,7 +223,7 @@ function liveAdd(m){const go2=()=>{if(window.MCOwnLayers&&!m._own){m._own=1;try{
 function blockLabels(m){if(!m.isStyleLoaded()&&!m.getStyle())return;
  if(!m.getSource('mepos')){m.addSource('mepos',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'mepos-blk',type:'symbol',source:'mepos',layout:{'icon-image':'blank','icon-size':12,'icon-allow-overlap':true,'icon-ignore-placement':false}})}
  m.getStyle().layers.filter(l=>l.type==='circle'&&l.id!=='mp'&&!/-blk$/.test(l.id)).forEach(l=>{const b=l.id+'-blk';
-  if(!m.getLayer(b)){const n={id:b,type:'symbol',source:l.source,layout:{'icon-image':'blank','icon-size':10,'icon-allow-overlap':true,'icon-ignore-placement':false}};
+  if(!m.getLayer(b)){const n={id:b,type:'symbol',source:l.source,layout:{'icon-image':'blank','icon-size':l.id==='live-cam-c'?['step',['get','point_count'],13,25,16,100,19,400,22]:10,'icon-allow-overlap':true,'icon-ignore-placement':false}};
    if(l['source-layer'])n['source-layer']=l['source-layer'];if(l.filter)n.filter=l.filter;if(l.minzoom)n.minzoom=l.minzoom;const ownLbl={'live-cam-c':'live-cam-n','live-border':'live-border-l','own-draw':'own-draw-l'}[l.id];m.addLayer(n,ownLbl&&m.getLayer(ownLbl)?ownLbl:undefined)}
   const v=m.getLayoutProperty(l.id,'visibility')||'visible';if((m.getLayoutProperty(b,'visibility')||'visible')!==v)m.setLayoutProperty(b,'visibility',v)})}
 // Map A only: quieter, consistent overlay styling. Layers are shared with Map B by id, so this runs after they exist and only touches Map A.
@@ -268,7 +268,7 @@ function landmarks(m){if(!m.getSource('b')||cur.code==='BC'||cur.code==='ON')ret
   const big=['step',['zoom'],1e12,8,100000,10,10000,12,100,13,20,14,0];
   const base={type:'symbol',source:'lm','source-layer':'landmarks',layout:{'text-field':['get','name'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],8,9,12,10.5,16,13],'text-letter-spacing':.08,'text-max-width':7,'text-padding':4,'symbol-sort-key':['-',0,['get','area']],'text-optional':true}};
   m.addLayer(Object.assign({},base,{id:'lm-park',filter:['all',PT,['!=',['get','name'],''],isP,['>=',['get','area'],big]],paint:{'text-color':d?'#a9d2a3':['match',K,'airport','#3f4449','university','#3f4449','#1f4a24'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':2.2,'text-opacity':1}}),lblBefore);
-  m.addLayer(Object.assign({},base,{id:'lm-site',minzoom:11,layout:Object.assign({},base.layout,{'text-allow-overlap':true,'text-padding':0}),filter:['all',PT,['!=',['get','name'],''],['any',['==',K,'airport'],['==',K,'university']]],paint:{'text-color':d?'#b6b09a':['match',K,'airport','#5a5f66','#7a5c2b'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':1.8,'text-opacity':.92}}),m.getLayer('place')?'place':lblBefore)})}
+  m.addLayer(Object.assign({},base,{id:'lm-site',minzoom:11,layout:Object.assign({},base.layout,{'text-allow-overlap':false,'text-padding':2}),filter:['all',PT,['!=',['get','name'],''],['any',['==',K,'airport'],['==',K,'university']]],paint:{'text-color':d?'#b6b09a':['match',K,'airport','#5a5f66','#7a5c2b'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':1.8,'text-opacity':.92}}),m.getLayer('place')?'place':lblBefore)})}
 // ---- WA water (NHD): USGS National Hydrography Dataset, public domain. Map A only, WA only. Ponds, lakes, river areas and their names.
 function waterNHD(m){if(cur.code!=='WA'||!m.getSource('b')||m.getSource('nhd')||!m.getStyle())return;
  const d=m.getPaintProperty('bg','background-color')==='#141b17',wc=d?'#0f2a3a':'#b3d2e5',before=m.getLayer('state')?'state':undefined,lblBefore=m.getLayer('ref')?'ref':undefined;
@@ -317,12 +317,18 @@ function notableRoads(m){if(!m.getStyle()||m.getSource('nr'))return;
  const col=['match',K,'tunnel','#6b4fa0','bridge','#2b6cb0','pass','#2f7d62','closure','#c8362b','clearance','#d98a0b','ramp','#b45309','ferry','#0e7490','toll','#4a5568','border','#0f7a4f','#5b6470'];
  const gl=['match',K,'tunnel','T','bridge','B','pass','P','closure','C','clearance','H','ramp','R','ferry','F','toll','$','border','X','?'];
  m.addSource('nr',{type:'vector',url:'pmtiles://'+NR_URL,attribution:'Notable roads: FHWA, BTS, state DOTs'});
- m.addLayer({id:'nr-dot',type:'circle',source:'nr','source-layer':'notable',minzoom:5,paint:{'circle-color':col,'circle-radius':['interpolate',['linear'],['zoom'],5,5,12,9],'circle-stroke-color':d?'#141b17':'#ffffff','circle-stroke-width':1.5}});
- m.addLayer({id:'nr-lbl',type:'symbol',source:'nr','source-layer':'notable',minzoom:7,layout:{'text-field':gl,'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],7,9,12,12],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#ffffff'}});
- m.on('click','nr-dot',e=>{const q=e.features[0].properties;let host=q.source;try{host=new URL(q.source.split(' ')[0]).hostname}catch(x){}
+ // Dots are symbols (icon with the letter baked in) so labels and lane numbers can win collisions. Below z9 they may overlap, from z9 they dodge each other and city names. Closures and clearances rank first.
+ const KC={tunnel:['#6b4fa0','T'],bridge:['#2b6cb0','B'],pass:['#2f7d62','P'],closure:['#c8362b','C'],clearance:['#d98a0b','H'],ramp:['#b45309','R'],ferry:['#0e7490','F'],toll:['#4a5568','$'],border:['#0f7a4f','X'],other:['#5b6470','?']};
+ Object.keys(KC).forEach(k=>{const id='nk-'+(d?'d-':'l-')+k;if(m.hasImage(id))return;const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.beginPath();x.arc(24,24,21,0,7);x.fillStyle=d?'#141b17':'#ffffff';x.fill();x.beginPath();x.arc(24,24,17.5,0,7);x.fillStyle=KC[k][0];x.fill();x.fillStyle='#fff';x.font='bold 22px -apple-system,Helvetica,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(KC[k][1],24,25);m.addImage(id,x.getImageData(0,0,48,48),{pixelRatio:2})});
+ const ic=['concat','nk-',d?'d-':'l-',['match',K,'tunnel','tunnel','bridge','bridge','pass','pass','closure','closure','clearance','clearance','ramp','ramp','ferry','ferry','toll','toll','border','border','other']],
+  rank=['match',K,'closure',0,'border',1,'clearance',2,'pass',3,'tunnel',4,'ferry',5,'ramp',6,'bridge',7,8],
+  sz=['interpolate',['linear'],['zoom'],5,.5,12,.9],before=m.getLayer('place')?'place':undefined;
+ m.addLayer({id:'nr-dot-lo',type:'symbol',source:'nr','source-layer':'notable',minzoom:5,maxzoom:9,layout:{'icon-image':ic,'icon-size':sz,'icon-allow-overlap':true,'symbol-sort-key':rank}},before);
+ m.addLayer({id:'nr-dot',type:'symbol',source:'nr','source-layer':'notable',minzoom:9,layout:{'icon-image':ic,'icon-size':sz,'icon-allow-overlap':false,'icon-padding':3,'symbol-sort-key':rank}},before);
+ ['nr-dot','nr-dot-lo'].forEach(L=>m.on('click',L,e=>{const q=e.features[0].properties;let host=q.source;try{host=new URL(q.source.split(' ')[0]).hostname}catch(x){}
   const h=MCPop.html({chip:q.kind,color:'#2f7d62',title:q.name,value:'',loc:q.state,detail:q.fact,source:'Source: '+host+', '+q.source_date});
-  new maplibregl.Popup({maxWidth:'290px',closeButton:true,focusAfterOpen:false}).setLngLat(e.lngLat).setHTML(h).addTo(m)});
- m.on('mouseenter','nr-dot',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','nr-dot',()=>m.getCanvas().style.cursor='');applyShow(m)}
+  new maplibregl.Popup({maxWidth:'290px',closeButton:true,focusAfterOpen:false}).setLngLat(e.lngLat).setHTML(h).addTo(m)}));
+ ['nr-dot','nr-dot-lo'].forEach(L=>{m.on('mouseenter',L,()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave',L,()=>m.getCanvas().style.cursor='')});applyShow(m)}
 // ---- WA lanes (WSDOT Roadway Characteristics, snapshot 2026-03-16) and WA planned projects (WSDOT Project Delivery Plan, data 2024-11-27). WA only, both maps. ?lanes=URL and ?construction=URL override the files for local tests.
 const LN_URL=new URLSearchParams(location.search).get('lanes')||'https://api.milecheckapp.com/basemap/wa-state-routes-lanes.pmtiles';
 const CN_URL=new URLSearchParams(location.search).get('construction')||'https://api.milecheckapp.com/basemap/wa-under-construction.pmtiles';
