@@ -110,7 +110,8 @@
     sc('live-cam', d.cam, { cluster: true, clusterMaxZoom: 13, clusterRadius: 60 });
     ly({ id: 'live-cam-c', type: 'circle', source: 'live-cam', minzoom: 9, filter: ['has', 'point_count'], layout: { visibility: vis('cam') }, paint: { 'circle-color': '#0e7490', 'circle-opacity': 0.8, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-radius': ['step', ['get', 'point_count'], 10, 25, 13, 100, 16, 400, 19] } });
     ly({ id: 'live-cam-n', type: 'symbol', source: 'live-cam', minzoom: 9, filter: ['has', 'point_count'], layout: { visibility: vis('cam'), 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['bold'], 'text-size': 11 }, paint: { 'text-color': '#fff' } });
-    ly({ id: 'live-cam', type: 'circle', source: 'live-cam', minzoom: 9, filter: ['!', ['has', 'point_count']], layout: { visibility: vis('cam') }, paint: { 'circle-color': '#0e7490', 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 4, 14, 7], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } });
+    if (!m.hasImage('cam-pin')) m.addImage('cam-pin', camPin(), { pixelRatio: 2 });
+    ly({ id: 'live-cam', type: 'symbol', source: 'live-cam', minzoom: 9, filter: ['!', ['has', 'point_count']], layout: { visibility: vis('cam'), 'icon-image': 'cam-pin', 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.55, 14, 0.85, 17, 1], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     sc('live-plow', d.plow);
     ly({ id: 'live-plow', type: 'circle', source: 'live-plow', layout: { visibility: vis('plow') }, paint: { 'circle-color': '#0369a1', 'circle-radius': 6, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
     sc('live-border', d.border);
@@ -125,10 +126,10 @@
         var p = e.point, fs = m.queryRenderedFeatures([[p.x - 8, p.y - 8], [p.x + 8, p.y + 8]], { layers: q });
         if (!fs.length) return; var f = fs[0], pr = f.properties;
         if (f.layer.id === 'live-cam-c') { m.getSource('live-cam').getClusterExpansionZoom(pr.cluster_id).then(function (z) { m.easeTo({ center: f.geometry.coordinates, zoom: z + 0.5 }); }); return; }
-        var h = '<b>' + esc(pr.t) + '</b>';
-        if (f.layer.id === 'live-cam') h += '<br>' + esc(pr.r) + (pr.img ? '<br><img src="' + esc(pr.img) + '" alt="Camera view" loading="lazy" style="width:240px;max-width:100%;margin-top:6px;border-radius:4px">' : '') + '<br><small>Source: state DOT, via MileCheck</small>';
-        else h += '<br>' + esc(pr.d);
-        new maplibregl.Popup({ maxWidth: '280px' }).setLngLat(e.lngLat).setHTML(h).addTo(m);
+        var h;
+        if (f.layer.id === 'live-cam') h = MCPop.html({ chip: 'Camera', color: '#0e7490', title: pr.t, loc: pr.r, img: pr.img, source: 'Source: state DOT, via MileCheck' });
+        else h = MCPop.fromTD(pr.t, pr.d, f.layer.id === 'live-fire' ? '#ea580c' : f.layer.id === 'live-border' ? '#0f7a4f' : '#b45309');
+        new maplibregl.Popup({ maxWidth: '280px', focusAfterOpen: false }).setLngLat(e.lngLat).setHTML(h).addTo(m);
       });
     }
   }
@@ -157,6 +158,16 @@
     ['plow', 'border'].forEach(function (k) { var lb = document.getElementById('live-lab-' + k); if (lb) lb.style.opacity = info[k] ? 0.55 : 1; });
   }
 
+
+  // Camera pin: white camera glyph in a teal circle (Leah 12/26). 2x canvas, 22 px on screen at full size.
+  function camPin() {
+    var S = 44, c = document.createElement('canvas'); c.width = c.height = S; var g = c.getContext('2d');
+    g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 2, 0, Math.PI * 2); g.fillStyle = '#0e7490'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect ? g.roundRect(10, 16, 18, 13, 2.5) : g.rect(10, 16, 18, 13); g.fill();
+    g.beginPath(); g.moveTo(28, 20); g.lineTo(35, 16); g.lineTo(35, 29); g.lineTo(28, 25); g.closePath(); g.fill();
+    g.fillStyle = '#0e7490'; g.beginPath(); g.arc(19, 22.5, 3.2, 0, Math.PI * 2); g.fill();
+    return g.getImageData(0, 0, S, S);
+  }
   window.MCLiveLayers = {
     add: function (m, st) {
       if (state !== st) { state = st; maps = []; cache = {}; info = {}; }

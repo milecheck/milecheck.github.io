@@ -1,0 +1,14 @@
+// Shared map card (popup) builder for the smart map test pages. Used by maptest/compare and maptest/nav.
+(function(){if(!document.getElementById('mcp-css')){const st=document.createElement('style');st.id='mcp-css';st.textContent='.mcp-chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:4px;padding:2px 7px;margin-bottom:7px}\n.mcp-t{font-size:14px;font-weight:700;margin:0 20px 2px 0;overflow-wrap:anywhere}.mcp-v{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 2px;letter-spacing:-.01em}.mcp-v small{font-size:11px;font-weight:600;color:#5b6470;margin-left:5px;letter-spacing:0}\n.mcp-l{font-size:12px;font-weight:600;color:#14532d;margin-top:2px;overflow-wrap:anywhere}.mcp-d{font-size:12px;color:#44504a;margin-top:3px}.mcp-s{font-size:11px;font-style:italic;color:#7b857f;margin-top:7px}.mcp-i{display:block;width:100%;max-width:100%;margin-top:7px;border-radius:6px}';document.head.appendChild(st)}})();
+window.MCPop=(function(){const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ function html(o){return '<div class="mcp-chip" style="background:'+E(o.color||'#475569')+'">'+E(o.chip||'')+'</div><div class="mcp-t">'+E(o.title)+'</div>'+(o.value?'<div class="mcp-v">'+E(o.value)+(o.unit?'<small>'+E(o.unit)+'</small>':'')+'</div>':'')+(o.loc?'<div class="mcp-l">'+E(o.loc)+'</div>':'')+(o.detail?'<div class="mcp-d">'+E(o.detail)+'</div>':'')+(o.img?'<img class="mcp-i" src="'+E(o.img)+'" alt="Camera view" loading="lazy">':'')+(o.source?'<div class="mcp-s">'+E(o.source)+'</div>':'')}
+ // Turns the {t,d} text the data layers carry into the card fields.
+ function fromTD(t,d,color){const parts=String(d||'').split(/(?<=[.])\s+/).map(x=>x.replace(/\.$/,'')).filter(Boolean);let value='',unit='',loc='',detail=[],source='';
+  parts.forEach((p,i)=>{if(/^(FHWA|OpenStreetMap|Source)/i.test(p)||/use the sign|use the tons/i.test(p)&&/FHWA/.test(p)){source=p.replace(/;\s*use the sign/i,'. Use the sign.')}
+   else if(/under the bridge/i.test(p)&&!value){const m=p.match(/^(.*?)\s+under the bridge/i);value=m?m[1]:p;unit='under the bridge'}
+   else if(/on the deck/i.test(p)){detail.push(p.replace(/on the deck/i,'on the deck'))}
+   else if(i===0&&/ over /.test(p))loc=p;else detail.push(p)});
+  if(/Use the tons on the sign/i.test(detail.join('. '))){detail=detail.filter(x=>!/Use the tons/i.test(x));source='Use the tons on the sign'}
+  if(!loc&&!value&&detail.length)loc=detail.shift();
+  return html({chip:/bridge/i.test(t)?'Bridge':/crash|closed|closure|work|hazard|wx|condition/i.test(t)?'Alert':'Place',color:color,title:t,value:value,unit:unit,loc:loc,detail:detail.join('. '),source:source})}
+ return{html,fromTD}})();

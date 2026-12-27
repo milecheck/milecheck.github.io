@@ -541,9 +541,9 @@ const AREAS = [
     dot: 'WSDOT', credit: 'WSDOT, National Park Service and NIFC via MileCheck',
     // Summit coordinates from side-projects/mountain-engine/mountains (the visibility pages use the same point).
     lat: 46.8523, lon: -121.7603, rMi: 30,
-    title: 'What are Mount Rainier road conditions right now?',
-    desc: 'Live cameras on the roads to Mount Rainier from the National Park Service and WSDOT, with closures, construction, pass reports and wildfires within 30 miles of the summit. No account.',
-    ogTitle: 'What are Mount Rainier road conditions right now?',
+    title: 'Mount Rainier Road Conditions and Cameras | MileCheck',
+    desc: 'Mount Rainier road conditions with live Park Service and WSDOT cameras, closures and construction on the roads to Paradise, Longmire and Sunrise.',
+    ogTitle: 'Mount Rainier Road Conditions and Cameras | MileCheck',
     eyebrow: 'SR 706 · SR 410 · SR 123 · US 12 · Washington',
     // For the printable map sheet: the state highways plus the park roads they lead to,
     // which are not state highways and would otherwise drop Paradise and Longmire off
@@ -555,7 +555,7 @@ const AREAS = [
       { label: 'Sunrise. Road open about July to early October', lat: 46.91445, lon: -121.64345 },
     ],
     h1: 'Mount Rainier road cameras and conditions',
-    hero: `The cameras on the roads to the park, on one map. Paradise, Longmire and Sunrise from the National Park Service, plus WSDOT cameras on SR 410, on US 12 at Packwood and White Pass, and on SR 7 at Elbe. Closures, construction, pass reports and wildfires within 30 miles of the summit sit under the map.`,
+    hero: `Check Mount Rainier road conditions before you drive. Live cameras from the National Park Service and WSDOT show Paradise, Longmire, Sunrise, SR 410, US 12 at Packwood and White Pass, and SR 7 at Elbe. Closures, construction, pass reports and wildfires within 30 miles of the summit are under the map.`,
     camLabel: 'live cameras within 30 mi', elev: '5,400 ft', elevLabel: 'Paradise, per the Park Service',
     dist: '30 mi', distNote: 'radius from the summit', nearWord: 'within 30 miles of the summit', bannerWhere: 'on the roads around Mount Rainier',
     aboutH: 'The roads to Mount Rainier',

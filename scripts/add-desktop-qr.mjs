@@ -24,6 +24,7 @@ for (const sec of SECTIONS) {
       if (!f.endsWith('.html')) continue;
       const s = readFileSync(p, 'utf8');
       if (s.includes('<!-- dq:start -->')) { already++; continue; }
+      if (s.includes('class="mc-qr"')) { already++; continue; } // the top app card already has the QR: one app prompt per page
       const i = s.indexOf(FOOT);
       if (i < 0) { noFooter++; continue; }
       changed++;

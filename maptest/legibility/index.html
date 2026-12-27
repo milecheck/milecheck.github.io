@@ -1,0 +1,334 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Can everyone read our map? | MileCheck map test</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<link rel="preconnect" href="https://milepost-proxy.leahgerber93.workers.dev" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script defer src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script><script defer src="/maptest/tj.js"></script><script src="/maptest/compare/own-layers.js" defer></script>
+<style>
+:root{--ink:#16201b;--mute:#5b675f;--line:#d9dfdb;--g:#14532d;--w:375px;--h:667px;--s:1}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fafaf7}
+header{background:#1f2622;color:#fff;padding:12px 16px;font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:24px;margin:8px 0 4px}p.sub{color:var(--mute);margin:0 0 12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.tools .tl{font-weight:700;font-size:14px}
+.tools button{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--g);color:#fff}
+.tools label{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
+#cap{font-size:14px;color:var(--mute);margin:0 0 12px;max-width:760px}
+#fr{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;overflow-x:auto;padding:4px 0 8px}
+.col{flex:none}.lab{font-weight:700;margin:0 0 6px}
+.shell{width:calc(var(--w)*var(--s));height:calc(var(--h)*var(--s));overflow:hidden;border:2px solid #222;border-radius:14px;background:#fff}
+.inner{width:var(--w);height:var(--h);transform:scale(var(--s));transform-origin:0 0}
+.m{width:100%;height:100%}
+.pnl{margin-top:8px;width:clamp(300px,calc(var(--w)*var(--s)),520px);max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.pnl h3{font-size:15px;margin:0 0 6px}.pnl table{border-collapse:collapse;width:100%}.pnl td{padding:3px 0;vertical-align:top;border-top:1px solid #eef1ee}.pnl td:last-child{text-align:right;padding-left:8px}
+.pnl small{color:var(--mute)}.pnl .pn{font-size:12px;color:var(--mute);margin:6px 0 0}.ok{color:#14532d}.no{color:#9b1c1c}
+#mt-banner{position:fixed;bottom:0;left:0;right:0;z-index:99999;background:var(--g);color:#fff;font-size:13px;padding:6px 12px;text-align:center}
+@media(max-width:760px){.maps{flex-direction:column}.m{height:46vh;min-height:280px}}
+/* Map popups: styled like the app's alert card (chip, bold title, key value, location, muted source) */
+.maplibregl-popup{max-width:280px!important}.maplibregl-popup-content{padding:12px 14px 11px;border-radius:12px;box-shadow:0 4px 18px rgba(20,30,25,.22);font:13px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;color:#1b2620;min-width:190px}
+.maplibregl-popup-close-button{width:24px;height:24px;font-size:18px;line-height:22px;padding:0;color:#7b857f;border:0;border-radius:50%;top:6px;right:6px;background:transparent}.maplibregl-popup-close-button:hover{background:#eef1ee;color:#1b2620}.maplibregl-popup-close-button:focus-visible{outline:2px solid #14532d}
+.mcp-chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;border-radius:4px;padding:2px 7px;margin-bottom:7px}
+.mcp-t{font-size:14px;font-weight:700;margin:0 20px 2px 0;overflow-wrap:anywhere}.mcp-v{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 2px;letter-spacing:-.01em}.mcp-v small{font-size:11px;font-weight:600;color:#5b6470;margin-left:5px;letter-spacing:0}
+.mcp-l{font-size:12px;font-weight:600;color:#14532d;margin-top:2px;overflow-wrap:anywhere}.mcp-d{font-size:12px;color:#44504a;margin-top:3px}.mcp-s{font-size:11px;font-style:italic;color:#7b857f;margin-top:7px}.mcp-i{display:block;width:100%;max-width:100%;margin-top:7px;border-radius:6px}
+</style></head><body>
+<header>MileCheck map test</header>
+<main>
+<h1>Can everyone read our map?</h1>
+<p class="sub">The same view on our map (Map A) and Esri (Map B). Pick a size, then switch on large type and high contrast to see how Map A holds up for older drivers, younger drivers and long-haul drivers. The switches change Map A only.</p>
+<div class="tools" id="modes" role="group" aria-label="Screen size"><span class="tl">Size:</span><button type="button" data-m="phone" aria-pressed="true">Phone, arm’s length</button><button type="button" data-m="glance" aria-pressed="false">Phone in a cradle, glance</button><button type="button" data-m="dash" aria-pressed="false">Large tablet or dash</button></div>
+<div class="tools" role="group" aria-label="Map A switches"><span class="tl">Map A:</span><label><input type="checkbox" id="hc"> Large type + high contrast</label><label><input type="checkbox" id="nt"> Night</label><label><input type="checkbox" id="sa"> Show sample closure and crash</label></div>
+<div class="tools" id="pre" role="group" aria-label="Places"></div>
+<p id="cap" role="status"></p>
+<div id="fr">
+<div class="col"><div class="lab">Map A (ours)</div><div class="shell"><div class="inner"><div class="m" id="m0"></div></div></div><div class="pnl" id="pa"></div></div>
+<div class="col"><div class="lab">Map B (Esri)</div><div class="shell"><div class="inner"><div class="m" id="m1"></div></div></div><div class="pnl" id="pb"></div></div>
+</div>
+<p class="sub">Sample closure and crash markers are test markers placed next to the view center. They are not real incidents. Real closures and crashes from the state feeds also show on both maps when there are any in view.</p>
+</main>
+<div id="mt-banner">Map test. Not a public page. Washington, Oregon and Florida.</div>
+<script>
+(function(go){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})(function(){
+window.MCPop=(function(){const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ function html(o){return '<div class="mcp-chip" style="background:'+E(o.color||'#475569')+'">'+E(o.chip||'')+'</div><div class="mcp-t">'+E(o.title)+'</div>'+(o.value?'<div class="mcp-v">'+E(o.value)+(o.unit?'<small>'+E(o.unit)+'</small>':'')+'</div>':'')+(o.loc?'<div class="mcp-l">'+E(o.loc)+'</div>':'')+(o.detail?'<div class="mcp-d">'+E(o.detail)+'</div>':'')+(o.img?'<img class="mcp-i" src="'+E(o.img)+'" alt="Camera view" loading="lazy">':'')+(o.source?'<div class="mcp-s">'+E(o.source)+'</div>':'')}
+ // Turns the {t,d} text the data layers carry into the card fields.
+ function fromTD(t,d,color){const parts=String(d||'').split(/(?<=[.])\s+/).map(x=>x.replace(/\.$/,'')).filter(Boolean);let value='',unit='',loc='',detail=[],source='';
+  parts.forEach((p,i)=>{if(/^(FHWA|OpenStreetMap|Source)/i.test(p)||/use the sign|use the tons/i.test(p)&&/FHWA/.test(p)){source=p.replace(/;\s*use the sign/i,'. Use the sign.')}
+   else if(/under the bridge/i.test(p)&&!value){const m=p.match(/^(.*?)\s+under the bridge/i);value=m?m[1]:p;unit='under the bridge'}
+   else if(/on the deck/i.test(p)){detail.push(p.replace(/on the deck/i,'on the deck'))}
+   else if(i===0&&/ over /.test(p))loc=p;else detail.push(p)});
+  if(/Use the tons on the sign/i.test(detail.join('. '))){detail=detail.filter(x=>!/Use the tons/i.test(x));source='Use the tons on the sign'}
+  if(!loc&&!value&&detail.length)loc=detail.shift();
+  return html({chip:/bridge/i.test(t)?'Bridge':/crash|closed|closure|work|hazard|wx|condition/i.test(t)?'Alert':'Place',color:color,title:t,value:value,unit:unit,loc:loc,detail:detail.join('. '),source:source})}
+ return{html,fromTD}})();
+const abs=f=>new URL('/maptest/tiles/'+f,location.href).href;
+
+const W='https://milepost-proxy.leahgerber93.workers.dev/basemap/';
+const STATES={
+ wa:{n:'Washington',code:'WA',c:[47.613,-122.19],z:11,t:{b:'wa/base2.pmtiles',w:'water3.pmtiles',m:'mp.pmtiles',q:'poi2.pmtiles',k:'blocks.pmtiles'},ln:abs('wa/lanes-dir.pmtiles'),attr:'Data: Census, USGS, FHWA',tun:{name:'SR 99 tunnel',line:[[-122.3356,47.5961],[-122.3364,47.6000],[-122.3380,47.6050],[-122.3396,47.6090],[-122.3420,47.6130],[-122.3448,47.6168],[-122.3454,47.6200],[-122.3446,47.6223]]},
+  chips:[['Bellevue',47.613,-122.19,12],['Snoqualmie Pass',47.42,-121.41,12],['Downtown Seattle',47.606,-122.333,15],['I-405 up close',47.59,-122.185,16],['Spokane',47.658,-117.42,13],['Central Washington',46.6,-120.5,9]]},
+ or:{n:'Oregon',code:'OR',c:[45.52,-122.68],z:11,t:{b:'or/base2.pmtiles',w:'or/water3.pmtiles',m:'or/mp.pmtiles',q:'or/poi2.pmtiles'},ln:abs('or/lanes-dir.pmtiles'),kk:'https://api.milecheckapp.com/basemap/or-blocks.pmtiles',attr:'Data: Census, USGS, FHWA',
+  chips:[['Portland',45.52,-122.68,12],['Downtown Portland',45.519,-122.677,15],['I-5 and I-84',45.528,-122.664,16],['Mount Hood',45.30,-121.75,11],['Columbia Gorge',45.66,-121.9,11],['Bend',44.058,-121.315,13],['Pendleton',45.672,-118.788,13],['Eastern Oregon',44.8,-118.5,8]]},
+ fl:{n:'Florida',code:'FL',c:[28.54,-81.38],z:12,t:{b:'fl/base2.pmtiles',w:'fl/water3.pmtiles',m:'fl/mp.pmtiles',q:'fl/poi2.pmtiles'},ln:abs('fl/lanes-dir.pmtiles'),kk:'https://api.milecheckapp.com/basemap/fl-blocks.pmtiles',attr:'Data: Census, USGS, DOE',
+  chips:[['Miami',25.77,-80.19,13],['Orlando',28.54,-81.38,13],['Tampa',27.95,-82.46,13],['I-4 up close',28.51,-81.43,16],['Jacksonville',30.33,-81.66,13]]}
+};
+function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets.pmtiles'},hs:{type:'raster',url:'pmtiles://'+W+'hillshade.pmtiles',tileSize:256},rl:{type:'raster',url:'https://api.milecheckapp.com/basemap/t/relief-us-2611.json',tileSize:256},
+ a:{type:'geojson',data:{type:'FeatureCollection',features:[]}},oc:{type:'vector',url:'pmtiles://'+abs('ocean.pmtiles')}};
+ const v=f=>({type:'vector',url:'pmtiles://'+abs(f)});
+ if(t.b)S.b=v(t.b);if(t.w)S.w=v(t.w);if(t.m)S.m=v(t.m);if(t.q)S.q=v(t.q);if(t.k)S.k=v(t.k);
+
+ if(cfg.tun)S.tun={type:'geojson',data:{type:'Feature',properties:{n:cfg.tun.name},geometry:{type:'LineString',coordinates:cfg.tun.line}}};
+ if(cfg.kk&&!S.k)S.k={type:'vector',url:'pmtiles://'+cfg.kk};if(cfg.ln)S.ln={type:'vector',url:'pmtiles://'+cfg.ln};return S}
+function style(d,cfg){const C=d?{land:'#141b17',water:'#0f2a3a',state:'#2f3d35',minor:'#3b4741',local:'#36413b',st:'#8a7a4a',us:'#d9a441',i:'#4fa3ff',ic:'#0d1a2a',txt:'#c8d3cc',halo:'#0e1411',mp:'#00e094',mk:'#cbd5e1'}:
+{land:'#f1ecdf',water:'#b3d2e5',state:'#a39f92',minor:'#d8d0bf',local:'#d8d0bf',st:'#dfb04c',us:'#e29636',i:'#4a7fcf',ic:'#f8f4ea',txt:'#3a3a32',halo:'#f7f3e9',mp:'#2f7d62',mk:'#5b6470'};
+const rw=(a,b)=>['interpolate',['exponential',1.5],['zoom'],6,a,12,b];
+const out={version:8,glyphs:abs('fonts/')+'{fontstack}/{range}.pbf',
+sources:srcs(cfg),
+layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relief',type:'raster',source:'rl',paint:{'raster-opacity':d?.12:['interpolate',['linear'],['zoom'],5,.3,13,.2,16,.12]}},
+{id:'hs',type:'raster',source:'hs',maxzoom:15,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],12,d?.35:.4,15,0],'raster-contrast':d?-.2:0}},
+{id:'ocean',type:'fill',source:'oc','source-layer':'ocean',paint:{'fill-color':C.water}},{id:'countyf',type:'fill',source:'q','source-layer':'countyf',paint:{'fill-color':['match',['get','c'],0,'#7fb3d5',1,'#f5c26b',2,'#9fd3a8',3,'#d7a6c9',4,'#c3b28f','#cccccc'],'fill-opacity':['interpolate',['linear'],['zoom'],5,.32,9,.24,12,.1]}},{id:'water',type:'fill','source':'b','source-layer':'water',maxzoom:10,paint:{'fill-color':C.water}},{id:'water2',type:'fill',source:'w','source-layer':'water',minzoom:9,paint:{'fill-color':C.water}},
+{id:'state',type:'line','source':'b','source-layer':'state',paint:{'line-color':C.state,'line-width':1.2,'line-dasharray':[3,2]}},
+{id:'county',type:'line',source:'q','source-layer':'county',paint:{'line-color':'#3f4f66','line-width':['interpolate',['linear'],['zoom'],5,1.2,10,2],'line-dasharray':[4,2],'line-opacity':1}},{id:'city',type:'line',source:'q','source-layer':'city',minzoom:9,paint:{'line-color':'#b45309','line-width':['interpolate',['linear'],['zoom'],9,1,14,2.2],'line-opacity':.85}},{id:'localc',type:'line','source':'l','source-layer':'local',minzoom:14,layout:{'line-cap':'round'},paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,['match',['get','k'],'ramp',0,1]],'line-color':d?'#3a403c':'#c9cdc9','line-width':['interpolate',['exponential',2],['zoom'],14,4,17,12]}},{id:'local',type:'line','source':'l','source-layer':'local',layout:{'line-cap':'round'},paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,['match',['get','k'],'ramp',0,1]],'line-color':['step',['zoom'],C.local,14,d?'#2a2f2c':'#ffffff'],'line-width':['interpolate',['exponential',2],['zoom'],11,.5,12,1,14,2.6,17,10]}},
+{id:'minor',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'minor'],minzoom:9,paint:{'line-color':C.minor,'line-width':['interpolate',['exponential',1.6],['zoom'],6,.3,12,1.2,14,3.4,17,18]}},
+{id:'sr',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'state'],paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,0.15],'line-color':C.st,'line-width':rw(.6,2.1)}},
+{id:'us',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'us'],layout:{'line-cap':'round'},paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,0.15],'line-color':C.us,'line-width':rw(.8,3)}},
+{id:'ic',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'interstate'],layout:{'line-cap':'round'},paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,0.15],'line-color':C.ic,'line-width':rw(1.1,3.9)}},
+{id:'i',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'interstate'],layout:{'line-cap':'round'},paint:{'line-opacity':['interpolate',['linear'],['zoom'],14.5,1,15.5,0.15],'line-color':C.i,'line-width':rw(.7,2.5)}},
+{id:'lncs',type:'line',source:'ln','source-layer':'lanes',minzoom:14.5,filter:['==',['get','k'],'road'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':d?'#0e1411':'#ffffff','line-opacity':['interpolate',['linear'],['zoom'],14.5,0,15.5,1],'line-width':['interpolate',['exponential',2],['zoom'],14,['+',['*',['get','n'],.9],1.5],17,['+',['*',['get','n'],6],4]]}},{id:'lnr',type:'line',source:'ln','source-layer':'lanes',minzoom:14,filter:['==',['get','k'],'road'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':d?'#2a2f2c':'#a9aeae','line-width':['interpolate',['exponential',2],['zoom'],14,['*',['get','n'],.9],17,['*',['get','n'],6]],'line-opacity':['interpolate',['linear'],['zoom'],14,.55,17,.95]}},{id:'lne',type:'line',source:'ln','source-layer':'lanes',minzoom:15,filter:['==',['get','k'],'edge'],paint:{'line-color':'#ffffff','line-width':1}},{id:'lnl',type:'line',source:'ln','source-layer':'lanes',minzoom:15,filter:['==',['get','k'],'lane'],paint:{'line-color':'#ffffff','line-width':.8,'line-opacity':['interpolate',['linear'],['zoom'],15,0,17,.6],'line-dasharray':[2,5]}},{id:'lnc',type:'line',source:'ln','source-layer':'lanes',minzoom:15,filter:['==',['get','k'],'center'],paint:{'line-color':'#f2c200','line-width':1}},{id:'lnarr',type:'symbol',source:'ln','source-layer':'lanes',minzoom:15,filter:['all',['==',['get','k'],'road'],['==',['get','o'],1]],layout:{'symbol-placement':'line','symbol-spacing':['interpolate',['linear'],['zoom'],15,90,18,160],'icon-image':'larrow','icon-rotation-alignment':'map','icon-pitch-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true,'icon-size':['interpolate',['linear'],['zoom'],15,.8,18,1.5]},paint:{'icon-opacity':['interpolate',['linear'],['zoom'],15,0,15.6,.9]}},
+{id:'blk',type:'line',source:'k','source-layer':'blocks',minzoom:13,paint:{'line-color':C.minor,'line-width':['interpolate',['linear'],['zoom'],13,1,17,4],'line-opacity':.9}},{id:'blkn',type:'symbol',source:'k','source-layer':'blocks',minzoom:17,layout:{'symbol-placement':'line-center','text-field':['concat',['to-string',['*',['floor',['/',['to-number',['slice',['get','r'],0,['index-of','-',['get','r']]]],100]],100]],' block of ',['get','n']],'text-font':['bold'],'text-size':10},paint:{'text-color':C.txt,'text-halo-color':C.halo,'text-halo-width':1.5}},{id:'stn',type:'symbol',source:'l','source-layer':'local',minzoom:12,filter:['!=',['get','n'],''],layout:{'symbol-placement':'line','text-field':['get','n'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],12,9.5,14,11,17,14],'text-letter-spacing':.02,'symbol-spacing':['interpolate',['linear'],['zoom'],12,220,16,320],'text-padding':8,'text-max-angle':35,'text-rotation-alignment':'map','text-allow-overlap':false,'text-ignore-placement':false},paint:{'text-color':d?'#e5ece8':'#1b2620','text-halo-color':C.halo,'text-halo-width':2.6,'text-halo-blur':.4}},{id:'rdn',type:'symbol',source:'b','source-layer':'roads',minzoom:9.5,maxzoom:12.5,filter:['all',['!=',['get','n'],''],['==',['get','ref'],''],['in',['get','c'],['literal',['minor','state','us']]]],layout:{'symbol-placement':'line','text-field':['get','n'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],9.5,9,12,10.5],'text-letter-spacing':.03,'symbol-spacing':300,'text-padding':3,'text-max-angle':35},paint:{'text-color':d?'#e5ece8':'#1b2620','text-halo-color':C.halo,'text-halo-width':2.4}},{id:'tunc',type:'line',source:'tun',paint:{'line-color':d?'#e5ece8':'#1b2620','line-width':['interpolate',['linear'],['zoom'],10,4,14,9,17,16],'line-opacity':.85}},{id:'tun',type:'line',source:'tun',paint:{'line-color':'#ffd24a','line-width':['interpolate',['linear'],['zoom'],10,2,14,5,17,10],'line-dasharray':[1.6,1.2]}},{id:'tunl',type:'symbol',source:'tun',minzoom:11,layout:{'symbol-placement':'line-center','text-field':['concat',['get','n'],' (underground)'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],11,11,15,15],'text-offset':[0,-1.1],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':d?'#ffd24a':'#7a4b00','text-halo-color':C.halo,'text-halo-width':2.6}},
+{id:'mp',type:'circle','source':'m','source-layer':'mp',minzoom:8,filter:['any',['>=',['zoom'],10],['==',['get','t'],1]],paint:{'circle-color':C.mk,'circle-radius':['interpolate',['linear'],['zoom'],8,2,12,4],'circle-stroke-color':C.halo,'circle-stroke-width':1}},
+{id:'mpl',type:'symbol','source':'m','source-layer':'mp',minzoom:11,layout:{'text-field':['to-string',['get','mp']],'text-font':['bold'],'text-size':10,'text-offset':[0,1]},paint:{'text-color':C.mk,'text-halo-color':C.halo,'text-halo-width':1.5}},
+{id:'countyn',type:'symbol',source:'q','source-layer':'countypt',minzoom:7,maxzoom:11,layout:{'text-field':['upcase',['get','n']],'text-font':['bold'],'text-size':10,'text-letter-spacing':.15},paint:{'text-color':C.txt,'text-opacity':.45,'text-halo-color':C.halo,'text-halo-width':1}},{id:'ref',type:'symbol','source':'b','source-layer':'roads',filter:['all',['!=',['get','ref'],''],['any',['in',['get','c'],['literal',['interstate','us']]],['>=',['zoom'],9]]],layout:{'symbol-sort-key':['match',['get','c'],'interstate',0,'us',1,2],'symbol-placement':'line','symbol-spacing':['interpolate',['linear'],['zoom'],6,320,12,420,15,520],'text-padding':['interpolate',['linear'],['zoom'],10,6,14,14],'text-allow-overlap':false,'text-ignore-placement':false,'text-field':['get','ref'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],6,9.5,12,11.5,16,12],'text-letter-spacing':.04,'text-rotation-alignment':'viewport'},paint:{'text-color':d?C.txt:'#34342c','text-halo-color':C.halo,'text-halo-width':1.8}},
+{id:'wlab',type:'symbol',source:'w','source-layer':'wlab',minzoom:8,filter:['all',['>=',['zoom'],['get','z']],['>',['get','a'],['step',['zoom'],60000000,10,15000000,11,3000000,12,400000,13,60000]]],layout:{'text-field':['get','n'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],8,7.5,14,9],'text-letter-spacing':.14,'text-rotate':['get','r'],'text-rotation-alignment':'map','text-max-width':9,'text-padding':2},paint:{'text-color':'#4f7690','text-halo-color':'rgba(247,243,233,.6)','text-halo-width':.8}},{id:'place',type:'symbol','source':'b','source-layer':'places',filter:['>=',['get','p'],['step',['zoom'],150000,6,50000,7,20000,8,6000,9,1500,10,1,11,0]],layout:{'text-field':['get','n'],'text-font':['bold'],'symbol-sort-key':['-',0,['get','p']],'text-size':['interpolate',['linear'],['get','p'],0,10,20000,11,100000,13,500000,15],'text-letter-spacing':.05,'text-max-width':8},paint:{'text-color':d?C.txt:'#4a463b','text-halo-color':C.halo,'text-halo-width':1.8,'text-opacity':.92}},
+{id:'fuel',type:'circle',source:'q','source-layer':'fuel',minzoom:9,filter:['any',['>=',['zoom'],15],['!=',['get','t'],'EV']],paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,4.5,13,7],'circle-color':['match',['get','t'],'EVF','#7c3aed','EV','#8b5cf6','#0e7490'],'circle-stroke-color':C.halo,'circle-stroke-width':1.5}},{id:'fuell',type:'symbol',source:'q','source-layer':'fuel',minzoom:9,filter:['any',['>=',['zoom'],15],['!=',['get','t'],'EV']],layout:{'icon-image':['match',['get','t'],'EVF','bolt','EV','bolt','pump'],'icon-size':['interpolate',['linear'],['zoom'],9,.35,13,.55],'icon-allow-overlap':true,'icon-ignore-placement':false},paint:{}},{id:'alerts',type:'circle',source:'a',paint:{'circle-radius':6,'circle-color':['match',['get','e'],'AC','#dc2626','CL','#dc2626','RW','#f59e0b','WE','#3b82f6','#a855f7'],'circle-stroke-color':C.halo,'circle-stroke-width':2}}]};out.layers=out.layers.filter(l=>!l.source||out.sources[l.source]);return out}
+
+const P=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',P.tile);
+let order;try{order=sessionStorage.getItem('mtOrder')}catch(e){}if(order!=='OE'&&order!=='EO'){order=Math.random()<.5?'OE':'EO';try{sessionStorage.setItem('mtOrder',order)}catch(e){}}
+// Overlays drawn on BOTH maps, so the only difference left is the base map itself.
+const GROUPS={ev:['fuel','fuell'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts']};
+const OVER=new Set(Object.values(GROUPS).flat());
+let cur=STATES.wa,S,ESRI;
+function buildStyles(){S=style(false,cur);if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.q)S.sources.q.attribution='Chargers and fuel: US DOE AFDC';
+ ESRI={version:8,glyphs:S.glyphs,sources:Object.assign({e:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Esri'}},S.sources.m?{m:S.sources.m}:{},S.sources.q?{q:S.sources.q}:{},{a:S.sources.a}),
+ layers:[{id:'bg',type:'background',paint:{'background-color':'#f4f2ec'}},{id:'e',type:'raster',source:'e'}].concat(S.layers.filter(l=>OVER.has(l.id)))}}
+const show={};Object.keys(GROUPS).forEach(k=>show[k]=true);show.county=false;show.city=false;
+const img=n=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';
+ if(n==='bolt'){x.beginPath();x.moveTo(18,3);x.lineTo(7,18);x.lineTo(15,18);x.lineTo(13,29);x.lineTo(25,13);x.lineTo(17,13);x.lineTo(19,3);x.closePath();x.fill()}
+ else{x.fillRect(8,7,11,19);x.fillRect(6,25,15,3);x.lineWidth=2;x.beginPath();x.moveTo(19,12);x.lineTo(24,15);x.lineTo(24,23);x.stroke();x.fillStyle='#0e7490';x.fillRect(10,9,7,5)}
+ return x.getImageData(0,0,32,32)};
+const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+function applyShow(m){Object.keys(GROUPS).forEach(k=>GROUPS[k].forEach(id=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility',show[k]?'visible':'none')}))}
+// MapLibre zoom = Leaflet zoom - 1 (512px vector tiles), so 11 here matches the old Leaflet 12.
+// Phase 1 draws only the base (fast, small files on this site). Phase 2 adds city streets (from the Worker),
+// lane detail and the shared overlays once phase 1 has drawn, so the first picture is not held up by them.
+const LATE_SRC=new Set(['l','ln','q','m','a','k','hs']);
+function split(st){const late=st.layers.filter(l=>LATE_SRC.has(l.source)),srcs={};Object.keys(st.sources).forEach(k=>{if(LATE_SRC.has(k))srcs[k]=st.sources[k]});
+ const first=Object.assign({},st,{sources:Object.fromEntries(Object.entries(st.sources).filter(([k])=>!LATE_SRC.has(k))),layers:st.layers.filter(l=>!LATE_SRC.has(l.source))});
+ return{first,late,srcs,all:st.layers.map(l=>l.id)}}
+// Optional files (lane lines, building blocks) are probed first. If one is not reachable yet, its source and layers are
+// skipped, so there is no tile error spam and the rest of the map still draws.
+const PROBE={};const probe=u=>PROBE[u]||(PROBE[u]=fetch(u,{headers:{Range:'bytes=0-0'}}).then(r=>r.ok||r.status===206).catch(()=>false));
+function addLate(m,pl){if(m._late)return;m._late=true;
+ Promise.all(['k','ln'].filter(k=>pl.srcs[k]).map(k=>probe(pl.srcs[k].url.replace(/^pmtiles:\/\//,'')).then(ok=>{if(!ok)delete pl.srcs[k]}))).then(()=>{
+ Object.entries(pl.srcs).forEach(([k,v])=>{if(!m.getSource(k))m.addSource(k,v)});
+ pl.late.filter(l=>pl.srcs[l.source]||m.getSource(l.source)).forEach(l=>{const i=pl.all.indexOf(l.id);const before=pl.all.slice(i+1).find(id=>m.getLayer(id));m.addLayer(l,before)});applyShow(m)})}
+function liveAdd(m){const go2=()=>{if(window.MCOwnLayers&&!m._own){m._own=1;try{MCOwnLayers.add(m,cur.code)}catch(e){console.warn('own layers',e)}}};go2();if(!m._own)window.addEventListener('load',go2);const go=()=>{if(window.MCLiveLayers&&!m._live){m._live=1;try{MCLiveLayers.add(m,cur.code)}catch(e){console.warn('live layers',e)}}};go();if(!m._live)window.addEventListener('load',go)}
+// Dots are drawn by circle layers, which labels ignore. Each one gets a clear icon on top so street and highway
+// labels move out from under it. The follow-me dot is a page element, so it gets a point source of its own.
+function blockLabels(m){if(!m.isStyleLoaded()&&!m.getStyle())return;
+ if(!m.getSource('mepos')){m.addSource('mepos',{type:'geojson',data:{type:'FeatureCollection',features:[]}});m.addLayer({id:'mepos-blk',type:'symbol',source:'mepos',layout:{'icon-image':'blank','icon-size':12,'icon-allow-overlap':true,'icon-ignore-placement':false}})}
+ m.getStyle().layers.filter(l=>l.type==='circle'&&l.id!=='mp'&&!/-blk$/.test(l.id)).forEach(l=>{const b=l.id+'-blk';
+  if(!m.getLayer(b)){const n={id:b,type:'symbol',source:l.source,layout:{'icon-image':'blank','icon-size':10,'icon-allow-overlap':true,'icon-ignore-placement':false}};
+   if(l['source-layer'])n['source-layer']=l['source-layer'];if(l.filter)n.filter=l.filter;if(l.minzoom)n.minzoom=l.minzoom;m.addLayer(n)}
+  const v=m.getLayoutProperty(l.id,'visibility')||'visible';if((m.getLayoutProperty(b,'visibility')||'visible')!==v)m.setLayoutProperty(b,'visibility',v)})}
+// Map A only: quieter, consistent overlay styling. Layers are shared with Map B by id, so this runs after they exist and only touches Map A.
+const ART={
+ mp:{p:{'circle-radius':['interpolate',['linear'],['zoom'],8,1.2,11,2,12,3,15,4.5],'circle-stroke-width':.75,'circle-opacity':['interpolate',['linear'],['zoom'],8,.5,12,.95]}},
+ mpl:{p:{'text-halo-width':1.6},l:{'text-size':9},z:[12,24]},
+ countyf:{p:{'fill-opacity':0}},
+ county:{p:{'line-width':.8,'line-color':'#7d8a80','line-opacity':.75,'line-dasharray':[3,3]}},
+ city:{p:{'line-width':.9,'line-color':'#a8651f','line-opacity':.8,'line-dasharray':[3,2]}},
+ countyn:{p:{'text-opacity':.5},l:{'text-size':9}},
+ fuel:{p:{'circle-radius':['interpolate',['linear'],['zoom'],9,3.5,13,5.5],'circle-stroke-color':'#ffffff','circle-stroke-width':1.2}},
+ fuell:{l:{'icon-size':['interpolate',['linear'],['zoom'],9,.28,13,.44]}},
+ alerts:{p:{'circle-radius':5,'circle-stroke-color':'#ffffff','circle-stroke-width':1.5}},
+ 'live-cam-c':{p:{'circle-radius':['step',['get','point_count'],7,25,9,100,11,400,13],'circle-opacity':.92,'circle-stroke-width':1.5}},
+ 'live-cam-n':{l:{'text-size':10}},
+ 'live-cam':{p:{'circle-radius':['interpolate',['linear'],['zoom'],8,3,14,5],'circle-stroke-width':1.25}},
+ 'live-warn-f':{p:{'fill-opacity':.05}},'live-warn-l':{p:{'line-width':1,'line-opacity':.7,'line-dasharray':[3,2]}},'live-per-f':{p:{'fill-opacity':.05}},'live-per-l':{p:{'line-width':1,'line-opacity':.7,'line-dasharray':[3,2]}},
+ 'live-border':{p:{'circle-radius':7,'circle-stroke-width':1.5}},
+ 'live-border-l':{l:{'text-size':10}}
+};
+function artisan(m){const done=m._art||(m._art={});
+ const set=(id,o)=>{if(done[id]||!m.getLayer(id))return;done[id]=1;
+  Object.keys(o.p||{}).forEach(k=>m.setPaintProperty(id,k,o.p[k]));Object.keys(o.l||{}).forEach(k=>m.setLayoutProperty(id,k,o.l[k]));if(o.z)m.setLayerZoomRange(id,o.z[0],o.z[1])};
+ Object.keys(ART).forEach(id=>set(id,ART[id]));
+ m.getStyle().layers.forEach(l=>{if(done[l.id])return;
+  if(/^own-/.test(l.id)&&l.type==='circle'&&!/-blk$/.test(l.id))set(l.id,{p:{'circle-radius':['interpolate',['linear'],['zoom'],6,3,12,5,16,7],'circle-stroke-width':1.5}});
+  else if(/-blk$/.test(l.id)&&l.id!=='mepos-blk')set(l.id,{l:{'icon-size':6}})})}
+// ---- Landmarks: park, forest, golf, airport and university fills and names (Map A only). Self-contained block.
+// Tiles come from PAD-US and Census TIGER (public domain). The file is probed once; if it is not on the Worker yet the layers are skipped.
+const LM_JSON=new URLSearchParams(location.search).get('landmarks')||'https://api.milecheckapp.com/basemap/t/landmarks.json';
+let lmOK=null;
+function landmarks(m){if(!m.getSource('b'))return;
+ (lmOK||(lmOK=fetch(LM_JSON).then(r=>r.ok?r.json():null).then(j=>!!(j&&j.tiles&&j.tiles.length)).catch(()=>false))).then(ok=>{
+  if(!ok||m.getSource('lm')||!m.getStyle())return;
+  const d=m.getPaintProperty('bg','background-color')==='#141b17',K=['get','kind'],isP=['any',['==',K,'park'],['==',K,'forest'],['==',K,'golf']];
+  const PG=['==',['geometry-type'],'Polygon'],PT=['==',['geometry-type'],'Point'];
+  const col=(a,b,c,e)=>['match',K,'forest',a,'golf',b,'airport',c,'university',e,d?'#1f3326':'#c3dda9'];
+  m.addSource('lm',{type:'vector',url:LM_JSON,attribution:'Parks: USGS PAD-US. Landmarks: Census TIGER'});
+  const fillBefore=m.getLayer('state')?'state':undefined,lblBefore=m.getLayer('ref')?'ref':undefined;
+  m.addLayer({id:'lm-fill',type:'fill',source:'lm','source-layer':'landmarks',filter:PG,paint:{'fill-color':d?col('#1a2d21','#223a28','#262b29','#2d2a22'):col('#c6deae','#b8dc9c','#d9d9d2','#e8d6b4'),'fill-opacity':['interpolate',['linear'],['zoom'],6,.5,12,.85,16,.7]}},fillBefore);
+  m.addLayer({id:'lm-line',type:'line',source:'lm','source-layer':'landmarks',minzoom:10,filter:PG,paint:{'line-color':d?'#35503c':col('#9bbf86','#8dbb72','#bdbdb4','#cdb98f'),'line-width':['interpolate',['linear'],['zoom'],10,.4,15,1],'line-opacity':.8}},fillBefore);
+  const big=['step',['zoom'],1e12,8,100000,10,10000,12,100,13,20,14,0];
+  const base={type:'symbol',source:'lm','source-layer':'landmarks',layout:{'text-field':['get','name'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],8,9,12,10.5,16,13],'text-letter-spacing':.08,'text-max-width':7,'text-padding':4,'symbol-sort-key':['-',0,['get','area']],'text-optional':true}};
+  m.addLayer(Object.assign({},base,{id:'lm-park',filter:['all',PT,['!=',['get','name'],''],isP,['>=',['get','area'],big]],paint:{'text-color':d?'#8fb88a':col('#2f5a2b','#2f5a2b','#555','#555'),'text-halo-color':d?'#0e1411':'#f1f7e8','text-halo-width':2,'text-opacity':.95}}),lblBefore);
+  m.addLayer(Object.assign({},base,{id:'lm-site',minzoom:11,layout:Object.assign({},base.layout,{'text-allow-overlap':true,'text-padding':0}),filter:['all',PT,['!=',['get','name'],''],['any',['==',K,'airport'],['==',K,'university']]],paint:{'text-color':d?'#b6b09a':['match',K,'airport','#5a5f66','#7a5c2b'],'text-halo-color':d?'#0e1411':'#ffffff','text-halo-width':1.8,'text-opacity':.92}}),m.getLayer('place')?'place':lblBefore)})}
+// One-way arrow for lane lines. Draws only where a feature has o=1: one-way AND drawn in the direction of travel.
+// HPMS f=1 (one-way) is not enough: its lines run one fixed way (downtown Portland 12/26: 18 south, 23 west, 0 north), so
+// arrows from f alone point the wrong way on about half the streets. o comes from tools/own-map/join-oneway.py (OSM oneway match), files maptest/tiles/<st>/lanes-dir.pmtiles.
+function laneArrow(){const W=56,H=40,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.scale(2,2);x.fillStyle='#1f3d2b';x.strokeStyle='#ffffff';x.lineWidth=2;x.lineJoin='round';x.beginPath();x.moveTo(2,7);x.lineTo(15,7);x.lineTo(15,2);x.lineTo(26,10);x.lineTo(15,18);x.lineTo(15,13);x.lineTo(2,13);x.closePath();x.stroke();x.fill();const d=x.getImageData(0,0,W,H);return{width:W,height:H,data:new Uint8Array(d.data.buffer)}}
+const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:false}});
+ m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
+ m.on('styleimagemissing',e=>{if(e.id==='blank'&&!m.hasImage('blank'))m.addImage('blank',{width:2,height:2,data:new Uint8Array(16)});if(e.id==='larrow'&&!m.hasImage('larrow'))m.addImage('larrow',laneArrow(),{pixelRatio:2});if((e.id==='bolt'||e.id==='pump')&&!m.hasImage(e.id))m.addImage(e.id,img(e.id),{pixelRatio:2})});
+ m.on('load',()=>landmarks(m));
+ m.on('load',()=>{m.resize();applyShow(m);liveAdd(m);if(full===S){artisan(m);m.on('idle',()=>artisan(m))}m.once('idle',()=>addLate(m,pl));setTimeout(()=>addLate(m,pl),2500);m.on('idle',()=>blockLabels(m))});
+ m.on('click',e=>{const p=e.point;const fs=m.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['fuel','mp'].filter(x=>m.getLayer(x))});if(!fs.length)return;const q=fs[0].properties;
+  const h=fs[0].layer.id==='mp'?MCPop.html({chip:'Mile marker',color:'#2f7d62',title:'Mile marker',value:String(q.mp),loc:q.r||'',source:''}):MCPop.html({chip:q.t==='EV'?'EV charger':'Fuel and charging',color:q.t==='EVF'||q.t==='EV'?'#7c3aed':'#0e7490',title:q.n||'Station',value:({EVF:'DC fast',EV:'Level 2'}[q.t]||''),loc:({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel'),detail:q.d||'',source:'Source: US DOE AFDC'});
+  new maplibregl.Popup({maxWidth:'280px',closeButton:true,focusAfterOpen:false}).setLngLat(e.lngLat).setHTML(h).addTo(m)});
+ return m};
+let maps=[],dots=[],lock=false;
+// ===== Legibility test page code (everything below is new for this page) =====
+order='OE';
+const PRE=[['I-5 Seattle','wa',47.606,-122.331,11],['I-90 Snoqualmie','wa',47.42,-121.41,11],['I-84 Portland','or',45.532,-122.628,11],['I-4 Orlando','fl',28.54,-81.38,11]];
+const MODES={phone:{w:375,h:667,s:1,cap:'Phone at arm\u2019s length. 375 px wide, shown at full size.'},glance:{w:375,h:667,s:.4,cap:'Glance. The same 375 px phone frame shown at 40% size, about what a phone in a cradle looks like in one quick look. This simulates how big things look, not how bright or how far.'},dash:{w:1024,h:600,s:1,cap:'Large tablet or dash. 1024 px wide, shown at full size.'}};
+let mode='phone',hc=false,night=false,samples=false,view={s:'wa',lat:47.606,lon:-122.331,z:11};
+const $=i=>document.getElementById(i);
+// ---------- colors and WCAG contrast
+function rgb(c){if(typeof c!=='string')return null;c=c.trim();let m;
+ if(m=c.match(/^#([0-9a-f]{3})$/i)){const h=m[1];return[...h].map(x=>parseInt(x+x,16))}
+ if(m=c.match(/^#([0-9a-f]{6})/i)){return[0,2,4].map(i=>parseInt(m[1].substr(i,2),16))}
+ if(m=c.match(/^rgba?\(([^)]+)\)/)){const p=m[1].split(',').map(x=>parseFloat(x));return p.slice(0,3).map(x=>Math.round(x))}
+ return null}
+function lum(a){const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])}
+function ratio(c1,c2){const a=rgb(c1),b=rgb(c2);if(!a||!b)return null;const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+// ---------- tiny expression evaluator (numbers, zoom/get interpolate, step) for sizes and widths
+function ev(e,z,p){if(typeof e==='number')return e;if(!Array.isArray(e))return null;
+ if(e[0]==='interpolate'){const inp=e[2];let x=inp[0]==='zoom'?z:inp[0]==='get'?parseFloat((p||{})[inp[1]]):NaN;if(isNaN(x))return null;
+  const st=e.slice(3),b=e[1][0]==='exponential'?e[1][1]:1;
+  if(x<=st[0])return ev(st[1],z,p);
+  for(let i=0;i<st.length-2;i+=2){const a=st[i],c=st[i+2];if(x<=c){const t=b===1?(x-a)/(c-a):(Math.pow(b,x-a)-1)/(Math.pow(b,c-a)-1),v0=ev(st[i+1],z,p),v1=ev(st[i+3],z,p);if(v0==null||v1==null)return null;return v0+(v1-v0)*t}}
+  return ev(st[st.length-1],z,p)}
+ if(e[0]==='step'){const x=e[1][0]==='zoom'?z:null;if(x==null)return null;let v=e[2];for(let i=3;i<e.length;i+=2)if(x>=e[i])v=e[i+1];return ev(v,z,p)}
+ return null}
+// ---------- Map A: large type and high contrast. Only setPaintProperty / setLayoutProperty and a few added layers (ids start "lg-").
+const ZI=['interpolate',['linear'],['zoom']];
+const EX=(...a)=>['interpolate',['exponential',1.5],['zoom'],...a];
+function pal(){return night?{g:'#0b0f14',w:'#17324a',cs:'#000000',ic:'#ffb703',us:'#5aa9ff',sr:'#a7b0b8',mn:'#4a535c',lc:'#2a3138',txt:'#f4f4f2',halo:'#0b0f14',mk:'#7ef0c6',red:'#ff453a',redTxt:'#ff8a80',st:'#5b6670'}
+ :{g:'#f6f5f0',w:'#bcd6e8',cs:'#0b1626',ic:'#e8590c',us:'#1d4ed8',sr:'#6b7280',mn:'#b9b5a6',lc:'#d7d4c8',txt:'#111827',halo:'#f6f5f0',mk:'#0b3d2e',red:'#d00000',redTxt:'#a80000',st:'#9ca3af'}}
+function alertImg(kind,col){const n=64,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.fillStyle=col;x.strokeStyle='#fff';x.lineWidth=5;x.lineJoin='round';
+ x.beginPath();if(kind==='oct'){for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,px=32+27*Math.cos(a),py=32+27*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}}else{const r=8;x.moveTo(6+r,6);x.arcTo(58,6,58,58,r);x.arcTo(58,58,6,58,r);x.arcTo(6,58,6,6,r);x.arcTo(6,6,58,6,r)}
+ x.closePath();x.fill();x.stroke();x.strokeStyle='#fff';x.lineWidth=7;x.lineCap='round';x.beginPath();
+ if(kind==='oct'){x.moveTo(17,32);x.lineTo(47,32)}else{x.moveTo(20,20);x.lineTo(44,44);x.moveTo(44,20);x.lineTo(20,44)}x.stroke();return x.getImageData(0,0,n,n)}
+function lgApply(m){if(!m||!m.getStyle()||!m.getLayer('bg')||!m.getLayer('i'))return;
+ const on=hc||night,P=pal(),sig=(on?(night?'n':'d'):'off')+(samples?'s':'')+m.getStyle().layers.length;
+ if(m._lgSig===sig)return;m._lgSig=sig;const O=m._lgO||(m._lgO={});
+ const sp=(id,k,v)=>{if(!m.getLayer(id))return;const key=id+'|p|'+k;if(!(key in O))O[key]=m.getPaintProperty(id,k);m.setPaintProperty(id,k,v)};
+ const sl=(id,k,v)=>{if(!m.getLayer(id))return;const key=id+'|l|'+k;if(!(key in O))O[key]=m.getLayoutProperty(id,k);m.setLayoutProperty(id,k,v)};
+ const vis=(id,v)=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility',v?'visible':'none')};
+ // restore everything first, then apply the mode on top
+ Object.keys(O).forEach(key=>{const[id,t,k]=key.split('|');if(!m.getLayer(id))return;if(t==='p')m.setPaintProperty(id,k,O[key]);else if(t==='l')m.setLayoutProperty(id,k,O[key]);else if(t==='z')m.setLayerZoomRange(id,O[key][0],O[key][1])});
+ ['lg-case-us','lg-case-sr','lg-closed-i','lg-crash-i','lg-sample-i'].forEach(id=>vis(id,false));vis('lg-sample-c',samples);
+ ['own-closed','own-crash'].forEach(id=>{if(m.getLayer(id)){const key=id+'|l|visibility';if(key in O){m.setLayoutProperty(id,'visibility',O[key]);}}});
+ if(!on){return}
+ const zr=(id,a,b)=>{if(!m.getLayer(id))return;const key=id+'|z|';if(!(key in O)){const l=m.getLayer(id);O[key]=[l.minzoom||0,l.maxzoom||24]}m.setLayerZoomRange(id,a,b)};
+ // ground, water, quiet fills
+ sp('bg','background-color',P.g);sp('relief','raster-opacity',0);sp('hs','raster-opacity',0);
+ ['ocean','water','water2'].forEach(id=>sp(id,'fill-color',P.w));sp('countyf','fill-opacity',0);sp('state','line-color',P.st);
+ sp('lm-fill','fill-opacity',.22);sp('lm-line','line-opacity',.2);['lm-park','lm-site'].forEach(id=>vis(id,false));
+ vis('blk',false);vis('blkn',false);vis('countyn',false);
+ // roads: side streets faded, main highway much thicker with a dark casing
+ sp('localc','line-opacity',.35);sp('localc','line-color',P.lc);sp('local','line-opacity',.35);sp('local','line-color',P.lc);
+ sp('minor','line-color',P.mn);sp('minor','line-opacity',.55);sp('minor','line-width',EX(9,.8,12,1.8,14,3.5));
+ sp('sr','line-color',P.sr);sp('sr','line-width',EX(6,.9,9,2.4,12,5,14,8));
+ sp('us','line-color',P.us);sp('us','line-width',EX(6,1.8,9,4.5,12,9,14,15));
+ sp('i','line-color',P.ic);sp('i','line-width',EX(6,3.5,9,7,12,16,14,26));
+ sp('ic','line-color',P.cs);sp('ic','line-width',EX(6,7.5,9,11.5,12,21,14,32));
+ ['us','sr'].forEach(c=>{const id='lg-case-'+c;if(!m.getLayer(id)){const src=m.getStyle().layers.find(l=>l.id===c);if(src){const s=JSON.parse(JSON.stringify(src));s.id=id;s.paint=Object.assign({},s.paint,{'line-color':P.cs});m.addLayer(s,c)}}
+  if(m.getLayer(id)){m.setPaintProperty(id,'line-color',P.cs);m.setPaintProperty(id,'line-width',c==='us'?EX(6,3.6,9,7.5,12,13,14,20):EX(6,2.4,9,4.4,12,8,14,12));vis(id,true)}});
+ // labels: 16 px or larger, wide halos in the ground color
+ const lab=(id,size,col)=>{if(!m.getLayer(id))return;sl(id,'text-size',size);sp(id,'text-color',col||P.txt);sp(id,'text-halo-color',P.halo);sp(id,'text-halo-width',3.5);sp(id,'text-opacity',1)};
+ lab('ref',EX(6,16,12,17,16,18));lab('stn',ZI.concat([12,16,17,18]));lab('rdn',ZI.concat([9.5,16,12,16]));lab('tunl',16);
+ lab('place',['interpolate',['linear'],['get','p'],0,16,20000,17,100000,19,500000,22]);lab('wlab',16,night?'#8fc3ea':'#245b86');
+ lab('mpl',16,P.mk);sl('mpl','text-offset',[0,1.15]);zr('mpl',10,24);
+ sp('mp','circle-color',P.mk);sp('mp','circle-radius',ZI.concat([8,2.5,12,5,15,6.5]));sp('mp','circle-opacity',1);sp('mp','circle-stroke-color',P.halo);sp('mp','circle-stroke-width',1.5);
+ // closures and crashes: saturated red, a shape (octagon / square X) and a word, not color alone
+ if(!m.hasImage('lg-oct'))m.addImage('lg-oct',alertImg('oct','#d00000'),{pixelRatio:2});if(!m.hasImage('lg-x'))m.addImage('lg-x',alertImg('x','#d00000'),{pixelRatio:2});
+ const al=(id,src,img,word)=>{if(!m.getSource(src))return;if(!m.getLayer(id))m.addLayer({id,type:'symbol',source:src,layout:{'icon-image':img,'icon-size':ZI.concat([6,.7,12,1,16,1.2]),'icon-allow-overlap':true,'text-field':word,'text-font':['bold'],'text-size':16,'text-anchor':'top','text-offset':[0,1.1],'text-allow-overlap':true,'text-optional':true},paint:{'text-color':P.redTxt,'text-halo-color':P.halo,'text-halo-width':3.5}});
+  m.setPaintProperty(id,'text-color',P.redTxt);m.setPaintProperty(id,'text-halo-color',P.halo);vis(id,true)};
+ al('lg-closed-i','own-closed','lg-oct','CLOSED');al('lg-crash-i','own-crash','lg-x','CRASH');
+ ['own-closed','own-crash'].forEach(id=>{if(m.getLayer(id)){const key=id+'|l|visibility';if(!(key in O))O[key]=m.getLayoutProperty(id,'visibility')||'visible';m.setLayoutProperty(id,'visibility','none')}});
+ if(m.getSource('lg-sample')){if(!m.getLayer('lg-sample-i'))m.addLayer({id:'lg-sample-i',type:'symbol',source:'lg-sample',layout:{'icon-image':['get','k'],'icon-size':ZI.concat([6,.7,12,1,16,1.2]),'icon-allow-overlap':true,'text-field':['get','t'],'text-font':['bold'],'text-size':16,'text-anchor':'top','text-offset':[0,1.1],'text-allow-overlap':true},paint:{'text-color':P.redTxt,'text-halo-color':P.halo,'text-halo-width':3.5}});
+  m.setPaintProperty('lg-sample-i','text-color',P.redTxt);m.setPaintProperty('lg-sample-i','text-halo-color',P.halo);vis('lg-sample-i',samples);vis('lg-sample-c',false)}}
+// sample alerts are test markers placed next to the view center, on both maps (plain red dots on Map B and on Map A before the toggle)
+function addSample(m){if(m.getSource('lg-sample'))return;const c=m.getCenter();
+ m.addSource('lg-sample',{type:'geojson',data:{type:'FeatureCollection',features:[{type:'Feature',properties:{k:'lg-oct',t:'CLOSED'},geometry:{type:'Point',coordinates:[c.lng+.012,c.lat+.004]}},{type:'Feature',properties:{k:'lg-x',t:'CRASH'},geometry:{type:'Point',coordinates:[c.lng-.012,c.lat-.004]}}]}});
+ m.addLayer({id:'lg-sample-c',type:'circle',source:'lg-sample',paint:{'circle-radius':9,'circle-color':'#dc2626','circle-stroke-color':'#fff','circle-stroke-width':2}});
+ m.setLayoutProperty('lg-sample-c','visibility',samples?'visible':'none');m._lgSig=null}
+// ---------- measurements
+function stats(m,isA){const z=m.getZoom(),sc=MODES[mode].s,out={};const st=m.getStyle();if(!st)return null;
+ const ids=st.layers.filter(l=>l.type==='symbol'&&l.layout&&l.layout['text-field']&&(m.getLayoutProperty(l.id,'visibility')||'visible')==='visible').map(l=>l.id);
+ const per={};let rendered=[];try{rendered=m.queryRenderedFeatures({layers:ids})}catch(e){}
+ rendered.forEach(f=>{const id=f.layer.id;const s=ev(m.getLayoutProperty(id,'text-size'),z,f.properties);if(s!=null)per[id]=Math.min(per[id]==null?1e9:per[id],s)});
+ const arr=Object.entries(per).sort((a,b)=>a[1]-b[1]);out.min=arr.length?arr[0][1]:null;out.minId=arr.length?arr[0][0]:'';out.nLayers=arr.length;out.eff=out.min==null?null:out.min*sc;
+ if(isA){const g=m.getPaintProperty('bg','background-color'),road=m.getPaintProperty('i','line-color'),cs=m.getPaintProperty('ic','line-color'),tx=m.getPaintProperty('ref','text-color');
+  out.cRoad=ratio(road,g);out.cCase=ratio(cs,g);out.cText=ratio(tx,g);
+  out.wI=ev(m.getPaintProperty('i','line-width'),z);out.wM=ev(m.getPaintProperty('minor','line-width'),z);}
+ return out}
+const f1=x=>x==null?'n/a':(Math.round(x*10)/10).toString();
+function panelA(m,box){const s=stats(m,true);if(!s)return;const pass=(v,t)=>v==null?'':(v>=t?' <b class="ok">pass</b>':' <b class="no">below '+t+'</b>');
+ box.innerHTML='<h3>Map A readability'+((hc||night)?' (large type on)':' (default style)')+'</h3><table>'+
+ '<tr><td>Smallest label on screen</td><td>'+f1(s.min)+' px'+(s.minId?' <small>('+s.minId+')</small>':'')+'</td></tr>'+
+ '<tr><td>As you would see it in this frame</td><td>'+f1(s.eff)+' px'+(MODES[mode].s<1?' <small>(shrunk to '+Math.round(MODES[mode].s*100)+'%)</small>':'')+'</td></tr>'+
+ '<tr><td>Main road color vs ground</td><td>'+f1(s.cRoad)+' : 1'+pass(s.cRoad,3)+'</td></tr>'+
+ (night?'<tr><td>Road edge (casing) vs ground</td><td>Not used at night. The bright road color is the edge.</td></tr>':'<tr><td>Road edge (casing) vs ground</td><td>'+f1(s.cCase)+' : 1'+pass(s.cCase,3)+'</td></tr>')+
+ '<tr><td>Label text vs ground</td><td>'+f1(s.cText)+' : 1'+pass(s.cText,4.5)+'</td></tr>'+
+ '<tr><td>Interstate width vs side street</td><td>'+f1(s.wI)+' px vs '+f1(s.wM)+' px'+(s.wI&&s.wM?' ('+f1(s.wI/s.wM)+'x)':'')+'</td></tr></table>'+
+ '<p class="pn">Sizes come from the style at this zoom, for labels actually drawn. 3:1 is the WCAG minimum for graphics, 4.5:1 for text.</p>'}
+function panelB(m,box){const s=stats(m,false);if(!s)return;
+ box.innerHTML='<h3>Map B readability</h3><table>'+
+ '<tr><td>Smallest label we draw on it (mile markers)</td><td>'+f1(s.min)+' px'+(s.minId?' <small>('+s.minId+')</small>':'')+'</td></tr>'+
+ '<tr><td>As you would see it in this frame</td><td>'+f1(s.eff)+' px</td></tr>'+
+ '<tr><td>Esri road and place labels</td><td>Part of the picture. Not measured here.</td></tr>'+
+ '<tr><td>Esri road color vs ground</td><td>Part of the picture. Not measured here.</td></tr></table>'+
+ '<p class="pn">Map B is a flat image from Esri, so only the overlays we add (mile markers, chargers) can be measured. Compare its labels by eye.</p>'}
+let tmr=0;function refresh(){clearTimeout(tmr);tmr=setTimeout(()=>{if(maps[0])panelA(maps[0],$('pa'));if(maps[1])panelB(maps[1],$('pb'))},150)}
+function quiet(m){['own-draw','own-draw-l'].forEach(id=>{if(m.getLayer(id)&&m.getLayoutProperty(id,'visibility')!=='none')m.setLayoutProperty(id,'visibility','none')})}
+function hook(m,isA){if(isA){const go=()=>{quiet(m);lgApply(m);addSample(m);lgApply(m);refresh()};m.on('load',()=>{go();m.on('idle',go)})}
+ else{m.on('load',()=>{addSample(m);m.on('idle',()=>{quiet(m);refresh()})})}
+ m.on('moveend',refresh)}
+// ---------- layout
+function setMode(k){mode=k;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));
+ const M=MODES[k];document.documentElement.style.setProperty('--w',M.w+'px');document.documentElement.style.setProperty('--h',M.h+'px');document.documentElement.style.setProperty('--s',M.s);
+ $('cap').textContent=M.cap;requestAnimationFrame(()=>{maps.forEach(m=>m.resize());refresh()})}
+function buildAll(){maps.forEach(m=>m.remove());$('m0').innerHTML='';$('m1').innerHTML='';cur=STATES[view.s];cur.c=[view.lat,view.lon];cur.z=view.z;
+ buildStyles();maps=[mk('m0',S),mk('m1',ESRI)];window.__cmpMaps=maps;
+ maps.forEach((m,i)=>m.on('move',()=>{if(lock)return;lock=true;maps[1-i].jumpTo({center:m.getCenter(),zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()});lock=false}));
+ hook(maps[0],true);hook(maps[1],false);setMode(mode)}
+function goPreset(i){const p=PRE[i];const changed=view.s!==p[1];view={s:p[1],lat:p[2],lon:p[3],z:p[4]};
+ document.querySelectorAll('#pre button[data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ if(changed||!maps.length)buildAll();else{cur.c=[view.lat,view.lon];maps[0].jumpTo({center:[view.lon,view.lat],zoom:view.z});maps.forEach(m=>{if(m.getSource('lg-sample')){const c=m.getCenter();m.getSource('lg-sample').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{k:'lg-oct',t:'CLOSED'},geometry:{type:'Point',coordinates:[c.lng+.012,c.lat+.004]}},{type:'Feature',properties:{k:'lg-x',t:'CRASH'},geometry:{type:'Point',coordinates:[c.lng-.012,c.lat-.004]}}]})}})}}
+$('pre').innerHTML=PRE.map((p,i)=>'<button type="button" data-i="'+i+'" aria-pressed="false">'+p[0]+'</button>').join('')+'<button type="button" id="ahead">Road ahead (zoom 13)</button>';
+$('pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ahead'){maps[0]&&maps[0].jumpTo({zoom:12});return}goPreset(+b.dataset.i)};
+$('modes').onclick=e=>{const k=e.target.dataset&&e.target.dataset.m;if(k)setMode(k)};
+function reapply(){maps[0]&&(maps[0]._lgSig=null,lgApply(maps[0]),refresh())}
+$('hc').onchange=e=>{hc=e.target.checked;reapply()};
+$('nt').onchange=e=>{night=e.target.checked;$('fr').classList.toggle('night',night);reapply()};
+$('sa').onchange=e=>{samples=e.target.checked;maps.forEach(m=>{m._lgSig=null;if(m.getLayer('lg-sample-c'))m.setLayoutProperty('lg-sample-c','visibility',samples&&!(m===maps[0]&&(hc||night))?'visible':'none');if(m===maps[0])lgApply(m)});refresh()};
+goPreset(0);
+
+});
+</script></body></html>
