@@ -59,16 +59,14 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 .mcp-t{font-size:14px;font-weight:700;margin:0 20px 2px 0;overflow-wrap:anywhere}.mcp-v{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 2px;letter-spacing:-.01em}.mcp-v small{font-size:11px;font-weight:600;color:#5b6470;margin-left:5px;letter-spacing:0}
 .mcp-l{font-size:12px;font-weight:600;color:#14532d;margin-top:2px;overflow-wrap:anywhere}.mcp-d{font-size:12px;color:#44504a;margin-top:3px}.mcp-s{font-size:11px;font-style:italic;color:#7b857f;margin-top:7px}.mcp-i{display:block;width:100%;max-width:100%;margin-top:7px;border-radius:6px}
 /* map legend: a top-left control under the zoom and compass buttons; rows show only for layers that are on and drawn at this zoom */.gr-leg{float:none!important;pointer-events:auto;width:max-content;max-width:132px;background:rgba(255,255,255,.94);border:1px solid #d5dad6;border-radius:6px;padding:0;font:11px/1.3 system-ui,sans-serif;color:#1b2620;box-shadow:0 1px 3px rgba(0,0,0,.15)}.gr-leg .gr-chip{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;font:700 11px/1.3 system-ui,sans-serif;padding:3px 8px;min-height:22px}.gr-leg .gr-body{display:none;flex-direction:column;gap:2px;padding:0 8px 6px}.gr-leg.open .gr-body{display:flex}.gr-leg b{font-size:11px}.gr-leg span{display:flex;align-items:center;gap:5px;white-space:nowrap}.gr-leg i{width:14px;height:4px;border-radius:2px;display:inline-block;flex:none}.gr-leg em{font-style:normal;font-size:10px;color:#5b6470}.gr-leg .gr-g{display:flex;flex-direction:column;gap:2px}.gr-leg .gr-g+.gr-g{margin-top:3px}
-#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}#bar .tl{font-weight:700;font-size:14px}#bar select{width:auto;min-height:44px;font-size:16px;padding:8px 10px;max-width:100%}#bar button{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;min-height:44px;cursor:pointer}#bar button[aria-pressed=true],#bar button[aria-expanded=true]{background:var(--g);color:#fff}
-#looks{display:contents}#looks select{flex:0 1 auto}#looknote{flex-basis:100%;font-size:13px;color:var(--mute)}#looknote:empty,#looknote[hidden]{display:none}
-#statenote{font-size:13px;color:var(--mute);margin:0 0 6px}#statenote:empty{display:none}
+#looknote{flex-basis:100%;font-size:13px;color:var(--mute)}#looknote:empty,#looknote[hidden]{display:none}
 #lp-wrap[hidden],#dir[hidden]{display:none}#lp{margin:0 0 8px;padding:8px 0}
 #dir{max-width:none;padding:8px;margin:0 0 8px}#dir .row{margin:0 0 6px}#dir #dq{min-width:160px}#dsug{margin:0}
 .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px;padding-bottom:2px}.chips button{flex:none;min-height:40px;padding:6px 12px}
 h1{font-size:20px;margin:4px 0 2px}p.sub{margin:0 0 4px;font-size:14px}main{padding-top:8px}
 .m{height:62vh;min-height:300px}#credits{font-size:13px;color:var(--mute);margin:8px 0}#credits summary{cursor:pointer;min-height:32px}#dattr{margin:4px 0}
 #mt-banner{font-size:12px;padding:3px 12px}
-@media(max-width:760px){.m{height:55vh}#bar #looks select{flex:0 1 auto;width:auto}}
+@media(max-width:760px){.m{height:55vh}}
 </style><link rel="stylesheet" href="/maptest/glass.css">  <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 <style>
 .tsec{margin:30px 0 8px;scroll-margin-top:64px}.tsec h2{margin:0 0 4px;font-size:22px}
@@ -93,17 +91,58 @@ h1{margin-top:24px}
 .tsec{margin:40px 0 8px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:56px}
 #maps+#top+h1,h1{scroll-margin-top:56px}
 p.sub{font-size:15px;color:var(--mute);margin:0 0 12px;line-height:1.4}
-#bar,.tools{gap:8px;margin:0 0 10px}
-#bar .tl{font-size:15px}
-#bar select,#bar button,.chips button,#dir button,#lookcond button{font-size:15px;min-height:40px}
-#bar select{padding:6px 10px}
-#bar button,#lookcond button{padding:6px 14px}
-@media(pointer:coarse){#bar select,#bar button,.chips button,#dir button,#lookcond button{min-height:44px}}
-.chips{position:relative;gap:8px;padding:0 24px 4px 0;margin:0 0 12px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);scrollbar-width:thin}
-.chips button{padding:6px 14px}
+.tools{gap:8px;margin:0 0 10px}
+
+#dir button,#lookcond button{font-size:15px;min-height:40px}
+
+#lookcond button{padding:6px 14px}
+@media(pointer:coarse){#dir button,#lookcond button{min-height:44px}}
+
+
 .lab{font-size:15px}
 .tfs,.tex{font-size:15px;min-height:44px}
 .rd{font-size:13px;font-weight:400;color:var(--mute);margin-left:8px}.rd span{margin-right:12px}.rd b{color:var(--ink)}.rd .ok{color:#14532d}.rd .no{color:#9b1c1c}
+/* Toolbar: three groups. Where (State, Jump to), Map (style, layers), Actions (filled primary, icon buttons). */
+#bar{display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"w m a" "j j j";gap:6px 22px;align-items:end;margin:0 0 6px}
+#mbody{display:contents}#mopt{display:none}
+#bar .bg{display:flex;flex-direction:column;gap:2px;min-width:0}
+#bar .bt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);line-height:1.1;border-bottom:1px solid var(--line);padding-bottom:2px}
+#bar .bl{font-size:12px;color:var(--mute);line-height:1.2}
+#bar .gw{grid-area:w}#bar .gm{grid-area:m}#bar .gj{grid-area:j}#bar .ga{grid-area:a;justify-self:end;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:1000px){#bar{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"w m" "a a" "j j"}#bar .ga{justify-self:start;flex-wrap:nowrap}}
+#bar .mrow{display:flex;gap:10px;align-items:flex-end}#bar #looks{display:flex}
+#bar select,#bar button.sel{font:inherit;font-size:15px;min-height:38px;padding:4px 28px 4px 10px;border:1px solid #aab4ad;border-radius:8px;background:#fff;color:var(--ink);max-width:100%;width:auto;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b675f' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+#bar button.sel{text-align:left;font-weight:400;white-space:nowrap}
+#bar button.sel[aria-expanded=true]{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+#bar .act{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:4px 12px;border:1px solid transparent;border-radius:8px;background:#e9efea;color:var(--g);text-decoration:none;cursor:pointer;white-space:nowrap}
+#bar .act:hover{background:#dbe6de}
+#bar .act.pri{background:var(--g);color:#fff}#bar .act.pri:hover{background:#0f4222}
+#bar .act[aria-pressed=true]{background:#fff;border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+#bar .act.pri[aria-expanded=true]{background:#0f4222}
+#bar .ic{flex:none}
+#bar .jrow{display:flex;align-items:center;gap:8px;min-width:0}#bar .jrow .bl{flex:none;font-weight:700}
+#bar .chips{flex:1 1 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;margin:0;padding:0 28px 0 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);scrollbar-width:none}
+#bar .chips::-webkit-scrollbar{display:none}
+#bar .chips button{flex:none;border:0;background:none;color:#6a756e;font:inherit;font-size:13px;min-height:28px;padding:2px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}
+#bar .chips button:hover{background:#edf1ee;color:var(--ink)}
+@media(pointer:coarse){#bar .chips button{min-height:36px}#bar select,#bar button.sel,#bar .act{min-height:44px}}
+#lookrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}#lookrow:not(:has(*:not([hidden]):not(:empty))){display:none}
+#lookrow #navmsg{flex-basis:100%;font-size:13px;color:var(--mute)}#lookrow #navmsg:empty{display:none}
+@media(max-width:760px),(max-height:520px){
+#bar{grid-template-columns:minmax(0,1fr);grid-template-areas:"w" "a" "o" "b";gap:8px}#bar>*{min-width:0}
+#bar .gw .bt,#bar .gj .bt{display:none}
+#bar .gw select{width:100%}
+#bar .ga{justify-self:stretch;flex-wrap:nowrap;gap:6px}
+#bar .act{flex:1 1 0;justify-content:center;padding:4px 8px;font-size:13px}#bar .act .x{display:none}
+#mopt{display:flex;grid-area:o;align-items:center;justify-content:space-between;width:100%;font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:4px 12px;border:1px solid #aab4ad;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+#mopt::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+#mopt[aria-expanded=true]::after{transform:rotate(-135deg)}
+#mbody{display:none;grid-area:b;flex-direction:column;gap:10px;padding:8px 0}
+#mbody.open{display:flex}
+#bar .gm{grid-area:auto}#bar .gj{grid-area:auto}
+#bar .jrow{flex-direction:column;align-items:stretch;gap:2px}
+#bar .gw{flex-direction:column}
+}
 </style>
 </head><body>
 <header>MileCheck map test</header>
@@ -117,12 +156,16 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}})});</script>
 <span id="maps"></span><span id="top"></span><h1>Map A vs Map B</h1>
 <p class="sub intro">Our map (A) next to Esri (B), same place, same layers.</p>
-<div id="bar" role="group" aria-label="Map controls"><label class="tl" for="statesel">State:</label><select id="statesel" aria-label="State or province"><optgroup label="United States"><option value="az">Arizona</option><option value="ca">California</option><option value="co">Colorado</option><option value="fl">Florida</option><option value="id">Idaho</option><option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option><option value="nm">New Mexico</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option><option value="or">Oregon</option><option value="sd">South Dakota</option><option value="tx">Texas</option><option value="ut">Utah</option><option value="wa">Washington</option><option value="wi">Wisconsin</option><option value="wy">Wyoming</option></optgroup><optgroup label="Canada"><option value="ab">Alberta</option><option value="bc">British Columbia</option><option value="mb">Manitoba</option><option value="on">Ontario</option><option value="sk">Saskatchewan</option></optgroup></select>
-<span id="looks" role="group" aria-label="Look for Map A"><label class="tl" for="look">Look:</label>
-<select id="look" aria-label="Look for Map A"><option value="default">Default</option><option value="c2">C2 Night Red</option><option value="c9">C9 Weather Skin</option><option value="c10">C10 Lane Ribbon</option><option value="a3">A3 Road Anatomy</option><option value="a4">A4 Newspaper</option><option value="g7">G7 Thermal Receipt</option><option value="g10">G10 Hazard Stencil</option></select>
-<span id="lookcond" role="group" aria-label="Weather condition"><button type="button" data-c="auto" aria-pressed="true">Live</button><button type="button" data-c="snow" aria-pressed="false">Snow</button><button type="button" data-c="rain" aria-pressed="false">Rain</button><button type="button" data-c="fog" aria-pressed="false">Fog</button><button type="button" data-c="clear" aria-pressed="false">Clear</button></span>
-<span id="looknote"></span></span>
-<button type="button" id="nav" aria-pressed="false">Navigation view</button><button type="button" id="me" aria-pressed="false">Follow my location</button><button type="button" id="lbtn" aria-expanded="false" aria-controls="lp">Layers</button><button type="button" id="dbtn" aria-expanded="false" aria-controls="dir">Directions</button><span id="navmsg" role="status"></span></div>
+<div id="bar" role="group" aria-label="Map controls">
+<div class="bg gw"><span class="bt">&nbsp;</span><label class="bl" for="statesel">State</label><select id="statesel" aria-label="State or province"><optgroup label="United States"><option value="az">Arizona</option><option value="ca">California</option><option value="co">Colorado</option><option value="fl">Florida</option><option value="id">Idaho</option><option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option><option value="nm">New Mexico</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option><option value="or">Oregon</option><option value="sd">South Dakota</option><option value="tx">Texas</option><option value="ut">Utah</option><option value="wa">Washington</option><option value="wi">Wisconsin</option><option value="wy">Wyoming</option></optgroup><optgroup label="Canada"><option value="ab">Alberta</option><option value="bc">British Columbia</option><option value="mb">Manitoba</option><option value="on">Ontario</option><option value="sk">Saskatchewan</option></optgroup></select></div>
+<button type="button" id="mopt" aria-expanded="false" aria-controls="mbody">Map options</button>
+<div id="mbody">
+<div class="bg gm" role="group" aria-labelledby="mapt"><span class="bt" id="mapt">Map</span><div class="mrow"><span id="looks" class="bg"><label class="bl" for="look">Map style</label><select id="look" aria-label="Look for Map A"><option value="default">Default</option><option value="c2">C2 Night Red</option><option value="c9">C9 Weather Skin</option><option value="c10">C10 Lane Ribbon</option><option value="a3">A3 Road Anatomy</option><option value="a4">A4 Newspaper</option><option value="g7">G7 Thermal Receipt</option><option value="g10">G10 Hazard Stencil</option></select></span><span class="bg"><span class="bl">&nbsp;</span><button type="button" id="lbtn" class="sel" aria-expanded="false" aria-controls="lp">Layers</button></span></div></div>
+<div class="bg gj"><span class="bt">&nbsp;</span><div class="jrow"><span class="bl" id="jl">Jump to</span><div class="chips" id="chips" role="group" aria-labelledby="jl"></div></div></div>
+</div>
+<div class="ga" role="group" aria-label="Actions"><button type="button" id="dbtn" class="act pri" aria-expanded="false" aria-controls="dir"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></svg>Directions</button><button type="button" id="me" class="act" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2"/></svg><span class="t">Follow</span><span class="x"> my location</span></button><a id="nav" class="act" href="#navtest" title="Opens the Navigation test below"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2l7 19-7-4-7 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="t">Navigation</span><span class="x"> view</span></a></div>
+</div>
+<div id="lookrow"><span id="lookcond" role="group" aria-label="Weather condition"><button type="button" data-c="auto" aria-pressed="true">Live</button><button type="button" data-c="snow" aria-pressed="false">Snow</button><button type="button" data-c="rain" aria-pressed="false">Rain</button><button type="button" data-c="fog" aria-pressed="false">Fog</button><button type="button" data-c="clear" aria-pressed="false">Clear</button></span><span id="looknote"></span><span id="navmsg" role="status"></span></div>
 <div id="statenote"></div>
 <div id="lp-wrap" hidden><div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
 <div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county" checked> County lines</label><label><input type="checkbox" data-g="city" checked> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label><label><input type="checkbox" data-g="nr" checked> Notable roads</label></div>
@@ -134,13 +177,12 @@ Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}
 <div id="dmsg" role="status">Search for a destination. The start is your location.</div>
 <div id="dsum"></div><div id="dnext" aria-live="polite"></div><ol id="dsteps"></ol>
 </div>
-<div class="chips" id="chips"></div>
 <!-- LOOKS: Map A look switcher. Self-contained: this block (markup, css, script) restyles Map A only, in place. Remove it to remove the feature. -->
 <style>
-#looks{margin:0 0 10px}#looks select{width:auto;min-height:44px;font-size:16px;padding:8px 10px;max-width:100%}
+
 #lookcond{display:none;gap:6px;flex-wrap:wrap}#lookcond button{min-height:44px;padding:6px 12px}
-#looknote{font-size:14px;color:var(--mute);flex-basis:100%}
-@media(max-width:760px){#looks select{flex:1 1 60%}}
+
+
 .lk-night .maplibregl-popup-content{background:#1a0606;color:#ff8c7d;box-shadow:0 0 0 1px #6b1a14}.lk-night .mcp-l,.lk-night .mcp-d,.lk-night .mcp-s,.lk-night .mcp-v small{color:#d9584a}.lk-night .maplibregl-popup-tip{border-top-color:#1a0606!important;border-bottom-color:#1a0606!important}.lk-night .maplibregl-popup-close-button{color:#ff8c7d}
 .lk-paper .maplibregl-popup-content{background:#f7f0dc;color:#111;font-family:Georgia,'Times New Roman',serif;border-radius:2px;border:1px solid #111}.lk-paper .mcp-t{font-size:16px}.lk-paper .mcp-l,.lk-paper .mcp-d,.lk-paper .mcp-s{color:#333}
 .lk-rcpt .maplibregl-popup-content{background:#fff;color:#000;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:0;border:1px dashed #000;box-shadow:none}.lk-rcpt .mcp-l,.lk-rcpt .mcp-d,.lk-rcpt .mcp-s{color:#000}
@@ -665,7 +707,7 @@ function buildMaps(){buildStyles();maps=(order==='OE'?[S,ESRI]:[ESRI,S]).map((st
 document.getElementById('layers').onchange=e=>{const k=e.target.dataset&&e.target.dataset.g;if(!k)return;show[k]=e.target.checked;maps.forEach(m=>{try{if(m.getStyle())applyShow(m)}catch(x){}})};
 document.getElementById('chips').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;const [a,b,z]=v.split(',').map(Number);if(follow)setFollow(false);maps[0].jumpTo({center:[b,a],zoom:z-1})};
 // Navigation view: tilted and turned so the way you face (or drive) is up.
-const navBtn=document.getElementById('nav'),meBtn=document.getElementById('me'),nmsg=document.getElementById('navmsg');
+const navBtn={setAttribute(){}},meBtn=document.getElementById('me'),nmsg=document.getElementById('navmsg');
 const say=t=>{nmsg.textContent=t};
 let nav=false,follow=false,watchId=null,gotCompass=false,gpsHead=false,tb=null,tc=null,raf=0,first=true,ori=null;
 function step(){raf=0;const m=maps[0],o={};let more=false;
@@ -679,16 +721,16 @@ function startCompass(){const D=window.DeviceOrientationEvent;const go=()=>{ori=
   setTimeout(()=>{if(nav&&!gotCompass&&!gpsHead)say('No compass on this device, so the maps are tilted but stay north-up. Turn on Follow my location to point them the way you are moving, or rotate with two fingers or right-click and drag.')},2500)};
  if(D&&typeof D.requestPermission==='function'){D.requestPermission().then(r=>{if(r==='granted')go();else say('Compass access was turned down, so the maps are tilted but stay north-up.')}).catch(()=>say('Compass access was turned down, so the maps are tilted but stay north-up.'))}else go()}
 function stopCompass(){if(ori)window.removeEventListener(ori,onOri);ori=null;gotCompass=false;tb=null}
-function setNav(on){nav=on;navBtn.setAttribute('aria-pressed',on);navBtn.textContent=on?'Back to north-up':'Navigation view';say('');
+function setNav(on){nav=on;navBtn.setAttribute('aria-pressed',on);say('');
  if(on){startCompass();maps[0].easeTo({pitch:55,duration:600})}else{stopCompass();gpsHead=false;maps[0].easeTo({pitch:0,bearing:0,duration:600})}}
-function setFollow(on){follow=on;meBtn.setAttribute('aria-pressed',on);meBtn.textContent=on?'Stop following':'Follow my location';
+function setFollow(on){follow=on;meBtn.setAttribute('aria-pressed',on);meBtn.querySelector('.t').textContent=on?'Stop':'Follow';meBtn.querySelector('.x').textContent=on?' following':' my location';
  if(!on){if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=null;tc=null;gpsHead=false;dots.forEach(d=>d.remove());return}
  if(!navigator.geolocation){say('This browser cannot share your location.');setFollow(false);return}
  first=true;watchId=navigator.geolocation.watchPosition(p=>{const c=p.coords,ll=[c.longitude,c.latitude];dots.forEach((d,i)=>d.setLngLat(ll).addTo(maps[i]));maps.forEach(m=>{const so=m.getSource('mepos');if(so)so.setData({type:'Feature',properties:{},geometry:{type:'Point',coordinates:ll}})});
   if(first){first=false;maps[0].jumpTo({center:ll,zoom:Math.max(maps[0].getZoom(),14)})}else{tc=ll}
   if(nav&&c.heading!=null&&!isNaN(c.heading)&&c.speed>2){gpsHead=true;tb=c.heading}kick()},
   ()=>{say('Location was not shared, so the maps will not follow you.');setFollow(false)},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
-navBtn.onclick=()=>setNav(!nav);meBtn.onclick=()=>setFollow(!follow);
+meBtn.onclick=()=>setFollow(!follow);
 function pickState(k,push){if(!STATES[k])k='wa';const was=cur;cur=STATES[k];
  if(typeof follow!=='undefined'&&follow)setFollow(false);if(nav)setNav(false);
  maps.forEach(m=>m.remove());document.getElementById('m0').innerHTML='';document.getElementById('m1').innerHTML='';
@@ -954,6 +996,8 @@ function begin(){if(!route)return;if(!navigator.geolocation){say('This browser c
 function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;goB.textContent='Start';goB.removeAttribute('aria-pressed');nxt.textContent=''}
 goB.onclick=function(){watch==null?begin():stop()};
 })();
+(function(){var b=document.getElementById('mopt'),m=document.getElementById('mbody');b.onclick=function(){var o=!m.classList.contains('open');m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+var n=document.getElementById('nav');n.addEventListener('click',function(e){var t=document.getElementById('navtest');if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#navtest')}})})();
 (function(){var lw=document.getElementById('lp-wrap'),lb=document.getElementById('lbtn'),db=document.getElementById('dbtn'),dr=document.getElementById('dir');
 function cnt(){var c=lw.querySelectorAll('input[type=checkbox]');var n=0;c.forEach(function(x){if(x.checked)n++});lb.textContent='Layers ('+n+'/'+c.length+')'}
 lb.onclick=function(){var o=lw.hidden;lw.hidden=!o;lb.setAttribute('aria-expanded',o)};
