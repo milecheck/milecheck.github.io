@@ -62,7 +62,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <h1>Which map is easier to read?</h1>
 <p class="sub">Two maps of the same place, with the same things drawn on top. They move together, and the switches below change both maps at once. Look around, then tell us which one you would rather use and why.</p>
 <p class="sub"><a href="/maptest/nav/" target="_blank" rel="noopener">Try turn-by-turn on our map</a></p>
-<div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><span id="statenote"></span></div>
+<div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><button type="button" data-s="bc">British Columbia</button><span id="statenote"></span></div>
 <div class="chips" id="chips"></div>
 <div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
 <div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label></div>
@@ -103,7 +103,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <button class="go" type="submit">Send</button><div id="msg" role="status"></div>
 </form>
 </main>
-<div id="mt-banner">Map test. Not a public page. Washington, Oregon and Florida.</div>
+<div id="mt-banner">Map test. Not a public page. Washington, Oregon, Florida and British Columbia.</div>
 <script>
 // Runs after the deferred map scripts, so the page text shows before ~1 MB of map code arrives.
 (function(go){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})(function(){
@@ -111,19 +111,23 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 const abs=f=>new URL('/maptest/tiles/'+f,location.href).href;
 
 const W='https://milepost-proxy.leahgerber93.workers.dev/basemap/';
+const CA='https://api.milecheckapp.com/basemap/';
 const STATES={
  wa:{n:'Washington',code:'WA',c:[47.613,-122.19],z:11,t:{b:'wa/base2.pmtiles',w:'water3.pmtiles',m:'mp.pmtiles',q:'poi2.pmtiles',k:'blocks.pmtiles'},ln:abs('wa/lanes-dir.pmtiles'),attr:'Data: Census, USGS, FHWA',tun:{name:'SR 99 tunnel',line:[[-122.3356,47.5961],[-122.3364,47.6000],[-122.3380,47.6050],[-122.3396,47.6090],[-122.3420,47.6130],[-122.3448,47.6168],[-122.3454,47.6200],[-122.3446,47.6223]]},
   chips:[['Bellevue',47.613,-122.19,12],['Snoqualmie Pass',47.42,-121.41,12],['Downtown Seattle',47.606,-122.333,15],['I-405 up close',47.59,-122.185,16],['Spokane',47.658,-117.42,13],['Central Washington',46.6,-120.5,9]]},
  or:{n:'Oregon',code:'OR',c:[45.52,-122.68],z:11,t:{b:'or/base2.pmtiles',w:'or/water3.pmtiles',m:'or/mp.pmtiles',q:'or/poi2.pmtiles'},ln:abs('or/lanes-dir.pmtiles'),kk:'https://api.milecheckapp.com/basemap/or-blocks.pmtiles',attr:'Data: Census, USGS, FHWA',
   chips:[['Portland',45.52,-122.68,12],['Downtown Portland',45.519,-122.677,15],['I-5 and I-84',45.528,-122.664,16],['Mount Hood',45.30,-121.75,11],['Columbia Gorge',45.66,-121.9,11],['Bend',44.058,-121.315,13],['Pendleton',45.672,-118.788,13],['Eastern Oregon',44.8,-118.5,8]]},
  fl:{n:'Florida',code:'FL',c:[28.54,-81.38],z:12,t:{b:'fl/base2.pmtiles',w:'fl/water3.pmtiles',m:'fl/mp.pmtiles',q:'fl/poi2.pmtiles'},ln:abs('fl/lanes-dir.pmtiles'),kk:'https://api.milecheckapp.com/basemap/fl-blocks.pmtiles',attr:'Data: Census, USGS, DOE',
-  chips:[['Miami',25.77,-80.19,13],['Orlando',28.54,-81.38,13],['Tampa',27.95,-82.46,13],['I-4 up close',28.51,-81.43,16],['Jacksonville',30.33,-81.66,13]]}
+  chips:[['Miami',25.77,-80.19,13],['Orlando',28.54,-81.38,13],['Tampa',27.95,-82.46,13],['I-4 up close',28.51,-81.43,16],['Jacksonville',30.33,-81.66,13]]},
+ bc:{n:'British Columbia',code:'BC',c:[49.25,-123.1],z:10,t:{b:CA+'canada-base.pmtiles'},cl:CA+'canada-local.pmtiles',co:CA+'ocean-na.pmtiles',attr:'Roads: Statistics Canada, National Road Network (Open Government Licence - Canada). Places, borders, ocean: Natural Earth',note:'Canada roads and places from government data (Statistics Canada, Natural Earth). Lakes and rivers are not on this map yet.',
+  chips:[['Vancouver',49.2827,-123.1207,12],['Downtown Vancouver',49.2827,-123.1207,15],['Victoria',48.4284,-123.3656,12],['Downtown Victoria',48.4284,-123.3656,15],['Kamloops',50.6745,-120.3273,12],['Trans-Canada Hwy',49.1,-122.4,11]]}
 };
 function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets.pmtiles'},hs:{type:'raster',url:'pmtiles://'+W+'hillshade.pmtiles',tileSize:256},rl:{type:'raster',url:'https://api.milecheckapp.com/basemap/t/relief-us-2611.json',tileSize:256},
  a:{type:'geojson',data:{type:'FeatureCollection',features:[]}},oc:{type:'vector',url:'pmtiles://'+abs('ocean.pmtiles')}};
- const v=f=>({type:'vector',url:'pmtiles://'+abs(f)});
+ const v=f=>({type:'vector',url:'pmtiles://'+(/^https?:/.test(f)?f:abs(f))});
  if(t.b)S.b=v(t.b);if(t.w)S.w=v(t.w);if(t.m)S.m=v(t.m);if(t.q)S.q=v(t.q);if(t.k)S.k=v(t.k);
 
+ if(cfg.cl)S.l=v(cfg.cl);if(cfg.co)S.oc=v(cfg.co);
  if(cfg.tun)S.tun={type:'geojson',data:{type:'Feature',properties:{n:cfg.tun.name},geometry:{type:'LineString',coordinates:cfg.tun.line}}};
  if(cfg.kk&&!S.k)S.k={type:'vector',url:'pmtiles://'+cfg.kk};if(cfg.ln)S.ln={type:'vector',url:'pmtiles://'+cfg.ln};return S}
 function style(d,cfg){const C=d?{land:'#141b17',water:'#0f2a3a',state:'#2f3d35',minor:'#3b4741',local:'#36413b',st:'#8a7a4a',us:'#d9a441',i:'#4fa3ff',ic:'#0d1a2a',txt:'#c8d3cc',halo:'#0e1411',mp:'#00e094',mk:'#cbd5e1'}:
@@ -217,7 +221,7 @@ function artisan(m){const done=m._art||(m._art={});
 // Tiles come from PAD-US and Census TIGER (public domain). The file is probed once; if it is not on the Worker yet the layers are skipped.
 const LM_JSON=new URLSearchParams(location.search).get('landmarks')||'https://api.milecheckapp.com/basemap/t/landmarks.json';
 let lmOK=null;
-function landmarks(m){if(!m.getSource('b'))return;
+function landmarks(m){if(!m.getSource('b')||cur.code==='BC')return;
  (lmOK||(lmOK=fetch(LM_JSON).then(r=>r.ok?r.json():null).then(j=>!!(j&&j.tiles&&j.tiles.length)).catch(()=>false))).then(ok=>{
   if(!ok||m.getSource('lm')||!m.getStyle())return;
   const d=m.getPaintProperty('bg','background-color')==='#141b17',K=['get','kind'],isP=['any',['==',K,'park'],['==',K,'forest'],['==',K,'golf']];
