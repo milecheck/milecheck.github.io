@@ -4,7 +4,7 @@
 (function () {
   var API = 'https://api.milecheckapp.com';
   var maps = [], state = null, cache = {}, on = {}, info = {};
-  var BBOX = { WA: [-124.9, 45.5, -116.9, 49.1], OR: [-124.7, 41.9, -116.4, 46.4], FL: [-87.7, 24.4, -79.9, 31.1] };
+  var BBOX = { WA: [-124.9, 45.5, -116.9, 49.1], OR: [-124.7, 41.9, -116.4, 46.4], FL: [-87.7, 24.4, -79.9, 31.1], ID: [-117.3, 41.9, -111.0, 49.1], MT: [-116.1, 44.3, -104.0, 49.1] };
   // key, label, default on, swatch color
   var L = [
     ['cam', 'Cameras', 1, '#0e7490'], ['plow', 'Snowplows', 0, '#0369a1'], ['border', 'Border waits', 1, '#0f7a4f'],
