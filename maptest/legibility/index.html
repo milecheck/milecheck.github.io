@@ -122,7 +122,7 @@ const img=n=>{const c=document.createElement('canvas');c.width=c.height=32;const
  else{x.fillRect(8,7,11,19);x.fillRect(6,25,15,3);x.lineWidth=2;x.beginPath();x.moveTo(19,12);x.lineTo(24,15);x.lineTo(24,23);x.stroke();x.fillStyle='#0e7490';x.fillRect(10,9,7,5)}
  return x.getImageData(0,0,32,32)};
 const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
-function applyShow(m){Object.keys(GROUPS).forEach(k=>GROUPS[k].forEach(id=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility',show[k]?'visible':'none')}))}
+function applyShow(m){Object.keys(GROUPS).forEach(k=>GROUPS[k].forEach(id=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility',show[k]?'visible':'none')}));[['county','bnd-county'],['city','bnd-city']].forEach(([o,n])=>{if(m.getLayer(n)){m.setLayoutProperty(n,'visibility',show[o]?'visible':'none');if(m.getLayer(o))m.setLayoutProperty(o,'visibility','none')}})}
 // MapLibre zoom = Leaflet zoom - 1 (512px vector tiles), so 11 here matches the old Leaflet 12.
 // Phase 1 draws only the base (fast, small files on this site). Phase 2 adds city streets (from the Worker),
 // lane detail and the shared overlays once phase 1 has drawn, so the first picture is not held up by them.
@@ -175,6 +175,11 @@ function artisan(m){const done=m._art||(m._art={});
 // Tiles come from PAD-US and Census TIGER (public domain). The file is probed once; if it is not on the Worker yet the layers are skipped.
 const LM_JSON=new URLSearchParams(location.search).get('landmarks')||'https://api.milecheckapp.com/basemap/t/landmarks.json';
 let lmOK=null;
+// State, county and city lines from the shoreline-clipped boundary file. The base-tile layers outlined whole polygons, so they drew dashes along every coast, out in the water (Elliott Bay, Puget Sound).
+const BND_URL=new URLSearchParams(location.search).get('boundaries')||'https://api.milecheckapp.com/basemap/us-boundaries-v3.pmtiles';
+function boundaryLines(m){if(!m.getSource('b')||!m.getStyle()||m._blDone)return;
+ if(!m.getSource('bnd'))m.addSource('bnd',{type:'vector',url:'pmtiles://'+BND_URL,attribution:'Boundaries: US Census cartographic boundary files'});
+ [['state','bnd-state','state_lines'],['county','bnd-county','county_lines'],['city','bnd-city','place_lines']].forEach(([o,n,sl])=>{if(m.getLayer(n))return;const L=m.getStyle().layers.find(l=>l.id===o);if(!L)return;const c={id:n,type:'line',source:'bnd','source-layer':sl,paint:JSON.parse(JSON.stringify(L.paint||{}))};if(L.minzoom)c.minzoom=L.minzoom;if(L.maxzoom)c.maxzoom=L.maxzoom;m.addLayer(c,o);m.setLayoutProperty(o,'visibility','none')});if(m.getLayer('bnd-state')&&m.getLayer('bnd-county')&&m.getLayer('bnd-city')){m._blDone=true;applyShow(m)}}
 function landmarks(m){if(!m.getSource('b'))return;
  (lmOK||(lmOK=fetch(LM_JSON).then(r=>r.ok?r.json():null).then(j=>!!(j&&j.tiles&&j.tiles.length)).catch(()=>false))).then(ok=>{
   if(!ok||m.getSource('lm')||!m.getStyle())return;
@@ -196,7 +201,7 @@ function laneArrow(){const W=56,H=40,c=document.createElement('canvas');c.width=
 const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:false}});
  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
  m.on('styleimagemissing',e=>{if(e.id==='blank'&&!m.hasImage('blank'))m.addImage('blank',{width:2,height:2,data:new Uint8Array(16)});if(e.id==='larrow'&&!m.hasImage('larrow'))m.addImage('larrow',laneArrow(),{pixelRatio:2});if((e.id==='bolt'||e.id==='pump')&&!m.hasImage(e.id))m.addImage(e.id,img(e.id),{pixelRatio:2})});
- m.on('load',()=>landmarks(m));
+ m.on('load',()=>{boundaryLines(m);landmarks(m);m.on('idle',()=>boundaryLines(m))});
  m.on('load',()=>{m.resize();applyShow(m);liveAdd(m);if(full===S){artisan(m);m.on('idle',()=>artisan(m))}m.once('idle',()=>addLate(m,pl));setTimeout(()=>addLate(m,pl),2500);m.on('idle',()=>blockLabels(m))});
  m.on('click',e=>{const p=e.point;const fs=m.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['fuel','mp'].filter(x=>m.getLayer(x))});if(!fs.length)return;const q=fs[0].properties;
   const h=fs[0].layer.id==='mp'?MCPop.html({chip:'Mile marker',color:'#2f7d62',title:'Mile marker',value:String(q.mp),loc:q.r||'',source:''}):MCPop.html({chip:q.t==='EV'?'EV charger':'Fuel and charging',color:q.t==='EVF'||q.t==='EV'?'#7c3aed':'#0e7490',title:q.n||'Station',value:({EVF:'DC fast',EV:'Level 2'}[q.t]||''),loc:({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel'),detail:q.d||'',source:'Source: US DOE AFDC'});
@@ -248,7 +253,7 @@ function lgApply(m){if(!m||!m.getStyle()||!m.getLayer('bg')||!m.getLayer('i'))re
  const zr=(id,a,b)=>{if(!m.getLayer(id))return;const key=id+'|z|';if(!(key in O)){const l=m.getLayer(id);O[key]=[l.minzoom||0,l.maxzoom||24]}m.setLayerZoomRange(id,a,b)};
  // ground, water, quiet fills
  sp('bg','background-color',P.g);sp('relief','raster-opacity',0);sp('hs','raster-opacity',0);
- ['ocean','water','water2'].forEach(id=>sp(id,'fill-color',P.w));sp('countyf','fill-opacity',0);sp('state','line-color',P.st);
+ ['ocean','water','water2'].forEach(id=>sp(id,'fill-color',P.w));sp('countyf','fill-opacity',0);sp('state','line-color',P.st);sp('bnd-state','line-color',P.st);
  sp('lm-fill','fill-opacity',.22);sp('lm-line','line-opacity',.2);['lm-park','lm-site'].forEach(id=>vis(id,false));
  vis('blk',false);vis('blkn',false);vis('countyn',false);
  // roads: side streets faded, main highway much thicker with a dark casing
