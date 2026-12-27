@@ -37,6 +37,17 @@
 #rtabs{display:flex;gap:6px;margin-top:10px}#rtabs button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:15px;font-weight:700;color:var(--mute);cursor:pointer}#rtabs button.on{border-color:var(--gb);color:var(--ink);background:#ecfdf3}
 #ron .crow{border-top:1px solid var(--line);padding:6px 0}#ron .crow.on{background:#ecfdf3}#ron .crow .ch{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}#ron .crow .ch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ron .crow .ch small{margin-left:0}#ron .crow button{width:auto;min-height:32px;border:0;padding:0 8px;background:none;border-radius:6px;color:var(--grn,#00875f);font-weight:700;font-size:13px}#ron .crow .cloc{border:1px solid var(--line);min-height:36px;min-width:44px}#ron .cl2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0 0 18px}#ron .cchip{color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}#ron .cdt,#ron .csc{color:var(--mute)}#ron .csc{margin:2px 0 0 18px;font-size:13px}#ron .cmore{margin-left:10px;min-height:36px!important;padding:0 8px!important}#ron .cdet{margin:2px 0 4px 18px;font-size:13px;line-height:1.4;max-height:40vh;overflow:auto}#ron .cdet p{margin:4px 0}#ron .cdet a{color:inherit}
 #routeC.t-turns #ron,#routeC:not(.t-turns) #rsteps{display:none!important}
+/* Compact left panel (Leah 12/27): ~30% smaller spacing and type so 5-8 rows show at once. Phone keeps 40px+ targets. */
+#routeC{padding:11px 12px}#routeC h2{font-size:16px}#routeC .sub{font-size:12px}
+#routeC .ft{margin:3px 0;gap:8px}#routeC .ft input{padding:6px 8px;min-height:36px;font-size:14px}
+#rsum{font-size:17px;margin-top:5px}#rsum small{font-size:12px}
+#ralt{gap:4px;margin-top:5px}#ralt button{padding:3px 8px;min-height:36px;font-size:12px}#ralt b{font-size:13px}
+#rtabs{margin-top:6px;gap:4px}#rtabs button{min-height:34px;font-size:13px;border-radius:8px}
+#ron{margin-top:6px}#ron h3{font-size:12px;margin:0 0 2px}#ron button{gap:6px;font-size:13px;padding:4px 0;min-height:34px}#ron small{font-size:12px}#ron .lcam{min-height:34px;font-size:12px;padding:0 10px}
+#ron button.wimg img{max-width:110px;margin:0 0 3px 16px}
+#rsteps{margin-top:5px;font-size:13px}#rsteps li{padding:4px 0}
+#routeC .big{margin-top:8px;min-height:44px;font-size:16px}#rdet{min-height:40px;margin-top:6px;font-size:13px}
+@media(max-width:899px){#ron button,#rtabs button,#ron .lcam,#ralt button,#routeC .ft input{min-height:40px}#ron button{padding:5px 0}}
 @media(max-width:899px){#routeC:not(.open) #rtabs{display:none}}
 #byg{position:fixed;inset:0;z-index:50;background:rgba(15,23,20,.45);display:flex;align-items:flex-end;justify-content:center}#byg[hidden]{display:none}
 #byg .bx{background:#fff;color:var(--ink);width:min(440px,100%);border-radius:16px 16px 0 0;padding:18px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25);max-height:80dvh;overflow:auto}
