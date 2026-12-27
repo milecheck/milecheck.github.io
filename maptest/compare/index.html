@@ -304,7 +304,7 @@ function artisan(m){const done=m._art||(m._art={});
 const LM_JSON=new URLSearchParams(location.search).get('landmarks')||'https://api.milecheckapp.com/basemap/t/landmarks.json';
 let lmOK=null;
 // Names hidden from the landmark labels (Leah's call, 12/26). Add more minor colleges here.
-const LM_HIDE=['Seattle Pacific University','Seattle University'];
+const LM_HIDE=['Seattle Pacific University','Seattle University','Seattle Central Community College','Seattle Central College','Bastyr University'];
 function landmarks(m){if(!m.getSource('b')||isCA(cur.code))return;
  (lmOK||(lmOK=fetch(LM_JSON).then(r=>r.ok?r.json():null).then(j=>!!(j&&j.tiles&&j.tiles.length)).catch(()=>false))).then(ok=>{
   if(!ok||m.getSource('lm')||!m.getStyle())return;
