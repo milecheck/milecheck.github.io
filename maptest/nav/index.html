@@ -250,7 +250,7 @@ let avoidT=false;
 // metres from point t to segment a-b (flat, fine at these sizes)
 function dSeg(t,a,b){const k=Math.cos(t[1]*Math.PI/180)*111320,M=111320,ax=(a[0]-t[0])*k,ay=(a[1]-t[1])*M,bx=(b[0]-t[0])*k,by=(b[1]-t[1])*M,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,u=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;return Math.hypot(ax+u*dx,ay+u*dy)}
 function isTollEdge(ei){const e=G.e[ei];if(st==='fl'&&e[3]===0&&FL_TOLL.test(G.s[e[4]]||''))return true;return false}
-function tollPen(){const P={};if(!avoidT)return P;const k=Math.cos(47*Math.PI/180)*111320,M=111320;
+function tollPen(){const P={};try{const X=window.__mgPen&&window.__mgPen();if(X)Object.assign(P,X)}catch(e){}if(!avoidT)return P;const k=Math.cos(47*Math.PI/180)*111320,M=111320;
  G.e.forEach((e,ei)=>{if(isTollEdge(ei)){P[ei]=30;return}if(e[3]===2)return;const p=G.p[e[5]];for(let i=2;i<p.length;i+=2)for(const t of TOLL_PTS)if(dSeg([t[1],t[2]],[p[i-2],p[i-1]],[p[i],p[i+1]])<120){P[ei]=30;return}});return P}
 function tollsOn(x){const out=new Set(),k=Math.cos(x.line[0][1]*Math.PI/180)*111320,M=111320;
  for(const t of TOLL_PTS)for(let i=1;i<x.line.length;i++)if(dSeg([t[1],t[2]],x.line[i-1],x.line[i])<120){out.add(t[0]);break}
@@ -502,7 +502,7 @@ let spanGL=null;async function spanAll(){if(!G&&!spanGL)spanGL=loadGraph().catch
 const txt=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 
 // On this route: closures and crashes, other alerts, and cameras (one per half mile) within 150 m of the route line, in driving order.
-function onRoute(){const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}R.hits=[];
+function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}R.hits=[];
  const L=R.line,cum=[0];for(let i=1;i<L.length;i++)cum.push(cum[i-1]+hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]));
  const k=Math.cos(L[0][1]*Math.PI/180)*111320,M=111320,hits=[];
  const near=c=>{let bd=1e18,at=0;for(let i=1;i<L.length;i++){const ax=L[i-1][0]*k,ay=L[i-1][1]*M,bx=L[i][0]*k,by=L[i][1]*M,px=c[0]*k,py=c[1]*M,dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;
@@ -861,6 +861,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  map.on('style.load',apply);map.on('pitch',fogUpdate);sync();
  if(auto)runAuto();
  window.__lift={set:n=>setLvl(pv(n),false),get:()=>auto?'auto':lvl,smart:()=>({s:SM.s,t:SM.t,m:SM.m,hz:SM.hz,n:SM.n,why:SM.why,pitch:CAM.PITCH})};
+ window.__navBridge={get R(){return R},get nav(){return nav},get G(){return G},get A(){return A},get B(){return B},get from(){return from},get dest(){return dest},route,near3,closPen,build,doRoute,tollPen};
  window.__navT={get RCH(){return RCH},get R(){return R},get nav(){return nav},map,CAM,laneCountAt,pointAt,route:async(f,d)=>{from=f;dest=d;$('routeC').style.display='block';await doRoute()}};
  if(map.isStyleLoaded())apply()}
 
@@ -1064,4 +1065,4 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  window.__ll={LL,E,setOn,motionStep,MD,laneChanged,info,get conf(){return conf()},get n(){return curN}};
  if(LQ==='1'||DEMO){const go=()=>{setOn(true);if(DEMO)autoDemo()};if(map.isStyleLoaded())go();else map.once('load',go)}}
 })();
-</script><a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener" style="position:fixed;left:6px;bottom:4px;z-index:5;font:11px -apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:4px;text-decoration:none">Privacy</a></body></html>
+</script><a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener" style="position:fixed;left:6px;bottom:4px;z-index:5;font:11px -apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:4px;text-decoration:none">Privacy</a><script src="/maptest/nav/merges.js"></script></body></html>
