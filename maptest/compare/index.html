@@ -64,7 +64,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <h1>Which map is easier to read?</h1>
 <p class="sub">Two maps of the same place, with the same things drawn on top. They move together, and the switches below change both maps at once. Look around, then tell us which one you would rather use and why.</p>
 <p class="sub"><a href="/maptest/nav/" target="_blank" rel="noopener">Try turn-by-turn on our map</a></p>
-<div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><button type="button" data-s="bc">British Columbia</button><button type="button" data-s="on">Ontario</button><span id="statenote"></span></div>
+<div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><button type="button" data-s="bc">British Columbia</button><button type="button" data-s="on">Ontario</button><button type="button" data-s="wy">Wyoming</button><button type="button" data-s="ut">Utah</button><button type="button" data-s="nv">Nevada</button><span id="statenote"></span></div>
 <div class="chips" id="chips"></div>
 <div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
 <div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county" checked> County lines</label><label><input type="checkbox" data-g="city" checked> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label><label><input type="checkbox" data-g="nr" checked> Notable roads</label></div>
@@ -105,7 +105,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <button class="go" type="submit">Send</button><div id="msg" role="status"></div>
 </form>
 </main>
-<div id="mt-banner">Map test. Not a public page. Washington, Oregon, Florida, British Columbia and Ontario.</div>
+<div id="mt-banner">Map test. Not a public page. Washington, Oregon, Florida, British Columbia, Ontario, Wyoming, Utah and Nevada.</div>
 <script>
 // Runs after the deferred map scripts, so the page text shows before ~1 MB of map code arrives.
 (function(go){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})(function(){
@@ -126,6 +126,14 @@ const STATES={
  on:{n:'Ontario',code:'ON',c:[43.7615,-79.4111],z:12,t:{b:CA+'canada-base.pmtiles'},cl:CA+'canada-local.pmtiles',co:CA+'ocean-na.pmtiles',attr:'Roads: Statistics Canada, National Road Network (Open Government Licence - Canada). Places, borders, ocean: Natural Earth',note:'Canada roads from government data. Lane counts on Ontario highways come from the Ontario Road Network.',
   chips:[['Toronto 401',43.7615,-79.4111,13],['Lake Simcoe',44.45,-79.35,10],['Ottawa',45.4215,-75.6972,12],['Hwy 401 east',43.87,-78.9,11],['Hwy 417 Ottawa',45.38,-75.75,12]]}
 };
+Object.assign(STATES,{
+ wy:{n:'Wyoming',code:'WY',c:[41.14,-104.82],z:12,t:{b:CA+'wy-base2.pmtiles',w:CA+'wy-water3.pmtiles',m:CA+'wy-mp.pmtiles'},attr:'Roads, water, places: Census TIGER 2025. Lanes, clearances: WYDOT. Elevation: USGS 3DEP',note:'Roads and water are Census data. Lane counts and clearances are from WYDOT. Hill grades are calculated from USGS elevation. I-80 mile markers run 0 at the Utah line to 403 at the Nebraska line.',
+  chips:[['Cheyenne',41.14,-104.82,13],['Laramie',41.3114,-105.5911,13],['I-80 Arlington',41.5953,-106.2203,12],['I-80 Elk Mountain',41.6857,-106.4106,12],['Teton Pass',43.4975,-110.9526,12],['Togwotee Pass',43.7482,-110.0555,12],['Casper',42.8666,-106.3131,12]]},
+ ut:{n:'Utah',code:'UT',c:[40.7608,-111.891],z:12,t:{b:CA+'ut-base2.pmtiles',w:CA+'ut-water3.pmtiles',m:CA+'ut-mp.pmtiles'},attr:'Roads, water, places: Census TIGER 2025. Lanes, grades, projects: UDOT',note:'Roads and water are Census data. Lane counts, surveyed hill grades and planned projects are from UDOT.',
+  chips:[['Salt Lake City',40.7608,-111.891,13],['Parleys Canyon',40.7345,-111.748,12],['Soldier Summit',39.9333,-111.0833,12],['Little Cottonwood Canyon',40.5731,-111.6397,12],['St. George',37.0965,-113.5684,12],['Moab',38.5733,-109.5498,12]]},
+ nv:{n:'Nevada',code:'NV',c:[36.1699,-115.1398],z:11,t:{b:CA+'nv-base2.pmtiles',w:CA+'nv-water3.pmtiles',m:CA+'nv-mp.pmtiles'},attr:'Roads, water, places: Census TIGER 2025. Elevation: USGS 3DEP',note:'Roads and water are Census data. Hill grades are calculated from USGS elevation. NDOT does not publish lane counts or project lines as open data, so there are none here.',
+  chips:[['Las Vegas',36.1699,-115.1398,12],['Reno',39.5296,-119.8138,12],['Mt Rose Highway',39.3139,-119.8996,12],['I-80 Sierra',39.4,-120.0,11],['Carson City',39.1638,-119.7674,12],['Elko',40.8324,-115.7631,12]]}
+});
 function srcs(cfg){const t=cfg.t,S={l:{type:'vector',url:'pmtiles://'+W+'streets.pmtiles'},hs:{type:'raster',url:'pmtiles://'+W+'hillshade.pmtiles',tileSize:256},rl:{type:'raster',url:'https://api.milecheckapp.com/basemap/t/relief-us-2611.json',tileSize:256},
  a:{type:'geojson',data:{type:'FeatureCollection',features:[]}},oc:{type:'vector',url:'pmtiles://'+abs('ocean.pmtiles')}};
  const v=f=>({type:'vector',url:'pmtiles://'+(/^https?:/.test(f)?f:abs(f))});
@@ -142,7 +150,7 @@ const out={version:8,glyphs:abs('fonts/')+'{fontstack}/{range}.pbf',
 sources:srcs(cfg),
 layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relief',type:'raster',source:'rl',paint:{'raster-opacity':d?.12:['interpolate',['linear'],['zoom'],5,.3,13,.2,16,.12]}},
 {id:'hs',type:'raster',source:'hs',maxzoom:15,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],12,d?.35:.4,15,0],'raster-contrast':d?-.2:0}},
-{id:'ocean',type:'fill',source:'oc','source-layer':'ocean',paint:{'fill-color':C.water}},{id:'countyf',type:'fill',source:'q','source-layer':'countyf',paint:{'fill-color':['match',['get','c'],0,'#7fb3d5',1,'#f5c26b',2,'#9fd3a8',3,'#d7a6c9',4,'#c3b28f','#cccccc'],'fill-opacity':['interpolate',['linear'],['zoom'],5,.32,9,.24,12,.1]}},{id:'water',type:'fill','source':'b','source-layer':'water',maxzoom:10,paint:{'fill-color':C.water}},{id:'water2',type:'fill',source:'w','source-layer':'water',minzoom:9,paint:{'fill-color':C.water}},
+{id:'ocean',type:'fill',source:'oc','source-layer':'ocean',paint:{'fill-color':C.water}},{id:'countyf',type:'fill',source:'q','source-layer':'countyf',paint:{'fill-color':['match',['get','c'],0,'#7fb3d5',1,'#f5c26b',2,'#9fd3a8',3,'#d7a6c9',4,'#c3b28f','#cccccc'],'fill-opacity':['interpolate',['linear'],['zoom'],5,.32,9,.24,12,.1]}},{id:'water',type:'fill','source':'b','source-layer':'water',maxzoom:10,paint:{'fill-color':C.water}},{id:'water2',type:'fill',source:'w','source-layer':'water',minzoom:9,paint:{'fill-color':C.water}},{id:'riverl',type:'line',source:'w','source-layer':'river',minzoom:8,layout:{'line-cap':'round'},paint:{'line-color':C.water,'line-width':['interpolate',['linear'],['zoom'],8,.6,12,1.8,15,3.5]}},
 {id:'state',type:'line','source':'b','source-layer':'state',paint:{'line-color':C.state,'line-width':1.2,'line-dasharray':[3,2]}},
 {id:'county',type:'line',source:'q','source-layer':'county',paint:{'line-color':'#3f4f66','line-width':['interpolate',['linear'],['zoom'],5,1.2,10,2],'line-dasharray':[4,2],'line-opacity':1}},{id:'city',type:'line',source:'q','source-layer':'city',minzoom:9,paint:{'line-color':'#b45309','line-width':['interpolate',['linear'],['zoom'],9,1,14,2.2],'line-opacity':.85}},{id:'localc',type:'line','source':'l','source-layer':'local',minzoom:14,layout:{'line-cap':'round'},paint:{'line-opacity':1,'line-color':d?'#3a403c':'#c9cdc9','line-width':['interpolate',['exponential',2],['zoom'],14,4,17,12]}},{id:'local',type:'line','source':'l','source-layer':'local',layout:{'line-cap':'round'},paint:{'line-opacity':1,'line-color':['step',['zoom'],C.local,14,d?'#2a2f2c':'#ffffff'],'line-width':['interpolate',['exponential',2],['zoom'],11,.5,12,1,14,2.6,17,10]}},
 {id:'minorc',type:'line','source':'b','source-layer':'roads',filter:['==',['get','c'],'minor'],minzoom:11,layout:{'line-cap':'round'},paint:{'line-color':d?'#0e1411':'#8f8a7e','line-width':['interpolate',['exponential',1.6],['zoom'],11,2,14,5.5,17,22]}},
@@ -285,10 +293,10 @@ function boundaries(m){if(cur.code==='BC'||cur.code==='ON'||!m.getSource('b')||m
  m.on('sourcedata',e=>{if(e.sourceId==='bnd'&&e.isSourceLoaded)seatSoon()});m.on('moveend',seatSoon);m.on('idle',seatFilter);
  ['county','city','countyn','place'].forEach(id=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility','none')});applyShow(m)}
 // ---- WA low clearance (WSDOT Vertical Clearance, measured, snapshot 2026-12-26). Badge from z12. Amber under 14 ft, red under 12 ft. WA only, both maps.
-const CLR_URL=new URLSearchParams(location.search).get('clearance')||'https://api.milecheckapp.com/basemap/wa-clearance.pmtiles';
-function clearanceWA(m){if(cur.code!=='WA'||!m.getStyle()||m.getSource('clr'))return;
+const CLR_P=new URLSearchParams(location.search).get('clearance'),CLRM={WA:['wa-clearance','WSDOT'],WY:['wy-clearance','WYDOT']};
+function clearanceWA(m){if(!CLRM[cur.code]||!m.getStyle()||m.getSource('clr'))return;
  const d=m.getPaintProperty('bg','background-color')==='#141b17',I=['get','in'];
- m.addSource('clr',{type:'vector',url:'pmtiles://'+CLR_URL,attribution:'Clearance: WSDOT'});
+ m.addSource('clr',{type:'vector',url:'pmtiles://'+(CLR_P||'https://api.milecheckapp.com/basemap/'+CLRM[cur.code][0]+'.pmtiles'),attribution:'Clearance: '+CLRM[cur.code][1]});
  m.addLayer({id:'clr-badge',type:'symbol',source:'clr','source-layer':'clearance',minzoom:12,layout:{'text-field':['get','clr'],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],12,10,16,13],'text-padding':3,'text-allow-overlap':false,'symbol-sort-key':I},paint:{'text-color':['case',['<',I,144],'#ffffff',['<',I,168],'#3a2300',d?'#e8eee9':'#1f2a24'],'text-halo-color':['case',['<',I,144],'#c8362b',['<',I,168],'#f0a92e',d?'#2a332e':'#ffffff'],'text-halo-width':3.2}});
  m.on('click','clr-badge',e=>{const q=e.features[0].properties;
   const h=MCPop.html({chip:'Low clearance',color:q.in<144?'#c8362b':q.in<168?'#d98a0b':'#5b6470',title:q.name||'Structure',value:q.clr,loc:q.road?'Route '+q.road:'',detail:'Posted clearance, check signs.',source:'Source: '+q.source+', data as of '+q.date});
@@ -333,18 +341,18 @@ function lanesWA(m){if(cur.code!=='WA'||!m.getStyle()||m.getSource('wl'))return;
   wlPop(m,e,h)});
  m.on('mouseenter','cn-hit',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','cn-hit',()=>m.getCanvas().style.cursor='')}
 // ---- Hill grades (WA state routes): grade from USGS 3DEP elevation along WSDOT route geometry, per ~0.25 mi. Map A only. ?hills=0 turns it off, ?grade=URL overrides the file for local tests.
-const GR_URL=new URLSearchParams(location.search).get('grade')||'https://api.milecheckapp.com/basemap/wa-road-grade.pmtiles';
-function hillsWA(m){if(cur.code!=='WA'||!m.getStyle()||m.getSource('gr')||new URLSearchParams(location.search).get('hills')==='0')return;
+const GR_P=new URLSearchParams(location.search).get('grade'),GRM={WA:['wa-road-grade','Grades: USGS 3DEP elevation, WSDOT routes'],UT:['ut-road-grade','Grades: UDOT Route Grades survey'],WY:['wy-road-grade','Grades: USGS 3DEP elevation, WYDOT routes'],NV:['nv-road-grade','Grades: USGS 3DEP elevation, NDOT routes']};
+function hillsWA(m){if(!GRM[cur.code]||!m.getStyle()||m.getSource('gr')||new URLSearchParams(location.search).get('hills')==='0')return;
  const d=m.getPaintProperty('bg','background-color')==='#141b17',before=m.getLayer('mp')?'mp':undefined,ST=['has','steep'];
- m.addSource('gr',{type:'vector',url:'pmtiles://'+GR_URL,attribution:'Grades: USGS 3DEP elevation, WSDOT routes'});
+ m.addSource('gr',{type:'vector',url:'pmtiles://'+(GR_P||'https://api.milecheckapp.com/basemap/'+GRM[cur.code][0]+'.pmtiles'),attribution:GRM[cur.code][1]});
  const col=['match',['get','steep'],'8+','#c8362b','6-8','#e8820c','#e8c547'];
  m.addLayer({id:'gr-case',type:'line',source:'gr','source-layer':'grade',minzoom:7,filter:['in',['get','steep'],['literal',['6-8','8+']]],layout:{'line-cap':'butt','line-join':'round'},paint:{'line-color':d?'#0e1411':'#ffffff','line-width':['interpolate',['linear'],['zoom'],7,3.2,12,7,16,12]}},before);
  m.addLayer({id:'gr-line',type:'line',source:'gr','source-layer':'grade',minzoom:7,filter:['in',['get','steep'],['literal',['6-8','8+']]],layout:{'line-cap':'butt','line-join':'round'},paint:{'line-color':col,'line-width':['interpolate',['linear'],['zoom'],7,1.8,12,4.6,16,8]}},before);
  m.addLayer({id:'gr-mod',type:'line',source:'gr','source-layer':'grade',minzoom:10,filter:['==',['get','steep'],'4-6'],layout:{'line-cap':'butt'},paint:{'line-color':'#e8c547','line-opacity':.8,'line-width':['interpolate',['linear'],['zoom'],10,1.4,14,3.4]}},before);
  m.addLayer({id:'gr-hit',type:'line',source:'gr','source-layer':'grade',minzoom:8,filter:['>=',['get','grade_pct'],4],paint:{'line-color':'#000','line-opacity':0,'line-width':16}},before);
  m.on('click','gr-hit',e=>{const q=e.features.reduce((a,b)=>b.properties.grade_pct>a.properties.grade_pct?b:a).properties,g=q.grade_pct;if(g<4)return;
-  const up=q.grade_signed_pct>0?'rises':'drops',dir=q.dir==='increasing'?'in the direction of rising mile markers':'in the direction of falling mile markers';
-  const h=MCPop.html({chip:'Steep grade',color:g>=8?'#c8362b':g>=6?'#b86f00':'#8a7a2a',title:q.name,value:g.toFixed(1)+'%',loc:'About '+(q.len_ft/5280).toFixed(2)+' mi, '+up+' '+dir,detail:(q.run_mi?'This climb or descent runs about '+q.run_mi+' mi at '+Math.abs(q.run_avg_pct)+'% average ('+q.run_gain_ft+' ft). ':'')+'The other direction is the opposite slope. Short pitches can be steeper. Check posted signs.',source:'Source: USGS 3DEP elevation, WSDOT route lines. Calculated, not surveyed'});
+  const up=q.grade_signed_pct>0?'rises':'drops',dir=q.dir==='both'?'in one direction':q.dir==='increasing'?'in the direction of rising mile markers':'in the direction of falling mile markers';
+  const h=MCPop.html({chip:'Steep grade',color:g>=8?'#c8362b':g>=6?'#b86f00':'#8a7a2a',title:q.name,value:g.toFixed(1)+'%',loc:'About '+(q.len_ft/5280).toFixed(2)+' mi, '+up+' '+dir,detail:(q.run_mi?'This climb or descent runs about '+q.run_mi+' mi at '+Math.abs(q.run_avg_pct)+'% average ('+q.run_gain_ft+' ft). ':'')+'The other direction is the opposite slope. Short pitches can be steeper. Check posted signs.',source:q.source?'Source: '+q.source:'Source: USGS 3DEP elevation, WSDOT route lines. Calculated, not surveyed'});
   wlPop(m,e,h)});
  m.on('mouseenter','gr-hit',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','gr-hit',()=>m.getCanvas().style.cursor='');
  if(!m.getContainer().querySelector('.gr-leg')){const l=document.createElement('div');l.className='gr-leg';l.innerHTML='<b>Hill grades</b><span><i style="background:#e8820c"></i>6 to 8%</span><span><i style="background:#c8362b"></i>8% or more</span><em>Average over about 0.25 mi. Tap a road.</em>';m.getContainer().appendChild(l)}
@@ -352,7 +360,7 @@ function hillsWA(m){if(cur.code!=='WA'||!m.getStyle()||m.getSource('gr')||new UR
  if(m.getLayer('hs')){m.setPaintProperty('hs','raster-opacity',['interpolate',['linear'],['zoom'],6,d?.45:.55,12,d?.5:.6,15,0])}
  if(m.getLayer('relief')){m.setPaintProperty('relief','raster-opacity',d?.2:['interpolate',['linear'],['zoom'],5,.45,13,.3,16,.12])}}
 // ---- OR lanes (ODOT TransGIS, NO_LANES is total travel lanes both directions) and OR projects (ODOT Project Tracker); FL lanes (FDOT RCI, through lanes per roadside) and FL work program (FDOT, fiscal year only). Both maps.
-const ORFL={OR:{ln:'or-state-routes-lanes',cn:'or-under-construction',who:'ODOT'},FL:{ln:'fl-state-routes-lanes',cn:'fl-under-construction',who:'FDOT'}};
+const ORFL={OR:{ln:'or-state-routes-lanes',cn:'or-under-construction',who:'ODOT'},FL:{ln:'fl-state-routes-lanes',cn:'fl-under-construction',who:'FDOT'},WY:{ln:'wy-state-routes-lanes',who:'WYDOT'},UT:{ln:'ut-state-routes-lanes',cn:'ut-under-construction',who:'UDOT'}};
 function lanesORFL(m){const K=ORFL[cur.code];if(!K||!m.getStyle()||m.getSource('xl'))return;
  const d=m.getPaintProperty('bg','background-color')==='#141b17',L=['get','lanes'],B='https://api.milecheckapp.com/basemap/';
  m.addSource('xl',{type:'vector',url:'pmtiles://'+B+K.ln+'.pmtiles',attribution:'Lanes: '+K.who});
@@ -362,6 +370,7 @@ function lanesORFL(m){const K=ORFL[cur.code];if(!K||!m.getStyle()||m.getSource('
   const h=MCPop.html({chip:'Lanes',color:'#4b5a52',title:q.name||q.street||'Road',value:q.lanes+(cur.code==='OR'||q.ops==='2U'?' lanes total':q.ops==='1W'?' lanes one way':' lanes each way'),loc:'',detail:cur.code==='OR'?'Total through lanes, both directions.':q.ops==='2D'?'Through lanes on each side of a divided road.':q.ops==='1W'?'One-way road.':'Total through lanes, both directions.',source:'Source: '+q.source});
   wlPop(m,e,h)});
  m.on('mouseenter','xl-hit',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','xl-hit',()=>m.getCanvas().style.cursor='');
+ if(!K.cn)return;
  m.addSource('xn',{type:'vector',url:'pmtiles://'+B+K.cn+'.pmtiles',attribution:'Projects: '+K.who});
  m.addLayer({id:'xn-line',type:'line',source:'xn','source-layer':'construction',minzoom:7,filter:['==',['get','capacity'],1],layout:{'line-cap':'butt'},paint:{'line-color':'#e0900b','line-width':['interpolate',['linear'],['zoom'],7,1.6,12,3.4,16,5],'line-dasharray':[2,1.6]}});
  m.addLayer({id:'xn-hit',type:'line',source:'xn','source-layer':'construction',minzoom:7,filter:['==',['get','capacity'],1],paint:{'line-color':'#000','line-opacity':0,'line-width':16}});
