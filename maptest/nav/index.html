@@ -33,7 +33,7 @@
 .ft input{flex:1;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:#f7f9f8}
 #rsum{font-size:22px;font-weight:800;margin-top:8px}#rsum small{font-size:15px;font-weight:500;color:var(--mute)}
 #ralt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#ralt button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:44px;font:inherit;font-size:13px;text-align:left;cursor:pointer;color:var(--ink)}#ralt button.on{border-color:#16a34a;background:#ecfdf3}#ralt b{display:block;font-size:15px}
-#ron{margin-top:10px}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron button.on{background:#ecfdf3}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
+#ron{margin-top:10px}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron button.on{background:#ecfdf3}#ron h3{display:flex;align-items:center;gap:8px;justify-content:space-between}#ron .lcam{width:auto;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 12px;font-size:13px;font-weight:700;color:var(--ink);background:#fff;white-space:nowrap}#ron .lcam.on{background:#ecfdf3;border-color:#0e7490}#ron button.wimg{flex-wrap:wrap}#ron button.wimg img{order:5;flex:0 0 100%;width:100%;max-width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e5e7eb;margin:0 0 4px 18px}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
 #rtabs{display:flex;gap:6px;margin-top:10px}#rtabs button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:15px;font-weight:700;color:var(--mute);cursor:pointer}#rtabs button.on{border-color:var(--gb);color:var(--ink);background:#ecfdf3}
 #routeC.t-turns #ron,#routeC:not(.t-turns) #rsteps{display:none!important}
 @media(max-width:899px){#routeC:not(.open) #rtabs{display:none}}
@@ -597,9 +597,21 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
  hits.sort((a,b)=>a.at-b.at);
  {let last=-1e9;const keep=[];for(const h of hits){if(h.kind==='cam'){if(h.at-last<800)continue;last=h.at}keep.push(h)}hits.length=0;hits.push(...keep)}
  R.hits=hits;if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
- el.innerHTML='<h3>Coming up on this route ('+hits.length+')</h3>'+hits.slice(0,25).map((h,i)=>'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>').join('');
- [...el.querySelectorAll('button')].forEach((b,i)=>{const h=hits[i],q=h.f.properties;b.querySelector('span').textContent=(q.t||'')+(q.r?' · '+q.r:'');b.querySelector('small').textContent=mi(h.at)+' in';
-  b.onclick=()=>{[...el.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');openCard(h.f,h.kind);const wd=innerWidth>=900;map.flyTo({center:h.f.geometry.coordinates,zoom:Math.max(map.getZoom(),14),duration:600,padding:wd?{left:480,top:0,right:0,bottom:0}:{bottom:Math.round(innerHeight*.62),top:0,left:0,right:0}})}})}
+ const CK='mc_nav_list_cams',camsOn=()=>{try{return localStorage.getItem(CK)==='1'}catch(e){return false}};
+ el.innerHTML='<h3><span>Coming up on this route ('+hits.length+')</span><button type="button" id="lcam" class="lcam" aria-pressed="false">Show cameras in list</button></h3><div id="lrows">'+hits.slice(0,25).map((h,i)=>'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>').join('')+'</div>';
+ const rows=[...el.querySelectorAll('#lrows button')];
+ const th=(b,h,on)=>{let im=b.querySelector('img');if(!on||h.kind!=='cam'||!h.f.properties.img){if(im)im.remove();b.classList.remove('wimg');return}
+  if(!im){im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.onerror=()=>{im.remove();b.classList.remove('wimg')};im.src=h.f.properties.img;b.appendChild(im)}b.classList.add('wimg')};
+ const tg=$('lcam'),apply=()=>{const on=camsOn();tg.setAttribute('aria-pressed',on?'true':'false');tg.textContent=on?'Hide cameras in list':'Show cameras in list';tg.classList.toggle('on',on);rows.forEach((b,i)=>th(b,hits[i],on))};
+ tg.onclick=()=>{try{localStorage.setItem(CK,camsOn()?'0':'1')}catch(e){}apply()};apply();
+ rows.forEach((b,i)=>{const h=hits[i],q=h.f.properties;b.querySelector('span').textContent=(q.t||'')+(q.r?' · '+q.r:'');b.querySelector('small').textContent=mi(h.at)+' in';
+  b.onclick=()=>{rows.forEach(x=>x.classList.remove('on'));b.classList.add('on');openCard(h.f,h.kind);const c=h.f.geometry.coordinates,wd=innerWidth>=900,H=innerHeight;
+   // Wide zoom for context (11, or 12 where the list is dense), never tighter than that, no pitch/bearing change.
+   const dense=hits.filter(x=>Math.abs(x.at-h.at)<5000).length>=4,tz=dense?12:11,cz=map.getZoom(),z=cz>tz?tz:Math.max(cz,10);
+   const pad=wd?{left:480,top:0,right:0,bottom:0}:{top:Math.round(Math.min(300,H*.4)),bottom:Math.round(H*.6),left:0,right:0};
+   // Skip the move when the pin is already comfortably in the open map area at about this zoom.
+   const pt=map.project(c),W=innerWidth,x0=wd?480:0,y0=pad.top||0,y1=H-(pad.bottom||0),ok=Math.abs(cz-z)<.6&&pt.x>x0+40&&pt.x<W-40&&pt.y>y0+10&&pt.y<y1-10;
+   if(!ok)map.flyTo({center:c,zoom:z,pitch:map.getPitch(),bearing:map.getBearing(),padding:pad,duration:1100,essential:true})}})}
 // Card for one live item, in the same MCPop style as the compare page; also rings the marker.
 let cardPop=null;
 function openCard(f,kind){const q=f.properties,c=f.geometry.coordinates;if(cardPop)cardPop.remove();
