@@ -36,6 +36,7 @@
 #ron{margin-top:10px}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron button.on{background:#ecfdf3}#ron h3{display:flex;align-items:center;gap:8px;justify-content:space-between}#ron .lcam{width:auto;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 12px;font-size:13px;font-weight:700;color:var(--ink);background:#fff;white-space:nowrap}#ron .lcam.on{background:#ecfdf3;border-color:#0e7490}#ron button.wimg{flex-wrap:wrap}#ron button.wimg img{order:5;flex:0 0 100%;width:100%;max-width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e5e7eb;margin:0 0 4px 18px}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
 #rtabs{display:flex;gap:6px;margin-top:10px}#rtabs button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:15px;font-weight:700;color:var(--mute);cursor:pointer}#rtabs button.on{border-color:var(--gb);color:var(--ink);background:#ecfdf3}
 #ron .crow{border-top:1px solid var(--line);padding:6px 0}#ron .crow.on{background:#ecfdf3}#ron .crow .ch{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}#ron .crow .ch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ron .crow .ch small{margin-left:0}#ron .crow button{width:auto;min-height:32px;border:0;padding:0 8px;background:none;border-radius:6px;color:var(--grn,#00875f);font-weight:700;font-size:13px}#ron .crow .cloc{border:1px solid var(--line);min-height:36px;min-width:44px}#ron .cl2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0 0 18px}#ron .cchip{color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}#ron .cdt,#ron .csc{color:var(--mute)}#ron .csc{margin:2px 0 0 18px;font-size:13px}#ron .cmore{margin-left:10px;min-height:36px!important;padding:0 8px!important}#ron .cdet{margin:2px 0 4px 18px;font-size:13px;line-height:1.4;max-height:40vh;overflow:auto}#ron .cdet p{margin:4px 0}#ron .cdet a{color:inherit}
+#when{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0}#when select,#when input{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;color:var(--ink);max-width:100%}#when button{font:inherit;font-size:13px;min-height:40px;border:0;background:none;color:#15803d;font-weight:700;cursor:pointer}#whSum{font-size:13px;color:var(--mute);margin:2px 0 6px}#whSum b{color:var(--ink)}#ron .wst{font-size:12px;font-weight:700;margin-left:6px}#ron .wst.yes{color:#b45309}#ron .wst.no{color:#15803d}#ron .wst.unk{color:var(--mute)}#ron .crow.w-no>.cl2,#ron .crow.w-no>.csc,#ron .crow.w-no .ch>span,#ron .crow.w-no .ch>i{opacity:.45}
 #routeC.t-turns #ron,#routeC:not(.t-turns) #rsteps{display:none!important}
 /* Compact left panel (Leah 12/27): ~30% smaller spacing and type so 5-8 rows show at once. Phone keeps 40px+ targets. */
 #routeC{padding:11px 12px}#routeC h2{font-size:16px}#routeC .sub{font-size:12px}
@@ -154,7 +155,7 @@ body.glass.gld #arrSide{color:#86efac}
  <div class="ft" id="stopRow" style="display:none"><span class="dot" style="background:#f59e0b"></span><input id="fStop" aria-label="Stop" placeholder="Add a stop: search a place"><button id="stopX" type="button" aria-label="Remove stop" style="border:0;background:none;font-size:20px;min-width:44px;min-height:44px;cursor:pointer;color:#6b7280">×</button></div>
  <div class="ft"><span class="dot" style="background:#dc2626"></span><input id="fTo" aria-label="To"></div>
  <button id="addStop" type="button" style="border:0;background:none;color:#15803d;font:inherit;font-weight:700;min-height:44px;cursor:pointer;padding:0 4px">+ Add a stop</button>
- <div id="rsum"></div><div id="rtoll"></div><label id="avt"><input type="checkbox" id="avoidT"> Avoid tolls</label><div id="ralt"></div><div id="rtabs" role="tablist"><button type="button" role="tab" data-t="on" class="on">On this route</button><button type="button" role="tab" data-t="turns">Turns</button></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
+ <div id="rsum"></div><div id="rtoll"></div><label id="avt"><input type="checkbox" id="avoidT"> Avoid tolls</label><div id="when"><select id="whM" aria-label="When you travel"><option value="now">Leave now</option><option value="leave">Leave at</option><option value="arrive">Arrive by</option></select><input type="datetime-local" id="whT" aria-label="Date and time" hidden><button type="button" id="whLast" hidden></button></div><div id="whSum" hidden></div><div id="ralt"></div><div id="rtabs" role="tablist"><button type="button" role="tab" data-t="on" class="on">On this route</button><button type="button" role="tab" data-t="turns">Turns</button></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
 <div id="byg" role="dialog" aria-modal="true" aria-labelledby="bygH" hidden><div class="bx"><h2 id="bygH"></h2><p class="sub"></p><ul></ul><button type="button" class="more"></button><button class="big" id="bygGo" type="button">Start driving</button><button type="button" class="back">Back to the route</button></div></div>
 <div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nLanes" role="img"></div><div id="nLcap"></div><div id="nL"></div></div>
 <div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="arr" class="card"><div id="arrSide"></div><div id="arrTxt"></div><div id="arrSub"></div><div class="arrB"><button id="arrDone" type="button">Done</button><button id="arrBack" type="button">I passed it</button></div></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
@@ -618,6 +619,39 @@ function cInfo(q){const tx=[q.hd,q.d,q.cm,q.sub].join(' ');let type=q.t||'Alert'
  const sm=new Set(),re=/\b(weekends?(?: only)?|weekdays?|nightly|overnight|nights?|daily|(?:mon|tues|wednes|thurs|fri|satur|sun)days?(?:\s+(?:through|to|thru|-)\s+(?:mon|tues|wednes|thurs|fri|satur|sun)days?)?|\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\s*(?:to|-|until|and)\s*\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?)/gi;let m;
  const stx=[q.hd,q.d,q.cm,q.rc].join(' ');while((m=re.exec(stx))&&sm.size<4)sm.add(m[1].toLowerCase());
  return {type,delay,dates,sched:[...sm].join(', '),hasDates:!(s0==null&&e0==null),s0,e0}}
+// Travel date and time (test). Mode now / leave at / arrive by. Not saved across reloads as the active choice; the last choice is offered as a button.
+const WK='mcNavWhen1';let TW={mode:'now',t:0};
+const DAYN={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+function schedOf(q){let tx=[q.hd,q.d,q.cm,q.rc].join(' ').toLowerCase().replace(/\d{1,2}\/\d{1,2}\/\d{4}\s+\d{1,2}:\d\d\s*[ap]m(\s+[a-z]{2,3}\b)?/g,' ');
+ const clk=/(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?\s*(?:to|-|until|and)\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?/g,rg=[];let m;
+ while((m=clk.exec(tx)))rg.push([((+m[1]%12)+(m[3]==='p'?12:0))*60+(+m[2]||0),((+m[4]%12)+(m[6]==='p'?12:0))*60+(+m[5]||0)]);
+ const dn='(sun|mon|tue|wed|thu|fri|sat)[a-z]*',dated=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{1,2}\/\d{1,2}\b/.test(tx);
+ let days=null;const all=[...tx.matchAll(new RegExp('\\b'+dn+'\\b','g'))].map(x=>DAYN[x[1]]);
+ const r=tx.match(new RegExp('\\b'+dn+'s?\\s+(?:through|thru|to|-)\\s+'+dn+'\\b'));
+ if(/weekends?/.test(tx)&&!/weekdays?/.test(tx))days=new Set([0,6]);
+ else if(/weekdays?|monday through friday/.test(tx)&&!/weekends?/.test(tx))days=new Set([1,2,3,4,5]);
+ else if(r){const a=DAYN[r[1]],b=DAYN[r[2]];days=new Set();for(let d=a;;d=(d+1)%7){days.add(d);if(d===b)break}}
+ else if(all.length)days=new Set(all);
+ const uniq=[...new Set(rg.map(x=>x.join('-')))];
+ const vague=/nightly|overnight|nights?\b|intermittent|as needed|periodic/.test(tx)&&!uniq.length;
+ return {days,hrs:uniq.length===1?rg[0]:null,complex:uniq.length>1||(dated&&(rg.length>0||all.length>0)),vague,has:!!(days||uniq.length)}}
+// 'yes' active then, 'no' not active, 'unk' cannot tell
+function whenOf(q,tp){const s0=tmsOf(q.st),e0=tmsOf(q.en);if(s0==null&&e0==null)return 'unk';
+ if(s0!=null&&tp<s0)return 'no';if(e0!=null&&tp>e0)return 'no';
+ if(q.t==='Crash'&&tp-Date.now()>6*36e5)return 'unk';
+ const sc=schedOf(q);if(sc.complex||sc.vague)return 'unk';if(!sc.has)return 'yes';
+ const d=new Date(tp);let min=d.getHours()*60+d.getMinutes(),dy=d.getDay();
+ if(sc.hrs){const [a,b]=sc.hrs;if(a<b){if(!(min>=a&&min<b))return 'no'}else{if(min>=a){}else if(min<b)dy=(dy+6)%7;else return 'no'}}
+ return sc.days&&!sc.days.has(dy)?'no':'yes'}
+function twStart(){if(TW.mode==='now'||!TW.t)return Date.now();return TW.mode==='arrive'&&R?TW.t-R.secs*1000:TW.t}
+const fmtT=t=>new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function twUI(){const m=$('whM'),t=$('whT'),l=$('whLast');t.hidden=TW.mode==='now';m.value=TW.mode;
+ let last=null;try{last=JSON.parse(localStorage.getItem(WK)||'null')}catch(e){}
+ if(TW.mode==='now'&&last&&last.t>Date.now()){l.hidden=false;l.textContent='Use last: '+(last.mode==='arrive'?'arrive ':'leave ')+fmtT(last.t);l.onclick=()=>{TW={mode:last.mode,t:last.t};twSet()}}else l.hidden=true}
+function twSet(){const t=$('whT');if(TW.mode!=='now'){if(!TW.t){const d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);TW.t=d.getTime()}
+  const d=new Date(TW.t-new Date(TW.t).getTimezoneOffset()*6e4);t.value=d.toISOString().slice(0,16);try{localStorage.setItem(WK,JSON.stringify(TW))}catch(e){}}
+ twUI();onRoute()}
+$('whM').onchange=e=>{TW.mode=e.target.value;if(TW.mode==='now')TW.t=0;twSet()};$('whT').onchange=e=>{const t=new Date(e.target.value).getTime();if(!isNaN(t)){TW.t=t;twSet()}};twUI();
 // On this route: closures and crashes, other alerts, and cameras (one per half mile) within 150 m of the route line, in driving order.
 function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}R.hits=[];
  const L=R.line,cum=[0];for(let i=1;i<L.length;i++)cum.push(cum[i-1]+hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]));
@@ -628,7 +662,7 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
   for(const f of fc.features){const [d,at]=near(f.geometry.coordinates);if(d<=150)hits.push({f,kind,col,at})}
  hits.sort((a,b)=>a.at-b.at);
  {let last=-1e9;const keep=[];for(const h of hits){if(h.kind==='cam'){if(h.at-last<800)continue;last=h.at}keep.push(h)}hits.length=0;hits.push(...keep)}
- R.hits=hits;if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
+ R.hits=hits;twSum(hits);if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
  const CK='mc_nav_list_cams',camsOn=()=>{try{return localStorage.getItem(CK)==='1'}catch(e){return false}};
  el.innerHTML='<h3><span>Coming up on this route ('+hits.length+')</span><button type="button" id="lcam" class="lcam" aria-pressed="false">Show cameras in list</button></h3><div id="lrows">'+hits.slice(0,25).map((h,i)=>h.kind==='cam'?'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>':'<div class="crow" data-i="'+i+'"><div class="ch"><i style="background:'+h.col+'"></i><span></span><small></small><button type="button" class="cloc" aria-label="Show on map">Map</button></div><div class="cl2"></div><button type="button" class="cmore" aria-expanded="false">Read more</button><div class="cdet" hidden></div></div>').join('')+'</div>';
  const rows=[...el.querySelectorAll('#lrows>[data-i]')];
@@ -646,7 +680,8 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
    if(!ok)map.flyTo({center:c,zoom:z,pitch:map.getPitch(),bearing:map.getBearing(),padding:pad,duration:1100,essential:true})};
   const pick=()=>{rows.forEach(x=>x.classList.remove('on'));b.classList.add('on');openCard(h.f,h.kind);fly()};
   if(h.kind==='cam'){b.onclick=pick;return}
-  const c=cInfo(q);b.querySelector('span').textContent=(q.r||'')+(q.mp?' · '+q.mp:'')||q.t||'';b.querySelector('small').textContent=mi(h.at)+' in';
+  const c=cInfo(q);if(TW.mode!=='now'&&R){const w=whenOf(q,twStart()+R.secs*1000*h.at/Math.max(1,R.m));h.when=w;b.classList.add('w-'+w);const ws=document.createElement('b');ws.className='wst '+w;ws.textContent={yes:'Active then',no:'Not active then',unk:'Unknown then'}[w];b.querySelector('.ch small').after(ws)}
+  b.querySelector('span').textContent=(q.r||'')+(q.mp?' · '+q.mp:'')||q.t||'';b.querySelector('small').textContent=mi(h.at)+' in';
   const l2=b.querySelector('.cl2');const chip=document.createElement('b');chip.className='cchip';chip.textContent=c.type;chip.style.background=h.col;l2.append(chip);
   const dt=document.createElement('span');dt.className='cdt';dt.textContent=c.dates;l2.append(dt);
   if(c.delay||c.sched){const x=document.createElement('div');x.className='csc';x.textContent=[c.delay,c.sched&&('Schedule: '+c.sched)].filter(Boolean).join(' · ');b.insertBefore(x,b.querySelector('.cmore'))}
@@ -660,7 +695,10 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
     if(!c.hasDates)add('Dates:','The state has not published start or end dates for this one.');
     add('Source:','State DOT feed')}
    det.hidden=!open;e.currentTarget.textContent=open?'Show less':'Read more';e.currentTarget.setAttribute('aria-expanded',open)};
-  b.querySelector('.cloc').onclick=e=>{e.stopPropagation();pick()}})}
+  b.querySelector('.cloc').onclick=e=>{e.stopPropagation();pick()}});twSum(hits)}
+function twSum(hits){const el=$('whSum');if(TW.mode==='now'||!R){el.hidden=true;return}
+ const n={yes:0,no:0,unk:0};hits.forEach(h=>{if(h.kind==='cam')return;const w=whenOf(h.f.properties,twStart()+R.secs*1000*h.at/Math.max(1,R.m));n[w]++});
+ el.hidden=false;el.innerHTML='<b>'+n.yes+' active on this route when you travel</b>'+(n.no?' · '+n.no+' not active':'')+(n.unk?' · '+n.unk+' unknown':'')+'<br>'+(TW.mode==='arrive'?'Leave by '+fmtT(twStart())+' to arrive on time. ':'Leave '+fmtT(twStart())+'. ')+'The route is not re-planned around these, and dates are read in your device time.'}
 
 // Card for one live item, in the same MCPop style as the compare page; also rings the marker.
 let cardPop=null;
