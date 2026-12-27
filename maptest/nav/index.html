@@ -33,6 +33,21 @@
 #rsum{font-size:22px;font-weight:800;margin-top:8px}#rsum small{font-size:15px;font-weight:500;color:var(--mute)}
 #ralt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#ralt button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:44px;font:inherit;font-size:13px;text-align:left;cursor:pointer;color:var(--ink)}#ralt button.on{border-color:#16a34a;background:#ecfdf3}#ralt b{display:block;font-size:15px}
 #ron{margin-top:10px}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron button.on{background:#ecfdf3}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
+/* Two views (Leah 12/26): close-up + trip overview, like an Audi center screen + driver display */
+#trip{position:fixed;z-index:6;background:var(--card,#fff);color:var(--ink);display:flex;flex-direction:column}#trip[hidden]{display:none}
+#tmap{flex:1 1 55%;min-height:200px}#trip .tb{flex:0 0 auto;padding:14px 16px 18px;overflow:auto;max-height:48%}
+#trip .tt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:17px}#trip .tt span{color:var(--mute);font-size:15px;white-space:nowrap}
+#tbar{position:relative;height:56px;margin:10px 4px 6px}#tbar:before{content:'';position:absolute;left:0;right:0;top:10px;height:8px;border-radius:4px;background:#e5e7eb}
+#tfill{position:absolute;left:0;top:10px;height:8px;border-radius:4px;background:var(--gb)}
+#tme{position:absolute;top:4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+#ttowns span{position:absolute;top:8px;font-size:12px;color:var(--mute);transform:translateX(-50%);white-space:nowrap;padding-top:16px}#ttowns span:before{content:'';position:absolute;left:50%;top:0;width:2px;height:12px;background:#9ca3af}
+#ttowns span.past{opacity:.45}#ttowns span.lo{top:26px}
+#tNext{font-size:15px;line-height:1.45}#tNext b{font-size:16px}
+#trip h3{font-size:13px;margin:12px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}#tHaz{list-style:none;margin:0;padding:0}#tHaz li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}#tHaz i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:4px}#tHaz small{margin-left:auto;color:var(--mute);white-space:nowrap}
+#vtog{position:fixed;z-index:7;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 104px);min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:inherit;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}#vtog[hidden]{display:none}
+@media(min-width:1000px){body.split #map{right:42%}body.split #trip{top:0;right:0;bottom:0;width:42%;border-left:1px solid var(--line)}
+ body.split #banner,body.split #foot{left:12px;transform:none;width:min(340px,calc(58% - 24px))}body.split #vtog{display:none}}
+@media(max-width:999px){body.split #trip{inset:0}body.split:not(.tripv) #trip{display:none}}
 #rsteps{list-style:none;margin:8px 0 0;padding:0;font-size:14px}#rsteps li{padding:6px 0;border-top:1px solid var(--line)}
 #banner{top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 24px));background:var(--g)!important;backdrop-filter:none!important;color:#fff;padding:12px 16px;display:none}
 #banner .d{font-size:30px;font-weight:800;line-height:1}#banner .t{font-size:19px;font-weight:700;margin-top:4px}
@@ -60,6 +75,11 @@
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 </head><body>
 <div id="map"></div>
+<div id="trip" aria-label="Trip overview" hidden><div id="tmap"></div><div class="tb">
+ <div class="tt"><b id="tDest"></b><span id="tLeft"></span></div>
+ <div id="tbar"><div id="tfill"></div><div id="ttowns"></div><div id="tme"></div></div>
+ <div id="tNext"></div><h3>Ahead</h3><ul id="tHaz"></ul></div></div>
+<button id="vtog" type="button" hidden>Trip view</button>
 <div id="top"><div class="card" style="position:relative">
  <div id="sb"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b675f" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
  <input id="q" type="search" placeholder="Where to?" aria-label="Where to?" autocomplete="off" enterkeyhint="search"><button id="qx" aria-label="Clear search">&times;</button></div>
@@ -416,12 +436,51 @@ map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-
  new maplibregl.Popup({maxWidth:'320px'}).setLngLat(f.geometry.type==='Point'?f.geometry.coordinates:e.lngLat).setHTML(h).addTo(map);e.preventDefault&&e.preventDefault()});
 // ---- navigation ----
 let nav=null,mpLast=0;
-function stopNav(){$('arr').style.display='none';if(nav){cancelAnimationFrame(nav.raf);nav=null}$('camui').style.display='none';map.setPadding({top:0,bottom:0,left:0,right:0});$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
+function stopNav(){tripOff();$('arr').style.display='none';if(nav){cancelAnimationFrame(nav.raf);nav=null}$('camui').style.display='none';map.setPadding({top:0,bottom:0,left:0,right:0});$('banner').style.display=$('foot').style.display=$('mm').style.display='none';$('top').style.display='';$('lay').style.display=$('loc').style.display='';$('lay').style.top='';$('lay').style.bottom='';if(R)$('routeC').style.display='block';map.easeTo({pitch:0,bearing:0,duration:500})}
 $('end').onclick=stopNav;
 $('go').onclick=()=>{if(!R)return;try{map.getSource('alts').setData({type:'FeatureCollection',features:[]})}catch(e){}const cum=[0];for(let i=1;i<R.line.length;i++)cum.push(cum[i-1]+hav(R.line[i-1][0],R.line[i-1][1],R.line[i][0],R.line[i][1]));
- nav={said:{},cum,d:0,last:performance.now(),speed:0,z:16,b:0,userUntil:0,peek:false};$('zm').style.display='';$('camui').style.display='flex';
+ nav={said:{},cum,d:0,last:performance.now(),speed:0,z:16,b:0,userUntil:0,peek:false};setTimeout(()=>{if(nav)tripOn()},0);$('zm').style.display='';$('camui').style.display='flex';
  $('top').style.display=$('routeC').style.display=$('loc').style.display=$('layp').style.display='none';$('lay').style.top='auto';$('lay').style.bottom='160px';$('banner').style.display='block';$('foot').style.display='flex';$('mm').style.display='none';pts();
  map.easeTo({center:R.line[0],zoom:16,pitch:55,duration:900});setTimeout(()=>{if(nav){nav.last=performance.now();tick()}},950)};
+
+// ---- Two views: trip overview beside the close-up. Phones toggle between them.
+let tmap=null,TRIP=null,tripT=0;
+function projAll(L,cum,pts){const k=Math.cos(L[0][1]*Math.PI/180)*111320,M=111320;return pts.map(c=>{let bd=1e18,at=0;for(let i=1;i<L.length;i++){const ax=L[i-1][0]*k,ay=L[i-1][1]*M,dx=L[i][0]*k-ax,dy=L[i][1]*M-ay,px=c[0]*k,py=c[1]*M,l2=dx*dx+dy*dy,t=l2?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l2)):0,d=Math.hypot(ax+t*dx-px,ay+t*dy-py);if(d<bd){bd=d;at=cum[i-1]+t*(cum[i]-cum[i-1])}}return [bd,at]})}
+function tripOn(){const L=R.line,cum=nav.cum,tot=cum[cum.length-1];
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of L){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}
+ // towns within 4 km of the route, in order; drop ones closer than 3% of the trip to the previous
+ const cand=PL.filter(p=>p[2]>x0-.05&&p[2]<x1+.05&&p[3]>y0-.05&&p[3]<y1+.05),pr=projAll(L,cum,cand.map(p=>[p[2],p[3]]));
+ let towns=cand.map((p,i)=>({n:p[0],at:pr[i][1],d:pr[i][0]})).filter(t=>t.d<4000&&t.at>tot*.01&&t.at<tot*.99).sort((a,b)=>a.at-b.at);
+ const keep=[];for(const t of towns)if(!keep.length||t.at-keep[keep.length-1].at>tot*.03)keep.push(t);towns=keep;
+ // hazards: closures, alerts, pass and road reports on the route
+ const hz=[];for(const [fc,kind,col] of [[LIVE.clos,'clos','#dc2626'],[LIVE.alerts,'alert','#f59e0b'],[LIVE.wx,'wx','#3b82f6']]){const fs=fc.features,pp=projAll(L,cum,fs.map(f=>f.geometry.coordinates));fs.forEach((f,i)=>{const q=f.properties;if(kind==='wx'&&!q.sev&&!/pass|summit/i.test(q.r||''))return;if(pp[i][0]<(kind==='wx'?1500:150)){hz.push({at:pp[i][1],col:kind==='wx'?(q.sev>1?'#b45309':q.sev===1?'#3b82f6':'#16a34a'):col,t:kind==='wx'?(q.r||'Road report'):(q.t||'Alert')+(q.r?' · '+q.r:''),s:kind==='wx'?(q.rs||(q.sev?'Snow or ice':'No restrictions reported')):''})}})}
+ hz.sort((a,b)=>a.at-b.at);
+ TRIP={towns,hz,tot};
+ $('tDest').textContent=(dest?dest.name:'Destination');
+ $('ttowns').innerHTML='';TRIP.bar=[];{let last=-1;towns.forEach(t=>{if(last>=0&&t.at-last<tot*.11)return;last=t.at;TRIP.bar.push(t)})}TRIP.bar.forEach((t,i)=>{const sp=document.createElement('span');sp.textContent=t.n;sp.style.left=Math.min(92,Math.max(8,t.at/tot*100))+'%';if(i%2)sp.classList.add('lo');$('ttowns').append(sp)});
+ document.body.classList.add('split');$('trip').hidden=false;$('vtog').hidden=false;$('vtog').textContent='Trip view';document.body.classList.remove('tripv');
+ if(!tmap){tmap=new maplibregl.Map({container:'tmap',style:makeStyle(),interactive:false,attributionControl:false});tmap.on('load',()=>tripLine())}else tripLine();
+ setTimeout(()=>{map.resize();tmap.resize();tripFit()},60);
+ clearInterval(tripT);tripT=setInterval(tripTick,500);tripTick()}
+function tripLine(){if(!tmap||!tmap.isStyleLoaded()||!R)return;const fc={type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'LineString',coordinates:R.line}}]};
+ if(tmap.getSource('trl'))tmap.getSource('trl').setData(fc);else{tmap.addSource('trl',{type:'geojson',data:fc});tmap.addLayer({id:'trl-c',type:'line',source:'trl',paint:{'line-color':'#14532d','line-width':8,'line-opacity':.35}});tmap.addLayer({id:'trl',type:'line',source:'trl',paint:{'line-color':'#16a34a','line-width':5}})}
+ const me={type:'FeatureCollection',features:[]};if(!tmap.getSource('tme')){tmap.addSource('tme',{type:'geojson',data:me});tmap.addLayer({id:'tme',type:'circle',source:'tme',paint:{'circle-radius':8,'circle-color':'#2563eb','circle-stroke-color':'#fff','circle-stroke-width':3}})}
+ tripFit()}
+function tripFit(){if(!tmap||!R)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of R.line){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}tmap.fitBounds([[x0,y0],[x1,y1]],{padding:40,duration:0})}
+function tripTick(){if(!nav||!TRIP)return;const d=nav.d,tot=TRIP.tot,pct=Math.min(100,d/tot*100),secs=s=>R.secs*s/R.m;
+ $('tfill').style.width=pct+'%';$('tme').style.left=pct+'%';$('tLeft').textContent=mi(Math.max(0,tot-d))+' · '+hm(secs(Math.max(0,tot-d)));
+ [...$('ttowns').children].forEach((sp,i)=>sp.classList.toggle('past',TRIP.bar[i].at<d));
+ const prev=[...TRIP.towns].reverse().find(t=>t.at<=d),next=TRIP.towns.find(t=>t.at>d),el=$('tNext');el.textContent='';
+ const line=(lab,val)=>{const dv=document.createElement('div');dv.append(lab);const b=document.createElement('b');b.textContent=val;dv.append(b);el.append(dv)};
+ if(next)line('Next town: ',next.n+' · '+mi(next.at-d)+' · '+hm(secs(next.at-d)));
+ if(prev&&next){const dv=document.createElement('div');dv.style.color='var(--mute)';dv.textContent=mi(d-prev.at)+' past '+prev.n+', '+mi(next.at-d)+' to '+next.n;el.append(dv)}
+ line('Destination: ',mi(Math.max(0,tot-d))+' · '+hm(secs(Math.max(0,tot-d))));
+ const ul=$('tHaz');ul.innerHTML='';const ah=TRIP.hz.filter(h=>h.at>d-50).slice(0,4);
+ if(!ah.length){ul.innerHTML='<li>Nothing reported ahead on this route.</li>'}
+ ah.forEach(h=>{const li=document.createElement('li'),t=document.createElement('span');li.innerHTML='<i style="background:'+h.col+'"></i>';t.textContent=h.t+(h.s?' · '+h.s:'');const sm=document.createElement('small');sm.textContent=mi(Math.max(0,h.at-d));li.append(t,sm);ul.append(li)});
+ if(tmap&&tmap.getSource('tme')){const c=nav.cum;let i=1;while(i<c.length-1&&c[i]<d)i++;const f=(d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),a=R.line[i-1],b=R.line[i];tmap.getSource('tme').setData({type:'Point',coordinates:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]})}}
+function tripOff(){clearInterval(tripT);TRIP=null;document.body.classList.remove('split','tripv');$('trip').hidden=true;$('vtog').hidden=true;setTimeout(()=>map.resize(),60)}
+$('vtog').onclick=()=>{const on=document.body.classList.toggle('tripv');$('vtog').textContent=on?'Close-up':'Trip view';if(on)setTimeout(()=>{tmap.resize();tripFit()},60)};
 
 // ---- Smart zoom (nav camera). Tune these. Leah 12/26: "really smart spatial awareness".
 // Values marked [app] come from the native app's nav camera rules; the rest are first guesses for the web demo.
