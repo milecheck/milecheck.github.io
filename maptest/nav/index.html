@@ -131,7 +131,7 @@ body.glass.gld #arrSide{color:#86efac}
  <ul id="sug" role="listbox"></ul></div>
  <div id="chips"></div></div>
 <button id="lay" aria-label="Map views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16201b" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
-<div id="layp" class="card"><button data-v="map" class="on">Map</button><button data-v="terrain">Terrain</button><button data-v="sat">Satellite</button><button data-v="dark">Dark</button>
+<div id="layp" class="card"><button data-v="map" class="on">Map</button><button data-v="terrain">Terrain</button><button data-v="sat">Satellite</button><button data-v="dark">Dark</button><button data-v="airy">Airy</button>
 <div class="fh">Lane lift</div><div id="liftrow"><label id="liftsw"><input type="checkbox" id="liftOn"> Lane lift</label><div id="liftlv" role="group" aria-label="Lane lift strength"><button type="button" data-l="1">Subtle</button><button type="button" data-l="2">Medium</button><button type="button" data-l="3">Strong</button><button type="button" data-l="auto" title="Adapts to speed, road, exits and what is open">Smart</button></div><div id="glsty" role="group" aria-label="Look"><button type="button" data-g="0">Classic</button><button type="button" data-g="1">Glass</button></div></div>
 <div class="fh">Show on map</div><div id="flt"></div></div>
 <div id="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" aria-label="Show whole route">Route</button></div><button id="loc" aria-label="Show my location"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16201b"><path d="M21 3 3 10.5l7.5 2.6L13 21z"/></svg></button>
@@ -207,8 +207,21 @@ const OFFZ=[[13,0],[14,.7],[15,1.4],[16,2.8],[17,5.5]];
 function offPx(z){if(z<=13)return 0;if(z>=17)return 5.5;for(let k=1;k<OFFZ.length;k++)if(z<=OFFZ[k][0]){const a=OFFZ[k-1],b=OFFZ[k];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return 5.5}
 // a,b = base offset at zoom 5 and 15 (linear), plus o*half-lane right shift
 function offLine(a,b){a=a||0;b=b||0;const st=[5,13,14,15,16,17],o=['interpolate',['linear'],['zoom']];for(const z of st){const base=a+(b-a)*Math.min(10,z-5)/10;o.push(z,['+',base,['*',['coalesce',['get','o'],1],offPx(z)]])}return o}
+// Airy view (same idea as the compare page's Airy look): warm white ground, pale water, no county or city lines,
+// fewer labels; highways keep their colors and sit lifted on a soft shadow.
+function airy(s){const L=id=>s.layers.find(l=>l.id===id),P=(id,k,v)=>{const l=L(id);if(l){l.paint=l.paint||{};l.paint[k]=v}};
+ P('bg','background-color','#f7f6f3');['water','water2','ocean'].forEach(i=>P(i,'fill-color','#cfe0ec'));
+ s.layers=s.layers.filter(l=>!['hs','county','countyf','countyn','city','stn'].includes(l.id));
+ P('local','line-color','#e9e7e2');P('localc','line-color','#f7f6f3');P('minor','line-color','#dedcd6');P('state','line-color','#c9ccce');
+ P('sr','line-color','#f2c86a');P('us','line-color','#ef9d55');P('i','line-color','#4a8fd4');P('ic','line-color','#ffffff');P('blk','line-color','#e3e1dc');
+ ['place','ref','wlab','mpl'].forEach(i=>{P(i,'text-halo-color','#f7f6f3');P(i,'text-halo-width',1.4)});P('place','text-color','#3d4246');
+ const at=s.layers.findIndex(l=>l.id==='sr'||l.id==='us'||l.id==='ic');
+ if(at>=0)s.layers.splice(at,0,{id:'airy-shadow',type:'line',source:'b','source-layer':'roads',minzoom:6,filter:['in',['get','c'],['literal',['interstate','us','state']]],layout:{'line-cap':'round','line-join':'round'},
+  paint:{'line-color':'#5b6670','line-opacity':.22,'line-translate':[0,2],'line-blur':['interpolate',['linear'],['zoom'],6,2,12,4,15,6],
+   'line-width':['interpolate',['linear'],['zoom'],6,['match',['get','c'],'interstate',3,'us',2,1.5],12,['match',['get','c'],'interstate',8,'us',5,4]]}})}
 function makeStyle(){styleSt=ACT.join(',');const s=style(view==='dark');
  {const i=s.layers.findIndex(l=>l.id==='lnc');if(i>=0&&window.MCLaneArrows)s.layers.splice(i+1,0,JSON.parse(JSON.stringify(MCLaneArrows.layer)))}
+ if(view==='airy')airy(s);
  if(view==='terrain'){const h=s.layers.find(l=>l.id==='hs');if(h){h.maxzoom=17;h.paint['raster-opacity']=.85;h.paint['raster-contrast']=.15}}
  if(view==='sat'){s.sources.img={type:'raster',tiles:['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16,attribution:'USGS'};
   const i=s.layers.findIndex(l=>l.id==='hs');s.layers.splice(i<0?1:i,0,{id:'img',type:'raster',source:'img'});
