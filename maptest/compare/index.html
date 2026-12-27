@@ -366,7 +366,7 @@ const order='OE';
 const GROUPS={ev:['fuel','fuell','fuelb','fuelbt'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts'],nr:['nr-dot','nr-dot-lo']};
 const OVER=new Set(Object.values(GROUPS).flat());
 let cur=STATES.wa,S,ESRI;
-function buildStyles(){S=style(false,cur);if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.f)S.sources.f.attribution='Chargers and fuel: US DOE AFDC';
+function buildStyles(){S=style(false,cur);/* these states' water files have no 'river' layer; drawing riverl there logs a style error */if(/^(WA|OR|FL|ID|MT|CA|CO)$/.test(cur.code))S.layers=S.layers.filter(l=>l.id!=='riverl');if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.f)S.sources.f.attribution='Chargers and fuel: US DOE AFDC';
  ESRI={version:8,glyphs:S.glyphs,sources:Object.assign({e:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Esri'}},S.sources.m?{m:S.sources.m}:{},S.sources.q?{q:S.sources.q}:{},S.sources.f?{f:S.sources.f}:{},{a:S.sources.a}),
  layers:[{id:'bg',type:'background',paint:{'background-color':'#f4f2ec'}},{id:'e',type:'raster',source:'e'}].concat(S.layers.filter(l=>OVER.has(l.id)))}}
 const show={};Object.keys(GROUPS).forEach(k=>show[k]=true);
