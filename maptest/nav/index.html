@@ -147,20 +147,38 @@ body.glass.gld #arrSide{color:#86efac}
 <div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nLanes" role="img"></div><div id="nLcap"></div><div id="nL"></div></div>
 <div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="arr" class="card"><div id="arrSide"></div><div id="arrTxt"></div><div id="arrSub"></div><div class="arrB"><button id="arrDone" type="button">Done</button><button id="arrBack" type="button">I passed it</button></div></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
 <div id="mm"><small id="mmR"></small><span id="mmN"></span></div>
-<div id="test">Map test, not a public page. Routes use Census highway data; not for real driving.</div>
+<div id="test">Map test, not a public page. Routes work in these 26 states. Canada is not in the test yet. Test only, not for real driving.</div>
 <script>
 (function(){
 const ST={
  wa:{bb:[-124.76,45.54,-116.92,49.0],tiles:{b:'wa/base2.pmtiles',mp:'mp.pmtiles',q:'poi2.pmtiles',w:'water3.pmtiles',k:'blocks.pmtiles'},lanes:'/maptest/tiles/wa/lanes-dir.pmtiles',graph:'wa/graph.json'},
  or:{bb:[-124.57,41.99,-116.46,46.29],tiles:{b:'or/base2.pmtiles',mp:'or/mp.pmtiles',q:'or/poi2.pmtiles',w:'or/water3.pmtiles'},lanes:'/maptest/tiles/or/lanes-dir.pmtiles',graph:'or/graph.json'},
  fl:{bb:[-87.63,24.52,-80.03,31.0],tiles:{b:'fl/base2.pmtiles',mp:'fl/mp.pmtiles',q:'fl/poi2.pmtiles',w:'fl/water3.pmtiles'},lanes:'/maptest/tiles/fl/lanes-dir.pmtiles',graph:'fl/graph.json'}};
+// Other covered states (12/26): road graph per state in maptest/tiles/<st>/graph.json.gz (Census TIGER, tools/own-map/build-graph.py), tiles from
+// the same files Map A uses. Lane tiles exist only for WA, OR and FL, so lane strip and lane lines are hidden elsewhere, never invented.
+const R2B='https://api.milecheckapp.com/basemap/';
+for(const x of 'ca co wy ut nv az nm tx ok ks mn nd sd ne wi mi ia mo il in oh'.split(' '))ST[x]={bb:null,tiles:{b:R2B+x+'-base2.pmtiles',mp:R2B+x+'-mp.pmtiles',w:R2B+x+'-water3.pmtiles'},lanes:null,graph:x+'/graph.json.gz'};
+for(const x of ['id','mt'])ST[x]={bb:null,tiles:{b:x+'/base2.pmtiles',mp:x+'/mp.pmtiles',q:x+'/poi2.pmtiles',w:x+'/water3.pmtiles'},lanes:null,graph:x+'/graph.json.gz'};
+const SN={wa:'Washington',or:'Oregon',fl:'Florida',ca:'California',co:'Colorado',id:'Idaho',mt:'Montana',wy:'Wyoming',ut:'Utah',nv:'Nevada',az:'Arizona',nm:'New Mexico',tx:'Texas',ok:'Oklahoma',ks:'Kansas',mn:'Minnesota',nd:'North Dakota',sd:'South Dakota',ne:'Nebraska',wi:'Wisconsin',mi:'Michigan',ia:'Iowa',mo:'Missouri',il:'Illinois',in:'Indiana',oh:'Ohio'};
+const SNU={};for(const k in SN)SNU[k.toUpperCase()]=SN[k];
+const SN_RE=new RegExp('\\b('+Object.keys(SN).join('|')+'|'+Object.values(SN).join('|')+')\\b','i');
 const CHIPS=[['Pike St to Bellevue','wa',['700 Pike St, Seattle, WA','700 block of Pike St, Seattle'],['100 Bellevue Way NE, Bellevue, WA','100 block of Bellevue Way NE, Bellevue']],
  ['Portland to Bend','or',['1000 SW Broadway, Portland, OR','1000 block of SW Broadway, Portland'],['300 NE Greenwood Ave, Bend, OR','300 block of NE Greenwood Ave, Bend']],
- ['Miami to Orlando','fl',['100 SE 2nd St, Miami, FL','100 block of SE 2nd St, Miami'],['400 W Church St, Orlando, FL','400 block of W Church St, Orlando']]];
-const stAt=(lon,lat)=>{for(const k in ST){const b=ST[k].bb;if(lon>=b[0]&&lon<=b[2]&&lat>=b[1]&&lat<=b[3])return k}return null};
-let st=(new URLSearchParams(location.search).get('state')||'wa').toLowerCase();if(!ST[st])st='wa';
-const START={wa:[-122.33,47.61,11],or:[-122.67,45.52,11],fl:[-81.38,28.54,11]}[st];
-const T=f=>new URL('/maptest/tiles/'+f,location.href).href;const abs=T;
+ ['Miami to Orlando','fl',['100 SE 2nd St, Miami, FL','100 block of SE 2nd St, Miami'],['400 W Church St, Orlando, FL','400 block of W Church St, Orlando']],
+ ['Denver to Vail','co',0,0,['Denver, CO',-104.99,39.74],['Vail, CO',-106.37,39.64]],
+ ['Dallas to Austin','tx',0,0,['Dallas, TX',-96.80,32.78],['Austin, TX',-97.74,30.27]],
+ ['Chicago to Milwaukee','il',0,0,['Chicago, IL',-87.63,41.88],['Milwaukee, WI',-87.91,43.04]],
+ ['Boise to Salt Lake City (crosses states)','id',0,0,['Boise, ID',-116.20,43.62],['Salt Lake City, UT',-111.89,40.76]],
+ ['Cleveland to Columbus','oh',0,0,['Cleveland, OH',-81.69,41.50],['Columbus, OH',-83.00,39.96]],
+ ['Baker City to Boise (crosses states)','or',0,0,['Baker City, OR',-117.83,44.77],['Boise, ID',-116.20,43.62]]];
+// State polygons (simplified Census) for "which state is this point in". Falls back to the box until the file loads.
+let SP=null;const SPready=fetch('/maptest/tiles/states-us.json').then(r=>r.json()).then(d=>{SP=d;for(const k in d)if(ST[k])ST[k].bb=d[k].bb}).catch(()=>{});
+const inPoly=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+const stAt=(lon,lat)=>{const cand=[];for(const k in ST){const b=ST[k].bb;if(b&&lon>=b[0]&&lon<=b[2]&&lat>=b[1]&&lat<=b[3])cand.push(k)}
+ if(!SP)return cand[0]||null;for(const k of cand)if(SP[k]&&SP[k].p.some(r=>inPoly(lon,lat,r)))return k;return null};
+let st=(new URLSearchParams(location.search).get('state')||'wa').toLowerCase();if(!ST[st])st='wa';let ACT=[st];
+const START=({wa:[-122.33,47.61,11],or:[-122.67,45.52,11],fl:[-81.38,28.54,11]})[st]||[-122.33,47.61,11];
+const T=f=>/^https?:/.test(f)?f:new URL('/maptest/tiles/'+f,location.href).href;const abs=T;
 function style(d){const C=d?{land:'#141b17',water:'#0f2a3a',state:'#2f3d35',minor:'#3b4741',local:'#36413b',st:'#8a7a4a',us:'#d9a441',i:'#4fa3ff',ic:'#0d1a2a',txt:'#c8d3cc',halo:'#0e1411',mp:'#00e094',mk:'#cbd5e1'}:
 {land:'#f4f2ec',water:'#aacde3',state:'#9aa79f',minor:'#c9c4b8',local:'#c9c4b8',st:'#dba43a',us:'#e88d14',i:'#2f6fd6',ic:'#ffffff',txt:'#29342e',halo:'#ffffff',mp:'#00875f',mk:'#475569'};
 const rw=(a,b)=>['interpolate',['exponential',1.5],['zoom'],6,a,12,b];
@@ -189,16 +207,22 @@ const OFFZ=[[13,0],[14,.7],[15,1.4],[16,2.8],[17,5.5]];
 function offPx(z){if(z<=13)return 0;if(z>=17)return 5.5;for(let k=1;k<OFFZ.length;k++)if(z<=OFFZ[k][0]){const a=OFFZ[k-1],b=OFFZ[k];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return 5.5}
 // a,b = base offset at zoom 5 and 15 (linear), plus o*half-lane right shift
 function offLine(a,b){a=a||0;b=b||0;const st=[5,13,14,15,16,17],o=['interpolate',['linear'],['zoom']];for(const z of st){const base=a+(b-a)*Math.min(10,z-5)/10;o.push(z,['+',base,['*',['coalesce',['get','o'],1],offPx(z)]])}return o}
-function makeStyle(){styleSt=st;const S=ST[st],s=style(view==='dark');
- const map={'wa/base2.pmtiles':S.tiles.b,'mp.pmtiles':S.tiles.mp,'poi2.pmtiles':S.tiles.q,'water3.pmtiles':S.tiles.w,'blocks.pmtiles':S.tiles.k};
- for(const k in s.sources){const src=s.sources[k];if(!src.url)continue;for(const f in map){if(src.url.endsWith('/maptest/tiles/'+f)){if(map[f])src.url='pmtiles://'+T(map[f]);else{delete s.sources[k]}}}
-  if(k==='ln'){if(S.lanes)src.url='pmtiles://'+new URL(S.lanes,location.href).href;else delete s.sources[k]}}
+function makeStyle(){styleSt=ACT.join(',');const s=style(view==='dark');
  {const i=s.layers.findIndex(l=>l.id==='lnc');if(i>=0&&window.MCLaneArrows)s.layers.splice(i+1,0,JSON.parse(JSON.stringify(MCLaneArrows.layer)))}
- s.layers=s.layers.filter(l=>!l.source||s.sources[l.source]);
  if(view==='terrain'){const h=s.layers.find(l=>l.id==='hs');if(h){h.maxzoom=17;h.paint['raster-opacity']=.85;h.paint['raster-contrast']=.15}}
  if(view==='sat'){s.sources.img={type:'raster',tiles:['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:16,attribution:'USGS'};
   const i=s.layers.findIndex(l=>l.id==='hs');s.layers.splice(i<0?1:i,0,{id:'img',type:'raster',source:'img'});
   s.layers=s.layers.filter(l=>!['hs','water','water2','local','lnr','stn'].includes(l.id))}
+ // one set of per-state sources and layers for every state on the route (suffix _xx for the 2nd state on). A state missing a file (poi, blocks, lanes) just has no such layer.
+ const PER={b:'wa/base2.pmtiles',mp:'mp.pmtiles',q:'poi2.pmtiles',w:'water3.pmtiles',k:'blocks.pmtiles'},tpl=s.sources,src={},keep=[];
+ for(const k in tpl)if(!(k in PER)&&k!=='ln')src[k]=tpl[k];
+ ACT.forEach((x,xi)=>{const S=ST[x],suf=xi?'_'+x:'';
+  for(const k in PER)if(S.tiles[k]&&tpl[k])src[k+suf]=Object.assign({},tpl[k],{url:'pmtiles://'+T(S.tiles[k])});
+  if(S.lanes&&tpl.ln)src['ln'+suf]=Object.assign({},tpl.ln,{url:'pmtiles://'+new URL(S.lanes,location.href).href})});
+ const out=[];
+ for(const l of s.layers){if(!l.source||!(l.source in PER||l.source==='ln')){if(!l.source||src[l.source])out.push(l);continue}
+  ACT.forEach((x,xi)=>{const suf=xi?'_'+x:'';if(src[l.source+suf])out.push(xi?Object.assign(JSON.parse(JSON.stringify(l)),{id:l.id+suf,source:l.source+suf}):l)})}
+ s.sources=src;s.layers=out;
  s.sources.alts={type:'geojson',data:{type:'FeatureCollection',features:[]}}; s.sources.sel={type:'geojson',data:{type:'FeatureCollection',features:[]}}; s.sources.route={type:'geojson',lineMetrics:true,data:{type:'FeatureCollection',features:[]}};s.sources.pts={type:'geojson',data:{type:'FeatureCollection',features:[]}};
  s.layers.push({id:'selr',type:'circle',source:'sel',paint:{'circle-radius':14,'circle-color':'rgba(0,0,0,0)','circle-stroke-color':'#16a34a','circle-stroke-width':3}});
  s.layers.push({id:'altc',type:'line',source:'alts',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#5b6b62','line-width':['interpolate',['linear'],['zoom'],5,5,15,13],'line-opacity':.55}},{id:'alt',type:'line',source:'alts',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#a7d7b8','line-width':['interpolate',['linear'],['zoom'],5,3,15,8]}});
@@ -218,8 +242,25 @@ map.on('styleimagemissing',e=>{if((e.id==='bolt'||e.id==='pump')&&!map.hasImage(
 
 // ---- graph + routing ----
 let G=null;
-async function loadGraph(){G=null;const g=await (await fetch(T(ST[st].graph))).json();const N=g.n.length/2,adj=Array.from({length:N},()=>[]);
- g.e.forEach((e,i)=>{adj[e[0]].push(i);adj[e[1]].push(i)});const par=new Int32Array(N).map((_,i)=>i),f=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x};g.e.forEach(e=>{par[f(e[0])]=f(e[1])});const cnt=new Map();for(let i=0;i<N;i++){const r=f(i);cnt.set(r,(cnt.get(r)||0)+1)}let big=-1,bn=0;cnt.forEach((v,k)=>{if(v>bn){bn=v;big=k}});const main=new Uint8Array(N);for(let i=0;i<N;i++)main[i]=f(i)===big?1:0;g.s=g.s.map(n=>n==null?'':String(n).replace(/^State (Hwy|Rte|Road|Route) /i,'SR ').replace(/\bTpke\b/,'Turnpike').replace(/\bHwy\b/,'Highway'));G={...g,N,adj,main};twins()}
+const GRAW={};
+const gname=n=>n==null?'':String(n).replace(/^State (Hwy|Rte|Road|Route) /i,'SR ').replace(/\bTpke\b/,'Turnpike').replace(/\bHwy\b/,'Highway');
+async function fetchGraph(k){if(GRAW[k])return GRAW[k];const S=ST[k],r=await fetch(T(S.graph));if(!r.ok)throw new Error('graph '+k);
+ const g=S.graph.endsWith('.gz')?await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json():await r.json();g.s=g.s.map(gname);return GRAW[k]=g}
+// Merge the state graphs along a trip into one. A node of a later graph within 60 m of a node of an earlier one is the same junction
+// (TIGER lines end on the state line, so the two halves meet there).
+function mergeGraphs(gs){if(gs.length===1)return {n:gs[0].n,e:gs[0].e,s:gs[0].s,p:gs[0].p};
+ const n=[],e=[],s=[],p=[],cell=new Map(),CX=.0008,CY=.0006,ck=(x,y)=>Math.floor(x/CX)+','+Math.floor(y/CY);
+ for(const g of gs){const m=g.n.length/2,nm=new Int32Array(m),pend=[];
+  for(let i=0;i<m;i++){const x=g.n[2*i],y=g.n[2*i+1];let hit=-1;const cx=Math.floor(x/CX),cy=Math.floor(y/CY);
+   outer:for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const L=cell.get((cx+dx)+','+(cy+dy));if(L)for(const j of L){if(hav(x,y,n[2*j],n[2*j+1])<60){hit=j;break outer}}}
+   if(hit>=0)nm[i]=hit;else{nm[i]=n.length/2;n.push(x,y);pend.push(nm[i])}}
+  for(const j of pend){const k=ck(n[2*j],n[2*j+1]);(cell.get(k)||cell.set(k,[]).get(k)).push(j)}
+  const so=s.length,po=p.length;for(const v of g.s)s.push(v);for(const v of g.p)p.push(v);
+  for(const x of g.e)e.push([nm[x[0]],nm[x[1]],x[2],x[3],x[4]+so,x[5]+po])}
+ return {n,e,s,p}}
+async function loadGraphs(keys){keys=[...keys].sort();const id=keys.join(',');if(G&&G.id===id)return;G=null;const gs=await Promise.all(keys.map(fetchGraph)),g=mergeGraphs(gs);
+ const N=g.n.length/2,adj=Array.from({length:N},()=>[]);
+ g.e.forEach((e,i)=>{adj[e[0]].push(i);adj[e[1]].push(i)});const par=new Int32Array(N).map((_,i)=>i),f=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x]}return x};g.e.forEach(e=>{par[f(e[0])]=f(e[1])});const cnt=new Map();for(let i=0;i<N;i++){const r=f(i);cnt.set(r,(cnt.get(r)||0)+1)}let big=-1,bn=0;cnt.forEach((v,k)=>{if(v>bn){bn=v;big=k}});const main=new Uint8Array(N);for(let i=0;i<N;i++)main[i]=f(i)===big?1:0;G={...g,N,adj,main,id,keys};twins()}
 const SPD=[29,24.6,15.6,20.1];// m/s by class: limited access 65mph, primary 55, ramp 35, other 45
 const hav=(a,b,c,d)=>{const R=6371008.8,r=Math.PI/180,x=(d-b)*r,y=(c-a)*r*Math.cos((b+d)/2*r);return R*Math.hypot(x,y)};
 function nearest(lon,lat){let bi=-1,bd=1e18;for(let i=0;i<G.N;i++){const dx=(G.n[2*i]-lon)*Math.cos(lat*Math.PI/180),dy=G.n[2*i+1]-lat,d=dx*dx+dy*dy;if(d<bd&&G.main[i]){bd=d;bi=i}}return bi}
@@ -269,12 +310,13 @@ const FL_TOLL=/\b(91|417|429|408|414|453|528|568|570|589|618|821|869|874|878|836
 let avoidT=false;
 // metres from point t to segment a-b (flat, fine at these sizes)
 function dSeg(t,a,b){const k=Math.cos(t[1]*Math.PI/180)*111320,M=111320,ax=(a[0]-t[0])*k,ay=(a[1]-t[1])*M,bx=(b[0]-t[0])*k,by=(b[1]-t[1])*M,dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,u=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0;return Math.hypot(ax+u*dx,ay+u*dy)}
-function isTollEdge(ei){const e=G.e[ei];if(st==='fl'&&e[3]===0&&FL_TOLL.test(G.s[e[4]]||''))return true;return false}
+const inFL=(x,y)=>x>=-87.63&&x<=-80.03&&y>=24.52&&y<=31.0;
+function isTollEdge(ei){const e=G.e[ei];if(e[3]===0&&G.keys.includes('fl')&&inFL(G.n[2*e[0]],G.n[2*e[0]+1])&&FL_TOLL.test(G.s[e[4]]||''))return true;return false}
 function tollPen(){const P={};try{const X=window.__mgPen&&window.__mgPen();if(X)Object.assign(P,X)}catch(e){}if(!avoidT)return P;const k=Math.cos(47*Math.PI/180)*111320,M=111320;
  G.e.forEach((e,ei)=>{if(isTollEdge(ei)){P[ei]=30;return}if(e[3]===2)return;const p=G.p[e[5]];for(let i=2;i<p.length;i+=2)for(const t of TOLL_PTS)if(dSeg([t[1],t[2]],[p[i-2],p[i-1]],[p[i],p[i+1]])<120){P[ei]=30;return}});return P}
 function tollsOn(x){const out=new Set(),k=Math.cos(x.line[0][1]*Math.PI/180)*111320,M=111320;
  for(const t of TOLL_PTS)for(let i=1;i<x.line.length;i++)if(dSeg([t[1],t[2]],x.line[i-1],x.line[i])<120){out.add(t[0]);break}
- if(st==='fl')for(const z of x.steps)if(z.name&&z.name!=='ramp'&&FL_TOLL.test(z.name))out.add(z.name);return [...out]}
+ if(G.keys.includes('fl'))for(const z of x.steps)if(z.name&&z.name!=='ramp'&&FL_TOLL.test(z.name)&&inFL(x.line[Math.min(z.at,x.line.length-1)][0],x.line[Math.min(z.at,x.line.length-1)][1]))out.add(z.name);return [...out]}
 function tollLine(){const t=R&&R.tolls||[];$('rtoll').innerHTML=t.length?'<b>Tolls:</b> ':'Tolls: none on this route.';if(t.length)$('rtoll').append(t.slice(0,3).join(', ')+(t.length>3?' +'+(t.length-3)+' more':''))}
 function routes(A,B){const sa=near3(A),sb=near3(B),cp=Object.assign(closPen(),tollPen()),best=route(sa,sb,B,cp);if(!best)return [];const out=[best],pen=Object.assign({},cp);
  for(let k=0;k<4&&out.length<3;k++){out[out.length-1].edges.forEach(([ei])=>{pen[ei]=(pen[ei]||1)*1.6});const r=route(sa,sb,B,pen);if(!r||r.secs>best.secs*1.5)continue;
@@ -333,11 +375,10 @@ const hm=s=>{const h=Math.floor(s/3600),m=Math.round((s%3600)/60);return h?h+' h
 
 const $=id=>document.getElementById(id);
 // state follows the map: switch tiles when the map's center moves into another state
-map.on('moveend',()=>{if(nav)return;const c=map.getCenter(),s2=stAt(c.lng,c.lat);if(s2&&s2!==styleSt){if(s2!==st){st=s2;G=null}for(const k in LIVE)LIVE[k].features=[];for(const k in got)delete got[k];const keep=R;map.setStyle(makeStyle());map.once('idle',()=>{if(keep)drawRoute(keep);pts()})}});
+map.on('moveend',()=>{if(nav||R)return;const c=map.getCenter(),s2=stAt(c.lng,c.lat);if(s2&&s2!==styleSt){st=s2;ACT=[s2];G=null;for(const k in LIVE)LIVE[k].features=[];for(const k in got)delete got[k];map.setStyle(makeStyle());map.once('idle',()=>{pts()})}});
 // ---- search: towns as you type (Census Gazetteer), addresses and blocks via the US Census geocoder ----
-let PL=[];fetch(T('places.json')).then(r=>r.json()).then(d=>PL=d);
+let PL=[];Promise.all([fetch(T('places.json')).then(r=>r.json()),fetch(T('places-us.json')).then(r=>r.json())]).then(([a,b])=>{PL=a.concat(b.filter(p=>!/^(WA|OR|FL)$/.test(p[1])))});
 let MPX=null;fetch(T('mpindex.json')).then(r=>r.json()).then(d=>MPX=d);
-const SN={wa:'Washington',or:'Oregon',fl:'Florida'};
 const rnorm=n=>{n=String(n||'').toUpperCase().replace(/\s+/g,' ').trim();let m;
  if(m=n.match(/^I\s?-?\s?(\d+[A-Z]?)$/))return 'I '+m[1];if(m=n.match(/^US\s?-?\s?(\d+[A-Z]?)$/))return 'US '+m[1];
  if(m=n.match(/^(SR|WA|OR|FL|STATE ROUTE|HWY|HIGHWAY)\s?-?\s?(\d+[A-Z]?)$/))return 'S '+m[2];return n};
@@ -354,7 +395,7 @@ let jn=0;function geocode(addr){return new Promise((res,rej)=>{const cb='__gc'+(
 const cap=w=>w?w.toLowerCase().replace(/(^|\s|-)\S/g,x=>x.toUpperCase()):'';
 function lbl(m,blk){const c=m.addressComponents||{};const street=[c.preDirection,cap(c.preType),cap(c.streetName),cap(c.suffixType),c.suffixDirection].filter(Boolean).join(' ');return {name:(blk!=null?blk+' block of ':'')+street,sub:cap(c.city)+', '+(c.state||'')}}
 function parse(q){q=q.trim();const m=q.match(/^(\d+)\s+block\s+of\s+(.+)$/i);let a=m?m[1]+' '+m[2]:q;const hn=a.match(/^(\d+)\s/);
- if(!/\b(WA|OR|FL|Washington|Oregon|Florida)\b/i.test(a))a+=', '+st.toUpperCase();return {a,blk:m?+m[1]:hn?Math.floor(+hn[1]/100)*100:null,addr:!!hn}}
+ if(!SN_RE.test(a))a+=', '+st.toUpperCase();return {a,blk:m?+m[1]:hn?Math.floor(+hn[1]/100)*100:null,addr:!!hn}}
 const sug=$('sug'),q=$('q');let items=[],sel=-1,deb=null,gen=0;
 function here(){const c=me||[map.getCenter().lng,map.getCenter().lat];return c}
 const dist=(a,b)=>hav(a[0],a[1],b[0],b[1]);
@@ -362,7 +403,7 @@ function show(list){items=list;sel=-1;sug.innerHTML=list.map((it,i)=>'<li role="
  [...sug.children].forEach((li,i)=>{li.children[0].textContent=list[i].name;li.children[1].textContent=list[i].sub});sug.style.display=list.length?'block':'none'}
 q.addEventListener('input',()=>{const v=q.value.trim();$('qx').style.display=v?'block':'none';$('chips').style.display=v?'none':'flex';clearTimeout(deb);const my=++gen;
  if(!v){show([]);return}const low=v.toLowerCase(),c=here();
- const towns=PL.filter(p=>p[0].toLowerCase().startsWith(low)).slice(0,30).map(p=>({name:p[0],sub:p[1]==='WA'?'Washington':p[1]==='OR'?'Oregon':'Florida',c:[p[2],p[3]],kind:'town'})).sort((x,y)=>dist(x.c,c)-dist(y.c,c)).slice(0,5);
+ const near=p=>dist([p[2],p[3]],c)<120000,towns=PL.filter(p=>p[0].toLowerCase().startsWith(low)).sort((x,y)=>(near(y)-near(x))||((y[4]||0)-(x[4]||0))||(dist([x[2],x[3]],c)-dist([y[2],y[3]],c))).slice(0,5).map(p=>({name:p[0],sub:SNU[p[1]]||p[1],c:[p[2],p[3]],kind:'town'}));
  const mh=mileHits(v);show([...mh,...towns].slice(0,6));if(mh.length)return;
  if(/^\d+\s/.test(v)&&v.length>5)deb=setTimeout(async()=>{const p=parse(v);try{const m=await geocode(p.a);if(my!==gen)return;
   const adds=m.slice(0,4).map(x=>{const L=lbl(x,p.blk);return {name:L.name,sub:L.sub,c:[x.coordinates.x,x.coordinates.y],kind:'addr'}});show([...adds,...towns].slice(0,6))}catch(e){}},450)});
@@ -440,22 +481,32 @@ $('rdet').onclick=()=>{const o=$('routeC').classList.toggle('open');$('rdet').te
 function fitRoute(){if(!R||!R.line)return;const bb=[].concat(...RS.map(x=>x.line),R.line).reduce((b,c)=>[Math.min(b[0],c[0]),Math.min(b[1],c[1]),Math.max(b[2],c[0]),Math.max(b[3],c[1])],[180,90,-180,-90]);
  const wide=innerWidth>=900;map.fitBounds([[bb[0],bb[1]],[bb[2],bb[3]]],{padding:wide?{top:60,bottom:60,left:500,right:70}:{top:90,bottom:Math.min(innerHeight*.55,380),left:30,right:30},duration:700});}
 $('zin').onclick=()=>{if(nav)nav.userUntil=performance.now()+CAM.PAUSE_MS;map.zoomIn({duration:250})};$('zout').onclick=()=>{if(nav)nav.userUntil=performance.now()+CAM.PAUSE_MS;map.zoomOut({duration:250})};$('zfit').onclick=fitRoute;
-async function doRoute(){$('rsteps').innerHTML='';$('go').disabled=true;if(!from||!dest){$('rsum').innerHTML='<small>Pick a start: search above, or long-press the map.</small>';return}
- const sa=stAt(from.c[0],from.c[1]),sb=stAt(dest.c[0],dest.c[1]);if(!sa||sa!==sb){$('rsum').innerHTML='<small>This test routes inside one state: Washington, Oregon or Florida.</small>';return}
- if(!G||st!==sa){st=sa;$('rsum').innerHTML='<small>Loading roads...</small>';await loadGraph()}
- if(styleSt!==st){const keep=R;map.setStyle(makeStyle());map.once('idle',()=>{if(keep)drawRoute(keep);pts()})}
+// States near the straight line(s) of the trip (and a pad either side): their road graphs get merged for routing.
+const corridor=(pts,pad)=>{const hits=new Map();for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];for(let k=0;k<=24;k++){const f=k/24,x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f;for(const [dx,dy] of [[0,0],[pad,0],[-pad,0],[0,pad],[0,-pad]]){const s=stAt(x+dx,y+dy);if(s)hits.set(s,(hits.get(s)||0)+(dx||dy?1:3))}}}
+ return [...hits.entries()].sort((p,q)=>q[1]-p[1]).slice(0,7).map(e=>e[0])};
+const alongStates=line=>{const out=[],stp=Math.max(1,Math.floor(line.length/500));for(let i=0;i<line.length;i+=stp){const s=stAt(line[i][0],line[i][1]);if(s&&!out.includes(s))out.push(s)}return out};
+async function applyStyle(){await new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};map.once('style.load',()=>map.once('idle',f));map.setStyle(makeStyle());setTimeout(f,10000)})}
+let noRoute=false;
+async function doRoute(){noRoute=false;await doRoute1(.25);if(noRoute){noRoute=false;await doRoute1(1.0)}
+ if(R){const want=alongStates(R.line).filter(k=>ST[k]);if(want.some(k=>!ACT.includes(k))){ACT=want;st=want[0];await applyStyle();drawRoute(R);pts()}}}
+async function doRoute1(pad){$('rsteps').innerHTML='';$('go').disabled=true;if(!from||!dest){$('rsum').innerHTML='<small>Pick a start: search above, or long-press the map.</small>';return}
+ await SPready;
+ const sa=stAt(from.c[0],from.c[1]),sb=stAt(dest.c[0],dest.c[1]);if(!sa||!sb){$('rsum').innerHTML='<small>This test routes in the 26 states we map. Canada is not in the test yet.</small>';return}
+ if(stop&&!stAt(stop.c[0],stop.c[1])){$('rsum').innerHTML='<small>The stop has to be in one of the 26 states.</small>';return}
+ const keys=corridor([from.c,...(stop?[stop.c]:[]),dest.c],pad);for(const k of [sa,sb,...(stop?[stAt(stop.c[0],stop.c[1])]:[])])if(!keys.includes(k))keys.push(k);
+ if(!G||G.id!==[...keys].sort().join(',')){$('rsum').innerHTML='<small>Loading roads for '+keys.map(k=>k.toUpperCase()).join(', ')+'...</small>';try{await loadGraphs(keys)}catch(e){$('rsum').innerHTML='<small>Could not load the road data. Try again.</small>';return}}
+ st=sa;ACT=[sa,...keys.filter(k=>k!==sa)];if(styleSt!==ACT.join(',')){const keep=R;await applyStyle();if(keep)drawRoute(keep);pts()}
  A=from.c;B=dest.c;
- if(stop&&stAt(stop.c[0],stop.c[1])===st){const legs=[[A,stop.c],[stop.c,B]].map(([p,q])=>{const r=route(near3(p),near3(q),q,Object.assign(closPen(),tollPen()));if(!r)return null;const x=build(r),na=[G.n[2*r.a],G.n[2*r.a+1]],nb=[G.n[2*r.b],G.n[2*r.b+1]],la=hav(p[0],p[1],na[0],na[1]),lb=hav(q[0],q[1],nb[0],nb[1]);
+ if(stop){const legs=[[A,stop.c],[stop.c,B]].map(([p,q])=>{const r=route(near3(p),near3(q),q,Object.assign(closPen(),tollPen()));if(!r)return null;const x=build(r),na=[G.n[2*r.a],G.n[2*r.a+1]],nb=[G.n[2*r.b],G.n[2*r.b+1]],la=hav(p[0],p[1],na[0],na[1]),lb=hav(q[0],q[1],nb[0],nb[1]);
    x.line=[p,...x.line,q];x.cl=[3,...x.cl,3];x.steps.forEach(z=>z.at+=1);if(la>200&&x.steps[0])x.steps.unshift({txt:'Take local streets to '+(x.steps[0].name&&x.steps[0].name!=='ramp'?x.steps[0].name:'the highway'),m:la*1.4,at:0,name:''});x.secs=r.secs+(la+lb)*1.4/11.2;x.m=r.edges.reduce((a,[ei])=>a+G.e[ei][2],0)+(la+lb)*1.4;return x});
-  if(legs.some(l=>!l)){$('rsum').innerHTML='<small>No route found through that stop.</small>';return}
+  if(legs.some(l=>!l)){noRoute=pad<1;$('rsum').innerHTML='<small>No route found through that stop.</small>';return}
   const [l1,l2]=legs,off=l1.line.length;const x={line:l1.line.concat(l2.line),cl:l1.cl.concat(l2.cl),secs:l1.secs+l2.secs,m:l1.m+l2.m,
    steps:l1.steps.concat([{txt:'Arrive at your stop: '+stop.name+' (Leg 1 of 2)',m:0,at:off-1,name:''}],l2.steps.map(z=>Object.assign({},z,{at:z.at+off})))};
   RS=[x];x.tolls=tollsOn(x);x.nClos=closOn(x);x.nFull=closOn(x,1)+wxOn(x).filter(w=>w.properties.sev===3).length;x.wx=wxOn(x).filter(w=>w.properties.sev>0&&w.properties.sev<3);R=x;
   drawRoute(R);pts();fitRoute();altChips();tollLine();
   $('rsum').innerHTML=hm(R.secs)+' <small>· '+mi(R.m)+' · 1 stop</small>';$('rsteps').innerHTML=R.steps.map(()=>'<li></li>').join('');[...$('rsteps').children].forEach((li,i)=>li.textContent=R.steps[i].txt+(R.steps[i].m?' · '+mi(R.steps[i].m):''));$('go').disabled=false;$('zfit').style.display='block';onRoute();return}
- if(stop){$('rsum').innerHTML='<small>The stop has to be in the same state as the trip.</small>';return}
  const rs=(from.route||dest.route)?(()=>{const a=from.route?nearOn(A,from.route):-1,b=dest.route?nearOn(B,dest.route):-1;const r=route(a>=0?[[a,0]]:near3(A),b>=0?[[b,0]]:near3(B),B);return r?[r]:[]})():routes(A,B);
- if(!rs.length){$('rsum').innerHTML='<small>No route found.</small>';return}
+ if(!rs.length){noRoute=pad<1;$('rsum').innerHTML='<small>No route found.</small>';return}
  RS=rs.map(r=>{const x=build(r),na=[G.n[2*r.a],G.n[2*r.a+1]],nb=[G.n[2*r.b],G.n[2*r.b+1]];const la=hav(A[0],A[1],na[0],na[1]),lb=hav(B[0],B[1],nb[0],nb[1]);
   x.line=[A,...x.line,B];x.cl=[3,...x.cl,3];x.steps.forEach(st=>st.at+=1);if(la>200&&x.steps[0]){const s0=x.steps[0],nm=s0.name==='ramp'?(s0.to||'the highway'):(s0.name||'the highway');s0.txt=s0.name==='ramp'?'Take the ramp to '+nm:(G.e[r.edges[0][0]][3]===0?'Merge onto ':'Turn onto ')+nm;x.steps.unshift({txt:'Take local streets to '+nm,m:la*1.4,at:0,name:''})}
   x.secs=r.secs+(la+lb)*1.4/11.2;x.m=r.edges.reduce((s,[ei])=>s+G.e[ei][2],0)+(la+lb)*1.4;return x});
@@ -467,7 +518,7 @@ let A=null,B=null,RS=[];
 // chips: sample block-to-block trips
 $('chips').innerHTML=CHIPS.map((c,i)=>'<button data-i="'+i+'">'+c[0]+'</button>').join('');
 $('chips').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=CHIPS[+b.dataset.i];b.textContent='Loading...';
- try{const [x,y]=await Promise.all([geocode(c[2][0]),geocode(c[3][0])]);from={name:c[2][1],c:[x[0].coordinates.x,x[0].coordinates.y]};dest={name:c[3][1],c:[y[0].coordinates.x,y[0].coordinates.y],sub:''};
+ try{if(c[4]){from={name:c[4][0],c:[c[4][1],c[4][2]]};dest={name:c[5][0],c:[c[5][1],c[5][2]],sub:''}}else{const [x,y]=await Promise.all([geocode(c[2][0]),geocode(c[3][0])]);from={name:c[2][1],c:[x[0].coordinates.x,x[0].coordinates.y]};dest={name:c[3][1],c:[y[0].coordinates.x,y[0].coordinates.y],sub:''}}
   $('chips').style.display='none';openRoute()}catch(err){}b.textContent=c[0]};
 // long-press (or right-click) to drop a pin
 let lp=null;const drop=ll=>{dest=null;const c=[ll.lng,ll.lat];const it={name:'Dropped pin',sub:c[1].toFixed(5)+', '+c[0].toFixed(5),c};pick(it);$('pDir').textContent='Directions to here';map.flyTo({center:c,duration:400})};
@@ -499,7 +550,8 @@ $('layp').addEventListener('click',e=>e.stopPropagation());
 // The route code reads mile markers ('mp') and lane widths ('lnr') back from the drawn map, and a hidden layer cannot be read.
 // So when those two are switched off they stay drawn at zero opacity instead of being hidden.
 const QUIET={mp:['circle',[['circle-opacity',1],['circle-stroke-opacity',1]]],lnr:['line',[['line-opacity',.9]]]};
-function applyF(){for(const k in LAY)for(const id of LAY[k])if(map.getLayer(id)){const on=!!ON[k],q=QUIET[id];
+const LS=id=>ACT.map((x,i)=>i?id+'_'+x:id).filter(i=>map.getLayer(i));// layer ids for every state on screen
+function applyF(){for(const k in LAY)for(const id0 of LAY[k])for(const id of LS(id0)){const on=!!ON[k],q=QUIET[id0];
  if(q){map.setLayoutProperty(id,'visibility','visible');q[1].forEach(p=>map.setPaintProperty(id,p[0],on?p[1]:0))}else map.setLayoutProperty(id,'visibility',on?'visible':'none')}}
 const LIVE={span:{type:'FeatureCollection',features:[]},alerts:{type:'FeatureCollection',features:[]},clos:{type:'FeatureCollection',features:[]},wx:{type:'FeatureCollection',features:[]},cams:{type:'FeatureCollection',features:[]},plows:{type:'FeatureCollection',features:[]}};const got={};
 function addLive(){if(!map.getSource('lv-span'))map.addSource('lv-span',{type:'geojson',data:LIVE.span});
@@ -543,7 +595,8 @@ function openCard(f,kind){const q=f.properties,c=f.geometry.coordinates;if(cardP
  cardPop=new maplibregl.Popup({maxWidth:'300px',focusAfterOpen:false}).setLngLat(c).setHTML(h).addTo(map);
  try{map.getSource('sel').setData({type:'Feature',geometry:{type:'Point',coordinates:c}})}catch(e){}}
 
-async function loadLive(){const S=st.toUpperCase();if(got[S])return;got[S]=1;const j=p=>fetch(API+p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+async function loadLive(){for(const x of ACT)await loadLive1(x.toUpperCase())}
+async function loadLive1(S){if(got[S])return;got[S]=1;const j=p=>fetch(API+p,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
  const [inc,con,cam,plw]=await Promise.all([j('/incidents?state='+S),j('/conditions?state='+S),j('/cameras?state='+S),j('/plows?state='+S)]);
  for(const x of (inc&&inc['incident-reports'])||[]){const l=x.location||{},s=l['start-location']||{},la=+s['start-lat'],lo=+s['start-long'];if(!la||!lo)continue;const t=x['event-type-id'],clos=t==='CL'||t==='AC';
   const e=l['end-location']||{},ela=+e['end-lat'],elo=+e['end-long'],hd=txt(x.headline||''),ds=txt(x.description||''),im=txt(x['impact-desc']||''),sm=s['start-mile-marker'],em=e['end-mile-marker'];
@@ -557,10 +610,10 @@ async function loadLive(){const S=st.toUpperCase();if(got[S])return;got[S]=1;con
  for(const k in LIVE){const sid='lv-'+k;if(map.getSource(sid))map.getSource(sid).setData(LIVE[k])};onRoute()}
 map.on('styledata',()=>{if(map.isStyleLoaded()){addLive();}});map.on('load',()=>{addLive();loadLive()});
 map.on('idle',()=>{if(!map.getLayer('lv-alerts'))addLive();loadLive();applyF()});
-map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-span-c','lv-span-a','lv-wx','lv-plows','fuel','mp'].filter(i=>map.getLayer(i)&&!(i==='mp'&&!ON.mp)&&map.getLayoutProperty(i,'visibility')!=='none');
+map.on('click',e=>{if(nav)return;const ids=['lv-cams','lv-clos','lv-alerts','lv-span-c','lv-span-a','lv-wx','lv-plows','fuel','mp'].flatMap(LS).filter(i=>!(i.replace(/_[a-z]{2}$/,'')==='mp'&&!ON.mp)&&map.getLayoutProperty(i,'visibility')!=='none');
  const fs=map.queryRenderedFeatures([[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]],{layers:ids});if(!fs.length)return;const f=fs[0],q=f.properties;const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  let h;if(f.layer.id==='lv-cams')h='<b>'+esc(q.r)+'</b><br><img src="'+esc(q.img)+'" alt="" style="width:240px;max-width:70vw;border-radius:6px;margin-top:6px">';
- else if(f.layer.id==='mp')h='<b>Mile marker '+esc(q.mp)+'</b><br>'+esc(q.r);
+ else if(f.layer.id.replace(/_[a-z]{2}$/,'')==='mp')h='<b>Mile marker '+esc(q.mp)+'</b><br>'+esc(q.r);
  else if(f.layer.id==='fuel')h='<b>'+({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel')+'</b><br>'+esc(q.n)+'<br><small>'+esc(q.d)+'</small>';
  else if(q.hd!==undefined){const fmt=v=>{if(!v)return '';const d=new Date(/^\d+$/.test(v)?(+v<1e12?+v*1000:+v):v);return isNaN(d)?esc(v):d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
   h='<div style="max-height:50vh;overflow:auto"><b>'+esc(q.t)+(q.r?' · '+esc(q.r):'')+(q.dir?' '+esc(q.dir):'')+'</b>'+(q.mp?'<br><small>'+esc(q.mp)+'</small>':'')+(q.hd?'<p style="margin:6px 0">'+esc(q.hd)+'</p>':'')+(q.d&&q.d!==q.hd?'<p style="margin:6px 0">'+esc(q.d)+'</p>':'')+((q.st||q.en)?'<small>'+(q.st?'From '+fmt(q.st):'')+(q.en?' until '+fmt(q.en):'')+'</small><br>':'')+(q.up?'<small>Updated '+fmt(q.up)+'</small><br>':'')+'<small>Source: state DOT feed</small></div>'}
@@ -685,7 +738,7 @@ const ARR={APPROACH_M:600,   // start the final-approach card this far out
 function destSide(){const L=R.line,n=L.length;if(n<3)return null;const B=L[n-1];let k=n-2;while(k>0&&hav(L[k][0],L[k][1],B[0],B[1])<60)k--;const a=L[Math.max(0,k-1)],b=L[k];
  const cx=(b[0]-a[0])*(B[1]-a[1])-(b[1]-a[1])*(B[0]-a[0]);return Math.abs(cx)<1e-12?null:cx>0?'left':'right'}
 function landmark(){const B=R.line[R.line.length-1];let best=null,bd=1e9;
- try{const pp=map.project(B);for(const f of map.queryRenderedFeatures([[pp.x-120,pp.y-120],[pp.x+120,pp.y+120]],{layers:['mp']})){const g=f.geometry.coordinates,d=hav(g[0],g[1],B[0],B[1]);if(d<bd){bd=d;best=f}}}catch(e){}
+ try{const pp=map.project(B);for(const f of map.queryRenderedFeatures([[pp.x-120,pp.y-120],[pp.x+120,pp.y+120]],{layers:LS('mp')})){const g=f.geometry.coordinates,d=hav(g[0],g[1],B[0],B[1]);if(d<bd){bd=d;best=f}}}catch(e){}
  if(best&&bd<1500){const r=String(best.properties.r||'');return (bd<80?'At':'Just past')+' '+r+' mile '+best.properties.mp}
  const st=R.steps[R.steps.length-1];return st&&st.name&&st.name!=='ramp'?'On '+st.name:''}
 function showArr(dn,here){const side=nav.side;$('arr').style.display='block';$('foot').style.display='none';
@@ -704,7 +757,7 @@ const LANES_DEMO=new URLSearchParams(location.search).get('lanes')==='demo';
 const ARW={s:'M12 37V9M4 17l8-9 8 9',b:'M8 37V27C8 19 12 15 18 13M12 6l8 7-7 7'};
 function pointAt(d){const c=nav.cum;let lo=1,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<d)lo=m+1;else hi=m}
  const i=lo,f=Math.max(0,Math.min(1,(d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]))),a=R.line[i-1],b=R.line[i];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
-function laneCountAt(pt){let fs;try{fs=map.getSource('ln')?map.querySourceFeatures('ln',{sourceLayer:'lanes',filter:['==',['get','k'],'road']}):[]}catch(e){return null}
+function laneCountAt(pt){let fs=[];try{for(const x of ACT){const id=x===ACT[0]?'ln':'ln_'+x;if(map.getSource(id))fs=fs.concat(map.querySourceFeatures(id,{sourceLayer:'lanes',filter:['==',['get','k'],'road']}))}}catch(e){return null}
  if(!fs.length)return null;const kx=Math.cos(pt[1]*Math.PI/180)*111320,ky=110540;let best=null,bd=1e9;
  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];
   for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-pt[0])*kx,ay=(ln[k-1][1]-pt[1])*ky,bx=(ln[k][0]-pt[0])*kx,by=(ln[k][1]-pt[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;
@@ -775,7 +828,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
   for(const th of [3219,1609,805,250]){if(dn<th&&!(nav.said[s+1]||[]).includes(th)){(nav.said[s+1]=nav.said[s+1]||[]).push(th);if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('In '+mi(dn).replace('mi','miles').replace('ft','feet')+', '+nx.txt))}}}}
  else{$('nD').textContent=mi(L-nav.d);$('nT').textContent='Arrive at '+(dest?dest.name:'your stop');laneHide()}
  const left=L-nav.d;$('fEta').textContent=hm(R.secs*left/L);$('fLeft').textContent=mi(left)+' to go';
- if(now-mpLast>700){mpLast=now;const pp=map.project(pos);const fs=map.getLayer('mp')?map.queryRenderedFeatures([[pp.x-70,pp.y-70],[pp.x+70,pp.y+70]],{layers:['mp']}):[];
+ if(now-mpLast>700){mpLast=now;const pp=map.project(pos);const mpl=LS('mp'),fs=mpl.length?map.queryRenderedFeatures([[pp.x-70,pp.y-70],[pp.x+70,pp.y+70]],{layers:mpl}):[];
   if(fs.length){let best=fs[0],bd=1e9;for(const qq of fs){const g=qq.geometry.coordinates,dd=hav(g[0],g[1],pos[0],pos[1]);if(dd<bd){bd=dd;best=qq}}$('mm').style.display='block';$('mmN').textContent=best.properties.mp;$('mmR').textContent=String(best.properties.r||'').replace(/^SR (5|82|90|182|205|405|705)$/,'I-$1')}}
  nav.raf=requestAnimationFrame(tick)}
 
@@ -892,7 +945,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
   if(view==='dark')why.push('night: glow halved');
   SM.t=t;SM.mt=mt;SM.hzt=hzt;SM.why=why.join(' · ');
   const key=man?man.key:'';if(key!==SM.manKey){SM.manKey=key;if(man&&map.getSource('liftman')){const ln=R.line.slice(man.a,man.b+1);map.getSource('liftman').setData(ln.length>1?{type:'Feature',properties:{o:chAt(man.a).o},geometry:{type:'LineString',coordinates:ln}}:{type:'FeatureCollection',features:[]})}}
-  if(nav&&nav.pos&&z>=15&&performance.now()-SM.lastQ>700){SM.lastQ=performance.now();try{const pp=map.project(nav.pos);let n=0;if(map.getLayer('lnr'))for(const f of map.queryRenderedFeatures([[pp.x-30,pp.y-30],[pp.x+30,pp.y+30]],{layers:['lnr']}))n=Math.max(n,+f.properties.n||0);SM.nt=Math.min(5,n)}catch(e){}}
+  if(nav&&nav.pos&&z>=15&&performance.now()-SM.lastQ>700){SM.lastQ=performance.now();try{const pp=map.project(nav.pos);let n=0;const lnl=LS('lnr');if(lnl.length)for(const f of map.queryRenderedFeatures([[pp.x-30,pp.y-30],[pp.x+30,pp.y+30]],{layers:lnl}))n=Math.max(n,+f.properties.n||0);SM.nt=Math.min(5,n)}catch(e){}}
   else if(z<15)SM.nt=0;
   if(SM.nt!==SM.n){SM.n=SM.nt;bands()}}
  let tm=0,tl=0,dbgEl=null;
