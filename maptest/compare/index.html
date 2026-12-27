@@ -22,7 +22,7 @@ h1{font-size:24px;margin:8px 0 4px}p.sub{color:var(--mute);margin:0 0 12px}
 .tools button[aria-pressed=true]{background:var(--g);color:#fff}#statenote{font-size:14px;color:var(--mute);flex-basis:100%}#navmsg{font-size:14px;color:var(--mute);flex-basis:100%}
 #lp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;column-gap:24px;row-gap:2px;margin:0 0 14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #lp .lh{grid-row:1;margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-#layers,#ownlayers,#livelayers{display:contents}body.st-bc #layers label:has([data-g=mp]),body.st-bc #layers label:has([data-g=ev]),body.st-bc #live-lab-cam{display:none}#lp .tl,#lp #livenote{display:none}
+#layers,#ownlayers,#livelayers{display:contents}body.st-bc #layers label:has([data-g=mp]),body.st-bc #layers label:has([data-g=ev]),body.st-bc #live-lab-cam{display:none}#lp .tl,#lp #livenote{display:none}#lp .lg{grid-column:1;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:6px 0 2px}@media(max-width:760px){#lp .lg{grid-column:1/-1}}
 #lp label{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;cursor:pointer;border:0;background:none;padding:0;border-radius:0}
 #lp label i.sw{width:8px;height:8px;border-radius:50%;display:inline-block}
 @media(max-width:760px){#lp{grid-template-columns:repeat(2,minmax(0,1fr))}#lp .lh{grid-row:auto}#lp label,#lp .lh{grid-column:auto!important}}
@@ -192,8 +192,8 @@ Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}
 .lk-sten .maplibregl-popup-content{background:#ffd400;color:#000;border-radius:2px;border:3px solid #000;box-shadow:none}.lk-sten .mcp-l,.lk-sten .mcp-d,.lk-sten .mcp-s,.lk-sten .mcp-v small{color:#000}.lk-sten .maplibregl-popup-tip{border-top-color:#ffd400!important;border-bottom-color:#ffd400!important}
 </style>
 <div id="mapzone"><div id="lp-wrap"><button type="button" id="lhd" class="sel" aria-expanded="true" aria-controls="lp">Layers</button><div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
-<div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county" checked> County lines</label><label><input type="checkbox" data-g="city" checked> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label><label><input type="checkbox" data-g="nr" checked> Notable roads</label></div>
-<div id="ownlayers"></div></div></div><div class="maps"><div class="col"><div class="lab">Map A <span class="rd" id="rd0"></span></div><div class="m" id="m0"></div></div>
+<div id="layers"><span class="lg">Roads and lanes</span><label><input type="checkbox" data-g="lanes"> Lane lines and lane counts</label><label><input type="checkbox" data-g="planned"> Planned lanes</label><label><input type="checkbox" data-g="hills"> Hill grades</label><label><input type="checkbox" data-g="rough"> Rough pavement</label><label><input type="checkbox" data-g="clearance"> Clearances</label><label><input type="checkbox" data-g="mp"> Mile markers</label><label><input type="checkbox" data-g="nr"> Notable roads</label><span class="lg">Places</span><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="ev"> EV chargers and fuel</label></div>
+<span class="lg">Hazards, alerts and stops</span><div id="ownlayers"></div></div></div><div class="maps"><div class="col"><div class="lab">Map A <span class="rd" id="rd0"></span></div><div class="m" id="m0"></div></div>
 <div class="col"><div class="lab">Map B <span class="rd" id="rd1"></span></div><div class="m" id="m1"></div></div></div>
 </div><details id="credits"><summary>Routing and search credits</summary><p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Canada map data: Contains information licensed under the Open Government Licence - Canada. Ontario lane counts: Contains information licensed under the Open Government Licence - Ontario. Alberta roads and lanes: Contains information licensed under the Open Government Licence - Alberta. Saskatchewan highways: Contains information licensed under the Open Government Licence - Canada (Government of Saskatchewan). Manitoba highways and projects: Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB). Test only, not for real driving.</p></details>
 <section class="tsec" id="navtest"><h2>Navigation test</h2><p class="sub">Pick a route chip, press Start, and drive it on our own map. Lane lift is in the layers button on the map. Routes use Census highway data and are not for real driving.</p>
@@ -369,6 +369,9 @@ const P=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',P.tile);
 const order='OE';
 // Overlays drawn on BOTH maps, so the only difference left is the base map itself.
 const GROUPS={ev:['fuel','fuell','fuelb','fuelbt'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts'],nr:['nr-dot','nr-dot-lo']};
+// Layers drawn by id prefix (added late, per state). Each has a checkbox in #layers, default off.
+const EXTRA={lanes:/^(wl-|xl-|onl-|lncs$|lnr$|lne$|lnl$|lnc$|lnarr$)/,planned:/^(cn-|xn-|pj-)/,hills:/^gr-/,rough:/^pv-/,clearance:/^clr-/};
+function applyExtra(m){const L=(m.getStyle()||{}).layers;if(!L)return;L.forEach(l=>{for(const k in EXTRA)if(EXTRA[k].test(l.id)){const w=show[k]?'visible':'none';if((m.getLayoutProperty(l.id,'visibility')||'visible')!==w)m.setLayoutProperty(l.id,'visibility',w);break}})}
 const OVER=new Set(Object.values(GROUPS).flat());
 let cur=STATES.wa,S,ESRI;
 function buildStyles(){S=style(false,cur);/* these states' water files have no 'river' layer; drawing riverl there logs a style error */if(/^(WA|OR|FL|ID|MT|CA|CO)$/.test(cur.code))S.layers=S.layers.filter(l=>l.id!=='riverl');if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.f)S.sources.f.attribution='Chargers and fuel: US DOE AFDC';
@@ -376,12 +379,12 @@ function buildStyles(){S=style(false,cur);/* these states' water files have no '
  layers:[{id:'bg',type:'background',paint:{'background-color':'#f4f2ec'}},{id:'e',type:'raster',source:'e'}].concat(S.layers.filter(l=>OVER.has(l.id)))}}
 // Every optional layer starts off (Leah 12/26). Layers with no checkbox (alerts) keep their old state. ?layers=all or ?layers=none, ?mp=1 style flags per layer.
 const show={};{const Q=new URLSearchParams(location.search),LM=(Q.get('layers')||'').toLowerCase(),boxes=document.querySelectorAll('#layers input[data-g]');
- Object.keys(GROUPS).forEach(k=>show[k]=true);
- boxes.forEach(i=>{const k=i.dataset.g;show[k]=['1','true','on'].indexOf(Q.get(k))>-1||(LM==='all'?true:LM==='none'?false:false);i.checked=show[k]});const lpe=document.getElementById('lp');if(lpe)lpe.dispatchEvent(new Event('change',{bubbles:true}))}
+ Object.keys(GROUPS).forEach(k=>show[k]=true);Object.keys(EXTRA).forEach(k=>show[k]=false);
+ boxes.forEach(i=>{const k=i.dataset.g,al={lanes:Q.get('lanes')&&Q.get('lanes')!=='0'?'1':'',hills:(Q.get('hills')&&Q.get('hills')!=='0')||Q.get('grade')?'1':'',rough:Q.get('rough'),clearance:Q.get('clearance'),planned:Q.get('construction')};show[k]=['1','true','on'].indexOf(Q.get(k))>-1||(al[k]&&al[k]!=='0')||(LM==='all'?true:LM==='none'?false:false);i.checked=show[k]});const lpe=document.getElementById('lp');if(lpe)lpe.dispatchEvent(new Event('change',{bubbles:true}))}
 // Switch one layer on from code (preset chips). Finds the checkbox by key in any of the layer groups and fires its own change handler.
 function layerOn(k){const b=document.querySelector('#lp input[data-g="'+k+'"],#lp input[data-own="'+k+'"],#lp input[data-live="'+k+'"],#lp input[data-lyr="'+k+'"]');if(!b)return false;if(!b.checked){b.checked=true;b.dispatchEvent(new Event('change',{bubbles:true}))}return true}
 // Preset chips that show one thing: switch on the layers they are about (keys that are not in the list yet are skipped).
-function chipLayers(t){(/planned lanes/i.test(t)?['planned','newlanes','lanes']:/\(new\)/i.test(t)?['newlanes','lanes']:[]).forEach(layerOn)}
+function chipLayers(t){(/planned lanes/i.test(t)?['planned','lanes']:/\(new\)/i.test(t)?['lanes']:/grade|hill/i.test(t)?['hills']:/rough|pavement/i.test(t)?['rough']:/clearance|low bridge/i.test(t)?['clearance']:[]).forEach(layerOn)}
 const img=n=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.strokeStyle='#fff';
  if(n==='bolt'){x.beginPath();x.moveTo(18,3);x.lineTo(7,18);x.lineTo(15,18);x.lineTo(13,29);x.lineTo(25,13);x.lineTo(17,13);x.lineTo(19,3);x.closePath();x.fill()}
  else{x.fillRect(8,7,11,19);x.fillRect(6,25,15,3);x.lineWidth=2;x.beginPath();x.moveTo(19,12);x.lineTo(24,15);x.lineTo(24,23);x.stroke();x.fillStyle='#0e7490';x.fillRect(10,9,7,5)}
@@ -389,7 +392,8 @@ const img=n=>{const c=document.createElement('canvas');c.width=c.height=32;const
 const esc=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
 // County and city boxes drive the new boundary layers (bnd-* US, cab-* Canada) on Map A. The older county/city layers are hidden there for good.
 const BNDG={county:/^(bnd-county|bnd-seat|cab-div)/,city:/^(bnd-city|bnd-place|cab-city|cab-place)/};
-function applyShow(m){const newB=!!(m.getSource&&(m.getSource('bnd')||m.getSource('cab')));
+function applyShow(m){if(!m._xh){m._xh=1;const f=()=>{clearTimeout(m._xt);m._xt=setTimeout(()=>{try{applyExtra(m)}catch(e){}},40)};m.on('styledata',f);m.on('idle',f)}try{applyExtra(m)}catch(e){}
+ const newB=!!(m.getSource&&(m.getSource('bnd')||m.getSource('cab')));
  Object.keys(GROUPS).forEach(k=>GROUPS[k].forEach(id=>{if(m.getLayer(id))m.setLayoutProperty(id,'visibility',show[k]&&!(newB&&BNDG[k])?'visible':'none')}));
  if(newB){const L=(m.getStyle()||{}).layers||[];Object.keys(BNDG).forEach(k=>L.forEach(l=>{if(BNDG[k].test(l.id))m.setLayoutProperty(l.id,'visibility',show[k]?'visible':'none')}))}}
 // MapLibre zoom = Leaflet zoom - 1 (512px vector tiles), so 11 here matches the old Leaflet 12.
