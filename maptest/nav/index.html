@@ -33,6 +33,15 @@
 #rsum{font-size:22px;font-weight:800;margin-top:8px}#rsum small{font-size:15px;font-weight:500;color:var(--mute)}
 #ralt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#ralt button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;min-height:44px;font:inherit;font-size:13px;text-align:left;cursor:pointer;color:var(--ink)}#ralt button.on{border-color:#16a34a;background:#ecfdf3}#ralt b{display:block;font-size:15px}
 #ron{margin-top:10px}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron button.on{background:#ecfdf3}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
+#rtabs{display:flex;gap:6px;margin-top:10px}#rtabs button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:15px;font-weight:700;color:var(--mute);cursor:pointer}#rtabs button.on{border-color:var(--gb);color:var(--ink);background:#ecfdf3}
+#routeC.t-turns #ron,#routeC:not(.t-turns) #rsteps{display:none!important}
+@media(max-width:899px){#routeC:not(.open) #rtabs{display:none}}
+#byg{position:fixed;inset:0;z-index:50;background:rgba(15,23,20,.45);display:flex;align-items:flex-end;justify-content:center}#byg[hidden]{display:none}
+#byg .bx{background:#fff;color:var(--ink);width:min(440px,100%);border-radius:16px 16px 0 0;padding:18px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25);max-height:80dvh;overflow:auto}
+@media(min-width:900px){#byg{align-items:center}#byg .bx{border-radius:16px}}
+#byg h2{font-size:20px;margin:0}#byg .sub{margin:4px 0 10px;color:var(--mute);font-size:14px}#byg ul{list-style:none;margin:0;padding:0}
+#byg li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:15px}#byg li i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:4px}#byg li small{display:block;color:var(--mute);font-size:13px}
+#byg .more,#byg .back{display:block;width:100%;min-height:44px;border:0;background:none;font:inherit;font-weight:700;color:#15803d;cursor:pointer;text-align:left;padding:0}#byg .back{text-align:center;color:var(--mute);margin-top:4px}
 /* Two views (Leah 12/26): close-up + trip overview, like an Audi center screen + driver display */
 #trip{position:fixed;z-index:6;background:var(--card,#fff);color:var(--ink);display:flex;flex-direction:column}#trip[hidden]{display:none}
 #tmap{flex:1 1 55%;min-height:200px}#trip .tb{flex:0 0 auto;padding:14px 16px 18px;overflow:auto;max-height:48%}
@@ -97,7 +106,8 @@
  <div class="ft" id="stopRow" style="display:none"><span class="dot" style="background:#f59e0b"></span><input id="fStop" aria-label="Stop" placeholder="Add a stop: search a place"><button id="stopX" type="button" aria-label="Remove stop" style="border:0;background:none;font-size:20px;min-width:44px;min-height:44px;cursor:pointer;color:#6b7280">×</button></div>
  <div class="ft"><span class="dot" style="background:#dc2626"></span><input id="fTo" aria-label="To"></div>
  <button id="addStop" type="button" style="border:0;background:none;color:#15803d;font:inherit;font-weight:700;min-height:44px;cursor:pointer;padding:0 4px">+ Add a stop</button>
- <div id="rsum"></div><div id="rtoll"></div><label id="avt"><input type="checkbox" id="avoidT"> Avoid tolls</label><div id="ralt"></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
+ <div id="rsum"></div><div id="rtoll"></div><label id="avt"><input type="checkbox" id="avoidT"> Avoid tolls</label><div id="ralt"></div><div id="rtabs" role="tablist"><button type="button" role="tab" data-t="on" class="on">On this route</button><button type="button" role="tab" data-t="turns">Turns</button></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
+<div id="byg" role="dialog" aria-modal="true" aria-labelledby="bygH" hidden><div class="bx"><h2 id="bygH"></h2><p class="sub"></p><ul></ul><button type="button" class="more"></button><button class="big" id="bygGo" type="button">Start driving</button><button type="button" class="back">Back to the route</button></div></div>
 <div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nL"></div></div>
 <div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="arr" class="card"><div id="arrSide"></div><div id="arrTxt"></div><div id="arrSub"></div><div class="arrB"><button id="arrDone" type="button">Done</button><button id="arrBack" type="button">I passed it</button></div></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
 <div id="mm"><small id="mmR"></small><span id="mmN"></span></div>
@@ -425,7 +435,7 @@ let spanGL=null;async function spanAll(){if(!G&&!spanGL)spanGL=loadGraph().catch
 const txt=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 
 // On this route: closures and crashes, other alerts, and cameras (one per half mile) within 150 m of the route line, in driving order.
-function onRoute(){const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}
+function onRoute(){const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}R.hits=[];
  const L=R.line,cum=[0];for(let i=1;i<L.length;i++)cum.push(cum[i-1]+hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]));
  const k=Math.cos(L[0][1]*Math.PI/180)*111320,M=111320,hits=[];
  const near=c=>{let bd=1e18,at=0;for(let i=1;i<L.length;i++){const ax=L[i-1][0]*k,ay=L[i-1][1]*M,bx=L[i][0]*k,by=L[i][1]*M,px=c[0]*k,py=c[1]*M,dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;
@@ -434,7 +444,7 @@ function onRoute(){const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML=
   for(const f of fc.features){const [d,at]=near(f.geometry.coordinates);if(d<=150)hits.push({f,kind,col,at})}
  hits.sort((a,b)=>a.at-b.at);
  {let last=-1e9;const keep=[];for(const h of hits){if(h.kind==='cam'){if(h.at-last<800)continue;last=h.at}keep.push(h)}hits.length=0;hits.push(...keep)}
- if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
+ R.hits=hits;if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
  el.innerHTML='<h3>Coming up on this route ('+hits.length+')</h3>'+hits.slice(0,25).map((h,i)=>'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>').join('');
  [...el.querySelectorAll('button')].forEach((b,i)=>{const h=hits[i],q=h.f.properties;b.querySelector('span').textContent=(q.t||'')+(q.r?' · '+q.r:'');b.querySelector('small').textContent=mi(h.at)+' in';
   b.onclick=()=>{[...el.querySelectorAll('button')].forEach(x=>x.classList.remove('on'));b.classList.add('on');openCard(h.f,h.kind);const wd=innerWidth>=900;map.flyTo({center:h.f.geometry.coordinates,zoom:Math.max(map.getZoom(),14),duration:600,padding:wd?{left:480,top:0,right:0,bottom:0}:{bottom:Math.round(innerHeight*.62),top:0,left:0,right:0}})}})}
@@ -454,7 +464,7 @@ async function loadLive(){const S=st.toUpperCase();if(got[S])return;got[S]=1;con
   (clos?LIVE.clos:LIVE.alerts).features.push({type:'Feature',properties:P,geometry:{type:'Point',coordinates:[lo,la]}});
   if(ela&&elo&&(Math.abs(ela-la)>2e-4||Math.abs(elo-lo)>2e-4))SPANQ.push({a:[lo,la],b:[elo,ela],P})}
  spanAll();
- for(const x of (con&&con['road-weather-reports'])||[]){const la=+x.latitude,lo=+x.longitude;if(!la||!lo)continue;const rs=[x['restriction-one'],x['restriction-two']].filter(v=>v&&!/^no restrictions/i.test(v)).join('. '),surf=x['road-surface-condition']||'',sev=/closed/i.test(rs)?3:/chains|traction tires required/i.test(rs)?2:/snow|ice|slush/i.test(surf)||/advised/i.test(rs)?1:0;LIVE.wx.features.push({type:'Feature',properties:{t:'Road weather',sev,rs,r:x['location-name']||'',d:txt([x['road-surface-condition'],x['weather-condition'],x['air-temperature']!=null?x['air-temperature']+'°F':''].filter(Boolean).join(' · '))},geometry:{type:'Point',coordinates:[lo,la]}})}
+ for(const x of (con&&con['road-weather-reports'])||[]){const la=+x.latitude,lo=+x.longitude;if(!la||!lo)continue;const rs=[...new Set([x['restriction-one'],x['restriction-two']].filter(v=>v&&!/^no restrictions/i.test(v)).map(v=>v.trim().replace(/\.+$/,'')))].join('. '),surf=x['road-surface-condition']||'',sev=/closed/i.test(rs)?3:/chains|traction tires required/i.test(rs)?2:/snow|ice|slush/i.test(surf)||/advised/i.test(rs)?1:0;LIVE.wx.features.push({type:'Feature',properties:{t:'Road weather',sev,rs,r:x['location-name']||'',d:txt([x['road-surface-condition'],x['weather-condition'],x['air-temperature']!=null?x['air-temperature']+'°F':''].filter(Boolean).join(' · '))},geometry:{type:'Point',coordinates:[lo,la]}})}
  for(const x of (cam&&cam.cameras)||[]){if(!x.lat||!x.lon||x.isActive===false)continue;LIVE.cams.features.push({type:'Feature',properties:{t:'Camera',r:x.title||'',img:x.imageUrl||''},geometry:{type:'Point',coordinates:[x.lon,x.lat]}})}
  for(const x of (plw&&plw.plows)||[]){if(!x.lat||!x.lon)continue;LIVE.plows.features.push({type:'Feature',properties:{t:'Snowplow, last reported',r:x.route||'',d:x.time||x.updated||''},geometry:{type:'Point',coordinates:[x.lon,x.lat]}})}
  for(const k in LIVE){const sid='lv-'+k;if(map.getSource(sid))map.getSource(sid).setData(LIVE[k])};onRoute()}
@@ -477,6 +487,30 @@ $('go').onclick=()=>{if(!R)return;try{map.getSource('alts').setData({type:'Featu
  nav={said:{},cum,d:0,last:performance.now(),speed:0,z:16,b:0,userUntil:0,peek:false};setTimeout(()=>{if(nav)tripOn()},0);$('zm').style.display='';$('camui').style.display='flex';
  $('top').style.display=$('routeC').style.display=$('loc').style.display=$('layp').style.display='none';$('lay').style.top='auto';$('lay').style.bottom='160px';$('banner').style.display='block';$('foot').style.display='flex';$('mm').style.display='none';pts();
  map.easeTo({center:R.line[0],zoom:16,pitch:55,duration:900});setTimeout(()=>{if(nav){nav.last=performance.now();tick()}},950)};
+// Route tabs (Leah 12/26 list item 6): one list at a time, "On this route" or "Turns".
+$('rtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('rtabs').children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('routeC').classList.toggle('t-turns',b.dataset.t==='turns')};
+// "Before you go" (pr-300 mockup 1A): before driving, the most serious things on the route.
+// Skips itself when nothing is on the route. Weather first by severity, then closures, then other alerts.
+{const startNav=$('go').onclick;
+ const sevOf=h=>h.kind==='clos'&&/clos/i.test(h.f.properties.t||'')?4:h.kind==='wx'?(h.f.properties.sev===2?3:1):2;
+ $('go').onclick=()=>{if(!R)return;
+  const items=(R.hits||[]).filter(h=>h.kind!=='cam').concat((R.wx||[]).map(f=>({f,kind:'wx',col:f.properties.sev>1?'#b45309':'#3b82f6'})));
+  if(!items.length)return startNav();
+  items.sort((a,b)=>sevOf(b)-sevOf(a)||(a.at||0)-(b.at||0));
+  const D=$('byg');D.querySelector('h2').textContent=items.length+(items.length>1?' things':' thing')+' on your route';
+  D.querySelector('.sub').textContent=mi(R.m)+' · about '+hm(R.secs).replace(/<[^>]*>/g,'');
+  const ul=D.querySelector('ul');ul.innerHTML='';items.slice(0,3).forEach(h=>{const q=h.f.properties,li=document.createElement('li'),t=document.createElement('div');
+   li.innerHTML='<i style="background:'+h.col+'"></i>';
+   t.textContent=h.kind==='wx'?(q.sev>1?(q.rs||'Chains or traction tires required'):'Snow or ice'):(q.t||'Alert');
+   const sm=document.createElement('small');sm.textContent=[h.kind==='wx'?q.r:q.r,h.at!=null?mi(h.at)+' in':''].filter(Boolean).join(' · ');t.append(sm);li.append(t);ul.append(li)});
+  const mo=D.querySelector('.more');mo.style.display=items.length>3?'':'none';mo.textContent='+ '+(items.length-3)+' more · See all on the route';
+  D.hidden=false;$('bygGo').focus()};
+ const close=()=>{$('byg').hidden=true};
+ $('bygGo').onclick=()=>{close();startNav()};
+ $('byg').querySelector('.back').onclick=close;
+ $('byg').querySelector('.more').onclick=()=>{close();$('rtabs').children[0].click();$('routeC').classList.add('open')};
+ $('byg').onclick=e=>{if(e.target.id==='byg')close()};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('byg').hidden)close()})}
 
 // ---- Two views: trip overview beside the close-up. Phones toggle between them.
 let tmap=null,TRIP=null,tripT=0;
