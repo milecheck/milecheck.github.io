@@ -3,7 +3,7 @@
 // Data: maptest/tricky-merges-wa.json, built from WSDOT lane counts and ramp lines. Every flag is an estimate.
 (function(){
 var KEY='mcMerges',URL='/maptest/tricky-merges-wa.json',DATA=null,P=null;
-function wanted(){var q=new URLSearchParams(location.search);if(q.get('merges')==='0')return false;if(q.get('merges')==='1')return true;try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+function wanted(){var q=new URLSearchParams(location.search);if(q.get('merges')==='0')return false;if(q.get('merges')==='1'||q.get('layers')==='all')return true;if(q.get('layers')==='none')return false;try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
 function setWanted(on){try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}}
 function load(){if(P)return P;P=fetch(URL).then(function(r){return r.json()}).then(function(d){DATA=d;return d}).catch(function(){return null});return P}
 // glyph: small round badge with two crossing paths. amber = tight, red-amber = tough
