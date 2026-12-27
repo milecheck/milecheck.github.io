@@ -66,7 +66,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><button type="button" data-s="bc">British Columbia</button><span id="statenote"></span></div>
 <div class="chips" id="chips"></div>
 <div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
-<div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label></div>
+<div id="layers"><label><input type="checkbox" data-g="mp" checked> Mile markers</label><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="ev" checked> EV chargers and fuel</label><label><input type="checkbox" data-g="nr" checked> Notable roads</label></div>
 <div id="ownlayers"></div></div>
 <div class="tools"><button type="button" id="nav" aria-pressed="false">Navigation view</button><button type="button" id="me" aria-pressed="false">Follow my location</button><span id="navmsg" role="status"></span></div>
 <div id="dir" role="group" aria-label="Directions test"><h2>Directions <small>(test)</small></h2>
@@ -162,7 +162,7 @@ layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relie
 const P=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',P.tile);
 let order;try{order=sessionStorage.getItem('mtOrder')}catch(e){}if(order!=='OE'&&order!=='EO'){order=Math.random()<.5?'OE':'EO';try{sessionStorage.setItem('mtOrder',order)}catch(e){}}
 // Overlays drawn on BOTH maps, so the only difference left is the base map itself.
-const GROUPS={ev:['fuel','fuell'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts']};
+const GROUPS={ev:['fuel','fuell'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts'],nr:['nr-dot','nr-lbl']};
 const OVER=new Set(Object.values(GROUPS).flat());
 let cur=STATES.wa,S,ESRI;
 function buildStyles(){S=style(false,cur);if(S.sources.b)S.sources.b.attribution=cur.attr;if(S.sources.q)S.sources.q.attribution='Chargers and fuel: US DOE AFDC';
@@ -282,6 +282,19 @@ function clearanceWA(m){if(cur.code!=='WA'||!m.getStyle()||m.getSource('clr'))re
   const h=MCPop.html({chip:'Low clearance',color:q.in<144?'#c8362b':q.in<168?'#d98a0b':'#5b6470',title:q.name||'Structure',value:q.clr,loc:q.road?'Route '+q.road:'',detail:'Posted clearance, check signs.',source:'Source: '+q.source+', data as of '+q.date});
   new maplibregl.Popup({maxWidth:'280px',closeButton:true,focusAfterOpen:false}).setLngLat(e.lngLat).setHTML(h).addTo(m)});
  m.on('mouseenter','clr-badge',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','clr-badge',()=>m.getCanvas().style.cursor='')}
+// ---- Notable roads: tunnels, long bridges, passes, winter closures, low clearances, ferries, toll bridges, escape ramps, border crossings. One measured fact each, from government data (FHWA, BTS, state DOTs). ?notable=URL overrides the file.
+const NR_URL=new URLSearchParams(location.search).get('notable')||'https://api.milecheckapp.com/basemap/notable-roads.pmtiles';
+function notableRoads(m){if(!m.getStyle()||m.getSource('nr'))return;
+ const d=m.getPaintProperty('bg','background-color')==='#141b17',K=['get','k'];
+ const col=['match',K,'tunnel','#6b4fa0','bridge','#2b6cb0','pass','#2f7d62','closure','#c8362b','clearance','#d98a0b','ramp','#b45309','ferry','#0e7490','toll','#4a5568','border','#0f7a4f','#5b6470'];
+ const gl=['match',K,'tunnel','T','bridge','B','pass','P','closure','C','clearance','H','ramp','R','ferry','F','toll','$','border','X','?'];
+ m.addSource('nr',{type:'vector',url:'pmtiles://'+NR_URL,attribution:'Notable roads: FHWA, BTS, state DOTs'});
+ m.addLayer({id:'nr-dot',type:'circle',source:'nr','source-layer':'notable',minzoom:5,paint:{'circle-color':col,'circle-radius':['interpolate',['linear'],['zoom'],5,5,12,9],'circle-stroke-color':d?'#141b17':'#ffffff','circle-stroke-width':1.5}});
+ m.addLayer({id:'nr-lbl',type:'symbol',source:'nr','source-layer':'notable',minzoom:7,layout:{'text-field':gl,'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],7,9,12,12],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#ffffff'}});
+ m.on('click','nr-dot',e=>{const q=e.features[0].properties;let host=q.source;try{host=new URL(q.source.split(' ')[0]).hostname}catch(x){}
+  const h=MCPop.html({chip:q.kind,color:'#2f7d62',title:q.name,value:'',loc:q.state,detail:q.fact,source:'Source: '+host+', '+q.source_date});
+  new maplibregl.Popup({maxWidth:'290px',closeButton:true,focusAfterOpen:false}).setLngLat(e.lngLat).setHTML(h).addTo(m)});
+ m.on('mouseenter','nr-dot',()=>m.getCanvas().style.cursor='pointer');m.on('mouseleave','nr-dot',()=>m.getCanvas().style.cursor='');applyShow(m)}
 // ---- WA lanes (WSDOT Roadway Characteristics, snapshot 2026-03-16) and WA planned projects (WSDOT Project Delivery Plan, data 2024-11-27). WA only, both maps. ?lanes=URL and ?construction=URL override the files for local tests.
 const LN_URL=new URLSearchParams(location.search).get('lanes')||'https://api.milecheckapp.com/basemap/wa-state-routes-lanes.pmtiles';
 const CN_URL=new URLSearchParams(location.search).get('construction')||'https://api.milecheckapp.com/basemap/wa-under-construction.pmtiles';
@@ -367,7 +380,7 @@ const shield=id=>{const c=document.createElement('canvas');c.width=c.height=32;c
 const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map({container:id,style:st,center:[cur.c[1],cur.c[0]],zoom:cur.z,maxPitch:60,scrollZoom:false,attributionControl:{compact:false}});if(window.MCSideCards)MCSideCards.attach(m);
  m.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
  m.on('styleimagemissing',e=>{if(e.id==='blank'&&!m.hasImage('blank'))m.addImage('blank',{width:2,height:2,data:new Uint8Array(16)});if(/^sh[IUS]$/.test(e.id)&&!m.hasImage(e.id))m.addImage(e.id,shield(e.id),{pixelRatio:2,stretchX:[[8,24]],stretchY:[[8,24]],content:[7,7,25,25]});if(e.id==='larrow'&&!m.hasImage('larrow'))m.addImage('larrow',laneArrow(),{pixelRatio:2});if((e.id==='bolt'||e.id==='pump')&&!m.hasImage(e.id))m.addImage(e.id,img(e.id),{pixelRatio:2})});
- m.on('load',()=>{landmarks(m);if(full===S)boundaries(m);waterNHD(m);clearanceWA(m);lanesWA(m);if(full===S){hillsWA(m);lanesORFL(m);roughRoads(m)}});
+ m.on('load',()=>{landmarks(m);if(full===S)boundaries(m);waterNHD(m);clearanceWA(m);notableRoads(m);lanesWA(m);if(full===S){hillsWA(m);lanesORFL(m);roughRoads(m)}});
  m.on('load',()=>{m.resize();applyShow(m);liveAdd(m);if(full===S){artisan(m);m.on('idle',()=>artisan(m))}m.once('idle',()=>addLate(m,pl));setTimeout(()=>addLate(m,pl),2500);m.on('idle',()=>blockLabels(m));m.on('idle',()=>{const L=m.getStyle().layers;if(m.getLayer('place')&&L[L.length-1].id!=='place'){const syms=L.filter(l=>l.type==='symbol').map(l=>l.id);if(syms[syms.length-1]!=='place')m.moveLayer('place')}})});
  m.on('click',e=>{const p=e.point;const fs=m.queryRenderedFeatures([[p.x-10,p.y-10],[p.x+10,p.y+10]],{layers:['fuel','mp'].filter(x=>m.getLayer(x))});if(!fs.length)return;const q=fs[0].properties;
   const h=fs[0].layer.id==='mp'?MCPop.html({chip:'Mile marker',color:'#2f7d62',title:'Mile marker',value:String(q.mp),loc:q.r||'',source:''}):MCPop.html({chip:q.t==='EV'?'EV charger':'Fuel and charging',color:q.t==='EVF'||q.t==='EV'?'#7c3aed':'#0e7490',title:q.n||'Station',value:({EVF:'DC fast',EV:'Level 2'}[q.t]||''),loc:({EVF:'DC fast charger',EV:'EV charger (Level 2)'}[q.t]||'Alternative fuel'),detail:q.d||'',source:'Source: US DOE AFDC'});
