@@ -111,7 +111,7 @@ html.embed #test{display:none}
  <div id="chips"></div></div>
 <button id="lay" aria-label="Map views"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16201b" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></button>
 <div id="layp" class="card"><button data-v="map" class="on">Map</button><button data-v="terrain">Terrain</button><button data-v="sat">Satellite</button><button data-v="dark">Dark</button>
-<div class="fh">Lane lift</div><div id="liftrow"><label id="liftsw"><input type="checkbox" id="liftOn"> Lane lift</label><div id="liftlv" role="group" aria-label="Lane lift strength"><button type="button" data-l="1">Subtle</button><button type="button" data-l="2">Medium</button><button type="button" data-l="3">Strong</button></div></div>
+<div class="fh">Lane lift</div><div id="liftrow"><label id="liftsw"><input type="checkbox" id="liftOn"> Lane lift</label><div id="liftlv" role="group" aria-label="Lane lift strength"><button type="button" data-l="1">Subtle</button><button type="button" data-l="2">Medium</button><button type="button" data-l="3">Strong</button><button type="button" data-l="auto" title="Adapts to speed, road, exits and what is open">Smart</button></div></div>
 <div class="fh">Show on map</div><div id="flt"></div></div>
 <div id="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" aria-label="Show whole route">Route</button></div><button id="loc" aria-label="Show my location"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16201b"><path d="M21 3 3 10.5l7.5 2.6L13 21z"/></svg></button>
 <div id="place" class="card sheet"><button class="x" data-close aria-label="Close">&times;</button><h2 id="pN"></h2><div class="sub" id="pS"></div>
@@ -694,7 +694,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  if(nav.d>=L){nav.d=L;const here=true;showArr(0,here);$('nD').textContent='Arriving';$('nT').textContent=(dest?dest.name:'Your stop')+(nav.side?' on the '+nav.side:'');laneHide();nav.raf=0;return}
  let i=1;while(c[i]<nav.d)i++;const f=(nav.d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),p0=R.line[i-1],p1=R.line[i],pos=[p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f];
  const real=(R.cl&&R.cl[i]!=null?(R.cl[i]===0?29:R.cl[i]===1?24.6:R.cl[i]===2?15.6:13.4):20);nav.speed=real*CAM.PLAY;nav.real=real;{const lft=L-nav.d;if(lft<300){nav.real=Math.max(ARR.STOP_MPS*.5,real*lft/300);nav.speed=Math.max(8,nav.speed*lft/300)}}
- camStep(pos,i,dt);
+ nav.i=i;nav.pos=pos;camStep(pos,i,dt);
  map.getSource('pts').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{k:'me'},geometry:{type:'Point',coordinates:pos}},{type:'Feature',properties:{k:'B'},geometry:{type:'Point',coordinates:R.line[R.line.length-1]}}]});
  let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=i-1)s++;const nx=R.steps[s+1],lane=$('nL');
  if(nx){const dn=c[Math.min(nx.at,c.length-1)]-nav.d;$('nD').textContent=mi(dn);$('nT').textContent=nx.txt;laneGuide(nx,dn,s,i);
@@ -710,18 +710,26 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
 // All fake depth: line layers with blur + offset, one veil layer, one CSS haze. Nothing runs per frame.
 {const LV={1:{veil:.3,pitch:57,sh:[7,10,.34],wall:3,glow:.3,fog:.35,w:1.05},2:{veil:.5,pitch:61,sh:[12,16,.46],wall:5,glow:.45,fog:.58,w:1.15},3:{veil:.58,pitch:65,sh:[18,24,.58],wall:8,glow:.6,fog:.78,w:1.3}};
  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,PITCH0=CAM.PITCH;
- let lvl=0;const qf=new URLSearchParams(location.search).get('lift');
- if(qf!==null)lvl=Math.max(0,Math.min(3,parseInt(qf,10)||0));else{try{lvl=Math.max(0,Math.min(3,parseInt(localStorage.getItem('mc-lanelift')||'0',10)||0))}catch(e){}}
+ let lvl=0,auto=false;const qs=new URLSearchParams(location.search),qf=qs.get('lift'),DBG=qs.get('debug')==='1';
+ const pv=v=>v==='auto'?'auto':Math.max(0,Math.min(3,parseInt(v,10)||0));
+ {let v=0;if(qf!==null)v=pv(qf);else{try{v=pv(localStorage.getItem('mc-lanelift')||'0')}catch(e){}}if(v==='auto'){auto=true;lvl=3}else lvl=v}
  const fog=document.createElement('div');fog.id='liftfog';document.body.appendChild(fog);
- const W=(a,b)=>['interpolate',['linear'],['zoom'],5,a,15,b],MY=['liftveil','lift-glow','lift-shadow','lift-wall','lift-hi'];
- function fogUpdate(){if(!lvl){fog.style.display='none';return}const p=map.getPitch(),k=Math.min(1,p/(LV[lvl].pitch||60));const dark=view==='dark';
-  fog.style.display=p>8?'block':'none';fog.style.opacity=reduce?1:k.toFixed(2);
-  const c=dark?'20,27,23':'244,242,236',a=LV[lvl].fog;fog.style.background='linear-gradient(to bottom,rgba('+c+','+a+') 0%,rgba('+c+','+(a*.55).toFixed(2)+') 45%,rgba('+c+',0) 100%)'}
+ const W=(a,b)=>['interpolate',['linear'],['zoom'],5,a,15,b],MY=['liftveil','lift-glow','lift-shadow','lift-wall','lift-hi','lift-man','lift-manc','lift-ld1','lift-ld2','lift-ld3','lift-ld4'];
+ // ---- Smart (lift=auto): strength s runs 0..3 and is interpolated between the three fixed looks. Eased 800 ms, decided 4x a second.
+ const LV0={veil:0,pitch:PITCH0,sh:[2,2,0],wall:0,glow:0,fog:0,w:1},LA=[LV0,LV[1],LV[2],LV[3]];
+ const SM={s:0,t:0,m:0,mt:0,hz:0,hzt:0,why:'',manKey:'',n:0,nt:0,cls:3,lastQ:0,lastD:0};
+ function P(s){s=Math.max(0,Math.min(3,s));const i=Math.min(2,Math.floor(s)),f=s-i,A=LA[i],B=LA[i+1],m=(x,y)=>x+(y-x)*f,dk=view==='dark';
+  const o={veil:m(A.veil,B.veil)+.12*SM.m,pitch:m(A.pitch,B.pitch),sh:[m(A.sh[0],B.sh[0]),m(A.sh[1],B.sh[1]),m(A.sh[2],B.sh[2])],wall:m(A.wall,B.wall),glow:m(A.glow,B.glow),fog:m(A.fog,B.fog),w:m(A.w,B.w)};
+  o.veil*=1-.4*SM.hz;o.fog*=1-.65*SM.hz;if(dk){o.glow*=.5;o.veil*=.85}return o}
+ const CUR=()=>auto?P(SM.s):LV[lvl];
+ function fogUpdate(){if(!lvl){fog.style.display='none';return}const p=map.getPitch(),L0=CUR(),k=Math.min(1,p/(L0.pitch||60));const dark=view==='dark';
+  fog.style.display=(p>8&&(!auto||SM.s>.05))?'block':'none';fog.style.opacity=reduce?1:k.toFixed(2);
+  const c=dark?'20,27,23':'244,242,236',a=L0.fog;fog.style.background='linear-gradient(to bottom,rgba('+c+','+a+') 0%,rgba('+c+','+(a*.55).toFixed(2)+') 45%,rgba('+c+',0) 100%)'}
  function apply(){const hasL=id=>!!map.getLayer(id);MY.forEach(id=>{if(hasL(id))map.removeLayer(id)});
   const ex=hasL('r');if(ex){map.setPaintProperty('r','line-translate',[0,0]);map.setPaintProperty('rc','line-translate',[0,0]);map.setPaintProperty('r','line-width',['interpolate',['linear'],['zoom'],5,3.5,15,10]);map.setPaintProperty('rc','line-width',['interpolate',['linear'],['zoom'],5,6,15,16]);map.setPaintProperty('r','line-color','#22c55e')}
-  CAM.PITCH=lvl?(reduce?Math.min(LV[lvl].pitch,55):LV[lvl].pitch):PITCH0;try{map.setMaxPitch(lvl?70:60)}catch(e){}
+  CAM.PITCH=lvl?(reduce?Math.min(CUR().pitch,55):CUR().pitch):PITCH0;try{map.setMaxPitch(lvl?70:60)}catch(e){}
   if(!lvl||!ex){fogUpdate();return}
-  const L=LV[lvl],dk=view==='dark',land=map.getPaintProperty('bg','background-color')||'#f4f2ec';
+  const L=CUR(),dk=view==='dark',land=map.getPaintProperty('bg','background-color')||'#f4f2ec';
   map.addLayer({id:'liftveil',type:'background',paint:{'background-color':land,'background-opacity':L.veil}},'selr');
   if(hasL('ref'))map.moveLayer('ref','selr');
   const wd=(a,b)=>W(a*L.w,b*L.w),sp={'line-cap':'round','line-join':'round'};
@@ -731,15 +739,74 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
   map.setPaintProperty('rc','line-width',W(5*L.w+2,13*L.w+3));map.setPaintProperty('r','line-width',wd(3.5,10));
   map.setPaintProperty('rc','line-translate',[0,-L.wall*.2]);map.setPaintProperty('r','line-translate',[-L.wall*.12,-L.wall*.5]);map.setPaintProperty('r','line-color','#2ee06d');
   map.addLayer({id:'lift-hi',type:'line',source:'route',layout:sp,paint:{'line-color':'#d9ffe6','line-width':W(.6,2.2),'line-translate':[-L.wall*.3,-L.wall*.5-1],'line-translate-anchor':'viewport','line-opacity':.75,'line-blur':.4}},'pts');
+  if(auto)smartLayers(L);
   fogUpdate()}
- function sync(){const on=$('liftOn');if(!on)return;on.checked=lvl>0;[...$('liftlv').children].forEach(b=>b.classList.toggle('on',+b.dataset.l===lvl))}
- function setLvl(n,save){lvl=n;if(save){try{localStorage.setItem('mc-lanelift',String(n))}catch(e){}}sync();apply();if(nav)nav.userUntil=0}
- const lastOn=()=>{let v=2;try{v=parseInt(localStorage.getItem('mc-lanelift-last')||'2',10)||2}catch(e){}return v};
+ // Smart-only layers: maneuver ribbon (the exit or turn to take) and lane-width bands. Hazard icons are kept above the veil.
+ const HZL=['lv-span-a','lv-span-c','lv-span-o','lv-alerts','lv-clos','lv-wx','lv-cams'],BAND=[1,2,3,4];
+ const bandOff=(k,n)=>{const f=k/n-.5;return W(3.5*f*1.15,10*f*1.15)};
+ const bandOp=k=>['interpolate',['linear'],['zoom'],14.5,0,16,k<SM.n?.8:0];
+ const hasLy=id=>!!map.getLayer(id);
+ function smartLayers(L){if(!map.getSource('liftman'))map.addSource('liftman',{type:'geojson',data:{type:'FeatureCollection',features:[]}});SM.manKey='';
+  const sp={'line-cap':'round','line-join':'round'},tr=[-L.wall*.12,-L.wall*.5];
+  map.addLayer({id:'lift-manc',type:'line',source:'liftman',layout:sp,paint:{'line-color':'#ffffff','line-width':W(7,20),'line-translate':tr,'line-translate-anchor':'viewport','line-opacity':SM.m*.9}},'pts');
+  map.addLayer({id:'lift-man',type:'line',source:'liftman',layout:sp,paint:{'line-color':'#facc15','line-width':W(4,13),'line-translate':tr,'line-translate-anchor':'viewport','line-opacity':SM.m}},'pts');
+  BAND.forEach(k=>map.addLayer({id:'lift-ld'+k,type:'line',source:'route',layout:{'line-cap':'butt','line-join':'round'},paint:{'line-color':'#ffffff','line-width':W(.4,1.3),'line-dasharray':[3,3],'line-translate':tr,'line-translate-anchor':'viewport','line-offset':bandOff(k,Math.max(k+1,SM.n||k+1)),'line-opacity':bandOp(k)}},'pts'));
+  HZL.forEach(id=>{if(hasLy(id))map.moveLayer(id,'selr')});if(hasLy('ref'))map.moveLayer('ref','selr')}
+ function bands(){BAND.forEach(k=>{const id='lift-ld'+k;if(!hasLy(id))return;map.setPaintProperty(id,'line-offset',bandOff(k,Math.max(k+1,SM.n||k+1)));map.setPaintProperty(id,'line-opacity',bandOp(k))})}
+ // push the current eased strength into the live layers (paint properties only, no layer rebuild)
+ function upd(){if(!auto)return;CAM.PITCH=reduce?Math.min(P(SM.s).pitch,55):P(SM.s).pitch;if(!map.getLayer('lift-wall'))return;const L=P(SM.s),dk=view==='dark',wd=(a,b)=>W(a*L.w,b*L.w),sp=(id,k,v)=>map.setPaintProperty(id,k,v);
+  sp('liftveil','background-opacity',L.veil);
+  sp('lift-glow','line-opacity',L.glow);sp('lift-glow','line-width',W(10*L.w,34*L.w));
+  sp('lift-shadow','line-opacity',Math.min(.85,L.sh[2]*(dk?1.6:1)));sp('lift-shadow','line-blur',W(2,L.sh[0]));sp('lift-shadow','line-translate',[L.sh[1]*.7,L.sh[1]]);sp('lift-shadow','line-width',W(8*L.w,22*L.w));
+  sp('lift-wall','line-width',W(6*L.w+L.wall*.4,16*L.w+L.wall*.9));sp('lift-wall','line-translate',[L.wall*.25,L.wall*.6]);
+  sp('rc','line-width',W(5*L.w+2,13*L.w+3));sp('r','line-width',wd(3.5,10));sp('rc','line-translate',[0,-L.wall*.2]);sp('r','line-translate',[-L.wall*.12,-L.wall*.5]);
+  sp('lift-hi','line-translate',[-L.wall*.3,-L.wall*.5-1]);
+  const tr=[-L.wall*.12,-L.wall*.5];['lift-man','lift-manc','lift-ld1','lift-ld2','lift-ld3','lift-ld4'].forEach(id=>{if(hasLy(id))sp(id,'line-translate',tr)});
+  if(hasLy('lift-man')){sp('lift-man','line-opacity',SM.m);sp('lift-manc','line-opacity',SM.m*.9)}
+  CAM.PITCH=reduce?Math.min(L.pitch,55):L.pitch;fogUpdate()}
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ // what should the strength be right now, and why
+ function decide(){const why=[];let t=0,mt=0,hzt=0,man=null;const open=e=>e.style.display&&e.style.display!=='none';
+  const sheet=open($('place'))||open($('routeC'));const z=map.getZoom();
+  if(nav&&nav.i&&R&&R.cl){const i=nav.i,c=nav.cum,cl=R.cl[i]!=null?R.cl[i]:3,v=nav.real||0,mph=Math.round(v*2.237);SM.cls=cl;
+   const base=[3,2.4,1.5,.9][cl],sf=clamp((v-1.5)/9,0,1);t=base*sf;
+   why.push((cl<=1?'highway ':cl===2?'arterial ':'city street ')+mph+' mph'+(sf<1?' (slow, eased down)':''));
+   let k=0;while(k<R.steps.length-1&&R.steps[k+1].at<=i-1)k++;const nx=R.steps[k+1];
+   if(nx){const dn=c[Math.min(nx.at,c.length-1)]-nav.d,thr=cl<=1?1609:122;
+    if(dn<thr&&dn>-20){mt=1;man={key:k+1,a:Math.max(0,nx.at-3),b:nx.name==='ramp'&&R.steps[k+2]?Math.min(R.steps[k+2].at,nx.at+60):nx.at+8};
+     why.push((nx.name==='ramp'?'exit':'turn')+' in '+mi(dn)+': that ribbon lifts, the rest drops')}}
+   const fs=LIVE.clos.features.concat(LIVE.alerts.features),kx=Math.cos(R.line[i][1]*Math.PI/180)*111320,M=111320;let hit=null;
+   if(fs.length){let j1=i;while(j1<c.length-1&&c[j1]-nav.d<3000)j1++;
+    for(let j=i;j<=j1&&!hit;j+=2){const p=R.line[j];for(const f of fs){const g=f.geometry&&f.geometry.coordinates;if(g&&Math.abs((p[0]-g[0])*kx)<120&&Math.abs((p[1]-g[1])*M)<120){hit=f;break}}}}
+   if(hit){hzt=1;why.push('hazard ahead: haze eased, icon kept clear')}
+  }else if(R){t=1.2;why.push('route preview')}else{why.push('no route')}
+  if(sheet){t*=.35;why.push('card open: lighter')}
+  if(nav&&(nav.userUntil>performance.now()||nav.peek)){t*=.35;why.push('panned away: lighter')}
+  if(z<12){const f=clamp((z-10)/2,0,1);t*=f;if(f<1)why.push('zoomed out: lighter')}
+  if(view==='dark')why.push('night: glow halved');
+  SM.t=t;SM.mt=mt;SM.hzt=hzt;SM.why=why.join(' · ');
+  const key=man?man.key:'';if(key!==SM.manKey){SM.manKey=key;if(man&&map.getSource('liftman')){const ln=R.line.slice(man.a,man.b+1);map.getSource('liftman').setData(ln.length>1?{type:'Feature',geometry:{type:'LineString',coordinates:ln}}:{type:'FeatureCollection',features:[]})}}
+  if(nav&&nav.pos&&z>=15&&performance.now()-SM.lastQ>700){SM.lastQ=performance.now();try{const pp=map.project(nav.pos);let n=0;if(map.getLayer('lnr'))for(const f of map.queryRenderedFeatures([[pp.x-30,pp.y-30],[pp.x+30,pp.y+30]],{layers:['lnr']}))n=Math.max(n,+f.properties.n||0);SM.nt=Math.min(5,n)}catch(e){}}
+  else if(z<15)SM.nt=0;
+  if(SM.nt!==SM.n){SM.n=SM.nt;bands()}}
+ let tm=0,tl=0,dbgEl=null;
+ function runAuto(){if(tm)return;tl=performance.now();tm=setInterval(()=>{const now=performance.now(),dt=Math.min(.5,(now-tl)/1000);tl=now;
+  if(now-SM.lastD>250){SM.lastD=now;try{decide()}catch(e){console.warn('smart lift',e)}}
+  const k=reduce?1:1-Math.exp(-dt/.28);let ch=0;
+  for(const [a,b] of [['s','t'],['m','mt'],['hz','hzt']]){const d=SM[b]-SM[a];if(Math.abs(d)>.003){SM[a]+=d*k;ch=1}else if(d){SM[a]=SM[b];ch=1}}
+  if(ch)try{upd()}catch(e){}
+  if(DBG){if(!dbgEl){dbgEl=document.createElement('div');dbgEl.id='liftdbg';dbgEl.style.cssText='position:fixed;left:8px;bottom:268px;z-index:30;max-width:62vw;background:rgba(0,0,0,.72);color:#fff;font:600 11px/1.35 system-ui;padding:6px 8px;border-radius:8px;pointer-events:none';document.body.appendChild(dbgEl)}
+   dbgEl.textContent='smart '+SM.s.toFixed(2)+'/3 (target '+SM.t.toFixed(2)+') pitch '+P(SM.s).pitch.toFixed(0)+' lanes '+(SM.n||'-')+' · '+SM.why}},100)}
+ function stopAuto(){if(tm){clearInterval(tm);tm=0}if(dbgEl){dbgEl.remove();dbgEl=null}SM.s=SM.t=SM.m=SM.mt=SM.hz=SM.hzt=0;SM.manKey=''}
+ function sync(){const on=$('liftOn');if(!on)return;on.checked=lvl>0;[...$('liftlv').children].forEach(b=>b.classList.toggle('on',auto?b.dataset.l==='auto':+b.dataset.l===lvl))}
+ function setLvl(n,save){auto=n==='auto';lvl=auto?3:n;if(save){try{localStorage.setItem('mc-lanelift',String(n))}catch(e){}}if(auto)runAuto();else stopAuto();sync();apply();if(nav)nav.userUntil=0}
+ const lastOn=()=>{let v=2;try{const x=localStorage.getItem('mc-lanelift-last');v=x==='auto'?'auto':parseInt(x||'2',10)||2}catch(e){}return v};
  $('liftrow').addEventListener('click',e=>e.stopPropagation());
  $('liftOn').onchange=e=>setLvl(e.target.checked?lastOn():0,true);
- $('liftlv').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('mc-lanelift-last',b.dataset.l)}catch(x){}setLvl(+b.dataset.l,true)};
+ $('liftlv').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('mc-lanelift-last',b.dataset.l)}catch(x){}setLvl(pv(b.dataset.l),true)};
  map.on('style.load',apply);map.on('pitch',fogUpdate);sync();
- window.__lift={set:n=>setLvl(n,false),get:()=>lvl};
+ if(auto)runAuto();
+ window.__lift={set:n=>setLvl(pv(n),false),get:()=>auto?'auto':lvl,smart:()=>({s:SM.s,t:SM.t,m:SM.m,hz:SM.hz,n:SM.n,why:SM.why,pitch:CAM.PITCH})};
  window.__navT={get R(){return R},get nav(){return nav},map,CAM,laneCountAt,pointAt,route:async(f,d)=>{from=f;dest=d;$('routeC').style.display='block';await doRoute()}};
  if(map.isStyleLoaded())apply()}
 })();
