@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Which map is easier to read? | MileCheck map test</title>
+<title>Map A vs Map B and navigation test | MileCheck map test</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
 <link rel="preconnect" href="https://milepost-proxy.leahgerber93.workers.dev" crossorigin>
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
@@ -103,11 +103,12 @@ p.sub{font-size:15px;color:var(--mute);margin:0 0 12px;line-height:1.4}
 .chips button{padding:6px 14px}
 .lab{font-size:15px}
 .tfs,.tex{font-size:15px;min-height:44px}
+.rd{font-size:13px;font-weight:400;color:var(--mute);margin-left:8px}.rd span{margin-right:12px}.rd b{color:var(--ink)}.rd .ok{color:#14532d}.rd .no{color:#9b1c1c}
 </style>
 </head><body>
 <header>MileCheck map test</header>
 <main>
-<nav id="toc" aria-label="On this page"><span class="tocl">On this page</span><a href="#maps">Maps A/B</a><a href="#legibility">Readability</a><a href="#navtest">Navigation</a></nav>
+<nav id="toc" aria-label="On this page"><span class="tocl">On this page</span><a href="#maps">Maps A/B</a><a href="#navtest">Navigation</a></nav>
 
 <script>document.addEventListener('DOMContentLoaded',function(){var l=[].slice.call(document.querySelectorAll('#toc a'));var t={maps:document.querySelector('h1')};l.forEach(function(a){var id=a.hash.slice(1);if(id!=='maps')t[id]=document.getElementById(id)});
 function on(id){l.forEach(function(a){var m=a.hash==='#'+id;a.classList.toggle('on',m);if(m){a.setAttribute('aria-current','true');var n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')})}
@@ -115,7 +116,7 @@ on('maps');if(!('IntersectionObserver' in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.dataset.toc)})},{rootMargin:'-25% 0px -65% 0px'});
 Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}})});</script>
 <span id="maps"></span><span id="top"></span><h1>Map A vs Map B</h1>
-<p class="sub intro">Two maps of the same place that move together. Look around, then tell us which one you would rather use.</p>
+<p class="sub intro">Our map (A) next to Esri (B), same place, same layers.</p>
 <div id="bar" role="group" aria-label="Map controls"><label class="tl" for="statesel">State:</label><select id="statesel" aria-label="State or province"><optgroup label="United States"><option value="az">Arizona</option><option value="ca">California</option><option value="co">Colorado</option><option value="fl">Florida</option><option value="id">Idaho</option><option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option><option value="nm">New Mexico</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option><option value="or">Oregon</option><option value="sd">South Dakota</option><option value="tx">Texas</option><option value="ut">Utah</option><option value="wa">Washington</option><option value="wi">Wisconsin</option><option value="wy">Wyoming</option></optgroup><optgroup label="Canada"><option value="ab">Alberta</option><option value="bc">British Columbia</option><option value="mb">Manitoba</option><option value="on">Ontario</option><option value="sk">Saskatchewan</option></optgroup></select>
 <span id="looks" role="group" aria-label="Look for Map A"><label class="tl" for="look">Look:</label>
 <select id="look" aria-label="Look for Map A"><option value="default">Default</option><option value="c2">C2 Night Red</option><option value="c9">C9 Weather Skin</option><option value="c10">C10 Lane Ribbon</option><option value="a3">A3 Road Anatomy</option><option value="a4">A4 Newspaper</option><option value="g7">G7 Thermal Receipt</option><option value="g10">G10 Hazard Stencil</option></select>
@@ -145,11 +146,9 @@ Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}
 .lk-rcpt .maplibregl-popup-content{background:#fff;color:#000;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:0;border:1px dashed #000;box-shadow:none}.lk-rcpt .mcp-l,.lk-rcpt .mcp-d,.lk-rcpt .mcp-s{color:#000}
 .lk-sten .maplibregl-popup-content{background:#ffd400;color:#000;border-radius:2px;border:3px solid #000;box-shadow:none}.lk-sten .mcp-l,.lk-sten .mcp-d,.lk-sten .mcp-s,.lk-sten .mcp-v small{color:#000}.lk-sten .maplibregl-popup-tip{border-top-color:#ffd400!important;border-bottom-color:#ffd400!important}
 </style>
-<div class="maps"><div class="col"><div class="lab">Map A</div><div class="m" id="m0"></div></div>
-<div class="col"><div class="lab">Map B</div><div class="m" id="m1"></div></div></div>
+<div class="maps"><div class="col"><div class="lab">Map A <span class="rd" id="rd0"></span></div><div class="m" id="m0"></div></div>
+<div class="col"><div class="lab">Map B <span class="rd" id="rd1"></span></div><div class="m" id="m1"></div></div></div>
 <details id="credits"><summary>Routing and search credits</summary><p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Canada map data: Contains information licensed under the Open Government Licence - Canada. Ontario lane counts: Contains information licensed under the Open Government Licence - Ontario. Alberta roads and lanes: Contains information licensed under the Open Government Licence - Alberta. Saskatchewan highways: Contains information licensed under the Open Government Licence - Canada (Government of Saskatchewan). Manitoba highways and projects: Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB). Test only, not for real driving.</p></details>
-<section class="tsec" id="legibility"><h2>Which map is easier to read?</h2><p class="sub">Readability numbers and side-by-side views, so you can see which map is easier on the eyes.</p>
-<div class="tbox" data-src="/maptest/legibility/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
 <section class="tsec" id="navtest"><h2>Navigation test</h2><p class="sub">Pick a route chip, press Start, and drive it on our own map. Lane lift is in the layers button on the map. Routes use Census highway data and are not for real driving.</p>
 <div class="tbox" data-src="/maptest/nav/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
 <script>(function(){
@@ -173,18 +172,35 @@ document.querySelectorAll('.tbox').forEach(init);
 function hashLoad(){var h=location.hash.slice(1),t=h&&document.getElementById(h);var b=t&&t.querySelector&&t.querySelector('.tbox');if(b&&b._load)b._load()}
 hashLoad();addEventListener('hashchange',hashLoad);
 })();</script>
-<form id="f">
-<fieldset><legend>Which map would you rather use?</legend><div class="pick">
-<label><input type="radio" name="pick" value="A" required> Map A</label><label><input type="radio" name="pick" value="B"> Map B</label><label><input type="radio" name="pick" value="same"> No real difference</label></div></fieldset>
-<label class="f" for="why">Why?</label><textarea id="why" maxlength="2000" placeholder="What made it easier or harder to read?"></textarea>
-<label class="f" for="wrong">Anything wrong or missing on either map?</label><textarea id="wrong" maxlength="2000" placeholder="A road in the wrong place, a missing label, something hard to tap"></textarea>
-<label class="f" for="role">What do you do on the road? (optional)</label>
-<select id="role"><option value="">Pick one</option><option>DOT or road crew</option><option>Police, fire, EMS or dispatch</option><option>Truck driver</option><option>Everyday driver</option><option>Other</option></select>
-<label class="f" for="who">Your name (optional)</label><input type="text" id="who" maxlength="120">
-<button class="go" type="submit">Send</button><div id="msg" role="status"></div>
-</form>
 </main>
-<p class="sub" style="text-align:center"><a href="#top">Back to top</a>. Everything map related is on this page now. The old separate links still open on their own.</p>
+<script>
+// How readable: smallest label drawn on each map, as it would look on a phone. Same numbers the old readability page showed.
+(function(){
+function rgb(c){if(typeof c!=='string')return null;c=c.trim();var m;if(m=c.match(/^#([0-9a-f]{3})$/i)){return m[1].split('').map(function(x){return parseInt(x+x,16)})}if(m=c.match(/^#([0-9a-f]{6})/i)){return[0,2,4].map(function(i){return parseInt(m[1].substr(i,2),16)})}if(m=c.match(/^rgba?\(([^)]+)\)/)){return m[1].split(',').slice(0,3).map(function(x){return Math.round(parseFloat(x))})}return null}
+function lum(a){var f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2])}
+function ratio(c1,c2){var a=rgb(c1),b=rgb(c2);if(!a||!b)return null;var x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function ev(e,z,p){if(typeof e==='number')return e;if(!Array.isArray(e))return null;
+ if(e[0]==='interpolate'){var inp=e[2],x=inp[0]==='zoom'?z:inp[0]==='get'?parseFloat((p||{})[inp[1]]):NaN;if(isNaN(x))return null;var st=e.slice(3),b=e[1][0]==='exponential'?e[1][1]:1;
+  if(x<=st[0])return ev(st[1],z,p);
+  for(var i=0;i<st.length-2;i+=2){var a=st[i],c=st[i+2];if(x<=c){var t=b===1?(x-a)/(c-a):(Math.pow(b,x-a)-1)/(Math.pow(b,c-a)-1),v0=ev(st[i+1],z,p),v1=ev(st[i+3],z,p);if(v0==null||v1==null)return null;return v0+(v1-v0)*t}}
+  return ev(st[st.length-1],z,p)}
+ if(e[0]==='step'){var x2=e[1][0]==='zoom'?z:null;if(x2==null)return null;var v=e[2];for(var j=3;j<e.length;j+=2)if(x2>=e[j])v=e[j+1];return ev(v,z,p)}
+ return null}
+function minLabel(m){try{var z=m.getZoom(),st=m.getStyle();if(!st)return null;
+ var ids=st.layers.filter(function(l){return l.type==='symbol'&&l.layout&&l.layout['text-field']&&(m.getLayoutProperty(l.id,'visibility')||'visible')==='visible'}).map(function(l){return l.id});
+ var fs=m.queryRenderedFeatures({layers:ids}),min=null;
+ fs.forEach(function(f){var s=ev(m.getLayoutProperty(f.layer.id,'text-size'),z,f.properties);if(s!=null&&(min==null||s<min))min=s});return min}catch(e){return null}}
+var f1=function(x){return x==null?'n/a':String(Math.round(x*10)/10)};
+function strip(i){var ms=window.__cmpMaps,m=ms&&ms[i],box=document.getElementById('rd'+i);if(!m||!box)return;
+ var mn=minLabel(m);if(mn==null){box.innerHTML='';return}
+ if(i===0){var g,tx;try{g=m.getPaintProperty('bg','background-color');tx=m.getPaintProperty('ref','text-color')}catch(e){}var r=ratio(tx,g);
+  box.innerHTML='<span>Smallest label <b>'+f1(mn)+' px</b> on a phone</span>'+(r?'<span>Label vs ground <b class="'+(r>=4.5?'ok':'no')+'">'+f1(r)+' : 1</b> <small>(4.5 is the minimum)</small></span>':'')}
+ else box.innerHTML='<span>Smallest label we add <b>'+f1(mn)+' px</b> on a phone</span><span>Esri road and place labels are part of the picture. Compare by eye.</span>'}
+var tm=0;function go(){clearTimeout(tm);tm=setTimeout(function(){strip(0);strip(1)},250)}
+setInterval(function(){var ms=window.__cmpMaps;if(!ms)return;ms.forEach(function(m,i){if(m&&!m._rdHook){m._rdHook=1;m.on('idle',go);m.on('moveend',go)}})},800);
+})();
+</script>
+<p class="sub" style="text-align:center"><a href="#top">Back to top</a></p>
 <div id="mt-banner">Map test. Not a public page.</div>
 <script>
 // Runs after the deferred map scripts, so the page text shows before ~1 MB of map code arrives.
@@ -303,7 +319,7 @@ layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relie
 {id:'fuel',type:'circle',source:'f','source-layer':'fuel',minzoom:9,filter:['any',['>=',['zoom'],15],['!=',['get','t'],'EV']],paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,4.5,13,7],'circle-color':['match',['get','t'],'EVF','#7c3aed','EV','#8b5cf6','#0e7490'],'circle-stroke-color':C.halo,'circle-stroke-width':1.5}},{id:'fuell',type:'symbol',source:'f','source-layer':'fuel',minzoom:9,filter:['any',['>=',['zoom'],15],['!=',['get','t'],'EV']],layout:{'icon-image':['match',['get','t'],'EVF','bolt','EV','bolt','pump'],'icon-size':['interpolate',['linear'],['zoom'],9,.35,13,.55],'icon-allow-overlap':true,'icon-ignore-placement':false},paint:{}},{id:'fuelb',type:'circle',source:'f','source-layer':'fuel',minzoom:11,filter:['all',['any',['>=',['zoom'],15],['!=',['get','t'],'EV']],['>',['coalesce',['get','k'],0],1]],paint:{'circle-radius':['interpolate',['linear'],['zoom'],11,['case',['>',['coalesce',['get','k'],0],99],5.8,4.6],13,['case',['>',['coalesce',['get','k'],0],99],7.6,6.2]],'circle-color':'#ffffff','circle-stroke-color':'#6d28d9','circle-stroke-width':1,'circle-translate':['interpolate',['linear'],['zoom'],11,['literal',[6,-6]],13,['literal',[8,-8]]]}},{id:'fuelbt',type:'symbol',source:'f','source-layer':'fuel',minzoom:11,filter:['all',['any',['>=',['zoom'],15],['!=',['get','t'],'EV']],['>',['coalesce',['get','k'],0],1]],layout:{'text-field':['case',['>',['coalesce',['get','k'],0],99],'99+',['to-string',['coalesce',['get','k'],0]]],'text-font':['bold'],'text-size':['interpolate',['linear'],['zoom'],11,6.5,13,8.5],'text-offset':[.95,-.95],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#4c1d95'}},{id:'alerts',type:'circle',source:'a',paint:{'circle-radius':6,'circle-color':['match',['get','e'],'AC','#dc2626','CL','#dc2626','RW','#f59e0b','WE','#3b82f6','#a855f7'],'circle-stroke-color':C.halo,'circle-stroke-width':2}}]};out.layers=out.layers.filter(l=>!l.source||out.sources[l.source]);return out}
 
 const P=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',P.tile);
-let order;try{order=sessionStorage.getItem('mtOrder')}catch(e){}if(order!=='OE'&&order!=='EO'){order=Math.random()<.5?'OE':'EO';try{sessionStorage.setItem('mtOrder',order)}catch(e){}}
+const order='OE';
 // Overlays drawn on BOTH maps, so the only difference left is the base map itself.
 const GROUPS={ev:['fuel','fuell','fuelb','fuelbt'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts'],nr:['nr-dot','nr-dot-lo']};
 const OVER=new Set(Object.values(GROUPS).flat());
@@ -682,16 +698,6 @@ function pickState(k,push){if(!STATES[k])k='wa';const was=cur;cur=STATES[k];
  document.getElementById('chips').innerHTML=cur.chips.map(c=>'<button type="button" data-v="'+c[1]+','+c[2]+','+c[3]+'">'+c[0]+'</button>').join('');
  if(push!==false){try{var u=new URLSearchParams(location.search);u.set('state',k);history.replaceState(null,'','?'+u.toString()+location.hash)}catch(e){}}}
 document.getElementById('statesel').onchange=e=>{const k=e.target.value;if(k&&STATES[k]!==cur)pickState(k)};
-const f=document.getElementById('f'),msg=document.getElementById('msg');
-f.onsubmit=async e=>{e.preventDefault();const pk=f.querySelector('input[name=pick]:checked');if(!pk)return;
- const pick=pk.value==='same'?'same':((pk.value==='A')===(order==='OE')?'ours':'esri');
- const c=maps[0].getCenter();
- const body={state:cur.code,pick:pk.value,why:why.value,wrong:wrong.value,role:role.value,who:who.value,order:order,view:c.lat.toFixed(4)+','+c.lng.toFixed(4)+',z'+Math.round(maps[0].getZoom()+1)};
- msg.textContent='Sending...';
- try{const r=await fetch('https://milepost-proxy.leahgerber93.workers.dev/maptest/feedback',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});if(!r.ok)throw 0;
-  msg.textContent='Thank you. Got it.';f.reset();}
- catch(err){const t='Picked: Map '+body.pick+' (order '+order+')\n\nWhy: '+body.why+'\n\nWrong or missing: '+body.wrong+'\n\nRole: '+body.role+'\nName: '+body.who+'\nView: '+body.view;
-  msg.textContent='Could not send. Your email app will open with your answers.';location.href='mailto:feedback@milecheckapp.com?subject=Map%20test%20vote&body='+encodeURIComponent(t)}};
 pickState((new URLSearchParams(location.search).get('state')||'wa').toLowerCase(),false);
 });
 </script><script>
