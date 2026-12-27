@@ -217,7 +217,8 @@ layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},
 
 let view='map',styleSt=null;
 const OFFZ=[[13,0],[14,.7],[15,1.4],[16,2.8],[17,5.5]];
-function offPx(z){if(z<=13)return 0;if(z>=17)return 5.5;for(let k=1;k<OFFZ.length;k++)if(z<=OFFZ[k][0]){const a=OFFZ[k-1],b=OFFZ[k];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return 5.5}
+let POPOFF=null;// set by the lane pop-up: right-of-travel offset = half a (widened) lane, so the route ribbon and puck sit in the first lane
+function offPx(z){if(POPOFF&&z>=14)return POPOFF(Math.min(z,17));if(z<=13)return 0;if(z>=17)return 5.5;for(let k=1;k<OFFZ.length;k++)if(z<=OFFZ[k][0]){const a=OFFZ[k-1],b=OFFZ[k];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return 5.5}
 // a,b = base offset at zoom 5 and 15 (linear), plus o*half-lane right shift
 function offLine(a,b){a=a||0;b=b||0;const st=[5,13,14,15,16,17],o=['interpolate',['linear'],['zoom']];for(const z of st){const base=a+(b-a)*Math.min(10,z-5)/10;o.push(z,['+',base,['*',['coalesce',['get','o'],1],offPx(z)]])}return o}
 // Airy view (same idea as the compare page's Airy look): warm white ground, pale water, no county or city lines,
@@ -828,6 +829,7 @@ const CAM={
  MAX_Z:16.5,       // [app] FOLLOW_ZOOM.slow
 
  PITCH:55,
+ ZB:0,             // extra zoom while the glass lane pop-up is showing, eased in and out (0 = off)
  CAR_TOP_PAD:.38,  // [app] heading-up top padding 38% of the window
  CAR_Y:.33,        // top padding share: puts the car in the lower third
  EASE_S:.9,        // ease time for zoom and bearing changes (0.5 to 1.2 s)
@@ -840,7 +842,7 @@ function camTarget(pos,i){const c=nav.cum,v=nav.real||20;let ahead=Math.max(CAM.
  if(dn<CAM.DECISION_M)ahead=Math.max(ahead,dn*1.2);
  const h=map.getCanvas().clientHeight||600,px=h*(1-CAM.CAR_Y)*.62*1.7;// pixels of road ahead of the car, stretched by the tilt
  let z=Math.log2(156543*Math.cos(pos[1]*Math.PI/180)*px/ahead);if(v<CAM.SLOW_MPS)z=CAM.MAX_Z;
- return {z:Math.max(CAM.MIN_Z,Math.min(CAM.MAX_Z,z)),ahead,dn}}
+ const zb=CAM.ZB||0;return {z:Math.min(CAM.MAX_Z+zb,Math.max(CAM.MIN_Z,z+zb)),ahead,dn}}
 function camStep(pos,i,dt){const now=performance.now();let j=i+3;while(j<R.line.length-1&&nav.cum[j]-nav.d<120)j++;const tb=brg(pos,R.line[Math.min(j,R.line.length-1)]);
  const t=camTarget(pos,i),k=1-Math.exp(-dt*3/CAM.EASE_S),db=((tb-nav.b+540)%360)-180;nav.b=(nav.b+db*k+360)%360;
  if(Math.abs(db)<CAM.TURN_HOLD_DEG)nav.z+=((smartZoom?t.z:16)-nav.z)*k;
@@ -980,7 +982,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
   fog.style.display=(p>8&&(!auto||SM.s>.05))?'block':'none';fog.style.opacity=reduce?1:k.toFixed(2);
   const c=GLON()?(dark?'13,22,34':'226,238,248'):(dark?'20,27,23':'244,242,236'),a=L0.fog;fog.style.background='linear-gradient(to bottom,rgba('+c+','+a+') 0%,rgba('+c+','+(a*.55).toFixed(2)+') 45%,rgba('+c+',0) 100%)'}
  function apply(){const hasL=id=>!!map.getLayer(id);MY.forEach(id=>{if(hasL(id))map.removeLayer(id)});
-  const ex=hasL('r');if(ex){map.setPaintProperty('r','line-translate',[0,0]);map.setPaintProperty('rc','line-translate',[0,0]);map.setPaintProperty('r','line-width',['interpolate',['linear'],['zoom'],5,3.5,15,10]);map.setPaintProperty('rc','line-width',['interpolate',['linear'],['zoom'],5,6,15,16]);map.setPaintProperty('r','line-color','#22c55e');map.setPaintProperty('rc','line-color','#0b3d1f');map.setPaintProperty('rc','line-opacity',1);map.setPaintProperty('r','line-gradient',null);if(map.getLayer('pts')){map.setPaintProperty('pts','circle-radius',['match',['get','k'],'me',9,7]);map.setPaintProperty('pts','circle-stroke-width',3)}}
+  const ex=hasL('r');if(ex){map.setPaintProperty('r','line-translate',[0,0]);map.setPaintProperty('rc','line-translate',[0,0]);map.setPaintProperty('r','line-width',['interpolate',['linear'],['zoom'],5,3.5,15,10]);map.setPaintProperty('rc','line-width',['interpolate',['linear'],['zoom'],5,6,15,16]);map.setPaintProperty('r','line-color','#22c55e');map.setPaintProperty('rc','line-color','#0b3d1f');map.setPaintProperty('rc','line-opacity',1);map.setPaintProperty('rc','line-blur',0);map.setPaintProperty('r','line-opacity',1);map.setPaintProperty('r','line-blur',0);map.setPaintProperty('r','line-gradient',null);if(map.getLayer('pts')){map.setPaintProperty('pts','circle-radius',['match',['get','k'],'me',9,7]);map.setPaintProperty('pts','circle-stroke-width',3)}}
   document.body.classList.toggle('glass',GLON());document.body.classList.toggle('gld',view==='dark');
   CAM.PITCH=lvl?(reduce?Math.min(CUR().pitch,55):CUR().pitch):PITCH0;try{map.setMaxPitch(lvl?70:60)}catch(e){}
   if(!lvl||!ex){fogUpdate();return}
@@ -1014,10 +1016,11 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  function glassStyle(L,dk,land){const sp=(id,k,v)=>{if(hasLy(id))map.setPaintProperty(id,k,v)};
   sp('liftveil','background-color',dk?'#0e1824':'#e9f1f7');
   sp('lift-glow','line-color',dk?'#38bdf8':'#7dd3fc');sp('lift-glow','line-opacity',L.glow*(dk?.55:.8));
-  sp('lift-shadow','line-color',dk?'#000':'#0b2a3a');sp('lift-shadow','line-blur',W(3,L.sh[0]*1.3));
+  sp('lift-shadow','line-color',dk?'#000':'#0b3a2a');sp('lift-shadow','line-blur',W(3,L.sh[0]*1.3));sp('lift-shadow','line-opacity',Math.min(.5,L.sh[2]*(dk?1.1:.7)));
   sp('lift-wall','line-color',dk?'#7dd3fc':'#cfeafa');sp('lift-wall','line-opacity',dk?.22:.5);sp('lift-wall','line-blur',.6);
-  sp('rc','line-color',dk?'rgba(200,230,255,.5)':'rgba(255,255,255,.66)');
-  sp('r','line-gradient',['interpolate',['linear'],['line-progress'],0,'#22d3ee',.5,'#2dd4bf',1,'#4ade80']);
+  // Glass route (Leah 12/26: "more transparent green that kind of glassy lifts off the page"): soft translucent green, no dark casing, a pale blurred edge, blur on the line itself.
+  sp('rc','line-color',dk?'rgba(190,255,220,.30)':'rgba(255,255,255,.62)');sp('rc','line-blur',W(1.5,4));sp('rc','line-opacity',1);
+  sp('r','line-gradient',['interpolate',['linear'],['line-progress'],0,dk?'rgba(52,211,153,.62)':'rgba(16,185,129,.62)',.5,dk?'rgba(74,222,128,.62)':'rgba(34,197,94,.62)',1,dk?'rgba(110,231,160,.62)':'rgba(52,211,120,.62)']);sp('r','line-blur',W(.6,1.6));
   sp('lift-hi','line-color','#ffffff');sp('lift-hi','line-width',W(1.4,5.5));sp('lift-hi','line-blur',W(1,3));sp('lift-hi','line-opacity',dk?.35:.6);
   const tr=[-L.wall*.12,-L.wall*.2],ed={'line-cap':'round','line-join':'round'};
   [[1,-1,.95],[2,1,.5]].forEach(([k,sg,o])=>map.addLayer({id:'lift-e'+k,type:'line',source:'route',layout:ed,paint:{'line-color':'#ffffff','line-width':W(.9,1.7),'line-offset':sg<0?['interpolate',['linear'],['zoom'],5,-(5*L.w+2)/2,15,-(13*L.w+3)/2]:['interpolate',['linear'],['zoom'],5,(5*L.w+2)/2,15,(13*L.w+3)/2],'line-translate':tr,'line-translate-anchor':'viewport','line-opacity':dk?o*.6:o}},'pts'));
@@ -1041,7 +1044,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  function upd(){if(!auto)return;CAM.PITCH=reduce?Math.min(P(SM.s).pitch,55):P(SM.s).pitch;if(!map.getLayer('lift-wall'))return;const L=P(SM.s),dk=view==='dark',wd=(a,b)=>W(a*L.w,b*L.w),sp=(id,k,v)=>map.setPaintProperty(id,k,v);
   sp('liftveil','background-opacity',L.veil);
   sp('lift-glow','line-opacity',L.glow);sp('lift-glow','line-width',W(10*L.w,34*L.w));
-  sp('lift-shadow','line-opacity',Math.min(.85,L.sh[2]*(dk?1.6:1)));sp('lift-shadow','line-blur',W(2,L.sh[0]));sp('lift-shadow','line-translate',[L.sh[1]*.7,L.sh[1]]);sp('lift-shadow','line-width',W(8*L.w,22*L.w));
+  sp('lift-shadow','line-opacity',GLON()?Math.min(.5,L.sh[2]*(dk?1.1:.7)):Math.min(.85,L.sh[2]*(dk?1.6:1)));sp('lift-shadow','line-blur',W(2,L.sh[0]));sp('lift-shadow','line-translate',[L.sh[1]*.7,L.sh[1]]);sp('lift-shadow','line-width',W(8*L.w,22*L.w));
   sp('lift-wall','line-width',W(6*L.w+L.wall*.4,16*L.w+L.wall*.9));sp('lift-wall','line-translate',[L.wall*.25,L.wall*.6]);
   sp('rc','line-width',W(5*L.w+2,13*L.w+3));sp('r','line-width',wd(3.5,10));sp('rc','line-translate',[0,-L.wall*.2]);sp('r','line-translate',[-L.wall*.12,-L.wall*.5]);
   sp('lift-hi','line-translate',[-L.wall*.3,-L.wall*.5-1]);
@@ -1096,6 +1099,143 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  window.__navT={get RCH(){return RCH},get R(){return R},get nav(){return nav},map,CAM,laneCountAt,pointAt,route:async(f,d)=>{from=f;dest=d;$('routeC').style.display='block';await doRoute()}};
  if(map.isStyleLoaded())apply()}
 
+// ---- Glass lane pop-up (Leah 12/26: "I want to see the lanes on the navigation pop up ... a more transparent green that kind of glassy lifts off the page,
+// and then you kind of see an expanded road that has the 2 lanes. Almost a zoom in, but really glassy and soft.")
+// While navigating with the lane lift on, the road under the route widens (a soft zoom-in, not a jump) into glass lanes: yours in translucent green,
+// the opposite direction dimmer, dashed dividers, edge lines and arrows. The route ribbon and the puck sit in the first lane on your side of the road.
+// Lane data is the DOT lane tiles (same as the lane strip), so it is an estimate and it is missing on some roads: there it fades out and says so.
+// Nothing here knows which lane you are in. Never real-time lane-level GPS. Switch: layers panel or the chip, saved in localStorage 'mc-lanepop'. ?lanepop=0 turns it off for a visit.
+// Perf: one small GeoJSON source rebuilt about every 25 m of driving, paint changes only while the 0.6 s widening plays, one lane-tile query per 0.45 s at most.
+{const QL=new URLSearchParams(location.search).get('lanepop');
+ let ON=true;if(QL!==null)ON=QL!=='0';else{try{ON=localStorage.getItem('mc-lanepop')!=='0'}catch(e){}}
+ const CHK=80,BACK=40,AHEAD=520,MAXN=6,reduceM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // lane width in screen px at each zoom. Natural size from z18, widened below that so lanes still read when the camera is out. Zero under z14 (hidden).
+ const WZ=[[13.5,0],[14,9],[15,13],[16,16],[17,20],[18,25],[19,38],[20,72],[21,142]];
+ const wpx=z=>{if(z<=WZ[0][0])return 0;for(let i=1;i<WZ.length;i++)if(z<=WZ[i][0]){const a=WZ[i-1],b=WZ[i];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return WZ[WZ.length-1][1]};
+ const ZX=(f)=>{const o=['interpolate',['linear'],['zoom']];for(const [z,w] of WZ)o.push(z,f(w));return o};
+ const FCx=f=>({type:'FeatureCollection',features:f||[]});
+ const css=document.createElement('style');css.textContent=
+ '#lpchip{position:absolute;left:12px;top:150px;z-index:6;display:none;max-width:calc(100% - 150px);align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:16px;background:rgba(255,255,255,.64);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 20px rgba(10,30,40,.16),inset 0 1px 0 rgba(255,255,255,.7);color:#16201b;font-size:14px;font-weight:700;line-height:1.2;transition:opacity .5s}'+
+ '#lpchip.on{display:flex}#lpchip small{display:block;font-size:11px;font-weight:600;color:#4b5a52}#lpchip.none #lptxt{color:#6b7280;font-weight:600}'+
+ '#lpbtn{flex:none;min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(21,128,61,.14);color:#14532d;font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0 10px}#lpchip.off #lpbtn{background:rgba(0,0,0,.06);color:#374151}'+
+ 'body.gld #lpchip{background:rgba(20,30,40,.62);border-color:rgba(255,255,255,.16);color:#f1f5f2}body.gld #lpchip small{color:#a7b5ad}body.gld #lpbtn{background:rgba(134,239,172,.16);color:#bbf7d0}'+
+ '@media (prefers-reduced-transparency:reduce){#lpchip{background:rgba(255,255,255,.97)}body.gld #lpchip{background:rgba(20,30,40,.97)}}'+
+ '#lprow{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer}#lprow input{width:20px;height:20px;accent-color:#14532d}#lprow small{display:block;font-size:11px;font-weight:600;color:#4b5a52}';
+ document.head.appendChild(css);
+ const chip=document.createElement('div');chip.id='lpchip';chip.setAttribute('role','status');chip.setAttribute('aria-live','polite');
+ chip.innerHTML='<span><span id="lptxt"></span><small id="lpsub">Estimated from DOT data</small></span><button id="lpbtn" type="button" aria-pressed="true"></button>';
+ document.body.appendChild(chip);
+ {const lr=$('liftrow');if(lr){const l=document.createElement('label');l.id='lprow';l.innerHTML='<input type="checkbox" id="lpOn"><span>Lane pop-up while navigating<small>Needs the lane lift. Estimated from DOT data.</small></span>';lr.appendChild(l);l.addEventListener('click',e=>e.stopPropagation())}}
+ const kz=(lat,z)=>Math.pow(2,z)/(78271.517*Math.cos(lat*Math.PI/180));// px per metre
+ let K=0,zbm=1,kT=0,kRaf=0,key='',lastQ=0,lastView='',lastZ=-1,sawData=0,noData=0,lat0=47.6;
+ const cache=new Map(),carry=new Map();let cacheR=null;
+ const hasL=id=>!!map.getLayer(id);
+ const LAY=['lp-arr','lp-div','lp-edge','lp-best','lp-hi','lp-our','lp-opp','lp-shadow'];
+ function lp_lift(){try{return window.__lift?window.__lift.get():0}catch(e){return 0}}
+ function lp_active(){return !!(nav&&nav.cum&&R&&R.line&&ON&&lp_lift()&&!map.getLayer('ll-lane'))}
+ // ---- geometry along the route
+ function lp_slice(d0,d1){const c=nav.cum,L=c[c.length-1];d0=Math.max(0,d0);d1=Math.min(L,d1);if(d1-d0<2)return null;const out=[pointAt(d0)];let lo=1,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<=d0)lo=m+1;else hi=m}
+  for(let i=lo;i<c.length&&c[i]<d1;i++)if(c[i]>d0)out.push(R.line[i]);out.push(pointAt(d1));return out}
+ const bearAt=d=>{const L=nav.cum[nav.cum.length-1];return brg(pointAt(Math.max(0,d-6)),pointAt(Math.min(L,d+6)))};
+ function lp_offPt(p,bear,m){const r=(bear+90)*Math.PI/180,kx=Math.cos(p[1]*Math.PI/180)*111320;return [p[0]+Math.sin(r)*m/kx,p[1]+Math.cos(r)*m/110540]}
+ // lane tiles: one query, then every unresolved 80 m chunk is matched against it. {n lanes in my direction, two: record was two-way so my lanes sit right of the centreline}
+ function lp_loadFs(){let fs=[];try{for(const x of ACT){const id=x===ACT[0]?'ln':'ln_'+x;if(map.getSource(id))fs=fs.concat(map.querySourceFeatures(id,{sourceLayer:'lanes',filter:['==',['get','k'],'road']}))}}catch(e){return null}return fs}
+ function lp_match(fs,pt){const kx=Math.cos(pt[1]*Math.PI/180)*111320,ky=110540;let best=null,bd=1e9;
+  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];
+   for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-pt[0])*kx,ay=(ln[k-1][1]-pt[1])*ky,bx=(ln[k][0]-pt[0])*kx,by=(ln[k][1]-pt[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd){bd=d;best=f.properties}}}
+  if(!best||bd>35)return null;let n=+best.n;if(!(n>0))return null;let two=false;if(best.f===2){if(n%2)return null;n/=2;two=true}return{n:Math.min(n,MAXN),two}}
+ function lp_resolve(ci0,ci1){const now=performance.now();let need=[];
+  for(let ci=ci0;ci<=ci1;ci++){const v=cache.get(ci);if(!v||(!v.ok&&now-v.t>3500))need.push(ci)}
+  if(!need.length||now-lastQ<450)return;lastQ=now;const fs=lp_loadFs();if(!fs||!fs.length){need.forEach(ci=>{if(!cache.get(ci))cache.set(ci,{ok:0,t:now})});return}
+  const L=nav.cum[nav.cum.length-1];for(const ci of need){const r=lp_match(fs,pointAt(Math.min(L,Math.max(0,(ci+.5)*CHK))));cache.set(ci,r?{ok:1,n:r.n,two:r.two,t:now}:{ok:0,t:now})}}
+ // ---- layers
+ function lp_addLayers(){const lat=R.line[0][1];lat0=lat;
+  if(!map.hasImage('lparr')){const c=document.createElement('canvas');c.width=40;c.height=64;const g=c.getContext('2d');g.strokeStyle='#fff';g.lineWidth=6;g.lineCap='round';g.lineJoin='round';g.shadowColor='rgba(0,40,20,.35)';g.shadowBlur=4;g.beginPath();g.moveTo(20,54);g.lineTo(20,16);g.moveTo(8,28);g.lineTo(20,14);g.lineTo(32,28);g.stroke();map.addImage('lparr',g.getImageData(0,0,40,64))}
+  if(!map.getSource('lpop'))map.addSource('lpop',{type:'geojson',data:FCx()});
+  const before=['lift-glow','lift-shadow','rc','r'].find(hasL)||'pts',lyr=(o)=>{if(!hasL(o.id))map.addLayer(o,before)};
+  const sm={'line-cap':'butt','line-join':'round'},fade=['interpolate',['linear'],['zoom'],13.8,0,14.8,1],al=m=>['*',['get','al'],m];
+  const wd=f=>ZX(w=>['*',['get','n'],f*w]),of=ZX(w=>['*',['get','a'],w]),ofS=ZX(w=>['*',['get','a'],w]);
+  lyr({id:'lp-shadow',type:'line',source:'lpop',filter:['==',['get','k'],'our'],layout:sm,paint:{'line-color':'#052e1c','line-opacity':al(.2),'line-width':wd(1.15),'line-offset':of,'line-blur':7,'line-translate':[2,4],'line-translate-anchor':'viewport'}});
+  lyr({id:'lp-opp',type:'line',source:'lpop',filter:['==',['get','k'],'opp'],layout:sm,paint:{'line-color':'#94a3b8','line-opacity':al(.2),'line-width':wd(1),'line-offset':of,'line-blur':1.5}});
+  lyr({id:'lp-our',type:'line',source:'lpop',filter:['==',['get','k'],'our'],layout:sm,paint:{'line-color':'#22c55e','line-opacity':al(.46),'line-width':wd(1),'line-offset':of,'line-blur':1.2}});
+  lyr({id:'lp-hi',type:'line',source:'lpop',filter:['==',['get','k'],'our'],layout:sm,paint:{'line-color':'#ffffff','line-opacity':al(.16),'line-width':wd(.5),'line-offset':of,'line-blur':3}});
+  lyr({id:'lp-best',type:'line',source:'lpop',filter:['==',['get','k'],'best'],layout:sm,paint:{'line-color':'#fbbf24','line-opacity':al(.5),'line-width':wd(.9),'line-offset':of,'line-blur':1.2}});
+  lyr({id:'lp-edge',type:'line',source:'lpop',filter:['==',['get','k'],'edge'],layout:sm,paint:{'line-color':['case',['==',['get','y'],1],'#fde68a','#ffffff'],'line-opacity':al(.8),'line-width':['interpolate',['linear'],['zoom'],14,.7,17,1.2,20,2.6],'line-offset':of,'line-blur':.5}});
+  lyr({id:'lp-div',type:'line',source:'lpop',filter:['==',['get','k'],'div'],layout:sm,paint:{'line-color':'#ffffff','line-opacity':al(.6),'line-width':['interpolate',['linear'],['zoom'],14,.6,17,1,20,2.2],'line-dasharray':[3,3],'line-offset':of}});
+  lyr({id:'lp-arr',type:'symbol',source:'lpop',filter:['==',['get','k'],'arr'],layout:{'icon-image':'lparr','icon-size':['interpolate',['linear'],['zoom'],14.5,0,15.5,.2,17,.34,19,.7],'icon-rotate':['get','b'],'icon-rotation-alignment':'map','icon-pitch-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true},paint:{'icon-opacity':al(.85)}});
+  ['lp-shadow','lp-opp','lp-our','lp-hi','lp-best','lp-edge','lp-div'].forEach(id=>{if(hasL(id))map.setPaintProperty(id,'line-opacity-transition',{duration:500,delay:0})});
+  lastView='';lp_setLook()}
+ function lp_setLook(){const dk=view==='dark';if(lastView===view)return;lastView=view;const sp=(id,k,v)=>{if(hasL(id))map.setPaintProperty(id,k,v)};
+  sp('lp-our','line-color',dk?'#4ade80':'#16a34a');sp('lp-opp','line-color',dk?'#94a3b8':'#64748b');sp('lp-shadow','line-opacity',['*',['get','al'],dk?.32:.2]);
+  sp('lp-our','line-opacity',['*',['get','al'],dk?.4:.46]);sp('lp-hi','line-opacity',['*',['get','al'],dk?.12:.2])}
+ function lp_removeAll(){LAY.forEach(id=>{if(hasL(id))map.removeLayer(id)});if(map.getSource('lpop'))map.removeSource('lpop')}
+ // ---- route ribbon sits inside the first lane, thinner so the lanes show around it
+ let ribbon=false;
+ function lp_ribbonOn(on){const want=on?'1':'0';if(POPOFF&&on&&ribbon)return;if(!on&&!POPOFF&&!ribbon)return;
+  POPOFF=on?(z=>wpx(z)*.5):null;ribbon=on;
+  const ids=['r','rc','lift-glow','lift-shadow','lift-wall','lift-hi','lift-man','lift-manc'];for(const id of ids)if(hasL(id))map.setPaintProperty(id,'line-offset',offLine(0,0));
+  if(on){map.setPaintProperty('r','line-width',['interpolate',['linear'],['zoom'],5,3.5,14,4,15,5,16,6.5,17,8,18,10]);map.setPaintProperty('rc','line-width',['interpolate',['linear'],['zoom'],5,6,14,7,15,9,16,11,17,13,18,16])}
+  else if(hasL('r')){map.setPaintProperty('r','line-width',['interpolate',['linear'],['zoom'],5,3.5,15,10]);map.setPaintProperty('rc','line-width',['interpolate',['linear'],['zoom'],5,6,15,16])}}
+ // ---- build features for the stretch around the puck
+ function lp_build(){const d=nav.d,L=nav.cum[nav.cum.length-1],z=map.getZoom(),ci0=Math.floor(Math.max(0,d-BACK)/CHK),ci1=Math.floor(Math.min(L,d+AHEAD)/CHK);
+  lp_resolve(ci0,ci1);const mpl=wpx(z)/Math.max(1e-6,kz(lat0,z));
+  // maneuver to highlight: the best lane for the next exit or turn, in the last 400 m before it
+  let need=null,mvD=0;{const c=nav.cum;let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=nav.i-1)s++;const nx=R.steps[s+1];if(nx){mvD=c[Math.min(nx.at,c.length-1)];const dn=mvD-d;if(dn<1600){const nd=laneNeed(nx,R.steps[s]);if(nd&&(nd.kind==='exit'||nd.kind==='turn')&&!nd.assumed)need=nd}}}
+  const F=[],items=[];let prev=null,gap=0;
+  for(let ci=ci0;ci<=ci1;ci++){const v=cache.get(ci);let n=0,two=false,a=1;if(v&&v.ok){n=v.n;two=v.two;prev={n,two};gap=0}else if(prev&&++gap<=2){n=prev.n;two=prev.two;a=.55}
+   if(n)items.push({ci,n,two,a})}
+  // chunks with the same lane count join into runs of up to 2 (160 m) so seams stay few; fade with distance is per run
+  for(let q=0;q<items.length;){let r=q+1;while(r<items.length&&r-q<2&&items[r].ci===items[r-1].ci+1&&items[r].n===items[q].n&&items[r].two===items[q].two&&items[r].a===items[q].a)r++;
+   const it=items[q],last=items[r-1],n=it.n,two=it.two,a=it.a,d0=Math.max(it.ci*CHK,d-BACK),d1=Math.min((last.ci+1)*CHK,L,d+AHEAD);q=r;
+   const g=slice(d0,d1);if(!g||g.length<2)continue;
+   const mid=(d0+d1)/2,ah=Math.max(0,mid-d),al=Math.round(a*Math.max(.12,1-ah/AHEAD*.85)*100)/100,geo={type:'LineString',coordinates:g},P=(k,pr)=>F.push({type:'Feature',properties:Object.assign({k,n,al},pr),geometry:geo});
+   const oa=two?n/2:0;P('our',{a:oa});if(two)P('opp',{a:-n/2});
+   P('edge',{a:two?n:n/2,y:0});P('edge',{a:two?0:-n/2,y:two?1:0});if(two)P('edge',{a:-n,y:0});
+   for(let j=1;j<n;j++){P('div',{a:two?j:j-n/2});if(two)P('div',{a:-j})}
+   if(need&&mid>mvD-420&&mid<mvD+10){const sd=need.side==='left'?'left':'right';P('best',{n:1,a:sd==='right'?(two?n-.5:n/2-.5):(two?.5:-n/2+.5)})}
+   if(z>=15.3&&a===1)for(let ci=it.ci;ci<=last.ci;ci++){const am=(ci+.5)*CHK;if(am<d-10||am>d+AHEAD)continue;const p=pointAt(Math.min(L,am)),b=bearAt(am);for(let j=0;j<n;j++){const aj=two?j+.5:j+.5-n/2;F.push({type:'Feature',properties:{k:'arr',b,al},geometry:{type:'Point',coordinates:lp_offPt(p,b,aj*mpl)}});
+     if(two)F.push({type:'Feature',properties:{k:'arr',b:(b+180)%360,al:al*.45},geometry:{type:'Point',coordinates:lp_offPt(p,b,-(j+.5)*mpl)}})}}}
+  const cur=cache.get(Math.floor(d/CHK));let near=null;for(let ci=Math.floor((d-80)/CHK);ci<=Math.floor((d+240)/CHK);ci++){const v=cache.get(ci);if(v&&v.ok){near=near&&Math.abs(ci-Math.floor(d/CHK))>Math.abs(near.ci-Math.floor(d/CHK))?near:Object.assign({ci},v)}}
+  try{map.getSource('lpop').setData(FCx(F))}catch(e){}
+  return {cur:near&&cur&&cur.ok?cur:near}}
+ // ---- the widening: lanes grow from the centreline over 0.6 s (paint only), a little extra zoom rides along
+ function lp_applyK(){const f=K,wd=m=>ZX(w=>['*',['get','n'],m*f*w]),of=ZX(w=>['*',['get','a'],f*w]);const sp=(id,k,v)=>{if(hasL(id))map.setPaintProperty(id,k,v)};
+  sp('lp-shadow','line-width',wd(1.15));sp('lp-opp','line-width',wd(1));sp('lp-our','line-width',wd(1));sp('lp-hi','line-width',wd(.5));sp('lp-best','line-width',wd(.9));
+  for(const id of ['lp-shadow','lp-opp','lp-our','lp-hi','lp-best','lp-edge','lp-div'])sp(id,'line-offset',of);
+  sp('lp-arr','icon-opacity',['*',['get','al'],.85*f]);CAM.ZB=.9*f*zbm}
+ function lp_animK(){if(kRaf)return;if(reduceM){K=kT;lp_applyK();return}
+  const step=()=>{kRaf=0;if(!nav&&kT===0&&K<.02){K=0;lp_applyK();return}K+=(kT-K)*.14;if(Math.abs(kT-K)<.01)K=kT;lp_applyK();if(K!==kT)kRaf=requestAnimationFrame(step)};kRaf=requestAnimationFrame(step)}
+ // ---- chip: which side you are on, lane count, or why there is no pop-up
+ const SIDE=b=>['North','East','South','West'][Math.round(b/90)%4];
+ function lp_paintChip(info){const on=!!(nav&&lp_lift());chip.classList.toggle('on',on);if(!on)return;
+  const off=!ON,none=!off&&!info.cur;chip.classList.toggle('off',off);chip.classList.toggle('none',none);
+  const t=$('lptxt'),btn=$('lpbtn'),sub=$('lpsub');let txt,s=true;
+  if(off){txt='Lane pop-up off';s=false}
+  else if(none){txt='Lane data not available here';s=false}
+  else{const o=RCH.length?chAt(nav.i).o:1,b=SIDE(bearAt(nav.d));txt=b+'bound'+(o>.5?' side':'')+' · '+info.cur.n+(info.cur.n===1?' lane':' lanes')}
+  if(t.textContent!==txt)t.textContent=txt;sub.style.display=s?'':'none';
+  btn.textContent=off?'Lanes: off':'Off';btn.setAttribute('aria-pressed',String(!off));btn.setAttribute('aria-label',off?'Turn lane pop-up on':'Turn lane pop-up off');
+  if(off)btn.textContent='Turn on';
+  const bn=$('banner');chip.style.top=Math.round((bn&&bn.style.display!=='none'&&bn.offsetHeight?bn.getBoundingClientRect().bottom:140)+8)+'px'}
+ function lp_setOn(v){ON=v;try{localStorage.setItem('mc-lanepop',v?'1':'0')}catch(e){}const c=$('lpOn');if(c)c.checked=v;key='';lp_tickLP()}
+ $('lpbtn').onclick=()=>lp_setOn(!ON);{const c=$('lpOn');if(c){c.checked=ON;c.onchange=()=>lp_setOn(c.checked)}}
+ let lastInfo={cur:null,known:0};
+ function lp_tickLP(){
+  if(!lp_active()){if(map.getSource('lpop')||ribbon){kT=0;K=0;CAM.ZB=0;if(hasL('lp-our'))lp_applyK();lp_removeAll();lp_ribbonOn(false);cache.clear()}lp_paintChip(lastInfo);return}
+  if(!map.isStyleLoaded())return;
+  if(!hasL('lp-our')||!map.getSource('lpop')){try{lp_addLayers()}catch(e){console.warn('lane pop-up',e);return}}
+  lp_ribbonOn(true);lp_setLook();
+  const z=map.getZoom(),k=Math.round(nav.d/25)+'|'+z.toFixed(1)+'|'+(R.line.length)+'|'+view;
+  if(k!==key||performance.now()-lastQ>1500){key=k;lastInfo=lp_build();
+   // fade out where there is no lane data, fade back in where it returns. Only the word "available" moves; the map never blanks.
+   kT=lastInfo.cur&&z>=13.8?1:0;
+   // keep the camera boost off while a turn or exit is close, so the next decision stays in view
+   {let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=nav.i-1)s++;const nx=R.steps[s+1];zbm=nx&&nav.cum[Math.min(nx.at,nav.cum.length-1)]-nav.d<900?0:1;CAM.ZB=.9*K*zbm}
+   lp_animK()}
+  lp_paintChip(lastInfo)}
+ let tMax=0,tSum=0,tN=0,tBig=0;setInterval(()=>{const t0=performance.now();try{lp_tickLP()}catch(e){console.warn('lane pop-up tick',e)}const dt=performance.now()-t0;tMax=Math.max(tMax,dt);tSum+=dt;tN++;if(dt>50)tBig++},450);
+ window.__lanepop={on:()=>ON,set:lp_setOn,state:()=>({ticksOver50ms:tBig,tickMaxMs:+tMax.toFixed(1),tickAvgMs:+(tSum/Math.max(1,tN)).toFixed(2),on:ON,K,kT,zb:CAM.ZB,z:+map.getZoom().toFixed(2),pitch:Math.round(map.getPitch()),known:lastInfo.cur?lastInfo.cur.n:null,layers:LAY.filter(hasL).length})};
+}
 // ---- Lane view (experimental), Leah 12/26: "see what lane you are literally driving in, kind of like a Tesla".
 // Off by default. ?lanelevel=1 or the switch in the layers panel turns it on. ?lanelevel=demo runs a mock driver so the look can be judged.
 // HONEST: phone GPS (3 to 10 m) cannot tell lanes (3.5 m). The lane drawn here is an ESTIMATE from (1) the driver tapping "I'm in lane N",
