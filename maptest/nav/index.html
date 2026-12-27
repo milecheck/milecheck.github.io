@@ -806,7 +806,8 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  $('liftlv').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('mc-lanelift-last',b.dataset.l)}catch(x){}setLvl(pv(b.dataset.l),true)};
  map.on('style.load',apply);map.on('pitch',fogUpdate);sync();
  if(auto)runAuto();
+ window.__lift={set:n=>setLvl(pv(n),false),get:()=>auto?'auto':lvl,smart:()=>({s:SM.s,t:SM.t,m:SM.m,hz:SM.hz,n:SM.n,why:SM.why,pitch:CAM.PITCH})};
  window.__navT={get R(){return R},get nav(){return nav},map,CAM,laneCountAt,pointAt,route:async(f,d)=>{from=f;dest=d;$('routeC').style.display='block';await doRoute()}};
->>>>>>> 09e9b184c (Nav lane lift: Smart mode (?lift=auto) adapts to speed, road, exits, open cards, hazards and night)
+ if(map.isStyleLoaded())apply()}
 })();
 </script><a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener" style="position:fixed;left:6px;bottom:4px;z-index:5;font:11px -apple-system,sans-serif;color:#555;background:rgba(255,255,255,.75);padding:1px 5px;border-radius:4px;text-decoration:none">Privacy</a></body></html>
