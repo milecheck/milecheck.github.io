@@ -501,7 +501,7 @@ const DT={'Seattle|WA':[47.6038,-122.3301],'Bellevue|WA':[47.6101,-122.2015],'Ta
  'Denver|CO':[39.7392,-104.9903],'Colorado Springs|CO':[38.8339,-104.8214],'Boulder|CO':[40.0150,-105.2705],'Fort Collins|CO':[40.5853,-105.0844],
  'Los Angeles|CA':[34.0522,-118.2437],'San Francisco|CA':[37.7749,-122.4194],'San Diego|CA':[32.7157,-117.1611],'Sacramento|CA':[38.5816,-121.4944],'San Jose|CA':[37.3382,-121.8863],'Oakland|CA':[37.8044,-122.2712],
  'Salt Lake City|UT':[40.7608,-111.8910],'Las Vegas|NV':[36.1699,-115.1398],'Reno|NV':[39.5296,-119.8138],'Boise|ID':[43.6150,-116.2023],'Missoula|MT':[46.8721,-113.9940],'Cheyenne|WY':[41.1400,-104.8202],
- 'Vancouver|':[49.2827,-123.1207],'Victoria|':[48.4284,-123.3656],'Kelowna|':[49.8880,-119.4960],'Toronto|':[43.6532,-79.3832],'Ottawa|':[45.4215,-75.6972],'Mississauga|':[43.5890,-79.6441],'Hamilton|':[43.2557,-79.8711],'London|':[42.9849,-81.2453],'Barrie|':[44.3894,-79.6903],'Windsor|':[42.3149,-83.0364]};
+ 'Vancouver|BC':[49.2827,-123.1207],'Victoria|BC':[48.4284,-123.3656],'Kelowna|BC':[49.8880,-119.4960],'Toronto|ON':[43.6532,-79.3832],'Ottawa|ON':[45.4215,-75.6972],'Mississauga|ON':[43.5890,-79.6441],'Hamilton|ON':[43.2557,-79.8711],'London|ON':[42.9849,-81.2453],'Barrie|ON':[44.3894,-79.6903],'Windsor|ON':[42.3149,-83.0364]};
 function cityAnchors(m){if(!m.getStyle())return;
  [['bnd','bnd-place-'],['cab','cab-place-']].forEach(([src,pre])=>{try{if(!m.getSource(src)||m.getSource('cfix-'+src))return;
   m.addSource('cfix-'+src,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
