@@ -170,5 +170,5 @@
   document.addEventListener('change', function (e) { var t = e.target; if (t && t.dataset && t.dataset.wx != null) set(t.checked); });
   window.MCWx = { attach: attach, set: set, isOn: function () { return on; }, watch: watch };
   watch(function () { return (window.__cmpMaps && window.__cmpMaps[0]) || window.__navMap; });
-  if (new URLSearchParams(location.search).get('wx') === '1') { on = true; set(true); }
+  var qs = new URLSearchParams(location.search); if (qs.get('wx') === '1' || (/\/compare\//.test(location.pathname) && qs.get('layers') === 'all' && qs.get('wx') !== '0')) { on = true; set(true); }
 })();
