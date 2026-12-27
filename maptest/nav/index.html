@@ -877,10 +877,10 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  '#llmot{margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12px}#llmot button{min-height:44px;border:0;border-radius:10px;background:#f3f6f4;padding:0 10px;font:inherit;font-weight:700;cursor:pointer}'+
  '#camui{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;max-width:calc(100% - 90px)}#camui button,#camui label{font-size:0!important;width:38px;min-height:38px!important;padding:0!important;display:flex;align-items:center;justify-content:center}#camui #recenter::before{content:"\\25CE";font-size:22px}#camui #peek::before{content:"\\2922";font-size:22px}#camui label input{width:20px;height:20px}'+
  '#llrow{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer}#llrow input{width:20px;height:20px;accent-color:#14532d}#llrow small{display:block;font-size:11px;font-weight:600;color:#92400e}'+
- '@media(max-height:520px) and (orientation:landscape){#llhud{top:auto;bottom:12px;left:auto;right:64px}}';
+ '#llhud .llb,#llbadge{flex:none}';
  document.head.appendChild(css);
  const hud=document.createElement('div');hud.id='llhud';hud.className='card';hud.setAttribute('role','region');hud.setAttribute('aria-label','Lane view, experimental');
- hud.innerHTML='<div id="llchip"><span class="tag" id="lltag">EXP</span><span id="llbadge" role="status" aria-live="polite"></span><button class="llb sm" id="llinfo" type="button" aria-label="What is this?" aria-expanded="false">?</button><button class="llb" id="llset" type="button" aria-expanded="false">Set lane</button><button class="llb sm" id="llx" type="button" aria-label="Turn lane view off">Off</button></div><div id="llpick"></div><div id="llpop"><p id="llwhy"></p><div id="llmot"><span id="llmotT"></span><button id="llmotB" type="button">Use motion sensors</button></div></div>';
+ hud.innerHTML='<div id="llchip"><span class="tag" id="lltag">EXP</span><span id="llbadge" role="status" aria-live="polite"></span><button class="llb sm" id="llinfo" type="button" aria-label="What is this?" aria-expanded="false">?</button><button class="llb" id="llset" type="button" aria-expanded="false">Set</button><button class="llb sm" id="llx" type="button" aria-label="Turn lane view off">Off</button></div><div id="llpick"></div><div id="llpop"><p id="llwhy"></p><div id="llmot"><span id="llmotT"></span><button id="llmotB" type="button">Use motion sensors</button></div></div>';
  document.body.appendChild(hud);
  const row=document.createElement('label');row.id='llrow';row.innerHTML='<input type="checkbox" id="llOn"><span>Lane view (experimental)<small>Estimated lane, not exact. GPS cannot see lanes.</small></span>';
  {const lp=$('layp'),fh=[...lp.querySelectorAll('.fh')].find(x=>/show on map/i.test(x.textContent));lp.insertBefore(row,fh||null);const h2=document.createElement('div');h2.className='fh';h2.textContent='Lane view';lp.insertBefore(h2,row)}
@@ -1028,7 +1028,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  let lastF=0;
  function frame(now){if(!LL.on)return;const dt=Math.min(.2,(now-lastF)/1000);lastF=now;
   if(nav&&nav.pos&&map.getSource('llcar'))carFrame(dt)}
- function placeHud(){const bn=$('banner'),v=$('vtog');let t=12;if(bn&&bn.style.display!=='none'&&bn.offsetHeight)t=bn.getBoundingClientRect().bottom;if(v&&!v.hidden&&v.offsetHeight)t=Math.max(t,v.getBoundingClientRect().bottom);if(!matchMedia('(max-height:520px) and (orientation:landscape)').matches)hud.style.top=Math.round(t+8)+'px';else hud.style.top=''}
+ function placeHud(){const bn=$('banner'),v=$('vtog');let t=12;if(bn&&bn.style.display!=='none'&&bn.offsetHeight)t=bn.getBoundingClientRect().bottom;const land=matchMedia('(max-height:520px) and (orientation:landscape)').matches;if(!land&&v&&!v.hidden&&v.offsetHeight)t=Math.max(t,v.getBoundingClientRect().bottom);hud.style.top=Math.round(t+8)+'px'}
  function step(){if(!LL.on)return;placeHud();const now=performance.now();if(!nav||!R){hud.classList.add('on');return}
   hud.classList.add('on');if(LL.demo)demoStep(now);
   if(!accOK()){}
@@ -1049,7 +1049,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
   if(LL.on&&!nav){hud.classList.add('on')}},300);
  // demo: no route yet, so start the Pike St to Bellevue sample trip by itself
  async function autoDemo(){await new Promise(r=>{const t=setInterval(()=>{if(map.isStyleLoaded()&&$('chips').children.length){clearInterval(t);r()}},300)});
-  if(R||nav)return;const b=$('chips').querySelector('button');if(!b)return;b.click();
+  if(R||nav)return;const rq=QP.get('route');const b=[...$('chips').querySelectorAll('button')].find(x=>rq&&x.textContent.toLowerCase().includes(rq.toLowerCase()))||$('chips').querySelector('button');if(!b)return;b.click();
   for(let i=0;i<80&&!(R&&R.line);i++)await new Promise(r=>setTimeout(r,250));
   if(!(R&&R.line))return;await new Promise(r=>setTimeout(r,400));$('go').click();await new Promise(r=>setTimeout(r,300));if(!$('byg').hidden)$('bygGo').click()}
  window.__ll={LL,E,setOn,motionStep,MD,laneChanged,info,get conf(){return conf()},get n(){return curN}};
