@@ -58,12 +58,29 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 .mcp-l{font-size:12px;font-weight:600;color:#14532d;margin-top:2px;overflow-wrap:anywhere}.mcp-d{font-size:12px;color:#44504a;margin-top:3px}.mcp-s{font-size:11px;font-style:italic;color:#7b857f;margin-top:7px}.mcp-i{display:block;width:100%;max-width:100%;margin-top:7px;border-radius:6px}
 .gr-leg{position:absolute;left:50px;top:8px;z-index:3;background:rgba(255,255,255,.94);border:1px solid #d5dad6;border-radius:8px;padding:6px 9px;font:12px/1.35 system-ui,sans-serif;color:#1b2620;display:flex;flex-direction:column;gap:2px;max-width:170px}.gr-leg b{font-size:12px}.gr-leg span{display:flex;align-items:center;gap:6px}.gr-leg i{width:18px;height:5px;border-radius:2px;display:inline-block}.gr-leg em{font-style:normal;font-size:11px;color:#5b6470}
 </style><link rel="stylesheet" href="/maptest/glass.css">  <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
+<style>
+.tsec{margin:30px 0 8px;scroll-margin-top:64px}.tsec h2{margin:0 0 4px;font-size:22px}
+.tbox{position:relative;border:1px solid #d5dad6;border-radius:12px;overflow:hidden;background:#e9eeea;margin-top:10px;height:80vh;min-height:420px}
+.tbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.tfs,.tex{position:absolute;z-index:5;border:0;border-radius:10px;background:#14532d;color:#fff;font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.tfs{right:10px;bottom:34px}.tex{display:none;right:10px;top:max(10px,env(safe-area-inset-top));background:#b91c1c}
+.tbox.fs{position:fixed;inset:0;z-index:100000;height:100dvh;min-height:0;border-radius:0;border:0;width:100vw;margin:0}
+.tbox.fs .tfs{display:none}.tbox.fs .tex{display:block}.tbox:fullscreen{width:100vw;height:100vh;border-radius:0}
+body.navlock{overflow:hidden}.tph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#5b675f}
+#toc{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #d5dad6;margin:0 -16px;padding:6px 16px;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;font-size:14px}
+#toc a{color:#14532d;font-weight:600;min-height:36px;display:inline-flex;align-items:center;text-decoration:none}
+#toc summary{display:none}
+@media(max-width:760px){#toc{display:block;padding:0 16px}#toc summary{display:flex;align-items:center;min-height:44px;font-weight:700;color:#14532d;cursor:pointer}#toc a{display:flex;border-top:1px solid #eef1ee}}
+@media(min-width:761px){#toc details>*{display:contents}}
+</style>
 </head><body>
 <header>MileCheck map test</header>
 <main>
-<h1>Which map is easier to read?</h1>
+<nav id="toc" aria-label="On this page"><details open><summary>On this page</summary><a href="#maps">Map A vs Map B</a><a href="#legibility">Which map is easier to read?</a><a href="#ahead">The road ahead</a><a href="#exits">Exit options</a><a href="#navtest">Navigation test</a></details></nav>
+<script>if(matchMedia('(max-width:760px)').matches){var d=document.querySelector('#toc details');d.open=false;d.addEventListener('click',function(e){if(e.target.tagName==='A')d.open=false})}</script>
+<span id="maps"></span><span id="top"></span><h1>Map A vs Map B</h1>
 <p class="sub">Two maps of the same place, with the same things drawn on top. They move together, and the switches below change both maps at once. Look around, then tell us which one you would rather use and why.</p>
-<p class="sub"><a href="/maptest/nav/" target="_blank" rel="noopener">Try turn-by-turn on our map</a></p>
+<p class="sub">Map A against Map B, then four more test views further down this page.</p>
 <div class="tools" id="states" role="group" aria-label="State"><span class="tl">State:</span><button type="button" data-s="wa">Washington</button><button type="button" data-s="or">Oregon</button><button type="button" data-s="fl">Florida</button><button type="button" data-s="ca">California</button><button type="button" data-s="co">Colorado</button><button type="button" data-s="bc">British Columbia</button><button type="button" data-s="ab">Alberta</button><button type="button" data-s="sk">Saskatchewan</button><button type="button" data-s="mb">Manitoba</button><button type="button" data-s="on">Ontario</button><button type="button" data-s="wy">Wyoming</button><button type="button" data-s="ut">Utah</button><button type="button" data-s="nv">Nevada</button><button type="button" data-s="id">Idaho</button><button type="button" data-s="mt">Montana</button><button type="button" data-s="mn">Minnesota</button><button type="button" data-s="nd">North Dakota</button><button type="button" data-s="sd">South Dakota</button><button type="button" data-s="ne">Nebraska</button><button type="button" data-s="az">Arizona</button><button type="button" data-s="nm">New Mexico</button><button type="button" data-s="wi">Wisconsin</button><button type="button" data-s="mi">Michigan</button><button type="button" data-s="ia">Iowa</button><button type="button" data-s="mo">Missouri</button><button type="button" data-s="il">Illinois</button><button type="button" data-s="in">Indiana</button><button type="button" data-s="oh">Ohio</button><span id="statenote"></span></div>
 <div class="chips" id="chips"></div>
 <div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
@@ -94,6 +111,34 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <span id="looknote"></span></div>
 <div class="maps"><div class="col"><div class="lab">Map A</div><div class="m" id="m0"></div></div>
 <div class="col"><div class="lab">Map B</div><div class="m" id="m1"></div></div></div>
+<section class="tsec" id="legibility"><h2>Which map is easier to read?</h2><p class="sub">Readability numbers and side-by-side views, so you can see which map is easier on the eyes.</p>
+<div class="tbox" data-src="/maptest/legibility/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
+<section class="tsec" id="ahead"><h2>The road ahead</h2><p class="sub">The next 20 miles from where you are: crashes, closures, weather, cameras and bridges, in order.</p>
+<div class="tbox" data-src="/maptest/ahead/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
+<div id="exits" class="tsec" style="margin:-6px 0 0"><p class="sub">Exit options: the exits on that same list show the last exit before a crash or closure, with its name and distance. It is part of The road ahead above.</p></div>
+<section class="tsec" id="navtest"><h2>Navigation test</h2><p class="sub">Pick a route chip, press Start, and drive it on our own map. Lane lift is in the layers button on the map. Routes use Census highway data and are not for real driving.</p>
+<div class="tbox" data-src="/maptest/nav/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
+<script>(function(){
+var q=new URLSearchParams(location.search);
+function init(box){
+ var fsb=box.querySelector('.tfs'),xb=box.querySelector('.tex'),fr=null,native=false;
+ function load(){if(fr)return;var o=new URLSearchParams();o.set('embed','1');['lift','lanes','state'].forEach(function(k){if(q.has(k))o.set(k,q.get(k))});
+  fr=document.createElement('iframe');fr.src=box.dataset.src+'?'+o;fr.title=box.parentNode.querySelector('h2').textContent;fr.setAttribute('allow','geolocation');fr.setAttribute('allowfullscreen','');
+  fr.onload=function(){var p=box.querySelector('.tph');if(p)p.remove()};box.insertBefore(fr,box.firstChild)}
+ box._load=load;
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();load()}},{rootMargin:'400px'});io.observe(box)}else load();
+ function isFs(){return document.fullscreenElement===box||document.webkitFullscreenElement===box}
+ function ov(on){box.classList.toggle('fs',on);document.body.classList.toggle('navlock',on)}
+ fsb.onclick=function(){load();var f=box.requestFullscreen||box.webkitRequestFullscreen;
+  if(f){try{var r=f.call(box);native=true;if(r&&r.catch)r.catch(function(){native=false;ov(true)});return}catch(e){}}ov(true)};
+ xb.onclick=function(){if(isFs())(document.exitFullscreen||document.webkitExitFullscreen).call(document);ov(false)};
+ ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){if(native||isFs()){var on=isFs();ov(on);if(!on)native=false}})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('fs'))xb.onclick()});
+}
+document.querySelectorAll('.tbox').forEach(init);
+function hashLoad(){var h=location.hash.slice(1),t=h&&document.getElementById(h);var b=t&&t.querySelector&&t.querySelector('.tbox');if(b&&b._load)b._load()}
+hashLoad();addEventListener('hashchange',hashLoad);
+})();</script>
 <form id="f">
 <fieldset><legend>Which map would you rather use?</legend><div class="pick">
 <label><input type="radio" name="pick" value="A" required> Map A</label><label><input type="radio" name="pick" value="B"> Map B</label><label><input type="radio" name="pick" value="same"> No real difference</label></div></fieldset>
@@ -105,6 +150,7 @@ label.f{display:block;font-weight:700;margin:12px 0 4px}button.go{margin-top:14p
 <button class="go" type="submit">Send</button><div id="msg" role="status"></div>
 </form>
 </main>
+<p class="sub" style="text-align:center"><a href="#top">Back to top</a>. Everything map related is on this page now. The old separate links still open on their own.</p>
 <div id="mt-banner">Map test. Not a public page. Washington, Oregon, Florida, California, Colorado, British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Wyoming, Utah, Nevada, Idaho, Montana, Minnesota, North Dakota, South Dakota, Nebraska, Texas, Oklahoma, Kansas, Wisconsin, Michigan, Iowa, Missouri, Illinois, Indiana and Ohio.</div>
 <script>
 // Runs after the deferred map scripts, so the page text shows before ~1 MB of map code arrives.
