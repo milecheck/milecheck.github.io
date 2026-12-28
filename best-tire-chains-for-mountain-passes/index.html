@@ -123,7 +123,8 @@
     <div class="winter">
     <nav><a href="#compare">Chains and socks</a> · <a href="#dash-cams">Dash cams</a> · <a href="#trucks">Truckers</a> · <a href="#winter">Winter gear</a></nav>
     <form id="winter-fit" autocomplete="off" hidden>
-    <label>Tire size<input name="tire" placeholder="225/65R17" maxlength="24" autocapitalize="characters" spellcheck="false"></label>
+    <div data-tire-lookup="#winter-tire"></div>
+    <label>Tire size<input id="winter-tire" name="tire" placeholder="225/65R17" maxlength="24" autocapitalize="characters" spellcheck="false"></label>
     <output id="fit-result" aria-live="polite"></output>
     <details class="vehicle"><summary>Add a vehicle for mats and windshield covers</summary>
     <label>Year<select name="year"><option value="">Any year</option></select></label>
@@ -350,6 +351,7 @@
   </footer>
 
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
+<script src="/assets/tire-lookup.js" defer></script>
 <script src="/assets/support-card.js" defer></script>
 <script src="/assets/text-size.js" defer></script>
 </body>

@@ -152,6 +152,7 @@
 <h2>What chains fit your car?</h2>
 <p>Chains must fit your tire size and have room around the tire on your car. Check the size printed on the side of your tire. The sticker inside the driver's door lists the original size, which may differ. A VIN does not give a tire size.</p>
 <form class="cf-form" id="cf-form" autocomplete="off" novalidate>
+<div data-tire-lookup="#cf-size"></div>
 <label for="cf-size">Your tire size</label>
 <div class="cf-in"><input id="cf-size" inputmode="text" placeholder="225/65R17" maxlength="14" aria-describedby="cf-hint"><button type="button" class="cf-ib" id="cf-ti" aria-label="Where to find your tire size" aria-expanded="false">&#9432;</button><button type="submit">Show chains</button></div><div id="cf-tp" class="cf-pnl" hidden><svg viewBox="0 0 300 150" role="img" aria-label="Tire sidewall with the size printed on the outside edge"><defs><path id="cf-arc" d="M40 140 A110 110 0 0 1 260 140"/></defs><circle cx="150" cy="150" r="135" fill="#2b2f33"/><circle cx="150" cy="150" r="75" fill="#c9d1d6"/><circle cx="150" cy="150" r="30" fill="#8a949c"/><text font-size="19" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#cf-arc" startOffset="50%" text-anchor="middle">225/65R17</textPath></text></svg>It&#39;s printed on the side of the tire. The sticker in the driver&#39;s door frame lists the original size.</div>
 <p class="cf-hint" id="cf-hint">Looks like 225/65R17. Tire width in millimeters, sidewall height as a percent of width, wheel size in inches. Check the sidewall or door sticker before you buy.</p>
@@ -402,6 +403,7 @@ f.addEventListener('submit',function(e){
  fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+encodeURIComponent(v)+'?format=json').then(function(r){return r.json()}).then(function(j){
   var r=(j.Results||[])[0]||{};var name=[r.ModelYear,r.Make,r.Model,r.Trim].filter(Boolean).join(' ');
   if(!r.Make){o.innerHTML='<p class="none">NHTSA could not decode that VIN. Check each character and try again.</p>';return;}
+  document.dispatchEvent(new CustomEvent('mc:vehicle',{detail:{year:r.ModelYear,make:r.Make,model:r.Model}}));
   var dt=drive(r.DriveType);var ax=parseInt(r.Axles,10);
   last={drivetrain:dt,axles:ax>=3?'3plus':(ax===2?'2':'')};
   if(dt==='NOT_SURE'){o.innerHTML='<div class="none"><strong>'+esc(name)+'</strong><br>NHTSA has no drivetrain on file for this VIN. That does not mean the car is not AWD. Check your owner\'s manual or the window sticker.</div>';}
@@ -417,6 +419,7 @@ s.addEventListener('click',function(){
 });
 })();
 </script>
+<script src="/assets/tire-lookup.js" defer></script>
 <script src="/assets/support-card.js" defer></script>
 <script src="/assets/text-size.js" defer></script>
 </body>
