@@ -3,7 +3,7 @@
 figure{margin:0}figcaption{font-weight:700;padding:0 0 4px}.box{overflow:hidden;background:#fff}iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 pre{background:#111;color:#dfe;padding:10px;margin:10px;white-space:pre-wrap;font-size:11px}</style></head><body><div id="w"></div><pre id="out" hidden></pre>
 <script>
-// ?p=page path or full address  &s=375x553,393x660  &m=made-up case  &z=scale  &live=1 (load the address itself)  &r=1 (print the measurements)  &x=1 (take each page away once measured)
+// ?p=page path or full address  &s=375x553,393x660  &m=made-up case  &z=scale  &live=1 (load the address itself)  &r=1 (print the measurements)  &x=1 (take each page away once measured)  &off=690 (repeat one page, each copy 690 further down)
 const q=new URLSearchParams(location.search),W=document.getElementById('w'),out=document.getElementById('out');
 // ?mk=<commit>&c=board:case,board:case is a short way to open the mockup page
 const MK=q.get('mk'),pages=MK?q.get('c').split(',').map(x=>location.origin+'/milecheck/milecheck.github.io/'+MK+'/boards/mockup-phone/index.html?b='+x.replace(':','&case=')):q.get('p').split(','),sizes=(q.get('s')||'375x553,393x660,430x740').split(','),mocks=(q.get('m')||'').split(','),z=+(q.get('z')||1),live=!!MK||q.get('live')==='1',wait=+(q.get('w')||5000);
@@ -48,7 +48,7 @@ function measure(win){const d=win.document,vw=win.innerWidth,vh=win.innerHeight,
   await Promise.all([one(),one(),one(),one()]);out.hidden=false;out.textContent=pages.map(p=>res[p]).join('')+'DONE';return}
 let rep='';for(const p of pages)for(const m of mocks)for(const s of sizes){const[w,h]=s.split('x').map(Number),fg=document.createElement('figure');
   fg.innerHTML='<figcaption></figcaption><div class="box"><iframe></iframe></div>';fg.firstChild.textContent=(q.get('t')==='0'?'':(MK?p.split('?b=')[1].replace('&case=',', '):p.split('/').pop())+' ')+s+(m?' · made-up: '+m:'');
-  if(q.get('a')!=='1')fg.setAttribute('aria-hidden','true');const bx=fg.querySelector('.box'),fr=fg.querySelector('iframe');bx.style.width=w*z+'px';bx.style.height=h*z+'px';fr.width=w;fr.height=h;fr.style.transform='scale('+z+')';W.append(fg);
+  if(q.get('a')!=='1')fg.setAttribute('aria-hidden','true');const bx=fg.querySelector('.box'),fr=fg.querySelector('iframe');bx.style.width=w*z+'px';bx.style.height=h*z+'px';fr.width=w;fr.height=h;fr.style.transform='scale('+z+')';const off=+(q.get('off')||0)*[...W.children].length;if(off){fr.height=5000;fr.style.marginTop=-off*z+'px'}W.append(fg);
   let t=live?'':await(await fetch(/^https/.test(p)?p:root+'/'+p.replace(/\?.*/,''))).text();
   const rid=(t.match(/alertRid:"([^"]+)"/)||[])[1]||'I84',mile=(t.match(/parseFloat\(_q\.get\("mp"\)\)\|\|(\d+)/)||[])[1]||210;
   const inj='<base href="https://milecheckapp.com/">'+(m?'<script>window.__MILE__='+mile+';('+stub.toString().replace('__RID__',rid)+')('+JSON.stringify(m)+')<\/script>':'');
