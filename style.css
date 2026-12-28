@@ -808,6 +808,7 @@ img, svg { display: block; max-width: 100%; }
   .hero-h1 { font-size: 32px; }
   .hero-ctas { flex-direction: column; align-items: stretch; }
   .btn { width: 100%; }
+  .article-cta .btn + .btn { margin-top: 10px; } /* App Store and Google Play stack on phones; keep them apart (Leah 12/22) */
   .footer-grid { grid-template-columns: 1fr; }
 }
 

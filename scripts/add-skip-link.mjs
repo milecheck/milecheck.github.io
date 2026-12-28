@@ -39,7 +39,8 @@ export function patch(html) {
     if (h >= 0) {
       // Never the Mediavine blocklist div (ad markup is off limits; check-mediavine.mjs guards it).
       const after = rest.slice(h).replace(/<!-- mvb:start -->[\s\S]*?<!-- mvb:end -->/g, (s) => ' '.repeat(s.length));
-      const b = /<(?:div|section|h1)\b(?![^>]*ad-management-config-settings)[^>]*>/i.exec(after);
+      // Never a block that starts hidden (the Snoqualmie closure banner): focus cannot move there.
+      const b = /<(?:div|section|h1)\b(?![^>]*ad-management-config-settings)(?![^>]*display:\s*none)(?![^>]*\shidden[\s>=])[^>]*>/i.exec(after);
       if (b) m = { index: h + b.index, 0: rest.slice(h + b.index, h + b.index + b[0].length) };
     }
     m = m || /<h1\b[^>]*>/i.exec(rest);

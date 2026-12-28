@@ -75,3 +75,6 @@
   text-underline-offset: 2px;
 }
 :where(main, article, section, .content, .wrap, .container) :where(p, li, td, dd, figcaption, blockquote) a:where(:not([class])):hover { text-decoration-thickness: 2px; }
+
+/* Leah 2026-12-18: no count boxes on any page; they push the map down. */
+.co-stats,.sk-stats{display:none!important}

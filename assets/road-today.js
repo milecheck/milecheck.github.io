@@ -74,9 +74,13 @@
     wet: { rank: 3, label: 'Wet' }, dry: { rank: 2, label: 'Bare and dry' }, other: { rank: 1, label: 'See report' }, none: { rank: 0, label: 'No report' }
   };
   api.KINDS = KINDS;
+  // Whether the wording says closed now, or only plans a closure, is decided in assets/pass-answer.js (2026-12-23), the same
+  // rule the pass pages use. These pages load that file first; without it the old, broader test stands.
+  var PA = (typeof window !== 'undefined' && window.MCPassAnswer) || (typeof module === 'object' && module.exports && typeof require === 'function' ? require('./pass-answer.js') : null);
+  function closedNow(x) { return PA && PA.closedNow ? PA.closedNow(x) : /\bclosed\b|\bclosure\b/i.test(x) && !/\bno (road )?closure/i.test(x); }
   api.classify = function (surface, extra) {
-    var t = String(surface || '').toLowerCase(), all = (t + ' ' + String(extra || '')).toLowerCase();
-    if (/\bclosed\b|\bclosure\b/.test(all) && !/\bno (road )?closure/.test(all)) return { k: 'closed', label: 'Closed' };
+    var t = String(surface || '').toLowerCase();
+    if (closedNow(String(surface || '') + '\n' + String(extra || ''))) return { k: 'closed', label: 'Closed' };
     if (/black ice/.test(t)) return { k: 'ice', label: 'Black ice' };
     if (/\bice\b|\bicy\b|frost/.test(t)) return { k: 'ice', label: /spot|patch|isolated/.test(t) ? 'Spots of ice' : 'Ice' };
     if (/snow|slush|packed/.test(t)) return { k: 'snow', label: /slush/.test(t) && !/snow/.test(t) ? 'Slush' : 'Snow' };
@@ -127,7 +131,7 @@
           var other = namedRoutes(name + ' ' + (r['route-id'] || '')).filter(function (k) { return k && !api.sameRoute(k, key); });
           if (other.length && !namedRoutes(name).some(function (k) { return k && api.sameRoute(k, key); })) return;
           var surf = clean(r['road-surface-condition'], 220); if (JUNK.test(surf)) surf = '';
-          var restr = restrictions(r), c = api.classify(surf, restr.join(' '));
+          var restr = restrictions(r), c = api.classify(surf, String(r['road-surface-condition'] || '') + '\n' + restr.join('\n'));
           var upd = Date.parse(r['date-updated'] || ''), temp = num(r['air-temperature']);
           var fresh = isFinite(upd) ? now - upd <= FRESH_MS : temp != null;
           if (!fresh && c.k !== 'closed') return;

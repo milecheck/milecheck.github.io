@@ -261,6 +261,7 @@ try {
   const ga = checkGa4();
   if (ga.missing.length) flag('site:ga4', `site: ${ga.missing.length} page(s) have no GA4 tag, for example ${ga.missing.slice(0, 3).join(', ')}`);
   if (ga.stale.length) warnings.push(`site: ${ga.stale.length} page(s) carry an old GA4 tag; run node scripts/add-analytics.mjs`);
+  if (ga.misplaced.length) warnings.push(`site: ${ga.misplaced.length} page(s) carry the GA4 tag above the title or twice (views show as "(not set)" or count double); run node scripts/add-analytics.mjs`);
 } catch (e) { warnings.push(`GA4 check could not run: ${e.message}`); }
 const cams = ALL.filter((s) => live[s].cameras > 0).length;
 console.log(`Checked ${ALL.length} areas. ${cams} with cameras, ${problems.length} problem(s), ${warnings.length} warning(s).`);

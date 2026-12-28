@@ -541,9 +541,9 @@ const AREAS = [
     dot: 'WSDOT', credit: 'WSDOT, National Park Service and NIFC via MileCheck',
     // Summit coordinates from side-projects/mountain-engine/mountains (the visibility pages use the same point).
     lat: 46.8523, lon: -121.7603, rMi: 30,
-    title: 'What are Mount Rainier road conditions right now?',
-    desc: 'Live cameras on the roads to Mount Rainier from the National Park Service and WSDOT, with closures, construction, pass reports and wildfires within 30 miles of the summit. No account.',
-    ogTitle: 'What are Mount Rainier road conditions right now?',
+    title: 'Mount Rainier Road Conditions and Cameras | MileCheck',
+    desc: 'Mount Rainier road conditions with live Park Service and WSDOT cameras, closures and construction on the roads to Paradise, Longmire and Sunrise.',
+    ogTitle: 'Mount Rainier Road Conditions and Cameras | MileCheck',
     eyebrow: 'SR 706 · SR 410 · SR 123 · US 12 · Washington',
     // For the printable map sheet: the state highways plus the park roads they lead to,
     // which are not state highways and would otherwise drop Paradise and Longmire off
@@ -555,7 +555,7 @@ const AREAS = [
       { label: 'Sunrise. Road open about July to early October', lat: 46.91445, lon: -121.64345 },
     ],
     h1: 'Mount Rainier road cameras and conditions',
-    hero: `The cameras on the roads to the park, on one map. Paradise, Longmire and Sunrise from the National Park Service, plus WSDOT cameras on SR 410, on US 12 at Packwood and White Pass, and on SR 7 at Elbe. Closures, construction, pass reports and wildfires within 30 miles of the summit sit under the map.`,
+    hero: `Check Mount Rainier road conditions before you drive. Live cameras from the National Park Service and WSDOT show Paradise, Longmire, Sunrise, SR 410, US 12 at Packwood and White Pass, and SR 7 at Elbe. Closures, construction, pass reports and wildfires within 30 miles of the summit are under the map.`,
     camLabel: 'live cameras within 30 mi', elev: '5,400 ft', elevLabel: 'Paradise, per the Park Service',
     dist: '30 mi', distNote: 'radius from the summit', nearWord: 'within 30 miles of the summit', bannerWhere: 'on the roads around Mount Rainier',
     aboutH: 'The roads to Mount Rainier',
@@ -1630,14 +1630,7 @@ ${p.vis ? `
       <a class="ghost" href="https://apps.apple.com/us/app/mountain-visibility-forecast/id6810003955" target="_blank" rel="noopener">Mountain Visibility Forecast on the App Store</a>
     </div>
   </div>` : ''}
-  <div class="co-cta">
-    <h2>${p.ctaH || 'Watch the climb live, hands-free'}</h2>
-    <p>${p.ctaP || `MileCheck shows your exact mile marker in real time as you drive ${p.route} over ${p.name}, plus the nearest camera and any alert on your route. Works offline and runs on CarPlay and Android Auto.`}</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
+  <div class="co-app" style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <p class="co-related">${relatedHtml}</p>
 
@@ -1820,7 +1813,10 @@ function liveNow(a){var n=Date.now();return !(a.t0>n)&&!(a.t1<n);}
 // count as no closure. No stated extent is unspecified, not full. ChatGPT review 3, 2026-10-08.
 function closureKind(t){var r={none:0,unspecified:1,partial:2,full:3},k='none';String(t||'').toLowerCase().split(/[.;]+/).forEach(function(c){if(!/clos/.test(c)||/\\b(no|not)\\s+(a\\s+)?(full\\s+)?(closure|closed)|\\breopen/.test(c))return;var feat=/(on-?ramp|off-?ramp|\\bramps?\\b|connector|rest area|shoulder)/.test(c)||/\\bexit\\b/.test(c.replace(/\\b(near|at|past|before|after|by|from|to|between)\\s+exit\\b/g,''));var full=/(all lanes (are )?closed|roadway is closed|full closure|closed in both directions|\\b(highway|hwy|road|roadway|route|pass|interstate|(i|us|sr|ca|or|wa|id|mt|ut|co|nv|az)-?\\s?\\d+[a-z]?)\\s+(is\\s+|are\\s+)?closed\\b)/.test(c);var x=feat?'partial':full?'full':/\\blanes?\\b/.test(c)?'partial':'unspecified';if(r[x]>r[k])k=x;});return k;}
 function isFullClosure(a){if(!liveNow(a))return false;return a.type==='CL'&&closureKind(a.title+' '+(a.desc||''))==='full';}
-Promise.all([loadCams(),loadAlerts(),PASS.area&&PASS.conds?loadConds():Promise.resolve([]),PASS.area?loadFires():Promise.resolve([]),PLOWS?loadPlows():Promise.resolve([])]).then(([c,a,w,f,pl])=>{CAMS=c.slice().sort(function(x,y){return (/airport/i.test(x.route||'')?1:0)-(/airport/i.test(y.route||'')?1:0);});ALERTS=a;CONDS=w;FIRES=f;PLOWLIST=pl;const kp=document.getElementById('keyPark');if(kp&&CAMS.some(x=>x.src))kp.hidden=false;(document.getElementById('statCams')||{}).textContent=CAMS.length;document.getElementById('statAlerts').textContent=alertCount();draw();renderLists();if(PLOWS)renderPlows();const fc=ALERTS.filter(isFullClosure);if(fc.length){const fl=fc[0];const bn=document.getElementById('critBanner');bn.innerHTML=PASS.area?('⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' within ${p.rMi || ''} miles: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'. Details in the closures list below.'):('⚠ CRITICAL: the ${p.name} area has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' ${p.bannerWhere || `on ${p.route}`}'+(fl.mp>0?' near MP '+Math.round(fl.mp):'')+'. Tap a red marker for details.');bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
+// The red banner names this page's highway, so it counts only closures on it. Before 2026-12-23 it counted any closure in the
+// radius: SR 410's winter closure showed on White Pass as "on US-12", a county road on Lookout Pass as "on I-90".
+function ownRoad(a){var n=routeNum(PASS.route),m=routeNum(a.route);if(PASS.area||!n||!a.route)return true;if(m)return m===n;return new RegExp('\\\\b(I|US|SR|OR|ID|MT|CA|NV|UT|CO|WY|Hwy|Highway|Interstate|Route)[- ]?0*'+n+'\\\\b','i').test(a.title+' '+(a.desc||''))||/\\b(hwy|highway|fwy|freeway|interstate)\\b/i.test(a.route);}
+Promise.all([loadCams(),loadAlerts(),PASS.area&&PASS.conds?loadConds():Promise.resolve([]),PASS.area?loadFires():Promise.resolve([]),PLOWS?loadPlows():Promise.resolve([])]).then(([c,a,w,f,pl])=>{CAMS=c.slice().sort(function(x,y){return (/airport/i.test(x.route||'')?1:0)-(/airport/i.test(y.route||'')?1:0);});ALERTS=a;CONDS=w;FIRES=f;PLOWLIST=pl;const kp=document.getElementById('keyPark');if(kp&&CAMS.some(x=>x.src))kp.hidden=false;(document.getElementById('statCams')||{}).textContent=CAMS.length;document.getElementById('statAlerts').textContent=alertCount();draw();renderLists();if(PLOWS)renderPlows();const fc=ALERTS.filter(a=>isFullClosure(a)&&ownRoad(a));if(fc.length){const fl=fc[0];const bn=document.getElementById('critBanner');bn.innerHTML=PASS.area?('⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' within ${p.rMi || ''} miles: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'. Details in the closures list below.'):('⚠ CRITICAL: the ${p.name.replace(/^The /, '')} area has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' ${p.bannerWhere || `on ${p.route}`}'+(fl.mp>0?' near MP '+Math.round(fl.mp):'')+'. Tap a red marker for details.');bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
 if(SNOW){loadSnow().catch(()=>{document.getElementById('snAsOf').textContent='The station did not answer. Try again in a few minutes.';});loadForecast().catch(()=>{});loadAvy().catch(()=>{});}
 </script>
 
@@ -1842,7 +1838,7 @@ for(const p of [...PASSES, ...AREAS]){
   if(only.length&&!only.includes(p.slug))continue;
   const dir=p.out||path.join('passes',p.slug);
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),page(p));
+  fs.writeFileSync(path.join(dir,'index.html'),require('./lib/camera-pilot.cjs')(dir,require('./lib/pass-shortcuts.cjs')(dir,page(p))));
   n++;
   console.log('wrote '+dir+'/index.html  ('+p.name+', '+p.route+')');
 }
