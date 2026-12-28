@@ -12,8 +12,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-// One closed lane on a Caltrans road is not a closed pass: correct California's feed as it is read (2026-12-25).
-createRequire(import.meta.url)('../assets/caltrans-lanes.js').install(globalThis);
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 'https://milepost-proxy.leahgerber93.workers.dev';
@@ -207,6 +205,7 @@ for (const job of jobs) {
   n++;
   const { slug, file } = job;
   let html = fs.readFileSync(file, 'utf8');
+  if (html.includes('<!-- sierra:start -->')) { skipped.push(`${job.page} (has its own live answer, scripts/bake-sierra.mjs)`); continue; }
   if (!META[slug]) { skipped.push(`${job.page} (no META)`); continue; }
   const passHtml = job.chains ? fs.readFileSync(path.join(SITE, 'passes', slug, 'index.html'), 'utf8') : html;
   const P = parsePass(passHtml, slug);
