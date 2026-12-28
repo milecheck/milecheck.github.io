@@ -2,7 +2,7 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 28, 2026)
+# Website: everything open from Duet (updated Dec 28, 2026, 1:40 PM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
@@ -24,39 +24,49 @@ Each repo has its own "Do these first" list. Work them in this order:
 
 ## Website: do these first
 
-**Updated Dec 28, about 5:50 AM Pacific** (main at `fc7c3799d`). Leah, Dec 28, in her main chat: "wrap all my comments up so far and send them in PRs to GitHub, and I'll have Claude desktop pull it in like 10 minutes and pick up where we left off". That's not a yes to merge anything.
+**Updated Dec 28, 1:40 PM Pacific** (main at `601348131`, right after #18). Leah, Dec 28, 1:36 PM, in her main chat: "Can you just push all your PRs so that I can pick everything up on desktop now that I'm back working?" That's not a yes to merge, close or deploy anything.
 
-**Done since Dec 25, nothing to do:** #119 to #121 and the app's road feed fix (`milecheck-native` PR 369) are live. The closure check (#119) has run green every 12 hours since Dec 26. Desktop merged #231 to #263 and #265 to #272 on Dec 27 and 28 (map test pages, nav test, gear and tire size pages, Highway Report state picker #248 and #256, Chip in tab, Ask Roy keyboard fix, text size button, radar fade). #114 (the old Highway Report mockup) and #264 were closed without merging.
+**Done since this morning, nothing to do:** #18 (skip link, keyboard focus, label contrast on every page) merged at 1:21 PM. The own-map PRs #272, #273, #275 and #277 merged. The sponsor bar is still on the seven I-75 corridor pages after #18, so that old note is done.
 
 ### The website's yes questions for Leah (ask them with the other repos' questions, most urgent first)
 
-> 1. "Can I merge #271, the Donner and Echo Summit storm pages ('Is I-80 open?')? Snow picks up Tuesday."
+> 1. "Can I merge #271, the Donner and Echo Summit storm pages ('Is I-80 open?')?" The National Weather Service forecast, as #271's page read it at 5:30 AM Pacific, has the worst of it Tuesday Dec 29, 4 PM to Wednesday Dec 30, 4 PM. Check the forecast again before you tell her.
 > 2. "Can I merge #122 and #123? #122: two pages count every view twice in Analytics. #123: California message signs about another road mark their own spot 'Closed'; they'd read 'Road sign' instead."
-> 3. For #269 (car shipping article): "What did you change after reading it, what's your final price, and may we name the route, the car and the company?"
+> 3. "Should I build all nine phone road boards the way the #274 mockup shows?"
+> 4. For #276 (store boards run the store's own ads): "Should the store price and term go in the public PR?" This question is open. Don't write a price or term in this repo until she answers.
+> 5. "The public TV code file lists store names, and one concept board names a real business. Can we move that file to a private repo and use a made-up name on the board?" (my suggestion: yes to both). Don't repeat the names here.
+> 6. "Should I ask the social channel to redo the social videos?"
+> 7. For #269 (car shipping article): "What did you change after reading it? May we name the two private details? Did quote 2 use the same pickup city?" Don't write those details in this repo.
 
-### B) Needs Leah's yes or review, in this order
+### B) Needs Leah's yes, a pick or her review, in this order
 
-1. **#271, Donner and Echo Summit storm pages (time-sensitive: snow picks up Tuesday Dec 29).** Live chain levels, closures and storm timing on an "Is I-80 open?" page plus the Donner and Echo Summit pages. Merges cleanly with main, #122 and #123. The storm thread keeps its description up to date, so read it there for the details and checks. Steps: Ready for review, then Squash and merge. *After merge:* Leah requests indexing in Search Console for the "Is I-80 open" page, Donner and Echo Summit (URL Inspection, then Request indexing). Check all three on a real phone. At the first chain control, check that the pages show it. *If not:* write what the page shows and what Caltrans shows in a new draft PR.
-2. **#269, car shipping article (ship, rent, Turo or drive, with a calculator).** Waits on Leah's review, her final price, and whether the route, the car and the shipping company may be named. Those details stay out of this public repo until she says so. The article thread keeps its description up to date. It conflicts with #271 on `search-index.json` only: merge whichever comes second after a refresh with main, then run `node scripts/build-search-index.mjs`. Phone-check before merge.
-3. **#122, two pages count views twice.** Merges cleanly. Steps: Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Expect their views to roughly halve; that's the fix. *If not:* revert the merge commit.
-4. **#123, message signs no longer marked "Closed" in California, and road conditions pages fit the phone again.** Merges cleanly, alone or with #122 in either order. Steps as above. *Worked if:* on `/road-conditions/california/` at phone width, sign spots about another road read "Road sign" and the page doesn't scroll sideways. *If not:* revert.
+1. **#271, Donner and Echo Summit storm pages (time-sensitive).** Checks pass. **It now conflicts with main on `passes/donner/index.html`**, because #18 added `id="main-content" tabindex="-1"` to that page's hero `<div>`. The storm thread owns the branch and keeps its description current. If it isn't fixed when Leah says yes: merge main into the branch, keep #271's side of that `<div>` but add #18's `id="main-content"` and `tabindex="-1"` to it, then run `node scripts/add-skip-link.mjs` so #271's new pages get the skip link too. Then run the pre-push checks, then Ready for review, then Squash and merge. *After merge:* Leah requests indexing in Search Console for the "Is I-80 open" page, Donner and Echo Summit (URL Inspection, then Request indexing). Check all three on a real phone. At the first chain control, check the pages show it. *If not:* write what the page shows and what Caltrans shows in a new draft PR.
+2. **#122, two pages count views twice.** Clean, checks pass. Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Their views should roughly halve; that's the fix. *If not:* revert the merge commit.
+3. **#123, California sign labels and road conditions page width.** Clean, checks pass, fine with #122 in either order. *Worked if:* on `/road-conditions/california/` at phone width, sign spots about another road read "Road sign" and the page doesn't scroll sideways. *If not:* revert.
+4. **#274, phone road boards mockup (one file, nothing live changes).** Clean. Waits on question 3. Build only on her yes; the boards thread does the build.
+5. **#276 with app PR 400 (store boards run the store's own ads).** Merge them together. #276 (44 files) merges cleanly with main; its check was still running at 1:40 PM. App PR 400 (`milecheck-native`, 7 files) is a draft, tests pass, mergeable once it's out of draft. Waits on question 4, and the boards thread keeps both descriptions current.
+6. **#269, car shipping article.** Clean, checks pass. Waits on question 7. Phone-check before merge.
+
+**Merge order:** #271, #269 and #276 each change `search-index.json`, and any two of them conflict there. Merge #271 first. For each later one, merge main into its branch, take main's `search-index.json`, then run `node scripts/build-search-index.mjs` and commit. #122, #123, #274 and #245 are clean with everything here.
 
 ### A) No decision needed, in this order
 
-1. **Check that PR 369's fix is in the app's `next-build`** (it's in the app repo's list too; do it once). On Dec 28, 369's two commits weren't on `next-build` by their own ids. They may have been copied under new ids, so check the code, not the commit ids. Without it, the next sync brings the closure bug back. *If it's missing:* add it to the app repo's list rather than copying here.
+1. **Check that PR 369's fix is in the app's `next-build`** (it's in the app repo's list too; do it once). 369's two commits aren't on `next-build` under their own ids. Check the code, not the ids. *If it's missing:* add it to the app repo's list.
 2. **Google Analytics "(not set)" check for #112 (due now).** Follow the steps in #112. *Worked if:* "(not set)" views are near zero from Dec 26. *If not:* list the pages in #112.
 3. **Check the other states' road conditions pages for #123's sign mistake.** Washington, Oregon, Vermont and Nevada are done; Colorado's list didn't load. *If found:* list the state, road and sign text in #123.
-4. **Phone-check the storm pass pages** (Stevens, Crystal Mountain, Lookout and Echo Summit, live since Dec 25) against each state DOT's own pass page. *If wrong:* fix the generator or `scripts/bake-pass-status.mjs` in a new draft PR. Don't hand-edit pages that jobs rewrite.
+4. **Phone-check the storm pass pages** (Stevens, Crystal Mountain, Lookout and Echo Summit) against each state DOT's own pass page. *If wrong:* fix the generator or `scripts/bake-pass-status.mjs` in a new draft PR. Don't hand-edit pages that jobs rewrite.
 5. **Search Console for #117** (needs Leah's Google sign-in): URL Inspection, then Request indexing, for `/is-my-car-all-wheel-drive/` and `/chains-required-snoqualmie-pass/`.
 6. **GoFundMe profile to public** (Leah's own ask, Dec 18). Then open the link signed out. *If you can't:* tell her in one line.
-7. **#245 (camera symbol option A on the map test page)** was opened by Desktop on Dec 27 and isn't a draft. It merges cleanly. Merge it if it's done, or say what it's waiting on.
+7. **#245 (camera symbol option A on the map test page)**, Desktop's own, not a draft, clean, checks pass. Merge it if it's done, or say what it's waiting on.
+8. **Sponsor bar missing on 15 job-made pages.** `node scripts/add-sponsor-bar.mjs --check` on main lists 14 Oregon and Washington road conditions pages and `/storms/`. Those jobs rewrite the pages without the tag. Fix the generators (or add the script to their job) in a draft PR. The bar shows nothing until a sponsor is set, so nobody sees a change.
 
 ### C) Can wait (full list in sections 1 and 3)
 
-- Picks (mockups only): the storm pass pages mockup (https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX), #115 (ski day), and the VIN link on chain pages (#117's notes). The December Highway Report is done (#248, #256), so don't ask about #114.
-- #39 (9 picks), #71 (picks and a phone check; it now also conflicts on `assets/map-kit.js` after the radar change in #259).
-- Left over from #112: the Google tag on 10 TV board pages, and the text size button missing on 28 road pages (check this again after #255 moved the button).
-- The older PRs that conflict with main (section 2). #40 now conflicts on 8 files, including the two Geotab pages. The privacy repo is unchanged (#5, #2 and #4 conflict on `index.html`; #3 is clean).
+- Picks (mockups only): the storm pass pages mockup (https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX), #115 (ski day), the VIN link on chain pages (#117's notes). The December Highway Report is done (#248, #256), so don't ask about #114.
+- #39 (9 picks), #71 (picks and a phone check; conflicts on `assets/map-kit.js`).
+- Left over from #112: the Google tag on 10 TV board pages, and the text size button on 28 road pages (check again after #255 moved the button).
+- The older PRs that conflict with main (section 2): #40 (8 files), #38, #36, #21, #19, #17, #16, #15, #14, #13, #12, #11, #10. #18 is merged now.
+- Privacy repo: privacy #9 (Sentry crash report wording) merged Dec 28, so now #5, #4 and #2 conflict with main; #3 is clean.
 - Branches `claude/report-fix-shots` and `claude/pr110-shots` (section 5).
 
 ### When you finish
@@ -64,6 +74,8 @@ Each repo has its own "Do these first" list. Work them in this order:
 Write Leah a short summary: what's live now, what's left, and any check that failed. Record what you did here, or in the PR it belongs to.
 
 ## Where things stand
+
+Dec 28, 1:40 PM Pacific: main at `601348131`. Open: #276, #274, #271, #269, #245, #123, #122, #117, #115, #85, #71, #40, #39, #38, #36, #21, #20, #19, #17, #16, #15, #14, #13, #12, #11, #10. Merged since 5:50 AM: #18, #272, #273, #275, #277. #271 now conflicts with main on one file (see "do these first").
 
 Dec 28, about 5:50 AM Pacific: main at `fc7c3799d`. Open: #271, #269, #245, #123, #122, #117, #115, #85, #71, #40, #39, #38, #36, #21, #20, #19, #18, #17, #16, #15, #14, #13, #12, #11, #10. Since Dec 25, merged: #231 to #263 and #265 to #272 (Desktop), closed without merging: #114, #264. New conflict: #71 on `assets/map-kit.js`. #40 conflicts on 8 files now. The rest of the conflict list is unchanged.
 
@@ -121,10 +133,12 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 
 ### Website repo (milecheck/milecheck.github.io)
 
-| Order | PR | What it does | State Dec 28 | Notes |
+| Order | PR | What it does | State Dec 28, 1:40 PM | Notes |
 |---|---|---|---|---|
-| B1, urgent (Leah's yes) | #271 (draft) | "Is I-80 open?": live chain levels, closures and storm timing for Donner and Echo Summit | Can merge; clean with #122, #123; conflicts with #269 on `search-index.json` only | Snow picks up Tue Dec 29. After merge: Search Console indexing, phone check, check at first chain control. |
+| B1, urgent (Leah's yes) | #271 (draft) | "Is I-80 open?": live chain levels, closures and storm timing for Donner and Echo Summit | Conflicts with main on `passes/donner/index.html` after #18 (fix in "do these first"); `search-index.json` with #269 and #276 | After merge: Search Console indexing, phone check, check at first chain control. |
 | B1b (Leah's review) | #269 (draft) | Article: ship your car, rent, Turo or drive, with a calculator | Can merge; conflicts with #271 on `search-index.json` only | Waits on her review, final price, and whether route, car and company may be named (never in this repo until she says). Rebuild the search index for whichever merges second. |
+| B1c (Leah's yes) | #274 (draft) | Mockup: phone road boards (nothing live) | Can merge | Build all nine only on her yes. |
+| B1d (Leah's answer) | #276 (draft) + app PR 400 | Store boards run the store's own ads | Can merge; `search-index.json` with #271 and #269 | Merge together. Open question: price and term in the public PR? |
 | B1 (Leah's yes) | #122 (draft) | "What highway am I on" and "What mile marker am I at" stop counting views twice; GA4 check flags any second loader | Can merge; all checks pass, 15 tests fail as on main | Their views roughly halve in Analytics after merge; that's the fix. Overlaps #40 (section 2). |
 | B2 (Leah's yes) | #123 (draft) | California message signs about another road read "Road sign", not "Closed"; road conditions pages fit the phone again | Can merge; clean with #122 either order; check passed | 390 files (generators re-run). Other states' signs not all checked (see "Do these first" A7). |
 | any time | #245 (Desktop's) | Map test page: camera symbol option A | Can merge | Desktop opened it Dec 27; merge if done. |
@@ -137,7 +151,7 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 | 2 | #11 | Website maps no longer go blank when zoomed in | **Conflicts with main** on `assets/map-kit.js` (new Dec 19, after #65) | Keep #65's radar code and add #11's zoom fix. Merge before #71, or #71 conflicts too. |
 | 3 | #40 (desktop's) | 44×44 tap targets and 16px phone text | **Conflicts with main** on 5 pages (`get/`, `get/drawbridges/`, `get/mountains/`, `what-highway-am-i-on/`, `what-mile-marker-am-i-at/`) | New Dec 20. Keep main's pages and re-apply #40's tap target change. |
 | 4 | #17 | Footer road-safety line, full legal links, /accessibility/ page | **Conflicts with main** on `scripts/finish-pages.mjs` | New Dec 20: keep both sides' steps in that script, then re-run it. |
-| 5 | #18 | Skip link, visible keyboard focus, readable label contrast | **Conflicts with main** on 79 files (mostly ski pages, 4 API pages, 6 I-75 corridor pages, cameras, closures, storms, both sponsor pages) | Re-run its skip link script on main's pages. After it merges, re-run the sponsor bar script for the 6 I-75 pages. |
+| 5 | #18 | Skip link, visible keyboard focus, readable label contrast | Merged Dec 28, 1:21 PM | Done. |
 | 6 | #16 | Site speed: no phone-menu jump, self-hosted map library, AVIF/WebP photos | **Conflicts with main** on 179 files (160 Highway Report state pages for Sep, Oct and Nov, plus road condition, closure and blog pages) | Re-run its scripts on main rather than resolving by hand (section 2). |
 | 7 | #15 | Numbered sources at the bottom of every page that has them | **Conflicts with main** on about 184 pages across the site | Same: re-run `add-numbered-sources.mjs` on main. |
 | 8 | #10 | Articles: full moon crashes, king tides | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | Section 2 covers all the articles. |
@@ -179,7 +193,7 @@ Duet test-merged every open PR against main, and the pairs that overlap, on Dec 
 - **New Dec 20, #17 vs main (`scripts/finish-pages.mjs`):** desktop added steps to the finishing script. Keep both sides' steps, then re-run it.
 - **New Dec 20, #40 vs main (5 pages):** the app download prompt work changed `get/`, `get/drawbridges/`, `get/mountains/`, `what-highway-am-i-on/` and `what-mile-marker-am-i-at/`. Keep main's pages and re-apply the tap target change.
 - **#15 and #16 now touch far more pages:** the sponsor bar (#72) and Highway Report work changed most pages. Don't resolve by hand: start from main, re-run #15's and #16's scripts, and commit the result.
-- **After #18 merges:** re-run the sponsor bar script so the bar comes back on the 6 I-75 corridor pages.
+- **After #18 merges:** done. The sponsor bar is still on the I-75 corridor pages (checked Dec 28).
 
 ## 3. Every open question and pick (Leah's call)
 
