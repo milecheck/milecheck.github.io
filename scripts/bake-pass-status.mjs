@@ -205,6 +205,7 @@ for (const job of jobs) {
   n++;
   const { slug, file } = job;
   let html = fs.readFileSync(file, 'utf8');
+  if (html.includes('<!-- sierra:start -->')) { skipped.push(`${job.page} (has its own live answer, scripts/bake-sierra.mjs)`); continue; }
   if (!META[slug]) { skipped.push(`${job.page} (no META)`); continue; }
   const passHtml = job.chains ? fs.readFileSync(path.join(SITE, 'passes', slug, 'index.html'), 'utf8') : html;
   const P = parsePass(passHtml, slug);
