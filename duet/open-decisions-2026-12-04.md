@@ -2,17 +2,17 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 25, 2026)
+# Website: everything open from Duet (updated Dec 28, 2026)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-## Start here, all repos (Dec 25, for Claude Desktop)
+## Start here, all repos (Dec 25, pointers re-checked Dec 28, for Claude Desktop)
 
 Leah, Dec 25: "push everything, have some instructions to do like whatever is important and quick, so that when I have Claude desktop, pull it, it knows what to do, because I don't have a lot of time today", then "Oh, and not just for the website, but for all of the sessions."
 
 Each repo has its own "Do these first" list. Work them in this order:
 
-1. `milecheck-native` PR 367 (main app): `docs/reviews/desktop-start-2026-12-25.md` on its branch. Its Dec 25 list.
+1. `milecheck-native` main app: `docs/reviews/desktop-start-2026-12-25.md`, now on `next-build` (PR 367 merged Dec 26).
 2. `milecheck-native` PR 255 (maps): the two maps jobs at the top of its description.
 3. `milecheck-native` PR 370 (dev-2): "Do these first" in that docs-only draft into `next-build`.
 4. `milecheck-native` PR 308 (licensing): the nine quick jobs at the top.
@@ -24,34 +24,39 @@ Each repo has its own "Do these first" list. Work them in this order:
 
 ## Website: do these first
 
-**Already done Dec 25, on Leah's yes:** #118, #116, #113, #112, #120, #121 and #119 merged and live. The app's road feed fix (`milecheck-native` PR 369) merged at 1:48 PM Pacific; the app channel reports it went live by itself. The storm thread checked the live site at 2:02 PM: the Grapevine shows no closure, and Highway 145 at South Fig Avenue, Madera, shows closed.
+**Updated Dec 28, about 5:50 AM Pacific** (main at `fc7c3799d`). Leah, Dec 28, in her main chat: "wrap all my comments up so far and send them in PRs to GitHub, and I'll have Claude desktop pull it in like 10 minutes and pick up where we left off". That's not a yes to merge anything.
 
-### The website's yes question for Leah (ask it with the other repos' questions)
+**Done since Dec 25, nothing to do:** #119 to #121 and the app's road feed fix (`milecheck-native` PR 369) are live. The closure check (#119) has run green every 12 hours since Dec 26. Desktop merged #231 to #263 and #265 to #272 on Dec 27 and 28 (map test pages, nav test, gear and tire size pages, Highway Report state picker #248 and #256, Chip in tab, Ask Roy keyboard fix, text size button, radar fade). #114 (the old Highway Report mockup) and #264 were closed without merging.
 
-> "Can I merge #122 and #123? #122: two pages, 'What highway am I on' and 'What mile marker am I at', count every view twice in Analytics. #123: California message signs about another road mark their own spot 'Closed' (I-405 and I-110 today); they'd read 'Road sign' instead, plus the road conditions pages fit the phone again."
+### The website's yes questions for Leah (ask them with the other repos' questions, most urgent first)
+
+> 1. "Can I merge #271, the Donner and Echo Summit storm pages ('Is I-80 open?')? Snow picks up Tuesday."
+> 2. "Can I merge #122 and #123? #122: two pages count every view twice in Analytics. #123: California message signs about another road mark their own spot 'Closed'; they'd read 'Road sign' instead."
+> 3. For #269 (car shipping article): "What did you change after reading it, what's your final price, and may we name the route, the car and the company?"
+
+### B) Needs Leah's yes or review, in this order
+
+1. **#271, Donner and Echo Summit storm pages (time-sensitive: snow picks up Tuesday Dec 29).** Live chain levels, closures and storm timing on an "Is I-80 open?" page plus the Donner and Echo Summit pages. Merges cleanly with main, #122 and #123. The storm thread keeps its description up to date, so read it there for the details and checks. Steps: Ready for review, then Squash and merge. *After merge:* Leah requests indexing in Search Console for the "Is I-80 open" page, Donner and Echo Summit (URL Inspection, then Request indexing). Check all three on a real phone. At the first chain control, check that the pages show it. *If not:* write what the page shows and what Caltrans shows in a new draft PR.
+2. **#269, car shipping article (ship, rent, Turo or drive, with a calculator).** Waits on Leah's review, her final price, and whether the route, the car and the shipping company may be named. Those details stay out of this public repo until she says so. The article thread keeps its description up to date. It conflicts with #271 on `search-index.json` only: merge whichever comes second after a refresh with main, then run `node scripts/build-search-index.mjs`. Phone-check before merge.
+3. **#122, two pages count views twice.** Merges cleanly. Steps: Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Expect their views to roughly halve; that's the fix. *If not:* revert the merge commit.
+4. **#123, message signs no longer marked "Closed" in California, and road conditions pages fit the phone again.** Merges cleanly, alone or with #122 in either order. Steps as above. *Worked if:* on `/road-conditions/california/` at phone width, sign spots about another road read "Road sign" and the page doesn't scroll sideways. *If not:* revert.
 
 ### A) No decision needed, in this order
 
-1. **Copy PR 369 into `next-build`** (it's in the app repo's list too; do it once). The app channel says it's still owed. Without it, the next sync brings the closure bug back. *Worked if:* `next-build` contains PR 369's commits. *If it conflicts:* stop and add a note to PR 369.
-2. **Check the closure check's first run (#119).** It runs at 4:37 AM and 4:37 PM Pacific, or start the "closure-check" workflow by hand. *Worked if:* green. *If red:* the log names each road. Compare each one with Caltrans before changing anything, and write what you found in a new draft PR or an issue.
-3. **Phone-check the storm pass pages (#116).** Open https://milecheckapp.com/passes/stevens/ , `/passes/crystal-mountain/`, `/passes/lookout/` and `/passes/echo-summit/` at phone width. *Worked if:* each answer matches the state DOT's own pass page (WSDOT for Stevens and Crystal Mountain, Montana and Idaho 511 for Lookout, Caltrans for Echo Summit), and nothing overlaps or scrolls sideways. *If not:* note the pass, what our page says and what the DOT says, in a new draft PR. Don't hand-edit pass pages, because a job rewrites them. Fix the generator or `scripts/bake-pass-status.mjs`.
-4. **Phone-check the November Highway Report by-state page (#113) and `/passes/grapevine/`.** *Worked if:* the report shows one copy, no stray text, and a gap between store buttons; the Grapevine says what Caltrans says. *If not:* same as above.
-5. **Search Console for #117** (needs Leah's Google sign-in; skip if you aren't signed in). Run URL Inspection on `https://milecheckapp.com/is-my-car-all-wheel-drive/` and `https://milecheckapp.com/chains-required-snoqualmie-pass/`. If either says "URL is not on Google", press Request indexing. *Worked if:* it says "URL is on Google" or "Indexing requested". *If not:* write what it says in #117.
-6. **GoFundMe profile to public.** Leah asked for this herself on Dec 18 ("make sure we do that"). In GoFundMe settings, set the profile to public, then open the fundraiser link from the dash page while signed out. *Worked if:* it opens signed out. *If not, or you can't sign in:* tell Leah in one line that it's still private. Change nothing else on the account.
-7. **Check other states' road conditions pages for the same message-sign mistake as #123** (a sign about another road marking its own spot "Closed"). Washington, Oregon, Vermont and Nevada are already checked; Colorado's list didn't load; the rest aren't checked. Open each state's `/road-conditions/<state>/` page and look for a "Closed" spot whose text is a sign message about a different road. *Worked if:* none. *If found:* list the state, road and sign text in #123 before it merges, or in a new draft PR after.
-8. **Not before Sun Dec 27: the Google Analytics "(not set)" check for #112.** Follow the steps in #112's checklist. *Worked if:* "(not set)" views are near zero from Dec 26. *If not:* list the pages in #112.
-
-### B) Needs Leah's yes
-
-1. **#122, two pages count views twice.** Safe any time, on its own. Its check passed and it merges cleanly. Steps: Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Expect their views to roughly halve in Analytics; that's the fix, not a traffic drop. *If not:* revert the merge commit.
-2. **#123, message signs no longer marked "Closed".** A sign about another road's closure (I-405 and I-110 in California on Dec 25) no longer marks its own spot "Closed"; it reads "Road sign". Second commit: road conditions pages fit the phone again (the one-row map key stretched them). 390 files, mostly 283 ski, 53 road conditions and 33 seasonal pages rebuilt by their generators. Its check passed; it merges cleanly, alone or with #122 in either order, and adds no new conflicts to the older PRs. Steps: Ready for review, then Squash and merge. *Worked if:* on `/road-conditions/california/` at phone width, the I-405 and I-110 sign spots read "Road sign" and the page doesn't scroll sideways. *If not:* revert the merge commit.
+1. **Check that PR 369's fix is in the app's `next-build`** (it's in the app repo's list too; do it once). On Dec 28, 369's two commits weren't on `next-build` by their own ids. They may have been copied under new ids, so check the code, not the commit ids. Without it, the next sync brings the closure bug back. *If it's missing:* add it to the app repo's list rather than copying here.
+2. **Google Analytics "(not set)" check for #112 (due now).** Follow the steps in #112. *Worked if:* "(not set)" views are near zero from Dec 26. *If not:* list the pages in #112.
+3. **Check the other states' road conditions pages for #123's sign mistake.** Washington, Oregon, Vermont and Nevada are done; Colorado's list didn't load. *If found:* list the state, road and sign text in #123.
+4. **Phone-check the storm pass pages** (Stevens, Crystal Mountain, Lookout and Echo Summit, live since Dec 25) against each state DOT's own pass page. *If wrong:* fix the generator or `scripts/bake-pass-status.mjs` in a new draft PR. Don't hand-edit pages that jobs rewrite.
+5. **Search Console for #117** (needs Leah's Google sign-in): URL Inspection, then Request indexing, for `/is-my-car-all-wheel-drive/` and `/chains-required-snoqualmie-pass/`.
+6. **GoFundMe profile to public** (Leah's own ask, Dec 18). Then open the link signed out. *If you can't:* tell her in one line.
+7. **#245 (camera symbol option A on the map test page)** was opened by Desktop on Dec 27 and isn't a draft. It merges cleanly. Merge it if it's done, or say what it's waiting on.
 
 ### C) Can wait (full list in sections 1 and 3)
 
-- Picks (mockups only), in Leah's order: the storm pass pages mockup (https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX) first, then #115 (ski day), then #114 (December report, after the storm), then the VIN link on chain pages (#117's notes). Build nothing until she picks.
-- #39 (9 picks) and #71 (picks and a phone check).
-- Left over from #112: the Google tag on 10 TV board pages, and the text size button missing on 28 road pages.
-- The 13 older PRs that conflict with main (section 2), and the privacy repo (#5, #2 and #4 conflict on `index.html`; #3 is clean).
+- Picks (mockups only): the storm pass pages mockup (https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX), #115 (ski day), and the VIN link on chain pages (#117's notes). The December Highway Report is done (#248, #256), so don't ask about #114.
+- #39 (9 picks), #71 (picks and a phone check; it now also conflicts on `assets/map-kit.js` after the radar change in #259).
+- Left over from #112: the Google tag on 10 TV board pages, and the text size button missing on 28 road pages (check this again after #255 moved the button).
+- The older PRs that conflict with main (section 2). #40 now conflicts on 8 files, including the two Geotab pages. The privacy repo is unchanged (#5, #2 and #4 conflict on `index.html`; #3 is clean).
 - Branches `claude/report-fix-shots` and `claude/pr110-shots` (section 5).
 
 ### When you finish
@@ -59,6 +64,8 @@ Each repo has its own "Do these first" list. Work them in this order:
 Write Leah a short summary: what's live now, what's left, and any check that failed. Record what you did here, or in the PR it belongs to.
 
 ## Where things stand
+
+Dec 28, about 5:50 AM Pacific: main at `fc7c3799d`. Open: #271, #269, #245, #123, #122, #117, #115, #85, #71, #40, #39, #38, #36, #21, #20, #19, #18, #17, #16, #15, #14, #13, #12, #11, #10. Since Dec 25, merged: #231 to #263 and #265 to #272 (Desktop), closed without merging: #114, #264. New conflict: #71 on `assets/map-kit.js`. #40 conflicts on 8 files now. The rest of the conflict list is unchanged.
 
 Checked on GitHub on Dec 25, 2026 at about 2:05 PM Pacific (main at `def2bffea`). Earlier full checks Dec 17 to Dec 23.
 
@@ -114,12 +121,14 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 
 ### Website repo (milecheck/milecheck.github.io)
 
-| Order | PR | What it does | State Dec 25 | Notes |
+| Order | PR | What it does | State Dec 28 | Notes |
 |---|---|---|---|---|
+| B1, urgent (Leah's yes) | #271 (draft) | "Is I-80 open?": live chain levels, closures and storm timing for Donner and Echo Summit | Can merge; clean with #122, #123; conflicts with #269 on `search-index.json` only | Snow picks up Tue Dec 29. After merge: Search Console indexing, phone check, check at first chain control. |
+| B1b (Leah's review) | #269 (draft) | Article: ship your car, rent, Turo or drive, with a calculator | Can merge; conflicts with #271 on `search-index.json` only | Waits on her review, final price, and whether route, car and company may be named (never in this repo until she says). Rebuild the search index for whichever merges second. |
 | B1 (Leah's yes) | #122 (draft) | "What highway am I on" and "What mile marker am I at" stop counting views twice; GA4 check flags any second loader | Can merge; all checks pass, 15 tests fail as on main | Their views roughly halve in Analytics after merge; that's the fix. Overlaps #40 (section 2). |
 | B2 (Leah's yes) | #123 (draft) | California message signs about another road read "Road sign", not "Closed"; road conditions pages fit the phone again | Can merge; clean with #122 either order; check passed | 390 files (generators re-run). Other states' signs not all checked (see "Do these first" A7). |
+| any time | #245 (Desktop's) | Map test page: camera symbol option A | Can merge | Desktop opened it Dec 27; merge if done. |
 | any time | #117 (draft) | Notes only: Google AI Overview named MileCheck on Snoqualmie AWD and chains (Dec 24) | Can merge | Not a page (`published: false`). Search Console steps below in section 4; its suggestions are picks in section 3. |
-| hold (picks) | #114 (draft) | Mockup only: easier Highway Report page on phones | Can merge | Four picks for Leah (section 3). Build nothing until she picks. |
 | hold (picks) | #115 (draft) | Mockup only: ski pages and Ask Roy answer "Should I ski tomorrow?" with Go, Maybe or Skip | Can merge | Picks for Leah (section 3). Build nothing until she picks. |
 | any time | #39 (draft) | Oregon and Idaho storm page: notes file and a noindex mockup only | Can merge | Nine picks for Leah (section 3). Merging it doesn't build the page. |
 | after phone check | #71 (draft) | Radar ideas A to F (clock time, progress dots, tap to pause, amber tag for old radar, refresh every 5 minutes, one radar switch on the weather page), one commit each | Can merge | Leah: drop any idea you didn't mean (revert its commit), then phone-check a pass page and the weather page before merging. F is untested. |
