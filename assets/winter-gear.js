@@ -43,6 +43,17 @@
     show(customModel,make.value==='other');
     update();
   }
+  // A car picked in the tire size lookup fills these in too.
+  document.addEventListener('mc:tire-car',e=>{
+    const c=e.detail,has=(f,v)=>[...f.options].some(o=>o.value===v);
+    year.value=c.year;
+    make.value=has(make,c.make)?c.make:'other';
+    changeMake();
+    if(make.value==='other'){customMake.value=c.make;customModel.value=c.model;}
+    else if(has(model,c.model)) model.value=c.model;
+    else{model.value='other';show(customModel,true);customModel.value=c.model;}
+    update();
+  });
   function update() {
     const size=tire.value.toUpperCase().replace(/\s/g,'');
     const valid=/^(?:LT|P|ST)?\d{3}\/\d{2}R\d{2}(?:\.5)?(?:LT)?$/.test(size);

@@ -53,6 +53,8 @@
     }
     fill(tr, rows.length ? 'Choose trim or wheel size' : (md.value && !yr.value ? 'Choose a year first' : 'Choose a model first'),
       rows.map(function (r, i) { return [r[2] + ': ' + r[3] + (r[4] ? ' front, ' + r[4] + ' rear' : ''), String(i)]; }).concat(rows.length ? [['Mine is not listed, or I am not sure', 'x']] : []));
+    // The chains guide has a second set of vehicle boxes for mats and covers. Share the pick with it.
+    if (rows.length) document.dispatchEvent(new CustomEvent('mc:tire-car', { detail: { year: yr.value, make: mk.value, model: md.value } }));
     if (yr.value && mk.value && !md.value && md.disabled) say('We do not have your car in our table. Read the size off the side of your tire or the sticker inside the driver\u2019s door, then type it below.');
   }
   function pick() {
@@ -69,6 +71,8 @@
   md.addEventListener('change', trims);
   tr.addEventListener('change', pick);
   input.addEventListener('input', function () { if (filled && input.value !== filled) { filled = ''; tr.value = ''; say(''); } });
+
+  if (box.closest('form')) box.closest('form').addEventListener('reset', function () { setTimeout(function () { filled = ''; yr.value = ''; mk.value = ''; models(); }); });
 
   // A decoded VIN fills in the car. It cannot give the size.
   var flat = function (s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
