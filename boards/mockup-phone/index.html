@@ -89,6 +89,15 @@ const CASES={live:"Live reports, right now",open:"Open road",closure:"Closure",s
 const tzAt=m=>P.tzEast&&m>=P.tzEast.from?P.tzEast.tz:P.tz,TZ=tzAt(P.mile);
 const MPA=P.cameras.map(c=>({mp:c.mp,lat:c.lat,lon:c.lon}));
 /* --- reading the reports: same rules as the live boards, copied from their script --- */
+function estimateMp(lat, lon) {
+  const s = MPA.map((a2) => ({ mp: a2.mp, d: miles(lat, lon, a2.lat, a2.lon) })).sort((x, y) => x.d - y.d);
+  const [a, b] = s;
+  if (a.d < 0.6) return Math.round(a.mp);
+  return Math.round(a.mp + (b.mp - a.mp) * (a.d / (a.d + b.d)));
+}
+function escapeText(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
 function cleanTxt(s) {
   return (s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
