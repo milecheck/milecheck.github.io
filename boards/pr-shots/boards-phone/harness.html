@@ -3,7 +3,7 @@
 figure{margin:0}figcaption{font-weight:700;padding:0 0 4px}.box{overflow:hidden;background:#fff}iframe{border:0;display:block;transform-origin:0 0;background:#fff}
 pre{background:#111;color:#dfe;padding:10px;margin:10px;white-space:pre-wrap;font-size:11px}</style></head><body><div id="w"></div><pre id="out" hidden></pre>
 <script>
-// ?p=page path or full address  &s=375x553,393x660  &m=made-up case  &z=scale  &live=1 (load the address itself)  &r=1 (print the measurements)
+// ?p=page path or full address  &s=375x553,393x660  &m=made-up case  &z=scale  &live=1 (load the address itself)  &r=1 (print the measurements)  &x=1 (take each page away once measured)
 const q=new URLSearchParams(location.search),W=document.getElementById('w'),out=document.getElementById('out');
 const pages=q.get('p').split(','),sizes=(q.get('s')||'375x553,393x660,430x740').split(','),mocks=(q.get('m')||'').split(','),z=+(q.get('z')||1),live=q.get('live')==='1',wait=+(q.get('w')||5000);
 const root=location.pathname.split('/boards/pr-shots/')[0];
@@ -48,6 +48,6 @@ function measure(win){const d=win.document,vw=win.innerWidth,vh=win.innerHeight,
   const inj='<base href="https://milecheckapp.com/">'+(m?'<script>window.__MILE__='+mile+';('+stub.toString().replace('__RID__',rid)+')('+JSON.stringify(m)+')<\/script>':'');
   t=t.replace(/<head[^>]*>/i,x=>x+inj);
   await new Promise(ok=>{fr.onload=ok;fr.srcdoc=t});
-  if(q.get('r')==='1'){await new Promise(r=>setTimeout(r,wait/ (pages.length*mocks.length*sizes.length>6?3:1)));let a;try{a=measure(fr.contentWindow)}catch(e){a=['ERR '+e.message]}rep+='## '+p+' '+s+' '+m+'\n'+(a.join('\n')||'clean')+'\n'}}
+  if(q.get('r')==='1'){await new Promise(r=>setTimeout(r,wait/ (pages.length*mocks.length*sizes.length>6?3:1)));let a;try{a=measure(fr.contentWindow)}catch(e){a=['ERR '+e.message]}if(q.get('x')==='1')fg.remove();rep+='## '+p+' '+s+' '+m+'\n'+(a.join('\n')||'clean')+'\n'}}
  if(rep){out.hidden=false;out.textContent=rep+'DONE'}})();
 </script></body></html>
