@@ -53,7 +53,7 @@ function block(folder, slugs, data, month) {
   const us = slugs.filter((s) => !CANADA.has(s)), ca = slugs.filter((s) => CANADA.has(s));
   const opts = (list) => list.map((s) => `<option value="${esc(folder)}/${esc(s)}.html">${esc(nameOf(s))}</option>`).join('');
   const select = (id, cls) => `<select id="${id}" class="${cls}" onchange="if(this.value)location.href=this.value"><option value="">Choose your state or province</option><optgroup label="United States">${opts(us)}</optgroup>${ca.length ? `<optgroup label="Canada">${opts(ca)}</optgroup>` : ''}</select>`;
-  const css = `<style>.rp-top{margin:4px 0 22px;padding:14px 16px 16px;background:#eef6f1;border:2px solid #0f7a4f;border-radius:12px;}.rp-top label{display:block;margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.25;color:#0E1116;}.rp-sel{display:block;width:100%;max-width:420px;min-height:48px;box-sizing:border-box;padding:10px 12px;font-size:17px;font-weight:600;color:#0E1116;background:#fff;border:1px solid #0f7a4f;border-radius:8px;}.rp-about{margin:0 0 22px;border:1px solid #E4E7EA;border-radius:10px;padding:0 14px;}.rp-about summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;}</style>`;
+  const css = `<style>.rp-top{margin:4px 0 22px;padding:14px 16px 16px;background:#eef6f1;border:2px solid #0f7a4f;border-radius:12px;}.rp-top label{display:block;margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.25;color:#0E1116;}.rp-sel{display:block;width:100%;max-width:420px;min-height:48px;box-sizing:border-box;padding:10px 12px;font-size:17px;font-weight:600;color:#0E1116;background:#fff;border:1px solid #0f7a4f;border-radius:8px;}.method-fold.rp-about{margin:0 0 14px;}.method-fold.rp-about summary{min-height:44px;display:flex;align-items:center;padding:0;}</style>`;
   const top = `<div class="rp-top" id="your-state"><label for="rp-top-sel">See your state's report</label>${select('rp-top-sel', 'rp-sel')}</div>`;
   const bar = '', js = '';
   return `${START}${css}${top}${js}${bar}${END}`;
@@ -70,13 +70,27 @@ for (const f of readdirSync(BLOG).sort()) {
   const slugs = readdirSync(resolve(BLOG, folder)).filter((x) => x.endsWith('.html') && x !== 'index.html').map((x) => x.slice(0, -5)).sort();
   const p = resolve(BLOG, f);
   const html = readFileSync(p, 'utf8');
-  const clean = html.replace(BLOCK_RE, '').replace(/<details class="rp-about" id="rp-about"><summary>About this report<\/summary>([\s\S]*?)<\/details>/, '$1');
-  const lead = /<p class="article-lead">[\s\S]*?<\/p>/.exec(clean);
-  if (!lead) { bad.push(`${f}: no <p class="article-lead"> to put the picker under`); continue; }
-  const at = lead.index + lead[0].length;
-  const month = m[1][0].toUpperCase() + m[1].slice(1);
-  const fold = `<details class="rp-about" id="rp-about"><summary>About this report</summary>${lead[0]}</details>`;
-  const out = clean.slice(0, lead.index) + '<!-- statepick:start -->' + block(folder, slugs).slice(START.length, -END.length) + '<!-- statepick:end -->' + fold + clean.slice(at);
+  // One folded "About this report" section sits right under the picker, so the report starts on the first screen.
+  // Leah 2026-12-27: the old "About this report" fold and the "Where these numbers come from" fold repeated each other.
+  let clean = html.replace(BLOCK_RE, '');
+  clean = clean.replace(/<details class="rp-about" id="rp-about"><summary>About this report<\/summary>[\s\S]*?<\/details>/, '');
+  clean = clean.replace(/\n?[ \t]*<p class="article-lead">[\s\S]*?<\/p>/, ''); // the lead repeats the recap section below
+  const mf = /\n?[ \t]*<details class="method-fold( rp-about)?"[^>]*><summary>[\s\S]*?<\/summary><div class="method-box">([\s\S]*?)<\/div><\/details>/.exec(clean);
+  if (!mf) { bad.push(`${f}: no method-fold (where the numbers come from) to merge into the About section`); continue; }
+  const longText = mf[2];
+  const scope = /published by (.+?), from a daily copy/.exec(longText), win = /daily copy taken (.+?)\.(?= |$)/.exec(longText);
+  let body = longText;
+  if (!mf[1]) {
+    if (!scope || !win) { bad.push(`${f}: cannot read source line from the method text`); continue; }
+    const four = /Alaska, Arizona, Montana and Utah/.test(longText) ? ' Alaska, Arizona, Montana and Utah post roadwork as road conditions, so each roadwork condition is counted once per route, milepost and description.' : '';
+    body = `Counts are unique alerts published by ${scope[1]}, from a daily copy taken ${win[1]}. Each alert is counted once, and alerts posted and removed between two daily copies are not counted, so these figures show what each feed published, not every event on the road.${four}`;
+  }
+  clean = clean.replace(mf[0], '');
+  const by = /<p class="article-byline">[\s\S]*?<\/p>/.exec(clean);
+  if (!by) { bad.push(`${f}: no <p class="article-byline"> to put the picker under`); continue; }
+  const at = by.index + by[0].length;
+  const fold = `<details class="method-fold rp-about" id="rp-about"><summary>About this report and where the numbers come from</summary><div class="method-box">${body}</div></details>`;
+  const out = clean.slice(0, at) + '\n      ' + block(folder, slugs) + fold + clean.slice(at);
   if (out === html) { ok++; continue; }
   if (CHECK) { bad.push(`${f}: state picker missing or out of date (run node scripts/add-report-state-picker.mjs)`); continue; }
   writeFileSync(p, out); changed++;
