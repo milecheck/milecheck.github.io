@@ -489,7 +489,7 @@ function chSnap(fs){const L0=R&&R.line;if(!L0||L0.length<3)return false;if(!R.dl
   for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-p[0])*kx,ay=(ln[k-1][1]-p[1])*ky,bx=(ln[k][0]-p[0])*kx,by=(ln[k][1]-p[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;if(L2<1)continue;
     const cs=(dx*tx+dy*ty)/(Math.sqrt(L2)*tl),one=f.properties.f===1;if(one?cs<.94:Math.abs(cs)<.94)continue;// one-way tile lines are digitised in the travel direction, so only same-direction ones count (the other carriageway is never ours)
     let t=-(ax*dx+ay*dy)/L2;t=t<0?0:t>1?1:t;const qx=ax+dx*t,qy=ay+dy*t,d=Math.hypot(qx,qy);if(d<60)near=true;if((f.properties.f===2&&d<bd)||(one&&d<bd&&d<8)){bd=d;best=[p[0]+qx/kx,p[1]+qy/ky];bl=ln}}}
-  if(best&&bl&&dTo(bl,L0[j-1],kx,ky)<25&&dTo(bl,L0[j+1],kx,ky)<25){if(bd>.4){L[j]=best;moved=true}R.snap[j]=3}else if(best)R.snap[j]=2;else if(near)R.snap[j]++}
+  if(best&&bl&&dTo(bl,L0[j-1],kx,ky)<25&&dTo(bl,L0[j+1],kx,ky)<25){if(bd>.4){L[j]=best;moved=true}R.snap[j]=1}else if(best)R.snap[j]=2;else if(near)R.snap[j]++}
  if(moved)for(const c of RCH)c.pts=L.slice(c.a,c.b+1);
  return moved}
 function chRefine(){if(!nav||!RCH.length||!map.getSource('ln'))return;const now=performance.now();if(now-chLast<1200)return;chLast=now;
