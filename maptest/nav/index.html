@@ -467,14 +467,28 @@ $('fFrom').addEventListener('focus',()=>{if($('fFrom').value==='My location')$('
 // Fix: route features carry o (1 = two-way road, 0 = one-way, ramp, motorway/divided carriageway whose line is already the carriageway). Drawn with line-offset to the RIGHT of travel
 // by half a lane (matches the lane ribbon width, 'lnr'), and the car dot gets the same offset in metres. Zoom 14+ only. o is smoothed along the route so it never jumps.
 let RCH=[];
-function chSmooth(){const n=RCH.length;for(let j=0;j<n;j++){let t=0,c=0;for(let k=Math.max(0,j-3);k<=Math.min(n-1,j+3);k++){t+=RCH[k].o0;c++}RCH[j].o=Math.round(t/c*20)/20}}
+function chSmooth(){const n=RCH.length;for(let j=0;j<n;j++){let t=0,c=0;for(let k=Math.max(0,j-3);k<=Math.min(n-1,j+3);k++){if(k!==j&&Math.abs(RCH[k].dm-RCH[j].dm)>150)continue;t+=RCH[k].o0;c++}RCH[j].o=Math.round(t/c*20)/20}}// neighbours count only within 150 m, so long chunks on a sparse route line do not blend a refined road with an unrefined one
 function chPush(){try{map.getSource('route').setData({type:'FeatureCollection',features:RCH.map(c=>({type:'Feature',properties:{o:c.o},geometry:{type:'LineString',coordinates:c.pts}}))})}catch(e){}}
-function chBuild(r){RCH=[];const L=r.line;if(!L||L.length<2)return;let a=0,acc=0;for(let i=1;i<L.length;i++){acc+=hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]);if(acc>=60||i===L.length-1){RCH.push({a,b:i,pts:L.slice(a,i+1),o0:((r.cl&&r.cl[a]===0)||(r.tw&&r.tw[a]))?0:1,o:1,done:0,tries:0});a=i;acc=0}}chSmooth()}
+function chBuild(r){RCH=[];const L=r.line;if(!L||L.length<2)return;let a=0,acc=0,cd=0,ad=0;for(let i=1;i<L.length;i++){const sg=hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]);acc+=sg;cd+=sg;if(acc>=60||i===L.length-1){RCH.push({dm:(ad+cd)/2,a,b:i,pts:L.slice(a,i+1),o0:((r.cl&&r.cl[a]===0)||(r.tw&&r.tw[a]))?0:1,o:1,done:0,tries:0});a=i;acc=0;ad=cd}}chSmooth()}
 function chAt(i){let lo=0,hi=RCH.length-1;while(lo<hi){const m=(lo+hi)>>1;if(RCH[m].b<i)lo=m+1;else hi=m}return RCH[lo]}
 let chLast=0;
+// Snap route vertices onto the lane-tile road centreline (Leah 12/27: "wrong side of road again", SR 99 at N 70th). The router line can sit 5 to 15 m off the real road
+// (southbound it was 10 m west of the centreline, on the shoulder; northbound it was on the centreline). Everything draws from R.line, so moving the vertices fixes the puck,
+// the ribbon and the lane pop-up together. Only two-way tile roads (f=2) and only roughly parallel ones, 20 m cap. Then the half-lane right offset puts us in the right lane.
+function chSnap(fs){const L=R&&R.line;if(!L||L.length<3)return false;if(!R.snap)R.snap=new Uint8Array(L.length);let moved=false;
+ for(let j=Math.max(1,nav.i-2);j<L.length-1;j++){if(nav.cum[Math.min(j,nav.cum.length-1)]-nav.d>1800)break;if(R.snap[j]>=3)continue;
+  const p=L[j],kx=Math.cos(p[1]*Math.PI/180)*111320,ky=110540,u1x=(p[0]-L[j-1][0])*kx,u1y=(p[1]-L[j-1][1])*ky,u2x=(L[j+1][0]-p[0])*kx,u2y=(L[j+1][1]-p[1])*ky,l1=Math.hypot(u1x,u1y),l2=Math.hypot(u2x,u2y);if(l1<5||l2<5)continue;
+  if((u1x*u2x+u1y*u2y)/(l1*l2)<.9)continue;// route turns here, leave it
+  const tx=u1x/l1+u2x/l2,ty=u1y/l1+u2y/l2,tl=Math.hypot(tx,ty);let best=null,bd=20,near=false;
+  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-p[0])*kx,ay=(ln[k-1][1]-p[1])*ky,bx=(ln[k][0]-p[0])*kx,by=(ln[k][1]-p[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;if(L2<1)continue;
+    const cs=(dx*tx+dy*ty)/(Math.sqrt(L2)*tl),one=f.properties.f===1;if(one?cs<.9:Math.abs(cs)<.9)continue;// one-way tile lines are digitised in the travel direction, so only same-direction ones count (the other carriageway is never ours)
+    let t=-(ax*dx+ay*dy)/L2;t=t<0?0:t>1?1:t;const qx=ax+dx*t,qy=ay+dy*t,d=Math.hypot(qx,qy);if(d<60)near=true;if((f.properties.f===2&&d<bd&&d<20)||(one&&d<bd&&d<12)){bd=d;best=[p[0]+qx/kx,p[1]+qy/ky]}}}
+  if(best&&bd>.4){L[j]=best;R.snap[j]=9;moved=true}else if(best)R.snap[j]=9;else if(near)R.snap[j]++}
+ if(moved)for(const c of RCH)c.pts=L.slice(c.a,c.b+1);
+ return moved}
 function chRefine(){if(!nav||!RCH.length||!map.getSource('ln'))return;const now=performance.now();if(now-chLast<1200)return;chLast=now;
  let fs;try{fs=map.querySourceFeatures('ln',{sourceLayer:'lanes',filter:['==',['get','k'],'road']})}catch(e){return}if(!fs.length)return;
- let ch=false,cnt=0;const c0=chAt(nav.i).a;
+ let ch=chSnap(fs),cnt=0;const c0=chAt(nav.i).a;
  for(let j=0;j<RCH.length&&cnt<14;j++){const c=RCH[j];if(c.done||c.b<c0-1||nav.cum[Math.min(c.a,nav.cum.length-1)]-nav.d>1800)continue;cnt++;c.tries++;
   const m=c.pts[c.pts.length>>1],kx=Math.cos(m[1]*Math.PI/180)*111320,ky=110540;let best=null,bd=1e9;
   for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-m[0])*kx,ay=(ln[k-1][1]-m[1])*ky,bx=(ln[k][0]-m[0])*kx,by=(ln[k][1]-m[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd){bd=d;best=f.properties}}}
