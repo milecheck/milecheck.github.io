@@ -400,6 +400,8 @@ async function loadSierra() {
   }));
   return { raw: _raw, now: Date.now() };
 }
+const waysOf = (a) => { const d = a.map((x) => x.dir).filter((x, i, l) => l.indexOf(x) === i); return d.length > 1 ? "both directions" : d[0].toLowerCase(); };
+const stretchOf = (a) => (a[0].name === a[a.length - 1].name ? "at " + a[0].name : a[0].name + " to " + a[a.length - 1].name) + ", " + waysOf(a) + ".";
 // Order: closed, held, a sign that says closed, chains, storm warning, nothing listed. A source that fails says so.
 function paintStatus(q, inc, alerts) {
   if (!CASE) q.raw.inc = { j: inc, t: Date.now() };
@@ -415,14 +417,15 @@ function paintStatus(q, inc, alerts) {
   else if (storm) set("warn", top.event, noClose);
   else set("ok", "No closures reported", noClose);
   const line = (id, label, r, text) => { document.getElementById(id).innerHTML = "<b" + (r.s === "warn" ? "" : ' class="none"') + ">" + label + "</b> " + escapeText(text); };
-  line("chainLine", "Chains:", ch, p.chain.chain ? ch.v.replace(/ is up$/, "") + ". " + ch.sub.replace(/R\d at/g, "at").split(/ \d+ more| Trucks have/)[0] : ch.s === "unknown" ? "unknown right now. Carry them and follow the signs." : ch.v === "None posted" ? "none posted by Caltrans." : ch.v + ".");
+  line("chainLine", "Chains:", ch, p.chain.chain ? "up to " + ch.v.replace(/ is up$/, "") + ", " + stretchOf(p.chain.pts.filter((x) => x.rank >= 2 && x.rank <= 5)) + " " + (ch.means || []).slice(0, 2).join(" ") : ch.s === "unknown" ? "unknown right now. Carry them and follow the signs." : ch.v === "None posted" ? "none posted by Caltrans." : "no level posted while the road is closed or held.");
   line("stormLine", "Weather:", al, al.s === "warn" ? (storm && road.s !== "bad" && !p.chain.chain && road.s !== "warn" && road.s !== "unknown" ? "" : top.event + ", ") + cut(al.sub).replace(/\.$/, "").replace(/^N/, storm && sv.textContent === top.event.toUpperCase() ? "N" : "n") + "." : al.s === "unknown" ? "the weather service isn't answering." : "no warnings in effect.");
-  ["Eastbound", "Westbound"].forEach((d) => {
-    const c = p.chain.ok ? p.chain.pts.filter((x) => x.code === "RC" && x.dir === d) : [];
-    if (!c.length) return;
-    const near = c.slice().sort((a, b) => Math.abs(a.mm - P.mile) - Math.abs(b.mm - P.mile))[0];
-    alerts.push({ kind: "alert", name: "Closed · " + c[0].name + " to " + c[c.length - 1].name, mp: near.mm, stop: true, at: q.now / 1e3, stretch: c.length > 1, when: "", dir: d[0] + "B lanes", upd: "", details: ["Caltrans lists " + d.toLowerCase() + " I-80 as closed to traffic between these points."], delayMissing: false, st: "stop" });
-  });
+  const rc = p.chain.ok ? p.chain.pts.filter((x) => x.code === "RC") : [];
+  if (rc.length) {
+    const a = rc[0].mm, z = rc[rc.length - 1].mm, west = Math.abs(a - P.mile) > Math.abs(z - P.mile), end = P.mile < a ? a : P.mile > z ? z : P.mile;
+    const mp = Math.abs(end - P.mile) >= 1 ? end : west ? P.mile - .1 : P.mile + .1;
+    sd.textContent = "Caltrans: " + stretchOf(rc);
+    alerts.push({ kind: "alert", name: "Closed \xB7 " + rc[0].name + " to " + rc[rc.length - 1].name, mp, stop: true, at: q.now / 1e3, stretch: end !== P.mile, when: "", dir: waysOf(rc), upd: ago(p.chain.at / 1e3), details: ["Caltrans lists I-80 as closed to traffic between these points."], delayMissing: false, st: "stop" });
+  }
 }
 async function poll() {
   try {
@@ -461,7 +464,7 @@ async function poll() {
       let type = TYPE[r["event-type-id"]] || "Notice";
       if (type === "Closure" && !full) type = /ramp|exit/i.test(t) ? "Ramp closure" : "Lane closure";
       if (type === "Notice" && /ramp/i.test(t)) type = "Ramp work";
-      const ld = String(sl["location-desc"] || String(L["location-name"] || "").split(",")[0]).replace(/^I-?\d+,?\s*/i, "").trim();
+      const ld = String(sl["location-desc"] || (String(L["location-name"] || "").match(/^[A-Z][A-Za-z .']{2,24}(?=,|$)/) || [""])[0].replace(/^.*\b(ramp|of)\b.*$/i, "")).replace(/^I-?\d+,?\s*/i, "").trim();
       const awayFrom = /\bmiles?\s+(?:north|south|east|west)\w*\s+of\b/i.test(ld);
       const known = mpOf(sl, "start") != null || mpOf(el, "end") != null, town = nearTown(mp);
       const span = known ? Math.round(hi) - Math.round(lo) >= 1 ? "mileposts " + Math.round(lo) + " to " + Math.round(hi) : "milepost " + Math.round(lo) : town ? "near " + town : "";
