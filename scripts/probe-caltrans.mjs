@@ -1,16 +1,19 @@
-// Temporary: read Caltrans's 12 closure files and our California feed once, print how closures are worded. Branch is deleted after.
-import fs from 'node:fs'; import zlib from 'node:zlib';
-const UA = { headers: { 'User-Agent': 'MileCheck-ClosureCheck/1.0 (+https://milecheckapp.com)' } };
-const get = async (u) => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, UA); if (r.ok) return await r.json(); } catch {} await new Promise((s) => setTimeout(s, 3000)); } console.log('UNREAD', u); return null; };
-fs.mkdirSync('out', { recursive: true });
-const rows = [];
-for (let d = 1; d <= 12; d++) { const j = await get(`https://cwwp2.dot.ca.gov/data/d${d}/lcs/lcsStatusD${String(d).padStart(2, '0')}.json`); if (j) { rows.push(...j.data); console.log('D' + d, j.data.length); } }
-const feed = await get('https://api.milecheckapp.com/incidents?state=CA');
-fs.writeFileSync('out/lcs.json', JSON.stringify(rows)); fs.writeFileSync('out/feed.json', JSON.stringify(feed));
-const T = /^(Mainline|Conventional Hwy|Toll Bridge|Tunnels\/Tubes)$/i, n = {};
-for (const r of rows) { const c = (r.lcs || r).closure || {}; if (!T.test(c.facility || '')) continue; const k = `${c.typeOfClosure}|${c.lanesClosed}|${c.totalExistingLanes}`; n[k] = (n[k] || 0) + 1; }
-console.log('TYPES ' + zlib.gzipSync(JSON.stringify(n)).toString('base64'));
-const full = rows.map((r) => r.lcs || r).filter((l) => T.test((l.closure || {}).facility || '') && /full/i.test(l.closure.typeOfClosure || ''));
-console.log('FULL through', full.length, 'not All', full.filter((l) => !/\ball\b/i.test(l.closure.lanesClosed || '')).length);
-const dump = (name, x) => { const b = zlib.gzipSync(JSON.stringify(x), { level: 9 }).toString('base64'); for (let i = 0; i < b.length; i += 6000) console.log(`@@${name} ` + b.slice(i, i + 6000)); };
-dump('LCS', rows); dump('FEED', feed);
+import zlib from 'node:zlib';
+const UA='MileCheck-ClosureCheck/1.0 (+https://milecheckapp.com)';
+const out=(n,v)=>{const b=zlib.gzipSync(typeof v==='string'?v:JSON.stringify(v)).toString('base64');for(let i=0,k=0;i<b.length;i+=20000,k++)console.log(`@@${n}@@${k}@@${b.slice(i,i+20000)}`);};
+const get=async(n,u,f)=>{try{const r=await fetch(u,{headers:{'User-Agent':UA,Origin:'https://milecheckapp.com'},signal:AbortSignal.timeout(60000)});const h={};for(const k of ['access-control-allow-origin','cache-control','last-modified','date','content-type','age'])h[k]=r.headers.get(k);console.log('HEAD',n,r.status,u,JSON.stringify(h));const t=await r.text();let j;try{j=JSON.parse(t);}catch{j=t;}out(n,f?f(j):j);return j;}catch(e){console.log('ERR',n,u,e.message);}};
+const road=/^(I-80|US-50)$/;
+await get('cc3','https://cwwp2.dot.ca.gov/data/d3/cc/ccStatusD03.json');
+await get('lcs3','https://cwwp2.dot.ca.gov/data/d3/lcs/lcsStatusD03.json',j=>({n:j.data.length,data:j.data.filter(x=>road.test((x.lcs.location.begin||{}).beginRoute||''))}));
+await get('cms3','https://cwwp2.dot.ca.gov/data/d3/cms/cmsStatusD03.json',j=>({n:j.data.length,data:j.data.filter(x=>road.test(x.cms.location.route))}));
+for(const s of ['CA','NV']){await get('inc'+s,'https://api.milecheckapp.com/incidents?state='+s,j=>({...j,'incident-reports':(j['incident-reports']||[]).filter(a=>/80|50/.test((a.location||{})['route-id']||''))}));}
+await get('cond','https://api.milecheckapp.com/conditions?state=CA');
+for(const [n,la,lo] of [['donner',39.3155,-120.3280],['echo',38.8131,-120.0297]]){
+ const p=await get('pt_'+n,`https://api.weather.gov/points/${la},${lo}`);
+ await get('al_'+n,`https://api.weather.gov/alerts/active?point=${la},${lo}`);
+ if(p&&p.properties){await get('fc_'+n,p.properties.forecast);await get('gr_'+n,p.properties.forecastGridData,j=>{const q=j.properties;return {updateTime:q.updateTime,elevation:q.elevation,snowfallAmount:q.snowfallAmount,windGust:q.windGust,snowLevel:q.snowLevel,iceAccumulation:q.iceAccumulation};});}
+}
+for(const o of ['STO','REV']){const l=await get('list_'+o,`https://api.weather.gov/products/types/AFD/locations/${o}`,j=>(j['@graph']||[]).slice(0,2));const id=l&&l['@graph']&&l['@graph'][0].id;if(id)await get('afd_'+o,`https://api.weather.gov/products/${id}`);}
+await get('raw','https://raw.githubusercontent.com/milecheck/milecheck.github.io/main/data/gas-prices.json',j=>typeof j);
+await get('roads80','https://roads.dot.ca.gov/roadscell.php?roadnumber=80');
+await get('roads50','https://roads.dot.ca.gov/roadscell.php?roadnumber=50');
