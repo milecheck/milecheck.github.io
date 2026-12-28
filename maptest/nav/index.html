@@ -672,7 +672,7 @@ function schedOf(q){let tx=[q.hd,q.d,q.cm,q.rc].join(' ').toLowerCase().replace(
  if(uniq.length>1||vague||(dated&&(rg.length>0||all.length>0)))unsure=true;
  return {days,hrs:uniq.length===1?rg[0]:null,unsure,has:!!(days||uniq.length||vague)}}
 // 'yes' scheduled then, 'no' outside the reported hours, 'unk' cannot tell (treated as active when planning)
-function whenOf(q,tp){if(q.clr)return 'yes';const s0=tmsOf(q.st),e0=tmsOf(q.en);if(s0==null&&e0==null)return 'unk';
+function whenOf(q,tp){if(q.clr||q.lt)return 'yes';const s0=tmsOf(q.st),e0=tmsOf(q.en);if(s0==null&&e0==null)return 'unk';
  if(s0!=null&&tp<s0)return 'no';if(e0!=null&&tp>e0)return 'no';
  if(q.t==='Crash'&&tp-Date.now()>6*36e5)return 'unk';
  const sc=schedOf(q);if(sc.unsure)return 'unk';if(!sc.has)return 'yes';
@@ -708,6 +708,8 @@ function clrHits(near){if(!CLR||!R||!R.steps)return [];const nm=[...new Set((R.s
   cand.push({r,at,inch,name,tun,lo,la})}
  cand.sort((a,b)=>a.at-b.at);const keep=[];for(const c of cand){const l=keep[keep.length-1];if(l&&c.at-l.at<400){if(c.inch<l.inch)keep[keep.length-1]=c}else keep.push(c)}
  return keep.map(c=>{const clr=cFtIn(c.inch);return {f:{type:'Feature',properties:{t:c.tun?'Tunnel':'Low clearance',r:c.name.replace(/ \((I|D|B)\)$/,''),hd:'Reported measured clearance: '+clr+(c.tun?' (tunnel)':'')+'. Posted restrictions may differ. Check signs. Coverage is incomplete.',d:'WSDOT measured clearance, Washington only. It can differ from the posted sign. This is information, not a check that your vehicle fits.',st:'',en:'',up:'',c:0,clr},geometry:{type:'Point',coordinates:[c.lo,c.la]}},kind:'clr',col:'#7c3aed',at:c.at}})}
+// Lane traps (prototype, WA only, OFF unless the page is opened with ?lanetraps=1). Estimated from DOT data, unverified until a field drive.
+let LT=null;if(new URLSearchParams(location.search).get('lanetraps')==='1'){const s=document.createElement('script');s.src='lanetraps.js';s.onload=()=>fetch('lane-traps-wa.json').then(r=>r.ok?r.json():null).then(j=>{if(j){LT=j.rows;onRoute()}}).catch(()=>{});document.head.appendChild(s)}
 // On this route: closures and crashes, other alerts, and cameras (one per half mile) within 150 m of the route line, in driving order.
 function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}R.hits=[];
  const L=R.line,cum=[0];for(let i=1;i<L.length;i++)cum.push(cum[i-1]+hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]));
@@ -717,6 +719,7 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
  for(const [fc,kind,col] of [[LIVE.clos,'clos','#dc2626'],[LIVE.alerts,'alert','#f59e0b'],[LIVE.cams,'cam','#0e7490']])
   for(const f of fc.features){const [d,at]=near(f.geometry.coordinates);if(d<=150)hits.push({f,kind,col,at})}
  try{hits.push(...clrHits(near))}catch(e){}
+ try{if(LT&&window.__laneHits)hits.push(...window.__laneHits(LT,near,L,cum,R.cl))}catch(e){}
  hits.sort((a,b)=>a.at-b.at);
  {let last=-1e9;const keep=[];for(const h of hits){if(h.kind==='cam'){if(h.at-last<800)continue;last=h.at}keep.push(h)}hits.length=0;hits.push(...keep)}
  R.hits=hits;twSum(hits);const clrNote=CLRERR?'<small class="clrn">Low-clearance data did not load. A missing warning does not mean there is no restriction. Check signs.</small>':(CLR&&routeInWA()?'<small class="clrn">Clearances are WSDOT measured values, Washington only, and coverage is incomplete. Posted restrictions may differ. Check signs.</small>':'');if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>'+clrNote:clrNote;return}
@@ -738,10 +741,11 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
    if(!ok)map.flyTo({center:c,zoom:z,pitch:map.getPitch(),bearing:map.getBearing(),padding:pad,duration:rm?0:1100,essential:!rm})};
   const pick=()=>{rows.forEach(x=>x.classList.remove('on'));b.classList.add('on');openCard(h.f,h.kind);fly()};
   if(h.kind==='cam'){b.onclick=pick;return}
-  const c=q.clr?{type:q.t,delay:'',dates:'Measured height '+q.clr,sched:'',hasDates:true}:cInfo(q);if(TW.mode!=='now'&&R&&!q.clr){const w=whenOf(q,twStart()+R.secs*1000*h.at/Math.max(1,R.m));h.when=w;b.classList.add('w-'+w);const ws=document.createElement('b');ws.className='wst '+w;ws.textContent={yes:'Scheduled during your trip',no:'Outside reported work hours',unk:'Schedule unclear, plan for it'}[w];b.querySelector('.ch small').after(ws)}
+  const c=q.lt?{type:q.t,delay:'',dates:q.adv,sched:'',hasDates:true}:q.clr?{type:q.t,delay:'',dates:'Measured height '+q.clr,sched:'',hasDates:true}:cInfo(q);if(TW.mode!=='now'&&R&&!q.clr&&!q.lt){const w=whenOf(q,twStart()+R.secs*1000*h.at/Math.max(1,R.m));h.when=w;b.classList.add('w-'+w);const ws=document.createElement('b');ws.className='wst '+w;ws.textContent={yes:'Scheduled during your trip',no:'Outside reported work hours',unk:'Schedule unclear, plan for it'}[w];b.querySelector('.ch small').after(ws)}
   b.querySelector('span').textContent=(q.r||'')+(q.mp?' · '+q.mp:'')||q.t||'';b.querySelector('small').textContent=mi(h.at)+' in';
   const l2=b.querySelector('.cl2');const chip=document.createElement('b');chip.className='cchip';chip.textContent=c.type;chip.style.background=h.kind==='alert'?'#b45309':h.col;l2.append(chip);
   const dt=document.createElement('span');dt.className='cdt';dt.textContent=c.dates;l2.append(dt);
+  if(q.lt){const u=document.createElement('div');u.className='lte';u.innerHTML='Estimated from DOT data \u00b7 <b>unverified: needs field check</b>';b.insertBefore(u,b.querySelector('.cmore'))}
   if(c.delay||c.sched){const x=document.createElement('div');x.className='csc';x.textContent=[c.delay,c.sched&&('Schedule: '+c.sched)].filter(Boolean).join(' · ');b.insertBefore(x,b.querySelector('.cmore'))}
   const det=b.querySelector('.cdet');
   b.querySelector('.cmore').onclick=e=>{e.stopPropagation();const open=det.hidden;if(open&&!det.childNodes.length){
@@ -751,12 +755,12 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
     const fm=v=>{const t=tmsOf(v);return t==null?'':new Date(t).toLocaleString([],{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})};
     add('Starts:',fm(q.st));add('Ends:',fm(q.en));add('Schedule:',q.rc||c.sched);add('Updated:',fm(q.up));
     if(!c.hasDates)add('Dates:','The state has not published start or end dates for this one.');
-    add('Source:',q.clr?'WSDOT Vertical Clearance, measured':'State DOT feed')}
+    if(q.lt)add('Timing:','Meant to show when you are about 1 mi (exits) or 0.25 mi (turn lanes) before it. The distance in the list is miles into your trip.');add('Source:',q.lt?'Estimated from WSDOT lane counts, ramp lines and turn lanes (snapshot 2026-03-16). Not real time, not lane-level GPS, not a safety verdict. Check the signs.':q.clr?'WSDOT Vertical Clearance, measured':'State DOT feed')}
    det.hidden=!open;e.currentTarget.textContent=open?'Show less':'Read more';e.currentTarget.setAttribute('aria-expanded',open)};
   b.querySelector('.cloc').onclick=e=>{e.stopPropagation();pick()}});twSum(hits)}
 function twSum(hits){const el=$('whSum');if(TW.mode==='now'||!R){el.hidden=true;return}
  el.setAttribute('role','status');el.setAttribute('aria-live','polite');
- const n={yes:0,no:0,unk:0};hits.forEach(h=>{if(h.kind==='cam'||h.kind==='clr')return;const w=whenOf(h.f.properties,twStart()+R.secs*1000*h.at/Math.max(1,R.m));n[w]++});
+ const n={yes:0,no:0,unk:0};hits.forEach(h=>{if(h.kind==='cam'||h.kind==='clr'||h.kind==='lane')return;const w=whenOf(h.f.properties,twStart()+R.secs*1000*h.at/Math.max(1,R.m));n[w]++});
  const past=TW.t&&TW.t<Date.now()-6e4,early=TW.mode==='arrive'&&TW.t&&TW.t-R.secs*1000<Date.now()-6e4;
  el.hidden=false;el.innerHTML='<b>'+(n.yes+n.unk)+' to plan for on this route</b> ('+n.yes+' scheduled'+(n.unk?', '+n.unk+' schedule unclear':'')+')'+(n.no?' · '+n.no+' outside reported work hours, still check signs':'')+'<br>'+(past?'That time has passed, so now is used. ':'')+(early?'You cannot get there by then if you leave now. ':'')+(TW.mode==='arrive'?'Estimated departure time: '+fmtT(twStart())+' (usual drive time, no traffic). ':'Leave '+fmtT(twStart())+'. ')+'Work hours are read in the road\'s time zone. The time you enter is in your device time. The route is not re-planned around these. Times along the way assume one steady speed.'}
 
@@ -764,7 +768,7 @@ function twSum(hits){const el=$('whSum');if(TW.mode==='now'||!R){el.hidden=true;
 let cardPop=null;
 function openCard(f,kind){const q=f.properties,c=f.geometry.coordinates;if(cardPop)cardPop.remove();
  const col={cam:'#0e7490',clos:'#dc2626',alert:'#f59e0b',wx:'#3b82f6'}[kind]||'#475569';
- const h=window.MCPop?MCPop.html({chip:kind==='cam'?'Camera':q.t||'Alert',color:col,title:q.r||q.t||'',loc:kind==='cam'?'':[q.r&&q.t?q.t:'',q.dir||''].filter(Boolean).join(' '),detail:kind==='cam'?'':(q.hd||q.d||''),img:kind==='cam'?q.img:'',source:kind==='cam'?'State DOT camera':'State DOT feed'}):'<b>'+(q.r||q.t)+'</b>';
+ const h=window.MCPop?MCPop.html({chip:kind==='cam'?'Camera':q.t||'Alert',color:col,title:q.r||q.t||'',loc:kind==='cam'?'':[q.r&&q.t?q.t:'',q.dir||''].filter(Boolean).join(' '),detail:kind==='cam'?'':(q.hd||q.d||''),img:kind==='cam'?q.img:'',source:kind==='cam'?'State DOT camera':kind==='lane'?'Estimated from DOT data. Unverified.':'State DOT feed'}):'<b>'+(q.r||q.t)+'</b>';
  cardPop=new maplibregl.Popup({maxWidth:'300px',focusAfterOpen:false}).setLngLat(c).setHTML(h).addTo(map);
  try{map.getSource('sel').setData({type:'Feature',geometry:{type:'Point',coordinates:c}})}catch(e){}}
 
