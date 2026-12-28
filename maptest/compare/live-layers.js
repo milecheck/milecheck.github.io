@@ -5,6 +5,9 @@
   var API = 'https://api.milecheckapp.com';
   var maps = [], state = null, cache = {}, on = {}, info = {};
   var BBOX = { WA: [-124.9, 45.5, -116.9, 49.1], OR: [-124.7, 41.9, -116.4, 46.4], FL: [-87.7, 24.4, -79.9, 31.1], ID: [-117.3, 41.9, -111.0, 49.1], MT: [-116.1, 44.3, -104.0, 49.1] };
+  // All other US states (approximate boxes, used for the fire query and the border-crossing filter). Canadian provinces are not in the US fire, NWS or CBP feeds.
+  'AL:-88.5,30.2,-84.9,35.0;AK:-170,51,-130,71.5;AZ:-114.9,31.3,-109.0,37.0;AR:-94.7,33.0,-89.6,36.5;CA:-124.5,32.5,-114.1,42.0;CO:-109.1,36.99,-102.0,41.0;CT:-73.8,40.95,-71.8,42.05;DE:-75.8,38.4,-75.0,39.85;DC:-77.2,38.8,-76.9,39.0;GA:-85.7,30.3,-80.8,35.0;HI:-160.3,18.9,-154.8,22.3;IL:-91.6,36.9,-87.0,42.6;IN:-88.1,37.7,-84.7,41.8;IA:-96.7,40.35,-90.1,43.55;KS:-102.1,36.99,-94.6,40.0;KY:-89.6,36.45,-81.9,39.2;LA:-94.1,28.9,-88.8,33.1;ME:-71.1,43.0,-66.9,47.5;MD:-79.5,37.9,-75.0,39.75;MA:-73.55,41.2,-69.9,42.9;MI:-90.5,41.7,-82.1,48.3;MN:-97.3,43.5,-89.5,49.4;MS:-91.7,30.1,-88.1,35.0;MO:-95.8,35.95,-89.1,40.65;NE:-104.1,40.0,-95.3,43.0;NV:-120.0,35.0,-114.0,42.0;NH:-72.6,42.7,-70.6,45.3;NJ:-75.6,38.9,-73.9,41.4;NM:-109.05,31.3,-103.0,37.0;NY:-79.8,40.5,-71.8,45.1;NC:-84.4,33.8,-75.4,36.6;ND:-104.1,45.9,-96.5,49.1;OH:-84.9,38.4,-80.5,42.0;OK:-103.0,33.6,-94.4,37.0;PA:-80.6,39.7,-74.7,42.3;RI:-71.9,41.1,-71.1,42.05;SC:-83.4,32.0,-78.5,35.2;SD:-104.1,42.5,-96.4,45.95;TN:-90.3,34.95,-81.6,36.7;TX:-106.7,25.8,-93.5,36.5;UT:-114.1,37.0,-109.0,42.0;VT:-73.5,42.7,-71.5,45.05;VA:-83.7,36.5,-75.2,39.5;WV:-82.7,37.2,-77.7,40.65;WI:-92.9,42.5,-86.8,47.1;WY:-111.1,41.0,-104.05,45.0'.split(';').forEach(function (r) { var p = r.split(':'); BBOX[p[0]] = p[1].split(',').map(Number); });
+  var CANADA = { AB: 1, BC: 1, MB: 1, NB: 1, NL: 1, NS: 1, NT: 1, NU: 1, ON: 1, PE: 1, QC: 1, SK: 1, YT: 1 };
   // key, label, default on, swatch color
   var L = [
     ['cam', 'Cameras', 0, '#0e7490'], ['plow', 'Snowplows', 0, '#0369a1'], ['border', 'Border waits', 0, '#0f7a4f'],
@@ -42,12 +45,13 @@
     });
   }
   function loadBorder(S) {
-    if (S !== 'WA') { info.border = 'No land border crossings in ' + S; return Promise.resolve([]); }
+    if (CANADA[S]) { info.border = 'Border waits cover crossings into the US only'; return Promise.resolve([]); }
+    if (['WA', 'ID', 'MT', 'ND', 'MN', 'MI', 'NY', 'VT', 'NH', 'ME', 'AK', 'TX', 'NM', 'AZ', 'CA'].indexOf(S) < 0) { info.border = 'No land border crossings in ' + S; return Promise.resolve([]); }
     return getJ(API + '/border-crossings').then(function (d) {
       var out = [];
       ((d && d['border-crossings']) || []).forEach(function (p) {
         var la = +p.lat, lo = +p.lon; if (!fin(la, lo)) return;
-        if (la < 45.5 || la > 49.2 || lo < -124.9 || lo > -116.9) return;
+        var bb = BBOX[S]; if (bb && (la < bb[1] - 0.1 || la > bb[3] + 0.1 || lo < bb[0] - 0.1 || lo > bb[2] + 0.1)) return;
         var pm = p.passenger && p.passenger.standard, cm = p.commercial && p.commercial.standard;
         var pd = pm && typeof pm.delayMinutes === 'number' ? pm.delayMinutes : null, cd = cm && typeof cm.delayMinutes === 'number' ? cm.delayMinutes : null;
         out.push(pt(lo, la, { t: (p.portName || 'Border crossing') + (p.crossingName ? ' · ' + p.crossingName : ''), pd: pd == null ? -1 : pd, lab: pd == null ? '' : (pd + ' min'), d: 'Cars into the US: ' + (pd == null ? 'no report' : pd + ' min') + '. Trucks: ' + (cd == null ? 'no report' : cd + ' min') + '. US CBP.' }));
@@ -57,6 +61,7 @@
     });
   }
   function loadFires(S) {
+    if (CANADA[S] || !BBOX[S]) { info.fire = 'No fire feed in ' + S; return Promise.resolve({ pts: [], per: [] }); }
     var b = BBOX[S], env = encodeURIComponent(JSON.stringify({ xmin: b[0], ymin: b[1], xmax: b[2], ymax: b[3], spatialReference: { wkid: 4326 } }));
     var base = 'https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/', q = '/FeatureServer/0/query?geometry=' + env + '&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&inSR=4326&outSR=4326&where=1%3D1&';
     return Promise.all([
@@ -75,6 +80,7 @@
   }
   var WCOL = [[/tornado/i, '#dc2626'], [/severe thunderstorm/i, '#ea580c'], [/flood|surf|tsunami/i, '#15803d'], [/hurricane|tropical|storm surge/i, '#7e22ce'], [/winter|snow|blizzard|ice|freez/i, '#2563eb'], [/red flag|fire/i, '#db2777'], [/wind|dust|fog/i, '#a16207']];
   function loadWarn(S) {
+    if (CANADA[S]) { info.warn = 'NWS warnings cover the US only'; return Promise.resolve([]); }
     return getJ('https://api.weather.gov/alerts/active?area=' + S).then(function (d) {
       var out = [], zones = [], seen = {};
       ((d && d.features) || []).forEach(function (f) {
@@ -89,7 +95,8 @@
   }
   function loadAll(S) {
     info = {};
-    return Promise.all([loadCams(S), loadPlows(S), loadBorder(S), loadFires(S), loadWarn(S)]).then(function (a) {
+    var safe = function (f, d) { try { return Promise.resolve(f(S)).catch(function (e) { console.warn('live-layers', e && e.message); return d; }); } catch (e) { console.warn('live-layers', e.message); return Promise.resolve(d); } };
+    return Promise.all([safe(loadCams, []), safe(loadPlows, []), safe(loadBorder, []), safe(loadFires, { pts: [], per: [] }), safe(loadWarn, [])]).then(function (a) {
       return { cam: a[0], plow: a[1], border: a[2], fire: a[3].pts, per: a[3].per, warn: a[4] };
     });
   }
@@ -156,8 +163,8 @@
   }
   function notes() {
     var n = document.getElementById('livenote'); if (!n) return;
-    n.textContent = [info.plow, info.border].filter(Boolean).join('. ');
-    ['plow', 'border'].forEach(function (k) { var lb = document.getElementById('live-lab-' + k); if (lb) lb.style.opacity = info[k] ? 0.55 : 1; });
+    n.textContent = [info.plow, info.border, info.fire, info.warn].filter(Boolean).join('. ');
+    ['plow', 'border', 'fire', 'warn'].forEach(function (k) { var lb = document.getElementById('live-lab-' + k); if (lb) lb.style.opacity = info[k] ? 0.55 : 1; });
   }
 
 
