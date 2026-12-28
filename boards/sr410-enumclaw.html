@@ -32,17 +32,20 @@
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
 
   /* status strip + hero cam header */
-  .top{flex:none;display:grid;grid-template-columns:1.15fr .85fr;gap:1.2vw;height:24vh}
+  .top{flex:none;display:grid;grid-template-columns:1.15fr .85fr;gap:1.2vw;height:28vh}
   .statusbox{background:var(--panel);border:1px solid var(--line);border-radius:1vh;padding:1.4vh 1.6vw;display:flex;flex-direction:column;justify-content:center;gap:.4vh}
   .statusbox .sl{font-size:1.5vh;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
   .statusbox .sv{font-size:4.4vh;font-weight:900;line-height:1}
   .sv.ok{color:var(--green)}.sv.warn{color:var(--amber)}.sv.stop{color:var(--red)}
   .statusbox .sd{font-size:1.9vh;font-weight:700;color:var(--dim)}
   .herocam{background:#e7ede8;border:1px solid var(--line);border-radius:1vh;overflow:hidden;position:relative;min-height:0}
-  .herocam img{position:absolute;top:0;left:0;right:0;bottom:4.2vh;width:100%;height:calc(100% - 4.2vh);object-fit:contain;display:block;background:#11130f;z-index:0}
-  .herocam .hc{z-index:2;position:absolute;left:0;right:0;bottom:0;height:4.2vh;display:flex;align-items:center;padding:0 1.2vw;background:#11130f;color:#fff;font-size:1.9vh;font-weight:800}
-  .herocam .hc .mi{color:#d8d3c5;font-weight:700}
-  .herocam .tag{z-index:2;position:absolute;top:1vh;left:1vw;font-size:1.3vh;font-weight:800;letter-spacing:.1em;background:var(--red);color:#fff;padding:.3vh .8vw;border-radius:.5vh}
+  .herocam{display:flex;gap:.6vw;background:none;border:none;border-radius:0}
+  .camslot{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;border-radius:1vh;background:#e4dfd1;border:1px solid var(--line)}
+  .camslot img{position:absolute;top:0;left:0;width:100%;height:calc(100% - 5.6vh);object-fit:contain;display:block}
+  .camslot .camwait{position:absolute;top:0;left:0;right:0;bottom:5.6vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 1vw;font-size:2vh;font-weight:700;color:#5d584d}
+  .camslot .hc{position:absolute;left:0;right:0;bottom:0;height:5.6vh;display:flex;flex-direction:column;justify-content:center;padding:0 .8vw;background:#11130f;color:#fff;line-height:1.2}
+  .camslot .hc b{font-size:2vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camslot .hc .mi{font-size:1.8vh;color:#d8d3c5;font-weight:700;white-space:nowrap}
+  .quiet{flex:1;min-height:0;display:flex;gap:.8vw;padding:1.2vh 1vw}
 
   /* the two directional boards */
   .boards{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;min-height:0}
@@ -64,8 +67,8 @@
   .row .dist{font-size:2.2vh;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
   .empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:2vh;font-weight:700}
 
-  /* rotating sponsor ad banner (the venue's revenue slot) */
-  .adbanner{flex:none;display:flex;align-items:center;gap:1.3vw;background:#faf6ee;border:1px solid var(--line);border-left:.55vh solid var(--amber);border-radius:1vh;padding:1vh 1.4vw;min-height:9.4vh}
+  /* the store's own specials */
+  .adbanner{flex:none;display:flex;align-items:center;gap:1.3vw;background:#faf6ee;border:1px solid var(--line);border-left:.55vh solid var(--amber);border-radius:1vh;padding:1vh 1.4vw;min-height:8vh}
   .adbanner .adtag{flex:none;font-size:2vh;font-weight:800;letter-spacing:.12em;color:var(--amber);border:1.5px solid var(--amber);border-radius:.5vh;padding:.3vh .8vw}
   .adbanner .anm{flex:1;min-width:0}
   .adbanner .anm b{font-size:2.9vh;font-weight:900;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -103,9 +106,10 @@ body.noinset{padding:1.8vh 2vw}
   body{height:auto;min-height:100vh;padding:16px;gap:12px;font-size:16px}
   .head{flex-wrap:wrap;gap:8px}.head h1{font-size:22px}.head .pb{font-size:14px}.head .clock{font-size:20px}
   .head .live{font-size:14px}.livebox .up{font-size:13px}.logo{width:16px;height:16px}
-  .top{grid-template-columns:1fr;height:auto}.herocam{height:56vw}
+  .top{grid-template-columns:1fr;height:auto}.herocam{height:66vw}
   .statusbox{padding:14px 16px}.statusbox .sl{font-size:13px}.statusbox .sv{font-size:30px}.statusbox .sd{font-size:15px}
-  .herocam .hc{height:36px;font-size:15px}.herocam img{bottom:36px;height:calc(100% - 36px)}.herocam .tag{font-size:12px;padding:3px 8px}
+  .camslot .hc{height:46px;padding:0 12px}.camslot img{height:calc(100% - 46px)}.camslot .camwait{bottom:46px;font-size:15px}
+  .camslot .hc b{font-size:15px}.camslot .hc .mi{font-size:14px}.quiet{padding:12px;gap:8px}.quiet .camslot{height:calc(38vw + 46px)}
   .boards{grid-template-columns:1fr;flex:none}
   .top>*,.boards>*,.board,.statusbox{min-width:0;max-width:100%}.statusbox .sv,.statusbox .sd,.statusbox .sl{overflow-wrap:anywhere}.row{grid-template-columns:minmax(0,1fr) auto}
   .bhd{padding:12px 14px;flex-wrap:wrap;gap:4px}.bhd .dir{font-size:20px}.bhd .to{font-size:15px}
@@ -132,7 +136,7 @@ body.noinset{padding:1.8vh 2vw}
 
   <div class="top">
     <div class="statusbox"><span class="sl" id="corridorLabel">—</span><span class="sv ok" id="statusVal">CHECKING…</span><span class="sd" id="statusDesc"></span></div>
-    <div class="herocam"><span class="tag">● LIVE</span><img id="camImg" src="" alt=""><div class="hc" id="camCap">—</div></div>
+    <div class="herocam" id="heroCam"></div>
   </div>
 
   <div class="boards">
@@ -154,6 +158,8 @@ const _q=new URLSearchParams(location.search);
 const _venue=(_q.get("venue")||"").trim().slice(0,40);
 const _mp=Math.min(70,Math.max(5,parseFloat(_q.get("mp"))||25));
 const _house=(_q.get("house")||"").split("|").map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,3);
+// The store's own ads. A demo with none typed in shows samples, labeled as samples.
+const SAMPLE_ADS=["Hot coffee and breakfast sandwiches till 10","Tire chains and washer fluid in stock","Clean restrooms and hot showers in back"].map(n=>({name:n,headline:"Your store's own specials go here",demo:true}));
 const PCFG={
   venue:_venue||"your store", short:"Crystal Mountain",
   corridorLabel:"SR 410 · Enumclaw to Crystal Mountain, Washington", region:"Crystal Mountain",
@@ -171,15 +177,13 @@ const PCFG={
     {name:"Park Ave, Buckley",mp:21,lat:47.166,lon:-122.0272,file:"WA-10155"},
     {name:"Watson Rd, Enumclaw",mp:25,lat:47.1994,lon:-121.9789,file:"WA-10037"},
   ],
-  services:[
-    {name:"Demo sponsor space",headline:"One sponsor per board",url:"https://milecheckapp.com/partners/corridor-boards.html",demo:true},
-  ].concat(_house.map(h=>({name:h,headline:"",house:true}))),
+  services:_house.length?_house.map(h=>({name:h,headline:"",house:true})):SAMPLE_ADS,
 };
 function resolveLocation(){return {slug:"sr410-enumclaw",cfg:PCFG};}
 function pingBoardView(){}
 </script>
 <script>
-const WORKER = "https://milepost-proxy.leahgerber93.workers.dev";
+const WORKER = "https://api.milecheckapp.com";
 const { slug: LOC, cfg: P } = resolveLocation();
 const HERE = P.here;
 const CAM_BASE = P.camBase;
@@ -267,14 +271,39 @@ let detailStep = 0;
 function escapeText(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
+const PAGE_LEN = 170, ABBR = /(?:\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|a\.m|p\.m|U\.S|St|Rd|Ave|Dr|Blvd|Hwy|Mt|Ft|Jct|No|approx|vs|[A-Z])\.)$/;
+function sentencesOf(s) {
+  const out = [];
+  let cur = "";
+  for (const w of String(s || "").split(/\s+/).filter(Boolean)) {
+    cur += (cur ? " " : "") + w;
+    if (/[.!?]["')]?$/.test(w) && !ABBR.test(w)) {
+      out.push(cur);
+      cur = "";
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
 function detailPages(s) {
-  const words = String(s || "").split(/\s+/).filter(Boolean).flatMap((w) => w.match(/.{1,160}/g) || []), pages = [];
+  const parts = [];
+  for (let one of sentencesOf(s)) {
+    while (one.length > PAGE_LEN) {
+      let cut = Math.max(one.lastIndexOf(", ", PAGE_LEN - 1) + 1, one.lastIndexOf("; ", PAGE_LEN - 1) + 1);
+      if (cut < PAGE_LEN * 0.5) cut = one.lastIndexOf(" ", PAGE_LEN - 1);
+      if (cut < 20) cut = PAGE_LEN - 1;
+      parts.push(one.slice(0, cut).trim() + " \u2026");
+      one = "\u2026 " + one.slice(cut).trim();
+    }
+    parts.push(one);
+  }
+  const pages = [];
   let line = "";
-  for (const word of words) {
-    if (line && (line + " " + word).length > 160) {
+  for (const one of parts) {
+    if (line && (line + " " + one).length > PAGE_LEN) {
       pages.push(line);
-      line = word;
-    } else line += (line ? " " : "") + word;
+      line = one;
+    } else line += (line ? " " : "") + one;
   }
   if (line) pages.push(line);
   return pages.length ? pages : ["Impact details not provided."];
@@ -306,6 +335,12 @@ function ago(s) {
   if (m < 60) return m + " min ago";
   const h = Math.round(m / 60);
   return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago";
+}
+function rankOf(x) {
+  const day = 86400, age = x.at ? Date.now() / 1e3 - x.at : Infinity;
+  if (x.stop) return 0;
+  if (x.future) return x.today ? 2 : 5;
+  return age <= 2 * day ? 1 : age <= 14 * day ? 3 : 4;
 }
 async function getFeed(path, key) {
   const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -365,7 +400,10 @@ async function poll() {
       if (type === "Closure" && !full) type = /ramp|exit/i.test(t) ? "Ramp closure" : "Lane closure";
       if (type === "Notice" && /ramp/i.test(t)) type = "Ramp work";
       const ld = String(sl["location-desc"] || "").replace(/^I-?\d+,?\s*/i, "").trim();
-      const place = ld && ld.length <= 40 ? ld : placeOf(t);
+      const awayFrom = /\bmiles?\s+(?:north|south|east|west)\w*\s+of\b/i.test(ld);
+      const known = mpOf(sl, "start") != null || mpOf(el, "end") != null, town = nearTown(mp);
+      const span = known ? Math.round(hi) - Math.round(lo) >= 1 ? "mileposts " + Math.round(lo) + " to " + Math.round(hi) : "milepost " + Math.round(lo) : town ? "near " + town : "";
+      const place = awayFrom ? span : ld && ld.length <= 40 ? ld : placeOf(t);
       const impact = impactText(r);
       return {
         kind: "alert",
@@ -373,6 +411,9 @@ async function poll() {
         mp,
         stop: full && !future,
         future,
+        at: upd,
+        today: future && fmtDay(start) === fmtDay(now),
+        stretch: hi - lo >= 1 && mp !== P.mile,
         when: future ? schedText(start, end) : "",
         dir: dirOf(r, t),
         upd: ago(updated),
@@ -415,7 +456,7 @@ async function poll() {
     const side = (f) => {
       const a = alerts.filter((x) => f(x.mp)), c = cams.filter((x) => f(x.mp));
       const by = (p, q) => Math.abs(p.mp - P.mile) - Math.abs(q.mp - P.mile);
-      const ranked = a.sort((p, q) => Number(q.stop) - Number(p.stop) || Number(p.future) - Number(q.future) || by(p, q));
+      const ranked = a.sort((p, q) => rankOf(p) - rankOf(q) || by(p, q));
       return ranked.length ? ranked : c.sort(by).slice(0, 2);
     };
     renderRows("westRows", side((m) => m <= P.mile), "dec");
@@ -448,19 +489,28 @@ function renderRows(elId, list, side) {
     const group = list.slice(i, i + pageSize), count = Math.max(...group.map((x) => x.details ? x.details.length : 1));
     for (let p = 0; p < count; p++) frames.push(group.map((x, j) => ({ x, detail: p, number: i + j + 1, total })));
   }
-  const sideCams = P.cameras.filter((c) => (side === "dec" ? c.mp <= P.mile : c.mp > P.mile) && Math.abs(c.mp - P.mile) <= NEAR_MI).sort((a, b) => Math.abs(a.mp - P.mile) - Math.abs(b.mp - P.mile)).slice(0, 3).map((c) => {
+  const sideCams = P.cameras.filter((c) => (side === "dec" ? c.mp <= P.mile : c.mp > P.mile) && Math.abs(c.mp - P.mile) <= NEAR_MI).sort((a, b) => Math.abs(a.mp - P.mile) - Math.abs(b.mp - P.mile)).slice(0, 2).map((c) => {
     const d = Math.round(Math.abs(c.mp - P.mile));
     return c.name + " " + (d < 1 ? "here" : d + " mi");
   });
   rowCams[elId] = sideCams.length ? "Cameras: " + sideCams.join(" \xB7 ") : "";
   if (!total) {
     delete rowFrames[elId];
-    el.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 22px">' + list.slice(0, 2).map((x) => {
-      const d = Math.round(Math.abs(x.mp - P.mile));
-      return '<div style="position:relative;border-radius:10px;overflow:hidden;background:#1d1d1a;aspect-ratio:4/3"><img src="' + CAM_BASE + encodeURIComponent(x.file) + "&t=" + Math.floor(Date.now() / 6e4) + `" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.visibility='hidden'"><div style="position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:20px">\u{1F4F7} ` + escapeText(x.name) + ' <span style="opacity:.8;font-weight:500">\xB7 ' + (d < 1 ? "here" : d + " mi") + "</span></div></div>";
-    }).join("") + "</div>";
+    const pair = list.slice(0, 2), key = pair.map((x) => x.file).join();
+    if (el.dataset.cams !== key || !el.querySelector(".quiet")) {
+      el.dataset.cams = key;
+      el.innerHTML = '<div class="quiet">' + pair.map(() => '<div class="camslot"><span class="camwait">Loading camera</span><div class="hc"></div></div>').join("") + "</div>";
+      pair.forEach((x, j) => {
+        el.querySelectorAll(".camslot")[j].querySelector(".hc").innerHTML = camLabel(x);
+      });
+    }
+    pair.forEach((x, j) => fetchCam(x, (im) => {
+      const slot = el.dataset.cams === key && el.querySelectorAll(".quiet .camslot")[j];
+      if (slot) putCam(slot, im);
+    }));
     return;
   }
+  delete el.dataset.cams;
   rowFrames[elId] = frames;
   presentRows(elId);
 }
@@ -468,8 +518,7 @@ function presentRows(elId) {
   const frames = rowFrames[elId];
   if (!frames || !frames.length) return;
   document.getElementById(elId).innerHTML = frames[detailStep % frames.length].map(({ x, detail, number, total }) => {
-    const dm = Math.round(Math.abs(x.mp - P.mile)), dist = dm < 1 ? "here" : dm + " mi";
-    if (x.kind === "cam") return `<div class="row camera-row" style="align-items:center"><img src="${CAM_BASE + encodeURIComponent(x.file) + "&t=" + Math.floor(Date.now() / 6e4)}" alt="" style="width:46%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-right:14px;background:#222" onerror="this.style.visibility='hidden'"><div class="nm"><span class="icn">\u{1F4F7}</span>${escapeText(x.name)}</div><div class="rt"><div class="dist big">${dist}</div></div></div>`;
+    const dm = Math.round(Math.abs(x.mp - P.mile)), dist = dm < 1 ? "here" : (x.stretch ? "starts " : "") + dm + " mi " + (x.mp < P.mile ? P.dec.short : P.inc.short);
     const label = x.future ? "SCHEDULED" : x.stop ? "CLOSED" : "REPORTED";
     const pages = x.details || ["Impact details not provided."], page = Math.min(detail, pages.length - 1);
     const sub = [x.when, x.dir, x.upd ? P.dot + " updated " + x.upd : P.dot + " update time not provided"].filter(Boolean).join(" \xB7 ");
@@ -497,19 +546,76 @@ function tick() {
 const _byDist = P.cameras.slice().sort((a, b) => Math.abs(a.mp - P.mile) - Math.abs(b.mp - P.mile));
 const _close = _byDist.filter((c) => Math.abs(c.mp - P.mile) <= 30);
 const CAMS = _close.length ? _close.slice(0, 5) : _byDist.slice(0, 1);
-let ci = 0;
-document.getElementById("camImg").addEventListener("error", () => {
-  if (++_camErr < CAMS.length) cycleCam();
-});
-let _camErr = 0;
-function cycleCam() {
-  const c = CAMS[ci % CAMS.length];
-  ci++;
-  if (ci % CAMS.length === 0) _camErr = 0;
+function camLabel(c) {
   const d = Math.round(Math.abs(c.mp - P.mile));
-  document.getElementById("camImg").src = CAM_BASE + encodeURIComponent(c.file) + "&t=" + Date.now();
-  document.getElementById("camCap").innerHTML = `${c.name} <span class="mi">\xB7 ${d < 1 ? "here" : d + " mi " + (c.mp < P.mile ? P.dec.short : P.inc.short)}${d > 30 ? " \xB7 farther along " + P.route : ""}</span>`;
+  return "<b>" + escapeText(c.name) + '</b><span class="mi">' + (d < 1 ? "here" : d + " mi " + (c.mp < P.mile ? P.dec.short : P.inc.short)) + (d > 30 ? " \xB7 farther along " + P.route : "") + "</span>";
 }
+function fetchCam(c, done) {
+  const im = new Image();
+  let over = false;
+  const end = (ok) => {
+    if (over) return;
+    over = true;
+    clearTimeout(tm);
+    done(ok ? im : null);
+  }, tm = setTimeout(() => end(false), 75e3);
+  im.onload = () => end(!(im.naturalWidth === 540 && im.naturalHeight === 330));
+  im.onerror = () => end(false);
+  im.alt = "";
+  im.src = CAM_BASE + encodeURIComponent(c.file) + "&t=" + Date.now();
+}
+function putCam(slot, im) {
+  const old = slot.querySelector("img"), wait = slot.querySelector(".camwait");
+  if (im) {
+    if (old) slot.replaceChild(im, old);
+    else slot.insertBefore(im, slot.firstChild);
+    slot.dataset.at = Date.now();
+    wait.style.display = "none";
+  } else if (!old || Date.now() - slot.dataset.at > 18e4) {
+    if (old) slot.removeChild(old);
+    wait.textContent = "No camera picture right now. Trying again.";
+    wait.style.display = "";
+  }
+}
+const hero = document.getElementById("heroCam"), HERO_N = CAMS.length > 1 && !window.matchMedia("(orientation:portrait) and (max-width:1100px)").matches ? 2 : 1;
+hero.innerHTML = Array(HERO_N + 1).join('<div class="camslot"><span class="camwait">Loading camera</span><div class="hc"></div></div>');
+const heroSlots = [].slice.call(hero.children), camBusy = {};
+let ci = 0, turn = 0, misses = 0;
+heroSlots.forEach((s, j) => {
+  s.querySelector(".hc").innerHTML = camLabel(CAMS[j]);
+});
+function cycleCam() {
+  for (let n = 0; n < CAMS.length; n++) {
+    const c = CAMS[ci++ % CAMS.length];
+    if (camBusy[c.file]) continue;
+    camBusy[c.file] = 1;
+    fetchCam(c, (im) => {
+      delete camBusy[c.file];
+      if (!im) {
+        if (++misses < CAMS.length) cycleCam();
+        else {
+          misses = 0;
+          heroSlots.forEach((s2) => putCam(s2, null));
+        }
+        return;
+      }
+      misses = 0;
+      let j = turn % HERO_N;
+      const same = heroSlots.findIndex((s2) => s2.dataset.cam === c.file && s2.querySelector("img"));
+      if (same >= 0) j = same;
+      else turn++;
+      const s = heroSlots[j];
+      putCam(s, im);
+      s.dataset.cam = c.file;
+      s.querySelector(".hc").innerHTML = camLabel(c);
+    });
+    return;
+  }
+}
+if (HERO_N > 1) cycleCam();
+setInterval(() => heroSlots.forEach((s) => {
+  if (s.querySelector("img") && Date.now() - s.dataset.at > 18e4) putCam(s, null);
+}), 3e4);
 (function() {
   var m = location.search.match(/[?&]until=(\d+)/);
   if (!m) return;
@@ -520,13 +626,6 @@ function cycleCam() {
   chk();
   setInterval(chk, 6e4);
 })();
-let _dead = 0;
-document.getElementById("camImg").addEventListener("load", (e) => {
-  const i = e.target;
-  if (i.naturalWidth === 540 && i.naturalHeight === 330) {
-    if (++_dead < CAMS.length) cycleCam();
-  } else _dead = 0;
-});
 cycleCam();
 setInterval(cycleCam, 6e3);
 let adi = 0;
@@ -546,7 +645,7 @@ function renderAd() {
   b.appendChild(nm);
   const tg = document.createElement("span");
   tg.className = "adtag";
-  tg.textContent = a.house ? "IN THE STORE" : a.demo ? "DEMO SPONSOR SPACE" : "SPONSOR";
+  tg.textContent = a.house ? "IN THE STORE" : a.demo ? "SAMPLE STORE AD" : "STORE AD";
   if (a.house) tg.style.background = "#17150f";
   b.appendChild(tg);
   if (a.url) {
@@ -559,7 +658,7 @@ function renderAd() {
 }
 renderAd();
 setInterval(renderAd, 1e4);
-document.getElementById("tkScroll").textContent = "Demo using live " + P.dot + " reports for " + P.route;
+document.getElementById("tkScroll").textContent = "Cameras courtesy of " + P.dot + " \xB7 Demo using live " + P.dot + " reports for " + P.route;
 document.getElementById("tkLbl").textContent = "\u25CF LIVE";
 poll();
 setInterval(poll, 6e4);
