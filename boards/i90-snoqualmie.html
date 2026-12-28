@@ -45,6 +45,7 @@
   .camslot .hc{position:absolute;left:0;right:0;bottom:0;height:5.6vh;display:flex;flex-direction:column;justify-content:center;padding:0 .8vw;background:#11130f;color:#fff;line-height:1.2}
   .camslot .hc b{font-size:2vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camslot .hc .mi{font-size:1.8vh;color:#d8d3c5;font-weight:700;white-space:nowrap}
   .quiet{flex:1;min-height:0;display:flex;gap:.8vw;padding:1.2vh 1vw}
+  .bhd .dir{white-space:nowrap}
 
   /* the two directional boards */
   .boards{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;min-height:0}
@@ -571,9 +572,10 @@ heroSlots.forEach((s, j) => {
   s.querySelector(".hc").innerHTML = camLabel(CAMS[j]);
 });
 function cycleCam() {
+  const below = [].slice.call(document.querySelectorAll("[data-cams]")).map((e) => e.dataset.cams).join().split(","), spare = CAMS.filter((c) => below.indexOf(c.file) < 0).length >= HERO_N;
   for (let n = 0; n < CAMS.length; n++) {
     const c = CAMS[ci++ % CAMS.length];
-    if (camBusy[c.file]) continue;
+    if (camBusy[c.file] || spare && below.indexOf(c.file) >= 0) continue;
     camBusy[c.file] = 1;
     fetchCam(c, (im) => {
       delete camBusy[c.file];
