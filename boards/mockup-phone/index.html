@@ -250,9 +250,9 @@ function example(){
 }
 /* --- tidy: drop the feed's "Informational Only" tag, and show one notice when both directions say the same thing --- */
 function tidy(l){const o=[];for(const a of l){a.text=String(a.text||"").replace(/^\s*informational only\.?\s*/i,"");const twin=o.find(b=>b.text===a.text&&b.dir===a.dir&&b.stop===a.stop&&b.when===a.when&&span(b)===span(a));if(twin){if((a.updated||0)>(twin.updated||0)){twin.updated=a.updated;twin.upd=a.upd}continue}
-  const t=o.find(b=>b.text===a.text&&b.stop===a.stop&&b.future===a.future&&b.when===a.when&&b.name===a.name&&Math.abs(b.mp-a.mp)<2&&span(b)===span(a)&&b.dir!==a.dir&&/^[NSEW]B/.test(b.dir||"")&&/^[NSEW]B/.test(a.dir||""));if(t){t.dir="both directions";t.updated=Math.min(t.updated||0,a.updated||0)||t.updated}else o.push(a)}return o}
+  const t=o.find(b=>b.text===a.text&&b.stop===a.stop&&b.future===a.future&&b.when===a.when&&span(b)===span(a)&&b.dir!==a.dir&&/^[NSEW]B/.test(b.dir||"")&&/^[NSEW]B/.test(a.dir||""));if(t){t.dir="both directions";t.updated=Math.min(t.updated||0,a.updated||0)||t.updated}else o.push(a)}return o}
 /* --- words --- */
-const esc=escapeText,FULL={N:"north",S:"south",E:"east",W:"west"};
+const esc=t=>escapeText(t).replace(/\b([A-Z]{1,3})-(\d)/g,"$1\u2011$2"),FULL={N:"north",S:"south",E:"east",W:"west"};
 const dist=m=>Math.round(Math.abs(m-P.mile)),sideOf=m=>m<=P.mile?P.dec:P.inc;
 const away=m=>dist(m)<1?"right here":dist(m)+" mi "+FULL[sideOf(m).short];
 /* A notice can cover miles of road. Say the whole stretch once, so "19 miles East" never sits beside "6 mi". */
