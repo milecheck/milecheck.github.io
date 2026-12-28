@@ -246,6 +246,8 @@ function example(){
   if(CASE==="long")return[a({name:"Weather \u00b7 19 miles "+FULL[E]+" of "+near,mp:P.mile+6,lo:P.mile+6,hi:P.mile+19,text:"High wind warning from the bottom of the hill to the summit. Gusts over 60 miles an hour are expected through this evening. High profile vehicles and vehicles towing trailers should not travel through this area. Crews are clearing blown debris from both lanes and the right lane may close without notice. Watch for workers and flaggers and be ready to stop. Estimated delay 20 minutes to 2 hours.",delayMissing:false}),a({name:"Roadwork \u00b7 9 miles before "+P.short,mp:P.mile-9,dir:"both directions",text:"Bridge deck repair. One lane open in each direction, with a 12 foot width limit for oversize loads. Estimated delay under 20 minutes.",delayMissing:false,upd:"30 hr ago",updated:now-108000}),a({name:"Roadwork \u00b7 20 miles before "+P.short,mp:P.mile-20,dir:"both directions",text:"Shoulder work through spring.",upd:"64 days ago",updated:now-64*86400})];
   return[];
 }
+/* --- tidy: drop the feed's "Informational Only" tag, and show one notice when both directions say the same thing --- */
+function tidy(l){const o=[];for(const a of l){a.text=String(a.text||"").replace(/^\s*informational only\.?\s*/i,"");const t=o.find(b=>b.text===a.text&&b.stop===a.stop&&b.future===a.future&&b.when===a.when&&b.name===a.name&&Math.abs(b.mp-a.mp)<2&&span(b)===span(a)&&b.dir!==a.dir&&/^[NSEW]B/.test(b.dir||"")&&/^[NSEW]B/.test(a.dir||""));if(t){t.dir="both directions";t.updated=Math.min(t.updated||0,a.updated||0)||t.updated}else o.push(a)}return o}
 /* --- words --- */
 const esc=escapeText,FULL={N:"north",S:"south",E:"east",W:"west"};
 const dist=m=>Math.round(Math.abs(m-P.mile)),sideOf=m=>m<=P.mile?P.dec:P.inc;
@@ -291,7 +293,7 @@ async function fill(el,list,want){
       slots[n].innerHTML='<img alt="'+esc(P.dot+" camera at "+c.name)+'" width="'+t.w+'" height="'+t.h+'" src="'+t.u+'"><div class="cp"><div class="cn">'+esc(c.name)+" <span>"+away(c.mp)+'</span></div><div class="ct'+(old?" old":"")+'">'+esc(w)+"</div></div>";n++}
     catch(e){gone.push(c)}}
   slots.slice(n).forEach(s=>s.remove());
-  if(gone.length&&(CASE.startsWith("cam")||!n)){const g=document.createElement("div");g.className="card gone";g.innerHTML=n?"<b>"+gone.map(c=>esc(c.name)).join(", ")+"</b> "+(gone.length>1?"aren't":"isn't")+" loading right now.":"<b>Cameras aren't loading right now.</b> Trying again every minute.";el.append(g)}
+  if(gone.length&&(CASE.startsWith("cam")||!n)){const g=document.createElement("div");g.className="card gone";g.innerHTML=n?"<b>"+gone.map(c=>esc(c.name)).join(gone.length>2?", ":" and ")+"</b> "+(gone.length>1?"aren't":"isn't")+" loading right now.":"<b>Cameras aren't loading right now.</b> Trying again every minute.";el.append(g)}
   return n;
 }
 /* --- drawing --- */
@@ -305,7 +307,7 @@ function drawSide(k,alerts){
   const el=$(k),f=k==="dec"?m=>m<=P.mile:m=>m>P.mile,mine=alerts.filter(a=>f(a.mp)).sort((p,q)=>Number(q.stop)-Number(p.stop)||Number(p.future)-Number(q.future)||dist(p.mp)-dist(q.mp));
   const now=Date.now()/1e3,oldie=a=>!a.stop&&a.updated&&now-a.updated>30*86400,fresh=mine.filter(a=>!oldie(a)),older=mine.filter(oldie);
   const AR={W:"\u2190",E:"\u2192",N:"\u2191",S:"\u2193"}[P[k].short],name=FULL[P[k].short];
-  el.innerHTML="<h2>"+AR+" "+name[0].toUpperCase()+name.slice(1)+' of here</h2><div class="to">'+esc(toward(k))+"</div>"+(fresh.length?fresh.map(a=>'<div class="card">'+notice(a)+"</div>").join(""):'<div class="none">'+(alerts.down?"Reports aren't loading right now.":P.dot+" has no "+(older.length?"new ":"")+"reports this way.")+"</div>")+(older.length?'<details class="card"><summary>'+older.length+" older "+(older.length>1?"notices":"notice")+", not updated in 30 days</summary>"+older.map(notice).join("")+"</details>":"");
+  el.innerHTML="<h2><span aria-hidden=\"true\">"+AR+"</span> "+name[0].toUpperCase()+name.slice(1)+' of here</h2><div class="to">'+esc(toward(k))+"</div>"+(fresh.length?fresh.map(a=>'<div class="card">'+notice(a)+"</div>").join(""):'<div class="none">'+(alerts.down?"Reports aren't loading right now.":P.dot+" has no "+(older.length?"new ":"")+"reports this way.")+"</div>")+(older.length?'<details class="card"><summary>'+older.length+" older "+(older.length>1?"notices":"notice")+", not updated in 30 days</summary>"+older.map(notice).join("")+"</details>":"");
   return el;
 }
 function status(alerts,winter,down){
@@ -325,7 +327,7 @@ async function run(){
   const tick=()=>$("ck").textContent=clock(Date.now()/1e3);tick();setInterval(tick,5e3);
   let alerts=[],winter="",down=CASE==="down";
   if(CASE==="live"){try{({alerts,winter}=await readReports())}catch(e){down=true}}else if(!down)alerts=example();
-  alerts.down=down;status(alerts,winter,down);$("up").textContent=down?"":P.dot+" reports checked at "+clock(Date.now()/1e3);
+  alerts=tidy(alerts);alerts.down=down;status(alerts,winter,down);$("up").textContent=down?"":P.dot+" reports checked at "+clock(Date.now()/1e3);
   const D=drawSide("dec",alerts),I=drawSide("inc",alerts);
   $("hero").innerHTML="";await fill($("hero"),order,1);
   const more=(el,l)=>{const rest=l.filter(c=>!used.has(c.file));if(!rest.length||CASE==="camsdown")return;const b=document.createElement("button");b.className="btn";b.textContent="Show "+rest.length+" more "+(rest.length>1?"cameras":"camera");b.onclick=()=>{b.remove();fill(el,rest,rest.length)};el.append(b)};
