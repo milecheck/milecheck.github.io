@@ -15,4 +15,6 @@ html[data-ts="2"] table{overflow-wrap:anywhere}
 /* The menu button also has margin-left:auto, which split the free space and left a wide gap. Higher specificity zeroes it so the text size button sits 10px from the menu button. */
 .mc-ts-wrap + .mc-nav-toggle,.mc-ts-wrap + .nav-toggle,.mc-site-header .mc-ts-wrap + .mc-nav-toggle,.site-header .mc-ts-wrap + .nav-toggle{margin-left:0}
 /* Laptop browsers ignore text-size-adjust and already zoom with Ctrl/Cmd +, so the button is phone and tablet only. */
-@media (hover:hover) and (pointer:fine){.mc-ts-wrap{display:none}}
+@media (hover:hover) and (pointer:fine){.mc-ts-wrap{display:none}
+/* The hidden button no longer pushes the menu button right, so it needs its own margin back. */
+.mc-ts-wrap + .mc-nav-toggle,.mc-ts-wrap + .nav-toggle,.mc-site-header .mc-ts-wrap + .mc-nav-toggle,.site-header .mc-ts-wrap + .nav-toggle{margin-left:auto}}
