@@ -336,7 +336,7 @@ async function run(){
   if(CASE==="live"){try{({alerts,winter}=await readReports())}catch(e){down=true}}else if(!down)alerts=example();
   alerts=tidy(alerts);alerts.down=down;status(alerts,winter,down);$("up").textContent=down?"":P.dot+" reports checked at "+clock(Date.now()/1e3);
   const D=drawSide("dec",alerts),I=drawSide("inc",alerts);
-  $("hero").innerHTML="";await fill($("hero"),order,1,true);if(!$("hero").querySelector("img"))await fill($("hero"),order,1);
+  $("hero").innerHTML="";if(!await fill($("hero"),order,1,true))await fill($("hero"),order,1);
   const more=(el,l)=>{const rest=l.filter(c=>!used.has(c.file));if(!rest.length||CASE==="camsdown")return;const b=document.createElement("button");b.className="btn";b.textContent="Show "+rest.length+" more "+(rest.length>1?"cameras":"camera");b.onclick=()=>{b.remove();fill(el,rest,rest.length)};el.append(b)};
   const dl=order.filter(c=>c.mp<=P.mile),il=order.filter(c=>c.mp>P.mile);
   await fill(D,dl,2);more(D,dl);await fill(I,il,2);more(I,il);
