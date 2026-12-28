@@ -78,7 +78,7 @@ const FAQ = [
   ['How long does I-80 stay closed?', 'Caltrans rarely gives a reopening time in a snowstorm. It can be an hour for spinouts or more than a day in a big one. If Caltrans has posted an end time, the road line shows it.'],
 ];
 const strip = (s) => s.replace(/<sup>.*?<\/sup>/g, '').replace(/<[^>]+>/g, '');
-const ARTICLE = `<article class="art">
+const ARTICLE = `<article id="main-content" class="art" tabindex="-1">
     <div class="eyebrow">I-80 and US-50 over the Sierra</div>
     <h1>${H1}</h1>
     ${EMPTY}
@@ -123,7 +123,7 @@ ${SOURCES.map(([u, t], i) => `      <li id="src-${i + 1}"><a href="${u}" target=
   const f = 'is-i-80-open-donner-pass/index.html', old = fs.existsSync(P(f)) ? fs.readFileSync(P(f), 'utf8') : '';
   const from = 'what-do-r1-r2-r3-chain-controls-mean-on-i-80'; let s = fs.readFileSync(P(`${from}/index.html`), 'utf8');
   const sub = (re, to) => { const m = s.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')) || []; if (m.length !== 1) throw new Error(`template: ${re} matched ${m.length}`); s = s.replace(re, () => to); };
-  sub(/<article class="art">[\s\S]*?<\/article>/, ARTICLE);
+  sub(/<article [^>]*class="art"[^>]*>[\s\S]*?<\/article>/, ARTICLE);
   sub(/<title>[^<]*<\/title>/, `<title>${T}</title>`);
   sub(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(DESC)}">`);
   sub(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(T)}">`); sub(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(T)}">`);
