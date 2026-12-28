@@ -45,7 +45,7 @@
   .camslot .hc{position:absolute;left:0;right:0;bottom:0;height:5.6vh;display:flex;flex-direction:column;justify-content:center;padding:0 .8vw;background:#11130f;color:#fff;line-height:1.2}
   .camslot .hc b{font-size:2vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camslot .hc .mi{font-size:1.8vh;color:#d8d3c5;font-weight:700;white-space:nowrap}
   .quiet{flex:1;min-height:0;display:flex;gap:.8vw;padding:1.2vh 1vw}
-  .bhd .dir{white-space:nowrap}
+  @media(orientation:landscape){.bhd .dir{white-space:nowrap}}
 
   /* the two directional boards */
   .boards{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.2vw;min-height:0}
@@ -159,7 +159,7 @@ const _venue=(_q.get("venue")||"").trim().slice(0,40);
 const _mp=Math.min(120,Math.max(0,parseFloat(_q.get("mp"))||49));
 const _house=(_q.get("house")||"").split("|").map(x=>x.trim().slice(0,60)).filter(Boolean).slice(0,3);
 // The store's own ads. A demo with none typed in shows samples, labeled as samples.
-const SAMPLE_ADS=["Hot coffee and breakfast sandwiches till 10","Tire chains and washer fluid in stock","Clean restrooms and hot showers in back"].map(n=>({name:n,headline:"Your store's own specials go here",demo:true}));
+const SAMPLE_ADS=["Hot coffee and breakfast sandwiches till 10","Washer fluid, cold drinks and bagged ice","Clean restrooms and hot showers in back"].map(n=>({name:n,headline:"Your store's own specials go here",demo:true}));
 const PCFG={
   venue:_venue||"your store", short:"Stevens Pass",
   corridorLabel:"US 2 · Stevens Pass, Washington", region:"Stevens Pass",

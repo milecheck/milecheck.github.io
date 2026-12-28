@@ -1,8 +1,8 @@
 {
   "_readme": [
     "The store board offer, in one place. PRICE PENDING: Leah has not approved putting the price or the terms on the public site.",
-    "To put the approved offer live: replace the lines below with the approved wording, then run: node scripts/apply-board-offer.mjs",
-    "The script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. Nothing else needs editing, apart from swapping the two one-page PDFs."
+    "To put the approved offer live: replace the lines below with the approved wording, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
+    "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. Nothing else needs editing."
   ],
   "status": "price pending",
   "pages": [
@@ -17,5 +17,9 @@
   "faq_cost": "The board is a paid service. We send you the price and the terms before you sign anything. You provide the TV and Wi-Fi.",
   "faq_end": "The agreement says how and when you can end it. You read it before you sign, and before the board goes live.",
   "door": "Try it on your TV first",
-  "article": "The board is a paid service for stores. You see the price and the terms before you sign anything."
+  "article": "The board is a paid service for stores. You see the price and the terms before you sign anything.",
+  "pdf_head": "Try it on your own TV first.",
+  "pdf_lines": [
+    "The board is a paid service for stores. You see the price and the terms in writing before you sign anything."
+  ]
 }
