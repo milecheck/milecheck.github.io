@@ -1635,7 +1635,10 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
       live = live.filter(function (v) { if (v.isConnected && v.offsetParent !== null) return true; stop(v); return false; });
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
   }
-  window.MCMaps = window.MCMaps || {};
+  /* MapLibre-only pages (compare, nav) have no Leaflet, so section 1 never made MCMaps.each. Give it a no-op so
+     the `if (window.MCMaps) MCMaps.each(...)` guards above do not throw. */
+  window.MCMaps = window.MCMaps || { each: function () {} };
+  if (typeof window.MCMaps.each !== 'function') window.MCMaps.each = function () {};
   window.MCMaps.videoTag = function (url, img, label) {
     var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     return '<video class="cc-img" controls muted playsinline autoplay preload="none" data-hls="' + esc(url) + '"' + (img ? ' data-img="' + esc(img) + '" poster="' + esc(img) + '"' : '') + ' aria-label="' + esc(label || 'Live video') + '"></video>';
