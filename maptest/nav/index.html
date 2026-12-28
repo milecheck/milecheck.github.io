@@ -111,13 +111,11 @@ html.embed #test{display:none}
 @media(min-width:900px){#top{left:16px;top:16px}.sheet{left:16px;transform:none;bottom:auto;top:84px}}
 /* ---- Glass look (Leah 12/26: "glassy and modern and forward thinking"). On with the lane lift, ?glass=0 or the Classic button turns it off. */
 #glsty{display:flex;gap:6px}#glsty button{flex:1;min-height:44px}#glsty button.on{outline:2px solid var(--g);background:#e7f3ec}
-body.glass{--gb:#15803d;--gglass:rgba(255,255,255,.64);--gborder:rgba(255,255,255,.55);--gblur:blur(18px) saturate(1.4)}
+body.glass{--gb:#15803d;--gglass:rgba(255,255,255,.64);--gborder:rgba(255,255,255,.55);--gblur:blur(22px) saturate(1.7)}
 body.glass #banner,body.glass #foot,body.glass #arr,body.glass #routeC,body.glass #vtog,body.glass #camui button,body.glass #camui label,body.glass #lay,body.glass #loc,body.glass #zm,body.glass #sb,body.glass #chips button{-webkit-backdrop-filter:var(--gblur)!important;backdrop-filter:var(--gblur)!important;border:1px solid var(--gborder)!important;font-variant-numeric:tabular-nums}
 body.glass #foot,body.glass #arr,body.glass #routeC,body.glass #sb{background:var(--gglass)!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(10,30,40,.18),inset 0 1px 0 rgba(255,255,255,.7)!important}
 body.glass #vtog,body.glass #camui button,body.glass #camui label,body.glass #lay,body.glass #loc,body.glass #zm,body.glass #chips button{background:var(--gglass)!important;border-radius:16px!important;box-shadow:0 6px 20px rgba(10,30,40,.16),inset 0 1px 0 rgba(255,255,255,.7)!important;color:#16201b}
 body.glass #zm button{background:transparent!important}
-body.glass #banner{background:linear-gradient(160deg,rgba(24,92,56,.84),rgba(14,64,48,.80))!important;border-color:rgba(255,255,255,.32)!important;border-radius:20px!important;color:#fff;letter-spacing:-.01em;box-shadow:0 12px 34px rgba(6,30,24,.30),inset 0 1px 0 rgba(255,255,255,.38)!important}
-body.glass #banner .d{font-weight:700}
 body.glass #nLanes{gap:3px}
 body.glass #nLanes .ln,body.glass #nLanes .ln:first-child,body.glass #nLanes .ln:last-child,body.glass #nLanes .ln:only-child{border:1px solid rgba(255,255,255,.34);border-radius:10px;background:rgba(255,255,255,.14);color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
 body.glass #nLanes .ln.best{background:rgba(251,191,36,.94);color:#16201b;border-color:rgba(255,255,255,.7);box-shadow:0 0 14px rgba(251,191,36,.45),inset 0 1px 0 rgba(255,255,255,.7)}
@@ -125,10 +123,56 @@ body.glass #nL{background:rgba(251,191,36,.92);color:#1c1917;border-radius:12px;
 body.glass #end{border-radius:14px}
 body.glass.gld{--gglass:rgba(20,30,40,.62);--gborder:rgba(255,255,255,.16)}
 body.glass.gld #foot,body.glass.gld #arr,body.glass.gld #routeC,body.glass.gld #sb,body.glass.gld #sb *,body.glass.gld #vtog,body.glass.gld #camui button,body.glass.gld #camui label,body.glass.gld #lay,body.glass.gld #loc,body.glass.gld #zm button,body.glass.gld #chips button,body.glass.gld #foot *,body.glass.gld #arr *{color:#eef5f1}
-body.glass.gld #banner{background:linear-gradient(160deg,rgba(10,52,34,.82),rgba(8,38,32,.80))!important}
 body.glass.gld #arrSide{color:#86efac}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.glass{--gglass:rgba(255,255,255,.95)}body.glass.gld{--gglass:rgba(20,30,40,.95)}body.glass #banner{background:#14532d!important}}
-@media (prefers-reduced-transparency:reduce){body.glass{--gglass:rgba(255,255,255,.97)}body.glass.gld{--gglass:rgba(20,30,40,.97)}body.glass #banner{background:#14532d!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.glass{--gglass:rgba(255,255,255,.95)}body.glass.gld{--gglass:rgba(20,30,40,.95)}body.glass,body.glass.gld{--bn-bg:#14532d;--bn-ink:#fff;--bn-ln:rgba(255,255,255,.14);--bn-lnb:rgba(255,255,255,.4);--bn-ic:#fff;--bn-icbg:rgba(255,255,255,.16);--bn-chip:rgba(255,255,255,.18);--bn-sh:none}}
+@media (prefers-reduced-transparency:reduce){body.glass{--gglass:rgba(255,255,255,.97)}body.glass.gld{--gglass:rgba(20,30,40,.97)}body.glass,body.glass.gld{--bn-bg:#14532d;--bn-ink:#fff;--bn-ln:rgba(255,255,255,.14);--bn-lnb:rgba(255,255,255,.4);--bn-ic:#fff;--bn-icbg:rgba(255,255,255,.16);--bn-chip:rgba(255,255,255,.18);--bn-sh:none}}
+/* ---- Liquid glass v2 (Leah 12/27): one-line turn banner on phones, Apple-style glass on every floating piece. CSS only; the banner text comes from the same nav code. */
+#banner .bm{display:flex;align-items:center;gap:8px;position:relative;z-index:1;min-width:0;align-self:stretch}
+#nIc{flex:none;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);color:#fff}
+#nIc svg{width:28px;height:28px}#nIc.mir svg{transform:scaleX(-1)}
+#banner .d{flex:none;font-size:22px;font-weight:800;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#banner .t{flex:1 1 auto;min-width:0;margin:0;font-size:17px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nThen{flex:none;display:none;align-items:center;gap:3px;height:28px;padding:0 8px;border-radius:14px;background:rgba(255,255,255,.2);font-size:12px;font-weight:700;white-space:nowrap}
+#nThen.on{display:inline-flex}#nThen svg{width:16px;height:16px}#nThen.mir svg{transform:scaleX(-1)}#nThen .tx{display:none}
+#banner{padding:0 12px;min-height:clamp(64px,11dvh,92px)}
+#banner[style*="display: block"]{display:flex!important;flex-direction:column;justify-content:center}
+#nLanes,#nLcap,#nL{position:relative;z-index:1}
+#banner.swap .bm{animation:bnrIn .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes bnrIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#banner.swap .bm{animation:none}}
+@media(min-width:700px) and (min-height:521px){
+ #banner{min-height:0;padding:12px 18px}#banner .bm{gap:14px}#nIc{width:56px;height:56px;border-radius:18px}#nIc svg{width:38px;height:38px}
+ #banner .bm{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic d then" "ic t then";column-gap:14px;row-gap:2px}
+ #nIc{grid-area:ic}#banner .d{grid-area:d;font-size:30px}#banner .t{grid-area:t;font-size:20px;white-space:normal;overflow:visible}#nThen{grid-area:then;align-self:center;height:34px;font-size:14px}#nThen .tx{display:inline}}
+@media(max-height:520px) and (orientation:landscape){#banner{min-height:0;padding:6px 10px}#nIc{width:36px;height:36px;border-radius:11px}#nIc svg{width:24px;height:24px}#banner .d{font-size:20px}#banner .t{font-size:16px}#nThen{height:26px}}
+/* glass surface */
+body.glass{--bn-bg:linear-gradient(165deg,rgba(255,255,255,.78),rgba(232,244,237,.66));--bn-ink:#0b1711;--bn-ln:rgba(20,83,45,.10);--bn-lnb:rgba(20,83,45,.36);--bn-ic:#14532d;--bn-icbg:rgba(21,128,61,.16);--bn-chip:rgba(20,83,45,.12);--bn-sh:0 1px 0 rgba(255,255,255,.6)}
+body.glass.gld{--bn-bg:linear-gradient(165deg,rgba(20,34,28,.72),rgba(8,22,18,.70));--bn-ink:#fff;--bn-ln:rgba(255,255,255,.12);--bn-lnb:rgba(255,255,255,.36);--bn-ic:#bbf7d0;--bn-icbg:rgba(134,239,172,.16);--bn-chip:rgba(255,255,255,.16);--bn-sh:0 1px 2px rgba(0,0,0,.55)}
+body.glass #banner{background:var(--bn-bg)!important;color:var(--bn-ink);border-radius:26px!important;border:1px solid rgba(255,255,255,.4)!important;letter-spacing:-.01em;
+ box-shadow:0 1px 2px rgba(6,30,24,.12),0 10px 28px rgba(6,30,24,.22),0 24px 48px rgba(6,30,24,.12),inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.14)!important}
+body.glass.gld #banner{border-color:rgba(255,255,255,.2)!important;box-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.08)!important}
+body.glass #banner .d,body.glass #banner .t{color:var(--bn-ink);text-shadow:var(--bn-sh)}
+body.glass #nIc{background:var(--bn-icbg);color:var(--bn-ic);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+body.glass #nThen{background:var(--bn-chip);color:var(--bn-ink)}
+body.glass #nLcap{color:var(--bn-ink)}
+body.glass #banner:before{content:'';position:absolute;left:0;right:0;top:0;height:55%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none;z-index:0}
+body.glass.gld #banner:before{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0))}
+body.glass #nLanes .ln,body.glass #nLanes .ln:first-child,body.glass #nLanes .ln:last-child,body.glass #nLanes .ln:only-child{background:var(--bn-ln);border:1px solid var(--bn-lnb);color:var(--bn-ink);opacity:.85}
+body.glass #nLanes .ln.best{opacity:1;background:rgba(251,191,36,.95);color:#16201b}
+/* specular gradient edge on the other floating pieces (no scrolling containers: the edge would scroll with the content) */
+body.glass #banner:after,body.glass #foot:after,body.glass #arr:after,body.glass #sb:after,body.glass #lay:after,body.glass #loc:after,body.glass #zm:after,body.glass #vtog:after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 38%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+body.glass.gld #banner:after,body.glass.gld #foot:after,body.glass.gld #arr:after,body.glass.gld #sb:after,body.glass.gld #lay:after,body.glass.gld #loc:after,body.glass.gld #zm:after,body.glass.gld #vtog:after{opacity:.55}
+body.glass #sb,body.glass #lay,body.glass #loc,body.glass #vtog{position:relative}body.glass #lay,body.glass #loc{position:absolute}
+body.glass #foot,body.glass #arr{position:absolute}
+body.glass #sb,body.glass #foot,body.glass #arr,body.glass #routeC,body.glass #layp,body.glass #zm,body.glass #lay,body.glass #loc,body.glass #vtog,body.glass #camui button,body.glass #camui label{box-shadow:0 1px 2px rgba(10,30,40,.10),0 8px 24px rgba(10,30,40,.18),inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.12)!important}
+body.glass #sb,body.glass #foot,body.glass #arr,body.glass #routeC{border-radius:24px!important}
+body.glass #layp{-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);background:var(--gglass)!important;border-radius:24px!important}
+body.glass #routeC #go,body.glass #arr .arrB button{border-radius:14px}
+body.glass #routeC #go{box-shadow:0 -10px 14px transparent}
+body.glass.gld #q{color:#eef5f1}body.glass.gld #q::placeholder{color:rgba(238,245,241,.78)}body.glass.gld #sb svg,body.glass.gld #lay svg{stroke:#eef5f1}body.glass.gld #loc svg{fill:#eef5f1}body.glass.gld #qx{color:#eef5f1}
+@media(pointer:coarse){#camui button,#camui label{min-height:44px}}
+@media(prefers-reduced-motion:reduce){body.glass *{transition:none!important}}
 </style><link rel="stylesheet" href="/maptest/glass.css">  <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
   <script src="/assets/map-kit.js?v=20261121b107" defer></script>
@@ -159,7 +203,7 @@ body.glass.gld #arrSide{color:#86efac}
  <button id="addStop" type="button" style="border:0;background:none;color:#15803d;font:inherit;font-weight:700;min-height:44px;cursor:pointer;padding:0 4px">+ Add a stop</button>
  <div id="rsum"></div><div id="rtoll"></div><label id="avt"><input type="checkbox" id="avoidT"> Avoid tolls</label><div id="when"><select id="whM" aria-label="When you travel"><option value="now">Leave now</option><option value="leave">Leave at</option><option value="arrive">Arrive by</option></select><input type="datetime-local" id="whT" aria-label="Date and time" hidden><button type="button" id="whLast" hidden></button></div><div id="whSum" hidden></div><div id="ralt"></div><div id="rtabs" role="tablist"><button type="button" role="tab" data-t="on" class="on">On this route</button><button type="button" role="tab" data-t="turns">Turns</button></div><button id="rdet" type="button">Details: what's on the route and turn list</button><div id="ron"></div><ol id="rsteps"></ol><button class="big" id="go">Start</button></div>
 <div id="byg" role="dialog" aria-modal="true" aria-labelledby="bygH" hidden><div class="bx"><h2 id="bygH"></h2><p class="sub"></p><ul></ul><button type="button" class="more"></button><button class="big" id="bygGo" type="button">Start driving</button><button type="button" class="back">Back to the route</button></div></div>
-<div id="banner" class="card"><div class="d" id="nD"></div><div class="t" id="nT"></div><div id="nLanes" role="img"></div><div id="nLcap"></div><div id="nL"></div></div>
+<div id="banner" class="card"><div class="bm"><i id="nIc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg></i><div class="d" id="nD"></div><div class="t" id="nT"></div><span id="nThen" aria-live="off"></span></div><div id="nLanes" role="img"></div><div id="nLcap"></div><div id="nL"></div></div>
 <div id="camui"><button id="recenter" type="button">Recenter</button><button id="peek" type="button">Hold: whole route</button><label><input type="checkbox" id="szoom"> Smart zoom</label><small id="camdbg"></small></div><div id="arr" class="card"><div id="arrSide"></div><div id="arrTxt"></div><div id="arrSub"></div><div class="arrB"><button id="arrDone" type="button">Done</button><button id="arrBack" type="button">I passed it</button></div></div><div id="foot" class="card"><div class="eta"><b id="fEta"></b><div id="fLeft"></div></div><button id="end">End</button></div>
 <div id="mm"><small id="mmR"></small><span id="mmN"></span></div>
 <div id="test">Map test, not a public page. Routes work in these 26 states. Canada is not in the test yet. Test only, not for real driving.</div>
@@ -991,20 +1035,28 @@ function laneGuide(nx,dn,si,ii){
  else{$('nLanes').classList.remove('on');$('nLcap').classList.remove('on');laneKey='';
   // count unknown or one lane: no strip. Keep the old text prompt for exits only.
   const L=$('nL');if(need.kind==='exit'){L.style.display='block';L.textContent=lanePrompt(need,dn,0)}else L.style.display='none'}placeVtog()}
-if(LANES_DEMO){const b=$('banner');b.classList.add('demoPrev');b.style.display='block';$('nD').textContent='1.7 mi';$('nT').textContent='Take the ramp on the right to I-405';
- laneRender(4,{kind:'exit',side:'right'},2735,'',true)}
+const BNA={s:'<path d="M12 20V5M6 11l6-6 6 6"/>',r:'<path d="M7 20v-6a5 5 0 0 1 5-5h7M15 4l4 5-4 5"/>',p:'<path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'};
+let bnKey='';function bnIcon(k,el,m){el.classList.toggle('mir',!!m);el.querySelector('svg').innerHTML=BNA[k]}
+function bnKind(st){if(!st)return ['p',0];const t=st.txt||'',tr=st.turn||0;if(/ramp|exit/i.test(t))return ['r',/left/i.test(t)?1:0];if(/^Turn (right|left)/.test(t)||Math.abs(tr)>=25)return ['r',(/^Turn left/.test(t)||tr<0)?1:0];return ['s',0]}
+function bannerExtra(nx,n2,c){const b=$('banner');if(!nx){bnIcon('p',$('nIc'),0);$('nThen').className='';if(bnKey!=='end'){bnKey='end';b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap')}return}
+ const k=nx.at+':'+(nx.txt||'');if(k!==bnKey){bnKey=k;const ic=bnKind(nx);bnIcon(ic[0],$('nIc'),ic[1]);b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap')}
+ const th=$('nThen');let gap=n2?c[Math.min(n2.at,c.length-1)]-c[Math.min(nx.at,c.length-1)]:1e9;
+ if(n2&&gap<400&&gap>=0){const ik=bnKind(n2);th.className='on'+(ik[1]?' mir':'');th.innerHTML='then <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+BNA[ik[0]]+'</svg><span class="tx">in '+mi(gap)+'</span>'}else th.className=''}
+if(LANES_DEMO){document.body.classList.add('glass');if(new URLSearchParams(location.search).get('dk')==='1')document.body.classList.add('gld');const b=$('banner');b.classList.add('demoPrev');b.style.display='block';$('nD').textContent='1.7 mi';$('nT').textContent='Take the ramp on the right to I-405';bnIcon('r',$('nIc'),0);
+ laneRender(4,{kind:'exit',side:'right'},2735,'',true);
+ if(new URLSearchParams(location.search).get('one')==='1'){laneHide();$('nD').textContent='0.4 mi';$('nT').textContent='Turn onto SR 99';bannerExtra({at:3,txt:'Turn right onto SR 99',turn:70},{at:5,txt:'Turn left onto Pine St',turn:-70},[0,100,200,300,400,500,600])}}
 let LL_FRAME=null;// lane view hook: runs in the same frame as the camera so the car does not lag it
 function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/1000;nav.last=now;nav.d+=nav.speed*dt;const c=nav.cum,L=c[c.length-1];
  const left0=L-nav.d;if(left0<ARR.APPROACH_M){if(nav.side===undefined){nav.side=destSide();nav.lm=landmark()}if(!nav.saidArr){nav.saidArr=1;if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance((dest?dest.name:'Your destination')+(nav.side?' will be on your '+nav.side:' is ahead')+'. '+(nav.lm||'')))}}showArr(left0,false)}
- if(nav.d>=L){nav.d=L;const here=true;showArr(0,here);$('nD').textContent='Arriving';$('nT').textContent=(dest?dest.name:'Your stop')+(nav.side?' on the '+nav.side:'');laneHide();nav.raf=0;return}
+ if(nav.d>=L){nav.d=L;const here=true;showArr(0,here);$('nD').textContent='Arriving';bannerExtra(null);$('nT').textContent=(dest?dest.name:'Your stop')+(nav.side?' on the '+nav.side:'');laneHide();nav.raf=0;return}
  let i=1;while(c[i]<nav.d)i++;const f=(nav.d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]),p0=R.line[i-1],p1=R.line[i],pos=[p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f];
  const real=(R.cl&&R.cl[i]!=null?(R.cl[i]===0?29:R.cl[i]===1?24.6:R.cl[i]===2?15.6:13.4):20);nav.speed=real*CAM.PLAY;nav.real=real;{const lft=L-nav.d;if(lft<300){nav.real=Math.max(ARR.STOP_MPS*.5,real*lft/300);nav.speed=Math.max(8,nav.speed*lft/300)}}
  nav.i=i;nav.pos=pos;chRefine();camStep(pos,i,dt);
  map.getSource('pts').setData({type:'FeatureCollection',features:[{type:'Feature',properties:{k:'me'},geometry:{type:'Point',coordinates:carOff(pos,i)}},{type:'Feature',properties:{k:'B'},geometry:{type:'Point',coordinates:R.line[R.line.length-1]}}]}); if(LL_FRAME)LL_FRAME(now);
  let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=i-1)s++;const nx=R.steps[s+1],lane=$('nL');
- if(nx){const dn=c[Math.min(nx.at,c.length-1)]-nav.d;$('nD').textContent=mi(dn);$('nT').textContent=nx.txt;laneGuide(nx,dn,s,i);
+ if(nx){const dn=c[Math.min(nx.at,c.length-1)]-nav.d;$('nD').textContent=mi(dn);$('nT').textContent=nx.txt;bannerExtra(nx,R.steps[s+2],c);laneGuide(nx,dn,s,i);
   for(const th of [3219,1609,805,250]){if(dn<th&&!(nav.said[s+1]||[]).includes(th)){(nav.said[s+1]=nav.said[s+1]||[]).push(th);if(window.speechSynthesis){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('In '+mi(dn).replace('mi','miles').replace('ft','feet')+', '+nx.txt))}}}}
- else{$('nD').textContent=mi(L-nav.d);$('nT').textContent='Arrive at '+(dest?dest.name:'your stop');laneHide()}
+ else{$('nD').textContent=mi(L-nav.d);$('nT').textContent='Arrive at '+(dest?dest.name:'your stop');bannerExtra(null);laneHide()}
  const left=L-nav.d;$('fEta').textContent=hm(R.secs*left/L);$('fLeft').textContent=mi(left)+' to go';
  if(now-mpLast>700){mpLast=now;const pp=map.project(pos);const mpl=LS('mp'),fs=mpl.length?map.queryRenderedFeatures([[pp.x-70,pp.y-70],[pp.x+70,pp.y+70]],{layers:mpl}):[];
   if(fs.length){let best=fs[0],bd=1e9;for(const qq of fs){const g=qq.geometry.coordinates,dd=hav(g[0],g[1],pos[0],pos[1]);if(dd<bd){bd=dd;best=qq}}$('mm').style.display='block';$('mmN').textContent=best.properties.mp;$('mmR').textContent=String(best.properties.r||'').replace(/^SR (5|82|90|182|205|405|705)$/,'I-$1')}}
@@ -1034,7 +1086,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
   const c=GLON()?(dark?'13,22,34':'226,238,248'):(dark?'20,27,23':'244,242,236'),a=L0.fog;fog.style.background='linear-gradient(to bottom,rgba('+c+','+a+') 0%,rgba('+c+','+(a*.55).toFixed(2)+') 45%,rgba('+c+',0) 100%)'}
  function apply(){const hasL=id=>!!map.getLayer(id);MY.forEach(id=>{if(hasL(id))map.removeLayer(id)});
   const ex=hasL('r');if(ex){map.setPaintProperty('r','line-translate',[0,0]);map.setPaintProperty('rc','line-translate',[0,0]);map.setPaintProperty('r','line-width',['interpolate',['linear'],['zoom'],5,3.5,15,10]);map.setPaintProperty('rc','line-width',['interpolate',['linear'],['zoom'],5,6,15,16]);map.setPaintProperty('r','line-color','#22c55e');map.setPaintProperty('rc','line-color','#0b3d1f');map.setPaintProperty('rc','line-opacity',1);map.setPaintProperty('rc','line-blur',0);map.setPaintProperty('r','line-opacity',1);map.setPaintProperty('r','line-blur',0);map.setPaintProperty('r','line-gradient',null);if(map.getLayer('pts')){map.setPaintProperty('pts','circle-radius',['match',['get','k'],'me',9,7]);map.setPaintProperty('pts','circle-stroke-width',3)}}
-  document.body.classList.toggle('glass',GLON());document.body.classList.toggle('gld',view==='dark');
+  document.body.classList.toggle('glass',GLON());document.body.classList.toggle('gld',view==='dark'||view==='sat');
   CAM.PITCH=lvl?(reduce?Math.min(CUR().pitch,55):CUR().pitch):PITCH0;try{map.setMaxPitch(lvl?70:60)}catch(e){}
   if(!lvl||!ex){fogUpdate();return}
   const L=CUR(),dk=view==='dark',land=map.getPaintProperty('bg','background-color')||'#f4f2ec';
@@ -1143,7 +1195,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  $('glsty').onclick=e=>{const b=e.target.closest('button');if(!b)return;GL=b.dataset.g==='1';try{localStorage.setItem('mc-glass',GL?'1':'0')}catch(x){}sync();apply();pulse()};
  $('liftOn').onchange=e=>setLvl(e.target.checked?lastOn():0,true);
  $('liftlv').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('mc-lanelift-last',b.dataset.l)}catch(x){}setLvl(pv(b.dataset.l),true)};
- map.on('style.load',apply);map.on('pitch',fogUpdate);map.on('styledata',()=>document.body.classList.toggle('gld',view==='dark'));sync();
+ map.on('style.load',apply);map.on('pitch',fogUpdate);map.on('styledata',()=>document.body.classList.toggle('gld',view==='dark'||view==='sat'));sync();
  if(auto)runAuto();pulse();
  window.__lift={glass:v=>{GL=!!v;sync();apply();pulse()},set:n=>setLvl(pv(n),false),get:()=>auto?'auto':lvl,smart:()=>({s:SM.s,t:SM.t,m:SM.m,hz:SM.hz,n:SM.n,why:SM.why,pitch:CAM.PITCH})};
  window.__navBridge={get R(){return R},get nav(){return nav},get G(){return G},get A(){return A},get B(){return B},get from(){return from},get dest(){return dest},route,near3,closPen,build,doRoute,tollPen};
