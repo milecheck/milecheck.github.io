@@ -219,7 +219,7 @@ async function readReports(){
         when: future ? schedText(start, end) : "",
         dir: dirOf(r, t),
         upd: ago(updated),
-        text: impact, updated,
+        text: impact, updated, lo, hi,
         delayMissing: !/\bdelay|\btravel time|\bwait time/i.test(impact),
         st: full ? "stop" : "warn"
       };
@@ -243,13 +243,18 @@ function example(){
   const now=Date.now()/1e3,E=P.inc.short,a=(o)=>Object.assign({kind:"alert",mp:P.mile+14,stop:false,future:false,when:"",dir:P.inc.short+"B lanes",upd:"18 min ago",updated:now-1080,st:"warn",delayMissing:true},o);
   if(CASE==="closure")return[a({name:"Crash \u00b7 14 miles past "+P.short,stop:true,text:"Crash. The road is closed. Use an alternate route.",st:"stop"}),a({name:"Notice \u00b7 6 miles before "+P.short,mp:P.mile-6,dir:P.dec.short+"B lanes",text:"High wind warning. Use caution.",upd:"6 hr ago",updated:now-21600})];
   if(CASE==="seasonal")return[a({name:"Closure \u00b7 Summit",mp:P.mile+32,stop:true,dir:"both directions",text:"The pass is closed for the season due to snow and avalanche risk. It reopens in spring.",upd:"22 days ago",updated:now-22*86400})];
-  if(CASE==="long")return[a({name:"Weather \u00b7 19 miles past "+P.short,mp:P.mile+6,text:"High wind warning from the bottom of the hill to the summit. Gusts over 60 miles an hour are expected through this evening. High profile vehicles and vehicles towing trailers should not travel through this area. Crews are clearing blown debris from both lanes and the right lane may close without notice. Watch for workers and flaggers and be ready to stop. Estimated delay 20 minutes to 2 hours.",delayMissing:false}),a({name:"Roadwork \u00b7 9 miles before "+P.short,mp:P.mile-9,dir:"both directions",text:"Bridge deck repair. One lane open in each direction, with a 12 foot width limit for oversize loads. Estimated delay under 20 minutes.",delayMissing:false,upd:"30 hr ago",updated:now-108000}),a({name:"Roadwork \u00b7 20 miles before "+P.short,mp:P.mile-20,dir:"both directions",text:"Shoulder work through spring.",upd:"64 days ago",updated:now-64*86400})];
+  if(CASE==="long")return[a({name:"Weather \u00b7 19 miles "+FULL[E]+" of "+near,mp:P.mile+6,lo:P.mile+6,hi:P.mile+19,text:"High wind warning from the bottom of the hill to the summit. Gusts over 60 miles an hour are expected through this evening. High profile vehicles and vehicles towing trailers should not travel through this area. Crews are clearing blown debris from both lanes and the right lane may close without notice. Watch for workers and flaggers and be ready to stop. Estimated delay 20 minutes to 2 hours.",delayMissing:false}),a({name:"Roadwork \u00b7 9 miles before "+P.short,mp:P.mile-9,dir:"both directions",text:"Bridge deck repair. One lane open in each direction, with a 12 foot width limit for oversize loads. Estimated delay under 20 minutes.",delayMissing:false,upd:"30 hr ago",updated:now-108000}),a({name:"Roadwork \u00b7 20 miles before "+P.short,mp:P.mile-20,dir:"both directions",text:"Shoulder work through spring.",upd:"64 days ago",updated:now-64*86400})];
   return[];
 }
 /* --- words --- */
 const esc=escapeText,FULL={N:"north",S:"south",E:"east",W:"west"};
 const dist=m=>Math.round(Math.abs(m-P.mile)),sideOf=m=>m<=P.mile?P.dec:P.inc;
 const away=m=>dist(m)<1?"right here":dist(m)+" mi "+FULL[sideOf(m).short];
+/* A notice can cover miles of road. Say the whole stretch once, so "19 miles East" never sits beside "6 mi". */
+const span=a=>{if(a.lo==null||a.hi-a.lo<2)return away(a.mp);const x=dist(a.lo),y=dist(a.hi),w=FULL[(a.lo+a.hi)/2<=P.mile?P.dec.short:P.inc.short];
+  if(a.lo<P.mile-1&&a.hi>P.mile+1)return x+" mi "+FULL[P.dec.short]+" to "+y+" mi "+FULL[P.inc.short];
+  const n=Math.min(x,y),f=Math.max(x,y);return(n<1?"here":n)+" to "+f+" mi "+w};
+const sameTown=p=>near&&new RegExp("^\\d+ miles? (north|south|east|west) of "+near+"$","i").test(p);
 const dirWords=d=>d.replace(/^([NSEW])B lanes$/,(_,c)=>FULL[c][0].toUpperCase()+FULL[c].slice(1)+"bound lanes").replace(/^both/,"Both");
 const near=(()=>{let b=null;for(const t of P.towns){const d=Math.abs(t.mp-P.mile);if(!b||d<b.d)b={n:t.n,d}}return b&&b.d<=12?b.n:null})();
 function toward(k){const l=P.towns.filter(t=>k==="dec"?t.mp<P.mile-5:t.mp>P.mile+5).sort((a,b)=>k==="dec"?b.mp-a.mp:a.mp-b.mp);if(!l.length)return"";const far=l.filter(t=>Math.abs(t.mp-P.mile)<=150).pop()||l[0];return"Toward "+(far!==l[0]?l[0].n+" and "+far.n:l[0].n)}
@@ -294,7 +299,7 @@ function notice(a){
   const parts=a.name.split(" \u00b7 "),type=parts[0],place=parts.slice(1).join(" \u00b7 "),season=a.stop&&SEASON.test(a.text);
   const k=a.stop?(season?"Closed for the season":"Closed"):a.future?a.when:type;
   const meta=[a.dir?dirWords(a.dir):"",a.upd?P.dot+" updated this "+a.upd:P.dot+" gave no update time",a.delayMissing&&!a.stop&&!a.future?"No delay time given":""].filter(Boolean).join(". ")+".";
-  return'<div class="nt'+(a.stop&&!season?" stop":a.future?" sched":"")+'"><div class="k">'+esc(k)+", "+away(a.mp)+"</div>"+(place?"<h3>"+esc(place)+"</h3>":"")+"<p>"+esc(a.text||"No details given.")+'</p><div class="m">'+esc(meta)+"</div></div>";
+  return'<div class="nt'+(a.stop&&!season?" stop":a.future?" sched":"")+'"><div class="k">'+esc(k)+", "+span(a)+"</div>"+(place&&!sameTown(place)?"<h3>"+esc(place)+"</h3>":"")+"<p>"+esc(a.text||"No details given.")+'</p><div class="m">'+esc(meta)+"</div></div>";
 }
 function drawSide(k,alerts){
   const el=$(k),f=k==="dec"?m=>m<=P.mile:m=>m>P.mile,mine=alerts.filter(a=>f(a.mp)).sort((p,q)=>Number(q.stop)-Number(p.stop)||Number(p.future)-Number(q.future)||dist(p.mp)-dist(q.mp));
@@ -307,7 +312,7 @@ function status(alerts,winter,down){
   const c=alerts.filter(a=>a.stop).sort((a,b)=>dist(a.mp)-dist(b.mp)),hard=c.find(a=>!SEASON.test(a.text)),soft=c[0];
   const set=(cls,h,p)=>{$("st").className="card st "+cls;$("sv").textContent=h;$("sd").innerHTML=p};
   if(down)set("warn","Reports unavailable","MileCheck can't reach "+P.dot+" right now. It tries again every minute.");
-  else if(hard){const pl=hard.name.split(" \u00b7 ");set("stop","Closure reported",esc((hard.dir?dirWords(hard.dir)+", ":"")+away(hard.mp)+(pl[1]?". "+pl[0]+", "+pl[1]:""))+'.<br><a href="#'+(hard.mp<=P.mile?"dec":"inc")+'">Read the notice</a>')}
+  else if(hard){const pl=hard.name.split(" \u00b7 ");set("stop","Closure reported",esc((hard.dir?dirWords(hard.dir)+", ":"")+span(hard)+(pl[1]?". "+pl[0]+", "+pl[1]:""))+'.<br><a href="#'+(hard.mp<=P.mile?"dec":"inc")+'">Read the notice</a>')}
   else if(winter)set("warn",/chain/i.test(winter)?"Chains reported":"Winter report",esc(P.dot+": "+winter));
   else if(soft)set("warn","Seasonal closure",esc((soft.name.split(" \u00b7 ")[1]?soft.name.split(" \u00b7 ")[1]+", ":"")+away(soft.mp)+", is closed for the season. "+P.dot+" reports no other closures on "+P.route+" within "+NEAR_MI+" miles."));
   else set("","No closures reported",esc(P.dot+" reports no current closures on "+P.route+" within "+NEAR_MI+" miles."));
