@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Map A vs Map B and navigation test | MileCheck map test</title>
+<title>MileCheck map and navigation test | MileCheck map test</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
 <link rel="preconnect" href="https://milepost-proxy.leahgerber93.workers.dev" crossorigin>
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
@@ -159,13 +159,13 @@ function on(id){l.forEach(function(a){var m=a.hash==='#'+id;a.classList.toggle('
 on('maps');if(!('IntersectionObserver' in window))return;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target.dataset.toc)})},{rootMargin:'-25% 0px -65% 0px'});
 Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}})});</script>
-<span id="maps"></span><span id="top"></span><h1>Map A vs Map B</h1>
-<p class="sub intro">Our map (A) next to Esri (B), same place, same layers.</p>
+<span id="maps"></span><span id="top"></span><h1>MileCheck map</h1>
+<p class="sub intro">Our own map, with every layer and the navigation test. Test pages only.</p>
 <div id="bar" role="group" aria-label="Map controls">
 <div class="bg gw"><span class="bt">&nbsp;</span><label class="bl" for="statesel">State</label><select id="statesel" aria-label="State or province"><optgroup label="United States"><option value="az">Arizona</option><option value="ca">California</option><option value="co">Colorado</option><option value="fl">Florida</option><option value="id">Idaho</option><option value="il">Illinois</option><option value="in">Indiana</option><option value="ia">Iowa</option><option value="ks">Kansas</option><option value="mi">Michigan</option><option value="mn">Minnesota</option><option value="mo">Missouri</option><option value="mt">Montana</option><option value="ne">Nebraska</option><option value="nv">Nevada</option><option value="nm">New Mexico</option><option value="nd">North Dakota</option><option value="oh">Ohio</option><option value="ok">Oklahoma</option><option value="or">Oregon</option><option value="sd">South Dakota</option><option value="tx">Texas</option><option value="ut">Utah</option><option value="wa">Washington</option><option value="wi">Wisconsin</option><option value="wy">Wyoming</option></optgroup><optgroup label="Canada"><option value="ab">Alberta</option><option value="bc">British Columbia</option><option value="mb">Manitoba</option><option value="on">Ontario</option><option value="sk">Saskatchewan</option></optgroup></select></div>
 <button type="button" id="mopt" aria-expanded="false" aria-controls="mbody">Map options</button>
 <div id="mbody">
-<div class="bg gm" role="group" aria-labelledby="mapt"><span class="bt" id="mapt">Map</span><div class="mrow"><span id="looks" class="bg"><label class="bl" for="look">Map style</label><select id="look" aria-label="Look for Map A"><option value="default">Default</option><option value="airy">Airy (Nordic)</option><option value="c2">C2 Night Red</option><option value="c9">C9 Weather Skin</option><option value="c10">C10 Lane Ribbon</option><option value="a3">A3 Road Anatomy</option><option value="a4">A4 Newspaper</option><option value="g7">G7 Thermal Receipt</option><option value="g10">G10 Hazard Stencil</option></select></span><span class="bg"><span class="bl">&nbsp;</span><button type="button" id="lbtn" class="sel" aria-expanded="false" aria-controls="lp">Layers</button></span></div></div>
+<div class="bg gm" role="group" aria-labelledby="mapt"><span class="bt" id="mapt">Map</span><div class="mrow"><span id="looks" class="bg"><label class="bl" for="look">Map style</label><select id="look" aria-label="Map style"><option value="default">Default</option><option value="airy">Airy (Nordic)</option><option value="c2">C2 Night Red</option><option value="c9">C9 Weather Skin</option><option value="c10">C10 Lane Ribbon</option><option value="a3">A3 Road Anatomy</option><option value="a4">A4 Newspaper</option><option value="g7">G7 Thermal Receipt</option><option value="g10">G10 Hazard Stencil</option></select></span><span class="bg"><span class="bl">&nbsp;</span><button type="button" id="lbtn" class="sel" aria-expanded="false" aria-controls="lp">Layers</button></span></div></div>
 <div class="bg gj"><span class="bt">&nbsp;</span><div class="jrow"><span class="bl" id="jl">Jump to</span><div class="chips" id="chips" role="group" aria-labelledby="jl"></div></div></div>
 </div>
 <div class="ga" role="group" aria-label="Actions"><button type="button" id="dbtn" class="act pri" aria-expanded="false" aria-controls="dir"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 11l18-8-8 18-2-8z" fill="currentColor"/></svg>Directions</button><button type="button" id="me" class="act" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2"/></svg><span class="t">Follow</span><span class="x"> my location</span></button><a id="nav" class="act" href="#navtest" title="Opens the Navigation test below"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2l7 19-7-4-7 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="t">Navigation</span><span class="x"> view</span></a></div>
@@ -191,10 +191,10 @@ Object.keys(t).forEach(function(k){if(t[k]){t[k].dataset.toc=k;io.observe(t[k])}
 .lk-rcpt .maplibregl-popup-content{background:#fff;color:#000;font-family:ui-monospace,Menlo,Consolas,monospace;border-radius:0;border:1px dashed #000;box-shadow:none}.lk-rcpt .mcp-l,.lk-rcpt .mcp-d,.lk-rcpt .mcp-s{color:#000}
 .lk-sten .maplibregl-popup-content{background:#ffd400;color:#000;border-radius:2px;border:3px solid #000;box-shadow:none}.lk-sten .mcp-l,.lk-sten .mcp-d,.lk-sten .mcp-s,.lk-sten .mcp-v small{color:#000}.lk-sten .maplibregl-popup-tip{border-top-color:#ffd400!important;border-bottom-color:#ffd400!important}
 </style>
-<div id="mapzone"><div id="lp-wrap"><button type="button" id="lhd" class="sel" aria-expanded="true" aria-controls="lp">Layers</button><div id="lp" role="group" aria-label="Layers on both maps"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
+<div id="mapzone"><div id="lp-wrap"><button type="button" id="lhd" class="sel" aria-expanded="true" aria-controls="lp">Layers</button><div id="lp" role="group" aria-label="Layers"><h3 class="lh" style="grid-column:1">Technical</h3><h3 class="lh" style="grid-column:2">Alerts</h3><h3 class="lh" style="grid-column:3">Weather</h3><h3 class="lh" style="grid-column:4">Stops and services</h3>
 <div id="layers"><span class="lg">Roads and lanes</span><label><input type="checkbox" data-g="lanes"> Lane lines and lane counts</label><label><input type="checkbox" data-g="planned"> Planned lanes</label><label><input type="checkbox" data-g="hills"> Hill grades</label><label><input type="checkbox" data-g="rough"> Rough pavement</label><label><input type="checkbox" data-g="clearance"> Clearances</label><label><input type="checkbox" data-g="mp"> Mile markers</label><label><input type="checkbox" data-g="nr"> Notable roads</label><span class="lg">Places</span><label><input type="checkbox" data-g="county"> County lines</label><label><input type="checkbox" data-g="city"> City limits</label><label><input type="checkbox" data-g="lmi"> Landmarks</label><label><input type="checkbox" data-g="ev"> EV chargers and fuel</label><label><input type="checkbox" data-own="badwx" data-wx> Bad weather now</label></div>
-<span class="lg">Hazards, alerts and stops</span><div id="ownlayers"></div></div></div><div class="maps"><div class="col"><div class="lab">Map A <span class="rd" id="rd0"></span></div><div class="m" id="m0"></div></div>
-<div class="col"><div class="lab">Map B <span class="rd" id="rd1"></span></div><div class="m" id="m1"></div></div></div>
+<span class="lg">Hazards, alerts and stops</span><div id="ownlayers"></div></div></div><div class="maps"><div class="col"><div class="lab">MileCheck map <span class="rd" id="rd0"></span></div><div class="m" id="m0"></div></div>
+<div class="col" id="col1" hidden><div class="lab">Esri map (dev check) <span class="rd" id="rd1"></span></div><div class="m" id="m1"></div></div></div>
 </div><details id="credits"><summary>Routing and search credits</summary><p id="dattr">Routing and search by <a href="https://stadiamaps.com/" target="_blank" rel="noopener">Stadia Maps</a>. Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. <a href="https://stadiamaps.com/attribution/" target="_blank" rel="noopener">Attribution</a>. Canada map data: Contains information licensed under the Open Government Licence - Canada. Landmark locations: US Geological Survey GNIS and National Map, Census TIGER, National Park Service, DHS HIFLD Major Sport Venues, FHWA National Bridge Inventory, FAA Digital Obstacle File, US Army Corps of Engineers National Inventory of Dams, DoD Military Installations (all US public domain); Natural Resources Canada Canadian Geographical Names Database and Statistics Canada Open Database of Cultural and Art Facilities, Contains information licensed under the Open Government Licence - Canada; City of Toronto Places of Interest and Attractions, Contains information licensed under the Open Government Licence - Toronto; Province of British Columbia road structures, Contains information licensed under the Open Government Licence - British Columbia. Ontario lane counts: Contains information licensed under the Open Government Licence - Ontario. Alberta roads and lanes: Contains information licensed under the Open Government Licence - Alberta. Saskatchewan highways: Contains information licensed under the Open Government Licence - Canada (Government of Saskatchewan). Manitoba highways and projects: Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB). Test only, not for real driving.</p></details>
 <section class="tsec" id="navtest"><h2>Navigation test</h2><p class="sub">Pick a route chip, press Start, and drive it on our own map. Lane lift is in the layers button on the map. Routes work in 26 states and can cross state lines. Canada is not in the test yet. Test only, not for real driving.</p>
 <div class="tbox" data-src="/maptest/nav/"><div class="tph">Loading...</div><button type="button" class="tfs">Full screen</button><button type="button" class="tex">Exit</button></div></section>
@@ -367,6 +367,8 @@ layers:[{id:'bg',type:'background',paint:{'background-color':C.land}},{id:'relie
 
 const P=new pmtiles.Protocol();maplibregl.addProtocol('pmtiles',P.tile);
 const order='OE';
+// Hidden dev flag: ?compare=esri brings the Esri map back under ours (for checking new state tiles). Default is the MileCheck map alone.
+const ESR=/(^|[?&])compare=esri(&|$)/.test(location.search);
 // Overlays drawn on BOTH maps, so the only difference left is the base map itself.
 const GROUPS={lmi:['lmi-r1','lmi-r2'],ev:['fuel','fuell','fuelb','fuelbt'],mp:['mp','mpl'],county:['countyf','county','countyn'],city:['city'],alerts:['alerts'],nr:['nr-dot','nr-dot-lo']};
 // Layers drawn by id prefix (added late, per state). Each has a checkbox in #layers, default off.
@@ -751,8 +753,8 @@ const mk=(id,full)=>{const pl=split(full),st=pl.first;const m=new maplibregl.Map
   m.getContainer().style.setProperty('--mh',Math.max(140,(e.point.y>ch/2?e.point.y:ch-e.point.y)-24)+'px')});
  return m};
 let maps=[],dots=[],lock=false;
-function buildMaps(){buildStyles();maps=(order==='OE'?[S,ESRI]:[ESRI,S]).map((st,i)=>mk('m'+i,st));
- maps.forEach((m,i)=>m.on('move',()=>{if(lock)return;lock=true;maps[1-i].jumpTo({center:m.getCenter(),zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()});lock=false}));
+function buildMaps(){buildStyles();document.getElementById('col1').hidden=!ESR;maps=(ESR?(order==='OE'?[S,ESRI]:[ESRI,S]):[S]).map((st,i)=>mk('m'+i,st));
+ if(ESR)maps.forEach((m,i)=>m.on('move',()=>{if(lock)return;lock=true;maps[1-i].jumpTo({center:m.getCenter(),zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()});lock=false}));
  dots=maps.map(m=>{const d=document.createElement('div');d.className='me';return new maplibregl.Marker({element:d,pitchAlignment:'map',rotationAlignment:'map'})});
  window.__cmpMaps=maps;requestAnimationFrame(()=>maps.forEach(m=>m.resize()))}
 document.getElementById('layers').onchange=e=>{const k=e.target.dataset&&e.target.dataset.g;if(!k)return;show[k]=e.target.checked;maps.forEach(m=>{try{if(m.getStyle())applyShow(m)}catch(x){}})};
@@ -872,7 +874,7 @@ function rd(X,c,w){Object.keys(c).forEach(function(id){X.p(id,'line-color',c[id]
 function dots(X,col,stroke,sw){OWN.concat(['alerts']).forEach(function(id){X.p(id,'circle-color',col[id]||col._||col);X.p(id,'circle-stroke-color',stroke);X.p(id,'circle-stroke-width',sw)})}
 // ---------- the looks
 var LOOKS={
-default:{note:'The current Map A, unchanged.'},
+default:{note:'The current MileCheck map, unchanged.'},
 airy:{note:'Airy. Warm white ground, pale water, fewer and lighter labels. Highways keep their colors (blue interstate, orange US, yellow state) and sit lifted on a soft shadow.',apply:function(X){var m=X.m;
  X.p('bg','background-color','#f7f6f3');['relief','hs'].forEach(function(i){X.p(i,'raster-opacity',0)});X.p('live-radar','raster-opacity',.5);
  WATER.forEach(function(i){X.p(i,'fill-color','#dfe7ec')});FILLS.forEach(function(i){X.p(i,'fill-opacity',.25)});
@@ -1076,7 +1078,7 @@ var lq=new URLSearchParams(location.search).get('layers'),sv=null;try{sv=localSt
 setOpen(lq==='closed'?false:lq==='open'?true:sv!=='closed',false);
 lb.onclick=hd.onclick=function(){setOpen(lw.classList.contains('closed'),true)};
 db.onclick=function(){var o=dr.hidden;dr.hidden=!o;db.setAttribute('aria-expanded',o);if(o){var q=document.getElementById('dq');q&&q.focus()}};
-var ln=document.getElementById('looknote');function lnh(){ln.hidden=/^The current Map A/.test(ln.textContent)}new MutationObserver(lnh).observe(ln,{childList:true,characterData:true,subtree:true});lnh();lw.addEventListener('change',cnt);new MutationObserver(cnt).observe(document.getElementById('lp'),{childList:true,subtree:true});cnt();
+var ln=document.getElementById('looknote');function lnh(){ln.hidden=/^The current MileCheck map/.test(ln.textContent)}new MutationObserver(lnh).observe(ln,{childList:true,characterData:true,subtree:true});lnh();lw.addEventListener('change',cnt);new MutationObserver(cnt).observe(document.getElementById('lp'),{childList:true,subtree:true});cnt();
 window.addEventListener('popstate',function(){var k=(new URLSearchParams(location.search).get('state')||'wa').toLowerCase(),e=document.getElementById('statesel');if(e.value!==k&&e.querySelector('option[value="'+k+'"]')){e.value=k;e.dispatchEvent(new Event('change'))}})})();
 </script>
 </body></html>
