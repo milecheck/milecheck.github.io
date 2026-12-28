@@ -6,7 +6,7 @@ pre{background:#111;color:#dfe;padding:10px;margin:10px;white-space:pre-wrap;fon
 // ?p=page path or full address  &s=375x553,393x660  &m=made-up case  &z=scale  &live=1 (load the address itself)  &r=1 (print the measurements)
 const q=new URLSearchParams(location.search),W=document.getElementById('w'),out=document.getElementById('out');
 const pages=q.get('p').split(','),sizes=(q.get('s')||'375x553,393x660,430x740').split(','),mocks=(q.get('m')||'').split(','),z=+(q.get('z')||1),live=q.get('live')==='1',wait=+(q.get('w')||5000);
-const root=location.pathname.split('/pr-shots/')[0];
+const root=location.pathname.split('/boards/pr-shots/')[0];
 function stub(kind){
   const now=new Date(),iso=h=>new Date(now-h*36e5).toISOString();
   const mk=(id,type,impact,head,dir,mp,desc,full,h)=>({"incident-id":id,"event-type-id":type,"impact-desc":impact,headline:head,"is-full-closure":full,"is-active":"true",location:{"route-id":"__RID__",direction:dir,"start-location":{"location-desc":desc,"start-milepost":mp},"end-location":{}},"start-time":iso(h+1),"update-time":iso(h)});
