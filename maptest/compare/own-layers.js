@@ -48,10 +48,12 @@
   }
   function loadSet(st) {
     var S = st.toUpperCase(), R = '/data/restrictions/';
+    // data/restrictions/index.json lists which states have a file for each kind. Skip the request where a state has none, so no 404s.
+    var idx = getJ(R + 'index.json');
+    var rf = function (k) { return idx.then(function (ix) { var L = ix && ix.layers && ix.layers[k]; return L && !L[S] ? null : getJ(R + k + '/' + S + '.geojson'); }); };
     return Promise.all([
       getJ(API + '/incidents?state=' + S), getJ(API + '/conditions?state=' + S),
-      getJ(R + 'bridges/' + S + '.geojson'), getJ(R + 'parking/' + S + '.geojson'), getJ(R + 'stops/' + S + '.geojson'),
-      getJ(R + 'weigh/' + S + '.geojson'), getJ(R + 'ramps/' + S + '.geojson'), getJ(R + 'rest/' + S + '.geojson'),
+      rf('bridges'), rf('parking'), rf('stops'), rf('weigh'), rf('ramps'), rf('rest'),
       S === 'WA' ? getJ(W + '/bridge-status') : Promise.resolve(null),
       S === 'WA' ? Promise.resolve(null) : getJ('/maptest/compare/drawbridges-static.json')
     ]).then(function (a) {
