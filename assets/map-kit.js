@@ -102,11 +102,27 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     var e = edge();
     return new FallbackTiles(e ? edgeUrl(step) : iemUrl(step), L.extend({
       fallbackUrl: e ? iemUrl(step) : null,
-      maxNativeZoom: 8, updateWhenZooming: false, opacity: 0
+      maxNativeZoom: 8, updateWhenZooming: false, opacity: 0, className: 'mc-rad'
     }, opts || {}));
   }
 
-  // The loop. Same look as before: 55% opacity, a small "Radar now" / "Radar 20 min ago"
+  // Smooth radar (Leah 12/27). Frames fade into each other instead of cutting, and the
+  // blocky edges are softened once the map is closer than the radar's own detail (zoom 8).
+  // The softening stays under one radar pixel wide, so heavy cells keep their place and color.
+  var FADE = 350;
+  function smoothCss() {
+    if (document.getElementById('mc-rad-css')) return;
+    var s = document.createElement('style'); s.id = 'mc-rad-css';
+    s.textContent = '.mc-rad{transition:opacity ' + FADE + 'ms linear}@media (prefers-reduced-motion:reduce){.mc-rad{transition:none}}';
+    document.head.appendChild(s);
+  }
+  function soften(map, layer) {
+    var c = layer.getContainer && layer.getContainer(); if (!c) return;
+    var over = map.getZoom() - 8;
+    c.style.filter = over > 0 ? 'blur(' + Math.min(5, 0.35 * Math.pow(2, over)).toFixed(1) + 'px)' : '';
+  }
+
+  // The loop. Same colors as before: 55% opacity, a small "Radar now" / "Radar 20 min ago"
   // tag at the bottom right, "now" held a little longer than the older frames.
   function loop(map, o) {
     o = o || {};
@@ -122,6 +138,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       f.on('loading', function () { if (i !== N) ready[i] = false; });
       f.on('load', function () { ready[i] = true; if (i === N && on) older(); maybeStart(); });
     });
+    function softenAll() { frames.forEach(function (f) { soften(map, f); }); }
     function show(n) {
       frames.forEach(function (f, i) { f.setOpacity(i === n ? OP : 0); });
       if (tag) tag.textContent = n === N ? 'Radar now' : 'Radar ' + (50 - n * 10) + ' min ago';
@@ -129,6 +146,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     function older() {
       // Newest first, so the loop fills in from the end you look at.
       for (var i = N - 1; i >= 0; i--) if (!g.hasLayer(frames[i])) g.addLayer(frames[i]);
+      softenAll();
     }
     function tick() {
       timer = setTimeout(function () {
@@ -146,8 +164,9 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       setTimeout(function () { if (on) tick(); }, 1500);
     }
     g.on('add', function () {
-      on = true; warm();
+      on = true; warm(); smoothCss();
       if (!g.hasLayer(frames[N])) g.addLayer(frames[N]);
+      softenAll(); map.on('zoomend', softenAll);
       if (ready[N]) older();
       if (o.tag !== false) {
         var c = map.getContainer();
@@ -158,7 +177,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       k = N; show(N);
     });
     g.on('remove', function () {
-      on = false; started = false; clearTimeout(timer);
+      on = false; started = false; clearTimeout(timer); map.off('zoomend', softenAll);
       if (tag) tag.remove(); tag = null; k = N;
       frames.forEach(function (f, i) { g.removeLayer(f); ready[i] = false; });
     });
@@ -170,7 +189,11 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   function latest(o) {
     o = o || {};
     var f = frameLayer('', { opacity: o.opacity || 0.55, attribution: o.attribution || 'Radar: NWS NEXRAD via Iowa Environmental Mesonet' });
-    f.on('add', warm);
+    f.on('add', function () {
+      warm(); smoothCss();
+      var m = f._map, s = function () { soften(m, f); };
+      s(); m.on('zoomend', s); f.once('remove', function () { m.off('zoomend', s); });
+    });
     return f;
   }
 
