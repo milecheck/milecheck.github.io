@@ -349,6 +349,23 @@ async function getFeed(path, key) {
   if (!j || !Array.isArray(j[key])) throw new Error(path + " bad shape");
   return j;
 }
+// Caltrans and CHP shorthand in plain words. Lane numbers stay lane numbers.
+function tidyCA(t) {
+  return t.replace(/\s*(Caltrans lane closure \w+)\.?/g, "").replace(/ \u2014 I-80 [EW]B/g, "").replace(/(.\. )Crash\.$/, "$1").replace(/(?:Mainline )?Lanes closed: ([^.]+)\./i, (m, l) => {
+    const a = l.split(/,\s*/).map((x) => /^\d$/.test(x) ? "lane " + x : /^RShoulder$/i.test(x) ? "right shoulder" : /^LShoulder$/i.test(x) ? "left shoulder" : /^all$/i.test(x) ? "all lanes" : x);
+    const w = a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0];
+    return "\u00b7 " + w[0].toUpperCase() + w.slice(1) + " closed.";
+  }).replace(/\s+\u00b7 /, ". ").replace(/^\u00b7 /, "").replace(/Trfc Collision/i, "Traffic collision").replace(/-Unkn Inj/i, ", injuries unknown").replace(/-No Inj/i, ", no injuries").replace(/-Minor Inj\w*/i, ", minor injuries").replace(/-Major Inj\w*/i, ", serious injuries").trim() || "Details not provided.";
+}
+// Caltrans swaps in a white "Temporarily Unavailable" card, with a fresh time, when a camera is off. Skip it.
+async function isOffCard(u) {
+  try {
+    const r = await fetch(u), m = await createImageBitmap(await r.blob()), c = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = 80; c.height = 56; x.imageSmoothingEnabled = false;
+    x.drawImage(m, 0, 0, m.width, m.height * .85, 0, 0, 80, 56);
+    return S.isCard(x.getImageData(0, 0, 80, 56).data);
+  } catch (e) { document.body.dataset.cardcheck = "failed"; return false; }
+}
 function mpOf() { return null; } // California: the feed has county mile markers, so they are never used
 // MOCKUP ONLY. The same reading of Caltrans and the weather service as the storm pages (PR 271), read from that branch, nothing copied or changed there.
 const CASE = (new URLSearchParams(location.search).get("case") || "").replace(/[^a-z]/g, ""), S = window.MCSierra, _raw = {};
@@ -444,14 +461,15 @@ async function poll() {
       let type = TYPE[r["event-type-id"]] || "Notice";
       if (type === "Closure" && !full) type = /ramp|exit/i.test(t) ? "Ramp closure" : "Lane closure";
       if (type === "Notice" && /ramp/i.test(t)) type = "Ramp work";
-      const ld = String(sl["location-desc"] || "").replace(/^I-?\d+,?\s*/i, "").trim();
+      const ld = String(sl["location-desc"] || String(L["location-name"] || "").split(",")[0]).replace(/^I-?\d+,?\s*/i, "").trim();
       const awayFrom = /\bmiles?\s+(?:north|south|east|west)\w*\s+of\b/i.test(ld);
       const known = mpOf(sl, "start") != null || mpOf(el, "end") != null, town = nearTown(mp);
       const span = known ? Math.round(hi) - Math.round(lo) >= 1 ? "mileposts " + Math.round(lo) + " to " + Math.round(hi) : "milepost " + Math.round(lo) : town ? "near " + town : "";
       const place = awayFrom ? span : ld && ld.length <= 40 ? ld : placeOf(t);
-      const impact = impactText(r);
+      const chp = /^CA-chp-/i.test(r.id || ""), impact = tidyCA(impactText(r));
       return {
         kind: "alert",
+        src: chp ? "CHP" : P.dot,
         name: type + (place ? " \xB7 " + place : ""),
         mp,
         stop: full && !future,
@@ -537,9 +555,9 @@ function presentRows(elId) {
     const dm = Math.round(Math.abs(x.mp - P.mile)), dist = dm < 1 ? "here" : (x.stretch ? "starts " : "") + dm + " mi " + (x.mp < P.mile ? P.dec.short : P.inc.short);
     const label = x.future ? "SCHEDULED" : x.stop ? "CLOSED" : "REPORTED";
     const pages = x.details || ["Impact details not provided."], page = Math.min(detail, pages.length - 1);
-    const sub = [x.when, x.dir, x.upd ? P.dot + " updated " + x.upd : P.dot + " update time not provided"].filter(Boolean).join(" \xB7 ");
+    const sub = [x.when, x.dir, x.upd ? (x.src || P.dot) + " updated " + x.upd : (x.src || P.dot) + " update time not provided"].filter(Boolean).join(" \xB7 ");
     const counter = [total > 1 ? "Alert " + number + " of " + total : "", pages.length > 1 ? "Details " + (page + 1) + " of " + pages.length : ""].filter(Boolean).join(" \xB7 ");
-    return `<div class="row alert-row"><div class="nm"><span class="alert-title">${escapeText(x.name)}</span><span class="impact">${escapeText(pages[page])}</span>${x.delayMissing ? '<span class="delay-note">Delay not provided by ' + P.dot + "</span>" : ""}<span class="sub">${escapeText(sub)}</span>${counter ? '<span class="detail-counter">' + counter + "</span>" : ""}${rowCams[elId] ? '<span class="cam-line">\u{1F4F7} ' + escapeText(rowCams[elId].replace(/^Cameras: /, "")) + "</span>" : ""}</div><div class="rt"><div class="st ${x.future ? "cam" : x.st}">${label}</div><div class="dist">${dist}</div></div></div>`;
+    return `<div class="row alert-row"><div class="nm"><span class="alert-title">${escapeText(x.name)}</span><span class="impact">${escapeText(pages[page])}</span>${x.delayMissing ? '<span class="delay-note">Delay not provided by ' + (x.src || P.dot) + "</span>" : ""}<span class="sub">${escapeText(sub)}</span>${counter ? '<span class="detail-counter">' + counter + "</span>" : ""}${rowCams[elId] ? '<span class="cam-line">\u{1F4F7} ' + escapeText(rowCams[elId].replace(/^Cameras: /, "")) + "</span>" : ""}</div><div class="rt"><div class="st ${x.future ? "cam" : x.st}">${label}</div><div class="dist">${dist}</div></div></div>`;
   }).join("");
 }
 setInterval(() => {
@@ -574,7 +592,7 @@ function fetchCam(c, done) {
     clearTimeout(tm);
     done(ok ? im : null);
   }, tm = setTimeout(() => end(false), 75e3);
-  im.onload = () => end(!(im.naturalWidth === 540 && im.naturalHeight === 330));
+  im.onload = () => isOffCard(im.src).then((off) => end(!off && !(im.naturalWidth === 540 && im.naturalHeight === 330)));
   im.onerror = () => end(false);
   im.alt = "";
   im.src = CAM_BASE + encodeURIComponent(c.file) + "&t=" + Date.now();
