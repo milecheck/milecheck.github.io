@@ -73,6 +73,9 @@
     '.mcs-tab.mcs-away,html.mc-sheet-open .mcs-tab,.mcs-tab.mcs-clear{transform:translateX(-110%)}' +
     '.mcs-fab{width:52px;height:52px;right:calc(12px + env(safe-area-inset-right,0px))}.mcs-fab::after{content:"";position:absolute;inset:-4px}' +
     '.mcs-card:not(.mcs-r){left:calc(44px + env(safe-area-inset-left,0px));right:auto;width:min(340px,calc(100vw - 56px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100vh - 24px);overflow:auto}}';
+  // 12/27 (Leah, iPhone): the keyboard covered the Ask Roy box. On phones the open panel follows the visual viewport:
+  // JS sets --mcs-kb (keyboard height) and --mcs-vh (visible height), the panel lifts above the keyboard and scrolls inside.
+  CSS += '@media(max-width:599px),(max-height:500px) and (max-width:950px){.mcs-card{bottom:calc(10px + var(--mcs-kb,0px) + env(safe-area-inset-bottom,0px));max-height:calc(var(--mcs-vh,100dvh) - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.mcs-card:not(.mcs-r){max-height:calc(var(--mcs-vh,100dvh) - 20px)}.mcs-card textarea{font-size:16px}.mcs-card.mcs-kb{bottom:calc(10px + var(--mcs-kb,0px))}}';
   function style() { if (D.getElementById('mcs-css')) return; var s = D.createElement('style'); s.id = 'mcs-css'; s.textContent = CSS; D.head.appendChild(s); }
 
   function banner() {
@@ -159,6 +162,7 @@
       hideCorners();
       card = el('<div class="mcs-card' + cls + '" role="dialog" aria-label="' + label + '"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b">' + body + '</div></div>');
       D.body.appendChild(card);
+      vvWatch(); vvFit();
       card.querySelector('.mcs-x').addEventListener('click', close);
       return card;
     }
@@ -232,7 +236,26 @@
           .then(function () { go.disabled = false; });
       });
     }
-    function closeQuiet() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; kind = ''; }
+    // Keep the open panel above the on-screen keyboard (iOS Safari does not resize the layout viewport).
+    var vv = W.visualViewport, vvOn = false;
+    function vvFit() {
+      var r = D.documentElement.style;
+      if (!card || !vv) { r.removeProperty('--mcs-kb'); r.removeProperty('--mcs-vh'); return; }
+      var kb = Math.max(0, Math.round(W.innerHeight - vv.height - vv.offsetTop));
+      r.setProperty('--mcs-kb', kb + 'px'); r.setProperty('--mcs-vh', Math.round(vv.height) + 'px');
+      card.classList.toggle('mcs-kb', kb > 80);
+      var f = D.activeElement;
+      if (kb > 80 && f && card.contains(f) && f.getBoundingClientRect) {
+        var q = f.getBoundingClientRect(), top = vv.offsetTop + 8, bot = vv.offsetTop + vv.height - 8;
+        if (q.top < top || q.bottom > bot) { try { f.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      }
+    }
+    function vvWatch() {
+      if (!vv || vvOn) return; vvOn = true;
+      vv.addEventListener('resize', vvFit); vv.addEventListener('scroll', vvFit);
+      D.addEventListener('focusin', function () { if (card) setTimeout(vvFit, 250); });
+    }
+    function closeQuiet() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; kind = ''; vvFit(); }
     function close() {
       if (!card) return;
       var k = kind; closeQuiet();
