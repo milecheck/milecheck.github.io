@@ -36,7 +36,7 @@
 #ron{margin-top:10px}#ron h3{font-size:14px;margin:0 0 4px;color:var(--mute);font-weight:700}#ron button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:14px;padding:8px 0;min-height:44px;cursor:pointer;color:var(--ink)}#ron button.on{background:#ecfdf3}#ron h3{display:flex;align-items:center;gap:8px;justify-content:space-between}#ron .lcam{width:auto;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 12px;font-size:13px;font-weight:700;color:var(--ink);background:#fff;white-space:nowrap}#ron .lcam.on{background:#ecfdf3;border-color:#0e7490}#ron button.wimg{flex-wrap:wrap}#ron button.wimg img{order:5;flex:0 0 100%;width:100%;max-width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e5e7eb;margin:0 0 4px 18px}#ron i{flex:none;width:10px;height:10px;border-radius:50%}#ron small{margin-left:auto;color:var(--mute);white-space:nowrap}
 #rtabs{display:flex;gap:6px;margin-top:10px}#rtabs button{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:15px;font-weight:700;color:var(--mute);cursor:pointer}#rtabs button.on{border-color:var(--gb);color:var(--ink);background:#ecfdf3}
 #ron .crow{border-top:1px solid var(--line);padding:6px 0}#ron .crow.on{background:#ecfdf3}#ron .crow .ch{display:flex;gap:8px;align-items:center;font-size:14px;min-height:32px}#ron .crow .ch span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ron .crow .ch small{margin-left:0}#ron .crow button{width:auto;min-height:32px;border:0;padding:0 8px;background:none;border-radius:6px;color:var(--grn,#00875f);font-weight:700;font-size:13px}#ron .crow .cloc{border:1px solid var(--line);min-height:36px;min-width:44px}#ron .cl2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin:2px 0 0 18px}#ron .cchip{color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}#ron .cdt,#ron .csc{color:var(--mute)}#ron .csc{margin:2px 0 0 18px;font-size:13px}#ron .cmore{margin-left:10px;min-height:36px!important;padding:0 8px!important}#ron .cdet{margin:2px 0 4px 18px;font-size:13px;line-height:1.4;max-height:40vh;overflow:auto}#ron .cdet p{margin:4px 0}#ron .cdet a{color:inherit}
-#when{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0}#when select,#when input{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;color:var(--ink);max-width:100%}#when button{font:inherit;font-size:13px;min-height:40px;border:0;background:none;color:#15803d;font-weight:700;cursor:pointer}#whSum{font-size:13px;color:var(--mute);margin:2px 0 6px}#whSum b{color:var(--ink)}#ron .wst{font-size:12px;font-weight:700;margin-left:6px}#ron .wst.yes{color:#b45309}#ron .wst.no{color:#15803d}#ron .wst.unk{color:var(--mute)}#ron .crow.w-no>.cl2,#ron .crow.w-no>.csc,#ron .crow.w-no .ch>span,#ron .crow.w-no .ch>i{opacity:.45}
+#when{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0}#when select,#when input{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:0 8px;background:#fff;color:var(--ink);max-width:100%}#when button{font:inherit;font-size:13px;min-height:40px;border:0;background:none;color:#15803d;font-weight:700;cursor:pointer}#whSum{font-size:13px;color:var(--mute);margin:2px 0 6px}#whSum b{color:var(--ink)}#ron .wst{font-size:12px;font-weight:700;margin-left:6px}#ron .wst.yes,#ron .wst.unk{color:#92400e}#ron .wst.no{color:var(--mute)}
 #routeC.t-turns #ron,#routeC:not(.t-turns) #rsteps{display:none!important}
 /* Compact left panel (Leah 12/27): ~30% smaller spacing and type so 5-8 rows show at once. Phone keeps 40px+ targets. */
 #routeC{padding:11px 12px}#routeC h2{font-size:16px}#routeC .sub{font-size:12px}
@@ -49,6 +49,8 @@
 #rsteps{margin-top:5px;font-size:13px}#rsteps li{padding:4px 0}
 #routeC .big{margin-top:8px;min-height:44px;font-size:16px}#rdet{min-height:40px;margin-top:6px;font-size:13px}
 @media(max-width:899px){#ron button,#rtabs button,#ron .lcam,#ralt button,#routeC .ft input{min-height:40px}#ron button{padding:5px 0}}
+/* 44 px minimum targets (review 12/27). More specific selectors and !important so the compact and mobile rules above cannot win. */
+#routeC #ron button,#routeC #ron .crow button,#routeC #ron .crow .cloc,#routeC #ron .cmore,#routeC #ron .lcam,#routeC #ron .lmore,#routeC #rtabs button,#routeC #ralt button,#routeC .ft input,#routeC #when select,#routeC #when input,#routeC #when button,#routeC #rdet,#routeC .big{min-height:44px!important}#routeC #ron .lmore{width:100%;text-align:left;color:#15803d;font-weight:700}#ron .clrn{display:block;margin-top:6px;color:var(--mute)}
 @media(max-width:899px){#routeC:not(.open) #rtabs{display:none}}
 #byg{position:fixed;inset:0;z-index:50;background:rgba(15,23,20,.45);display:flex;align-items:flex-end;justify-content:center}#byg[hidden]{display:none}
 #byg .bx{background:#fff;color:var(--ink);width:min(440px,100%);border-radius:16px 16px 0 0;padding:18px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.25);max-height:80dvh;overflow:auto}
@@ -92,7 +94,7 @@
 #layp{position:absolute;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 52px);z-index:6;padding:8px;display:none;grid-template-columns:1fr 1fr;gap:6px;width:250px;max-height:calc(100vh - 90px);overflow:auto}
 #layp .fh{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--mute);margin:6px 2px 0;text-transform:uppercase;letter-spacing:.04em}
 #flt{grid-column:1/-1;display:flex;flex-direction:column;max-height:46vh;overflow:auto}
-#flt label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 4px;font-size:15px;cursor:pointer}#flt input{width:20px;height:20px;accent-color:#14532d}
+#flt label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;font-size:15px;cursor:pointer}#flt input{width:20px;height:20px;accent-color:#14532d}
 #flt .sw{width:12px;height:12px;border-radius:50%;flex:none}
 #layp button{border:0;background:#f3f6f4;border-radius:10px;padding:10px;font:inherit;font-size:14px;min-height:44px;cursor:pointer}#layp button.on{outline:2px solid var(--g);background:#e7f3ec}
 #camui{position:absolute;left:10px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 96px);z-index:5;display:none;flex-direction:column;gap:4px;align-items:flex-start}body:has(#arr[style*="display: block"]) #camui,body:has(#arr[style*="display: flex"]) #camui{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 190px)}#camui button,#camui label{background:rgba(255,255,255,.92);border:0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.18);min-height:28px;padding:0 8px;font:inherit;font-weight:700;font-size:12px;display:flex;align-items:center;gap:5px;cursor:pointer}#camui input{width:14px;height:14px;margin:0}#recenter{display:none!important}#recenter.show{display:flex!important}#camdbg{display:none}body.dbg #camdbg{display:block}#camdbg{background:rgba(255,255,255,.85);border-radius:6px;padding:2px 6px;font-size:11px;color:#333}
@@ -467,34 +469,38 @@ $('fFrom').addEventListener('focus',()=>{if($('fFrom').value==='My location')$('
 // Fix: route features carry o (1 = two-way road, 0 = one-way, ramp, motorway/divided carriageway whose line is already the carriageway). Drawn with line-offset to the RIGHT of travel
 // by half a lane (matches the lane ribbon width, 'lnr'), and the car dot gets the same offset in metres. Zoom 14+ only. o is smoothed along the route so it never jumps.
 let RCH=[];
+function laneFs(){let fs=[];try{for(const x of ACT){const id=x===ACT[0]?'ln':'ln_'+x;if(map.getSource(id))fs=fs.concat(map.querySourceFeatures(id,{sourceLayer:'lanes',filter:['==',['get','k'],'road']}))}}catch(e){return null}return fs}
+const segCos=(ax,ay,bx,by,ux,uy)=>{const l=Math.hypot(bx-ax,by-ay);return l?((bx-ax)*ux+(by-ay)*uy)/l:0};
 function chSmooth(){const n=RCH.length;for(let j=0;j<n;j++){let t=0,c=0;for(let k=Math.max(0,j-3);k<=Math.min(n-1,j+3);k++){if(k!==j&&Math.abs(RCH[k].dm-RCH[j].dm)>150)continue;t+=RCH[k].o0;c++}RCH[j].o=Math.round(t/c*20)/20}}// neighbours count only within 150 m, so long chunks on a sparse route line do not blend a refined road with an unrefined one
 function chPush(){try{map.getSource('route').setData({type:'FeatureCollection',features:RCH.map(c=>({type:'Feature',properties:{o:c.o},geometry:{type:'LineString',coordinates:c.pts}}))})}catch(e){}}
-function chBuild(r){RCH=[];const L=r.line;if(!L||L.length<2)return;let a=0,acc=0,cd=0,ad=0;for(let i=1;i<L.length;i++){const sg=hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]);acc+=sg;cd+=sg;if(acc>=60||i===L.length-1){RCH.push({dm:(ad+cd)/2,a,b:i,pts:L.slice(a,i+1),o0:((r.cl&&r.cl[a]===0)||(r.tw&&r.tw[a]))?0:1,o:1,done:0,tries:0});a=i;acc=0;ad=cd}}chSmooth()}
+function chBuild(r){RCH=[];const L=r.dl||r.line;if(!L||L.length<2)return;let a=0,acc=0,cd=0,ad=0;for(let i=1;i<L.length;i++){const sg=hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]);acc+=sg;cd+=sg;if(acc>=60||i===L.length-1){RCH.push({dm:(ad+cd)/2,a,b:i,pts:L.slice(a,i+1),o0:((r.cl&&r.cl[a]===0)||(r.tw&&r.tw[a]))?0:1,o:1,done:0,tries:0});a=i;acc=0;ad=cd}}chSmooth()}
 function chAt(i){let lo=0,hi=RCH.length-1;while(lo<hi){const m=(lo+hi)>>1;if(RCH[m].b<i)lo=m+1;else hi=m}return RCH[lo]}
 let chLast=0;
 // Snap route vertices onto the lane-tile road centreline (Leah 12/27: "wrong side of road again", SR 99 at N 70th). The router line can sit 5 to 15 m off the real road
 // (southbound it was 10 m west of the centreline, on the shoulder; northbound it was on the centreline). Everything draws from R.line, so moving the vertices fixes the puck,
 // the ribbon and the lane pop-up together. Only two-way tile roads (f=2) and only roughly parallel ones, 20 m cap. Then the half-lane right offset puts us in the right lane.
-function chSnap(fs){const L=R&&R.line;if(!L||L.length<3)return false;if(!R.snap)R.snap=new Uint8Array(L.length);let moved=false;
- for(let j=Math.max(1,nav.i-2);j<L.length-1;j++){if(nav.cum[Math.min(j,nav.cum.length-1)]-nav.d>1800)break;if(R.snap[j]>=3)continue;
-  const p=L[j],kx=Math.cos(p[1]*Math.PI/180)*111320,ky=110540,u1x=(p[0]-L[j-1][0])*kx,u1y=(p[1]-L[j-1][1])*ky,u2x=(L[j+1][0]-p[0])*kx,u2y=(L[j+1][1]-p[1])*ky,l1=Math.hypot(u1x,u1y),l2=Math.hypot(u2x,u2y);if(l1<5||l2<5)continue;
+function chSnap(fs){const L0=R&&R.line;if(!L0||L0.length<3)return false;if(!R.dl)R.dl=L0.map(p=>[p[0],p[1]]);const L=R.dl;if(!R.snap)R.snap=new Uint8Array(L0.length);let moved=false;
+ // R.line (the navigation route) is never edited. Only R.dl, the display copy, moves. Candidate must (a) run the same way as the route, (b) pass within 25 m of the route vertices on both sides too (same road, not a crossing one), (c) be within 12 m (two-way) or 8 m (one-way).
+ const dTo=(ln,q,kx,ky)=>{let bd=1e9;for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-q[0])*kx,ay=(ln[k-1][1]-q[1])*ky,bx=(ln[k][0]-q[0])*kx,by=(ln[k][1]-q[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd)bd=d}return bd};
+ for(let j=Math.max(1,nav.i-2);j<L0.length-1;j++){if(nav.cum[Math.min(j,nav.cum.length-1)]-nav.d>1800)break;if(R.snap[j]>=3)continue;
+  const p=L0[j],kx=Math.cos(p[1]*Math.PI/180)*111320,ky=110540,u1x=(p[0]-L0[j-1][0])*kx,u1y=(p[1]-L0[j-1][1])*ky,u2x=(L0[j+1][0]-p[0])*kx,u2y=(L0[j+1][1]-p[1])*ky,l1=Math.hypot(u1x,u1y),l2=Math.hypot(u2x,u2y);if(l1<5||l2<5)continue;
   if((u1x*u2x+u1y*u2y)/(l1*l2)<.9)continue;// route turns here, leave it
-  const tx=u1x/l1+u2x/l2,ty=u1y/l1+u2y/l2,tl=Math.hypot(tx,ty);let best=null,bd=20,near=false;
+  const tx=u1x/l1+u2x/l2,ty=u1y/l1+u2y/l2,tl=Math.hypot(tx,ty);let best=null,bd=12,near=false,bl=null;
   for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-p[0])*kx,ay=(ln[k-1][1]-p[1])*ky,bx=(ln[k][0]-p[0])*kx,by=(ln[k][1]-p[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;if(L2<1)continue;
-    const cs=(dx*tx+dy*ty)/(Math.sqrt(L2)*tl),one=f.properties.f===1;if(one?cs<.9:Math.abs(cs)<.9)continue;// one-way tile lines are digitised in the travel direction, so only same-direction ones count (the other carriageway is never ours)
-    let t=-(ax*dx+ay*dy)/L2;t=t<0?0:t>1?1:t;const qx=ax+dx*t,qy=ay+dy*t,d=Math.hypot(qx,qy);if(d<60)near=true;if((f.properties.f===2&&d<bd&&d<20)||(one&&d<bd&&d<12)){bd=d;best=[p[0]+qx/kx,p[1]+qy/ky]}}}
-  if(best&&bd>.4){L[j]=best;R.snap[j]=9;moved=true}else if(best)R.snap[j]=9;else if(near)R.snap[j]++}
+    const cs=(dx*tx+dy*ty)/(Math.sqrt(L2)*tl),one=f.properties.f===1;if(one?cs<.94:Math.abs(cs)<.94)continue;// one-way tile lines are digitised in the travel direction, so only same-direction ones count (the other carriageway is never ours)
+    let t=-(ax*dx+ay*dy)/L2;t=t<0?0:t>1?1:t;const qx=ax+dx*t,qy=ay+dy*t,d=Math.hypot(qx,qy);if(d<60)near=true;if((f.properties.f===2&&d<bd)||(one&&d<bd&&d<8)){bd=d;best=[p[0]+qx/kx,p[1]+qy/ky];bl=ln}}}
+  if(best&&bl&&dTo(bl,L0[j-1],kx,ky)<25&&dTo(bl,L0[j+1],kx,ky)<25){if(bd>.4){L[j]=best;moved=true}R.snap[j]=3}else if(best)R.snap[j]=2;else if(near)R.snap[j]++}
  if(moved)for(const c of RCH)c.pts=L.slice(c.a,c.b+1);
  return moved}
 function chRefine(){if(!nav||!RCH.length||!map.getSource('ln'))return;const now=performance.now();if(now-chLast<1200)return;chLast=now;
- let fs;try{fs=map.querySourceFeatures('ln',{sourceLayer:'lanes',filter:['==',['get','k'],'road']})}catch(e){return}if(!fs.length)return;
+ const fs=laneFs();if(!fs||!fs.length)return;
  let ch=chSnap(fs),cnt=0;const c0=chAt(nav.i).a;
  for(let j=0;j<RCH.length&&cnt<14;j++){const c=RCH[j];if(c.done||c.b<c0-1||nav.cum[Math.min(c.a,nav.cum.length-1)]-nav.d>1800)continue;cnt++;c.tries++;
-  const m=c.pts[c.pts.length>>1],kx=Math.cos(m[1]*Math.PI/180)*111320,ky=110540;let best=null,bd=1e9;
-  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-m[0])*kx,ay=(ln[k-1][1]-m[1])*ky,bx=(ln[k][0]-m[0])*kx,by=(ln[k][1]-m[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd){bd=d;best=f.properties}}}
+  const m=c.pts[c.pts.length>>1],kx=Math.cos(m[1]*Math.PI/180)*111320,ky=110540,ca=c.pts[0],cb=c.pts[c.pts.length-1],ux=(cb[0]-ca[0])*kx,uy=(cb[1]-ca[1])*ky,ul=Math.hypot(ux,uy);let best=null,bd=1e9;if(ul<8){c.done=1;continue}
+  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-m[0])*kx,ay=(ln[k-1][1]-m[1])*ky,bx=(ln[k][0]-m[0])*kx,by=(ln[k][1]-m[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;if(L2<1)continue;const cs=segCos(0,0,dx,dy,ux/ul,uy/ul);if(f.properties.f===1?cs<.9:Math.abs(cs)<.9)continue;let t=-(ax*dx+ay*dy)/L2;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd){bd=d;best=f.properties}}}
   if(best&&bd<14){c.done=1;const v=best.f===2?1:best.f===1?0:c.o0;if(v!==c.o0){c.o0=v;ch=true}}else if(c.tries>=4)c.done=1}
  if(ch){chSmooth();chPush()}}
-function carOff(pos,i){const o=RCH.length?chAt(i).o:1;if(!o)return pos;const z=map.getZoom(),px=offPx(z)*o;if(!px)return pos;const mpp=78271.517*Math.cos(pos[1]*Math.PI/180)/Math.pow(2,z),m=px*mpp,b=(brg(R.line[Math.max(0,i-1)],R.line[Math.min(R.line.length-1,i)])+90)*Math.PI/180;return [pos[0]+m*Math.sin(b)/(111320*Math.cos(pos[1]*Math.PI/180)),pos[1]+m*Math.cos(b)/110540]}
+function carOff(pos,i){if(R&&R.dl){const a=R.dl[i-1],b=R.line[i-1],c=R.dl[i],d=R.line[i];if(a&&b&&c&&d)pos=[pos[0]+((a[0]-b[0])+(c[0]-d[0]))/2,pos[1]+((a[1]-b[1])+(c[1]-d[1]))/2]}const o=RCH.length?chAt(i).o:1;if(!o)return pos;const z=map.getZoom(),px=offPx(z)*o;if(!px)return pos;const mpp=78271.517*Math.cos(pos[1]*Math.PI/180)/Math.pow(2,z),m=px*mpp,b=(brg(R.line[Math.max(0,i-1)],R.line[Math.min(R.line.length-1,i)])+90)*Math.PI/180;return [pos[0]+m*Math.sin(b)/(111320*Math.cos(pos[1]*Math.PI/180)),pos[1]+m*Math.cos(b)/110540]}
 if(new URLSearchParams(location.search).get('debug')==='1')document.body.classList.add('dbg');
 function drawRoute(r){chBuild(r);chPush()}
 function nearOn(c,route){let bi=-1,bd=1e18;for(const e of G.e){if(rnorm(G.s[e[4]])!==route)continue;for(const i of [e[0],e[1]]){if(!G.main[i])continue;const dx=(G.n[2*i]-c[0])*Math.cos(c[1]*Math.PI/180),dy=G.n[2*i+1]-c[1],d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i}}}
@@ -619,8 +625,12 @@ const txt=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 // start-time, end-time (ISO or epoch seconds), recurrence (ID, UT). Nothing is invented; missing dates say so.
 const tmsOf=v=>{if(v==null||v==='')return null;const d=new Date(/^\d+$/.test(String(v))?(+v<1e12?+v*1000:+v):v);return isNaN(d)?null:d.getTime()};
 function cInfo(q){const tx=[q.hd,q.d,q.cm,q.sub].join(' ');let type=q.t||'Alert';const L=/lane/i.test(tx),clz=/clos/i.test(tx);
- if(/ramp/i.test(tx)&&clz)type='Ramp closure';
- else if(q.fc||/\b(road|highway|route|roadway|all lanes|both directions|bridge)\b[^.]{0,30}\bclosed\b|closed to (all )?traffic|full(?:\s|-)closure|all lanes (?:are )?closed/i.test(tx))type=q.t==='Crash'?'Crash':'Full closure';
+ // Closure type. Structured field first (q.fc = the state's is-full-closure flag). Text rules are strict; if the wording is mixed (a full closure that also names a ramp, shoulder or one lane) the original alert type is kept.
+ const strict=/closed to (?:all )?traffic|full(?:\s|-)closure|all lanes (?:are )?(?:closed|blocked)|\b(?:road|roadway|highway)\s+(?:is\s+)?closed\b/i.test(tx),part=/shoulder|\bramps?\b|(?:right|left|center|centre|middle|one|single|hov|turn) lane/i.test(tx);
+ if(q.fc)type=q.t==='Crash'?'Crash':'Full closure';
+ else if(strict&&!part)type=q.t==='Crash'?'Crash':'Full closure';
+ else if(strict&&part)type=q.t||'Alert';
+ else if(/\bramps?\b/i.test(tx)&&clz)type='Ramp closure';
  else if(L&&/(clos|restrict|reduc|blocked|one lane|single lane)/i.test(tx))type='Lane closure';
  else if(/shoulder/i.test(tx)&&clz)type='Shoulder closed';
  else if(/flagg|alternating|pilot car|one-way traffic/i.test(tx))type='Flaggers';
@@ -637,28 +647,39 @@ function cInfo(q){const tx=[q.hd,q.d,q.cm,q.sub].join(' ');let type=q.t||'Alert'
 // Travel date and time (test). Mode now / leave at / arrive by. Not saved across reloads as the active choice; the last choice is offered as a button.
 const WK='mcNavWhen1';let TW={mode:'now',t:0};
 const DAYN={sun:0,mon:1,tue:2,wed:3,thu:4,fri:5,sat:6};
+// Main time zone of each state. Schedules are read in the road's time zone, not the device's. (A few states straddle two zones; the main one is used.)
+const STZ={};'WA OR CA NV'.split(' ').forEach(k=>STZ[k]='America/Los_Angeles');'MT WY CO UT NM'.split(' ').forEach(k=>STZ[k]='America/Denver');STZ.ID='America/Boise';STZ.AZ='America/Phoenix';STZ.AK='America/Anchorage';STZ.HI='Pacific/Honolulu';
+'ND SD NE KS OK TX MN IA MO AR LA WI IL MS AL TN'.split(' ').forEach(k=>STZ[k]='America/Chicago');'MI IN OH KY GA FL SC NC VA WV PA NY NJ MD DE CT RI MA VT NH ME DC'.split(' ').forEach(k=>STZ[k]='America/New_York');
+function wallIn(t,tz){try{const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,weekday:'short',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(t)).forEach(x=>o[x.type]=x.value);return{min:(+o.hour%24)*60+(+o.minute),dy:DAYN[o.weekday.toLowerCase().slice(0,3)]}}catch(e){const d=new Date(t);return{min:d.getHours()*60+d.getMinutes(),dy:d.getDay()}}}
+// Schedule reader. It only commits when the wording is plain: one clock range, a simple day set. Anything with exceptions, holidays, several ranges, dates with times, "no work on..." is "unsure" and the row says so.
 function schedOf(q){let tx=[q.hd,q.d,q.cm,q.rc].join(' ').toLowerCase().replace(/\d{1,2}\/\d{1,2}\/\d{4}\s+\d{1,2}:\d\d\s*[ap]m(\s+[a-z]{2,3}\b)?/g,' ');
- const clk=/(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?\s*(?:to|-|until|and)\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?/g,rg=[];let m;
+ const unsure0=/\b(except|excluding|excl|no work|no construction|no closures?|not (?:on|during|work|active|occur)|other than|holidays?|unless|but not|weather permitting|as needed|intermittent|periodic|varies|subject to change|may be)\b/.test(tx);
+ const clk=/(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?\s*(?:to|-|–|until|and)\s*(\d{1,2})(?::(\d\d))?\s*([ap])\.?m\.?/g,c24=/\b([01]?\d|2[0-3]):([0-5]\d)\s*(?:to|-|–|until|and)\s*([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*[ap]\.?m)/g,rg=[];let m;
  while((m=clk.exec(tx)))rg.push([((+m[1]%12)+(m[3]==='p'?12:0))*60+(+m[2]||0),((+m[4]%12)+(m[6]==='p'?12:0))*60+(+m[5]||0)]);
+ while((m=c24.exec(tx)))rg.push([+m[1]*60+(+m[2]),+m[3]*60+(+m[4])]);
+ const rest=tx.replace(clk,' ').replace(c24,' '),loose=/\b\d{1,2}(?::\d\d)?\s*[ap]\.?m\b|\b\d{1,2}:\d\d\b/.test(rest);
  const dn='(sun|mon|tue|wed|thu|fri|sat)[a-z]*',dated=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}\b|\b\d{1,2}\/\d{1,2}\b/.test(tx);
- let days=null;const all=[...tx.matchAll(new RegExp('\\b'+dn+'\\b','g'))].map(x=>DAYN[x[1]]);
- const r=tx.match(new RegExp('\\b'+dn+'s?\\s+(?:through|thru|to|-)\\s+'+dn+'\\b'));
- if(/weekends?/.test(tx)&&!/weekdays?/.test(tx))days=new Set([0,6]);
- else if(/weekdays?|monday through friday/.test(tx)&&!/weekends?/.test(tx))days=new Set([1,2,3,4,5]);
- else if(r){const a=DAYN[r[1]],b=DAYN[r[2]];days=new Set();for(let d=a;;d=(d+1)%7){days.add(d);if(d===b)break}}
+ let days=null,unsure=unsure0||loose;const all=[...tx.matchAll(new RegExp('\\b'+dn+'\\b','g'))].map(x=>DAYN[x[1]]);
+ const r=tx.match(new RegExp('\\b'+dn+'s?\\s*(?:through|thru|to|-|–)\\s*'+dn+'\\b'));
+ const wkE=/weekends?/.test(tx),wkD=/weekdays?|monday through friday/.test(tx);
+ if(wkE&&wkD)unsure=true;
+ else if(wkE)days=new Set([0,6]);
+ else if(wkD)days=new Set([1,2,3,4,5]);
+ else if(r){const a=DAYN[r[1]],b=DAYN[r[2]];days=new Set();for(let d=a;;d=(d+1)%7){days.add(d);if(d===b)break}if(new Set(all).size>2)unsure=true}
  else if(all.length)days=new Set(all);
  const uniq=[...new Set(rg.map(x=>x.join('-')))];
- const vague=/nightly|overnight|nights?\b|intermittent|as needed|periodic/.test(tx)&&!uniq.length;
- return {days,hrs:uniq.length===1?rg[0]:null,complex:uniq.length>1||(dated&&(rg.length>0||all.length>0)),vague,has:!!(days||uniq.length)}}
-// 'yes' active then, 'no' not active, 'unk' cannot tell
+ const vague=/nightly|overnight|nights?\b/.test(tx)&&!uniq.length;
+ if(uniq.length>1||vague||(dated&&(rg.length>0||all.length>0)))unsure=true;
+ return {days,hrs:uniq.length===1?rg[0]:null,unsure,has:!!(days||uniq.length||vague)}}
+// 'yes' scheduled then, 'no' outside the reported hours, 'unk' cannot tell (treated as active when planning)
 function whenOf(q,tp){if(q.clr)return 'yes';const s0=tmsOf(q.st),e0=tmsOf(q.en);if(s0==null&&e0==null)return 'unk';
  if(s0!=null&&tp<s0)return 'no';if(e0!=null&&tp>e0)return 'no';
  if(q.t==='Crash'&&tp-Date.now()>6*36e5)return 'unk';
- const sc=schedOf(q);if(sc.complex||sc.vague)return 'unk';if(!sc.has)return 'yes';
- const d=new Date(tp);let min=d.getHours()*60+d.getMinutes(),dy=d.getDay();
- if(sc.hrs){const [a,b]=sc.hrs;if(a<b){if(!(min>=a&&min<b))return 'no'}else{if(min>=a){}else if(min<b)dy=(dy+6)%7;else return 'no'}}
+ const sc=schedOf(q);if(sc.unsure)return 'unk';if(!sc.has)return 'yes';
+ const tz=STZ[String(q.s||ACT[0]).toUpperCase()]||STZ[ACT[0].toUpperCase()],w=wallIn(tp,tz);let min=w.min,dy=w.dy;
+ if(sc.hrs){const [a,b]=sc.hrs;if(a<b){if(!(min>=a&&min<b))return 'no'}else if(a>b){if(min>=a){}else if(min<b)dy=(dy+6)%7;else return 'no'}else return 'unk'}
  return sc.days&&!sc.days.has(dy)?'no':'yes'}
-function twStart(){if(TW.mode==='now'||!TW.t)return Date.now();return TW.mode==='arrive'&&R?TW.t-R.secs*1000:TW.t}
+function twStart(){const n=Date.now();if(TW.mode==='now'||!TW.t)return n;return Math.max(n,TW.mode==='arrive'&&R?TW.t-R.secs*1000:TW.t)}
 const fmtT=t=>new Date(t).toLocaleString([],{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 function twUI(){const m=$('whM'),t=$('whT'),l=$('whLast');t.hidden=TW.mode==='now';m.value=TW.mode;
  let last=null;try{last=JSON.parse(localStorage.getItem(WK)||'null')}catch(e){}
@@ -666,18 +687,27 @@ function twUI(){const m=$('whM'),t=$('whT'),l=$('whLast');t.hidden=TW.mode==='no
 function twSet(){const t=$('whT');if(TW.mode!=='now'){if(!TW.t){const d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);TW.t=d.getTime()}
   const d=new Date(TW.t-new Date(TW.t).getTimezoneOffset()*6e4);t.value=d.toISOString().slice(0,16);try{localStorage.setItem(WK,JSON.stringify(TW))}catch(e){}}
  twUI();onRoute()}
-$('whM').onchange=e=>{TW.mode=e.target.value;if(TW.mode==='now')TW.t=0;twSet()};$('whT').onchange=e=>{const t=new Date(e.target.value).getTime();if(!isNaN(t)){TW.t=t;twSet()}};twUI();
+$('whM').onchange=e=>{TW.mode=e.target.value;if(TW.mode==='now')TW.t=0;twSet()};$('whT').onchange=e=>{const t=new Date(e.target.value).getTime();if(!isNaN(t)){TW.t=t;twSet()}};{const n=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);$('whT').min=n.toISOString().slice(0,16)}twUI();
 // Route-critical structures that show in "Coming up" whatever the layer checkboxes say: tunnels and low clearances (under 14 ft 6 in).
 // Washington only for now (clearance-wa.json, WSDOT measured values). "X under Y" records count only when the route uses road X.
-let CLR=null;fetch('clearance-wa.json').then(r=>r.ok?r.json():null).then(j=>{if(j){CLR=j.rows;onRoute()}}).catch(()=>{});
+let CLR=null,CLRERR=false;fetch('clearance-wa.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{CLR=j.rows;onRoute()}).catch(()=>{CLRERR=true;onRoute()});
 const cFtIn=n=>Math.floor(n/12)+"'"+(n%12)+'"',cNorm=v=>String(v||'').toUpperCase().replace(/STATE ?ROUTE|WASHINGTON|\bWA\b/g,'SR').replace(/INTERSTATE/g,'I').replace(/US ?HIGHWAY|US ?HWY/g,'US').replace(/[^A-Z0-9]/g,'');
-function clrHits(near){if(!CLR||!R||!R.steps)return [];const nm=new Set((R.steps||[]).map(x=>cNorm(x.name)).filter(Boolean)),out=[],seen=[];
- for(const r of CLR){const [lo,la,inch,name,tun]=r;if(Math.abs(lo-R.line[0][0])>3||Math.abs(la-R.line[0][1])>3)continue;
+const inWA=(lo,la)=>lo>-124.9&&lo<-116.9&&la>45.5&&la<49.1;
+function routeBox(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of R.line){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}return [x0-.05,y0-.05,x1+.05,y1+.05]}
+function routeInWA(){const L=R.line;for(let i=0;i<L.length;i+=Math.max(1,L.length>>6))if(inWA(L[i][0],L[i][1]))return true;return false}
+// Structures near the route. A record counts when it is within 150 m of the route line, the road it is on is a road the route uses (named local roads too), and, where the record names a direction (NB, SB, EB, WB), the route heads that way.
+// Where several records sit within 400 m, the lowest clearance is kept.
+function clrHits(near){if(!CLR||!R||!R.steps)return [];const nm=[...new Set((R.steps||[]).map(x=>cNorm(x.name)).filter(Boolean))],bx=routeBox(),L=R.line,cum=[0];for(let i=1;i<L.length;i++)cum.push(cum[i-1]+hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]));
+ const bearAtD=at=>{let i=1;while(i<L.length-1&&cum[i]<at)i++;return brg(L[i-1],L[i])},cand=[];
+ for(const r of CLR){const [lo,la,inch,name,tun]=r;if(lo<bx[0]||lo>bx[2]||la<bx[1]||la>bx[3])continue;
   const [d,at]=near([lo,la]);if(d>150)continue;
-  if(/ UNDER /i.test(name)){const m=name.match(/^(SR|US|I)[ -]?(\d+)/i);if(!m||![...nm].some(x=>x.indexOf(cNorm(m[1]+m[2]))===0))continue}
-  if(seen.some(a=>Math.abs(a-at)<400))continue;seen.push(at);
-  const clr=cFtIn(inch);out.push({f:{type:'Feature',properties:{t:tun?'Tunnel':'Low clearance',r:name.replace(/ \((I|D|B)\)$/,''),hd:'Measured clearance '+clr+(tun?' (tunnel)':''),d:'WSDOT measured clearance. It can differ from the posted sign. Check signs.',st:'',en:'',up:'',c:0,clr},geometry:{type:'Point',coordinates:[lo,la]}},kind:'clr',col:'#7c3aed',at})}
- return out}
+  if(/ UNDER /i.test(name)){const lead=name.split(/ under /i)[0],m=lead.match(/^(SR|US|I)[ -]?(\d+)/i);
+   if(m){if(!nm.some(x=>x.indexOf(cNorm(m[1]+m[2]))===0))continue}
+   else{const k=cNorm(lead);if(k.length<4||!nm.some(x=>x.indexOf(k)===0||k.indexOf(x)===0&&x.length>=4))continue}}
+  const dm=name.match(/\b(NB|SB|EB|WB)\b/i);if(dm){const want={NB:0,EB:90,SB:180,WB:270}[dm[1].toUpperCase()],b=bearAtD(at);let df=Math.abs(b-want)%360;if(df>180)df=360-df;if(df>70)continue}
+  cand.push({r,at,inch,name,tun,lo,la})}
+ cand.sort((a,b)=>a.at-b.at);const keep=[];for(const c of cand){const l=keep[keep.length-1];if(l&&c.at-l.at<400){if(c.inch<l.inch)keep[keep.length-1]=c}else keep.push(c)}
+ return keep.map(c=>{const clr=cFtIn(c.inch);return {f:{type:'Feature',properties:{t:c.tun?'Tunnel':'Low clearance',r:c.name.replace(/ \((I|D|B)\)$/,''),hd:'Reported measured clearance: '+clr+(c.tun?' (tunnel)':'')+'. Posted restrictions may differ. Check signs. Coverage is incomplete.',d:'WSDOT measured clearance, Washington only. It can differ from the posted sign. This is information, not a check that your vehicle fits.',st:'',en:'',up:'',c:0,clr},geometry:{type:'Point',coordinates:[c.lo,c.la]}},kind:'clr',col:'#7c3aed',at:c.at}})}
 // On this route: closures and crashes, other alerts, and cameras (one per half mile) within 150 m of the route line, in driving order.
 function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$('ron');if(!el)return;if(!R||!R.line){el.innerHTML='';return}R.hits=[];
  const L=R.line,cum=[0];for(let i=1;i<L.length;i++)cum.push(cum[i-1]+hav(L[i-1][0],L[i-1][1],L[i][0],L[i][1]));
@@ -689,27 +719,28 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
  try{hits.push(...clrHits(near))}catch(e){}
  hits.sort((a,b)=>a.at-b.at);
  {let last=-1e9;const keep=[];for(const h of hits){if(h.kind==='cam'){if(h.at-last<800)continue;last=h.at}keep.push(h)}hits.length=0;hits.push(...keep)}
- R.hits=hits;twSum(hits);if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>':'';return}
- const CK='mc_nav_list_cams',camsOn=()=>{try{return localStorage.getItem(CK)==='1'}catch(e){return false}};
- el.innerHTML='<h3><span>Coming up on this route ('+hits.length+')</span><button type="button" id="lcam" class="lcam" aria-pressed="false">Show cameras in list</button></h3><div id="lrows">'+hits.slice(0,25).map((h,i)=>h.kind==='cam'?'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>':'<div class="crow" data-i="'+i+'"><div class="ch"><i style="background:'+h.col+'"></i><span></span><small></small><button type="button" class="cloc" aria-label="Show on map">Map</button></div><div class="cl2"></div><button type="button" class="cmore" aria-expanded="false">Read more</button><div class="cdet" hidden></div></div>').join('')+'</div>';
+ R.hits=hits;twSum(hits);const clrNote=CLRERR?'<small class="clrn">Low-clearance data did not load. A missing warning does not mean there is no restriction. Check signs.</small>':(CLR&&routeInWA()?'<small class="clrn">Clearances are WSDOT measured values, Washington only, and coverage is incomplete. Posted restrictions may differ. Check signs.</small>':'');if(!hits.length){el.innerHTML=got[st.toUpperCase()]?'<h3>On this route</h3><small>No cameras or alerts along this route right now.</small>'+clrNote:clrNote;return}
+ const CAP=window.__lcap||25,CK='mc_nav_list_cams',camsOn=()=>{if(window.__camMem!=null)return window.__camMem;try{return localStorage.getItem(CK)==='1'}catch(e){return false}};
+ el.innerHTML='<h3><span>Coming up on this route ('+hits.length+')</span><button type="button" id="lcam" class="lcam" aria-pressed="false">Show cameras in list</button></h3><div id="lrows">'+hits.slice(0,CAP).map((h,i)=>h.kind==='cam'?'<button data-i="'+i+'"><i style="background:'+h.col+'"></i><span></span><small></small></button>':'<div class="crow" data-i="'+i+'"><div class="ch"><i style="background:'+h.col+'"></i><span></span><small></small><button type="button" class="cloc" aria-label="Show on map">Map</button></div><div class="cl2"></div><button type="button" class="cmore" aria-expanded="false">Read more</button><div class="cdet" hidden></div></div>').join('')+'</div>'+clrNote;
  const rows=[...el.querySelectorAll('#lrows>[data-i]')];
  const th=(b,h,on)=>{let im=b.querySelector('img');if(!on||h.kind!=='cam'||!h.f.properties.img){if(im)im.remove();b.classList.remove('wimg');return}
   if(!im){im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.onerror=()=>{im.remove();b.classList.remove('wimg')};im.src=h.f.properties.img;b.appendChild(im)}b.classList.add('wimg')};
  const tg=$('lcam'),apply=()=>{const on=camsOn();tg.setAttribute('aria-pressed',on?'true':'false');tg.textContent=on?'Hide cameras in list':'Show cameras in list';tg.classList.toggle('on',on);rows.forEach((b,i)=>th(b,hits[i],on))};
- tg.onclick=()=>{try{localStorage.setItem(CK,camsOn()?'0':'1')}catch(e){}apply()};apply();
+ tg.onclick=()=>{const nv=!camsOn();window.__camMem=nv;try{localStorage.setItem(CK,nv?'1':'0')}catch(e){}apply()};apply();
+ if(hits.length>CAP){const mb=document.createElement('button');mb.type='button';mb.className='lmore';mb.textContent='Showing the first '+CAP+' of '+hits.length+'. Show all '+hits.length;mb.onclick=()=>{window.__lcap=hits.length;onRoute()};el.append(mb)}
  rows.forEach((b,i)=>{const h=hits[i],q=h.f.properties;b.querySelector('span').textContent=(q.t||'')+(q.r?' · '+q.r:'');b.querySelector('small').textContent=mi(h.at)+' in';
   const fly=()=>{const c=h.f.geometry.coordinates,wd=innerWidth>=900,H=innerHeight;
    // Wide zoom for context (11, or 12 where the list is dense), never tighter than that, no pitch/bearing change.
    const dense=hits.filter(x=>Math.abs(x.at-h.at)<5000).length>=4,tz=dense?12:11,cz=map.getZoom(),z=cz>tz?tz:Math.max(cz,10);
-   const pad=wd?{left:480,top:0,right:0,bottom:0}:{top:Math.round(Math.min(300,H*.4)),bottom:Math.round(H*.6),left:0,right:0};
+   const pr=$('routeC')?$('routeC').getBoundingClientRect():{top:H},pb=Math.max(0,Math.min(Math.round(H-pr.top),Math.round(H*.55))),pad=wd?{left:480,top:0,right:0,bottom:0}:{top:90,bottom:Math.min(pb,H-90-220),left:0,right:0},rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
    // Skip the move when the pin is already comfortably in the open map area at about this zoom.
    const pt=map.project(c),W=innerWidth,x0=wd?480:0,y0=pad.top||0,y1=H-(pad.bottom||0),ok=Math.abs(cz-z)<.6&&pt.x>x0+40&&pt.x<W-40&&pt.y>y0+10&&pt.y<y1-10;
-   if(!ok)map.flyTo({center:c,zoom:z,pitch:map.getPitch(),bearing:map.getBearing(),padding:pad,duration:1100,essential:true})};
+   if(!ok)map.flyTo({center:c,zoom:z,pitch:map.getPitch(),bearing:map.getBearing(),padding:pad,duration:rm?0:1100,essential:!rm})};
   const pick=()=>{rows.forEach(x=>x.classList.remove('on'));b.classList.add('on');openCard(h.f,h.kind);fly()};
   if(h.kind==='cam'){b.onclick=pick;return}
-  const c=q.clr?{type:q.t,delay:'',dates:'Measured height '+q.clr,sched:'',hasDates:true}:cInfo(q);if(TW.mode!=='now'&&R&&!q.clr){const w=whenOf(q,twStart()+R.secs*1000*h.at/Math.max(1,R.m));h.when=w;b.classList.add('w-'+w);const ws=document.createElement('b');ws.className='wst '+w;ws.textContent={yes:'Active then',no:'Not active then',unk:'Unknown then'}[w];b.querySelector('.ch small').after(ws)}
+  const c=q.clr?{type:q.t,delay:'',dates:'Measured height '+q.clr,sched:'',hasDates:true}:cInfo(q);if(TW.mode!=='now'&&R&&!q.clr){const w=whenOf(q,twStart()+R.secs*1000*h.at/Math.max(1,R.m));h.when=w;b.classList.add('w-'+w);const ws=document.createElement('b');ws.className='wst '+w;ws.textContent={yes:'Scheduled during your trip',no:'Outside reported work hours',unk:'Schedule unclear, plan for it'}[w];b.querySelector('.ch small').after(ws)}
   b.querySelector('span').textContent=(q.r||'')+(q.mp?' · '+q.mp:'')||q.t||'';b.querySelector('small').textContent=mi(h.at)+' in';
-  const l2=b.querySelector('.cl2');const chip=document.createElement('b');chip.className='cchip';chip.textContent=c.type;chip.style.background=h.col;l2.append(chip);
+  const l2=b.querySelector('.cl2');const chip=document.createElement('b');chip.className='cchip';chip.textContent=c.type;chip.style.background=h.kind==='alert'?'#b45309':h.col;l2.append(chip);
   const dt=document.createElement('span');dt.className='cdt';dt.textContent=c.dates;l2.append(dt);
   if(c.delay||c.sched){const x=document.createElement('div');x.className='csc';x.textContent=[c.delay,c.sched&&('Schedule: '+c.sched)].filter(Boolean).join(' · ');b.insertBefore(x,b.querySelector('.cmore'))}
   const det=b.querySelector('.cdet');
@@ -724,8 +755,10 @@ function onRoute(){try{window.__mgRoute&&window.__mgRoute()}catch(e){}const el=$
    det.hidden=!open;e.currentTarget.textContent=open?'Show less':'Read more';e.currentTarget.setAttribute('aria-expanded',open)};
   b.querySelector('.cloc').onclick=e=>{e.stopPropagation();pick()}});twSum(hits)}
 function twSum(hits){const el=$('whSum');if(TW.mode==='now'||!R){el.hidden=true;return}
+ el.setAttribute('role','status');el.setAttribute('aria-live','polite');
  const n={yes:0,no:0,unk:0};hits.forEach(h=>{if(h.kind==='cam'||h.kind==='clr')return;const w=whenOf(h.f.properties,twStart()+R.secs*1000*h.at/Math.max(1,R.m));n[w]++});
- el.hidden=false;el.innerHTML='<b>'+n.yes+' active on this route when you travel</b>'+(n.no?' · '+n.no+' not active':'')+(n.unk?' · '+n.unk+' unknown':'')+'<br>'+(TW.mode==='arrive'?'Leave by '+fmtT(twStart())+' to arrive on time. ':'Leave '+fmtT(twStart())+'. ')+'The route is not re-planned around these, and dates are read in your device time.'}
+ const past=TW.t&&TW.t<Date.now()-6e4,early=TW.mode==='arrive'&&TW.t&&TW.t-R.secs*1000<Date.now()-6e4;
+ el.hidden=false;el.innerHTML='<b>'+(n.yes+n.unk)+' to plan for on this route</b> ('+n.yes+' scheduled'+(n.unk?', '+n.unk+' schedule unclear':'')+')'+(n.no?' · '+n.no+' outside reported work hours, still check signs':'')+'<br>'+(past?'That time has passed, so now is used. ':'')+(early?'You cannot get there by then if you leave now. ':'')+(TW.mode==='arrive'?'Estimated departure time: '+fmtT(twStart())+' (usual drive time, no traffic). ':'Leave '+fmtT(twStart())+'. ')+'Work hours are read in the road\'s time zone. The time you enter is in your device time. The route is not re-planned around these. Times along the way assume one steady speed.'}
 
 // Card for one live item, in the same MCPop style as the compare page; also rings the marker.
 let cardPop=null;
@@ -740,7 +773,7 @@ async function loadLive1(S){if(got[S])return;got[S]=1;const j=p=>fetch(API+p,{ca
  const [inc,con,cam,plw]=await Promise.all([j('/incidents?state='+S),j('/conditions?state='+S),j('/cameras?state='+S),j('/plows?state='+S)]);
  for(const x of (inc&&inc['incident-reports'])||[]){const l=x.location||{},s=l['start-location']||{},la=+s['start-lat'],lo=+s['start-long'];if(!la||!lo)continue;const t=x['event-type-id'],clos=t==='CL'||t==='AC';
   const e=l['end-location']||{},ela=+e['end-lat'],elo=+e['end-long'],hd=txt(x.headline||''),ds=txt(x.description||''),im=txt(x['impact-desc']||''),sm=s['start-mile-marker'],em=e['end-mile-marker'];
-  const P={t:clos?(t==='AC'?'Crash':'Closure'):(t==='RW'?'Construction':t==='WE'?'Weather':'Alert'),r:l['route-id']||'',dir:l.direction||'',hd,d:[ds,im].filter((v,i,a)=>v&&v!==hd&&a.indexOf(v)===i).join(' — ')||hd,mp:(sm!=null&&sm!==''?('MP '+sm+(em!=null&&em!==''&&em!==sm?' to '+em:'')):''),st:x['start-time']||'',en:x['end-time']||'',up:x['last-updated']||x['update-time']||'',c:clos?1:0,cm:txt(x.comments||''),dl:x['delay-minutes']||'',fc:x['is-full-closure']===true||x['is-full-closure']==='true'?1:0,sub:x['event-sub-type']||'',rc:typeof x.recurrence==='string'?x.recurrence:''};
+  const P={s:S,t:clos?(t==='AC'?'Crash':'Closure'):(t==='RW'?'Construction':t==='WE'?'Weather':'Alert'),r:l['route-id']||'',dir:l.direction||'',hd,d:[ds,im].filter((v,i,a)=>v&&v!==hd&&a.indexOf(v)===i).join(' — ')||hd,mp:(sm!=null&&sm!==''?('MP '+sm+(em!=null&&em!==''&&em!==sm?' to '+em:'')):''),st:x['start-time']||'',en:x['end-time']||'',up:x['last-updated']||x['update-time']||'',c:clos?1:0,cm:txt(x.comments||''),dl:x['delay-minutes']||'',fc:x['is-full-closure']===true||x['is-full-closure']==='true'?1:0,sub:x['event-sub-type']||'',rc:typeof x.recurrence==='string'?x.recurrence:''};
   (clos?LIVE.clos:LIVE.alerts).features.push({type:'Feature',properties:P,geometry:{type:'Point',coordinates:[lo,la]}});
   if(ela&&elo&&(Math.abs(ela-la)>2e-4||Math.abs(elo-lo)>2e-4))SPANQ.push({a:[lo,la],b:[elo,ela],P})}
  spanAll();
@@ -897,7 +930,7 @@ const LG={SNAP_M:35,SHOW_M:3219,MAXN:8,EVERY_MS:900};
 const LANES_DEMO=new URLSearchParams(location.search).get('lanes')==='demo';
 const ARW={s:'M12 37V9M4 17l8-9 8 9',b:'M8 37V27C8 19 12 15 18 13M12 6l8 7-7 7'};
 function pointAt(d){const c=nav.cum;let lo=1,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<d)lo=m+1;else hi=m}
- const i=lo,f=Math.max(0,Math.min(1,(d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]))),a=R.line[i-1],b=R.line[i];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+ const i=lo,f=Math.max(0,Math.min(1,(d-c[i-1])/Math.max(1e-6,c[i]-c[i-1]))),a=(R.dl||R.line)[i-1],b=(R.dl||R.line)[i];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
 function laneCountAt(pt){let fs=[];try{for(const x of ACT){const id=x===ACT[0]?'ln':'ln_'+x;if(map.getSource(id))fs=fs.concat(map.querySourceFeatures(id,{sourceLayer:'lanes',filter:['==',['get','k'],'road']}))}}catch(e){return null}
  if(!fs.length)return null;const kx=Math.cos(pt[1]*Math.PI/180)*111320,ky=110540;let best=null,bd=1e9;
  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];
@@ -1086,7 +1119,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
   if(z<12){const f=clamp((z-10)/2,0,1);t*=f;if(f<1)why.push('zoomed out: lighter')}
   if(view==='dark')why.push('night: glow halved');
   SM.t=t;SM.mt=mt;SM.hzt=hzt;SM.why=why.join(' · ');
-  const key=man?man.key:'';if(key!==SM.manKey){SM.manKey=key;if(man&&map.getSource('liftman')){const ln=R.line.slice(man.a,man.b+1);map.getSource('liftman').setData(ln.length>1?{type:'Feature',properties:{o:chAt(man.a).o},geometry:{type:'LineString',coordinates:ln}}:{type:'FeatureCollection',features:[]})}}
+  const key=man?man.key:'';if(key!==SM.manKey){SM.manKey=key;if(man&&map.getSource('liftman')){const ln=(R.dl||R.line).slice(man.a,man.b+1);map.getSource('liftman').setData(ln.length>1?{type:'Feature',properties:{o:chAt(man.a).o},geometry:{type:'LineString',coordinates:ln}}:{type:'FeatureCollection',features:[]})}}
   if(nav&&nav.pos&&z>=15&&performance.now()-SM.lastQ>700){SM.lastQ=performance.now();try{const pp=map.project(nav.pos);let n=0;const lnl=LS('lnr');if(lnl.length)for(const f of map.queryRenderedFeatures([[pp.x-30,pp.y-30],[pp.x+30,pp.y+30]],{layers:lnl}))n=Math.max(n,+f.properties.n||0);SM.nt=Math.min(5,n)}catch(e){}}
   else if(z<15)SM.nt=0;
   if(SM.nt!==SM.n){SM.n=SM.nt;bands()}}
@@ -1137,9 +1170,9 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  '#lprow{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer}#lprow input{width:20px;height:20px;accent-color:#14532d}#lprow small{display:block;font-size:11px;font-weight:600;color:#4b5a52}';
  document.head.appendChild(css);
  const chip=document.createElement('div');chip.id='lpchip';chip.setAttribute('role','status');chip.setAttribute('aria-live','polite');
- chip.innerHTML='<span><span id="lptxt"></span><small id="lpsub">Estimated from DOT data</small></span><button id="lpbtn" type="button" aria-pressed="true"></button>';
+ chip.innerHTML='<span><span id="lptxt"></span><small id="lpsub">Illustrative lanes. Your actual lane is not detected.</small></span><button id="lpbtn" type="button" aria-pressed="true"></button>';
  document.body.appendChild(chip);
- {const lr=$('liftrow');if(lr){const l=document.createElement('label');l.id='lprow';l.innerHTML='<input type="checkbox" id="lpOn"><span>Lane pop-up while navigating<small>Needs the lane lift. Estimated from DOT data.</small></span>';lr.appendChild(l);l.addEventListener('click',e=>e.stopPropagation())}}
+ {const lr=$('liftrow');if(lr){const l=document.createElement('label');l.id='lprow';l.innerHTML='<input type="checkbox" id="lpOn"><span>Lane pop-up while navigating<small>Needs the lane lift. Illustrative lanes. Your actual lane is not detected.</small></span>';lr.appendChild(l);l.addEventListener('click',e=>e.stopPropagation())}}
  const kz=(lat,z)=>Math.pow(2,z)/(78271.517*Math.cos(lat*Math.PI/180));// px per metre
  let K=0,zbm=1,kT=0,kRaf=0,key='',lastQ=0,lastView='',lastZ=-1,sawData=0,noData=0,lat0=47.6;
  const cache=new Map(),carry=new Map();let cacheR=null;
@@ -1149,19 +1182,24 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  function lp_active(){return !!(nav&&nav.cum&&R&&R.line&&ON&&lp_lift()&&!map.getLayer('ll-lane'))}
  // ---- geometry along the route
  function lp_slice(d0,d1){const c=nav.cum,L=c[c.length-1];d0=Math.max(0,d0);d1=Math.min(L,d1);if(d1-d0<2)return null;const out=[pointAt(d0)];let lo=1,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<=d0)lo=m+1;else hi=m}
-  for(let i=lo;i<c.length&&c[i]<d1;i++)if(c[i]>d0)out.push(R.line[i]);out.push(pointAt(d1));return out}
+  for(let i=lo;i<c.length&&c[i]<d1;i++)if(c[i]>d0)out.push((R.dl||R.line)[i]);out.push(pointAt(d1));return out}
  const bearAt=d=>{const L=nav.cum[nav.cum.length-1];return brg(pointAt(Math.max(0,d-6)),pointAt(Math.min(L,d+6)))};
  function lp_offPt(p,bear,m){const r=(bear+90)*Math.PI/180,kx=Math.cos(p[1]*Math.PI/180)*111320;return [p[0]+Math.sin(r)*m/kx,p[1]+Math.cos(r)*m/110540]}
  // lane tiles: one query, then every unresolved 80 m chunk is matched against it. {n lanes in my direction, two: record was two-way so my lanes sit right of the centreline}
- function lp_loadFs(){let fs=[];try{for(const x of ACT){const id=x===ACT[0]?'ln':'ln_'+x;if(map.getSource(id))fs=fs.concat(map.querySourceFeatures(id,{sourceLayer:'lanes',filter:['==',['get','k'],'road']}))}}catch(e){return null}return fs}
- function lp_match(fs,pt){const kx=Math.cos(pt[1]*Math.PI/180)*111320,ky=110540;let best=null,bd=1e9;
-  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates];
-   for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-pt[0])*kx,ay=(ln[k-1][1]-pt[1])*ky,bx=(ln[k][0]-pt[0])*kx,by=(ln[k][1]-pt[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd){bd=d;best=f.properties}}}
-  if(!best||bd>35)return null;let n=+best.n;if(!(n>0))return null;let two=false;if(best.f===2){if(n%2)return null;n/=2;two=true}return{n:Math.min(n,MAXN),two}}
- function lp_resolve(ci0,ci1){const now=performance.now();let need=[];
+ function lp_loadFs(){return laneFs()}
+ // Match one 80 m chunk to a lane-tile road. Must run the same way as the route (one-way tile lines are digitised in travel direction), be within 25 m, and the chunk's two ends must also sit near that same line (not a crossing road, ramp or the other carriageway).
+ // Two-way records give a total lane count only. They are used just for 2 or 4 lanes and split evenly, which is an assumption, so the pop-up says the lanes are illustrative.
+ function lp_match(fs,pt,b0,pa,pb){const kx=Math.cos(pt[1]*Math.PI/180)*111320,ky=110540,rx=Math.sin(b0*Math.PI/180),ry=Math.cos(b0*Math.PI/180);let best=null,bd=25,bl=null;
+  for(const f of fs){const g=f.geometry,ls=g.type==='MultiLineString'?g.coordinates:[g.coordinates],one=f.properties.f===1;
+   for(const ln of ls)for(let k=1;k<ln.length;k++){const ax=(ln[k-1][0]-pt[0])*kx,ay=(ln[k-1][1]-pt[1])*ky,bx=(ln[k][0]-pt[0])*kx,by=(ln[k][1]-pt[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;if(L2<1)continue;const cs=(dx*rx+dy*ry)/Math.sqrt(L2);if(one?cs<.9:Math.abs(cs)<.9)continue;let t=-(ax*dx+ay*dy)/L2;t=t<0?0:t>1?1:t;const d=Math.hypot(ax+dx*t,ay+dy*t);if(d<bd){bd=d;best=f.properties;bl=ln}}}
+  if(!best||!bl)return null;
+  const dTo=q=>{let m=1e9;for(let k=1;k<bl.length;k++){const ax=(bl[k-1][0]-q[0])*kx,ay=(bl[k-1][1]-q[1])*ky,bx=(bl[k][0]-q[0])*kx,by=(bl[k][1]-q[1])*ky,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?-(ax*dx+ay*dy)/L2:0;t=t<0?0:t>1?1:t;m=Math.min(m,Math.hypot(ax+dx*t,ay+dy*t))}return m};
+  if(dTo(pa)>30||dTo(pb)>30)return null;
+  let n=+best.n;if(!(n>0))return null;let two=false;if(best.f===2){if(n!==2&&n!==4)return null;n/=2;two=true}return{n:Math.min(n,MAXN),two}}
+ function lp_resolve(ci0,ci1){const now=performance.now();let need=[];if(cacheR!==R){cache.clear();cacheR=R}
   for(let ci=ci0;ci<=ci1;ci++){const v=cache.get(ci);if(!v||(!v.ok&&now-v.t>3500))need.push(ci)}
   if(!need.length||now-lastQ<450)return;lastQ=now;const fs=lp_loadFs();if(!fs||!fs.length){need.forEach(ci=>{if(!cache.get(ci))cache.set(ci,{ok:0,t:now})});return}
-  const L=nav.cum[nav.cum.length-1];for(const ci of need){const r=lp_match(fs,pointAt(Math.min(L,Math.max(0,(ci+.5)*CHK))));cache.set(ci,r?{ok:1,n:r.n,two:r.two,t:now}:{ok:0,t:now})}}
+  const L=nav.cum[nav.cum.length-1];for(const ci of need){const dm=Math.min(L,Math.max(0,(ci+.5)*CHK)),r=lp_match(fs,pointAt(dm),bearAt(dm),pointAt(Math.max(0,dm-CHK*.4)),pointAt(Math.min(L,dm+CHK*.4)));cache.set(ci,r?{ok:1,n:r.n,two:r.two,t:now}:{ok:0,t:now})}}
  // ---- layers
  function lp_addLayers(){const lat=R.line[0][1];lat0=lat;
   if(!map.hasImage('lparr')){const c=document.createElement('canvas');c.width=40;c.height=64;const g=c.getContext('2d');g.strokeStyle='#fff';g.lineWidth=6;g.lineCap='round';g.lineJoin='round';g.shadowColor='rgba(0,40,20,.35)';g.shadowBlur=4;g.beginPath();g.moveTo(20,54);g.lineTo(20,16);g.moveTo(8,28);g.lineTo(20,14);g.lineTo(32,28);g.stroke();map.addImage('lparr',g.getImageData(0,0,40,64))}
@@ -1194,19 +1232,18 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  function lp_build(){const d=nav.d,L=nav.cum[nav.cum.length-1],z=map.getZoom(),ci0=Math.floor(Math.max(0,d-BACK)/CHK),ci1=Math.floor(Math.min(L,d+AHEAD)/CHK);
   lp_resolve(ci0,ci1);const mpl=wpx(z)/Math.max(1e-6,kz(lat0,z));
   // maneuver to highlight: the best lane for the next exit or turn, in the last 400 m before it
-  let need=null,mvD=0;{const c=nav.cum;let s=0;while(s<R.steps.length-1&&R.steps[s+1].at<=nav.i-1)s++;const nx=R.steps[s+1];if(nx){mvD=c[Math.min(nx.at,c.length-1)];const dn=mvD-d;if(dn<1600){const nd=laneNeed(nx,R.steps[s]);if(nd&&(nd.kind==='exit'||nd.kind==='turn')&&!nd.assumed)need=nd}}}
+  // No recommended-lane tint: the tiles do not say which lane leads to a turn or exit, so none is drawn.
   const F=[],items=[];let prev=null,gap=0;
-  for(let ci=ci0;ci<=ci1;ci++){const v=cache.get(ci);let n=0,two=false,a=1;if(v&&v.ok){n=v.n;two=v.two;prev={n,two};gap=0}else if(prev&&++gap<=2){n=prev.n;two=prev.two;a=.55}
+  for(let ci=ci0;ci<=ci1;ci++){const v=cache.get(ci);let n=0,two=false,a=1;if(v&&v.ok){n=v.n;two=v.two}
    if(n)items.push({ci,n,two,a})}
   // chunks with the same lane count join into runs of up to 2 (160 m) so seams stay few; fade with distance is per run
   for(let q=0;q<items.length;){let r=q+1;while(r<items.length&&r-q<2&&items[r].ci===items[r-1].ci+1&&items[r].n===items[q].n&&items[r].two===items[q].two&&items[r].a===items[q].a)r++;
    const it=items[q],last=items[r-1],n=it.n,two=it.two,a=it.a,d0=Math.max(it.ci*CHK,d-BACK),d1=Math.min((last.ci+1)*CHK,L,d+AHEAD);q=r;
-   const g=slice(d0,d1);if(!g||g.length<2)continue;
+   const g=lp_slice(d0,d1);if(!g||g.length<2)continue;
    const mid=(d0+d1)/2,ah=Math.max(0,mid-d),al=Math.round(a*Math.max(.12,1-ah/AHEAD*.85)*100)/100,geo={type:'LineString',coordinates:g},P=(k,pr)=>F.push({type:'Feature',properties:Object.assign({k,n,al},pr),geometry:geo});
    const oa=two?n/2:0;P('our',{a:oa});if(two)P('opp',{a:-n/2});
    P('edge',{a:two?n:n/2,y:0});P('edge',{a:two?0:-n/2,y:two?1:0});if(two)P('edge',{a:-n,y:0});
    for(let j=1;j<n;j++){P('div',{a:two?j:j-n/2});if(two)P('div',{a:-j})}
-   if(need&&mid>mvD-420&&mid<mvD+10){const sd=need.side==='left'?'left':'right';P('best',{n:1,a:sd==='right'?(two?n-.5:n/2-.5):(two?.5:-n/2+.5)})}
    if(z>=15.3&&a===1)for(let ci=it.ci;ci<=last.ci;ci++){const am=(ci+.5)*CHK;if(am<d-10||am>d+AHEAD)continue;const p=pointAt(Math.min(L,am)),b=bearAt(am);for(let j=0;j<n;j++){const aj=two?j+.5:j+.5-n/2;F.push({type:'Feature',properties:{k:'arr',b,al},geometry:{type:'Point',coordinates:lp_offPt(p,b,aj*mpl)}});
      if(two)F.push({type:'Feature',properties:{k:'arr',b:(b+180)%360,al:al*.45},geometry:{type:'Point',coordinates:lp_offPt(p,b,-(j+.5)*mpl)}})}}}
   const cur=cache.get(Math.floor(d/CHK));let near=null;for(let ci=Math.floor((d-80)/CHK);ci<=Math.floor((d+240)/CHK);ci++){const v=cache.get(ci);if(v&&v.ok){near=near&&Math.abs(ci-Math.floor(d/CHK))>Math.abs(near.ci-Math.floor(d/CHK))?near:Object.assign({ci},v)}}
@@ -1224,8 +1261,8 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  function lp_paintChip(info){const on=!!(nav&&lp_lift());chip.classList.toggle('on',on);if(!on)return;
   const off=!ON,none=!off&&!info.cur;chip.classList.toggle('off',off);chip.classList.toggle('none',none);
   const t=$('lptxt'),btn=$('lpbtn'),sub=$('lpsub');let txt,s=true;
-  if(off){txt='Lane pop-up off';s=false}
-  else if(none){txt='Lane data not available here';s=false}
+  if(off){txt='Lane pop-up off'}
+  else if(none){txt='Lane data not available here'}
   else{const o=RCH.length?chAt(nav.i).o:1,b=SIDE(bearAt(nav.d));txt=b+'bound'+(o>.5?' side':'')+' · '+info.cur.n+(info.cur.n===1?' lane':' lanes')}
   if(t.textContent!==txt)t.textContent=txt;sub.style.display=s?'':'none';
   btn.textContent=off?'Lanes: off':'Off';btn.setAttribute('aria-pressed',String(!off));btn.setAttribute('aria-label',off?'Turn lane pop-up on':'Turn lane pop-up off');
@@ -1311,7 +1348,7 @@ function tick(){if(!nav)return;const now=performance.now(),dt=(now-nav.last)/100
  // ---- geometry helpers along the route
  const cumA=()=>nav.cum;
  function slice(d0,d1){const c=cumA(),out=[pointAt(d0)];let lo=1,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<=d0)lo=m+1;else hi=m}
-  for(let i=lo;i<c.length&&c[i]<d1;i++)if(c[i]>d0)out.push(R.line[i]);out.push(pointAt(d1));return out}
+  for(let i=lo;i<c.length&&c[i]<d1;i++)if(c[i]>d0)out.push((R.dl||R.line)[i]);out.push(pointAt(d1));return out}
  const bearAt=d=>brg(pointAt(Math.max(0,d-6)),pointAt(Math.min(nav.cum[nav.cum.length-1],d+6)));
  function offPt(p,bear,m){const r=(bear+90)*Math.PI/180,kx=Math.cos(p[1]*Math.PI/180)*111320;return [p[0]+Math.sin(r)*m/kx,p[1]+Math.cos(r)*m/110540]}
  // lane count per 100 m chunk, from the lane tiles (laneCountAt halves two-way records). Unknown chunks carry the last known count and are drawn fainter.
