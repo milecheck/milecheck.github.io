@@ -63,8 +63,8 @@ details.card .nt{border-top:1px solid var(--line)}
 footer{font-size:14px;color:var(--dim)}footer p+p{margin-top:6px}
 /* Turned sideways, and tablets: two columns, still one page that scrolls down */
 @media (min-width:640px){
-  .pg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-  header,.acts,footer,.ad{grid-column:1/-1}
+  .pg{grid-template:"head head" auto "st hero" auto "ad hero" 1fr "dec inc" auto "acts acts" auto "foot foot" auto/minmax(0,1fr) minmax(0,1fr);align-items:start}
+  header{grid-area:head}.st{grid-area:st}.hero{grid-area:hero}.ad{grid-area:ad}.dec{grid-area:dec}.inc{grid-area:inc}.acts{grid-area:acts}footer{grid-area:foot}
   .acts{grid-template-columns:1fr 1fr}
 }
 @media (min-width:640px) and (max-height:480px){.st h1{font-size:25px}.hero img,.side img{max-height:74vh;object-fit:contain;background:#11130f}}
