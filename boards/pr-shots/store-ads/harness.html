@@ -8,6 +8,8 @@ const q=new URLSearchParams(location.search),W=document.getElementById('w'),out=
 // ?mk=<commit>&c=board:case,board:case is a short way to open the mockup page
 const MK=q.get('mk'),pages=MK?q.get('c').split(',').map(x=>location.origin+'/milecheck/milecheck.github.io/'+MK+'/boards/mockup-phone/index.html?b='+x.replace(':','&case=')):q.get('p').split(','),sizes=(q.get('s')||'375x553,393x660,430x740').split(','),mocks=(q.get('m')||'').split(','),z=+(q.get('z')||1),live=!!MK||q.get('live')==='1',wait=+(q.get('w')||5000);
 const root=location.pathname.split('/boards/pr-shots/')[0];
+// #<base64 JSON>: other wording for the offer spots, to look at a draft. The part after # stays in the browser.
+let OF=null;try{OF=location.hash.length>2?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(decodeURIComponent(location.hash.slice(1))),c=>c.charCodeAt(0)))):null}catch(e){}
 function stub(kind){
   const now=new Date(),iso=h=>new Date(now-h*36e5).toISOString();
   const mk=(id,type,impact,head,dir,mp,desc,full,h)=>({"incident-id":id,"event-type-id":type,"impact-desc":impact,headline:head,"is-full-closure":full,"is-active":"true",location:{"route-id":"__RID__",direction:dir,"start-location":{"location-desc":desc,"start-milepost":mp},"end-location":{}},"start-time":iso(h+1),"update-time":iso(h)});
@@ -53,6 +55,8 @@ let rep='';for(const p of pages)for(const m of mocks)for(const s of sizes){const
   const rid=(t.match(/alertRid:"([^"]+)"/)||[])[1]||'I84',mile=(t.match(/parseFloat\(_q\.get\("mp"\)\)\|\|(\d+)/)||[])[1]||210;
   const inj='<base href="https://milecheckapp.com/">'+(m?'<script>window.__MILE__='+mile+';('+stub.toString().replace('__RID__',rid)+')('+JSON.stringify(m)+')<\/script>':'');
   t=t.replace(/<head[^>]*>/i,x=>x+inj);
+  t=t.replace(/(["'])\/(boards|images)\//g,(x,a,b)=>a+location.origin+root+'/'+b+'/');
+  if(OF)t=t.replace(/<!-- offer:(\w+) -->[\s\S]*?<!-- \/offer -->/g,(x,k)=>OF[k]||x);
   if(live&&q.get('r')!=='1'){fr.src=p;continue}
   await new Promise(ok=>{fr.onload=ok;if(live)fr.src=p;else fr.srcdoc=t});if(live){const e=Date.now()+25000;while(Date.now()<e){try{if(fr.contentDocument.body.dataset.ready)break}catch(x){break}await new Promise(r=>setTimeout(r,300))}}
   if(q.get('r')==='1'){await new Promise(r=>setTimeout(r,wait/ (pages.length*mocks.length*sizes.length>6?3:1)));let a;try{a=measure(fr.contentWindow)}catch(e){a=['ERR '+e.message]}if(q.get('x')==='1')fg.remove();rep+='## '+p+' '+s+' '+m+'\n'+(a.join('\n')||'clean')+'\n'}}
