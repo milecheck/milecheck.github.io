@@ -9,9 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: scripts/probe-caltrans.mjs, sparse-checkout-cone-mode: false }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/probe-caltrans.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: caltrans, path: out, retention-days: 3 }
+      - run: node scripts/bake-sierra.mjs
+      - run: node scripts/check-sierra.mjs
+        if: always()
+      - run: node scripts/dump-sierra.mjs
+        if: always()
