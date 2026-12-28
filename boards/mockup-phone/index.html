@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: corridor board on a phone</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- MOCKUP ONLY, for Leah's review. Not a live board and not linked from any page.
+     One file draws all nine road boards from the same feeds the live boards use.
+     ?b=i84-pendleton (any road board)   ?case=live|open|closure|seasonal|long|camfail|camsdown|old|down
+     Every case but "live" is made up and says so at the top of the page. -->
+<style>
+:root{--bg:#f3f1e8;--panel:#fff;--line:#dcd6c6;--dim:#5f5a4f;--ink:#14140f;--green:#0f7a4f;--amber:#8f5a00;--red:#b92a18;--blue:#24608f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+.mk{background:#2b2a26;color:#fff;font-size:14px;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.mk b{color:#ffd98a}.mk label{display:flex;align-items:center;gap:6px}
+.mk select{font:inherit;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid #77736a;background:#fff;color:#14140f;max-width:100%}
+.pg{max-width:1100px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+header .nm{font-size:18px;font-weight:800;min-width:0}
+header .ck{font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.st{padding:16px;border-left:6px solid var(--green)}
+.st .rd{font-size:15px;font-weight:700;color:var(--dim)}
+.st h1{font-size:29px;line-height:1.08;font-weight:900;letter-spacing:-.01em;color:var(--green);margin:4px 0 8px}
+.st p{font-size:17px;line-height:1.35}
+.st .ck2{font-size:14px;color:var(--dim);margin-top:8px}
+.st a{color:var(--blue);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.st.warn{border-color:var(--amber)}.st.warn h1{color:var(--amber)}
+.st.stop{border-color:var(--red)}.st.stop h1{color:var(--red)}
+.cam img{display:block;width:100%;height:auto;min-height:120px;background:#ddd8ca}
+.cam .ph{aspect-ratio:4/3;background:#e4dfd1;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:15px}
+.cam .cp{padding:10px 14px 12px}
+.cam .cn{font-size:18px;font-weight:800;line-height:1.25}
+.cam .cn span{font-weight:700;color:var(--dim)}
+.cam .ct{font-size:15px;color:var(--dim);margin-top:2px}
+.cam .ct.old{color:var(--amber);font-weight:700}
+.gone{padding:12px 14px;font-size:15px;color:var(--dim)}.gone b{color:var(--ink)}
+.side{display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.side h2{font-size:22px;font-weight:900;line-height:1.15;color:var(--green)}
+.side.inc h2{color:var(--blue)}
+.side .to{font-size:16px;color:var(--dim);font-weight:700;margin-top:-6px}
+.nt{padding:14px 16px;border-left:6px solid var(--amber)}
+.nt.stop{border-color:var(--red)}.nt.sched{border-color:var(--blue)}
+.nt .k{font-size:15px;font-weight:800;color:var(--amber)}.nt.stop .k{color:var(--red)}.nt.sched .k{color:var(--blue)}
+.nt h3{font-size:19px;line-height:1.25;font-weight:800;margin:2px 0 6px}
+.nt p{font-size:17px;line-height:1.42}
+.nt .m{font-size:15px;color:var(--dim);margin-top:8px}
+details.card summary{padding:12px 16px;min-height:48px;cursor:pointer;font-weight:700;color:var(--blue);font-size:16px;display:flex;align-items:center}
+details.card .nt{border-top:1px solid var(--line)}
+.none{font-size:16px;color:var(--dim)}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 16px;border-radius:12px;font:inherit;font-size:17px;font-weight:800;text-decoration:none;border:2px solid var(--green);color:var(--green);background:#fff;width:100%;cursor:pointer}
+.btn.pri{background:var(--green);color:#fff}
+.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ad{padding:14px 16px;border-left:6px solid #c47f0a;background:#fffaf0}
+.ad .k{font-size:14px;font-weight:700;color:var(--dim)}
+.ad h2{font-size:20px;line-height:1.2;margin:2px 0 4px}.ad p{font-size:16px;color:var(--dim)}
+.acts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+footer{font-size:14px;color:var(--dim)}footer p+p{margin-top:6px}
+/* Turned sideways, and tablets: two columns, still one page that scrolls down */
+@media (min-width:640px){
+  .pg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  header,.acts,footer,.ad{grid-column:1/-1}
+  .acts{grid-template-columns:1fr 1fr}
+}
+@media (min-width:640px) and (max-height:480px){.st h1{font-size:25px}.hero img,.side img{max-height:74vh;object-fit:contain;background:#11130f}}
+</style>
+</head>
+<body>
+<div class="mk"><span id="mkT"></span><label>Board <select id="mkB"></select></label><label>Example <select id="mkC"></select></label></div>
+<main class="pg">
+  <header><span class="nm" id="nm">Demo board</span><span class="ck" id="ck"></span></header>
+  <section class="card st" id="st" aria-live="polite"><div class="rd" id="rd"></div><h1 id="sv">Checking reports</h1><p id="sd"></p><div class="ck2" id="up"></div></section>
+  <section class="hero" id="hero"></section>
+  <section class="side dec" id="dec"></section>
+  <section class="side inc" id="inc"></section>
+  <section class="card ad"><div class="k">Example ad. This space is for the store's own ads.</div><h2>Hot coffee and breakfast sandwiches</h2><p>Made fresh inside, open until 10 PM</p></section>
+  <div class="acts"><a class="btn pri" id="app">Get the MileCheck app</a><a class="btn" id="ask">Get this board for your store's TV</a></div>
+  <footer><p id="cr"></p><p>Powered by MileCheck. Don't use your phone while driving.</p></footer>
+</main>
+<script>
+const CFG={"i84-pendleton":{"short":"Pendleton","here":[45.672,-118.788],"route":"I-84","mile":210,"condState":"OR","stateName":"Oregon","towns":[{"n":"Portland","mp":2},{"n":"Cascade Locks","mp":44},{"n":"Hood River","mp":63},{"n":"The Dalles","mp":85},{"n":"Biggs Junction","mp":104},{"n":"Rufus","mp":109},{"n":"Arlington","mp":137},{"n":"Boardman","mp":164},{"n":"Hermiston","mp":180},{"n":"Stanfield","mp":188},{"n":"Pendleton","mp":210},{"n":"Cabbage Hill","mp":224},{"n":"Meacham","mp":234},{"n":"La Grande","mp":261},{"n":"North Powder","mp":285},{"n":"Baker City","mp":304},{"n":"Durkee","mp":327},{"n":"Huntington","mp":353},{"n":"Ontario","mp":376},{"n":"Boise","mp":425}],"tz":"America/Los_Angeles","tzEast":{"from":356,"tz":"America/Boise"},"dot":"ODOT","alertRid":"I84","alertRe":{"re":"^I-?84$","f":""},"dec":{"name":"WEST OF HERE","short":"W"},"inc":{"name":"EAST OF HERE","short":"E"},"camBase":"https://api.milecheckapp.com/camera-image?state=OR&id=","cameras":[{"name":"Boardman","mp":168,"lat":45.8336,"lon":-119.6232,"file":"OR-537"},{"name":"Stanfield","mp":190,"lat":45.7602,"lon":-119.1862,"file":"OR-791"},{"name":"Lorenzen Road","mp":199,"lat":45.7182,"lon":-119.0148,"file":"OR-242"},{"name":"Barnhart Road","mp":203,"lat":45.6911,"lon":-118.9336,"file":"OR-728"},{"name":"Pendleton east","mp":214,"lat":45.6565,"lon":-118.7168,"file":"OR-840"},{"name":"Mission","mp":220,"lat":45.6016,"lon":-118.64,"file":"OR-1059"},{"name":"Cabbage Hill","mp":224,"lat":45.5857,"lon":-118.5993,"file":"OR-1049"},{"name":"Deadman Pass","mp":229,"lat":45.5998,"lon":-118.5019,"file":"OR-1043"},{"name":"Meacham","mp":237,"lat":45.5132,"lon":-118.4325,"file":"OR-1041"},{"name":"Spring Creek","mp":247,"lat":45.3893,"lon":-118.3195,"file":"OR-1040"}]},"i84-gorge":{"short":"Hood River","here":[45.7106,-121.5021],"route":"I-84","mile":64,"condState":"OR","stateName":"Oregon","towns":[{"n":"Portland","mp":2},{"n":"Cascade Locks","mp":44},{"n":"Hood River","mp":63},{"n":"The Dalles","mp":85},{"n":"Biggs Junction","mp":104},{"n":"Rufus","mp":109},{"n":"Arlington","mp":137},{"n":"Boardman","mp":164},{"n":"Hermiston","mp":180},{"n":"Stanfield","mp":188},{"n":"Pendleton","mp":210},{"n":"Cabbage Hill","mp":224},{"n":"Meacham","mp":234},{"n":"La Grande","mp":261},{"n":"North Powder","mp":285},{"n":"Baker City","mp":304},{"n":"Durkee","mp":327},{"n":"Huntington","mp":353},{"n":"Ontario","mp":376},{"n":"Boise","mp":425}],"tz":"America/Los_Angeles","tzEast":{"from":356,"tz":"America/Boise"},"dot":"ODOT","alertRid":"I84","alertRe":{"re":"^I-?84$","f":""},"dec":{"name":"WEST OF HERE","short":"W"},"inc":{"name":"EAST OF HERE","short":"E"},"camBase":"https://api.milecheckapp.com/camera-image?state=OR&id=","cameras":[{"name":"Cascade Locks","mp":45,"lat":45.66931,"lon":-121.88484,"file":"OR-205"},{"name":"Wyeth","mp":54,"lat":45.68788,"lon":-121.70189,"file":"OR-1125"},{"name":"Hood River","mp":64,"lat":45.71061,"lon":-121.50208,"file":"OR-429"},{"name":"Brewery Grade","mp":86,"lat":45.59929,"lon":-121.16899,"file":"OR-982"},{"name":"Celilo","mp":96,"lat":45.64343,"lon":-120.979,"file":"OR-572"},{"name":"Biggs Junction","mp":105,"lat":45.6713,"lon":-120.83428,"file":"OR-658"},{"name":"John Day River","mp":114,"lat":45.72919,"lon":-120.65276,"file":"OR-240"}]},"i84-baker-city":{"short":"Baker City","here":[44.7749,-117.8344],"route":"I-84","mile":304,"condState":"OR","stateName":"Oregon","towns":[{"n":"Portland","mp":2},{"n":"Cascade Locks","mp":44},{"n":"Hood River","mp":63},{"n":"The Dalles","mp":85},{"n":"Biggs Junction","mp":104},{"n":"Rufus","mp":109},{"n":"Arlington","mp":137},{"n":"Boardman","mp":164},{"n":"Hermiston","mp":180},{"n":"Stanfield","mp":188},{"n":"Pendleton","mp":210},{"n":"Cabbage Hill","mp":224},{"n":"Meacham","mp":234},{"n":"La Grande","mp":261},{"n":"North Powder","mp":285},{"n":"Baker City","mp":304},{"n":"Durkee","mp":327},{"n":"Huntington","mp":353},{"n":"Ontario","mp":376},{"n":"Boise","mp":425}],"tz":"America/Los_Angeles","tzEast":{"from":356,"tz":"America/Boise"},"dot":"ODOT","alertRid":"I84","alertRe":{"re":"^I-?84$","f":""},"dec":{"name":"WEST OF HERE","short":"W"},"inc":{"name":"EAST OF HERE","short":"E"},"camBase":"https://api.milecheckapp.com/camera-image?state=OR&id=","cameras":[{"name":"La Grande","mp":264,"lat":45.31147,"lon":-118.05243,"file":"OR-797"},{"name":"Ladd Canyon","mp":269,"lat":45.23381,"lon":-118.01328,"file":"OR-370"},{"name":"Ladd Creek Summit","mp":273,"lat":45.18917,"lon":-117.99389,"file":"OR-765"},{"name":"North Powder","mp":287,"lat":45.01481,"lon":-117.9191,"file":"OR-487"},{"name":"Baker Valley","mp":294,"lat":44.92243,"lon":-117.82422,"file":"OR-796"},{"name":"Pleasant Valley","mp":319,"lat":44.659,"lon":-117.60101,"file":"OR-1383"},{"name":"Weatherby","mp":336,"lat":44.49611,"lon":-117.3675,"file":"OR-210"},{"name":"Farewell Bend","mp":352,"lat":44.30163,"lon":-117.2384,"file":"OR-803"},{"name":"Snake River","mp":378,"lat":44.00876,"lon":-116.94171,"file":"OR-211"}]},"i90-snoqualmie":{"short":"Snoqualmie Pass","here":[47.4246,-121.4134],"route":"I-90","mile":52,"condState":"WA","stateName":"Washington","towns":[{"n":"Seattle","mp":2},{"n":"Issaquah","mp":17},{"n":"North Bend","mp":31},{"n":"Snoqualmie Pass","mp":52},{"n":"Easton","mp":70},{"n":"Cle Elum","mp":84},{"n":"Ellensburg","mp":106},{"n":"Kittitas","mp":115},{"n":"Vantage","mp":137},{"n":"Moses Lake","mp":176}],"tz":"America/Los_Angeles","dot":"WSDOT","alertRid":"SR 90","alertRe":{"re":"^(SR |I-?)90$","f":""},"condNameRe":{"re":"I-?90","f":""},"dec":{"name":"WEST OF HERE","short":"W"},"inc":{"name":"EAST OF HERE","short":"E"},"camBase":"https://api.milecheckapp.com/camera-image?state=WA&id=","cameras":[{"name":"SR 18 interchange","mp":26,"lat":47.5099,"lon":-121.8837,"file":"WA-10306"},{"name":"North Bend","mp":33,"lat":47.4731,"lon":-121.7467,"file":"WA-9425"},{"name":"Tinkham Road","mp":45,"lat":47.3958,"lon":-121.5328,"file":"WA-9433"},{"name":"Denny Creek","mp":47,"lat":47.3964,"lon":-121.4994,"file":"WA-9029"},{"name":"Franklin Falls","mp":51,"lat":47.4257,"lon":-121.4331,"file":"WA-1099"},{"name":"Snoqualmie Summit","mp":52,"lat":47.4284,"lon":-121.4197,"file":"WA-1100"},{"name":"Hyak","mp":55,"lat":47.3928,"lon":-121.3889,"file":"WA-1102"},{"name":"Keechelus snow shed","mp":58,"lat":47.3601,"lon":-121.3717,"file":"WA-9434"},{"name":"Price Creek","mp":61,"lat":47.3261,"lon":-121.3303,"file":"WA-9918"},{"name":"Easton","mp":71,"lat":47.2466,"lon":-121.1859,"file":"WA-1103"},{"name":"Bullfrog","mp":80,"lat":47.1821,"lon":-121.0311,"file":"WA-8094"},{"name":"Cle Elum","mp":85,"lat":47.1894,"lon":-120.9282,"file":"WA-9028"},{"name":"Elk Heights","mp":92,"lat":47.1325,"lon":-120.8096,"file":"WA-1104"},{"name":"Ellensburg","mp":108,"lat":46.9844,"lon":-120.5648,"file":"WA-1355"},{"name":"Ryegrass Summit","mp":126,"lat":46.9468,"lon":-120.2035,"file":"WA-1106"},{"name":"Vantage","mp":137,"lat":46.9399,"lon":-119.9866,"file":"WA-9686"}]},"i90-spokane":{"short":"Spokane","here":[47.6741,-117.2341],"route":"I-90","mile":289,"condState":"WA","stateName":"Washington","towns":[{"n":"Moses Lake","mp":176},{"n":"Ritzville","mp":221},{"n":"Sprague","mp":245},{"n":"Tyler","mp":257},{"n":"Cheney","mp":270},{"n":"Airway Heights","mp":276},{"n":"Spokane","mp":281},{"n":"Spokane Valley","mp":289},{"n":"Liberty Lake","mp":296},{"n":"Idaho line","mp":299}],"tz":"America/Los_Angeles","dot":"WSDOT","alertRid":"SR 90","alertRe":{"re":"^(SR |I-?)90$","f":""},"condNameRe":{"re":"I-?90\b","f":""},"dec":{"name":"WEST OF HERE","short":"W"},"inc":{"name":"EAST OF HERE","short":"E"},"camBase":"https://api.milecheckapp.com/camera-image?state=WA&id=","cameras":[{"name":"Ritzville","mp":218,"lat":47.1111,"lon":-118.3997,"file":"WA-8313"},{"name":"Tyler","mp":258,"lat":47.4334,"lon":-117.7934,"file":"WA-8260"},{"name":"SR 902","mp":272,"lat":47.5918,"lon":-117.5649,"file":"WA-4015"},{"name":"Geiger Rd","mp":276,"lat":47.6187,"lon":-117.5047,"file":"WA-4016"},{"name":"US 2","mp":278,"lat":47.6313,"lon":-117.4836,"file":"WA-4017"},{"name":"US 195","mp":279,"lat":47.647,"lon":-117.4504,"file":"WA-3076"},{"name":"Division","mp":281,"lat":47.6527,"lon":-117.4137,"file":"WA-4006"},{"name":"Freya St","mp":284,"lat":47.6539,"lon":-117.361,"file":"WA-1289"},{"name":"Sprague Ave","mp":286,"lat":47.6556,"lon":-117.3231,"file":"WA-1291"},{"name":"Argonne Rd","mp":288,"lat":47.6735,"lon":-117.2834,"file":"WA-1293"},{"name":"Pines Rd","mp":290,"lat":47.6741,"lon":-117.2341,"file":"WA-3072"},{"name":"Sullivan","mp":292,"lat":47.6692,"lon":-117.197,"file":"WA-3074"},{"name":"Barker Rd","mp":294,"lat":47.6659,"lon":-117.1543,"file":"WA-9393"},{"name":"Liberty Lake","mp":296,"lat":47.6727,"lon":-117.1084,"file":"WA-9229"},{"name":"Idaho Rd","mp":299,"lat":47.6952,"lon":-117.0504,"file":"WA-9232"}]},"i5-sw-washington":{"short":"Chehalis","here":[46.6617,-122.964],"route":"I-5","mile":57,"condState":"WA","stateName":"Washington","towns":[{"n":"Vancouver","mp":1},{"n":"Ridgefield","mp":14},{"n":"Woodland","mp":21},{"n":"Kalama","mp":30},{"n":"Longview","mp":36},{"n":"Kelso","mp":39},{"n":"Castle Rock","mp":49},{"n":"Toledo","mp":57},{"n":"Napavine","mp":72},{"n":"Chehalis","mp":77},{"n":"Centralia","mp":82},{"n":"Grand Mound","mp":88},{"n":"Olympia","mp":105},{"n":"Tacoma","mp":133}],"tz":"America/Los_Angeles","dot":"WSDOT","alertRid":"SR 5","alertRe":{"re":"^(SR |I-?)5$","f":""},"condNameRe":{"re":"I-?5\b","f":""},"dec":{"name":"SOUTH OF HERE","short":"S"},"inc":{"name":"NORTH OF HERE","short":"N"},"camBase":"https://api.milecheckapp.com/camera-image?state=WA&id=","cameras":[{"name":"Owl Creek","mp":36,"lat":46.0921,"lon":-122.871,"file":"WA-9305"},{"name":"SR 432","mp":37,"lat":46.1067,"lon":-122.8789,"file":"WA-9306"},{"name":"US 12","mp":68,"lat":46.5475,"lon":-122.8765,"file":"WA-9378"},{"name":"Koontz Rd","mp":69,"lat":46.5618,"lon":-122.8771,"file":"WA-9933"},{"name":"Rush Rd","mp":73,"lat":46.6057,"lon":-122.9069,"file":"WA-1543"},{"name":"Labree Rd","mp":75,"lat":46.6264,"lon":-122.9328,"file":"WA-1541"},{"name":"13th St","mp":77,"lat":46.6462,"lon":-122.9587,"file":"WA-1540"},{"name":"SR 6","mp":78,"lat":46.6607,"lon":-122.9781,"file":"WA-9790"},{"name":"Chehalis","mp":80,"lat":46.6878,"lon":-122.9707,"file":"WA-9247"},{"name":"Mellen St","mp":82,"lat":46.712,"lon":-122.9757,"file":"WA-9911"},{"name":"Harrison Ave","mp":83,"lat":46.7275,"lon":-122.9768,"file":"WA-9913"},{"name":"Grand Mound","mp":88,"lat":46.8023,"lon":-123.0072,"file":"WA-9339"}]},"i17-black-canyon":{"short":"Black Canyon City","here":[34.0558,-112.1456],"route":"I-17","mile":242,"condState":"AZ","stateName":"Arizona","towns":[{"n":"Phoenix","mp":200},{"n":"Anthem","mp":229},{"n":"Black Canyon City","mp":243},{"n":"Cordes Junction","mp":262},{"n":"Camp Verde","mp":287},{"n":"McGuireville","mp":293},{"n":"Munds Park","mp":322},{"n":"Flagstaff","mp":340}],"tz":"America/Phoenix","dot":"ADOT","alertRid":"I-17","alertRe":{"re":"^I-?17$","f":""},"dec":{"name":"SOUTH OF HERE","short":"S"},"inc":{"name":"NORTH OF HERE","short":"N"},"camBase":"https://api.milecheckapp.com/camera-image?state=AZ&id=","cameras":[{"name":"Daisy Mountain Dr","mp":226,"lat":33.8309,"lon":-112.1451,"file":"AZ-873-932"},{"name":"Anthem Way","mp":229,"lat":33.8706,"lon":-112.147,"file":"AZ-875-934"},{"name":"Black Canyon City","mp":243,"lat":34.0842,"lon":-112.1427,"file":"AZ-1286-1451"},{"name":"Black Canyon City north","mp":245,"lat":34.0919,"lon":-112.1429,"file":"AZ-1290-1456"},{"name":"Bumble Bee","mp":248,"lat":34.1374,"lon":-112.1481,"file":"AZ-1305-1471"},{"name":"Sunset Point","mp":252,"lat":34.185,"lon":-112.1332,"file":"AZ-1316-1484"},{"name":"South of SR 69","mp":262,"lat":34.3213,"lon":-112.1231,"file":"AZ-1319-1488"},{"name":"McGuireville","mp":297,"lat":34.6755,"lon":-111.7626,"file":"AZ-1318-1487"},{"name":"Flagstaff","mp":335,"lat":35.1011,"lon":-111.682,"file":"AZ-1317-1486"}]},"us2-stevens-pass":{"short":"Stevens Pass","here":[47.7114,-121.3586],"route":"US 2","mile":49,"condState":"WA","stateName":"Washington","towns":[{"n":"Everett","mp":0},{"n":"Snohomish","mp":5},{"n":"Monroe","mp":14},{"n":"Sultan","mp":23},{"n":"Gold Bar","mp":28},{"n":"Index","mp":36},{"n":"Skykomish","mp":49},{"n":"Stevens Pass","mp":64},{"n":"Coles Corner","mp":84},{"n":"Leavenworth","mp":100},{"n":"Cashmere","mp":112},{"n":"Wenatchee","mp":119}],"tz":"America/Los_Angeles","dot":"WSDOT","alertRid":"SR 2","alertRe":{"re":"^(SR |US-? ?)2$","f":""},"condNameRe":{"re":"US ?2\\b","f":""},"dec":{"name":"WEST OF HERE","short":"W"},"inc":{"name":"EAST OF HERE","short":"E"},"camBase":"https://api.milecheckapp.com/camera-image?state=WA&id=","cameras":[{"name":"SR 9 interchange","mp":5,"lat":47.9519,"lon":-122.1041,"file":"WA-9265"},{"name":"Monroe, SR 522","mp":14,"lat":47.8632,"lon":-121.9845,"file":"WA-5000"},{"name":"Sultan Basin Rd","mp":23,"lat":47.8645,"lon":-121.7992,"file":"WA-9052"},{"name":"Rice Rd","mp":24,"lat":47.868,"lon":-121.7773,"file":"WA-9298"},{"name":"Skykomish","mp":46,"lat":47.7326,"lon":-121.4174,"file":"WA-9380"},{"name":"Old Faithful avalanche zone","mp":62,"lat":47.7327,"lon":-121.1338,"file":"WA-9145"},{"name":"Big Windy","mp":63,"lat":47.7461,"lon":-121.1212,"file":"WA-9437"},{"name":"Stevens Pass ski lodge","mp":64,"lat":47.7452,"lon":-121.0903,"file":"WA-8063"},{"name":"Stevens Pass east summit","mp":65,"lat":47.7461,"lon":-121.0887,"file":"WA-8062"},{"name":"Coles Corner, SR 207","mp":85,"lat":47.7565,"lon":-120.7395,"file":"WA-9718"},{"name":"Leavenworth","mp":100,"lat":47.5962,"lon":-120.6614,"file":"WA-9303"},{"name":"Peshastin","mp":104,"lat":47.5671,"lon":-120.6056,"file":"WA-9758"},{"name":"US 97 interchange","mp":119,"lat":47.4682,"lon":-120.3375,"file":"WA-1343"}]},"sr410-enumclaw":{"short":"Crystal Mountain","here":[47.1994,-121.9789],"route":"SR 410","mile":25,"condState":"WA","stateName":"Washington","towns":[{"n":"Sumner","mp":10},{"n":"Bonney Lake","mp":14},{"n":"Buckley","mp":21},{"n":"Enumclaw","mp":25},{"n":"Greenwater","mp":46},{"n":"Crystal Mtn Blvd","mp":57},{"n":"Chinook Pass (closed in winter)","mp":67}],"tz":"America/Los_Angeles","dot":"WSDOT","alertRid":"SR 410","alertRe":{"re":"^(SR |US-? ?)?410$","f":""},"condNameRe":{"re":"410\\b","f":""},"dec":{"name":"WEST OF HERE","short":"W"},"inc":{"name":"EAST OF HERE","short":"E"},"camBase":"https://api.milecheckapp.com/camera-image?state=WA&id=","cameras":[{"name":"Traffic Ave, Sumner","mp":9,"lat":47.1989,"lon":-122.2485,"file":"WA-10122"},{"name":"181st Ave E","mp":13,"lat":47.1772,"lon":-122.1873,"file":"WA-10153"},{"name":"214th Ave E","mp":16,"lat":47.1675,"lon":-122.1444,"file":"WA-10152"},{"name":"234th Ave E","mp":17,"lat":47.166,"lon":-122.1188,"file":"WA-10196"},{"name":"Park Ave, Buckley","mp":21,"lat":47.166,"lon":-122.0272,"file":"WA-10155"},{"name":"Watson Rd, Enumclaw","mp":25,"lat":47.1994,"lon":-121.9789,"file":"WA-10037"}]}};
+const q=new URLSearchParams(location.search),B=CFG[q.get("b")]?q.get("b"):"i84-pendleton",P=CFG[B],CASE=q.get("case")||"live";
+for(const k of ["alertRe","condNameRe"])if(P[k])P[k]=new RegExp(P[k].re,P[k].f);
+const WORKER="https://api.milecheckapp.com",HERE=P.here,CAM_BASE=P.camBase,NEAR_MI=60,$=id=>document.getElementById(id);
+const CASES={live:"Live reports, right now",open:"Open road",closure:"Closure",seasonal:"Closed for the season",long:"Long notice",camfail:"Two cameras won't load",camsdown:"No camera loads",old:"Old pictures",down:"Reports are down"};
+const tzAt=m=>P.tzEast&&m>=P.tzEast.from?P.tzEast.tz:P.tz,TZ=tzAt(P.mile);
+const MPA=P.cameras.map(c=>({mp:c.mp,lat:c.lat,lon:c.lon}));
+/* --- reading the reports: same rules as the live boards, copied from their script --- */
+function cleanTxt(s) {
+  return (s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+function miles(a, b, c, d) {
+  const R = 3958.8, x = Math.sin((c - a) * Math.PI / 360) ** 2 + Math.cos(a * Math.PI / 180) * Math.cos(c * Math.PI / 180) * Math.sin((d - b) * Math.PI / 360) ** 2;
+  return R * 2 * Math.asin(Math.sqrt(x));
+}
+const CLOSE_RE = /\b(?:road|highway|interstate|all lanes)\b[^.]{0,40}\bclos|closed to (?:all )?traffic|no travel|avalanche|blocked/i, PARTIAL_RE = /lane|shoulder|ramp|frontage|exit/i, CHAIN_RE = /chain/i;
+const isFullClose = (t) => CLOSE_RE.test(t) && !PARTIAL_RE.test(t);
+const TYPE = { AC: "Crash", CL: "Closure", RW: "Roadwork", IN: "Incident", HZ: "Hazard", WE: "Weather", VH: "Vehicle", OT: "Notice", CO: "Roadwork" };
+function dirOf(r, t) {
+  const raw = String((r.location || {}).direction || "").trim();
+  const code = raw.toUpperCase().match(/^(NB|SB|EB|WB)$/);
+  if (code) return code[1] + " lanes";
+  if (/^both$/i.test(raw)) return "both directions";
+  const d = raw + " " + t;
+  if (/\b(both|all) directions\b/i.test(d)) return "both directions";
+  const m = d.match(/\b(north|south|east|west)/i);
+  return m ? m[1][0].toUpperCase() + "B lanes" : "";
+}
+function placeOf(t) {
+  const m = t.match(/\b(?:near|at|from)\s+([A-Z][^(.,;]{2,30}?)\s*\(MP/) || t.match(/\b(?:near|at)\s+([A-Z][A-Za-z .'-]{2,30}?)(?=[.,;(]|$)/);
+  if (!m) return "";
+  const p = m[1].trim();
+  return /^(I-?\d|US|SR|OR|AZ|Loop|roadway|the )/i.test(p) ? "" : p;
+}
+function impactText(r) {
+  const parts = [r["impact-desc"], r.description, r.headline].map((x) => cleanTxt(String(x || "")).replace(/^No Data\.?\s*/i, "")).filter(Boolean);
+  if (parts.length > 1 && /^(roadwork|road work|incident|notice|crash|closure|vehicle|hazard|weather)\.?$/i.test(parts[parts.length - 1])) parts.pop();
+  return parts.filter((s, i) => !parts.some((other, j) => j !== i && other.toLowerCase().includes(s.toLowerCase()) && (other.length > s.length || j < i))).map((s) => /[.!?]$/.test(s) ? s : s + ".").join(" ");
+}
+function schedText(st, en) {
+  const sameDay = fmtDay(st) === fmtDay(Date.now() / 1e3);
+  const t = new Date(st * 1e3).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZone: TZ });
+  return sameDay ? "Scheduled today at " + t : "Scheduled " + fmtDay(st) + (en && fmtDay(en) !== fmtDay(st) ? " through " + fmtDay(en) : "");
+}
+const fmtDay = (s) => new Date(s * 1e3).toLocaleDateString([], { month: "short", day: "numeric", timeZone: TZ });
+function toSec(v) {
+  if (v == null || v === "") return 0;
+  if (typeof v === "number") return v > 1e12 ? v / 1e3 : v;
+  if (/^\d+$/.test(String(v))) {
+    const n = +v;
+    return n > 1e12 ? n / 1e3 : n;
+  }
+  const t = Date.parse(v);
+  return isFinite(t) ? t / 1e3 : 0;
+}
+function ago(s) {
+  if (!s) return "";
+  const m = Math.round((Date.now() / 1e3 - s) / 60);
+  if (m < 60) return m + " min ago";
+  const h = Math.round(m / 60);
+  return h < 48 ? h + " hr ago" : Math.round(h / 24) + " days ago";
+}
+async function getFeed(path, key) {
+  const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const req = fetch(WORKER + path, ac ? { cache: "no-store", signal: ac.signal } : { cache: "no-store" });
+  let tm;
+  const r = typeof setTimeout === "function" ? await Promise.race([req, new Promise((_, no) => {
+    tm = setTimeout(() => {
+      if (ac) ac.abort();
+      no(new Error(path + " timeout"));
+    }, 2e4);
+  })]).finally(() => clearTimeout(tm)) : await req;
+  if (!r.ok) throw new Error(path + " " + r.status);
+  const j = await r.json();
+  if (!j || !Array.isArray(j[key])) throw new Error(path + " bad shape");
+  return j;
+}
+function mpOf(loc, k) {
+  var _a;
+  const raw = (_a = loc[k + "-mile-marker"]) != null ? _a : loc[k + "-milepost"];
+  return raw !== "" && raw != null && isFinite(+raw) && +raw > 0 ? +raw : null;
+}
+
+function anchorDist(lat,lon){return Math.min(...MPA.map(a=>miles(lat,lon,a.lat,a.lon)))}
+async function readReports(){
+  const [cond,inc]=await Promise.all([getFeed("/conditions?state="+P.condState,"road-weather-reports"),getFeed("/incidents?state="+P.condState,"incident-reports")]);
+  const now = Date.now() / 1e3;
+    const alerts = (inc["incident-reports"] || []).filter((r) => {
+      const rid = String((r.location || {})["route-id"] || "").trim();
+      return rid === P.alertRid || P.alertRe.test(rid);
+    }).map((r) => {
+      var _a;
+      const t = cleanTxt(r.headline) + " " + cleanTxt(r["impact-desc"]);
+      if (/no traffic impacts?/i.test(t)) return null;
+      const L = r.location || {}, sl = L["start-location"] || {}, el = L["end-location"] || {};
+      const at = (ll, k) => {
+        let m = mpOf(ll, k);
+        const la = ll[k + "-lat"], lo2 = ll[k + "-long"];
+        if (m == null && la != null && lo2 != null && anchorDist(+la, +lo2) < 8) m = estimateMp(+la, +lo2);
+        return m;
+      };
+      let a = at(sl, "start"), b = at(el, "end");
+      if (a == null) a = b;
+      if (b == null) b = a;
+      if (a == null) return null;
+      const lo = Math.min(a, b), hi = Math.max(a, b);
+      const mp = P.mile < lo ? lo : P.mile > hi ? hi : P.mile;
+      if (Math.abs(mp - P.mile) > NEAR_MI) return null;
+      const full = r["is-full-closure"] === true || isFullClose(t);
+      const start = toSec(r["start-time"]), end = toSec(r["end-time"]);
+      if (end && end < now) return null;
+      const updated = toSec((_a = r["last-updated"]) != null ? _a : r["update-time"]), upd = updated || start;
+      if (/^(AC|IN|HZ|VH)$/.test(r["event-type-id"] || "") && !end && upd && now - upd > 12 * 3600) return null;
+      const future = start > now;
+      let type = TYPE[r["event-type-id"]] || "Notice";
+      if (type === "Closure" && !full) type = /ramp|exit/i.test(t) ? "Ramp closure" : "Lane closure";
+      if (type === "Notice" && /ramp/i.test(t)) type = "Ramp work";
+      const ld = String(sl["location-desc"] || "").replace(/^I-?\d+,?\s*/i, "").trim();
+      const place = ld && ld.length <= 40 ? ld : placeOf(t);
+      const impact = impactText(r);
+      return {
+        kind: "alert",
+        name: type + (place ? " \xB7 " + place : ""),
+        mp,
+        stop: full && !future,
+        future,
+        when: future ? schedText(start, end) : "",
+        dir: dirOf(r, t),
+        upd: ago(updated),
+        text: impact, updated,
+        delayMissing: !/\bdelay|\btravel time|\bwait time/i.test(impact),
+        st: full ? "stop" : "warn"
+      };
+    }).filter(Boolean);
+    
+  const winter = cond["road-weather-reports"].filter((r) => {
+      const L = r.location || {};
+      const rid = String(L["route-id"] || r["route-id"] || "").trim();
+      if (!rid && P.condNameRe && P.condNameRe.test(r["location-name"] || "")) return true;
+      if (!(rid === P.alertRid || P.alertRe.test(rid))) return false;
+      let m = mpOf(L["start-location"] || {}, "start");
+      const la = r.latitude, lo = r.longitude;
+      if (m == null && la != null && lo != null && anchorDist(+la, +lo) < 8) m = estimateMp(+la, +lo);
+      return m != null && Math.abs(m - P.mile) <= NEAR_MI;
+    }).map((r) => r["road-surface-condition"] || "").find((s) => /snow|ice|pack|slush|chain/i.test(s));
+    
+  return {alerts,winter};
+}
+/* --- made-up examples --- */
+function example(){
+  const now=Date.now()/1e3,E=P.inc.short,a=(o)=>Object.assign({kind:"alert",mp:P.mile+14,stop:false,future:false,when:"",dir:P.inc.short+"B lanes",upd:"18 min ago",updated:now-1080,st:"warn",delayMissing:true},o);
+  if(CASE==="closure")return[a({name:"Crash \u00b7 14 miles past "+P.short,stop:true,text:"Crash. The road is closed. Use an alternate route.",st:"stop"}),a({name:"Notice \u00b7 6 miles before "+P.short,mp:P.mile-6,dir:P.dec.short+"B lanes",text:"High wind warning. Use caution.",upd:"6 hr ago",updated:now-21600})];
+  if(CASE==="seasonal")return[a({name:"Closure \u00b7 Summit",mp:P.mile+32,stop:true,dir:"both directions",text:"The pass is closed for the season due to snow and avalanche risk. It reopens in spring.",upd:"22 days ago",updated:now-22*86400})];
+  if(CASE==="long")return[a({name:"Weather \u00b7 19 miles past "+P.short,mp:P.mile+6,text:"High wind warning from the bottom of the hill to the summit. Gusts over 60 miles an hour are expected through this evening. High profile vehicles and vehicles towing trailers should not travel through this area. Crews are clearing blown debris from both lanes and the right lane may close without notice. Watch for workers and flaggers and be ready to stop. Estimated delay 20 minutes to 2 hours.",delayMissing:false}),a({name:"Roadwork \u00b7 9 miles before "+P.short,mp:P.mile-9,dir:"both directions",text:"Bridge deck repair. One lane open in each direction, with a 12 foot width limit for oversize loads. Estimated delay under 20 minutes.",delayMissing:false,upd:"30 hr ago",updated:now-108000}),a({name:"Roadwork \u00b7 20 miles before "+P.short,mp:P.mile-20,dir:"both directions",text:"Shoulder work through spring.",upd:"64 days ago",updated:now-64*86400})];
+  return[];
+}
+/* --- words --- */
+const esc=escapeText,FULL={N:"north",S:"south",E:"east",W:"west"};
+const dist=m=>Math.round(Math.abs(m-P.mile)),sideOf=m=>m<=P.mile?P.dec:P.inc;
+const away=m=>dist(m)<1?"right here":dist(m)+" mi "+FULL[sideOf(m).short];
+const dirWords=d=>d.replace(/^([NSEW])B lanes$/,(_,c)=>FULL[c][0].toUpperCase()+FULL[c].slice(1)+"bound lanes").replace(/^both/,"Both");
+const near=(()=>{let b=null;for(const t of P.towns){const d=Math.abs(t.mp-P.mile);if(!b||d<b.d)b={n:t.n,d}}return b&&b.d<=12?b.n:null})();
+function toward(k){const l=P.towns.filter(t=>k==="dec"?t.mp<P.mile-5:t.mp>P.mile+5).sort((a,b)=>k==="dec"?b.mp-a.mp:a.mp-b.mp);if(!l.length)return"";const far=l.filter(t=>Math.abs(t.mp-P.mile)<=150).pop()||l[0];return"Toward "+(far!==l[0]?l[0].n+" and "+far.n:l[0].n)}
+const clock=s=>new Date(s*1e3).toLocaleTimeString([],{hour:"numeric",minute:"2-digit",timeZone:TZ});
+const SEASON=/closed for the (season|winter)|seasonal(ly)? clos|winter closure/i;
+/* --- cameras. The time comes from the headers MileCheck's own server already sends --- */
+const FAIL=new Set();let failLeft=CASE==="camfail"?2:0;
+async function loadCam(c){
+  if(CASE==="camsdown")throw 0;
+  if(FAIL.has(c.file))throw 0;
+  if(failLeft>0&&(c===order[0]||c===order.find(x=>x!==order[0]&&x.mp<=P.mile))){failLeft--;FAIL.add(c.file);throw 0}
+  const r=await fetch(CAM_BASE+encodeURIComponent(c.file)+"&t="+Math.floor(Date.now()/6e4),{cache:"no-store"});
+  if(!r.ok)throw 0;
+  const h=k=>parseInt(r.headers.get(k)||"0",10),b=await r.blob(),u=URL.createObjectURL(b);
+  const i=new Image();await new Promise((y,n)=>{i.onload=y;i.onerror=n;i.src=u});
+  if(i.naturalWidth===540&&i.naturalHeight===330)throw 0; /* the DOT's "no picture" card */
+  let got=h("X-Camera-Captured-At"),src=h("X-Camera-Source-Time"),stale=r.headers.get("X-Camera-Stale")==="true";
+  if(CASE==="old"){src=Math.floor(Date.now()/1e3)-9300;got=src;stale=true}
+  return{u,got,src,stale,w:i.naturalWidth,h:i.naturalHeight};
+}
+function camTime(t){
+  const s=t.src||t.got,now=Date.now()/1e3;
+  if(!s)return["The picture's time isn't known",true];
+  const m=Math.max(0,Math.round((now-s)/60)),a=m<1?"just now":m<60?m+" min ago":Math.floor(m/60)+" hr "+(m%60?m%60+" min ":"")+"ago",old=t.stale||m>=15;
+  return[(old?"Old picture, from ":t.src?"Picture from ":"Picture loaded ")+clock(s)+", "+a,old];
+}
+const order=P.cameras.filter(c=>dist(c.mp)<=NEAR_MI).sort((a,b)=>dist(a.mp)-dist(b.mp));
+const used=new Set();
+async function fill(el,list,want){
+  const gone=[];let n=0;const slots=[];
+  for(let i=0;i<want&&i<list.length;i++){const d=document.createElement("div");d.className="card cam";d.innerHTML='<div class="ph">Loading camera</div>';el.append(d);slots.push(d)}
+  for(const c of list){if(n>=want)break;if(used.has(c.file))continue;used.add(c.file);
+    try{const t=await loadCam(c),[w,old]=camTime(t);
+      slots[n].innerHTML='<img alt="'+esc(P.dot+" camera at "+c.name)+'" width="'+t.w+'" height="'+t.h+'" src="'+t.u+'"><div class="cp"><div class="cn">'+esc(c.name)+" <span>"+away(c.mp)+'</span></div><div class="ct'+(old?" old":"")+'">'+esc(w)+"</div></div>";n++}
+    catch(e){gone.push(c)}}
+  slots.slice(n).forEach(s=>s.remove());
+  if(gone.length&&(CASE.startsWith("cam")||!n)){const g=document.createElement("div");g.className="card gone";g.innerHTML=n?"<b>"+gone.map(c=>esc(c.name)).join(", ")+"</b> "+(gone.length>1?"aren't":"isn't")+" loading right now.":"<b>Cameras aren't loading right now.</b> Trying again every minute.";el.append(g)}
+  return n;
+}
+/* --- drawing --- */
+function notice(a){
+  const parts=a.name.split(" \u00b7 "),type=parts[0],place=parts.slice(1).join(" \u00b7 "),season=a.stop&&SEASON.test(a.text);
+  const k=a.stop?(season?"Closed for the season":"Closed"):a.future?a.when:type;
+  const meta=[a.dir?dirWords(a.dir):"",a.upd?P.dot+" updated this "+a.upd:P.dot+" gave no update time",a.delayMissing&&!a.stop&&!a.future?"No delay time given":""].filter(Boolean).join(". ")+".";
+  return'<div class="nt'+(a.stop&&!season?" stop":a.future?" sched":"")+'"><div class="k">'+esc(k)+", "+away(a.mp)+"</div>"+(place?"<h3>"+esc(place)+"</h3>":"")+"<p>"+esc(a.text||"No details given.")+'</p><div class="m">'+esc(meta)+"</div></div>";
+}
+function drawSide(k,alerts){
+  const el=$(k),f=k==="dec"?m=>m<=P.mile:m=>m>P.mile,mine=alerts.filter(a=>f(a.mp)).sort((p,q)=>Number(q.stop)-Number(p.stop)||Number(p.future)-Number(q.future)||dist(p.mp)-dist(q.mp));
+  const now=Date.now()/1e3,oldie=a=>!a.stop&&a.updated&&now-a.updated>30*86400,fresh=mine.filter(a=>!oldie(a)),older=mine.filter(oldie);
+  const AR={W:"\u2190",E:"\u2192",N:"\u2191",S:"\u2193"}[P[k].short],name=FULL[P[k].short];
+  el.innerHTML="<h2>"+AR+" "+name[0].toUpperCase()+name.slice(1)+' of here</h2><div class="to">'+esc(toward(k))+"</div>"+(fresh.length?fresh.map(a=>'<div class="card">'+notice(a)+"</div>").join(""):'<div class="none">'+(alerts.down?"Reports aren't loading right now.":P.dot+" has no "+(older.length?"new ":"")+"reports this way.")+"</div>")+(older.length?'<details class="card"><summary>'+older.length+" older "+(older.length>1?"notices":"notice")+", not updated in 30 days</summary>"+older.map(notice).join("")+"</details>":"");
+  return el;
+}
+function status(alerts,winter,down){
+  const c=alerts.filter(a=>a.stop).sort((a,b)=>dist(a.mp)-dist(b.mp)),hard=c.find(a=>!SEASON.test(a.text)),soft=c[0];
+  const set=(cls,h,p)=>{$("st").className="card st "+cls;$("sv").textContent=h;$("sd").innerHTML=p};
+  if(down)set("warn","Reports unavailable","MileCheck can't reach "+P.dot+" right now. It tries again every minute.");
+  else if(hard){const pl=hard.name.split(" \u00b7 ");set("stop","Closure reported",esc((hard.dir?dirWords(hard.dir)+", ":"")+away(hard.mp)+(pl[1]?". "+pl[0]+", "+pl[1]:""))+'.<br><a href="#'+(hard.mp<=P.mile?"dec":"inc")+'">Read the notice</a>')}
+  else if(winter)set("warn",/chain/i.test(winter)?"Chains reported":"Winter report",esc(P.dot+": "+winter));
+  else if(soft)set("warn","Seasonal closure",esc((soft.name.split(" \u00b7 ")[1]?soft.name.split(" \u00b7 ")[1]+", ":"")+away(soft.mp)+", is closed for the season. "+P.dot+" reports no other closures on "+P.route+" within "+NEAR_MI+" miles."));
+  else set("","No closures reported",esc(P.dot+" reports no current closures on "+P.route+" within "+NEAR_MI+" miles."));
+}
+async function run(){
+  $("nm").textContent=q.get("venue")?q.get("venue").slice(0,40):"Demo board";
+  $("rd").textContent=P.route+(near?" near "+near:" milepost "+Math.round(P.mile))+", "+P.stateName;
+  $("app").href="https://milecheckapp.com/get/?utm_source=board&utm_medium=phone&utm_campaign="+B;$("ask").href="https://milecheckapp.com/partners/corridor-boards.html#ask";
+  $("cr").textContent="Cameras and road reports courtesy of "+P.dot+". This is not an official "+P.dot+" page.";
+  const tick=()=>$("ck").textContent=clock(Date.now()/1e3);tick();setInterval(tick,5e3);
+  let alerts=[],winter="",down=CASE==="down";
+  if(CASE==="live"){try{({alerts,winter}=await readReports())}catch(e){down=true}}else if(!down)alerts=example();
+  alerts.down=down;status(alerts,winter,down);$("up").textContent=down?"":P.dot+" reports checked at "+clock(Date.now()/1e3);
+  const D=drawSide("dec",alerts),I=drawSide("inc",alerts);
+  await fill($("hero"),order,1);
+  const more=(el,l)=>{const rest=l.filter(c=>!used.has(c.file));if(!rest.length||CASE==="camsdown")return;const b=document.createElement("button");b.className="btn";b.textContent="Show "+rest.length+" more "+(rest.length>1?"cameras":"camera");b.onclick=()=>{b.remove();fill(el,rest,rest.length)};el.append(b)};
+  const dl=order.filter(c=>c.mp<=P.mile),il=order.filter(c=>c.mp>P.mile);
+  await fill(D,dl,2);more(D,dl);await fill(I,il,2);more(I,il);
+  document.body.dataset.ready="1";
+}
+$("mkT").innerHTML=CASE==="live"?"<b>Mockup.</b> Real reports and cameras.":"<b>Mockup, made-up example.</b> Cameras are real, the reports are not.";
+const go=()=>{const u=new URLSearchParams(q);u.set("b",$("mkB").value);u.set("case",$("mkC").value);location.search=u};
+for(const k in CFG)$("mkB").add(new Option(CFG[k].route+" "+CFG[k].short,k,0,k===B));for(const k in CASES)$("mkC").add(new Option(CASES[k],k,0,k===CASE));$("mkB").onchange=$("mkC").onchange=go;
+run();
+</script>
+</body>
+</html>
