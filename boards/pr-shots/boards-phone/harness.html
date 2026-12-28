@@ -42,12 +42,12 @@ function measure(win){const d=win.document,vw=win.innerWidth,vh=win.innerHeight,
 (async()=>{let rep='';for(const p of pages)for(const m of mocks)for(const s of sizes){const[w,h]=s.split('x').map(Number),fg=document.createElement('figure');
   fg.innerHTML='<figcaption></figcaption><div class="box"><iframe></iframe></div>';fg.firstChild.textContent=(q.get('t')==='0'?'':p.split('/').pop()+' ')+s+(m?' · made-up: '+m:'');
   if(q.get('a')!=='1')fg.setAttribute('aria-hidden','true');const bx=fg.querySelector('.box'),fr=fg.querySelector('iframe');bx.style.width=w*z+'px';bx.style.height=h*z+'px';fr.width=w;fr.height=h;fr.style.transform='scale('+z+')';W.append(fg);
-  if(live){fr.src=p;continue}
-  let t=await(await fetch(/^https/.test(p)?p:root+'/'+p.replace(/\?.*/,''))).text();
+  let t=live?'':await(await fetch(/^https/.test(p)?p:root+'/'+p.replace(/\?.*/,''))).text();
   const rid=(t.match(/alertRid:"([^"]+)"/)||[])[1]||'I84',mile=(t.match(/parseFloat\(_q\.get\("mp"\)\)\|\|(\d+)/)||[])[1]||210;
   const inj='<base href="https://milecheckapp.com/">'+(m?'<script>window.__MILE__='+mile+';('+stub.toString().replace('__RID__',rid)+')('+JSON.stringify(m)+')<\/script>':'');
   t=t.replace(/<head[^>]*>/i,x=>x+inj);
-  await new Promise(ok=>{fr.onload=ok;fr.srcdoc=t});
+  if(live&&q.get('r')!=='1'){fr.src=p;continue}
+  await new Promise(ok=>{fr.onload=ok;if(live)fr.src=p;else fr.srcdoc=t});if(live){const e=Date.now()+25000;while(Date.now()<e){try{if(fr.contentDocument.body.dataset.ready)break}catch(x){break}await new Promise(r=>setTimeout(r,300))}}
   if(q.get('r')==='1'){await new Promise(r=>setTimeout(r,wait/ (pages.length*mocks.length*sizes.length>6?3:1)));let a;try{a=measure(fr.contentWindow)}catch(e){a=['ERR '+e.message]}if(q.get('x')==='1')fg.remove();rep+='## '+p+' '+s+' '+m+'\n'+(a.join('\n')||'clean')+'\n'}}
  if(rep){out.hidden=false;out.textContent=rep+'DONE'}})();
 </script></body></html>
