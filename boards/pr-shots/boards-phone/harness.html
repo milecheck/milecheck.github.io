@@ -5,7 +5,8 @@ pre{background:#111;color:#dfe;padding:10px;margin:10px;white-space:pre-wrap;fon
 <script>
 // ?p=page path or full address  &s=375x553,393x660  &m=made-up case  &z=scale  &live=1 (load the address itself)  &r=1 (print the measurements)  &x=1 (take each page away once measured)
 const q=new URLSearchParams(location.search),W=document.getElementById('w'),out=document.getElementById('out');
-const pages=q.get('p').split(','),sizes=(q.get('s')||'375x553,393x660,430x740').split(','),mocks=(q.get('m')||'').split(','),z=+(q.get('z')||1),live=q.get('live')==='1',wait=+(q.get('w')||5000);
+// ?mk=<commit>&c=board:case,board:case is a short way to open the mockup page
+const MK=q.get('mk'),pages=MK?q.get('c').split(',').map(x=>location.origin+'/milecheck/milecheck.github.io/'+MK+'/boards/mockup-phone/index.html?b='+x.replace(':','&case=')):q.get('p').split(','),sizes=(q.get('s')||'375x553,393x660,430x740').split(','),mocks=(q.get('m')||'').split(','),z=+(q.get('z')||1),live=!!MK||q.get('live')==='1',wait=+(q.get('w')||5000);
 const root=location.pathname.split('/boards/pr-shots/')[0];
 function stub(kind){
   const now=new Date(),iso=h=>new Date(now-h*36e5).toISOString();
@@ -40,7 +41,7 @@ function measure(win){const d=win.document,vw=win.innerWidth,vh=win.innerHeight,
   for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){const[a,x]=texts[i],[b,y]=texts[j];if(a.contains(b)||b.contains(a))continue;const ox=Math.min(x.right,y.right)-Math.max(x.left,y.left),oy=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(ox>2&&oy>3)r.push('OVERLAP '+name(a)+' "'+a.innerText.slice(0,20)+'" / '+name(b)+' "'+b.innerText.slice(0,20)+'"')}
   const u=[...new Set(r)];if(q.get('full')==='1')return u;const g={};u.forEach(x=>{const k=x.match(/^(OFF SIDE|[A-Z]+)/)[0];(g[k]=g[k]||[]).push(x)});return Object.keys(g).map(k=>k+' x'+g[k].length+': '+g[k].slice(0,k==='SMALL'?1:4).map(x=>x.slice(k.length+1)).join(' | '))}
 (async()=>{let rep='';for(const p of pages)for(const m of mocks)for(const s of sizes){const[w,h]=s.split('x').map(Number),fg=document.createElement('figure');
-  fg.innerHTML='<figcaption></figcaption><div class="box"><iframe></iframe></div>';fg.firstChild.textContent=(q.get('t')==='0'?'':p.split('/').pop()+' ')+s+(m?' · made-up: '+m:'');
+  fg.innerHTML='<figcaption></figcaption><div class="box"><iframe></iframe></div>';fg.firstChild.textContent=(q.get('t')==='0'?'':(MK?p.split('?b=')[1].replace('&case=',', '):p.split('/').pop())+' ')+s+(m?' · made-up: '+m:'');
   if(q.get('a')!=='1')fg.setAttribute('aria-hidden','true');const bx=fg.querySelector('.box'),fr=fg.querySelector('iframe');bx.style.width=w*z+'px';bx.style.height=h*z+'px';fr.width=w;fr.height=h;fr.style.transform='scale('+z+')';W.append(fg);
   let t=live?'':await(await fetch(/^https/.test(p)?p:root+'/'+p.replace(/\?.*/,''))).text();
   const rid=(t.match(/alertRid:"([^"]+)"/)||[])[1]||'I84',mile=(t.match(/parseFloat\(_q\.get\("mp"\)\)\|\|(\d+)/)||[])[1]||210;
