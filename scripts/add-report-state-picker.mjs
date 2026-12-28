@@ -34,16 +34,29 @@ const BLOCK_RE = /\n?[ \t]*<!-- statepick:start -->[\s\S]*?<!-- statepick:end --
 const nameOf = (slug) => slug.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function block(folder, slugs) {
+function stats(folder, slugs) {
+  // Per-state numbers read from the state pages already in the folder (nothing new is fetched or invented).
+  const out = {};
+  for (const s of slugs) {
+    const h = readFileSync(resolve(BLOG, folder, s + '.html'), 'utf8');
+    const o = { n: nameOf(s) };
+    const c = /<div><b>([\d,]+)<\/b><span>crash alerts<\/span>/.exec(h);
+    const w = /<div><b>([\d,]+)<\/b><span>(winter closures[^<]*)<\/span>/.exec(h);
+    if (c) o.c = c[1];
+    if (w) o.w = w[1] + ' ' + w[2];
+    out[s] = o;
+  }
+  return out;
+}
+
+function block(folder, slugs, data, month) {
   const us = slugs.filter((s) => !CANADA.has(s)), ca = slugs.filter((s) => CANADA.has(s));
   const opts = (list) => list.map((s) => `<option value="${esc(folder)}/${esc(s)}.html">${esc(nameOf(s))}</option>`).join('');
   const select = (id, cls) => `<select id="${id}" class="${cls}" onchange="if(this.value)location.href=this.value"><option value="">Choose your state or province</option><optgroup label="United States">${opts(us)}</optgroup>${ca.length ? `<optgroup label="Canada">${opts(ca)}</optgroup>` : ''}</select>`;
-  const css = `<style>.rp-top{margin:4px 0 22px;padding:14px 16px 16px;background:#eef6f1;border:2px solid #0f7a4f;border-radius:12px;}.rp-top label{display:block;margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.25;color:#0E1116;}.rp-sel{display:block;width:100%;max-width:420px;min-height:48px;box-sizing:border-box;padding:10px 12px;font-size:17px;font-weight:600;color:#0E1116;background:#fff;border:1px solid #0f7a4f;border-radius:8px;}`
-    + (STICKY ? `.rp-bar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:none;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0f7a4f;box-shadow:0 -4px 16px rgba(0,0,0,.18);}.rp-bar label{flex:none;color:#fff;font-weight:800;font-size:15px;}.rp-bar .rp-sel{flex:1;min-width:0;min-height:44px;font-size:16px;border-color:#fff;}.rp-bar.on{display:flex;}@media(min-width:801px){.rp-bar.on{display:none;}}` : '')
-    + `</style>`;
+  const css = `<style>.rp-top{margin:4px 0 22px;padding:14px 16px 16px;background:#eef6f1;border:2px solid #0f7a4f;border-radius:12px;}.rp-top label{display:block;margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.25;color:#0E1116;}.rp-sel{display:block;width:100%;max-width:420px;min-height:48px;box-sizing:border-box;padding:10px 12px;font-size:17px;font-weight:600;color:#0E1116;background:#fff;border:1px solid #0f7a4f;border-radius:8px;}.rp-about{margin:0 0 22px;border:1px solid #E4E7EA;border-radius:10px;padding:0 14px;}.rp-about summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;}</style>`;
   const top = `<div class="rp-top" id="your-state"><label for="rp-top-sel">See your state's report</label>${select('rp-top-sel', 'rp-sel')}</div>`;
-  const bar = STICKY ? `<div class="rp-bar" id="rp-bar" aria-label="See your state's report"><label for="rp-bar-sel">Your state</label>${select('rp-bar-sel', 'rp-sel')}</div><script>(function(){var bar=document.getElementById('rp-bar'),top=document.getElementById('your-state');if(!bar||!top||!window.IntersectionObserver)return;var seen=new Set(),past=false;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===top){past=!e.isIntersecting&&e.boundingClientRect.top<0}else if(e.isIntersecting){seen.add(e.target)}else{seen.delete(e.target)}});bar.classList.toggle('on',past&&seen.size===0)});io.observe(top);document.querySelectorAll('.pick-plain,footer').forEach(function(el){io.observe(el)})})()</script>` : '';
-  return `${START}${css}${top}${bar}${END}`;
+  const bar = '', js = '';
+  return `${START}${css}${top}${js}${bar}${END}`;
 }
 
 let changed = 0, ok = 0;
@@ -57,11 +70,13 @@ for (const f of readdirSync(BLOG).sort()) {
   const slugs = readdirSync(resolve(BLOG, folder)).filter((x) => x.endsWith('.html') && x !== 'index.html').map((x) => x.slice(0, -5)).sort();
   const p = resolve(BLOG, f);
   const html = readFileSync(p, 'utf8');
-  const clean = html.replace(BLOCK_RE, '');
+  const clean = html.replace(BLOCK_RE, '').replace(/<details class="rp-about" id="rp-about"><summary>About this report<\/summary>([\s\S]*?)<\/details>/, '$1');
   const lead = /<p class="article-lead">[\s\S]*?<\/p>/.exec(clean);
   if (!lead) { bad.push(`${f}: no <p class="article-lead"> to put the picker under`); continue; }
   const at = lead.index + lead[0].length;
-  const out = clean.slice(0, at) + '\n      ' + block(folder, slugs) + clean.slice(at);
+  const month = m[1][0].toUpperCase() + m[1].slice(1);
+  const fold = `<details class="rp-about" id="rp-about"><summary>About this report</summary>${lead[0]}</details>`;
+  const out = clean.slice(0, lead.index) + '<!-- statepick:start -->' + block(folder, slugs).slice(START.length, -END.length) + '<!-- statepick:end -->' + fold + clean.slice(at);
   if (out === html) { ok++; continue; }
   if (CHECK) { bad.push(`${f}: state picker missing or out of date (run node scripts/add-report-state-picker.mjs)`); continue; }
   writeFileSync(p, out); changed++;
