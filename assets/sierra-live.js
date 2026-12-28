@@ -290,7 +290,7 @@
     '.mc-si .v:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#6b7280}.mc-si .ok .v:before{background:#475569}.mc-si .unknown .v:before{background:none;border:2px solid #6b7280;box-sizing:border-box}.mc-si .warn .v:before{background:#d97706}.mc-si .bad .v:before{background:#b91c1c}.mc-si .bad .v{color:#b91c1c}' +
     '.mc-si .unknown .v{color:#4b5563}.mc-si .s{display:block;margin-top:2px}.mc-si .t{display:block;font-size:13px;color:#56616b;margin-top:2px}.mc-si ul{margin:6px 0 0;padding:0 0 0 18px}.mc-si li{margin:3px 0}' +
     '.mc-si .fin{margin:8px 0 0;padding-top:9px;border-top:1px solid #e8eeea;font-size:14px}.mc-si a{color:#0f7a4f;font-weight:600}.mc-si summary{cursor:pointer;font-weight:700;color:#0f7a4f;min-height:44px;line-height:44px}.mc-si details p{margin:0 0 8px;white-space:pre-line}' +
-    '.mc-si .cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 2px}.mc-si figure{margin:0}.mc-si figure img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#e8eeea}.mc-si figcaption{font-size:13px;line-height:1.35;margin-top:4px;color:#3b4650}' +
+    '.mc-si .cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 2px}.mc-si figure{margin:0}.mc-si figure img{display:block;width:100%;aspect-ratio:16/13;object-fit:cover;border-radius:8px;background:#e8eeea}.mc-si figcaption{font-size:13px;line-height:1.35;margin-top:4px;color:#3b4650}' +
     '@media(min-width:760px){.mc-si{padding:18px 22px 14px}.mc-si .r{grid-template-columns:120px 1fr}.mc-si .v{font-size:20px}}';
   var WAIT = { s: 'unknown', v: 'Checking now', sub: '', at: NaN, wait: true };
   function row(label, o) {
@@ -317,7 +317,13 @@
   }
   function checking(k) { return '<h2>' + esc(ROADS[k].route + ' over ' + ROADS[k].pass + ' right now') + '</h2><dl>' + ['Road', 'Chains', 'Warning', 'When to go'].map(function (l) { return row(l, WAIT); }).join('') + '</dl>'; }
 
-  var api = { ROADS: ROADS, URLS: URLS, MAX: MAX, CSS: CSS, pt: pt, chains: chains, closures: closures, closedBy: closedBy, signs: signs, alerts: alerts, forecast: forecast, roadReport: roadReport, build: build, box: box, checking: checking, chainRow: chainRow, whenRow: whenRow, alertRow: alertRow, otherRow: otherRow, at: at, hr: hr };
+  // Caltrans keeps sending a white "Temporarily Unavailable" card, with a fresh time, when a camera is off. d = RGBA pixels.
+  function isCard(d) {
+    var n = d.length / 4, w = 0, b = 0; for (var i = 0; i < d.length; i += 4) { if (d[i] > 244 && d[i + 1] > 244 && d[i + 2] > 244) w++; else if (d[i + 2] > 90 && d[i] < 70 && d[i + 1] < 70) b++; }
+    return n > 0 && w / n > 0.7 && b / n > 0.02;
+  }
+
+  var api = { isCard: isCard, ROADS: ROADS, URLS: URLS, MAX: MAX, CSS: CSS, pt: pt, chains: chains, closures: closures, closedBy: closedBy, signs: signs, alerts: alerts, forecast: forecast, roadReport: roadReport, build: build, box: box, checking: checking, chainRow: chainRow, whenRow: whenRow, alertRow: alertRow, otherRow: otherRow, at: at, hr: hr };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.MCSierra = api;
 
@@ -343,15 +349,19 @@
   function cams(s, k) {
     var w = s.querySelector('.cams'); if (!w) return;
     ROADS[k].cams.forEach(function (c) {
-      var p = pics[c[1]], fig = D.createElement('figure'), im = D.createElement('img'), cap = D.createElement('figcaption'); im.alt = 'Caltrans camera at ' + c[0]; im.width = 320; im.height = 240;
-      if (p && p.url) im.src = p.url; fig.appendChild(im); fig.appendChild(cap); w.appendChild(fig);
-      cap.textContent = c[0] + '. ' + (!p ? 'Loading.' : !p.url ? 'Camera isn\u2019t answering.' : !isFinite(p.at) ? 'Picture time unknown.' : Date.now() - p.at > 30 * MIN ? 'Old picture, from ' + at(p.at) + '.' : 'Picture from ' + at(p.at) + '.');
+      var p = pics[c[1]], fig = D.createElement('figure'), im = D.createElement('img'), cap = D.createElement('figcaption'); im.alt = 'Caltrans camera at ' + c[0]; im.width = 320; im.height = 260;
+      if (p && p.url && !p.off) { im.src = p.url; fig.appendChild(im); } fig.appendChild(cap); w.appendChild(fig);
+      cap.textContent = c[0] + '. ' + (!p ? 'Loading.' : p.off ? 'Caltrans says this camera is out for now.' : !p.url ? 'Camera isn\u2019t answering.' : !isFinite(p.at) ? 'Picture time unknown.' : Date.now() - p.at > 30 * MIN ? 'Old picture, from ' + at(p.at) + '.' : 'Picture from ' + at(p.at) + '.');
     });
+  }
+  function card(b) {
+    if (!root.createImageBitmap) return Promise.resolve(false);
+    return createImageBitmap(b).then(function (m) { var c = D.createElement('canvas'), x; c.width = 80; c.height = 56; x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(m, 0, 0, m.width, m.height * 0.85, 0, 0, 80, 56); return isCard(x.getImageData(0, 0, 80, 56).data); }).catch(function () { return false; });
   }
   function shoot() {
     var ids = []; secs().forEach(function (s) { ROADS[s.getAttribute('data-road')].cams.forEach(function (c) { if (ids.indexOf(c[1]) < 0) ids.push(c[1]); }); });
     return Promise.all(ids.map(function (id) {
-      return fetch(CT + 'cctv/image/' + id + '/' + id + '.jpg', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; var t = Date.parse(r.headers.get('last-modified') || ''); return r.blob().then(function (b) { if (pics[id] && pics[id].url) URL.revokeObjectURL(pics[id].url); pics[id] = { url: URL.createObjectURL(b), at: t }; }); })
+      return fetch(CT + 'cctv/image/' + id + '/' + id + '.jpg', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; var t = Date.parse(r.headers.get('last-modified') || ''); return r.blob().then(function (b) { return card(b).then(function (off) { if (pics[id] && pics[id].url) URL.revokeObjectURL(pics[id].url); pics[id] = { url: URL.createObjectURL(b), at: t, off: off }; }); }); })
         .catch(function () { if (!pics[id] || !pics[id].url) pics[id] = { url: '' }; });
     }));
   }
