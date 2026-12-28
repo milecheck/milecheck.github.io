@@ -29,6 +29,15 @@ test('Dec 28, 5:14 AM: nothing closed, no chains, watch and advisory, worst wind
   assert.match(r.donner, /US-50 instead\? Same storm, not a way around it/); assert.match(r.echo, /I-80 instead\? Same storm, not a way around it/);
   assert.match(r.donner, /Caltrans, last checked Dec 28, 5:13 AM PT/);
 });
+// Seen live on Dec 28, 1:39 PM: two inches that night led the Echo page while feet of snow were due the next evening.
+test('a small round tonight never hides the big one after it', () => {
+  const iso = (h) => new Date(Math.floor(NOW / H) * H + h * H).toISOString(), r = run((fx) => {
+    fx.gr_echo.properties.snowfallAmount.values = [{ validTime: iso(2) + '/PT12H', value: 51 }, { validTime: iso(14) + '/PT12H', value: 0 }, { validTime: iso(26) + '/PT48H', value: 1600 }, { validTime: iso(74) + '/PT24H', value: 0 }, { validTime: iso(98) + '/PT12H', value: 60 }];
+  }), w = S.whenRow(r.M.echo);
+  assert.equal(r.M.echo.fc.spells.length, 3); assert.equal(w.v, 'Worst: Tue Dec 29, 7 AM to Wed Dec 30, 7 AM');
+  assert.match(w.sub, /^About 31 inches .*Before that, about 2 inches from Mon Dec 28, 7 AM to Mon Dec 28, 7 PM\. The next round starts about Fri Jan 1, 7 AM\.$/);
+  assert.match(r.donner, /US-50 instead\?.*About 63 inches/);
+});
 test('it never says open or safe', () => {
   for (const t of [run().donner, run().echo]) assert.doesNotMatch(t.replace(/What the weather service says.*/, ''), /\bis open\b|\bsafe\b|good to go/i);
 });

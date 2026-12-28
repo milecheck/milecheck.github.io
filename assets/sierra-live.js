@@ -266,17 +266,20 @@
     var say = function (x) { return (x.start > p.now ? hr(x.start) + ' to ' : 'Now until ') + hr(x.end); }, x = a.all[0];
     return { s: 'warn', v: x.event, sub: say(x) + '.' + a.all.slice(1, 3).map(function (y) { return ' ' + y.event + ': ' + say(y) + '.'; }).join(''), at: a.at, src: 'National Weather Service' };
   }
+  // The spell to plan around is the one with the heaviest 24 hours, not the next one: an inch tonight must not hide feet of snow tomorrow.
+  function main(c) { return c.spells.reduce(function (a, b) { return !a || b.wmm > a.wmm * 1.1 ? b : a; }, null); }
   function whenRow(p) {
-    var c = p.fc, s = c.spells[0], n = c.spells[1]; if (!c.ok) return { s: 'unknown', v: 'Unknown right now', sub: 'The National Weather Service forecast isn\u2019t answering.', at: c.at, last: true, src: 'National Weather Service' };
+    var c = p.fc, s = main(c), i = c.spells.indexOf(s), n = c.spells[i + 1], f = i > 0 ? c.spells[0] : null; if (!c.ok) return { s: 'unknown', v: 'Unknown right now', sub: 'The National Weather Service forecast isn\u2019t answering.', at: c.at, last: true, src: 'National Weather Service' };
     if (!s) return { s: 'ok', v: 'No real snow in the forecast', sub: 'Nothing over an inch at the summit through ' + hr(c.until) + '.', at: c.read, made: c.at, src: 'National Weather Service' };
     var short = s.w1 - s.w0 < 24 * HOUR, g = Math.round(s.gust / 1.609344);
     return { s: 'warn', v: 'Worst: ' + hr(s.w0) + ' to ' + hr(s.w1), at: c.read, made: c.at, src: 'National Weather Service',
       sub: 'About ' + inches(s.wmm) + ' at the summit in ' + (short ? 'that time' : 'those 24 hours') + (g >= 30 ? ', gusts to ' + g + ' mph' : '') + '. ' +
         (short ? '' : (s.now ? 'Snow is forecast from now' : 'Snow starts about ' + hr(s.start)) + (s.open ? ' and is still falling when the forecast ends.' : (s.now ? ' until about ' : ' and eases about ') + hr(s.end) + '.')) +
+        (f ? ' Before that, about ' + inches(f.mm) + (f.now ? ' from now' : ' from ' + hr(f.start)) + ' to ' + hr(f.end) + '.' : '') +
         (n ? ' The next round starts about ' + hr(n.start) + '.' : '') };
   }
   function otherRow(p) { // p = the other road
-    var c = chainRow(p), s = p.fc.spells[0], bits = [];
+    var c = chainRow(p), s = main(p.fc), bits = [];
     bits.push(p.road.s === 'unknown' ? 'Closures: unknown right now.' : p.road.v + (p.road.s === 'ok' ? '. ' : '. ' + p.road.sub));
     bits.push('Chains: ' + c.v.replace(/^N/, 'n').replace(/^U/, 'u') + '.');
     if (s) bits.push('About ' + inches(s.mm) + ' of snow forecast' + (s.open ? '.' : ' by ' + hr(s.end) + '.'));
