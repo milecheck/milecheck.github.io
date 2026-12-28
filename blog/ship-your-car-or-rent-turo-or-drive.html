@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="apple-itunes-app" content="app-id=6759212851">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Should you ship your car, rent, use Turo or drive?</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+  <meta name="description" content="Shipping a car coast to coast averages about $1,400 each way. See when that beats a rental, Turo or driving it yourself, with a calculator you can edit.">
+
+  <meta property="og:title" content="Should you ship your car, rent, use Turo or drive?">
+  <meta property="og:description" content="Shipping a car coast to coast averages about $1,400 each way. See when that beats a rental, Turo or driving it yourself, with a calculator you can edit.">
+  <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
+  <meta property="og:url" content="https://milecheckapp.com/blog/ship-your-car-or-rent-turo-or-drive.html">
+  <meta property="og:type" content="article">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Should you ship your car, rent, use Turo or drive?">
+  <meta name="twitter:description" content="Shipping a car coast to coast averages about $1,400 each way. See when that beats a rental, Turo or driving it yourself, with a calculator you can edit.">
+  <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
+
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+  <style>
+    .article-body ol{margin:0 0 1.4rem 1.2rem;} .article-body ol li{margin:0.4rem 0;line-height:1.55;}
+    .article-body ul{margin:0 0 1.4rem 1.2rem;} .article-body ul li{margin:0.4rem 0;line-height:1.55;}
+    .article-answer{font-size:1.08rem;line-height:1.6;}
+    sup.cite{font-size:0.7em;line-height:0;vertical-align:super;margin-left:1px;}
+    sup.cite a{display:inline-block;padding:0 2px;color:#0f6b3f;text-decoration:none;font-weight:600;}
+    sup.cite a:hover{text-decoration:underline;}
+    .article-sources{font-size:0.86rem;color:#5b6670;overflow-wrap:anywhere;}
+    .article-sources a{color:#5b6670;text-decoration:underline;}
+    .article-sources li:target{background:#eef6f1;}
+    .decider{border:1px solid #c9c6b8;background:#fff;border-radius:6px;padding:18px;margin:0 0 30px;font-size:16px;line-height:1.5;}
+    .dc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;}
+    .decider label{display:block;font-size:14px;font-weight:600;line-height:1.3;color:#1b2420;}
+    .decider input[type=number],.decider select{display:block;width:100%;box-sizing:border-box;min-height:46px;margin-top:5px;padding:8px 10px;border:1px solid #7d8c84;border-radius:4px;background:#fff;color:#000;font:inherit;font-weight:500;font-size:16px;}
+    .decider input[aria-invalid]{border-color:#b3261e;outline:1px solid #b3261e;}
+    .decider :is(input,select,summary,button):focus-visible{outline:3px solid #0f6b3f;outline-offset:2px;}
+    .dc-wide{grid-column:1/-1;}
+    .dc-more{margin:12px 0 0;} .dc-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:#0f6b3f;}
+    .dc-more summary::after{content:"+";margin-left:8px;font-size:20px;} .dc-more[open] summary::after{content:"\2212";}
+    .decider .dc-check{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-size:15px;} .dc-check input{width:22px;height:22px;flex:none;margin:0;accent-color:#0f6b3f;}
+    .dc-reset{min-height:44px;padding:0;border:0;background:none;color:#0f6b3f;font:inherit;font-weight:600;font-size:15px;text-decoration:underline;cursor:pointer;}
+    .decider .dc-best{margin:8px 0 14px;padding-top:16px;border-top:1px solid #dcd9cc;font-size:20px;line-height:1.35;font-weight:700;color:#000;}
+    .article-body .dc-rows{list-style:none;margin:0;padding:0;} .article-body .dc-rows li{margin:0 0 16px;padding:0;}
+    .dc-line{display:flex;justify-content:space-between;gap:12px;font-size:17px;} .dc-line b{font-variant-numeric:tabular-nums;}
+    .dc-bar{height:10px;margin:5px 0;border-radius:3px;background:#e6e9e3;overflow:hidden;} .dc-bar i{display:block;height:100%;background:#8fa79b;} .is-best .dc-bar i{background:#0f6b3f;}
+    .dc-rows p{margin:0;font-size:14.5px;line-height:1.45;color:#46524c;}
+    .decider h3{margin:18px 0 8px;font-size:18px;} .article-body .dc-tips{margin:0 0 14px;padding-left:20px;font-size:15.5px;}
+    .decider .dc-note{margin:0 0 8px;font-size:14px;color:#46524c;}
+    .tbl{overflow-x:auto;margin:0 0 22px;} .tbl table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;}
+    .tbl th,.tbl td{padding:10px 8px;text-align:left;border-bottom:1px solid #d5d2c5;line-height:1.3;} .tbl thead th{font-size:14px;color:#46524c;}
+    .tbl .lo{font-weight:700;color:#0b5a34;background:#dcefe3;}
+    @media(max-width:480px){.article-wrap{padding:0 18px;}.decider{padding:16px 14px;}.tbl table{font-size:14px;}.tbl th,.tbl td{padding:9px 5px;}.tbl thead th{font-size:13px;}}
+    @media(max-width:340px){.dc-grid{grid-template-columns:minmax(0,1fr);}}
+        </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it cheaper to ship a car or rent one?","acceptedAnswer":{"@type":"Answer","text":"For a 2,500-mile trip with the car coming home again, renting is cheaper for stays under about 52 days at $65 a day. After that, shipping costs less than the rental. Driving your own car is usually cheaper than shipping it."}},{"@type":"Question","name":"How much does it cost to ship a car across the country?","acceptedAnswer":{"@type":"Answer","text":"Kelley Blue Book got quotes of $1,050 to $1,800, averaging $1,406, to move a midsize sedan 2,500 miles on an open trailer. SUVs and enclosed trailers cost more."}},{"@type":"Question","name":"How long does it take to ship a car cross-country?","acceptedAnswer":{"@type":"Answer","text":"About one to three weeks. That includes a pickup window of 1 to 5 business days and about 7 to 10 days on the truck for 2,000 miles or more."}},{"@type":"Question","name":"Is Turo cheaper than a rental car for a month?","acceptedAnswer":{"@type":"Answer","text":"Often. On trips of a month or longer, Turo drops the trip fee in most places, halves the price of protection and suggests that hosts take 45% off. The host sets the discount, so compare the final totals."}}]}</script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
+  <link rel="canonical" href="https://milecheckapp.com/blog/ship-your-car-or-rent-turo-or-drive.html">
+<style data-seo-img>:where(img[width][height]){height:auto}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Should You Ship Your Car, Rent, Use Turo or Drive?","mainEntityOfPage":"https://milecheckapp.com/blog/ship-your-car-or-rent-turo-or-drive.html","datePublished":"2026-12-28","dateModified":"2026-12-28","@id":"https://milecheckapp.com/blog/ship-your-car-or-rent-turo-or-drive.html#article","isPartOf":{"@id":"https://milecheckapp.com/#website"},"author":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/","logo":{"@type":"ImageObject","url":"https://milecheckapp.com/apple-touch-icon.png","width":180,"height":180}},"image":"https://milecheckapp.com/images/og-banner-light.png"}</script>
+  <!-- site-nav:assets -->
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
+  <script src="/assets/site-nav.js?v=20261102-1" defer></script>
+  <!-- /site-nav:assets -->
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
+<script src="/assets/ship-car-decider.js?v=20261228-1" defer></script>
+</head>
+<body>
+
+  <!-- site-nav:header -->
+  <header class="mc-site-header" data-site-nav="20261102-1">
+    <div class="mc-header-inner">
+      <a href="/" class="mc-brand"><img src="/assets/app-icon-60.png" width="28" height="28" alt="">MileCheck</a>
+      <button class="mc-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="mc-primary-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <nav class="mc-primary-nav" id="mc-primary-nav" aria-label="Main navigation">
+        <a href="/" data-nav-link="home">Home</a>
+        <a href="/maps/" data-nav-link="maps">Maps</a>
+        <a href="/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
+        <a href="/states/" data-nav-link="states">United States</a>
+        <a href="/canada/" data-nav-link="canada">Canada</a>
+        <a href="/#story" data-nav-link="story">Story</a>
+        <a href="/partners/" data-nav-link="b2b">B2B</a>
+        <a href="/pricing/" data-nav-link="pricing">Pricing</a>
+        <a href="/blog/" data-nav-link="blog" aria-current="page">Blog</a>
+        <a href="/search/" data-nav-link="search" class="mc-nav-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search</span></a>
+        <a href="/get/" data-nav-link="get" class="mc-nav-cta">Get the app</a>
+      </nav>
+    </div>
+  </header>
+<!-- /site-nav:header -->
+
+  <main class="article">
+    <div class="article-wrap">
+      <a href="./" class="article-back">All articles</a>
+
+      <p class="article-eyebrow">Road trips</p>
+      <h1 class="article-title">Should You Ship Your Car, Rent, Use Turo or Drive?</h1>
+      <div class="article-meta">
+        <span>December 28, 2026</span>
+        <span>8 min read</span>
+      </div>
+
+      <div class="article-body">
+        <p class="article-answer"><strong>Short answer: for a cross-country stay, fly and rent if you'll be gone under about 3 weeks, and take your own car if you'll be gone more than about 7.</strong> In between, a month on Turo can win. Shipping is rarely the cheapest way to get your car there. It's what you pay so that you don't have to drive it: about $1,406 each way coast to coast,<sup class="cite"><a href="#src-1">1</a></sup> and one to three weeks.<sup class="cite"><a href="#src-2">2</a></sup></p>
+
+        <h2>Which one is cheapest for your trip?</h2>
+        <p>Put in your own numbers. It starts with a 2,500-mile trip and a one-month stay, using published averages.</p>
+        <section class="decider" id="decider" aria-label="Ship, rent, Turo or drive calculator">
+          <div class="dc-grid">
+            <label for="d-miles">Miles, one way<input id="d-miles" type="number" inputmode="decimal" min="0" step="any" value="2500" max="3500"></label>
+            <label for="d-days">Days you'll be there<input id="d-days" type="number" inputmode="decimal" min="0" step="any" value="30" max="365"></label>
+            <label for="d-trip">Your car is<select id="d-trip"><option value="round">coming home again</option><option value="one">staying there (a move)</option></select></label>
+            <label for="d-people">People going<input id="d-people" type="number" inputmode="decimal" min="0" step="any" value="1" max="8"></label>
+            <label for="d-mpg">Your car's MPG<input id="d-mpg" type="number" inputmode="decimal" min="0" step="any" value="27.2" max="150"></label>
+            <label for="d-gas">Gas, $ a gallon<input id="d-gas" type="number" inputmode="decimal" min="0" step="any" value="3.32" max="15"></label>
+            <div class="dc-wide"><label for="d-quote">Your shipping quote, $ each way<input id="d-quote" type="number" inputmode="decimal" min="0" step="any" value="" placeholder="Leave blank to estimate"></label></div>
+          </div>
+          <details class="dc-more"><summary>Change the other prices</summary>
+            <div class="dc-grid">
+              <label for="d-size">Vehicle<select id="d-size"><option value="sedan">Sedan</option><option value="suv">SUV or pickup</option></select></label>
+              <label for="d-trailer">Trailer<select id="d-trailer"><option value="open">Open</option><option value="enclosed">Enclosed</option></select></label>
+              <label for="d-rent">Rental, $ a day<input id="d-rent" type="number" inputmode="decimal" min="0" step="any" value="65"></label>
+              <label for="d-turo">Turo, $ a day<input id="d-turo" type="number" inputmode="decimal" min="0" step="any" value="50"></label>
+              <label for="d-protect">Turo protection, $ a day<input id="d-protect" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+              <label for="d-turoFee">Turo trip fee, %<input id="d-turoFee" type="number" inputmode="decimal" min="0" step="any" value="15" max="100"></label>
+              <label for="d-turoOff">Turo discount at 30 days, %<input id="d-turoOff" type="number" inputmode="decimal" min="0" step="any" value="45" max="100"></label>
+              <label for="d-flyRound">Round-trip flight, $ each<input id="d-flyRound" type="number" inputmode="decimal" min="0" step="any" value="549"></label>
+              <label for="d-flyOne">One-way flight, $ each<input id="d-flyOne" type="number" inputmode="decimal" min="0" step="any" value="312"></label>
+              <label for="d-hotel">Hotel, $ a night<input id="d-hotel" type="number" inputmode="decimal" min="0" step="any" value="113"></label>
+              <label for="d-mph">Average speed, with stops<input id="d-mph" type="number" inputmode="decimal" min="0" step="any" value="60" max="80"></label>
+              <label for="d-hours">Hours of driving a day<input id="d-hours" type="number" inputmode="decimal" min="0" step="any" value="9" max="24"></label>
+              <label for="d-wear">Tires and upkeep, cents a mile<input id="d-wear" type="number" inputmode="decimal" min="0" step="any" value="11"></label>
+              <label for="d-local">Miles a day once there<input id="d-local" type="number" inputmode="decimal" min="0" step="any" value="30"></label>
+            </div>
+            <label class="dc-check" for="d-gap"><input type="checkbox" id="d-gap" checked> Rent a car while mine is on the truck</label>
+          </details>
+          <button type="button" class="dc-reset" id="d-reset">Start over</button>
+          <p class="dc-best" id="dc-best" aria-live="polite">Fly and use Turo is cheapest here, by about $540.</p>
+          <ol class="dc-rows" id="dc-rows"><li class="is-best"><div class="dc-line"><strong>Fly and use Turo</strong><b>$1,634</b></div><div class="dc-bar" aria-hidden="true"><i style="width:41%"></i></div><p>Turo $975, flights $549, gas there $110.</p><p class="dc-time">You have a car the day you land.</p></li><li class=""><div class="dc-line"><strong>Drive it yourself</strong><b>$2,174</b></div><div class="dc-bar" aria-hidden="true"><i style="width:54%"></i></div><p>gas $720, hotels $904, tires and upkeep $550.</p><p class="dc-time">About 42 hours at the wheel, or 5 days on the road, each way.</p></li><li class=""><div class="dc-line"><strong>Fly and rent</strong><b>$2,609</b></div><div class="dc-bar" aria-hidden="true"><i style="width:65%"></i></div><p>rental $1,950, flights $549, gas there $110.</p><p class="dc-time">You have a car the day you land.</p></li><li class=""><div class="dc-line"><strong>Ship your car</strong><b>$4,023</b></div><div class="dc-bar" aria-hidden="true"><i style="width:100%"></i></div><p>truck both ways $2,812, flights $549, rental while you wait $553, gas there $110.</p><p class="dc-time">Your car shows up 8 to 15 days after your pickup window opens. 0 hours at the wheel.</p></li></ol>
+          <h3>Where it tips</h3>
+          <ul class="dc-tips" id="dc-tips"><li><strong>Shipping vs. a rental:</strong> shipping costs less once you stay 52 days or more.</li><li><strong>Shipping vs. Turo:</strong> shipping costs less once you stay 104 days or more.</li><li><strong>Driving vs. a rental:</strong> driving costs less once you stay 24 days or more.</li><li><strong>Driving vs. Turo:</strong> driving costs less once you stay 47 days or more.</li><li><strong>Shipping vs. driving:</strong> shipping costs about $1,849 more and saves about 83 hours at the wheel. That works out to $22 an hour not to drive.</li></ul>
+          <p class="dc-note" id="dc-ship">Shipping is estimated at $1,406 each way. Published quotes for this kind of trip run about $1,050 to $1,800. Put in your own quote for a real answer.</p>
+          <p class="dc-note">Estimates, not quotes. Taxes, tolls, food and young-driver fees aren't counted. <a href="#assumes">See every number behind this.</a></p>
+        </section>
+
+        <h2>When does shipping beat renting?</h2>
+        <p>Here is the whole bill for a 2,500-mile trip each way, one person, with your car coming home at the end. The cheapest in each row is in green.</p>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col">Stay</th><th scope="col">Ship</th><th scope="col">Rent</th><th scope="col">Turo</th><th scope="col">Drive</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2 weeks</th><td>$3,965</td><td class="lo">$1,510</td><td>$1,545</td><td>$2,116</td></tr>
+            <tr><th scope="row">1 month</th><td>$4,023</td><td>$2,609</td><td class="lo">$1,634</td><td>$2,174</td></tr>
+            <tr><th scope="row">2 months</th><td>$4,133</td><td>$4,669</td><td>$2,719</td><td class="lo">$2,284</td></tr>
+            <tr><th scope="row">3 months</th><td>$4,243</td><td>$6,729</td><td>$3,804</td><td class="lo">$2,394</td></tr>
+            <tr><th scope="row">4 months</th><td>$4,353</td><td>$8,788</td><td>$4,888</td><td class="lo">$2,504</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li><strong>Shipping vs. a rental:</strong> shipping wins once you stay about 52 days, at $65 a day for the rental. If you find a rental for $37 a day, it takes about 85 days.</li>
+          <li><strong>Shipping vs. Turo:</strong> shipping wins once you stay about 104 days, because Turo gets much cheaper by the month.</li>
+          <li><strong>Driving vs. a rental:</strong> driving wins once you stay about 24 days.</li>
+          <li><strong>Shipping vs. driving:</strong> shipping costs about $1,849 more for the round trip and saves about 83 hours at the wheel. That's roughly $22 an hour to not look at the interstate. Some of us have paid more for less.</li>
+        </ul>
+        <p><strong>If you're moving for good, skip the rental math.</strong> A rental only fills in until your own car gets there. The real choice is shipping at about $2,380, with your flight and a rental while you wait, or driving at about $1,142 with gas and hotels.</p>
+
+        <h2>What shipping a car costs</h2>
+        <p>Kelley Blue Book collected quotes from eight companies for a midsize sedan on an open trailer.<sup class="cite"><a href="#src-1">1</a></sup> Transit times are from FreightWaves, and they start once the truck has your car.<sup class="cite"><a href="#src-3">3</a></sup></p>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col">Miles</th><th scope="col">Average</th><th scope="col">Quotes ran</th><th scope="col">On the truck</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">500</th><td>$751</td><td>$650 to $890</td><td>1 to 2 days</td></tr>
+            <tr><th scope="row">1,000</th><td>$1,020</td><td>$800 to $1,350</td><td>2 to 4 days</td></tr>
+            <tr><th scope="row">2,500</th><td>$1,406</td><td>$1,050 to $1,800</td><td>7 to 10 days</td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li><strong>SUVs cost more.</strong> Over 1,500 miles, FreightWaves puts SUVs at $1,200 to $3,200 or more, against $1,050 to $3,000 for a sedan.<sup class="cite"><a href="#src-3">3</a></sup></li>
+          <li><strong>Enclosed trailers</strong> add 50% or more.<sup class="cite"><a href="#src-1">1</a></sup> They make sense for a car you'd be upset to see dusty.</li>
+          <li><strong>Timing matters.</strong> Prices are highest in spring and summer. Booking two to four weeks ahead helps.<sup class="cite"><a href="#src-3">3</a></sup></li>
+        </ul>
+
+        <!-- real-quotes:start  Add new quotes as list items here. Keep the company, the route and the car out unless the owner OKs them. -->
+        <h3>Two real quotes, for a reality check</h3>
+        <p>We were given these in December 2026. Neither one is a booking, and two quotes aren't a typical price.</p>
+        <ul>
+          <li><strong>Quote 1, $2,150:</strong> an SUV going cross-country on an open trailer, door to door, 7 to 10 days in transit, insurance included. An enclosed trailer was $1,225 more, or $3,375.</li>
+          <li><strong>Quote 2, $1,735:</strong> an open trailer, door to door, marked down from $1,885. The carrier gets assigned closer to pickup, and no transit time was given.</li>
+        </ul>
+        <p>We can't say yet that both cover the same route, so don't read the gap as one company being cheaper. The first is above every quote Kelley Blue Book got for its sedan and well inside the FreightWaves range for an SUV. Get your own quotes before you trust any average, ours included.</p>
+        <!-- real-quotes:end -->
+
+        <h2>How long shipping takes</h2>
+        <p>Plan on one to three weeks for a cross-country trip.<sup class="cite"><a href="#src-2">2</a></sup> There are two waits, and people tend to forget the first.</p>
+        <ul>
+          <li><strong>Waiting for the truck:</strong> usually a pickup window of 1 to 5 business days, not a set hour.<sup class="cite"><a href="#src-3">3</a></sup></li>
+          <li><strong>Riding on the truck:</strong> 7 to 10 days for 2,000 miles or more.<sup class="cite"><a href="#src-3">3</a></sup> Bad weather, holidays and weekends can add to that.<sup class="cite"><a href="#src-2">2</a></sup></li>
+        </ul>
+        <p>Driving the same 2,500 miles takes about 42 hours at the wheel. At 9 hours a day, that's 5 days. So your car gets there sooner if you drive it. You just have to be in it.</p>
+
+        <h2>What a rental or Turo costs</h2>
+        <p><strong>Rentals:</strong> NerdWallet found an average of $436 to $509 for a week in an economy car, depending on how far ahead you book. That's about $62 to $73 a day. Neighborhood locations were 19% to 38% cheaper than airports.<sup class="cite"><a href="#src-4">4</a></sup> KAYAK shows a lower average for rentals over 30 days, about $30 a day,<sup class="cite"><a href="#src-5">5</a></sup> so shop around before you use our $65. Airport fees alone can add more than 35% to a $50 day.<sup class="cite"><a href="#src-6">6</a></sup></p>
+        <p><strong>Turo:</strong> the middle advertised price for a car was $48 a day in Chicago<sup class="cite"><a href="#src-7">7</a></sup> and $56 in New York.<sup class="cite"><a href="#src-8">8</a></sup> Then come the trip fee, protection, taxes and sometimes delivery.<sup class="cite"><a href="#src-9">9</a></sup> The trip fee can be anywhere from 2.5% to 100% of the trip price, and protection starts at $10 a day.<sup class="cite"><a href="#src-10">10</a></sup></p>
+        <p><strong>The one-month trick:</strong> on Turo trips of a month or longer, the trip fee drops to zero in most places, protection costs half as much, and Turo suggests that hosts take 45% off. It pairs that with an 1,800-mile limit.<sup class="cite"><a href="#src-11">11</a></sup> The discount is up to the host, so check the total on the car you want.</p>
+        <p>Check your insurance too. Many credit cards that cover a rental don't cover Turo.<sup class="cite"><a href="#src-10">10</a></sup> Here's <a href="/rental-car-insurance-credit-card/">how credit card rental coverage works</a>.</p>
+
+        <h2>What driving it yourself costs</h2>
+        <p>Regular gas averaged $3.32 a gallon on December 21, 2026.<sup class="cite"><a href="#src-12">12</a></sup> At 27.2 miles per gallon, the average for a new vehicle,<sup class="cite"><a href="#src-13">13</a></sup> here's one 2,500-mile trip:</p>
+        <ul>
+          <li><strong>Gas:</strong> about $305. Every 50 cents on the price of gas moves that by about $46.</li>
+          <li><strong>Hotels:</strong> 4 nights at $113, about $452.<sup class="cite"><a href="#src-14">14</a></sup></li>
+          <li><strong>Tires and upkeep:</strong> about $275, at 11 cents a mile.<sup class="cite"><a href="#src-15">15</a></sup></li>
+        </ul>
+        <p>AAA suggests a break every two hours or 100 miles.<sup class="cite"><a href="#src-16">16</a></sup> Extra miles also take something off what your car is worth, and we haven't counted that. If you're crossing mountains in winter, <a href="/check-road-conditions-before-a-trip/">check the roads before you commit</a> to a date.</p>
+        <p>One shortcut worth knowing: Amtrak's Auto Train carries you and your car between Lorton, Virginia, and Sanford, Florida, in about 17 hours. The car costs $285 to $295 on top of your ticket.<sup class="cite"><a href="#src-1">1</a></sup></p>
+
+        <h2>Before you book a shipper</h2>
+        <ol>
+          <li><strong>Ask if the price can change.</strong> Many companies are brokers. They give you a price, then find a carrier to haul the car. If no carrier takes the job at that price, the broker may raise it.<sup class="cite"><a href="#src-17">17</a></sup> Move.org says final bills can run 25% to 50% over the first quote.<sup class="cite"><a href="#src-18">18</a></sup> Get it in writing that your price holds through pickup, or what happens if it doesn't.</li>
+          <li><strong>Look up the MC number.</strong> Brokers and carriers that cross state lines have to be registered with the federal government.<sup class="cite"><a href="#src-19">19</a></sup> Search the number at <a href="https://safer.fmcsa.dot.gov/" target="_blank" rel="noopener">safer.fmcsa.dot.gov</a>.</li>
+          <li><strong>Ask how the driver gets paid.</strong> The balance is often due at delivery by cash, cashier's check or money order. A big deposit up front is a warning sign.<sup class="cite"><a href="#src-20">20</a></sup></li>
+          <li><strong>Ask what canceling costs,</strong> before and after a carrier is assigned. There can be a fee once one is on the way.<sup class="cite"><a href="#src-17">17</a></sup></li>
+          <li><strong>Empty the car.</strong> The carrier's insurance covers the car, not what's inside it.<sup class="cite"><a href="#src-21">21</a></sup></li>
+          <li><strong>Take photos at both ends.</strong> Write any new damage on the delivery paperwork, called the bill of lading, before you sign it.<sup class="cite"><a href="#src-22">22</a></sup></li>
+        </ol>
+
+        <h2 id="assumes">What the decider assumes</h2>
+        <ul>
+          <li><strong>Shipping:</strong> the Kelley Blue Book averages above, with straight lines between them.<sup class="cite"><a href="#src-1">1</a></sup> An SUV adds $150, from the low end of the FreightWaves ranges.<sup class="cite"><a href="#src-3">3</a></sup> Enclosed adds 50%.<sup class="cite"><a href="#src-1">1</a></sup></li>
+          <li><strong>Rental while you wait:</strong> the middle of the time on the truck, on the way there only. It assumes you fly out when the truck leaves.</li>
+          <li><strong>Rental:</strong> $65 a day, inside NerdWallet's range.<sup class="cite"><a href="#src-4">4</a></sup> No monthly discount.</li>
+          <li><strong>Turo:</strong> $50 a day plus $10 for protection. The 15% trip fee is our guess, since the real one changes by trip. From 30 days it uses the monthly terms above.<sup class="cite"><a href="#src-11">11</a></sup></li>
+          <li><strong>Flights:</strong> $549 round trip or $312 one way for each person, the U.S. averages for spring 2026.<sup class="cite"><a href="#src-23">23</a></sup></li>
+          <li><strong>Driving:</strong> an average of 60 mph with stops, 9 hours a day, and one hotel room for up to four people. The speed and hours are our own round numbers.</li>
+          <li><strong>Gas:</strong> counted for every option. We assume you drive 30 miles a day once you're there, at the same MPG in every car.</li>
+          <li><strong>Not counted:</strong> taxes, tolls, food, parking, rides to the airport, young-driver fees, and what your car loses in value from the extra miles.</li>
+        </ul>
+
+        <h2>How MileCheck helps</h2>
+        <p>If you decide to drive, MileCheck shows the crashes, closures and roadwork that state DOTs post, placed by mile marker, in all 50 states. Look before you leave, or hand it to your passenger. If the truck is doing the driving, enjoy your flight.</p>
+
+        <h2>Keep reading</h2>
+        <p><a href="/gas-prices/">Gas prices by state</a> &nbsp;&#183;&nbsp; <a href="/check-road-conditions-before-a-trip/">How to check road conditions before a trip</a> &nbsp;&#183;&nbsp; <a href="/rental-car-toll-pass/">Rental car toll passes</a> &nbsp;&#183;&nbsp; <a href="/rental-car-insurance-credit-card/">Rental insurance and credit cards</a> &nbsp;&#183;&nbsp; <a href="/drive-or-fly-seattle-portland/">Drive or fly, Seattle to Portland</a></p>
+
+        <h2 id="sources">Sources</h2>
+        <ol class="article-sources">
+          <li id="src-1"><a href="https://www.kbb.com/car-advice/costs-shipping-vehicle" target="_blank" rel="noopener">How much does it cost to ship a car?</a>, Kelley Blue Book, updated November 10, 2026. Quotes from eight companies for a 2025 Honda Accord on an open trailer.</li>
+          <li id="src-2"><a href="https://www.freightwaves.com/checkpoint/how-long-ship-car/" target="_blank" rel="noopener">How long does it take to ship a car?</a>, FreightWaves Checkpoint, December 10, 2026.</li>
+          <li id="src-3"><a href="https://www.freightwaves.com/checkpoint/cost-to-ship-car/" target="_blank" rel="noopener">Cost to ship a car</a>, FreightWaves Checkpoint, updated December 22, 2026.</li>
+          <li id="src-4"><a href="https://nerdwallet.com/article/travel/car-rental-pricing-statistics" target="_blank" rel="noopener">Car rental pricing statistics</a>, NerdWallet, updated October 22, 2026. 1,884 quotes across 20 cities, collected in late August and early September.</li>
+          <li id="src-5"><a href="https://www.kayak.com/Long-Term-Car-Rentals.lt-fd.ksp" target="_blank" rel="noopener">Long-term car rentals</a>, KAYAK, read December 28, 2026. The average it shows for rentals over 30 days in the last two weeks.</li>
+          <li id="src-6"><a href="https://www.autorentalnews.com/articles/how-much-do-airport-fees-add-to-a-car-rental" target="_blank" rel="noopener">How much do airport fees add to a car rental?</a>, Auto Rental News, December 24, 2026.</li>
+          <li id="src-7"><a href="https://carlyle.vin/market-notes/2026-10-19-chicago-car" target="_blank" rel="noopener">Chicago car market note</a>, Carlyle, advertised Turo day rates on September 6, 2026. Not affiliated with Turo.</li>
+          <li id="src-8"><a href="https://carlyle.vin/market-notes/2026-10-01-new-york-car" target="_blank" rel="noopener">New York car market note</a>, Carlyle, advertised Turo day rates on September 6, 2026. Not affiliated with Turo.</li>
+          <li id="src-9"><a href="https://help.turo.com/en_us/trip-costs-guests-Syxm4NeNq.md" target="_blank" rel="noopener">Trip costs for guests</a>, Turo Help.</li>
+          <li id="src-10"><a href="https://www.nerdwallet.com/article/travel/pros-and-cons-turo" target="_blank" rel="noopener">Pros and cons of Turo</a>, NerdWallet, November 30, 2026.</li>
+          <li id="src-11"><a href="https://turo.com/us/en/car-rental/united-states/host-hub/updates/three-improvements-to-monthly-trips" target="_blank" rel="noopener">Three improvements to monthly trips</a>, Turo host hub, June 15, 2026.</li>
+          <li id="src-12"><a href="https://usgasgauge.com/gas-prices/this-week" target="_blank" rel="noopener">Gas prices this week</a>, U.S. Energy Information Administration survey for December 21, 2026, as republished by US Gas Gauge.</li>
+          <li id="src-13"><a href="https://www.epa.gov/automotive-trends/highlights-automotive-trends-report" target="_blank" rel="noopener">Highlights of the Automotive Trends Report</a>, U.S. Environmental Protection Agency. Average for new 2024 vehicles.</li>
+          <li id="src-14"><a href="https://marylandmatters.org/2026/09/04/federal-employee-per-diem-rates-will-tick-up-slightly-in-2027/" target="_blank" rel="noopener">Federal employee per diem rates will tick up slightly in 2027</a>, Maryland Matters, September 4, 2026. The standard federal lodging rate.</li>
+          <li id="src-15"><a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf" target="_blank" rel="noopener">Your Driving Costs fact sheet</a>, AAA, September 2025. Maintenance, repair and tires, 11.04 cents a mile.</li>
+          <li id="src-16"><a href="https://northdakota.aaa.com/Safety/drowsydriving.aspx" target="_blank" rel="noopener">Tips to avoid driving drowsy</a>, AAA.</li>
+          <li id="src-17"><a href="https://www.move.org/why-car-shipping-quote-increase" target="_blank" rel="noopener">Why did my car shipping quote increase?</a>, Move.org, February 27, 2026.</li>
+          <li id="src-18"><a href="https://move.org/car-shipping-pricing-details" target="_blank" rel="noopener">How does car shipping pricing work?</a>, Move.org.</li>
+          <li id="src-19"><a href="https://www.fmcsa.dot.gov/protect-your-move/resources/consumer-advisory-automobile-transporters" target="_blank" rel="noopener">Consumer advisory: automobile transporters</a>, Federal Motor Carrier Safety Administration.</li>
+          <li id="src-20"><a href="https://www.freightwaves.com/checkpoint/car-shipping-scams/" target="_blank" rel="noopener">Car shipping scams</a>, FreightWaves Checkpoint, December 10, 2026.</li>
+          <li id="src-21"><a href="https://help.webautotransport.com/article/43-what-is-not-covered-by-car-shipping-insurance" target="_blank" rel="noopener">What is not covered by car shipping insurance?</a>, Web Auto Transport help center.</li>
+          <li id="src-22"><a href="https://www.freightwaves.com/checkpoint/file-car-shipping-damage-claim/" target="_blank" rel="noopener">How to file a car shipping damage claim</a>, FreightWaves Checkpoint.</li>
+          <li id="src-23"><a href="https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-increased-20-first-quarter-2026" target="_blank" rel="noopener">Second quarter 2026 average air fare</a>, Bureau of Transportation Statistics, September 29, 2026.</li>
+        </ol>
+      </div>
+      <div class="article-cta">
+        <h3>Driving it? See the closure before you reach it.</h3>
+        <p>Real-time mile markers in all 50 US states, plus live state DOT feeds. On iPhone and Android.</p>
+        <a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=blog-ship-your-car-or-rent-turo-or-drive&mt=8" class="btn btn-primary" target="_blank" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dblog-ship-your-car-or-rent-turo-or-drive" class="btn btn-primary" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
+  </main>
+
+<!-- footer-hub:start -->
+<nav class="mc-hub" aria-label="Browse road conditions, cameras, chain laws and passes">
+  <style>
+    .mc-hub{background:#F4F8F6;border-top:1px solid #E4EAE6;padding:28px 0 22px;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#1b2420;}
+    .mc-hub-in{max-width:1160px;margin:0 auto;padding:0 20px;}
+    .mc-hub-t{font-size:15px;font-weight:800;margin:0 0 12px;}
+    .mc-hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 28px;}
+    .mc-hub-g summary{cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5560;padding:10px 0;min-height:44px;display:flex;align-items:center;list-style:none;}
+    .mc-hub-g summary::-webkit-details-marker{display:none;}
+    .mc-hub-g ul{list-style:none;margin:0 0 14px;padding:0;}
+    .mc-hub-g li{margin:0;}
+    .mc-hub-g a{display:flex;align-items:center;min-height:44px;font-size:14.5px;line-height:1.35;padding:0;color:#0f6b3f;text-decoration:none;}
+    .mc-hub-g a:hover{text-decoration:underline;}
+    @media(max-width:900px){.mc-hub-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:560px){.mc-hub-grid{grid-template-columns:1fr;gap:0;}.mc-hub-g{border-bottom:1px solid #E4EAE6;}.mc-hub-g summary::after{content:"+";margin-left:auto;font-size:18px;}.mc-hub-g[open] summary::after{content:"\2212";}.mc-hub-g a{padding:11px 0;}}
+  </style>
+  <div class="mc-hub-in">
+    <p class="mc-hub-t">Find your road</p>
+    <div class="mc-hub-grid">
+      <details class="mc-hub-g" open>
+        <summary>Road conditions</summary>
+        <ul>
+          <li><a href="/road-conditions/">Road conditions in all 50 states</a></li>
+          <li><a href="/road-conditions/washington/">Washington road conditions</a></li>
+          <li><a href="/road-conditions/oregon/">Oregon road conditions</a></li>
+          <li><a href="/road-conditions/california/">California road conditions</a></li>
+          <li><a href="/road-conditions/colorado/">Colorado road conditions</a></li>
+          <li><a href="/road-conditions/montana/">Montana road conditions</a></li>
+          <li><a href="/road-conditions/idaho/">Idaho road conditions</a></li>
+          <li><a href="/road-conditions/utah/">Utah road conditions</a></li>
+          <li><a href="/road-conditions/nevada/">Nevada road conditions</a></li>
+          <li><a href="/road-conditions/new-york/">New York road conditions</a></li>
+          <li><a href="/road-conditions/minnesota/">Minnesota road conditions</a></li>
+          <li><a href="/road-conditions/pennsylvania/">Pennsylvania road conditions</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Highway cameras</summary>
+        <ul>
+          <li><a href="/cameras/">Highway cameras by state and city</a></li>
+          <li><a href="/cameras/washington/">Washington cameras</a></li>
+          <li><a href="/cameras/oregon/">Oregon cameras</a></li>
+          <li><a href="/cameras/california/">California cameras</a></li>
+          <li><a href="/cameras/utah/">Utah cameras</a></li>
+          <li><a href="/cameras/idaho/">Idaho cameras</a></li>
+          <li><a href="/cameras/montana/">Montana cameras</a></li>
+          <li><a href="/cameras/nevada/">Nevada cameras</a></li>
+          <li><a href="/cameras/arizona/">Arizona cameras</a></li>
+          <li><a href="/cameras/new-york/">New York cameras</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Chain laws</summary>
+        <ul>
+          <li><a href="/chain-laws/">Chain and traction laws by state</a></li>
+          <li><a href="/chain-laws/washington/">Washington chain law</a></li>
+          <li><a href="/chain-laws/oregon/">Oregon chain law</a></li>
+          <li><a href="/chain-laws/california/">California chain law</a></li>
+          <li><a href="/chain-laws/colorado/">Colorado chain law</a></li>
+          <li><a href="/chain-laws/idaho/">Idaho chain law</a></li>
+          <li><a href="/chain-laws/montana/">Montana chain law</a></li>
+          <li><a href="/chain-laws/nevada/">Nevada chain law</a></li>
+          <li><a href="/chain-laws/utah/">Utah chain law</a></li>
+          <li><a href="/chain-laws/wyoming/">Wyoming chain law</a></li>
+          <li><a href="/chain-laws/british-columbia/">British Columbia chain law</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Mountain passes</summary>
+        <ul>
+          <li><a href="/passes/">Mountain passes</a></li>
+          <li><a href="/passes/snoqualmie/">Snoqualmie Pass</a></li>
+          <li><a href="/passes/stevens/">Stevens Pass</a></li>
+          <li><a href="/passes/donner/">Donner Pass</a></li>
+          <li><a href="/passes/grapevine/">The Grapevine</a></li>
+          <li><a href="/passes/cajon/">Cajon Pass</a></li>
+          <li><a href="/passes/eisenhower/">Eisenhower Tunnel</a></li>
+          <li><a href="/passes/vail/">Vail Pass</a></li>
+          <li><a href="/passes/siskiyou/">Siskiyou Summit</a></li>
+          <li><a href="/passes/parleys/">Parleys Summit</a></li>
+          <li><a href="/passes/little-cottonwood/">Little Cottonwood Canyon</a></li>
+          <li><a href="/passes/loveland/">Loveland Pass</a></li>
+          <li><a href="/passes/berthoud/">Berthoud Pass</a></li>
+          <li><a href="/passes/teton/">Teton Pass</a></li>
+          <li><a href="/passes/togwotee/">Togwotee Pass</a></li>
+          <li><a href="/passes/echo-summit/">Echo Summit</a></li>
+          <li><a href="/passes/blewett/">Blewett Pass</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Interstate corridors</summary>
+        <ul>
+          <li><a href="/corridors/">Interstate corridors</a></li>
+          <li><a href="/corridors/i-5/">I-5 conditions</a></li>
+          <li><a href="/corridors/i-90/">I-90 conditions</a></li>
+          <li><a href="/corridors/i-80/">I-80 conditions</a></li>
+          <li><a href="/corridors/i-70/">I-70 conditions</a></li>
+          <li><a href="/corridors/i-15/">I-15 conditions</a></li>
+          <li><a href="/corridors/i-95/">I-95 conditions</a></li>
+          <li><a href="/corridors/i-75/">I-75 conditions</a></li>
+          <li><a href="/corridors/i-10/">I-10 conditions</a></li>
+          <li><a href="/corridors/i-40/">I-40 conditions</a></li>
+          <li><a href="/corridors/i-94/">I-94 conditions</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Closures, rest areas and help</summary>
+        <ul>
+          <li><a href="/closures/">US closures map</a></li>
+          <li><a href="/storms/">Storm conditions by state</a></li>
+          <li><a href="/seasonal/">Roads that close for winter</a></li>
+          <li><a href="/chains/">Chain control map</a></li>
+          <li><a href="/snowplows/">Snowplow map</a></li>
+          <li><a href="/ski/">Ski resort roads</a></li>
+          <li><a href="/rest-areas/">Rest area rules by state</a></li>
+          <li><a href="/how-long-do-crashes-take-to-clear/">How long crashes take to clear</a></li>
+          <li><a href="/border-wait-times/">Border wait times</a></li>
+          <li><a href="/report-location/">How to report your location</a></li>
+          <li><a href="/how-do-i-tell-911-where-i-am-on-the-highway/">How to tell 911 where you are</a></li>
+          <li><a href="/what-should-i-do-if-i-break-down-on-the-interstate/">What to do if you break down</a></li>
+          <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
+</nav>
+<!-- footer-hub:end -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="../assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
+          <p class="footer-tagline">Mile markers in all 50 US states.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Get the app</p>
+          <ul class="footer-list">
+            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=blog-ship-your-car-or-rent-turo-or-drive&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dblog-ship-your-car-or-rent-turo-or-drive" target="_blank" rel="noopener">Google Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Help &amp; legal</p>
+          <ul class="footer-list">
+            <li><a href="/data-sources/">Data sources</a></li>
+            <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">B2B Opportunities</p>
+          <ul class="footer-list">
+            <li><a href="../index.html#b2b">Partner info</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Follow</p>
+          <ul class="footer-list">
+            <li><a href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/share/1FT9JtkH5D/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/company/milecheck" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.reddit.com/user/MileCheckApp/" target="_blank" rel="noopener">Reddit</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations. Built for highway travelers &mdash; use responsibly.</p>
+      <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+  </footer>
+
+  <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");});}})();</script>
+<script src="/assets/text-size.js" defer></script>
+</body>
+</html>
