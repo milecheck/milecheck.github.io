@@ -10,6 +10,8 @@
      ?b=i84-pendleton (any road board)   ?case=live|open|closure|seasonal|long|camfail|camsdown|old|down
      Every case but "live" is made up and says so at the top of the page. -->
 <style>
+/* phones float the scroll bar over the page; do the same here so widths match a real phone */
+@media(max-width:639px){html{scrollbar-width:none}}
 :root{--bg:#f3f1e8;--panel:#fff;--line:#dcd6c6;--dim:#5f5a4f;--ink:#14140f;--green:#0f7a4f;--amber:#8f5a00;--red:#b92a18;--blue:#24608f}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -264,6 +266,10 @@ const clock=s=>new Date(s*1e3).toLocaleTimeString([],{hour:"numeric",minute:"2-d
 const SEASON=/closed for the (season|winter)|seasonal(ly)? clos|winter closure/i;
 /* --- cameras. The time comes from the headers MileCheck's own server already sends --- */
 const FAIL=new Set();let failLeft=CASE==="camfail"?2:0;
+/* Look at the middle of the picture: nearly all pure white is a "no picture" card, nearly all black is night with no light. */
+function glance(i){
+  try{const c=document.createElement("canvas");c.width=48;c.height=36;const x=c.getContext("2d");x.drawImage(i,0,0,48,36);const d=x.getImageData(4,8,40,20).data;let w=0,k=0;for(let j=0;j<d.length;j+=4){const v=(d[j]*3+d[j+1]*6+d[j+2])/10;if(v>248)w++;if(v<30)k++}return{blank:w/800>.7,dark:k/800>.985}}catch(e){return{}}
+}
 async function loadCam(c){
   if(CASE==="camsdown")throw 0;
   if(FAIL.has(c.file))throw 0;
@@ -273,9 +279,10 @@ async function loadCam(c){
   const h=k=>parseInt(r.headers.get(k)||"0",10),b=await r.blob(),u=URL.createObjectURL(b);
   const i=new Image();await new Promise((y,n)=>{i.onload=y;i.onerror=n;i.src=u});
   if(i.naturalWidth===540&&i.naturalHeight===330)throw 0; /* the DOT's "no picture" card */
+  const look=glance(i);if(look.blank)throw 0; /* the DOT's white "currently unavailable" card */
   let got=h("X-Camera-Captured-At"),src=h("X-Camera-Source-Time"),stale=r.headers.get("X-Camera-Stale")==="true";
   if(CASE==="old"){src=Math.floor(Date.now()/1e3)-9300;got=src;stale=true}
-  return{u,got,src,stale,w:i.naturalWidth,h:i.naturalHeight};
+  return{u,got,src,stale,dark:look.dark,w:i.naturalWidth,h:i.naturalHeight};
 }
 function camTime(t){
   const s=t.src||t.got,now=Date.now()/1e3;
@@ -285,12 +292,12 @@ function camTime(t){
 }
 const order=P.cameras.filter(c=>dist(c.mp)<=NEAR_MI).sort((a,b)=>dist(a.mp)-dist(b.mp));
 const used=new Set();
-async function fill(el,list,want){
-  const gone=[];let n=0;const slots=[];
+async function fill(el,list,want,main){
+  const gone=[];let skip=main?3:0;let n=0;const slots=[];
   for(let i=0;i<want&&i<list.length;i++){const d=document.createElement("div");d.className="card cam";d.innerHTML='<div class="ph">Loading camera</div>';el.append(d);slots.push(d)}
   for(const c of list){if(n>=want)break;if(used.has(c.file))continue;used.add(c.file);
-    try{const t=await loadCam(c),[w,old]=camTime(t);
-      slots[n].innerHTML='<img alt="'+esc(P.dot+" camera at "+c.name)+'" width="'+t.w+'" height="'+t.h+'" src="'+t.u+'"><div class="cp"><div class="cn">'+esc(c.name)+" <span>"+away(c.mp)+'</span></div><div class="ct'+(old?" old":"")+'">'+esc(w)+"</div></div>";n++}
+    try{const t=await loadCam(c);if(t.dark&&skip-->0){used.delete(c.file);continue}const [w,old]=camTime(t);
+      slots[n].innerHTML='<img alt="'+esc(P.dot+" camera at "+c.name)+'" width="'+t.w+'" height="'+t.h+'" src="'+t.u+'"><div class="cp"><div class="cn">'+esc(c.name)+" <span>"+away(c.mp)+'</span></div><div class="ct'+(old?" old":"")+'">'+esc(w)+(t.dark?". Too dark to see the road.":"")+"</div></div>";n++}
     catch(e){gone.push(c)}}
   slots.slice(n).forEach(s=>s.remove());
   if(gone.length&&(CASE.startsWith("cam")||!n)){const g=document.createElement("div");g.className="card gone";g.innerHTML=n?"<b>"+gone.map(c=>esc(c.name)).join(gone.length>2?", ":" and ")+"</b> "+(gone.length>1?"aren't":"isn't")+" loading right now.":"<b>Cameras aren't loading right now.</b> Trying again every minute.";el.append(g)}
@@ -329,7 +336,7 @@ async function run(){
   if(CASE==="live"){try{({alerts,winter}=await readReports())}catch(e){down=true}}else if(!down)alerts=example();
   alerts=tidy(alerts);alerts.down=down;status(alerts,winter,down);$("up").textContent=down?"":P.dot+" reports checked at "+clock(Date.now()/1e3);
   const D=drawSide("dec",alerts),I=drawSide("inc",alerts);
-  $("hero").innerHTML="";await fill($("hero"),order,1);
+  $("hero").innerHTML="";await fill($("hero"),order,1,true);if(!$("hero").querySelector("img"))await fill($("hero"),order,1);
   const more=(el,l)=>{const rest=l.filter(c=>!used.has(c.file));if(!rest.length||CASE==="camsdown")return;const b=document.createElement("button");b.className="btn";b.textContent="Show "+rest.length+" more "+(rest.length>1?"cameras":"camera");b.onclick=()=>{b.remove();fill(el,rest,rest.length)};el.append(b)};
   const dl=order.filter(c=>c.mp<=P.mile),il=order.filter(c=>c.mp>P.mile);
   await fill(D,dl,2);more(D,dl);await fill(I,il,2);more(I,il);
