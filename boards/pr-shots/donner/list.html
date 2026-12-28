@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>I-80 camera list (test tool, not a live page)</title>
+<pre id="o" style="white-space:pre-wrap;font:12px monospace">loading</pre>
+<script>
+(async()=>{const o=document.getElementById('o'),W='https://api.milecheckapp.com',L=[];
+const g=async p=>{try{const r=await fetch(W+p);return await r.json()}catch(e){return {err:String(e)}}};
+const [c,i,k]=await Promise.all([g('/cameras?state=CA'),g('/incidents?state=CA'),g('/conditions?state=CA')]);
+const near=(a,b)=>a>38.95&&a<39.6&&b>-121.05&&b<-119.9;
+const cs=(c.cameras||c.data||[]);L.push('cameras '+cs.length+' keys '+Object.keys(c)+(c.err||''));if(cs[0])L.push(JSON.stringify(cs[0]));
+cs.filter(x=>near(+(x.lat??x.latitude),+(x.lon??x.longitude))&&/80/.test(JSON.stringify([x.title,x.route,x.id,x.imageUrl]))).forEach(x=>L.push([x.id,x.title,x.route,x.mileMarker??x.mm??x.milepost,x.lat??x.latitude,x.lon??x.longitude,x.isActive,x.imageUrl].join(' | ')));
+const is=(i['incident-reports']||[]).filter(r=>/(^|\D)0?80$/.test(String((r.location||{})['route-id'])));L.push('','incidents I-80 '+is.length+' of '+(i['incident-reports']||[]).length+(i.err||''));
+is.forEach(r=>{const s=(r.location||{})['start-location']||{};if(near(+s['start-lat'],+s['start-long']))L.push(JSON.stringify(r))});
+const ks=(k['road-weather-reports']||[]);L.push('','conditions '+ks.length+(k.err||''));ks.filter(r=>/80|donner/i.test(JSON.stringify(r))).slice(0,6).forEach(r=>L.push(JSON.stringify(r)));
+o.textContent=L.join('\n')})()
+</script>
