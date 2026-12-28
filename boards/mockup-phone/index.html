@@ -15,8 +15,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-wrap:break-word}
 .mk{background:#2b2a26;color:#fff;font-size:14px;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.mk b{color:#ffd98a}.mk label{display:flex;align-items:center;gap:6px}
-.mk select{font:inherit;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid #77736a;background:#fff;color:#14140f;max-width:100%}
+.mk b{color:#ffd98a}.mk>span{flex:1 1 100%}.mk select{flex:1 1 0;min-width:0;font:inherit;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid #77736a;background:#fff;color:#14140f;max-width:100%}
 .pg{max-width:1100px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 header .nm{font-size:18px;font-weight:800;min-width:0}
@@ -28,6 +27,7 @@ header .ck{font-size:18px;font-weight:800;white-space:nowrap;font-variant-numeri
 .st p{font-size:17px;line-height:1.35}
 .st .ck2{font-size:14px;color:var(--dim);margin-top:8px}
 .st a{color:var(--blue);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.st.wait{border-color:var(--line)}.st.wait h1{color:var(--dim)}
 .st.warn{border-color:var(--amber)}.st.warn h1{color:var(--amber)}
 .st.stop{border-color:var(--red)}.st.stop h1{color:var(--red)}
 .cam img{display:block;width:100%;height:auto;min-height:120px;background:#ddd8ca}
@@ -69,11 +69,11 @@ footer{font-size:14px;color:var(--dim)}footer p+p{margin-top:6px}
 </style>
 </head>
 <body>
-<div class="mk"><span id="mkT"></span><label>Board <select id="mkB"></select></label><label>Example <select id="mkC"></select></label></div>
+<div class="mk"><span id="mkT"></span><select id="mkB" aria-label="Board"></select><select id="mkC" aria-label="Example"></select></div>
 <main class="pg">
   <header><span class="nm" id="nm">Demo board</span><span class="ck" id="ck"></span></header>
-  <section class="card st" id="st" aria-live="polite"><div class="rd" id="rd"></div><h1 id="sv">Checking reports</h1><p id="sd"></p><div class="ck2" id="up"></div></section>
-  <section class="hero" id="hero"></section>
+  <section class="card st wait" id="st" aria-live="polite"><div class="rd" id="rd"></div><h1 id="sv">Checking reports</h1><p id="sd"></p><div class="ck2" id="up"></div></section>
+  <section class="hero" id="hero"><div class="card cam"><div class="ph">Loading camera</div></div></section>
   <section class="side dec" id="dec"></section>
   <section class="side inc" id="inc"></section>
   <section class="card ad"><div class="k">Example ad. This space is for the store's own ads.</div><h2>Hot coffee and breakfast sandwiches</h2><p>Made fresh inside, open until 10 PM</p></section>
@@ -327,7 +327,7 @@ async function run(){
   if(CASE==="live"){try{({alerts,winter}=await readReports())}catch(e){down=true}}else if(!down)alerts=example();
   alerts.down=down;status(alerts,winter,down);$("up").textContent=down?"":P.dot+" reports checked at "+clock(Date.now()/1e3);
   const D=drawSide("dec",alerts),I=drawSide("inc",alerts);
-  await fill($("hero"),order,1);
+  $("hero").innerHTML="";await fill($("hero"),order,1);
   const more=(el,l)=>{const rest=l.filter(c=>!used.has(c.file));if(!rest.length||CASE==="camsdown")return;const b=document.createElement("button");b.className="btn";b.textContent="Show "+rest.length+" more "+(rest.length>1?"cameras":"camera");b.onclick=()=>{b.remove();fill(el,rest,rest.length)};el.append(b)};
   const dl=order.filter(c=>c.mp<=P.mile),il=order.filter(c=>c.mp>P.mile);
   await fill(D,dl,2);more(D,dl);await fill(I,il,2);more(I,il);
