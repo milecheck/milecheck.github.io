@@ -55,7 +55,7 @@ let rep='';for(const p of pages)for(const m of mocks)for(const s of sizes){const
   const rid=(t.match(/alertRid:"([^"]+)"/)||[])[1]||'I84',mile=(t.match(/parseFloat\(_q\.get\("mp"\)\)\|\|(\d+)/)||[])[1]||210;
   const inj='<base href="https://milecheckapp.com/">'+(m?'<script>window.__MILE__='+mile+';('+stub.toString().replace('__RID__',rid)+')('+JSON.stringify(m)+')<\/script>':'');
   t=t.replace(/<head[^>]*>/i,x=>x+inj);
-  t=t.replace(/(["'])\/(boards|images)\//g,(x,a,b)=>a+location.origin+root+'/'+b+'/').replace("/boards/' + id + (qs","/boards/' + id + '.html' + (qs");
+  if(!/^https/.test(p))t=t.replace(/(["'])\/(boards|images)\//g,(x,a,b)=>a+location.origin+root+'/'+b+'/').replace("/boards/' + id + (qs","/boards/' + id + '.html' + (qs");
   if(OF)t=t.replace(/<!-- offer:(\w+) -->[\s\S]*?<!-- \/offer -->/g,(x,k)=>OF[k]||x);
   if(live&&q.get('r')!=='1'){fr.src=p;continue}
   await new Promise(ok=>{fr.onload=ok;if(live)fr.src=p;else fr.srcdoc=t});if(live){const e=Date.now()+25000;while(Date.now()<e){try{if(fr.contentDocument.body.dataset.ready)break}catch(x){break}await new Promise(r=>setTimeout(r,300))}}
