@@ -67,8 +67,8 @@
     '.mcs-card.mcs-r{left:10px;right:10px}.mcs-fb textarea{min-height:64px}.mcs-fb .mcs-row2{display:flex;gap:8px}.mcs-fb .mcs-row2 button{flex:1}.mcs-skip{min-height:44px;border:1px solid #c9ced6;border-radius:10px;background:#fff;color:#4a505c;font:600 15px system-ui,sans-serif;cursor:pointer}' +
     '@media(min-width:600px){.mcs-card{right:auto;left:16px;width:400px}.mcs-card.mcs-r{left:auto;right:84px}}' +
     // 12/27 (Leah picked option B): on phones the support note is a small vertical "Chip in" tab on the LEFT edge
-    // and Ask Roy is a 52px round bubble bottom-RIGHT. The tab never opens on its own. The ::after is an invisible 44px-wide hit area.
-    '@media(max-width:599px),(max-height:500px) and (max-width:950px){.mcs-tab{left:env(safe-area-inset-left,0px);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:34px;height:90px;min-height:0;padding:0;border:0;border-radius:0 10px 10px 0;background:#14502B;color:#fff;box-shadow:none;font:700 13px system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center}' +
+    // and Ask Roy is a 52px round bubble bottom-RIGHT. 12/27: the tab is 17px wide so it sits in the page margin (page text starts at 20px or more) and never hides letters. The tab never opens on its own. The ::after is an invisible 44px-wide hit area.
+    '@media(max-width:599px),(max-height:500px) and (max-width:950px){.mcs-tab{left:env(safe-area-inset-left,0px);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:17px;height:90px;min-height:0;padding:0;border:0;border-radius:0 8px 8px 0;background:#14502B;color:#fff;box-shadow:none;font:700 11px/1 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center}' +
     '.mcs-tab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.02em}.mcs-tab::after{content:"";position:absolute;top:0;bottom:0;left:0;width:44px}' +
     '.mcs-tab.mcs-away,html.mc-sheet-open .mcs-tab,.mcs-tab.mcs-clear{transform:translateX(-110%)}' +
     '.mcs-fab{width:52px;height:52px;right:calc(12px + env(safe-area-inset-right,0px))}.mcs-fab::after{content:"";position:absolute;inset:-4px}' +
