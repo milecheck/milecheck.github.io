@@ -113,7 +113,7 @@
     ly({ id: 'live-cam-c', type: 'circle', source: 'live-cam', minzoom: 9, filter: ['has', 'point_count'], layout: { visibility: vis('cam') }, paint: { 'circle-color': '#0e7490', 'circle-opacity': 0.8, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2, 'circle-radius': ['step', ['get', 'point_count'], 10, 25, 13, 100, 16, 400, 19] } });
     ly({ id: 'live-cam-n', type: 'symbol', source: 'live-cam', minzoom: 9, filter: ['has', 'point_count'], layout: { visibility: vis('cam'), 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['bold'], 'text-size': 11 }, paint: { 'text-color': '#fff' } });
     if (!m.hasImage('cam-pin')) m.addImage('cam-pin', camPin(), { pixelRatio: 2 });
-    ly({ id: 'live-cam', type: 'symbol', source: 'live-cam', minzoom: 9, filter: ['!', ['has', 'point_count']], layout: { visibility: vis('cam'), 'icon-image': 'cam-pin', 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.55, 14, 0.85, 17, 1], 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+    ly({ id: 'live-cam', type: 'symbol', source: 'live-cam', minzoom: 9, filter: ['!', ['has', 'point_count']], layout: { visibility: vis('cam'), 'icon-image': 'cam-pin', 'icon-size': ['interpolate', ['linear'], ['zoom'], 9, 0.7, 13, 1], 'icon-allow-overlap': false, 'icon-ignore-placement': false } });
     sc('live-plow', d.plow);
     ly({ id: 'live-plow', type: 'circle', source: 'live-plow', layout: { visibility: vis('plow') }, paint: { 'circle-color': '#0369a1', 'circle-radius': 6, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
     sc('live-border', d.border);
@@ -125,7 +125,7 @@
       m._liveClick = 1;
       m.on('click', function (e) {
         var q = ['live-cam-c', 'live-cam', 'live-border', 'live-fire', 'live-plow', 'live-per-f', 'live-warn-f'].filter(function (x) { return m.getLayer(x) && m.getLayoutProperty(x, 'visibility') === 'visible'; });
-        var p = e.point, fs = m.queryRenderedFeatures([[p.x - 8, p.y - 8], [p.x + 8, p.y + 8]], { layers: q });
+        var p = e.point, fs = m.queryRenderedFeatures([[p.x - 22, p.y - 22], [p.x + 22, p.y + 22]], { layers: q });
         if (!fs.length) return; var f = fs[0], pr = f.properties;
         if (f.layer.id === 'live-cam-c') { m.getSource('live-cam').getClusterExpansionZoom(pr.cluster_id).then(function (z) { m.easeTo({ center: f.geometry.coordinates, zoom: z + 0.5 }); }); return; }
         var h;
@@ -161,13 +161,14 @@
   }
 
 
-  // Camera pin: white camera glyph in a teal circle (Leah 12/26). 2x canvas, 22 px on screen at full size.
+  // Camera symbol (Leah 12/27, option A): white circle, 3 px #444 ring, dark camera outline. 52 px canvas at pixelRatio 2 = 26 px on screen.
   function camPin() {
-    var S = 44, c = document.createElement('canvas'); c.width = c.height = S; var g = c.getContext('2d');
-    g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 2, 0, Math.PI * 2); g.fillStyle = '#0e7490'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
-    g.fillStyle = '#fff'; g.beginPath(); g.roundRect ? g.roundRect(10, 16, 18, 13, 2.5) : g.rect(10, 16, 18, 13); g.fill();
-    g.beginPath(); g.moveTo(28, 20); g.lineTo(35, 16); g.lineTo(35, 29); g.lineTo(28, 25); g.closePath(); g.fill();
-    g.fillStyle = '#0e7490'; g.beginPath(); g.arc(19, 22.5, 3.2, 0, Math.PI * 2); g.fill();
+    var S = 52, c = document.createElement('canvas'); c.width = c.height = S; var g = c.getContext('2d');
+    g.beginPath(); g.arc(26, 26, 23, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#444'; g.stroke();
+    g.lineWidth = 2.4; g.lineJoin = 'round'; g.strokeStyle = '#333';
+    g.beginPath(); g.moveTo(20, 18.5); g.lineTo(22.5, 15); g.lineTo(29.5, 15); g.lineTo(32, 18.5); g.stroke();
+    g.beginPath(); g.roundRect ? g.roundRect(14, 18.5, 24, 16, 3) : g.rect(14, 18.5, 24, 16); g.stroke();
+    g.beginPath(); g.arc(26, 26.5, 4.6, 0, Math.PI * 2); g.stroke();
     return g.getImageData(0, 0, S, S);
   }
   window.MCLiveLayers = {
