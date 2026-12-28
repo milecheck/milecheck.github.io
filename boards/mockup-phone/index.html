@@ -249,7 +249,8 @@ function example(){
   return[];
 }
 /* --- tidy: drop the feed's "Informational Only" tag, and show one notice when both directions say the same thing --- */
-function tidy(l){const o=[];for(const a of l){a.text=String(a.text||"").replace(/^\s*informational only\.?\s*/i,"");const t=o.find(b=>b.text===a.text&&b.stop===a.stop&&b.future===a.future&&b.when===a.when&&b.name===a.name&&Math.abs(b.mp-a.mp)<2&&span(b)===span(a)&&b.dir!==a.dir&&/^[NSEW]B/.test(b.dir||"")&&/^[NSEW]B/.test(a.dir||""));if(t){t.dir="both directions";t.updated=Math.min(t.updated||0,a.updated||0)||t.updated}else o.push(a)}return o}
+function tidy(l){const o=[];for(const a of l){a.text=String(a.text||"").replace(/^\s*informational only\.?\s*/i,"");const twin=o.find(b=>b.text===a.text&&b.dir===a.dir&&b.stop===a.stop&&b.when===a.when&&span(b)===span(a));if(twin){if((a.updated||0)>(twin.updated||0)){twin.updated=a.updated;twin.upd=a.upd}continue}
+  const t=o.find(b=>b.text===a.text&&b.stop===a.stop&&b.future===a.future&&b.when===a.when&&b.name===a.name&&Math.abs(b.mp-a.mp)<2&&span(b)===span(a)&&b.dir!==a.dir&&/^[NSEW]B/.test(b.dir||"")&&/^[NSEW]B/.test(a.dir||""));if(t){t.dir="both directions";t.updated=Math.min(t.updated||0,a.updated||0)||t.updated}else o.push(a)}return o}
 /* --- words --- */
 const esc=escapeText,FULL={N:"north",S:"south",E:"east",W:"west"};
 const dist=m=>Math.round(Math.abs(m-P.mile)),sideOf=m=>m<=P.mile?P.dec:P.inc;
@@ -320,10 +321,11 @@ function drawSide(k,alerts){
 function status(alerts,winter,down){
   const c=alerts.filter(a=>a.stop).sort((a,b)=>dist(a.mp)-dist(b.mp)),hard=c.find(a=>!SEASON.test(a.text)),soft=c[0];
   const set=(cls,h,p)=>{$("st").className="card st "+cls;$("sv").textContent=h;$("sd").innerHTML=p};
+  const closedFor=a=>{const pl=a.name.split(" \u00b7 ")[1];return P.route+(pl?" at "+pl:"")+", "+away(a.mp)+", is closed for the season."};
   if(down)set("warn","Reports unavailable","MileCheck can't reach "+P.dot+" right now. It tries again every minute.");
   else if(hard){const pl=hard.name.split(" \u00b7 ");set("stop","Closure reported",esc((hard.dir?dirWords(hard.dir)+", ":"")+span(hard)+(pl[1]?". "+pl[0]+", "+pl[1]:""))+'.<br><a href="#'+(hard.mp<=P.mile?"dec":"inc")+'">Read the notice</a>')}
-  else if(winter)set("warn",/chain/i.test(winter)?"Chains reported":"Winter report",esc(P.dot+": "+winter));
-  else if(soft)set("warn","Seasonal closure",esc((soft.name.split(" \u00b7 ")[1]?soft.name.split(" \u00b7 ")[1]+", ":"")+away(soft.mp)+", is closed for the season. "+P.dot+" reports no other closures on "+P.route+" within "+NEAR_MI+" miles."));
+  else if(winter)set("warn",/chain/i.test(winter)?"Chains reported":"Winter report",esc(P.dot+": "+winter+(/[.!?]$/.test(winter)?"":".")+(soft?" "+closedFor(soft):"")));
+  else if(soft)set("warn","Seasonal closure",esc(closedFor(soft)+" "+P.dot+" reports no other closures on "+P.route+" within "+NEAR_MI+" miles."));
   else set("","No closures reported",esc(P.dot+" reports no current closures on "+P.route+" within "+NEAR_MI+" miles."));
 }
 async function run(){
