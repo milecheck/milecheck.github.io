@@ -40,7 +40,13 @@ function measure(win){const d=win.document,vw=win.innerWidth,vh=win.innerHeight,
     if(/^(A|BUTTON|INPUT|SELECT|SUMMARY)$/.test(e.tagName)&&cs.display!=='inline'&&(b.height<44))r.push('TAP '+Math.round(b.width)+'x'+Math.round(b.height)+' '+name(e)+' "'+(e.innerText||'').slice(0,25)+'"')}
   for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){const[a,x]=texts[i],[b,y]=texts[j];if(a.contains(b)||b.contains(a))continue;const ox=Math.min(x.right,y.right)-Math.max(x.left,y.left),oy=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);if(ox>2&&oy>3)r.push('OVERLAP '+name(a)+' "'+a.innerText.slice(0,20)+'" / '+name(b)+' "'+b.innerText.slice(0,20)+'"')}
   const u=[...new Set(r)];if(q.get('full')==='1')return u;const g={};u.forEach(x=>{const k=x.match(/^(OFF SIDE|[A-Z]+)/)[0];(g[k]=g[k]||[]).push(x)});return Object.keys(g).map(k=>k+' x'+g[k].length+': '+g[k].slice(0,k==='SMALL'?1:4).map(x=>x.slice(k.length+1)).join(' | '))}
-(async()=>{let rep='';for(const p of pages)for(const m of mocks)for(const s of sizes){const[w,h]=s.split('x').map(Number),fg=document.createElement('figure');
+// live=1&r=1: load each page once, four at a time, and measure it at every size
+(async()=>{if(live&&q.get('r')==='1'){const todo=pages.slice(),res={};const one=async()=>{while(todo.length){const p=todo.shift(),fr=document.createElement('iframe');fr.width=375;fr.height=667;W.append(fr);await new Promise(ok=>{fr.onload=ok;fr.src=p});
+  const e=Date.now()+25000;while(Date.now()<e&&!(fr.contentDocument&&fr.contentDocument.body.dataset.ready))await new Promise(r=>setTimeout(r,250));
+  let t='';for(const s of sizes){const[w,h]=s.split('x').map(Number);fr.width=w;fr.height=h;await new Promise(r=>setTimeout(r,400));let a;try{a=measure(fr.contentWindow)}catch(x){a=['ERR '+x.message]}t+=s+' '+(a.join('\n  ')||'clean')+'\n'}
+  res[p]='## '+(MK?p.split('?b=')[1]:p)+(fr.contentDocument.body.dataset.ready?'':' NOT READY')+'\n'+t;fr.remove()}};
+  await Promise.all([one(),one(),one(),one()]);out.hidden=false;out.textContent=pages.map(p=>res[p]).join('')+'DONE';return}
+let rep='';for(const p of pages)for(const m of mocks)for(const s of sizes){const[w,h]=s.split('x').map(Number),fg=document.createElement('figure');
   fg.innerHTML='<figcaption></figcaption><div class="box"><iframe></iframe></div>';fg.firstChild.textContent=(q.get('t')==='0'?'':(MK?p.split('?b=')[1].replace('&case=',', '):p.split('/').pop())+' ')+s+(m?' · made-up: '+m:'');
   if(q.get('a')!=='1')fg.setAttribute('aria-hidden','true');const bx=fg.querySelector('.box'),fr=fg.querySelector('iframe');bx.style.width=w*z+'px';bx.style.height=h*z+'px';fr.width=w;fr.height=h;fr.style.transform='scale('+z+')';W.append(fg);
   let t=live?'':await(await fetch(/^https/.test(p)?p:root+'/'+p.replace(/\?.*/,''))).text();
