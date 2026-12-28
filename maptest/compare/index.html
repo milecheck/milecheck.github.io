@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://milepost-proxy.leahgerber93.workers.dev" crossorigin>
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
-<script defer src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script><script defer src="/maptest/tj.js"></script><script src="/maptest/mcpop.js"></script><script src="/maptest/side-cards.js"></script><script src="/maptest/vendor/maplibre-contour.min.js"></script><script src="/maptest/compare/contours.js"></script><script src="/maptest/compare/merges-layer.js"></script><script src="/maptest/lane-arrows.js"></script><script defer src="/maptest/compare/highways.js?v=20261226-1"></script><script src="/maptest/compare/live-layers.js" defer></script><script src="/maptest/compare/own-layers.js" defer></script><script src="/maptest/compare/wx-layer.js?v=20261226-1" defer></script>
+<script defer src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script><script defer src="/maptest/tj.js"></script><script src="/maptest/mcpop.js"></script><script src="/maptest/side-cards.js"></script><script src="/maptest/vendor/maplibre-contour.min.js"></script><script src="/maptest/compare/focus.js"></script><script src="/maptest/compare/contours.js"></script><script src="/maptest/compare/merges-layer.js"></script><script src="/maptest/lane-arrows.js"></script><script defer src="/maptest/compare/highways.js?v=20261226-1"></script><script src="/maptest/compare/live-layers.js" defer></script><script src="/maptest/compare/own-layers.js" defer></script><script src="/maptest/compare/wx-layer.js?v=20261226-1" defer></script>
 <style>
 :root{--ink:#16201b;--mute:#5b675f;--line:#d9dfdb;--g:#14532d}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#fafaf7}
@@ -756,7 +756,7 @@ let maps=[],dots=[],lock=false;
 function buildMaps(){buildStyles();document.getElementById('col1').hidden=!ESR;maps=(ESR?(order==='OE'?[S,ESRI]:[ESRI,S]):[S]).map((st,i)=>mk('m'+i,st));
  if(ESR)maps.forEach((m,i)=>m.on('move',()=>{if(lock)return;lock=true;maps[1-i].jumpTo({center:m.getCenter(),zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()});lock=false}));
  dots=maps.map(m=>{const d=document.createElement('div');d.className='me';return new maplibregl.Marker({element:d,pitchAlignment:'map',rotationAlignment:'map'})});
- window.__cmpMaps=maps;requestAnimationFrame(()=>maps.forEach(m=>m.resize()))}
+ if(window.MCFocus&&MCFocus.on)MCFocus.attach(maps[0],cur.code);window.__cmpMaps=maps;requestAnimationFrame(()=>maps.forEach(m=>m.resize()))}
 document.getElementById('layers').onchange=e=>{const k=e.target.dataset&&e.target.dataset.g;if(!k)return;show[k]=e.target.checked;maps.forEach(m=>{try{if(m.getStyle())applyShow(m)}catch(x){}})};
 document.getElementById('chips').onclick=e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;const [a,b,z]=v.split(',').map(Number);if(follow)setFollow(false);maps[0].jumpTo({center:[b,a],zoom:z-1});chipLayers(e.target.textContent)};
 // Navigation view: tilted and turned so the way you face (or drive) is up.
@@ -791,7 +791,7 @@ function pickState(k,push){if(!STATES[k])k='wa';const was=cur;cur=STATES[k];
  document.getElementById('statesel').value=k;
  document.getElementById('statenote').textContent=cur.note||'';document.body.classList.toggle('st-bc',cur.code==='BC'||cur.code==='AB'||cur.code==='SK'||cur.code==='MB');
  document.getElementById('chips').innerHTML=cur.chips.map(c=>'<button type="button" data-v="'+c[1]+','+c[2]+','+c[3]+'">'+c[0]+'</button>').join('');
- if(push!==false){try{var u=new URLSearchParams(location.search);u.set('state',k);history.replaceState(null,'','?'+u.toString()+location.hash)}catch(e){}}}
+ if(push!==false){try{var u=new URLSearchParams(location.search);u.set('state',k);if(u.has('focus')&&!/^(corridor|area):/i.test(u.get('focus')))u.set('focus',cur.code);history.replaceState(null,'','?'+u.toString()+location.hash)}catch(e){}}}
 document.getElementById('statesel').onchange=e=>{const k=e.target.value;if(k&&STATES[k]!==cur)pickState(k)};
 pickState((new URLSearchParams(location.search).get('state')||'wa').toLowerCase(),false);
 });
