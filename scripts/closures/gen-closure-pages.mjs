@@ -101,7 +101,7 @@ for (const c of items) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
   ${ld.map(o => `<script type="application/ld+json">${safeJson(o)}</script>`).join('\n  ')}
   <style>
     .cp{max-width:760px;margin:0 auto;padding:22px 20px 40px;line-height:1.6}
@@ -137,7 +137,7 @@ ${HEADER}
   <p>This page comes from the same state DOT feed the MileCheck app uses. The app shows your mile marker as you drive, so you know how far you are from a closure like this one.</p>
 </main>
 ${FOOTER}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
 <script>(function(){if(!window.L)return;var m=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([${c.lat},${c.lon}],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);L.circleMarker([${c.lat},${c.lon}],{radius:9,color:'#fff',weight:3,fillColor:'${s.color}',fillOpacity:1}).addTo(m);})();</script>
 </body>
 </html>
