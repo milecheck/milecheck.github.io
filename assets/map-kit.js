@@ -357,10 +357,27 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       return arr;
     }
     function feed(path, st) { var k = path + st; if (!cache[k]) cache[k] = get('/' + path + '?state=' + st); return cache[k]; }
-    var drawn = {};
+    var drawn = {}, held = { alerts: {}, closures: {} }, shown = {}, parsed = 0, nShown = 0, viewT = null;
+    window.mcAlertStats = function () { return { parsed: parsed, drawn: nShown }; };
+    function drawView(key) {
+      if (!gm.hasLayer(G[key]) || gm.getZoom() < 8) return;
+      var b = gm.getBounds().pad(0.25), col = key === 'closures' ? '#DC2626' : null;
+      Object.keys(held[key]).forEach(function (st) {
+        held[key][st].forEach(function (x, i) {
+          var id = key + st + i;
+          if (shown[id] || !b.contains([x.la, x.lo])) return;
+          shown[id] = 1; nShown++;
+          place(x, col || (x.hi ? '#B91C1C' : '#F59E0B'), key === 'closures' ? 7 : x.hi ? 8 : 6, G[key], st);
+        });
+      });
+    }
+    gm.on('moveend', function () { clearTimeout(viewT); viewT = setTimeout(function () { drawView('alerts'); drawView('closures'); }, 250); });
     var DRAW = {
-      closures: function (st) { return feed('incidents', st).then(function (d) { incidents(d, true, st).forEach(function (x) { place(x, '#DC2626', 7, G.closures, st); }); }); },
-      alerts: function (st) { return feed('incidents', st).then(function (d) { incidents(d, false, st).forEach(function (x) { place(x, x.hi ? '#B91C1C' : '#F59E0B', x.hi ? 8 : 6, G.alerts, st); }); }); },
+      // Alerts and closures (12/29, Leah: "loads alerts in other states which slows it down"): parsed once per
+      // state, but only drawn (and only snapped to the road) inside the view plus 25 percent, and not at all
+      // zoomed out past about state level. Panning draws the rest, debounced; nothing is drawn twice.
+      closures: function (st) { return feed('incidents', st).then(function (d) { held.closures[st] = incidents(d, true, st); parsed += held.closures[st].length; drawView('closures'); }); },
+      alerts: function (st) { return feed('incidents', st).then(function (d) { held.alerts[st] = incidents(d, false, st); parsed += held.alerts[st].length; drawView('alerts'); }); },
       // Road weather: reported road surface conditions. Bare, dry and normal are left out.
       weather: function (st) {
         return feed('conditions', st).then(function (d) {
@@ -478,7 +495,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       if (!sts) { if (fromTap) zoomNote(); return; }
       sts.forEach(function (st) { var k = key + st; if (drawn[k]) return; drawn[k] = 1; DRAW[key](st); });
     }
-    Object.keys(DRAW).forEach(function (key) { G[key].on('add', function () { sync(key, true); }); });
+    Object.keys(DRAW).forEach(function (key) { G[key].on('add', function () { sync(key, true); if (held[key]) { if (gm.getZoom() < 8) zoomNote(); else drawView(key); } }); });
     if (!pinned) gm.on('moveend', function () { Object.keys(DRAW).forEach(function (k) { sync(k, false); }); });
 
     // Mile markers: little green signs with the number on them, like the app (Leah, 10-30:
