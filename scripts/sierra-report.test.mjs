@@ -21,10 +21,29 @@ test('an older report says its age, also when the answer comes from it', () => {
 });
 test('a report over three hours old is not used, and the page says so with its time', () => {
   const r = run({ donner: rep(6.5 * H, 'Is closed from Colfax to the Nevada state line'), echo: rep(6.5 * H) });
-  assert.equal(r.row.v, 'No closure listed'); assert.equal(r.row.old, 'We’re missing Caltrans’ road report. Our last copy is from Dec 27, 10:43 PM PT, too old to use.'.replace('Dec 27, 10:43 PM PT', S.at(NOW - 6.5 * H)));
-  assert.match(r.donner, /We’re missing Caltrans’ road report/); assert.match(r.echo, /We’re missing Caltrans’ road report/);
+  assert.equal(r.row.v, 'Road report missing'); assert.equal(r.row.s, 'warn'); assert.equal(r.row.old, 'We’re missing Caltrans’ road report. Our last copy is from Dec 27, 10:43 PM PT, too old to use.'.replace('Dec 27, 10:43 PM PT', S.at(NOW - 6.5 * H)));
+  assert.match(r.donner, /Road Road report missing Caltrans’ other lists show no closure between Applegate and the Nevada line, but they can miss one\. Caltrans’ other lists, last checked .*We’re missing Caltrans’ road report.*Read Caltrans’ own report for I-80/);
+  assert.match(r.echo, /We’re missing Caltrans’ road report/); assert.match(S.box(r.M, 'echo'), /href="https:\/\/roads\.dot\.ca\.gov\/\?roadnumber=50"/);
 });
 test('no report at all says so', () => assert.equal(run(null).row.old, 'We’re missing Caltrans’ road report. It didn’t answer us.'));
+test('with the report missing, no line in either box says "No closure listed" as an answer', () => {
+  const r = run(null); for (const t of [r.donner, r.echo]) assert.equal(t.replace(/No closure listed doesn’t mean the road is clear\./g, '').includes('No closure listed'), false);
+  assert.match(r.donner, /US-50 instead\? .*Road report missing\. Caltrans’ other lists show no closure between Placerville and Meyers/); assert.match(r.echo, /I-80 instead\? .*Road report missing\./);
+  assert.match(run({ donner: rep(0), echo: null }).donner, /No closure listed Between Applegate/); assert.match(run({ donner: rep(0), echo: null }).echo, /Road Road report missing/);
+});
+test('with the report missing, a closure or a failure from another source still leads', () => {
+  const full = (fx) => lane(fx, { typeOfClosure: 'Full', lanesClosed: 'All', code1097: { isCode1097: 'true' } }), a = run(null, full);
+  assert.equal(a.M.echo.road.v, 'Closed westbound'); assert.match(a.echo, /Closed westbound .*We’re missing Caltrans’ road report/); assert.match(a.donner, /Closed westbound\. At Five Mile Rd/);
+  assert.equal(run(null, (fx) => lane(fx, { typeOfClosure: 'Full', lanesClosed: 'All' })).M.echo.road.v, 'A closure is scheduled now');
+  assert.equal(run(null, (fx) => { fx.lcs = null; }).M.donner.road.v, 'Unknown right now');
+  assert.match(run(null, (fx) => { fx.cc = null; }).donner, /Road report missing Caltrans’ closure list shows none between .*, but the chain list, which also shows closures, isn’t answering\./);
+  assert.match(run(null, (fx) => lane(fx)).echo, /Road report missing .*Lane work is scheduled westbound/);
+});
+test('while the report is still loading the page says "Checking now", but a closure does not wait for it', () => {
+  const M = run(null).M, w = { wait: { rr: true } }; assert.match(text(S.box(M, 'donner', w)), /Road Checking now/); assert.match(text(S.box(M, 'donner', w)), /US-50 instead\? Checking now/);
+  assert.match(text(S.box(run({ donner: rep(0), echo: rep(0) }).M, 'donner', w)), /No closure listed/);
+  assert.match(text(S.box(run(null, (fx) => lane(fx, { typeOfClosure: 'Full', lanesClosed: 'All', code1097: { isCode1097: 'true' } })).M, 'echo', w)), /Road Closed westbound/);
+});
 test('Dec 29, US-50: unconfirmed lane work is lane work, not a scheduled closure', () => {
   const r = run({ donner: rep(0), echo: rep(0) }, (fx) => lane(fx)); assert.equal(r.M.echo.road.v, 'No closure listed'); assert.equal(r.M.echo.lcs.unsure.length, 0);
   assert.match(r.echo, /No closure listed Between Placerville and Meyers\. Lane work is scheduled westbound at Five Mile Rd \/ Paul Bunyon Rd until Dec 28, .* PT\. Caltrans hasn’t confirmed that it’s started\./);
@@ -38,6 +57,6 @@ test('a road that could not be read keeps its last copy, with its old time', () 
 });
 test('the job stays on for a storm and goes home on a quiet day', () => {
   const quiet = (fx) => { fx.al_donner.features = []; fx.al_echo.features = []; for (const k of ['gr_donner', 'gr_echo']) fx[k].properties.snowfallAmount.values.forEach((v) => { v.value = 0; }); fx.cc.data.forEach((r) => { r.cc.statusData.status = 'R-0'; }); };
-  const none = { donner: rep(0), echo: rep(0) }; assert.match(stormy(run(none).M), /I-80: snow alert/); assert.equal(stormy(run(none, quiet).M), '');
+  const none = { donner: rep(0), echo: rep(0) }; assert.match(stormy(run(none).M), /I-80: snow alert/); assert.equal(stormy(run(none, quiet).M), ''); assert.equal(stormy(run(null, quiet).M), '');
   assert.match(stormy(run({ ...none, echo: rep(0, 'Is closed at Meyers') }, quiet).M), /^US-50: Closed in Caltrans/);
 });

@@ -48,7 +48,7 @@ export function fromFixture(fx) {
 export function stormy(M) {
   return ['donner', 'echo'].map((k) => { const p = M[k], w = [];
     if (p.storm) w.push('snow alert or half a foot of snow within three days'); if (p.chain.rank > 0) w.push(`chain list at ${p.chain.code}`);
-    if (p.road.s === 'bad' || p.road.s === 'warn') w.push(p.road.v); if (p.rr && (p.rr.closed.length || p.rr.chains.length)) w.push('road report lists chains or a closure');
+    if (p.road.s === 'bad' || (p.road.s === 'warn' && !p.road.missing)) w.push(p.road.v); if (p.rr && (p.rr.closed.length || p.rr.chains.length)) w.push('road report lists chains or a closure');
     return w.length ? `${p.R.route}: ${w.join(', ')}` : ''; }).filter(Boolean).join('; ');
 }
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
