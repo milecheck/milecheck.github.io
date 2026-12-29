@@ -13,18 +13,19 @@ Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge,
 ### Website, in merge order
 
 1. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed" (snow due tonight). Clean with main, checks pass, 27 tests pass on a trial merge.
-2. **#122** Two pages count views twice in Analytics. Clean, checks pass.
-3. **#123** California message signs no longer mark their own spot "Closed". Now conflicts with main in one file, `maptest/compare/own-layers.js` (since #289). Fix: keep main's lines and add #123's sign check (skip feed ids with `-cms-`, `-dms-` or `-vms-`) to the closed test.
-4. **#286** Camera map fixes and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It now conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
-5. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
-6. **#291** (new) Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
-7. **#292** (new) Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
-8. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
-9. **#274** Phone road boards mockup. Clean, checks pass.
-10. **#276** with app **#400** Store boards run the store's own ads. Merge together. #276 conflicts on `search-index.json`.
-11. **#269** Car shipping article. Conflicts on `search-index.json`.
-12. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #36, #21, #19, #15, #14, #13, #12, #10.
-13. **#20** (this file) last.
+2. **#293** Storm pages keep the road report fresh and say so when it's old (draft, separate from #282). Its new job hasn't run on GitHub yet, and three new wordings wait on Leah's OK. #282 and #293 both set `JS_V` to '2': set it to '3' when merging the second.
+3. **#122** Two pages count views twice in Analytics. Clean, checks pass.
+4. **#123** California message signs no longer mark their own spot "Closed". Now conflicts with main in one file, `maptest/compare/own-layers.js` (since #289). Fix: keep main's lines and add #123's sign check (skip feed ids with `-cms-`, `-dms-` or `-vms-`) to the closed test.
+5. **#286** Camera map fixes and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It now conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
+6. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
+7. **#291** (new) Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
+8. **#292** (new) Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
+9. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
+10. **#274** Phone road boards mockup. Clean, checks pass.
+11. **#276** with app **#400** Store boards run the store's own ads. Merge together. #276 conflicts on `search-index.json`.
+12. **#269** Car shipping article. Conflicts on `search-index.json`.
+13. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #36, #21, #19, #15, #14, #13, #12, #10.
+14. **#20** (this file) last.
 
 Privacy repo: #3 is clean. #5, #4 and #2 conflict with main.
 
@@ -43,7 +44,8 @@ App repo (private): **#437** (new) Website papers kept private. Merge or close, 
 
 ### Needs her yes
 
-- Merge #282, then #122 and #123.
+- Merge #282 and #293, then #122 and #123.
+- #293: three new wordings.
 - #291: build the Google Preferred Sources link.
 - #276: may the price and terms go in the public PR? Is the offer wording right? Are the two new videos and the draft agreement right?
 - The public TV code file lists store names, and one concept board names a real business. Move the file to a private repo and use a made-up name? (My suggestion: yes to both.)
