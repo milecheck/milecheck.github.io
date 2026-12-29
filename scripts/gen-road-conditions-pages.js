@@ -15,6 +15,8 @@
 // /closures/ rule, ChatGPT review 2026-08-21).
 'use strict';
 const fs = require('fs');
+// States with no camera feed yet: the title and description must not promise cameras (Leah 12/29/2026).
+const NO_CAM_PROMISE = new Set(['new-jersey']);
 const CAM_STATES = require('../data/coverage-ledger.json').feeds.cameras.us_states; // ledger number, never typed by hand
 const path = require('path');
 const WINTER = require('./lib/winter-titles.cjs');
@@ -375,8 +377,8 @@ function statePage(s) {
   // 2026-10-29 winter pass: what people type in a storm. Chain rules only where the site has a chain-law page.
   const hasChains = exists(`chain-laws/${slug}/index.html`) || ['arizona', 'new-mexico', 'alaska'].includes(slug);
   const snow = WINTER.SNOW_STATES.has(slug) ? WINTER.snowState(s.name, s.dot) : null; // 2026-11-01: snow, ice and chains wording
-  const title = snow ? snow.title : hasChains ? `${s.name} road conditions, chain rules and closures now | MileCheck` : `${s.name} road conditions, closures and cameras now | MileCheck`;
-  const desc = snow ? snow.desc : `Live ${s.name} road conditions from ${s.dot}: closures and crashes by route and mile marker${hasChains ? ', chain and traction rules,' : ','} cameras, passes and corridors. Checked every five minutes.`;
+  const title = snow ? snow.title : hasChains ? `${s.name} road conditions, chain rules and closures now | MileCheck` : (NO_CAM_PROMISE.has(slug) ? `${s.name} road conditions and closures now | MileCheck` : `${s.name} road conditions, closures and cameras now | MileCheck`);
+  const desc = snow ? snow.desc : `Live ${s.name} road conditions from ${s.dot}: closures and crashes by route and mile marker${hasChains ? ', chain and traction rules,' : ','} ${NO_CAM_PROMISE.has(slug) ? '' : 'cameras, '}passes and corridors. Checked every five minutes.`;
   const cams = exists(`cameras/${slug}/index.html`);
   const cities = Object.entries(CITY_CAMS).filter(([, st]) => st === s.code).map(([c]) => c);
   const passes = PASSES.filter((p) => p[3] === s.code);
