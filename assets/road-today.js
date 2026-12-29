@@ -407,8 +407,16 @@
         win.fetch(WORKER + '/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
-            out.textContent = j.summary || j.error || 'Roy could not answer right now.';
-            if (j.page && j.page.url && /^(https:\/\/milecheckapp\.com\/|\/(?!\/))/.test(j.page.url)) { var a = doc.createElement('a'); a.href = j.page.url; a.textContent = 'See ' + (j.page.title || 'the page') + ' →'; out.appendChild(doc.createElement('br')); out.appendChild(a); }
+            // 12/29: the Worker sends a list of links and may send no sentence (j.text === ''). Older Workers send page only.
+            var hasList = Array.isArray(j.links), list = hasList ? j.links : (j.page ? [j.page] : []);
+            out.textContent = hasList ? (j.text || '') : (j.summary || j.error || 'Roy could not answer right now.');
+            for (var li = 0; li < list.length; li++) {
+              var l = list[li];
+              if (!l || !l.url || !/^(https:\/\/milecheckapp\.com\/|\/(?!\/))/.test(l.url)) continue;
+              var a = doc.createElement('a'); a.href = l.url; a.textContent = (hasList ? '' : 'See ') + (l.title || 'the page') + ' →';
+              if (out.firstChild || li > 0) out.appendChild(doc.createElement('br'));
+              out.appendChild(a);
+            }
             if (j.code === 'daily_limit') out.appendChild(doc.createTextNode(' That was question 5 of 5 today. Roy is back tomorrow.'));
           })
           .catch(function () { out.textContent = 'Roy could not answer right now.'; })
