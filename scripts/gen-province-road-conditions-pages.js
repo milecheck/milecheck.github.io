@@ -93,7 +93,7 @@ const CSS = `    .rc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;
     .rc-lede{font-size:16.5px;line-height:1.6;color:#3a444d;max-width:78ch;margin:0 0 18px;}
     .rc-lede a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .rc-live{display:grid;grid-template-columns:1.45fr .55fr;gap:16px;}
-    @media(max-width:860px){.rc-live{grid-template-columns:1fr;}}
+    @media(max-width:860px){.rc-live{grid-template-columns:minmax(0,1fr);}}
     .rc-mapbox{position:relative;border:1px solid #E5E5E5;border-radius:14px;overflow:hidden;min-height:400px;height:58vh;background:#eef0e9;}
     #rcmap{position:absolute;inset:0;}
     .leaflet-container{font-family:Inter,sans-serif;}

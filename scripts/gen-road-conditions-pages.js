@@ -115,7 +115,7 @@ const CSS = `    .rc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;
     .rc-lede{font-size:16.5px;line-height:1.6;color:#3a444d;max-width:78ch;margin:0 0 18px;}
     .rc-lede a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .rc-live{display:grid;grid-template-columns:1.45fr .55fr;gap:16px;}
-    @media(max-width:860px){.rc-live{grid-template-columns:1fr;}}
+    @media(max-width:860px){.rc-live{grid-template-columns:minmax(0,1fr);}}
     .rc-mapbox{position:relative;border:1px solid #E5E5E5;border-radius:14px;overflow:hidden;min-height:400px;height:58vh;background:#eef0e9;}
     #rcmap{position:absolute;inset:0;}
     .leaflet-container{font-family:Inter,sans-serif;}
@@ -543,14 +543,15 @@ function indexPage() {
 ${sp.html}
 <!-- spon:end -->
     <p class="rc-eyebrow">Road conditions</p>
-    <h1>Road conditions by state</h1>
-    <p class="rc-lede">One page per state. Each one checks that state's DOT feed through MileCheck every five minutes and puts closures and crashes on a map with the route and mile marker, then links the state's cameras, mountain passes and interstate corridors, and says what the season does to its highways. For one national view, use the <a href="/closures/">US closures map</a>.</p>
+    <h1>Check road conditions by state</h1>
+    <p class="rc-lede">Select your state to check road conditions. See reported closures, crashes, roadwork and cameras by route and mile marker. For one national view, use the <a href="/closures/">US closures map</a>.</p>
     <div class="rc-states">
 ${cards}
     </div>
   </div>
   <div class="rc-body">
     <h2>How these pages work</h2>
+    <p>Each page checks that state's DOT feed through MileCheck every five minutes and puts closures and crashes on a map with the route and mile marker, then links the state's cameras, mountain passes and interstate corridors, and says what the season does to its highways. New to 511? Read <a href="/what-is-511/">what 511 is and how to find your state's 511 site</a>.</p>
     <p>Every state DOT publishes road alerts, and no two publish them the same way. MileCheck's server reads each feed and converts it to one format, the same one the app uses. A closure in Washington and a closure in Texas arrive looking identical. These pages show that feed for one state at a time, so the map is the DOT's own list, not a summary of it. <a href="/blog/how-one-app-reads-fifty-dot-systems.html">How one app reads 50 DOT systems</a> explains the plumbing.</p>
     <p>What a page can show depends on what the DOT publishes. Some states post closures and crashes with a mile marker on every one. Some post closures only. A quiet map in Kentucky is normal, and a busy one in California is too. Where a feed cannot be reached the page says so instead of showing an empty map.</p>
     <p class="rc-related">Also: <a href="/passes/">Mountain passes</a> · <a href="/corridors/">Interstate corridors</a> · <a href="/cameras/">Cameras by state and city</a> · <a href="/states/">Mile markers by state</a> · <a href="/canada/">Canada</a></p>
