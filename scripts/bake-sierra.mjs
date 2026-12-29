@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const S = createRequire(import.meta.url)('../assets/sierra-live.js');
 export const ROADSCELL = (n) => `https://roads.dot.ca.gov/roadscell.php?roadnumber=${n}`;
-export const JS_V = '1';
+export const JS_V = '2';
 export const PAGES = [
   { file: 'passes/donner/index.html', boxes: [{ road: 'donner' }] },
   { file: 'passes/echo-summit/index.html', boxes: [{ road: 'echo' }] },
@@ -22,6 +22,10 @@ export const PAGES = [
 ];
 const WORKER = 'https://milepost-proxy.leahgerber93.workers.dev';
 const UA = { nws: 'MileCheck sierra-status (info@milecheckapp.com)', worker: 'MileCheck/1.10 CFNetwork pass-status', ct: 'MileCheck-SierraStatus/1.0 (+https://milecheckapp.com)' };
+
+// Caltrans' road report by itself, for a page that is already open. A road it couldn't read keeps its last copy: the page says how old it is.
+export const REPORT = 'assets/sierra-report.json';
+export const report = (rr, old) => JSON.stringify({ donner: rr.donner || old?.donner || null, echo: rr.echo || old?.echo || null }, null, 1) + '\n';
 
 async function once(url, json) {
   const u = url.replace('https://api.milecheckapp.com', WORKER), ua = /weather\.gov/.test(u) ? UA.nws : /workers\.dev/.test(u) ? UA.worker : UA.ct;
@@ -40,6 +44,13 @@ export function fromFixture(fx) {
   const now = Date.parse(fx.now), raw = Object.fromEntries(Object.keys(S.URLS).map((k) => [k, { j: fx[k] || null, t: fx[k] ? now : NaN }]));
   return { raw, now, rr: { donner: S.roadReport(fx.roads80, S.ROADS.donner), echo: S.roadReport(fx.roads50, S.ROADS.echo) } };
 }
+// Why the job should keep reading (scripts/sierra-watch.mjs), or '' on a quiet day.
+export function stormy(M) {
+  return ['donner', 'echo'].map((k) => { const p = M[k], w = [];
+    if (p.storm) w.push('snow alert or half a foot of snow within three days'); if (p.chain.rank > 0) w.push(`chain list at ${p.chain.code}`);
+    if (p.road.s === 'bad' || p.road.s === 'warn') w.push(p.road.v); if (p.rr && (p.rr.closed.length || p.rr.chains.length)) w.push('road report lists chains or a closure');
+    return w.length ? `${p.R.route}: ${w.join(', ')}` : ''; }).filter(Boolean).join('; ');
+}
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 export function section(M, b, rr) {
   return `<section class="mc-si" aria-label="${S.ROADS[b.road].route} over ${S.ROADS[b.road].pass} right now" data-road="${b.road}"${b.both ? ' data-both' : ''} data-read="${new Date(M.now).toISOString()}" data-rr="${attr(JSON.stringify(rr))}">${S.box(M, b.road, { both: b.both })}<noscript><p class="fin">This is a saved copy from ${S.at(M.now)}. Turn on JavaScript for the live answer.</p></noscript></section>`;
@@ -57,13 +68,16 @@ export function bake(html, boxes, M, rr) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const fi = process.argv.indexOf('--fixture');
-  const { raw, now, rr } = fi > 0 ? fromFixture(JSON.parse(fs.readFileSync(process.argv[fi + 1], 'utf8'))) : await readAll();
+  const { raw, now, rr: fresh } = fi > 0 ? fromFixture(JSON.parse(fs.readFileSync(process.argv[fi + 1], 'utf8'))) : await readAll();
+  const rf = path.join(SITE, REPORT), text = report(fresh, fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, 'utf8')) : null), rr = JSON.parse(text);
   const M = S.build(raw, now, rr);
   if (!M.donner.chain.ok && !M.donner.lcs.ok) { console.log('::error::Caltrans answered neither the chain list nor the closure list. Pages left as they were.'); process.exit(1); }
+  fs.writeFileSync(rf, text);
   for (const p of PAGES) {
     const f = path.join(SITE, p.file), html = fs.readFileSync(f, 'utf8'), out = bake(html, p.boxes, M, rr);
     if (out !== html) fs.writeFileSync(f, out);
     console.log(`${p.file}: ${out === html ? 'same' : 'written'}`);
   }
   for (const k of ['donner', 'echo']) console.log(`${S.ROADS[k].route}: ${M[k].road.v}; chains: ${S.chainRow(M[k]).v}; ${S.alertRow(M[k]).v}; ${S.whenRow(M[k]).v}`);
+  if (process.env.SIERRA_STORMY) fs.writeFileSync(process.env.SIERRA_STORMY, stormy(M));
 }
