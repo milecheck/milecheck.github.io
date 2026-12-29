@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
+  # Also when the rules change on main, so the saved answers match them without waiting for the next scheduled run (2026-12-23).
+  push:
+    branches: [main]
+    paths: ['scripts/bake-pass-status.mjs', 'assets/pass-answer.js']
 permissions:
   contents: write
 concurrency: pass-status
@@ -15,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - run: node --test scripts/pass-answer.test.mjs scripts/road-today.test.mjs
       - run: node scripts/bake-pass-status.mjs
       # Road conditions today pages (2026-12-11; add a state to the git add line below when data/road-today.json gets one): save a fresh reading for readers whose browser can't reach the live feed.
       # The pages re-read the feed live in the browser; this saved copy only shows (with an orange "Last updated") when that fails.

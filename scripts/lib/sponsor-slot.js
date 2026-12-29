@@ -118,11 +118,15 @@ function slotHtml(slotKey, sponsor, house, size) {
   if (!sponsor) {
     // House version: Roy on the left, pointing at the message (Leah, 2026-09-24).
     // The placeholder is a crop of roy-crew.png until the pointing Roy arrives.
+    // Logo slot (2026-12-21, Leah: "Let's move the learn more underneath the logo so that it looks more visually
+    // balanced just on mobile."): the logo box sits inside the link with a second "Learn more" under it. CSS shows
+    // that one on phones (<=600px) and the one after the text on wider screens, so only one is ever on screen or read
+    // out. Desktop looks the same as before; the logo box is now part of the link, so tapping it opens the sponsor page.
     return `  <aside class="spon spon-house${mini}" id="spon" data-slot="${esc(slotKey)}" data-sponsor="house" aria-label="Sponsor">
-    <img class="spon-roy" src="${esc(safeHref(house.roy, { tel: false }) || '/images/sponsors/roy-sponsor.png')}" width="276" height="235" alt="" loading="lazy" decoding="async">
-    <a class="spon-body" href="${esc(safeHref(house.url, { tel: false }) || '/sponsor/')}" data-spon-link>
-      <span class="spon-text"><strong>${esc(house.title || 'Want to advertise with us?')}</strong>${house.copy ? ' ' + esc(house.copy) : ''}</span>
-      <span class="spon-cta">${esc(house.cta)} →</span>
+    ${house.logoSlot ? '' : `<img class="spon-roy" src="${esc(safeHref(house.roy, { tel: false }) || '/images/sponsors/roy-sponsor.png')}" width="276" height="235" alt="" loading="lazy" decoding="async">\n    `}<a class="spon-body${house.logoSlot ? ' spon-body-logo' : ''}" href="${esc(safeHref(house.url, { tel: false }) || '/sponsor/')}"${house.newTab ? ' target="_blank" rel="noopener"' : ''} data-spon-link>
+      ${house.logoSlot ? `<span class="spon-logo-col"><span class="spon-roy spon-logo-slot" style="flex:none;display:flex;align-items:center;justify-content:center;width:120px;min-height:60px;border:2px dashed #0f7a4f;border-radius:10px;color:#0f7a4f;font-weight:800;font-size:13px;text-align:center;padding:6px;">Your logo here</span><span class="spon-cta spon-cta-m">${esc(house.cta)} →</span></span>
+      ` : ''}<span class="spon-text"><strong>${esc(house.title || 'Want to advertise with us?')}</strong>${house.copy ? (house.sub ? '<span class="spon-sub">' + esc(house.copy) + '</span>' : ' ' + esc(house.copy)) : ''}</span>
+      <span class="spon-cta${house.logoSlot ? ' spon-cta-d' : ''}">${esc(house.cta)} →</span>
     </a>
   </aside>`;
   }
@@ -159,13 +163,20 @@ const CSS = `    .spon{display:flex;align-items:center;gap:12px;min-height:74px;
     .spon-preview{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0f7a4f;border-radius:6px;padding:3px 7px;}
     .spon-cta{flex:none;font-size:13.5px;font-weight:700;color:#0f7a4f;white-space:nowrap;}
     .article-wrap .spon-roy{height:170px;width:auto;} /* article pages: .article-wrap img{height:auto} beat the 60px rule; Leah 11/6 likes the big Roy, a little shorter */
-    .spon.spon-mini{min-height:48px;padding:4px 12px 4px 8px;margin:0 0 10px;gap:10px;}
-    .spon-mini .spon-roy{height:40px;}
+    .spon.spon-mini{min-height:64px;padding:12px 16px 12px 10px;margin:0 0 14px;gap:12px;}
+    .spon-mini .spon-roy{height:52px;}
     .spon-mini .spon-text{font-size:13px;line-height:1.3;}
     .spon-mini .spon-cta{font-size:12.5px;}
     .spon-mini .spon-logo{height:28px;}
     .spon-body:hover .spon-cta{text-decoration:underline;}
-    @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:50px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }`;
+    .spon-mini .spon-text strong{display:block;}
+    .spon-mini .spon-sub{display:block;font-weight:400;margin-top:2px;font-size:13px;line-height:1.3;}
+    .spon-mini .spon-body{min-height:44px;}
+    .spon-logo-col{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;}
+    .spon-cta.spon-cta-m{display:none;}
+    @media(max-width:600px){ .spon.spon-mini{padding:12px 12px 12px 8px;min-height:76px;} .spon-mini .spon-roy{height:46px;} .spon-mini .spon-text strong{font-size:14px;} .spon-mini .spon-sub{font-size:12.5px;} }
+    @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:50px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
+    @media(max-width:600px){ .spon.spon-house .spon-body.spon-body-logo{flex-direction:row;align-items:center;gap:12px;} .spon-body-logo .spon-cta.spon-cta-d{display:none;} .spon-body-logo .spon-cta.spon-cta-m{display:block;margin:0;text-align:center;} }`;
 
 // Impression = slot at least 50% visible, in a visible tab, for 1 second, once
 // (a browser without IntersectionObserver counts nothing, so every recorded
@@ -193,7 +204,7 @@ function slot({ kind, slug, state, name, size }) {
   const { key, sponsor } = resolve(cfg, keysFor(kind, { slug, state }), day);
   const house = Object.assign({ url: '/sponsor/', cta: 'Learn more', title: 'Want to advertise with us?', copy: '' }, cfg.house || {});
   // Monthly Highway Report pages sell the NEXT report, not the page (Leah 10/1).
-  if (/road-report|highway-report/.test(slug)) Object.assign(house, { title: "Sponsor next month's Highway Report.", url: '/sponsor/highway-report/', cta: 'Book it' }); // monthly sponsor page; price lives on that page (12/11 soft launch)
+  if (/road-report|highway-report/.test(slug)) Object.assign(house, { title: "MileCheck had 127,257 page views last month, plus 3,337 active app users.", copy: 'Sponsor this slot to get your name in front of drivers this winter.', sub: true, newTab: true, url: '/sponsor/slot/', cta: 'Learn more', logoSlot: true }); // 2026-12-19 (Leah): one global monthly sponsor, site + app, sold at /sponsor/slot/ // monthly sponsor page; price lives on that page (12/11 soft launch)
   placed.push({ slotKey, name, via: key, sponsorId: sponsor ? sponsor.id : 'house' });
   return {
     key: slotKey,

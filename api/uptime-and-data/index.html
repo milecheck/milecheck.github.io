@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
 
@@ -11,16 +11,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Is the MileCheck API reliable, and what data does it keep?</title>
-  <meta name="description" content="How MileCheck stays up and what it keeps: mile markers ship as a file that runs on your own systems, the live API runs from hundreds of data centers, and coordinates sent to the API are not saved.">
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+  <meta name="description" content="How MileCheck stays up and what it keeps: mile markers ship as a file that runs on your own systems, the lookup API runs from hundreds of data centers, and coordinates sent to the API are not saved.">
   <link rel="canonical" href="https://milecheckapp.com/api/uptime-and-data/">
   <meta property="og:title" content="Is the MileCheck API reliable, and what data does it keep?">
-  <meta property="og:description" content="How MileCheck stays up and what it keeps: mile markers ship as a file that runs on your own systems, the live API runs from hundreds of data centers, and coordinates sent to the API are not saved.">
+  <meta property="og:description" content="How MileCheck stays up and what it keeps: mile markers ship as a file that runs on your own systems, the lookup API runs from hundreds of data centers, and coordinates sent to the API are not saved.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/api/uptime-and-data/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Is the MileCheck API reliable, and what data does it keep?">
-  <meta name="twitter:description" content="How MileCheck stays up and what it keeps: mile markers ship as a file that runs on your own systems, the live API runs from hundreds of data centers, and coordinates sent to the API are not saved.">
+  <meta name="twitter:description" content="How MileCheck stays up and what it keeps: mile markers ship as a file that runs on your own systems, the lookup API runs from hundreds of data centers, and coordinates sent to the API are not saved.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -149,8 +150,10 @@
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -161,6 +164,7 @@
         <a href="/" data-nav-link="home">Home</a>
         <a href="/maps/" data-nav-link="maps">Maps</a>
         <a href="/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
         <a href="/states/" data-nav-link="states">United States</a>
         <a href="/canada/" data-nav-link="canada">Canada</a>
         <a href="/#story" data-nav-link="story">Story</a>
@@ -173,14 +177,14 @@
     </div>
   </header>
 <!-- /site-nav:header -->
-<nav class="mc-apistrip" aria-label="API reference" style="max-width:1040px;margin:14px auto 0;padding:0 20px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px"><a href="/api/" style="color:#0f7a4f;font-weight:600;text-decoration:none">API</a> <span style="color:#c5cdc8">·</span> <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:600;text-decoration:none">What it includes</a> <span style="color:#c5cdc8">·</span> <a href="/api/data-quality/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Live feed status</a> <span style="color:#c5cdc8">·</span> <strong style="color:#1c2420">Uptime and data</strong> <span style="color:#c5cdc8">·</span> <a href="/data-sources/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Data sources</a></nav>
+<nav class="mc-apistrip" aria-label="API reference" style="max-width:1040px;margin:14px auto 0;padding:0 20px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px"><a href="/api/" style="color:#0f7a4f;font-weight:600;text-decoration:none">API</a> <span style="color:#c5cdc8">·</span> <a href="/api/data-accuracy/" style="color:#0f7a4f;font-weight:600;text-decoration:none">What it includes</a> <span style="color:#c5cdc8">·</span> <a href="/api/data-quality/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Data quality</a> <span style="color:#c5cdc8">·</span> <strong style="color:#1c2420">Uptime and data</strong> <span style="color:#c5cdc8">·</span> <a href="/data-sources/" style="color:#0f7a4f;font-weight:600;text-decoration:none">Data sources</a></nav>
 <nav class="mc-crumbs" aria-label="API reference" style="max-width:820px;margin:18px auto 0;padding:0 20px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px"><a href="/api/">API</a><a href="/api/errors/">Errors and limits</a><a href="/api/data-accuracy/">Data and accuracy</a><a href="/api/versioning/">Versioning</a><a href="/api/changelog/">Changelog</a><a href="https://status.milecheckapp.com/" target="_blank" rel="noopener">Status</a></nav>
-<section class="api-hero" style="max-width:820px;margin:0 auto"><div class="eyebrow"><a href="/api/" style="color:inherit;text-decoration:none">MileCheck API</a> &rsaquo; Uptime and data</div><h1>Is the MileCheck API reliable, and what data does it keep?</h1><p class="value">For dispatch, fleet and platform teams evaluating the MileCheck API and mile marker data license.</p></section>
+<section id="main-content" class="api-hero" style="max-width:820px;margin:0 auto" tabindex="-1"><div class="eyebrow"><a href="/api/" style="color:inherit;text-decoration:none">MileCheck API</a> &rsaquo; Uptime and data</div><h1>Is the MileCheck API reliable, and what data does it keep?</h1><p class="value">For dispatch, fleet and platform teams evaluating the MileCheck API and mile marker data license.</p></section>
 <section class="api-section" style="max-width:820px;margin:0 auto"><h2>Uptime</h2><ul class="lead" style="list-style:none;padding:0">
 <li style="margin:0 0 12px"><b>Mile markers don&rsquo;t depend on us being up.</b> We send you the mile markers as a data file, updated monthly. It loads into your own map as a layer, so finding a mile marker never calls our servers. If MileCheck goes down, your mile markers keep working.</li>
-<li style="margin:0 0 12px"><b>The live API is not in one place.</b> Live alerts and lookups come from our API. Many apps run from a single data center, so when that center has an outage, they go down. Our API runs from hundreds of data centers at once. If one fails, the others keep answering.</li>
-<li style="margin:0 0 12px"><b>Watched around the clock.</b> Outside monitors check the API every few minutes. Every 2 hours we check every state&rsquo;s feed, and a broken one gets fixed the same day. Current status: <a href="https://status.milecheckapp.com/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700;text-decoration:underline">status.milecheckapp.com</a>.</li>
-<li style="margin:0 0 12px"><b>You can see it too.</b> Feed status by state is public on the <a href="/api/data-quality/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700;text-decoration:underline">data quality page</a>.</li>
+<li style="margin:0 0 12px"><b>The lookup API is not in one place.</b> Lookups come from our API. Many apps run from a single data center, so when that center has an outage, they go down. Our API runs from hundreds of data centers at once. If one fails, the others keep answering.</li>
+<li style="margin:0 0 12px"><b>Watched around the clock.</b> Outside monitors check the API every few minutes. Current status: <a href="https://status.milecheckapp.com/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700;text-decoration:underline">status.milecheckapp.com</a>.</li>
+<li style="margin:0 0 12px"><b>You can see it too.</b> Mile marker coverage and known limits are public on the <a href="/api/data-quality/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700;text-decoration:underline">data quality page</a>.</li>
 <li style="margin:0 0 12px"><b>Your key reports itself.</b> <code>/v1/usage</code> shows calls today and calls left.</li>
 </ul></section>
 <section class="api-section" style="max-width:820px;margin:0 auto"><h2>Data collection</h2><ul class="lead" style="list-style:none;padding:0">
@@ -391,14 +395,20 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
 
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
+<script src="/assets/text-size.js" defer></script>
 </body>
 </html>

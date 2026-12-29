@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -49,24 +50,39 @@ const loadSharp = async () => {
 };
 const sources = walk(ROOT, (n, st) => RASTER.test(n) && !SKIP_NAMES.test(n) && st.size >= MIN_BYTES);
 let made = 0, missing = 0;
-// A tiny marker records variants that came out larger than the original, so they are not retried.
-const SKIPLOG = join(ROOT, 'data/image-variants-skipped.json');
-const skipped = existsSync(SKIPLOG) ? JSON.parse(readFileSync(SKIPLOG, 'utf8')) : {};
-for (const src of sources) {
+// data/image-variants.json records, per photo, a hash of the original and which copies were kept. A photo that
+// is replaced under the same name gets new copies, so visitors never see the old picture (Dec 28). A .webp
+// someone made by hand is used only when it has the same pixel size as the original.
+const LOG = join(ROOT, 'data/image-variants.json');
+const log = existsSync(LOG) ? JSON.parse(readFileSync(LOG, 'utf8')) : {};
+const next = {};
+const FORMATS = { avif: { quality: 50, effort: 4 }, webp: { quality: 80, effort: 5 } };
+const build = async (src) => {
   const rel = relative(ROOT, src).split('\\').join('/');
-  const orig = statSync(src).size;
-  for (const [ext, opts] of [['avif', { quality: 50, effort: 4 }], ['webp', { quality: 80, effort: 5 }]]) {
+  const data = readFileSync(src);
+  const hash = createHash('sha1').update(data).digest('hex').slice(0, 12);
+  const old = log[rel];
+  if (old && old.hash === hash && old.kept.every((e) => existsSync(stem(src) + '.' + e))) { next[rel] = old; return; }
+  missing++;
+  if (CHECK) { console.log('missing or out of date', rel); next[rel] = old || { hash, kept: [] }; return; }
+  const s = await loadSharp();
+  const dim = await s(data).metadata();
+  const kept = [];
+  for (const [ext, opts] of Object.entries(FORMATS)) {
     const out = stem(src) + '.' + ext;
-    if (existsSync(out) || (skipped[rel] || []).includes(ext)) continue;
-    missing++;
-    if (CHECK) { console.log('missing', relative(ROOT, out)); continue; }
-    const s = await loadSharp();
-    const buf = await s(src, { animated: false })[ext](opts).toBuffer();
-    if (buf.length < orig * 0.9) { writeFileSync(out, buf); made++; console.log(`wrote ${relative(ROOT, out)} ${Math.round(orig / 1024)}KB -> ${Math.round(buf.length / 1024)}KB`); }
-    else { (skipped[rel] = skipped[rel] || []).push(ext); }
+    if (existsSync(out) && !(old && old.kept.includes(ext))) {
+      const m = await s(out).metadata();
+      if (m.width === dim.width && m.height === dim.height) kept.push(ext);
+      continue; // made by hand: never overwritten
+    }
+    const buf = await s(data, { animated: false }).rotate()[ext](opts).toBuffer();
+    if (buf.length < data.length * 0.9) { writeFileSync(out, buf); made++; kept.push(ext); }
   }
-}
-if (!CHECK && Object.keys(skipped).length) writeFileSync(SKIPLOG, JSON.stringify(skipped, null, 1) + '\n');
+  next[rel] = { hash, kept };
+};
+const queue = [...sources];
+await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await build(queue.shift()); }));
+if (!CHECK) writeFileSync(LOG, JSON.stringify(Object.fromEntries(Object.entries(next).sort()), null, 1) + '\n');
 
 // 2. <picture> markup
 const PROTECT = /<(script|template|noscript|picture|textarea)\b[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->/gi;
@@ -86,7 +102,7 @@ for (const page of walk(ROOT, (n) => n.endsWith('.html'))) {
     const file = path.startsWith('/') ? join(ROOT, path) : resolve(pageDir, path);
     if (!file.startsWith(ROOT) || !existsSync(file)) return tag;
     const url = (ext) => path.replace(RASTER, '.' + ext);
-    const srcs = ['avif', 'webp'].filter((e) => existsSync(stem(file) + '.' + e))
+    const srcs = ['avif', 'webp'].filter((e) => (next[relative(ROOT, file).split('\\').join('/')]?.kept || []).includes(e))
       .map((e) => `<source type="image/${e}" srcset="${esc(url(e))}">`);
     if (!srcs.length) return tag;
     n++;

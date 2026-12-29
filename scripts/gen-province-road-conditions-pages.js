@@ -344,8 +344,8 @@ const joinList = (arr) => arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join
 function provincePage(p) {
   const slug = p.slug;
   const url = `https://milecheckapp.com/road-conditions/${slug}/`;
-  const title = (WINTER.PAGES[`road-conditions/${slug}`] || {}).title || `${p.name} Road Conditions Now: Closures &amp; Cameras | MileCheck`; // 2026-11-01: Alberta retitled
-  const desc = `${p.name} road conditions from ${p.dot}: closures, incidents and roadwork by highway, with cameras. Checks for updates every five minutes.`;
+  const title = (WINTER.PAGES[`road-conditions/${slug}`] || {}).title || `${p.name} Road Conditions Now: Closures &amp; Cameras | MileCheck`; // 2026-12-26: Alberta and Manitoba titles in winter-titles.cjs
+  const desc = (WINTER.PAGES[`road-conditions/${slug}`] || {}).desc || `${p.name} road conditions from ${p.dot}: closures, incidents and roadwork by highway, with cameras. Checks for updates every five minutes.`;
   const cams = exists(`cameras/${slug}/index.html`);
   const guide = p.guide && exists(`blog/${p.guide}.html`);
   const sept = SEPT[p.code];

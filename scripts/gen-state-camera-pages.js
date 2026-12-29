@@ -21,7 +21,7 @@ const STATES = [
   { slug:'washington', code:'WA', name:'Washington', dot:'WSDOT', title:'Where can I see WSDOT cameras? | MileCheck', h1:'WSDOT traffic cameras across Washington', bounds:'[[45.54,-124.85],[49,-116.91]]',
     blurb:`Washington State DOT runs one of the most-watched camera networks in the country, from the Seattle–Tacoma freeways to the mountain passes and the Washington State Ferries terminals.`,
     notable:`The big ones are <a href="../../corridors/i-5/">I-5</a> through the Seattle metro, <a href="../../corridors/i-90/">I-90</a> over <a href="../../passes/snoqualmie/">Snoqualmie Pass</a>, US-2 over <a href="../../passes/stevens/">Stevens Pass</a>, and the ferry-terminal cameras on Puget Sound.` },
-  { slug:'oregon', code:'OR', name:'Oregon', dot:'ODOT (TripCheck)', bounds:'[[41.99,-124.57],[46.29,-116.46]]',
+  { slug:'oregon', title:'ODOT Traffic Cameras in Oregon | MileCheck', desc:'See live ODOT traffic cameras across Oregon on a map by route and mile marker. Check the road, snow and closures before you drive.', code:'OR', name:'Oregon', dot:'ODOT (TripCheck)', bounds:'[[41.99,-124.57],[46.29,-116.46]]',
     blurb:`Oregon DOT's TripCheck cameras cover the Willamette Valley, the Cascade passes, and the high desert of Eastern Oregon.`,
     notable:`Watch <a href="../../corridors/i-5/">I-5</a> from Portland south over <a href="../../passes/siskiyou/">Siskiyou Summit</a>, plus I-84 through the Columbia Gorge and the mountain passes on US-97 and US-26.`,
     crossLinkHtml:'<p class="sub" style="font-size:14px">Looking for Ohio\'s ODOT cameras? <a href="https://milecheckapp.com/cameras/ohio/">View the Ohio camera map</a>.</p>' },
@@ -96,7 +96,7 @@ const STATES = [
    { slug:'north-carolina', title:'NCDOT Cameras | MileCheck', desc:'View live NCDOT highway cameras across North Carolina on a map. Check current camera views on highways throughout the state.', code:'NC', name:'North Carolina', dot:'NCDOT (DriveNC)', bounds:'[[33.84,-84.32],[36.59,-75.46]]',
      blurb:`NCDOT's cameras on DriveNC run along I-40 from the mountains to Wilmington, I-85 and I-77 through Charlotte, I-95 down the east, I-26 and I-40 around Asheville, and the Raleigh and Charlotte beltways, with more on US and NC routes toward the coast. Most carry a mile marker.`,
      notable:`Watch I-40 through the Pigeon River Gorge and across the state, I-77 and I-85 through Charlotte, <a href="../../corridors/i-95/">I-95</a> down the east, and US-64 and NC-12 toward the Outer Banks.` },
-   { slug:'idaho', code:'ID', name:'Idaho', dot:'ITD (511 Idaho)', bounds:'[[42.00,-117.24],[49.00,-111.04]]',
+   { slug:'idaho', title:'Idaho 511 Cameras Live | MileCheck', desc:'See live Idaho road cameras from 511 Idaho on a map by route and mile marker. Check snow, traffic and closures before you drive.', code:'ID', name:'Idaho', dot:'ITD (511 Idaho)', bounds:'[[42.00,-117.24],[49.00,-111.04]]',
      blurb:`ITD's cameras on 511 Idaho follow I-84 across the Snake River Plain through Boise, I-15 up the east side, I-90 across the panhandle, and US-95 north and south, with more on the mountain routes, SH-55 up the Payette River, SH-75 to Sun Valley, US-12 over Lolo Pass and US-93 over Lost Trail Pass. Cameras on Boise city streets are not on this map.`,
      notable:`Watch I-84 through Boise and across the plain, <a href="../../corridors/i-90/">I-90</a> across the panhandle to Montana, <a href="../../corridors/i-15/">I-15</a> north to Monida Pass, and SH-55 on the Payette River run to McCall.` },
    { slug:'british-columbia', code:'BC', country:'CA', name:'British Columbia', dot:'DriveBC (BC Ministry of Transportation)', bounds:'[[48.30,-139.06],[60.00,-114.03]]',
@@ -108,7 +108,7 @@ const STATES = [
    { slug:'manitoba', code:'MB', country:'CA', name:'Manitoba', dot:'Manitoba 511', bounds:'[[49.00,-102.00],[60.00,-89.00]]',
      blurb:`Manitoba 511's cameras sit on the Trans-Canada (Highway 1) east and west of Winnipeg, Highway 75 south to the border at Emerson, the Perimeter Highway (100) around Winnipeg, and Highways 6 and 10 north.`,
      notable:`Watch Highway 1 across the prairie, Highway 75 to the US border, and the Perimeter around Winnipeg. In winter the Snowplows layer shows Manitoba's trucks that have reported in the last few hours.` },
-   { slug:'ontario', code:'ON', country:'CA', name:'Ontario', dot:'Ontario 511', bounds:'[[41.68,-95.16],[56.86,-74.32]]',
+   { slug:'ontario', title:'Ontario 511 Cameras Live | MileCheck', desc:'See live traffic cameras from Ontario 511 on a map by route and mile marker. Check Highway 401, the QEW or your own road before you drive.', code:'ON', country:'CA', name:'Ontario', dot:'Ontario 511', bounds:'[[41.68,-95.16],[56.86,-74.32]]',
      blurb:`Ontario 511's cameras run the length of Highway 401 from Windsor to the Quebec line, the QEW around the lake to Niagara, and Highways 400, 407 and 417, with more on Highways 11 and 17 across the north.`,
      notable:`Watch Highway 401 through Toronto, the QEW to the Niagara crossings, Highway 400 north to cottage country, and Highway 417 through Ottawa.` },
    { slug:'quebec', code:'QC', country:'CA', name:'Québec', dot:'Québec 511 (Transports Québec)', bounds:'[[44.99,-79.76],[62.58,-57.10]]',
@@ -457,14 +457,7 @@ ${s.crossLinkHtml || ''}
 ${faqHtml}
   </section>
 
-  <div class="co-cta">
-    <h2>Check the nearest ${s.name} camera before you go</h2>
-    <p>In the MileCheck app, the nearest camera and your exact ${w.marker} follow you hands-free on ${s.name}'s highways, plus ${w.alerts}. Works offline and runs on CarPlay and Android Auto.</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
+  <div class="co-app" style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <p class="co-related">More: <a href="../">all highway cameras</a>${(CITIES_BY_STATE[s.code] || []).map(c => ` · <a href="../${c.slug}/">${c.name} cameras</a>`).join('')} · <a href="../../passes/">mountain passes</a> · <a href="../../corridors/">interstate corridors</a>${BRIDGE_STATES.has(s.slug) ? ` · <a href="../../bridges/${s.slug}/">${s.name} drawbridges</a>` : ''} · <a href="../../maps/">all maps</a></p>
 
@@ -573,7 +566,7 @@ for(const s of STATES){
   if(only.length&&!only.includes(s.slug))continue;
   const dir=path.join('cameras',s.slug);
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),page(s));
+  fs.writeFileSync(path.join(dir,'index.html'),require('./lib/camera-pilot.cjs')(dir,page(s)));
   n++;
   console.log('wrote cameras/'+s.slug+'/index.html  ('+s.name+', '+s.dot+')');
 }

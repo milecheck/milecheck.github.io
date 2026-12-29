@@ -401,7 +401,8 @@ function statePage(s) {
   if (bridges) cards.push(['Drawbridges', `${s.name} drawbridges`, `Where the movable spans are and the federal opening rule for each.`, `/bridges/${slug}/`]);
   for (const m of mountains) cards.push(['Mountain visibility', `Is ${MOUNTAIN_NAMES[m]} out?`, `Whether the mountain is visible right now, and from where.`, `/mountains/${m}/`]);
   if (guide) cards.push(['Mile markers', `Mile markers in ${s.name}`, `How ${s.name} numbers its highways and where the markers matter most.`, `/blog/mile-markers-${slug}.html`]);
-  if (recap) cards.push(['Report', `Labor Day 2026 in ${s.name}`, `What the ${s.dot} feed carried over the holiday weekend.`, `/blog/labor-day-weekend-recap-2026-states/${slug}.html`]);
+  // Labor Day 2026 recap card disabled 2026-12-26 (stale, ~4 months old). Re-enable only for a current holiday.
+  if (false && recap) cards.push(['Report', `Labor Day 2026 in ${s.name}`, `What the ${s.dot} feed carried over the holiday weekend.`, `/blog/labor-day-weekend-recap-2026-states/${slug}.html`]);
   const cardsHtml = cards.map(([k, h, p, href, ext, more]) => {
     const link = `<a class="rc-card" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="k">${k}</span><h3>${h}</h3><p>${p}</p></a>`;
     // The official-app line is not part of the DOT-site link (ChatGPT review 2026-10-16), so it sits beside the anchor.

@@ -4,3 +4,4 @@
 ROOT="$(git rev-parse --show-toplevel)"
 node "$ROOT/scripts/ga4-check.mjs" || { echo "pre-push: GA4 tag missing, push blocked. Fix: node scripts/add-analytics.mjs"; exit 1; }
 node "$ROOT/scripts/check-mediavine.mjs" || { echo "pre-push: ad markup found, push blocked. Fix: node scripts/add-mediavine.mjs"; exit 1; }
+node "$ROOT/scripts/check-page-structure.mjs" || { echo "pre-push: a page is doubled or its <html> tag is cut off, push blocked. Fix the page listed above."; exit 1; }

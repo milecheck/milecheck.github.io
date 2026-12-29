@@ -1099,14 +1099,7 @@ ${c.crossLinkHtml || ''}
 ${faqHtml}
   </section>
 
-  <div class="co-cta">
-    <h2>${c.cityPage ? `MileCheck for driving in and around ${c.name}` : `Check the nearest ${c.name} camera before you go`}</h2>
-    <p>${c.cityPage ? `The MileCheck app shows your ${marker(c)} as you drive, highway cameras, and live road alerts on your route. It runs on CarPlay and Android Auto.${c.cityLayer ? ' City street cameras are on this website only.' : ''}` : `In the MileCheck app, the Cameras page lists the cameras nearest you, and your exact ${marker(c)} shows as you drive on ${c.name}'s freeways, plus live state DOT feeds on your route. The ${marker(c)} works offline and runs on CarPlay and Android Auto.`}</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
+  <div class="co-app" style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <p class="co-related">More: <a href="../${ss}/">${sn} cameras</a> · <a href="../">all highway cameras</a> · <a href="../../corridors/">interstate corridors</a> · <a href="../../maps/">all maps</a></p>
 

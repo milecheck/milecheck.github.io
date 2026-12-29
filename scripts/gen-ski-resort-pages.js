@@ -28,7 +28,7 @@ const NEARBY = fs.existsSync(path.join(__dirname, '..', 'data', 'ski-nearby-came
 const CHAIN_LEDE = (() => { try { return Object.fromEntries(require('./gen-chain-law-pages.js').PAGES.map((p) => [p.code, p.lede])); } catch (e) { return {}; } })();
 const ACCESS = require('./ski-access.json'); // solid access-road lines per slug (2026-10-23)
 // US resorts get the NWS snow forecast (api.weather.gov covers the US only).
-const NWS = new Set(['CO', 'UT', 'PA', 'MN', 'MI', 'MT', 'AK', 'WV', 'IN', 'IA', 'ND', 'WA', 'OR', 'ID', 'WY', 'NM', 'CA', 'NV', 'VT', 'NH', 'ME', 'NY', 'WI', 'MA']);
+const NWS = new Set(['CO', 'UT', 'PA', 'MN', 'MI', 'MT', 'AK', 'WV', 'IN', 'IA', 'ND', 'WA', 'OR', 'ID', 'WY', 'NM', 'CA', 'NV', 'VT', 'NH', 'ME', 'NY', 'WI', 'MA', 'AZ', 'CT', 'IL', 'OH', 'MO', 'SD', 'NJ', 'MD', 'VA', 'NC', 'TN', 'AL']);
 
 const ROOT = path.resolve(__dirname, '..');
 const rel = (p) => path.join(ROOT, p);
@@ -38,7 +38,7 @@ const only = process.argv.slice(2);
 
 // Regions whose DOT publishes truck positions (cloudflare-worker.js PLOW_STATE_FETCHERS; assets/plows.js AGENCY).
 const PLOW_FEEDS = new Set(['UT', 'CO', 'DE', 'MT', 'WV', 'MI', 'NE', 'IN', 'IA', 'MN', 'KS', 'MB', 'AK', 'ND', 'AB', 'PA', 'ON']);
-const KM = new Set(['AB', 'MB', 'ON']);
+const KM = new Set(['AB', 'MB', 'ON', 'BC', 'QC']);
 const REGION = {
   CO: { name: 'Colorado', slug: 'colorado', dot: 'CDOT', trafficName: 'COtrip', traffic: 'https://www.cotrip.org' },
   UT: { name: 'Utah', slug: 'utah', dot: 'UDOT', trafficName: 'UDOT Traffic', traffic: 'https://udottraffic.utah.gov' },
@@ -56,6 +56,31 @@ const REGION = {
   MB: { name: 'Manitoba', slug: 'manitoba', dot: 'Manitoba 511', trafficName: 'Manitoba 511', traffic: 'https://www.manitoba511.ca' },
   WA: { name: 'Washington', slug: 'washington', dot: 'WSDOT', trafficName: 'WSDOT', traffic: 'https://wsdot.wa.gov/travel/real-time/map' },
   OR: { name: 'Oregon', slug: 'oregon', dot: 'ODOT', trafficName: 'TripCheck', traffic: 'https://tripcheck.com' },
+  CA: { name: 'California', slug: 'california', dot: 'Caltrans', trafficName: 'QuickMap', traffic: 'https://quickmap.dot.ca.gov/' },
+  NV: { name: 'Nevada', slug: 'nevada', dot: 'NDOT', trafficName: 'NVRoads', traffic: 'https://www.nvroads.com' },
+  ID: { name: 'Idaho', slug: 'idaho', dot: 'ITD', trafficName: 'Idaho 511', traffic: 'https://511.idaho.gov' },
+  WY: { name: 'Wyoming', slug: 'wyoming', dot: 'WYDOT', trafficName: 'WyoRoad', traffic: 'https://wyoroad.info' },
+  NM: { name: 'New Mexico', slug: 'new-mexico', dot: 'NMDOT', trafficName: 'NMRoads', traffic: 'https://nmroads.com/' },
+  AZ: { name: 'Arizona', slug: 'arizona', dot: 'ADOT', trafficName: 'AZ511', traffic: 'https://az511.gov' },
+  VT: { name: 'Vermont', slug: 'vermont', dot: 'VTrans', trafficName: 'New England 511', traffic: 'https://newengland511.org/' },
+  NH: { name: 'New Hampshire', slug: 'new-hampshire', dot: 'NHDOT', trafficName: 'New England 511', traffic: 'https://newengland511.org/' },
+  ME: { name: 'Maine', slug: 'maine', dot: 'MaineDOT', trafficName: 'New England 511', traffic: 'https://newengland511.org/' },
+  NY: { name: 'New York', slug: 'new-york', dot: 'NYSDOT', trafficName: '511NY', traffic: 'https://511ny.org' },
+  MA: { name: 'Massachusetts', slug: 'massachusetts', dot: 'MassDOT', trafficName: 'Mass511', traffic: 'https://www.mass511.com' },
+  WI: { name: 'Wisconsin', slug: 'wisconsin', dot: 'WisDOT', trafficName: '511 Wisconsin', traffic: 'https://511wi.gov/' },
+  IL: { name: 'Illinois', slug: 'illinois', dot: 'IDOT', trafficName: 'Getting Around Illinois', traffic: 'https://www.gettingaroundillinois.com/' },
+  OH: { name: 'Ohio', slug: 'ohio', dot: 'ODOT', trafficName: 'OHGO', traffic: 'https://www.ohgo.com/' },
+  MO: { name: 'Missouri', slug: 'missouri', dot: 'MoDOT', trafficName: 'MoDOT Traveler', traffic: 'https://traveler.modot.org/' },
+  SD: { name: 'South Dakota', slug: 'south-dakota', dot: 'SDDOT', trafficName: 'SD511', traffic: 'https://www.sd511.org/' },
+  NJ: { name: 'New Jersey', slug: 'new-jersey', dot: 'NJDOT', trafficName: '511NJ', traffic: 'https://www.511nj.org/' },
+  MD: { name: 'Maryland', slug: 'maryland', dot: 'MDOT SHA', trafficName: 'CHART', traffic: 'https://chart.maryland.gov' },
+  VA: { name: 'Virginia', slug: 'virginia', dot: 'VDOT', trafficName: '511 Virginia', traffic: 'https://511.vdot.virginia.gov/' },
+  NC: { name: 'North Carolina', slug: 'north-carolina', dot: 'NCDOT', trafficName: 'DriveNC', traffic: 'https://drivenc.gov/' },
+  TN: { name: 'Tennessee', slug: 'tennessee', dot: 'TDOT', trafficName: 'SmartWay', traffic: 'https://smartway.tn.gov/traffic' },
+  AL: { name: 'Alabama', slug: 'alabama', dot: 'ALDOT', trafficName: 'ALGO Traffic', traffic: 'https://algotraffic.com' },
+  BC: { name: 'British Columbia', slug: 'british-columbia', dot: 'DriveBC', trafficName: 'DriveBC', traffic: 'https://www.drivebc.ca' },
+  QC: { name: 'Quebec', slug: 'quebec', dot: 'Québec 511', trafficName: 'Québec 511', traffic: 'https://www.quebec511.info' },
+  CT: { name: 'Connecticut', slug: 'connecticut', dot: 'CTDOT', trafficName: 'CTroads', traffic: 'https://www.ctroads.org' },
 };
 // /chain-laws/<page>/ for the states that have one (scripts/gen-chain-law-pages.js); the rest link the hub.
 const CHAIN_PAGE = { CO: 'colorado', UT: 'utah', MT: 'montana', WA: 'washington', OR: 'oregon', AK: 'arizona-new-mexico-alaska' };
@@ -153,11 +178,11 @@ const CSS = `    .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
     .sk-cardlink .k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f7a4f;}
     .sk-cardlink h3{font-size:15.5px;margin:4px 0 4px;color:#0E1116;}
     .sk-cardlink p{font-size:13.5px;line-height:1.45;color:#5b6670;margin:0;}
-    .sk-guide{max-width:1000px;margin:36px auto 0;padding:0 20px;}
+    .sk-guide{max-width:1160px;margin:36px auto 0;padding:0 20px;}
     .sk-guide h2{font-size:24px;margin:0 0 6px;}
     .sk-guide p{color:#3a444d;font-size:16px;line-height:1.65;margin:0 0 14px;}
     .sk-guide a{color:#0f7a4f;font-weight:700;text-decoration:none;}
-    .sk-faq{max-width:1000px;margin:24px auto 0;padding:0 20px;}
+    .sk-faq{max-width:1160px;margin:24px auto 0;padding:0 20px;}
     .sk-faq h2{font-size:24px;margin:0 0 14px;}
     .sk-faq details{border:1px solid #E5E5E5;border-radius:12px;background:#fff;padding:14px 18px;margin-bottom:10px;}
     .sk-faq summary{font-weight:700;font-size:16px;cursor:pointer;color:#0E1116;}
@@ -169,7 +194,7 @@ const CSS = `    .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
     .co-cta .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
     .co-cta a{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:700;font-size:14.5px;text-decoration:none;}
     .co-cta a.primary{background:#0f7a4f;color:#fff;} .co-cta a.ghost{border:1px solid #0F1419;color:#0F1419;}
-    .sk-related{max-width:1000px;margin:0 auto 40px;padding:0 20px;color:#5b6670;font-size:14px;}
+    .sk-related{max-width:1160px;margin:0 auto 40px;padding:0 20px;color:#5b6670;font-size:14px;}
     .sk-related a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .sk-states{max-width:1160px;margin:20px auto 0;padding:0 20px;}
     .sk-states h2{font-size:22px;margin:26px 0 10px;}
@@ -183,8 +208,12 @@ const CSS = `    .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
     .sk-fc th,.sk-fc td{padding:7px 6px;border-top:1px solid #F0F0EE;text-align:left;white-space:nowrap;}
     .sk-fc th{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5b6670;}
     .sk-fc td.sn{font-weight:800;color:#0369A1;} .sk-fc td.z{color:#8A939B;font-weight:600;}
+    .sk-fc .n{text-align:right;font-variant-numeric:tabular-nums;} .sk-fc td.big{background:#E0F2FE;color:#075985;} .sk-fc td.hl{color:#3a444d;}
+    .sk-fc tr.tot td{border-top:2px solid #D6E4EE;font-weight:800;}
+    @media(max-width:600px){ .sk-fc th,.sk-fc td{padding:7px 4px;} }
     .sk-fcw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
     .sk-src{font-size:12.5px;color:#5b6670;margin:8px 0 0;line-height:1.5;} .sk-src a{color:#0f7a4f;font-weight:700;text-decoration:none;}
+    details.sk-src summary{cursor:pointer;color:#0f7a4f;font-weight:700;list-style:none;} details.sk-src summary::-webkit-details-marker{display:none;} details.sk-src>span{display:block;margin-top:6px;}
     .sk-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0;}
     .sk-kv div{border:1px solid #F0F0EE;border-radius:10px;padding:8px 10px;} .sk-kv b{display:block;font-size:20px;color:#0E1116;} .sk-kv span{font-size:12px;color:#5b6670;}
     .sk-btn{display:inline-block;margin-top:10px;padding:11px 14px;border-radius:9px;background:#0f7a4f;color:#fff !important;font-weight:700;font-size:14px;text-decoration:none;}
@@ -249,6 +278,13 @@ ${spCss}
     </div>
   </header>
 `;
+}
+
+// Store links carry the page's name, like every other page, so App Store Connect and Play Console can say which ski page
+// brought a download (2026-12-23).
+function tagStore(html, page) {
+  return html.split('https://apps.apple.com/us/app/milecheck/id6759212851"').join(`https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=${page}&mt=8"`)
+    .split('https://play.google.com/store/apps/details?id=app.milecheck.mobile"').join(`https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3D${page}"`);
 }
 
 function footer(fineprint) {
@@ -327,7 +363,7 @@ ACCESS.forEach(function(a){L.polyline(a.pts,{color:'#ffffff',weight:8,opacity:.9
 L.circle([RES.lat,RES.lon],{radius:RES.radius*1609.34,color:'#0f7a4f',weight:1.5,dashArray:'4 5',fill:false,interactive:false}).addTo(map);
 L.marker([RES.lat,RES.lon],{icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:'<div class="sk-base" title="'+esc(RES.name)+' base">⛷</div>'}),zIndexOffset:1200,interactive:false}).addTo(map);
 var camLayer=L.layerGroup().addTo(map),alertLayer=L.layerGroup().addTo(map),plowLayer=L.layerGroup().addTo(map);
-var CAMS=[],ALERTS=[],PLOWLIST=[],plowErr=false,alertErr=false,camErr=false,plowStatewide=0,plowMarkers=[],alertMarkers=[],GROUPS=[];
+var CAMS=[],ALERTS=[],PLOWLIST=[],plowErr=false,alertErr=null,camErr=null,plowStatewide=0,plowMarkers=[],alertMarkers=[],GROUPS=[];
 var cardEl=document.getElementById('skCard'),status=document.getElementById('skStatus');
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function showCard(html){stopStream();cardEl.innerHTML='<button class="cx" aria-label="Close">×</button>'+html;cardEl.style.display='block';cardEl.querySelector('.cx').onclick=function(){cardEl.style.display='none';stopStream();};}
@@ -382,10 +418,10 @@ function draw(){
   if(PLOWS&&showPlow)PLOWLIST.forEach(function(t,i){plowMarkers[i]=L.marker([t.lat,t.lon],{icon:MCPlows.icon(t,L),zIndexOffset:t.stale?400:700}).on('click',function(){showCard(MCPlows.card(t));}).addTo(plowLayer);});
   var bits=[];
   if(PLOWS)bits.push(plowErr?'plow feed unavailable':'\\uD83D\\uDE9A '+MCPlows.summary(PLOWLIST));
-  bits.push(camErr?'cameras unavailable':'\\uD83D\\uDCF7 '+CAMS.length+(CAMS.length===1?' camera':' cameras'));
+  bits.push(camErr===null?'loading cameras':camErr?'cameras unavailable':'\\uD83D\\uDCF7 '+CAMS.length+(CAMS.length===1?' camera':' cameras'));
   var cc=ALERTS.filter(function(a){return !a.future&&(a.k==='closure'||a.k==='crash');}).length;
-  bits.push(alertErr?'alerts unavailable':(cc?cc+(cc===1?' closure or crash':' closures and crashes'):'no closures or crashes'));
-  status.className='co-bs sk-bs'+(plowErr&&alertErr?' err':'');status.textContent=bits.join(' · ')+' on the road';
+  bits.push(alertErr===null?'checking road alerts':alertErr?'alerts unavailable':(cc?cc+(cc===1?' closure or crash':' closures and crashes'):'no closures or crashes reported'));
+  status.className='co-bs sk-bs'+(plowErr&&alertErr?' err':'');status.textContent=bits.join(' · ');
 }
 window.skAlertGo=function(i,d){var ids=[];ALERTS.forEach(function(x,k){if(alertMarkers[k])ids.push(k);});var p=ids.indexOf(i);if(p<0)return;var j=ids[(p+d+ids.length)%ids.length],m=alertMarkers[j];map.panTo(m.getLatLng());m.openPopup();};
 var tg=function(id,fn){var el=document.getElementById(id);if(el)el.onchange=function(e){fn(e.target.checked);draw();};};
@@ -398,14 +434,23 @@ var CR=RES.cams;function camKeep(c){var d=hav(RES.lat,RES.lon,+c.lat,+c.lon),rt=
 // A resort's own Roundshot camera: its settings.json is open to any site (CORS *) and names the latest picture.
 function resortCams(){return Promise.all((RES.roundshot||[]).map(function(r){return fetch(r.url+'/settings.json').then(function(x){return x.json();}).then(function(s){var k=Object.keys(s.list||{})[0],it=k&&s.list[k];if(!it||!it.preview_url||!it.position)return null;var p=it.preview_url.split('/'),dt=p[p.length-3].split('-'),tm=p[p.length-2].split('-');var at=new Date(+dt[0],+dt[1]-1,+dt[2],+tm[0],+tm[1]).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});var la=+it.position.latitude,lo=+it.position.longitude;return {lat:la,lon:lo,title:r.title,route:'On the mountain',mp:0,img:it.preview_url,link:r.url,stream:'',src:r.credit,at:at+' Pacific',d:hav(RES.lat,RES.lon,la,lo)};}).catch(function(){return null;});})).then(function(a){return a.filter(Boolean);});}
 function loadCams(){Promise.all([fetchJSON(WORKER+'/cameras?state='+RES.state,4),resortCams()]).then(function(v){var d=v[0];
-  if(!d){camErr=true;draw();return;}camErr=false;
+  if(!d||!Array.isArray(d.cameras)){feedUnavailable('Cams');return;}camErr=false;
   CAMS=(d.cameras||[]).filter(function(c){return c.isActive!==false&&isFinite(+c.lat)&&+c.lat&&(c.imageUrl||c.streamUrl)&&camKeep(c);}).map(function(c){return {lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:(c.route||'').trim(),mp:c.mile,img:c.imageUrl||'',stream:c.imageUrl?'':(c.streamUrl||''),src:c.source==='NPS'?'National Park Service'+(c.park?', '+c.park:''):TRAFFIC,d:hav(RES.lat,RES.lon,+c.lat,+c.lon)};}).concat(v[1]).sort(function(a,b){return a.d-b.d;});
   GROUPS=groupCams();
   var el=document.getElementById('statCams');if(el)el.textContent=CAMS.length;
   var ul=document.getElementById('camList');if(ul)ul.innerHTML=CAMS.length?CAMS.slice(0,12).map(function(c){return '<li class="sk-go" data-cam="'+c.lat.toFixed(4)+','+c.lon.toFixed(4)+'" title="Show on the map">'+esc(c.title)+'<span class="m">'+esc(c.route||'')+(c.mp>0?' · '+MKR+' '+Math.round(c.mp):'')+' · '+(KM?Math.round(c.d*1.609)+' km':c.d.toFixed(1)+' mi')+' from the base · '+esc(c.src||TRAFFIC)+'</span></li>';}).join('')+(CAMS.length>12?'<li class="none">'+(CAMS.length-12)+' more on the map.</li>':''):'<li class="none">'+(CR?'No public camera is on the access road right now.':esc(TRAFFIC)+' has no camera within '+(KM?Math.round(RES.radius*1.609)+' km':RES.radius+' miles')+' of the base.')+'</li>';
-  draw();});}
+  draw();}).catch(function(){feedUnavailable('Cams');});}
+function feedUnavailable(type){
+  var isCam=type==='Cams';
+  if(isCam){camErr=true;CAMS=[];GROUPS=[];}else{alertErr=true;ALERTS=[];}
+  var stat=document.getElementById('stat'+type),list=document.getElementById(isCam?'camList':'alertList');
+  if(stat)stat.textContent='Unavailable';
+  if(list)list.innerHTML='<li class="none">'+(isCam?'Cameras':'Road alerts')+' unavailable. <a href="'+esc(TRAFFICURL)+'">Check '+esc(TRAFFIC)+'</a></li>';
+  if(!isCam){var cap=document.getElementById('alertCap');if(cap)cap.textContent='';}
+  draw();
+}
 function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(function(d){
-  if(!d||!Array.isArray(d['incident-reports'])){alertErr=true;draw();return;}alertErr=false;
+  if(!d||!Array.isArray(d['incident-reports'])){feedUnavailable('Alerts');return;}alertErr=false;
   var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,end:ends(r),bl:bullets(r),future:future};})
     .filter(function(a){return LISTED[a.k]&&onRoad(RES,KEYS,a.lat,a.lon,a.route);});
   var order={closure:0,crash:1,weather:2,hazard:3,partial:4};
@@ -420,7 +465,7 @@ function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(fun
     if(rows.length>SHOWN){var h=0;for(var q=0;q<SHOWN;q++)h+=rows[q].offsetHeight;ul.style.maxHeight=(h+2)+'px';ul.setAttribute('data-h',h+2);ul.style.overflowY='auto';ul.style.overscrollBehavior='contain';ul.style.borderBottom='1px solid #E5E5E5';cap.textContent='Showing 3 of '+rows.length+'. Scroll this box for the rest.';}
     else{ul.style.maxHeight='';ul.style.overflowY='';ul.style.borderBottom='';cap.textContent='';}}
   var cc=list.filter(function(a){return !a.future&&(a.k==='closure'||a.k==='crash');}).length;var el=document.getElementById('statAlerts');if(el)el.textContent=cc;
-  draw();}).catch(function(){alertErr=true;draw();});}
+  draw();}).catch(function(){feedUnavailable('Alerts');});}
 function loadPlows(){if(!PLOWS)return;fetchJSON(WORKER+'/plows?state='+RES.state,3).then(function(d){
   var el=document.getElementById('statPlows'),ul=document.getElementById('plowList'),sm=document.getElementById('plowSummary'),cn=document.getElementById('plowCamNote');
   if(!d||!Array.isArray(d.plows)){plowErr=true;if(el)el.textContent='—';if(ul)ul.innerHTML='<li class="none">The '+esc(DOT)+' plow feed is not answering right now. That is an outage, not an empty road.</li>';draw();return;}
@@ -444,7 +489,7 @@ if(al)al.addEventListener('click',function(e){var li=e.target.closest('li.sk-row
 function goCam(key){for(var gi=0;gi<GROUPS.length;gi++){var g=GROUPS[gi];if(g[0].lat.toFixed(4)+','+g[0].lon.toFixed(4)===key){if(!showCam){showCam=true;var t=document.getElementById('tgCam');if(t)t.checked=true;draw();}document.getElementById('comap').scrollIntoView({behavior:'smooth',block:'start'});map.setView([g[0].lat,g[0].lon],Math.max(map.getZoom(),13),{animate:true});setTimeout(function(){openCam(gi,false);},350);return true;}}return false;}
 ['camList','camStatic'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('click',function(e){var li=e.target.closest('li[data-cam]');if(li&&e.target.tagName!=='A')goCam(li.getAttribute('data-cam'));});});
 var sc=document.getElementById('statCams');if(sc){var box=sc.closest('.sk-stat');if(box){box.classList.add('sk-tap');box.setAttribute('role','button');box.setAttribute('tabindex','0');var go=function(){var t=document.getElementById('camStatic')||document.getElementById('camList');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});else document.getElementById('comap').scrollIntoView({behavior:'smooth',block:'start'});};box.addEventListener('click',go);box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});}}
-loadCams();loadAlerts();loadPlows();
+function stampNow(ok){var el=document.getElementById('liveStamp'),b=document.getElementById('liveStale');window.__lastOk=ok?Date.now():(window.__lastOk||0);if(el&&!window.__lastOk)el.textContent='Road data could not load. Trying again in 10 minutes.';if(el&&window.__lastOk)el.textContent='Road data updated '+new Date(window.__lastOk).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' your time. Refreshes every 10 minutes while this page is open.';if(b)b.hidden=!!(window.__lastOk&&Date.now()-window.__lastOk<3*3600000);}function refreshAll(){loadCams();loadAlerts();loadPlows();fetchJSON(WORKER+'/incidents?state='+RES.state,2).then(function(d){stampNow(!!d);});}refreshAll();setInterval(refreshAll,600000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-(window.__lastOk||0)>600000)refreshAll();});
 setInterval(loadAlerts,300000);setInterval(loadPlows,60000);setInterval(loadCams,600000);
 })();</script>`;
 }
@@ -476,10 +521,14 @@ async function forecast(){var box=document.getElementById('fcBody');if(!C.foreca
     if(ci===0){['maxTemperature','minTemperature'].forEach(function(n,j){(P[n]&&P[n].values||[]).forEach(function(v){var k=dayKey(v.validTime.split('/')[0]);if(days[k])days[k][j?'lo':'hi']=Math.round(v.value*9/5+32);});});}});
   if(!cols.length){box.innerHTML='<p class="hint">The National Weather Service forecast did not load. <a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Open it on weather.gov</a>.</p>';return;}
   order.sort();var today=dayKey(Date.now());order=order.filter(function(k){return k>=today;}).slice(0,7);
-  var inch=function(mm){if(mm==null)return '<td class="z">no data</td>';var x=mm/25.4;return x<0.05?'<td class="z">0 in</td>':'<td class="sn">'+(x<1?x.toFixed(1):Math.round(x))+' in</td>';};
-  var hd='<tr><th>Day</th>'+cols.map(function(c){return '<th>'+esc(c.label)+(c.ft?' · '+c.ft.toLocaleString()+' ft':'')+'</th>';}).join('')+'<th>High / low'+(cols.length>1?' (base)':'')+'</th></tr>';
-  var rows=order.map(function(k){var d=days[k],dt=new Date(k+'T12:00:00');return '<tr><td>'+dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+'</td>'+cols.map(function(c){return inch(d.s[c.ci]);}).join('')+'<td>'+(d.hi!=null?d.hi+'°':'–')+' / '+(d.lo!=null?d.lo+'°':'–')+'</td></tr>';}).join('');
-  box.innerHTML='<div class="sk-fcw"><table class="sk-fc">'+hd+rows+'</table></div><p class="sk-src">Snowfall is the National Weather Service gridded forecast for each 2.5 km cell; the elevation shown is the cell average, which is lower than a summit. Totals are summed by local day. '+(updated?'NWS updated it '+new Date(updated).toLocaleString('en-US',{timeZone:tz,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. ':'')+'<a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Full forecast on weather.gov</a>.</p>';}
+  // Leah 2026-12-19 (draft, waits on her pick): one row per day with no sideways scroll on a phone. Short headers, elevations on the line under the title, big snow days filled, 7-day total, short NWS note.
+  var one=cols.length===1,shortLbl=function(c){return one?'Snow':/^upper/i.test(c.label)?'Upper':/^base/i.test(c.label)?'Base':esc(c.label);};
+  var inch=function(mm,t){if(mm==null)return '<td class="n z">–</td>';var x=mm/25.4;return x<0.05?'<td class="n z">0</td>':'<td class="n sn'+(!t&&x>=5.5?' big':'')+'">'+(x<1?x.toFixed(1):Math.round(x))+'&Prime;</td>';};
+  var hn=box.previousElementSibling;if(hn&&hn.classList.contains('hint'))hn.innerHTML=cols.map(function(c){return '<b>'+(one?esc(c.label):shortLbl(c))+'</b>'+(c.ft?' '+c.ft.toLocaleString()+' ft':'');}).join(' · ')+' · National Weather Service';
+  var hd='<tr><th>Day</th>'+cols.map(function(c){return '<th class="n">'+shortLbl(c)+'</th>';}).join('')+'<th class="n">Hi / Lo</th></tr>';
+  var rows=order.map(function(k){var d=days[k],dt=new Date(k+'T12:00:00');return '<tr><td>'+(k===today?'<b>Today</b>':dt.toLocaleDateString('en-US',{weekday:'short'})+' '+dt.getDate())+'</td>'+cols.map(function(c){return inch(d.s[c.ci]);}).join('')+'<td class="n hl">'+(d.hi!=null?d.hi+'°':'–')+' / '+(d.lo!=null?d.lo+'°':'–')+'</td></tr>';}).join('');
+  var tot='<tr class="tot"><td>7 days</td>'+cols.map(function(c){var s=0;order.forEach(function(k){s+=days[k].s[c.ci]||0;});return inch(s,1);}).join('')+'<td></td></tr>';
+  box.innerHTML='<div class="sk-fcw"><table class="sk-fc">'+hd+rows+tot+'</table></div><details class="sk-src"><summary>'+(updated?'NWS updated it '+new Date(updated).toLocaleString('en-US',{timeZone:tz,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · ':'')+'More about this forecast ›</summary><span>Snowfall is the National Weather Service gridded forecast for each 2.5 km cell; the elevation shown is the cell average, which is lower than a summit. Totals are summed by local day. Days with 6 inches or more are shaded. <a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Full forecast on weather.gov</a>.</span></details>';}
 // Nearby SNOTEL snow depth (NRCS, hourly, inches). Depth change is not the same as new snow: snow settles.
 async function snotel(){var el=document.getElementById('stBody');if(!C.snotel||!el)return;
   var pad=function(n){return (n<10?'0':'')+n;},fmt=function(d){var x=new Date(d.getTime()-8*3600000);return x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate())+'%20'+pad(x.getUTCHours())+':00';};
@@ -493,13 +542,13 @@ async function snotel(){var el=document.getElementById('stBody');if(!C.snotel||!
 // WSDOT mountain pass reports for the named stretches, from the Worker's /conditions feed.
 async function passes(){var ul=document.getElementById('prList');if(!C.passReports||!ul)return;var d=await J(WORKER+'/conditions?state='+C.tzState,3);var list=d&&d['road-weather-reports'];
   ul.innerHTML=C.passReports.map(function(p){var x=(list||[]).filter(function(y){return y['location-name']===p.name;})[0];if(!x)return '<li><b>'+esc(p.label)+'</b><span class="m">'+(list?'No report in the WSDOT feed right now.':'The WSDOT feed did not load.')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener">WSDOT page</a></span></li>';
-    var r=[x['restriction-one'],x['restriction-two']].filter(function(y,i,a){return y&&a.indexOf(y)===i;}).join(' / ');var txt=String(x['road-surface-condition']||'').slice(0,240);
+    var r=['restriction-one','restriction-two'].map(function(k){return x[k]&&x[k+'-direction']?x[k+'-direction']+': '+x[k]:x[k];}).filter(function(y,i,a){return y&&a.indexOf(y)===i;}).join(' / ');var txt=String(x['road-surface-condition']||'').slice(0,240);
     return '<li><b>'+esc(p.label)+'</b><span class="m">'+esc(txt)+(r?' Restrictions: '+esc(r)+'.':'')+(x['air-temperature']!=null?' '+x['air-temperature']+'°F.':'')+(x['date-updated']?' WSDOT updated '+new Date(x['date-updated']).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':'')+' <a href="'+esc(p.url)+'" target="_blank" rel="noopener">WSDOT page</a></span></li>';}).join('');}
 forecast();snotel();passes();setInterval(passes,600000);
 })();</script>`;
 }
 
-function extraBoxes(r, reg) {
+function extraBoxes(r, reg, part) {
   const out = [];
   const nws = NWS.has(r.state);
   if (nws) out.push(`      <div class="sk-box sk-wide">
@@ -507,7 +556,7 @@ function extraBoxes(r, reg) {
         <p class="hint">Snowfall by day from the National Weather Service${(r.forecast || []).length > 1 ? ', for the base area and the upper mountain' : ' for the base area'}.</p>
         <div id="fcBody"><p class="hint">Loading the NWS forecast&hellip;</p></div>
       </div>`);
-  out.push(`      <div class="sk-box">
+  out.push(`      <div class="sk-box sk-snow">
         <h2>Snow report</h2>
         <p class="hint">Base depth, new snow in the last 24 and 48 hours, and lifts open come from ${esc(r.name)} itself. MileCheck has no licensed feed for the resort's numbers, so it links to them instead of copying them.</p>
         <a class="sk-btn" href="${esc(r.report)}" target="_blank" rel="noopener">Open the ${r.reportName ? esc(r.reportName) : esc(r.name) + ' snow report'}</a>${r.snotel ? `
@@ -533,7 +582,8 @@ function extraBoxes(r, reg) {
         <p class="hint"><b>Drive time.</b> ${r.drives.map((d) => `From ${esc(d.from)}: ${d.miles} miles, about ${hm(d.minutes)} with no traffic and no chain stops`).join('. ')}. Routing by OSRM over OpenStreetMap data.${r.gettingHere ? ` <a href="${esc(r.gettingHere)}" target="_blank" rel="noopener">Resort directions</a>` : ''}</p>` : ''}
       </div>`);
   }
-  return out.join('\n');
+  const isSnow = (x) => x.includes('<h2>Snow report</h2>');
+  return out.filter((x) => part === 'snow' ? isSnow(x) : !isSnow(x)).join('\n');
 }
 
 
@@ -559,6 +609,7 @@ function skiTitle(name) {
   return q.length <= 60 ? q : `${name} road conditions now | MileCheck`;
 }
 
+const MTN_VIS={"crystal-mountain":["rainier","Mount Rainier"],"white-pass":["rainier","Mount Rainier"],"mt-baker":["baker","Mount Baker"],"mt-hood-meadows":["hood","Mount Hood"],"mt-hood-skibowl":["hood","Mount Hood"],"timberline":["hood","Mount Hood"],"mt-bachelor":["bachelor","Mount Bachelor"],"mt-baldy":["baldy","Mount Baldy"]};
 function resortPage(r) {
   const reg = REGION[r.state];
   const plows = PLOW_FEEDS.has(r.state);
@@ -580,7 +631,7 @@ function resortPage(r) {
   if (plows) cards.push(['Snowplows', `Where are the ${reg.dot} plows right now?`, `Every ${reg.dot} truck that reports a position, statewide, on one map.`, '/snowplows/']);
   cards.push(['Snow report', r.reportName || `${r.name} snow report`, `The resort's own report: snowfall, lifts and runs. Opens the resort's site.`, r.report, true]);
   if (r.pass) cards.push(['Mountain pass', PASS_NAME[r.pass], `The pass page for the same road: cameras, restrictions and closures, with the summit weather.`, `/passes/${r.pass}/`]);
-  const MOUNTAIN_VIEW = { 'crystal-mountain': ['rainier', 'Mount Rainier'], 'white-pass': ['rainier', 'Mount Rainier'], 'mt-baker': ['baker', 'Mount Baker'], 'mt-hood-meadows': ['hood', 'Mount Hood'], 'timberline': ['hood', 'Mount Hood'] };
+  const MOUNTAIN_VIEW = { 'mt-hood-skibowl': ['hood', 'Mount Hood'], 'crystal-mountain': ['rainier', 'Mount Rainier'], 'white-pass': ['rainier', 'Mount Rainier'], 'mt-baker': ['baker', 'Mount Baker'], 'mt-hood-meadows': ['hood', 'Mount Hood'], 'timberline': ['hood', 'Mount Hood'] };
   const mv = MOUNTAIN_VIEW[r.slug];
   if (mv) cards.push(['Mountain view', `Is ${mv[1]} out right now?`, `Whether ${mv[1]} is visible right now, and the clear windows in the next five days.`, `/mountains/${mv[0]}/`]);
   if (r.corridor) cards.push(['Corridor', `${r.corridor.toUpperCase()} conditions`, `The whole ${r.corridor.toUpperCase()} corridor, every state it crosses, alerts by mile marker.`, `/corridors/${r.corridor}/`]);
@@ -590,13 +641,13 @@ function resortPage(r) {
   cards.push(['Official source', reg.trafficName, `${reg.name}'s traveler information site. The list of record for closures, restrictions and detours.`, reg.traffic, true]);
   const cardsHtml = cards.map(([k, h, p, href, ext]) => `      <a class="sk-cardlink" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="k">${k}</span><h3>${esc(h)}</h3><p>${p}</p></a>`).join('\n');
 
-  const plowBox = plows ? `      <div class="sk-box">
+  const plowBox = plows ? `      <div class="sk-box sk-plows">
         <h2>Plows on the road right now</h2>
         <p class="hint">${reg.dot} trucks reporting a position on ${esc(routesTxt)} within ${farTxt} of the base, or on any road within ${radiusTxt}. A pin is a position, not proof the road is open or bare. Trucks not heard from in 60 minutes are faded. <span id="plowSummary"></span></p>
         <ul id="plowList"><li class="none">Loading the ${reg.dot} feed&hellip;</li></ul>
         <p class="pn" id="plowCamNote" style="display:none"></p>
         <p class="pnote">Positions come from the trucks' own GPS, through ${reg.dot}, and refresh here every minute. "Last reported" is the truck's time, not ours.</p>
-      </div>` : `      <div class="sk-box">
+      </div>` : `      <div class="sk-box sk-cams">
         <h2>Cameras on the way to ${esc(r.name)}</h2>
         <p class="hint">The cameras on ${esc(routesTxt)} along the way up, plus any others within ${radiusTxt}, nearest to the base first. Tap one to find it on the map.</p>
         <ul id="camList"><li class="none">Loading ${reg.trafficName} cameras&hellip;</li></ul>
@@ -610,8 +661,8 @@ function resortPage(r) {
       : [`Why are there no plows on this map?`, `${reg.dot} does not publish its trucks' positions. Seventeen states and provinces do, and the <a href="/snowplows/">snowplow map</a> shows them. For ${reg.name}, the cameras and the ${reg.trafficName} reports on this page are what exists.`],
     [`Are chains required on the road to ${r.name}?`, CHAIN_PAGE[r.state]
       ? `Chain and traction requirements are set by ${reg.dot} per road and per storm, and they show up in the ${reg.trafficName} feed as restrictions, which this page lists when they are on ${routesTxt}. <a href="/chain-laws/${CHAIN_PAGE[r.state]}/">${reg.name}'s chain law</a> explains the levels and who they apply to. Always follow the posted signs.`
-      : `Winter traction rules in ${reg.name} come from ${reg.dot} and the provincial or state code, not from this page. Restrictions ${reg.trafficName} posts as alerts appear in the list above when they are on ${routesTxt}. <a href="/chain-laws/">Which states have chain laws?</a> covers the states that post one. Always follow the posted signs.`],
-    [`How often does this page update?`, `Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the ${reg.dot} and ${reg.trafficName} feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it.`],
+      : `Winter traction rules in ${reg.name} come from ${reg.dot} and the ${km ? 'provincial' : 'state'} code, not from this page. Restrictions ${reg.trafficName} posts as alerts appear in the list above when they are on ${routesTxt}.${km ? '' : ' <a href="/chain-laws/">Which states have chain laws?</a> covers the states that post one.'} Always follow the posted signs.`],
+    [`How often does this page update?`, `${plows ? 'Plow positions every minute, closures' : 'Closures'} and crashes every five minutes, the camera list every ten. While the page is open it reads them again every 10 minutes. MileCheck's server reads the ${reg.dot === reg.trafficName ? reg.dot : reg.dot + ' and ' + reg.trafficName} feeds and converts them to one format. Each ${plows ? 'truck and each ' : ''}alert carries its own time stamp from the ${km ? 'province' : 'DOT'}, shown next to it.`],
   ];
   const faqHtml = faq.map(([q, a]) => `    <details><summary>${q}</summary><p>${a}</p></details>`).join('\n');
   const ld = [
@@ -621,17 +672,16 @@ function resortPage(r) {
   ];
 
   return head({ title, desc, url, ld, spCss: sp.css }) + `
+  <link rel="stylesheet" href="/assets/ski-roads.css">
+  <script defer src="/assets/ski-roads.js"></script>
   <div class="sk-hero">
 ${sp.html}
-    <div class="eyebrow">Ski resort roads · ${reg.name} · ${reg.dot}</div>
-    <h1>What is the road to ${r.name} like right now?</h1>
-    <p class="sub">${esc(r.road.charAt(0).toUpperCase() + r.road.slice(1))}. ${plows ? `This page puts ${reg.dot}'s plow trucks, ${reg.trafficName}'s cameras and its closure and crash reports for that road on one map, refreshed every minute.` : `This page puts ${reg.trafficName}'s cameras and its closure and crash reports for that road on one map. ${reg.name} publishes no plow positions, and the page says so instead of guessing.`} The resort's own <a href="${esc(r.report)}" target="_blank" rel="noopener">${r.reportName ? esc(r.reportName) : 'snow report'}</a> covers the mountain itself.${r.note ? ` ${esc(r.note)}` : ''}</p>
-    <div class="co-stats sk-stats">${plows ? `
-      <div class="co-stat sk-stat"><div class="n plow" id="statPlows">—</div><div class="l">${reg.dot} plows reporting on the road</div></div>` : `
-      <div class="co-stat sk-stat"><div class="n" style="font-size:15px;padding-top:5px">none published</div><div class="l">${reg.dot} plow positions</div></div>`}
-      <div class="co-stat sk-stat"><div class="n live" id="statCams">—</div><div class="l">${r.cams ? 'cameras on the access road' : `cameras within ${radiusTxt}`}</div></div>
-      <div class="co-stat sk-stat"><div class="n" id="statAlerts">—</div><div class="l">closures and crashes on the road</div></div>
-    </div>
+    <div class="eyebrow"><a href="/ski/">All ski roads</a> ${reg.name} · ${reg.dot}</div>
+    <h1>${esc(r.name)} road conditions</h1>
+    <p class="sub">${esc(r.road.charAt(0).toUpperCase() + r.road.slice(1))}. ${r.note ? esc(r.note) : ''}</p>
+    <div class="ski-links"><a href="#comap">Map</a><a href="#road-alerts">Road alerts</a><a href="${esc(reg.traffic)}" target="_blank" rel="noopener">${esc(reg.trafficName)}</a><a href="${esc(r.report)}" target="_blank" rel="noopener">Resort report</a></div>
+    <div id="ski-buttons" hidden><button type="button" id="ski-save" aria-pressed="false">Save resort</button><button type="button" id="ski-share">Share road link</button></div>
+    <span id="ski-result" role="status"></span>
   </div>
 
   <div class="sk-wrap">
@@ -649,15 +699,21 @@ ${sp.html}
     <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span>${plows ? `<span><i style="background:#0369A1"></i>Plow truck, last reported position</span>` : ''}<span><i style="background:#0f7a4f"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
   </div>
 
+  <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
+
+  <p class="ski-get"><a href="/best-tire-chains-for-mountain-passes/">Compare tire chains, snow socks and winter gear</a></p>
   <div class="sk-grid">
+${extraBoxes(r, reg, 'snow')}
 ${plowBox}
-      <div class="sk-box">
-        <h2>Closures and crashes on the road</h2>
-        <p class="hint">${reg.trafficName} reports on ${esc(routesTxt)} within ${farTxt} of the base, or on any road inside the ${radiusTxt} ring: full closures, crashes, weather, hazards and lane or ramp closures. Scheduled closures are marked. Nothing listed means nothing posted, not an all-clear.</p>
+      <div class="sk-box sk-alerts">
+        <h2 id="road-alerts">Road alerts</h2>
+        <p class="hint">${reg.trafficName} reports on ${esc(routesTxt)} within ${farTxt} of the base, or on any road within ${radiusTxt} of the base: full closures, crashes, weather, hazards and lane or ramp closures. Scheduled closures are marked. Nothing listed means nothing posted, not an all-clear.</p>
         <ul id="alertList"><li class="none">Loading the ${reg.trafficName} feed&hellip;</li></ul>
       </div>
 ${extraBoxes(r, reg)}
 ${staticFacts(r, reg, km, radiusTxt)}
+${MTN_VIS[r.slug]?`      <p class="pnote">Will you see ${MTN_VIS[r.slug][1]} today? <a href="/mountains/${MTN_VIS[r.slug][0]}/" target="_blank" rel="noopener">Check the visibility forecast</a>.</p>\n`:''}      <p class="pnote" id="liveStamp">Loading road data…</p>
+      <p class="st-stale" id="liveStale" hidden style="border:1px solid #e3c98a;background:#fff8e6;border-radius:10px;padding:12px 14px">The road data on this page could not be refreshed. Check the DOT link above before you drive.</p>${r.checked ? `\n      <p class="pnote">Resort name, location, access roads and links last checked ${esc(r.checked)}.</p>` : ''}
   </div>
 
   <div class="sk-links">
@@ -670,7 +726,7 @@ ${cardsHtml}
   <section class="sk-guide">
     <h2>What this page can and cannot tell you</h2>
     <p>${plows ? `A plow pin is where a ${reg.dot} truck was when it last reported, with the route and ${km ? 'kilometre' : 'mile'} the DOT attached. It says a truck was there. It does not say the road behind it is bare, and it does not say when the next pass comes. The DOT's camera, where there is one on ${esc(routesTxt)}, shows the surface itself.` : `${reg.dot} publishes its cameras and its closure and crash reports, and that is what this page shows. It does not publish where its trucks are, so no page can show that for ${reg.name}.`} The closure list is ${reg.trafficName}'s own feed, read every five minutes and converted to the format MileCheck uses for every state. A quiet list means ${reg.trafficName} has posted nothing for these roads, which is different from a road being open.</p>
-    <p>The ${radiusTxt} ring is the search area for trucks and cameras. A truck reporting on ${esc(routesTxt)} is kept out to ${farTxt} from the base, the stretch a driver is actually on; anything inside the ring is kept whatever road it is on, so a truck on a side road near the base still shows. The resort's own <a href="${esc(r.report)}" target="_blank" rel="noopener">${r.reportName ? esc(r.reportName) : 'snow report'}</a> is the source for snowfall, lifts and the parking lots.${r.note ? ` ${esc(r.note)}` : ''}</p>
+    <p>${plows ? `The area within ${radiusTxt} of the base is the search area for trucks and cameras. A truck reporting on ${esc(routesTxt)} is kept out to ${farTxt} from the base, the stretch a driver is actually on; anything inside the ring is kept whatever road it is on, so a truck on a side road near the base still shows. ` : 'Nearby cameras can show other roads. Check the road name and the time on the image. '}The resort's own <a href="${esc(r.report)}" target="_blank" rel="noopener">${r.reportName ? esc(r.reportName) : 'snow report'}</a> is the source for snowfall, lifts and the parking lots.${r.note ? ` ${esc(r.note)}` : ''}</p>
   </section>
 
   <section class="sk-faq">
@@ -678,14 +734,7 @@ ${cardsHtml}
 ${faqHtml}
   </section>
 
-  <div class="co-cta">
-    <h2>The same alerts on your route, as you drive</h2>
-    <p>MileCheck shows your mile marker and the ${reg.trafficName} alerts ahead of you on ${esc(routesTxt)}, offline in dead zones, on CarPlay and Android Auto. Premium starts with a trial.</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
+
 
   <p class="sk-related">More: <a href="/ski/">every ski resort road</a> · <a href="/snowplows/">snowplow map</a> · <a href="/passes/">mountain passes</a>${cams ? ` · <a href="/cameras/${reg.slug}/">${reg.name} cameras</a>` : ''}${roadConds ? ` · <a href="/road-conditions/${reg.slug}/">${reg.name} road conditions</a>` : ''} · <a href="/maps/">all maps</a></p>
 
@@ -707,7 +756,7 @@ function hubPage() {
   const sections = byState.map((g) => `    <h2 id="${g.reg.slug}">${g.reg.name} ski resort road conditions</h2>
     <p style="font-size:13px;color:#5b6670;font-weight:600;margin:-4px 0 8px">${g.list.length} ${g.list.length === 1 ? 'resort' : 'resorts'} · ${PLOW_FEEDS.has(g.code) ? `${g.reg.dot} publishes truck positions` : `${g.reg.dot} publishes no truck positions`}</p>
     <div class="sk-rows">
-${g.list.map((r) => `      <a class="sk-row" href="/ski/${r.slug}/"><span><b>${esc(r.name)}</b><span class="rd">${esc(r.road.charAt(0).toUpperCase() + r.road.slice(1))}</span></span><span class="ct${PLOW_FEEDS.has(g.code) ? '' : ' none'}" id="c-${r.slug}">${PLOW_FEEDS.has(g.code) ? 'loading' : 'no truck positions published'}</span></a>`).join('\n')}
+${g.list.map((r) => `      <a class="sk-row" data-region="${r.state}" href="/ski/${r.slug}/"><span><b>${esc(r.name)}</b><span class="rd">${esc(r.road.charAt(0).toUpperCase() + r.road.slice(1))}</span></span><span class="ct${PLOW_FEEDS.has(g.code) ? '' : ' none'}" id="c-${r.slug}">${PLOW_FEEDS.has(g.code) ? 'loading' : 'no truck positions published'}</span></a>`).join('\n')}
     </div>`).join('\n');
   const list = (arr) => arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
   const faq = [
@@ -724,16 +773,21 @@ ${g.list.map((r) => `      <a class="sk-row" href="/ski/${r.slug}/"><span><b>${e
   ];
   const hubData = RESORTS.filter((r) => PLOW_FEEDS.has(r.state)).map((r) => ({ slug: r.slug, state: r.state, lat: r.lat, lon: r.lon, radius: r.radius, routes: r.routes }));
   return head({ title, desc, url, ld, spCss: sp.css }) + `
+  <link rel="stylesheet" href="/assets/ski-roads.css">
+  <script defer src="/assets/ski-roads.js"></script>
   <div class="sk-hero">
 ${sp.html}
-    <div class="eyebrow">Ski resort roads · ${RESORTS.length} resorts · ${byState.length} states and provinces</div>
-    <h1>What is the road to your ski resort like right now?</h1>
-    <p class="sub">Each resort page shows the DOT plow trucks on the access road, the highway cameras near the base, and the closures and crashes on that road, with the chain law and a link to the resort's snow report. It covers ${RESORTS.length} resorts in ${list(byState.map((g) => g.reg.name))}. ${list(noPlow.map((g) => g.reg.name))} publish no truck positions, so those pages show cameras and closures only.</p>
+    <div class="eyebrow"><a href="/ski/">MileCheck Ski Roads</a> ${RESORTS.length} resorts · ${byState.length} states and provinces</div>
+    <h1>Ski area road conditions</h1>
+    <p class="sub">Find road cameras, closures and crashes by ski area. Plow locations are shown where available.</p>
+    <div id="ski-buttons" hidden><input type="search" id="ski-query" aria-label="Search by resort, highway, state or province" placeholder="Resort, highway, state or province"><button type="button" id="ski-only" aria-pressed="false">★ Saved</button></div>
+    <span id="ski-result" role="status"></span>
   </div>
-
   <div class="sk-states">
 ${sections}
   </div>
+
+  <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <section class="sk-guide">
     <h2>How to read a resort page</h2>
@@ -746,14 +800,7 @@ ${sections}
 ${faqHtml}
   </section>
 
-  <div class="co-cta">
-    <h2>The same alerts on your route, as you drive</h2>
-    <p>MileCheck shows your mile marker and the DOT alerts ahead of you, offline in dead zones, on CarPlay and Android Auto. Premium starts with a trial.</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
+
 
   <p class="sk-related">More: <a href="/snowplows/">snowplow map</a> · <a href="/passes/">mountain passes</a> · <a href="/chain-laws/">chain laws</a> · <a href="/cameras/">highway cameras</a> · <a href="/maps/">all maps</a></p>
 
@@ -781,11 +828,11 @@ for (const r of RESORTS) {
   if (only.length && !only.includes(r.slug)) continue;
   const dir = rel(`ski/${r.slug}`);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), resortPage(r));
+  fs.writeFileSync(path.join(dir, 'index.html'), tagStore(resortPage(r), 'ski-' + r.slug));
   n++;
   console.log(`wrote ski/${r.slug}/index.html  (${r.name}, ${r.state}${PLOW_FEEDS.has(r.state) ? '' : ', no plow feed'})`);
 }
-if (!only.length) { fs.writeFileSync(rel('ski/index.html'), hubPage()); console.log('wrote ski/index.html'); }
+if (!only.length) { fs.writeFileSync(rel('ski/index.html'), tagStore(hubPage(), 'ski')); console.log('wrote ski/index.html'); }
 console.log(SPON.summary());
 const byState = {};
 for (const r of RESORTS) byState[r.state] = (byState[r.state] || 0) + 1;
