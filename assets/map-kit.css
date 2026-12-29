@@ -146,19 +146,17 @@ html .co-card{z-index:1100;}
 @media (max-width:600px){
   html .co-card{max-height:max(55%,calc(100% - 196px));}
 }
-@media (max-width:900px),(max-height:520px){
-  html .leaflet-container .leaflet-bottom.leaflet-right .leaflet-control-attribution{display:none;}
-  html .leaflet-container .leaflet-top.leaflet-right .cm-attr-top{display:block;}
-}
 @media (max-height:520px){
   /* Landscape phone: card on the right half so the left button column stays usable. */
   html .co-card{left:auto;right:8px;top:26px;bottom:8px;width:min(340px,48%);max-height:none;}
   html .leaflet-control-zoom a,html .cm-locate a,html .cm-layers-btn a,html .cm-fs-btn a{width:28px!important;height:28px!important;line-height:28px!important;}
   html .leaflet-top.leaflet-left .leaflet-control{margin-top:6px;margin-left:6px;}
 }
-.cm-attr-top{display:none;font-size:10px;line-height:1.4;max-width:60vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.8);padding:0 5px;margin:0!important;color:#333;cursor:pointer;}
-.cm-attr-top.cm-open{white-space:normal;}
-.cm-attr-top a{color:#0078A8;}
+/* Credits sit in one line under the map (map-kit.js section 11). The in-map control only shows in full screen. */
+.mc-credit{margin:4px 0 0;padding:0 2px;min-height:18px;font-size:11px;line-height:18px;color:#6b7280;text-align:left;overflow-wrap:anywhere;}
+.mc-credit a{color:inherit;}
+html .leaflet-container .leaflet-control-attribution{display:none;}
+html .cm-fs-on .leaflet-container .leaflet-control-attribution,html .cm-fs-on.leaflet-container .leaflet-control-attribution{display:block;}
 /* Shared layer rows (10-30): 44px tap rows on phones, and the panel scrolls inside the
    map when a page has many rows, instead of running off the bottom. */
 .cm-opts-panel{overflow-y:auto;overscroll-behavior:contain;}
@@ -201,8 +199,11 @@ html .co-layers .co-key{margin-top:8px;}
 /* Mile marker signs on the shared Mile markers layer (10-30): green, white border, white
    number, like the app's milepost sign. */
 .cm-mp{background:none;border:0;}
-.cm-mp span{position:absolute;left:0;top:0;transform:translate(7px,-50%);display:block;min-width:20px;padding:1px 4px;background:#0f7a4f;color:#fff;border:1.5px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.35);font:700 11px/1.3 system-ui,-apple-system,sans-serif;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;}
-.cm-mp::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #1d1f1c;}
+/* One style (Leah 12/29): white dot, small gray number under it. */
+.cm-mp::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #1d1f1c;}
+.cm-mp span{position:absolute;left:0;top:5px;transform:translateX(-50%);display:block;padding:0;background:none;color:#4b5563;border:0;font:700 10px/1.2 system-ui,-apple-system,sans-serif;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;}
+/* Main mile marker map: spelled out, larger ("Mile 16"). */
+.mc-mm-main .cm-mp span{font-size:12px;color:#0b5c3a;}
 /* Ring on the open pin (10-30). A steady ring plus one that grows and fades. */
 .cm-ring{background:none;border:0;}
 .cm-ring span,.cm-ring span::after{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #0f7a4f;box-sizing:border-box;}
@@ -225,7 +226,7 @@ html .co-layers .co-key{margin-top:8px;}
    Last in the file so it wins over the landscape-phone 28px rule above. */
 @media (pointer:coarse){
   html .leaflet-bar a,html .leaflet-control-zoom a,html .cm-locate a,html .cm-layers-btn a,html .cm-fs-btn a{width:44px!important;height:44px!important;line-height:44px!important;}
-  html .leaflet-container .leaflet-control-attribution a,html .cm-attr-top a{display:inline-block;min-height:44px;line-height:44px;padding:0 4px;}
+  html .leaflet-container .leaflet-control-attribution a{display:inline-block;min-height:44px;line-height:44px;padding:0 4px;}
   /* Camera card previous/next arrows (Dec 7 UX pass, Fitts's law): 36x30 was easy to miss with a thumb. */
   html .cm-camnav button{width:44px;height:44px;}
 }
@@ -235,7 +236,9 @@ a.brand{min-height:44px;box-sizing:border-box;}
 
 /* Exits layer (11/16) */
 .cm-exit{background:none;border:0;}
-.cm-exit span{position:absolute;left:0;top:0;transform:translate(-50%,-140%);display:block;padding:1px 5px;background:#1d4ed8;color:#fff;border:1.5px solid #fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.35);font:700 10.5px/1.3 system-ui,-apple-system,sans-serif;white-space:nowrap;cursor:pointer;}
+.cm-exit::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #1d4ed8;}
+.cm-exit span{position:absolute;left:0;top:5px;transform:translateX(-50%);display:block;padding:0;background:none;color:#1d4ed8;border:0;font:700 10px/1.2 system-ui,-apple-system,sans-serif;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap;cursor:pointer;}
+.mc-mm-main .cm-exit span{font-size:12px;}
 
 html .co-card .cc-img-off{margin-top:8px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#eef1f3;color:#3a444d;border-radius:8px;font-size:14px;text-align:center;padding:8px;}
 
