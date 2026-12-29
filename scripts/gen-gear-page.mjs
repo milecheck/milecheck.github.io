@@ -5,6 +5,9 @@
 // so it cannot drift from them. Run after add-amazon-links.mjs.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
+// The live page is hand-edited since 12/27 (winter sections, click tracking, dates). A rebuild would drop all of it.
+if (readFileSync('gear/index.html', 'utf8').includes('gear-winter:start')) { console.log('gear/ is hand-edited; not rebuilt'); process.exit(0); }
+
 const GUIDES = [
   ['best-tire-chains-for-mountain-passes', 'Tire chains for mountain passes', 'By wheel-well clearance and how easy they go on.'],
   ['best-winter-car-emergency-kits', 'Winter car emergency kits', 'From the smallest kit that still covers the basics to everything in one box.'],

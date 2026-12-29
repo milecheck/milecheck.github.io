@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
 
@@ -11,6 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Is there a mile marker API for GPS locations? | MileCheck</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
   <meta name="description" content="Most mile marker data is published by state or county as GIS layers. This page covers what exists and how the MileCheck API returns the nearest marker.">
   <link rel="canonical" href="https://milecheckapp.com/mile-marker-api/">
   <meta property="og:title" content="Is there a mile marker API for GPS locations? | MileCheck">
@@ -28,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://milecheckapp.com/mile-marker-api/#article","headline":"Is there an API that gives the highway mile marker for a GPS location?","description":"Most mile marker data is published one state or county at a time as GIS layers. Here is what exists, and how the MileCheck API returns the nearest mile marker for any GPS point in all 50 states.","url":"https://milecheckapp.com/mile-marker-api/","datePublished":"2026-11-03","dateModified":"2026-11-03","author":{"@type":"Organization","name":"MileCheck","url":"https://milecheckapp.com/"},"publisher":{"@type":"Organization","name":"MileCheck LLC","url":"https://milecheckapp.com/"}},{"@type":"FAQPage","@id":"https://milecheckapp.com/mile-marker-api/#faqpage","mainEntity":[{"@type":"Question","name":"Is there a free mile marker API?","acceptedAnswer":{"@type":"Answer","text":"Some states publish their own mile marker layers for free, such as Utah's UGRC milepost endpoint, but each covers one state. The MileCheck API covers all 50 states and has a free 14-day test key at 100 calls a day."}},{"@type":"Question","name":"Does Google Maps have a mile marker API?","acceptedAnswer":{"@type":"Answer","text":"Google's geocoding returns addresses and place names. It does not return the number on the nearest highway mile marker."}},{"@type":"Question","name":"How accurate is the nearest mile marker?","acceptedAnswer":{"@type":"Answer","text":"The response includes distance_mi, the distance from your point to the marker. Marker positions come from state DOT data and are approximate. Some states survey each sign and others place points along the route line at each mile."}},{"@type":"Question","name":"Can I get the mile markers as a file instead?","acceptedAnswer":{"@type":"Answer","text":"Yes. The MileCheck mile marker dataset has about 390,000 marker positions in CSV and GeoJSON, refreshed monthly, on a flat yearly license."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck for business","item":"https://milecheckapp.com/partners/"},{"@type":"ListItem","position":2,"name":"API","item":"https://milecheckapp.com/api/"},{"@type":"ListItem","position":3,"name":"Mile marker API","item":"https://milecheckapp.com/mile-marker-api/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://milecheckapp.com/mile-marker-api/#article","headline":"Is there an API that gives the highway mile marker for a GPS location?","description":"Most mile marker data is published one state or county at a time as GIS layers. Here is what exists, and how the MileCheck API returns the nearest mile marker for any GPS point in all 50 states.","url":"https://milecheckapp.com/mile-marker-api/","datePublished":"2026-11-03","dateModified":"2026-11-03","author":{"@type":"Organization","name":"MileCheck","url":"https://milecheckapp.com/"},"publisher":{"@type":"Organization","name":"MileCheck LLC","url":"https://milecheckapp.com/"}},{"@type":"FAQPage","@id":"https://milecheckapp.com/mile-marker-api/#faqpage","mainEntity":[{"@type":"Question","name":"Is there a free mile marker API?","acceptedAnswer":{"@type":"Answer","text":"Some states publish their own mile marker layers for free, such as Utah's UGRC milepost endpoint, but each covers one state. The MileCheck API covers all 50 states and has a free 14-day test key at 100 calls a day."}},{"@type":"Question","name":"Does Google Maps have a mile marker API?","acceptedAnswer":{"@type":"Answer","text":"Google's geocoding returns addresses and place names. It does not return the number on the nearest highway mile marker."}},{"@type":"Question","name":"How accurate is the nearest mile marker?","acceptedAnswer":{"@type":"Answer","text":"The response includes distance_mi, the distance from your point to the marker. Marker positions come from state DOT data and are approximate. Some states survey each sign and others place points along the route line at each mile."}},{"@type":"Question","name":"Can I get the mile markers as a file instead?","acceptedAnswer":{"@type":"Answer","text":"Yes. The MileCheck mile marker dataset has about 390,000 marker positions in CSV and GeoJSON, refreshed monthly, on a flat yearly license from $600 a year."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck for business","item":"https://milecheckapp.com/partners/"},{"@type":"ListItem","position":2,"name":"API","item":"https://milecheckapp.com/api/"},{"@type":"ListItem","position":3,"name":"Mile marker API","item":"https://milecheckapp.com/mile-marker-api/"}]}]}</script>
 
 
   <style>
@@ -147,8 +148,10 @@
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -159,6 +162,7 @@
         <a href="/" data-nav-link="home">Home</a>
         <a href="/maps/" data-nav-link="maps">Maps</a>
         <a href="/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
         <a href="/states/" data-nav-link="states">United States</a>
         <a href="/canada/" data-nav-link="canada">Canada</a>
         <a href="/#story" data-nav-link="story">Story</a>
@@ -230,7 +234,7 @@
   .ds-src{font-size:14px!important;color:#5b6670!important;overflow-wrap:anywhere;}
   .ds-src a{color:#0f7a4f;}
 </style>
-<main class="ds-wrap">
+<main id="main-content" class="ds-wrap" tabindex="-1">
   <div class="eyebrow"><a href="/partners/">MileCheck for business</a> &rsaquo; <a href="/api/">API</a> &rsaquo; Mile marker API</div>
   <h1>Is there an API that gives the highway mile marker for a GPS location?</h1>
     <p class="page-dates" style="font-size:.85em;opacity:.7;margin:.25em 0 1em">Published <time datetime="2026-11-03">November 3, 2026</time></p>
@@ -259,11 +263,10 @@
   <ul class="ds-list">
     <li>Coverage: all 50 US states, plus British Columbia, Alberta and Manitoba in kilometres.</li>
     <li>Add <code>state=WA</code> to limit the search to one state.</li>
-    <li>The same key also returns live closures, crashes and construction from state DOT feeds through <code>/v1/alerts</code>.</li>
   </ul>
 
   <h2>What it costs</h2>
-  <p>A 14-day test key at 100 calls a day is free. Business is quoted by the feeds you connect, up to 100,000 calls a day. Bigger plans are quoted. If you would rather keep every marker on your own servers with no call limits, the <a href="/milepost-dataset/">mile marker dataset</a> is a yearly license, quoted by size and support.</p>
+  <p>A 14-day test key at 100 calls a day is free. Business is quoted by how many lookups you need, up to 100,000 calls a day. Bigger plans are quoted. If you would rather keep every marker on your own servers with no call limits, the <a href="/milepost-dataset/">mile marker dataset</a> is a flat yearly license from $600 a year. Fleets start at $2,500 and apps at $750. <a href="/milepost-dataset/#pricing">See every tier</a>.</p>
   <p class="ds-btns" style="margin-top:6px"><a class="primary" href="/api/">Get a test key</a><a class="ghost" href="/milepost-dataset/">See the dataset</a></p>
   <p class="ds-src">Mile marker positions are approximate and may not match the sign exactly. In some states the point is surveyed at the sign. In others it is placed along the state's route line at that mile.</p>
   <h2>Questions people ask</h2>
@@ -274,7 +277,7 @@
   <h3>How accurate is the nearest mile marker?</h3>
   <p>The response includes distance_mi, the distance from your point to the marker. Marker positions come from state DOT data and are approximate. Some states survey each sign and others place points along the route line at each mile.</p>
   <h3>Can I get the mile markers as a file instead?</h3>
-  <p>Yes. The MileCheck mile marker dataset has about 390,000 marker positions in CSV and GeoJSON, refreshed monthly, on a flat yearly license.</p>
+  <p>Yes. The MileCheck mile marker dataset has about 390,000 marker positions in CSV and GeoJSON, refreshed monthly, on a flat yearly license from $600 a year.</p>
   <div class="ds-related"><p class="ds-small">Related: <a href="/mile-marker-database/">Is there a database of every highway mile marker in the US?</a> &middot; <a href="/mile-marker-lookup-for-dispatch/">How do dispatchers find the mile marker for a caller&#x27;s location?</a> &middot; <a href="/milepost-dataset/">Mile marker dataset, prices and a free sample</a> &middot; <a href="/api/">MileCheck API</a></p></div>
 <!-- qlinks:start -->
 <p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/how-to-convert-gps-coordinates-to-a-mile-marker/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I convert GPS coordinates to a highway mile marker?</a> &middot; <a href="/how-do-i-add-mile-markers-to-google-maps-in-my-app/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I add mile markers to Google Maps in my app?</a> &middot; <a href="/is-there-a-mile-marker-layer-for-cad-software/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there a mile marker layer for CAD software?</a> &middot; <a href="/is-there-canadian-kilometre-marker-data/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there Canadian kilometre marker data?</a> &middot; <a href="/where-can-i-get-mile-marker-data/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Where can I get mile marker data?</a></p>
@@ -596,5 +599,6 @@
 
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
 <script src="/assets/support-card.js" defer></script>
+<script src="/assets/text-size.js" defer></script>
 </body>
 </html>

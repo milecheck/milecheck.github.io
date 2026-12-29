@@ -13,6 +13,7 @@
       The position stays in the browser. Nothing is sent anywhere.
    Each page declares `const map` in its own inline script, which runs before this
    deferred file. If a page has no map, this does nothing. */
+var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 
 /* 0. Every Leaflet map on the page, for the sections that work on any map (full screen).
    Most pages declare `map` where this file can read it. The road-conditions, closures,
@@ -35,6 +36,175 @@
   var P = L.Map.prototype, size = P.invalidateSize;
   P.invalidateSize = function () { add(this); return size.apply(this, arguments); };
   if (document.querySelectorAll('.leaflet-container').length > maps.length) window.dispatchEvent(new Event('resize'));
+})();
+
+/* 0b. Weather radar loop, shared by every map (window.MCRadar). Leah 12/19: "How can we
+   creatively get the weather Doppler to be faster on both mobile and web?"
+   What makes it faster, with no change to how it looks:
+   - The frame you see ("Radar now") loads first. The five older frames wait until it is
+     in, so they no longer queue ahead of it on a slow phone connection. Before this, the
+     oldest frame was asked for first and "now" last.
+   - The loop starts once every frame has loaded and skips any frame that is not ready,
+     so it never flashes an empty frame while tiles are still arriving.
+   - The connection to the radar server opens when someone reaches for the layers button,
+     before they tick Weather radar.
+   - The loop pauses while the tab is in the background.
+   - Ready for an edge cache: set RADAR_EDGE (or window.MC_RADAR_EDGE) to the MileCheck
+     Worker's radar address once it exists, and the site reads the same cache as the app.
+     Any tile the Worker can't give falls back to the Iowa Environmental Mesonet on its
+     own, tile by tile. Until then nothing changes: tiles come straight from the Mesonet. */
+(function () {
+  if (typeof L === 'undefined' || window.MCRadar) return;
+  var IEM_HOST = 'https://mesonet.agron.iastate.edu';
+  var IEM = IEM_HOST + '/cache/tile.py/1.0.0/nexrad-n0q-900913';
+  // The Worker route the app side is building. Empty = not live yet; leave it empty
+  // until the Worker answers /radar/... with tiles.
+  var RADAR_EDGE = '';
+  // Oldest to newest, 10 minutes apart; '' is the latest scan.
+  var STEPS = ['-m50m', '-m40m', '-m30m', '-m20m', '-m10m', ''];
+
+  function edge() { return (window.MC_RADAR_EDGE || RADAR_EDGE || '').replace(/\/+$/, ''); }
+  function iemUrl(step) { return IEM + step + '/{z}/{x}/{y}.png'; }
+  function edgeUrl(step) { return edge() + '/n0q' + (step || '') + '/{z}/{x}/{y}.png'; }
+
+  var warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    [edge(), IEM_HOST].forEach(function (h) {
+      if (!h) return;
+      var l = document.createElement('link');
+      l.rel = 'preconnect'; l.href = h.replace(/^(https?:\/\/[^/]+).*$/, '$1');
+      document.head.appendChild(l);
+    });
+  }
+
+  // A tile layer that, when it reads from the edge cache, tries the Mesonet for any tile
+  // the edge can't give. Without an edge cache it is a plain Leaflet tile layer.
+  var FallbackTiles = L.TileLayer.extend({
+    createTile: function (coords, done) {
+      var fb = this.options.fallbackUrl;
+      if (!fb) return L.TileLayer.prototype.createTile.call(this, coords, done);
+      var t = document.createElement('img'), tried = false;
+      t.alt = ''; t.setAttribute('role', 'presentation');
+      var z = this._getZoomForUrl();
+      t.onload = function () { done(null, t); };
+      t.onerror = function (e) {
+        if (tried) return done(e, t);
+        tried = true;
+        t.src = L.Util.template(fb, { x: coords.x, y: coords.y, z: z });
+      };
+      t.src = this.getTileUrl(coords);
+      return t;
+    }
+  });
+
+  function frameLayer(step, opts) {
+    var e = edge();
+    return new FallbackTiles(e ? edgeUrl(step) : iemUrl(step), L.extend({
+      fallbackUrl: e ? iemUrl(step) : null,
+      maxNativeZoom: 8, updateWhenZooming: false, opacity: 0, className: 'mc-rad'
+    }, opts || {}));
+  }
+
+  // Smooth radar (Leah 12/27). Frames fade into each other instead of cutting, and the
+  // blocky edges are softened once the map is closer than the radar's own detail (zoom 8).
+  // The softening stays under one radar pixel wide, so heavy cells keep their place and color.
+  var FADE = 350;
+  function smoothCss() {
+    if (document.getElementById('mc-rad-css')) return;
+    var s = document.createElement('style'); s.id = 'mc-rad-css';
+    s.textContent = '.mc-rad{transition:opacity ' + FADE + 'ms linear}@media (prefers-reduced-motion:reduce){.mc-rad{transition:none}}';
+    document.head.appendChild(s);
+  }
+  function soften(map, layer) {
+    var c = layer.getContainer && layer.getContainer(); if (!c) return;
+    var over = map.getZoom() - 8;
+    c.style.filter = over > 0 ? 'blur(' + Math.min(5, 0.35 * Math.pow(2, over)).toFixed(1) + 'px)' : '';
+  }
+
+  // The loop. Same colors as before: 55% opacity, a small "Radar now" / "Radar 20 min ago"
+  // tag at the bottom right, "now" held a little longer than the older frames.
+  function loop(map, o) {
+    o = o || {};
+    var OP = o.opacity || 0.55, N = STEPS.length - 1;
+    var frames = STEPS.map(function (st, i) {
+      return frameLayer(st, { zIndex: 300 + i, attribution: i === N ? (o.attribution || 'Radar: NWS NEXRAD via Iowa Environmental Mesonet') : '' });
+    });
+    var ready = frames.map(function () { return false; });
+    var g = L.layerGroup(), timer = null, tag = null, k = N, on = false, started = false;
+    frames.forEach(function (f, i) {
+      // A frame counts as ready when its tiles for the current view are in. After a pan
+      // or zoom it is ready again once the new tiles arrive.
+      f.on('loading', function () { if (i !== N) ready[i] = false; });
+      f.on('load', function () { ready[i] = true; if (i === N && on) older(); maybeStart(); });
+    });
+    function softenAll() { frames.forEach(function (f) { soften(map, f); }); }
+    function show(n) {
+      frames.forEach(function (f, i) { f.setOpacity(i === n ? OP : 0); });
+      if (tag) tag.textContent = n === N ? 'Radar now' : 'Radar ' + (50 - n * 10) + ' min ago';
+    }
+    function older() {
+      // Newest first, so the loop fills in from the end you look at.
+      for (var i = N - 1; i >= 0; i--) if (!g.hasLayer(frames[i])) g.addLayer(frames[i]);
+      softenAll();
+    }
+    function tick() {
+      timer = setTimeout(function () {
+        if (!on) return;
+        if (document.hidden) return tick();
+        var n = k;
+        for (var s = 0; s <= N; s++) { n = (n + 1) % (N + 1); if (ready[n]) break; }
+        k = n; show(k); tick();
+      }, k === N ? 1800 : 700);
+    }
+    function maybeStart() {
+      if (started || !on) return;
+      if (!ready.every(Boolean)) return;
+      started = true;
+      setTimeout(function () { if (on) tick(); }, 1500);
+    }
+    g.on('add', function () {
+      on = true; warm(); smoothCss();
+      if (!g.hasLayer(frames[N])) g.addLayer(frames[N]);
+      softenAll(); map.on('zoomend', softenAll);
+      if (ready[N]) older();
+      if (o.tag !== false) {
+        var c = map.getContainer();
+        tag = document.createElement('div');
+        tag.style.cssText = 'position:absolute;right:8px;bottom:22px;z-index:800;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font:600 12px/1.6 system-ui,sans-serif;color:#1d1f1c;pointer-events:none';
+        c.appendChild(tag);
+      }
+      k = N; show(N);
+    });
+    g.on('remove', function () {
+      on = false; started = false; clearTimeout(timer); map.off('zoomend', softenAll);
+      if (tag) tag.remove(); tag = null; k = N;
+      frames.forEach(function (f, i) { g.removeLayer(f); ready[i] = false; });
+    });
+    g.mcRadar = true;
+    return g;
+  }
+
+  // One frame, no loop (the weather page's own Radar button).
+  function latest(o) {
+    o = o || {};
+    var f = frameLayer('', { opacity: o.opacity || 0.55, attribution: o.attribution || 'Radar: NWS NEXRAD via Iowa Environmental Mesonet' });
+    f.on('add', function () {
+      warm(); smoothCss();
+      var m = f._map, s = function () { soften(m, f); };
+      s(); m.on('zoomend', s); f.once('remove', function () { m.off('zoomend', s); });
+    });
+    return f;
+  }
+
+  // Open the connection when someone reaches for a layers control, before they tick radar.
+  ['pointerdown', 'pointerover', 'focusin'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (!warmed && e.target && e.target.closest && e.target.closest('.cm-layers-btn,.cm-opts,.co-layers,[data-mc-radar]')) warm();
+    }, { passive: true, capture: true });
+  });
+
+  window.MCRadar = { loop: loop, latest: latest, warm: warm, steps: STEPS };
 })();
 
 (function () {
@@ -435,7 +605,7 @@
       { key: 'exits', label: 'Exits', color: '#1d4ed8', skip: all },
       { key: 'fires', label: 'Wildfires', color: '#EA580C' }
     ];
-    var on = X.on || [];
+    var on = (X.on || []).concat(SNOWY ? ['weather'] : []);
     var dup = function (r) { return own.some(function (t) { return SAME[r.key].test(t); }); };
     return rows.filter(function (r) { return !r.skip && X[r.key] !== false && !dup(r); }).map(function (r) {
       r.layer = G[r.key];
@@ -521,33 +691,8 @@
     // Pages with their own layer box (.co-layers, the pass pages) get radar as one more
     // row in that box, so the map keeps a single layers button (Leah, 10-25).
     // Radar as a loop of the last 50 minutes in 10-minute steps, so you can see which way
-    // the weather is moving (Leah, 10-25). Frames load hidden, then play once they are in.
-    function radarLayer() {
-      var steps = ['-m50m', '-m40m', '-m30m', '-m20m', '-m10m', ''];
-      var frames = steps.map(function (st, i) {
-        return L.tileLayer('https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913' + st + '/{z}/{x}/{y}.png',
-          { opacity: 0, zIndex: 300 + i, maxNativeZoom: 8, updateWhenZooming: false,
-            attribution: i === 5 ? 'Radar: NWS NEXRAD via Iowa Environmental Mesonet' : '' });
-      });
-      var g = L.layerGroup(frames), timer = null, tag = null, k = 5;
-      function show(n) {
-        frames.forEach(function (f, i) { f.setOpacity(i === n ? 0.55 : 0); });
-        if (tag) tag.textContent = n === 5 ? 'Radar now' : 'Radar ' + (50 - n * 10) + ' min ago';
-      }
-      g.on('add', function () {
-        var c = gm.getContainer();
-        tag = document.createElement('div');
-        tag.style.cssText = 'position:absolute;right:8px;bottom:22px;z-index:800;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font:600 12px/1.6 system-ui,sans-serif;color:#1d1f1c;pointer-events:none';
-        c.appendChild(tag);
-        show(5);
-        setTimeout(function () {
-          if (!tag) return;
-          (function tick() { timer = setTimeout(function () { if (!tag) return; k = (k + 1) % 6; show(k); tick(); }, k === 5 ? 1800 : 700); })();
-        }, 1500);
-      });
-      g.on('remove', function () { clearTimeout(timer); clearInterval(timer); if (tag) tag.remove(); tag = null; k = 5; });
-      return g;
-    }
+    // the weather is moving (Leah, 10-25). The loop itself lives in section 0b (MCRadar).
+    function radarLayer() { return MCRadar.loop(gm); }
     var own = !window.mcMapOptions && document.querySelector('.co-layers');
     if (own) {
       var rl = radarLayer();
@@ -557,6 +702,7 @@
       var first = own.querySelector('.co-layer');
       own.insertBefore(lab, first || null);
       lab.querySelector('input').onchange = function (e) { if (e.target.checked) rl.addTo(gm); else gm.removeLayer(rl); };
+      if (SNOWY) { lab.querySelector('input').checked = true; rl.addTo(gm); }
       var ownLabels = [].map.call(own.querySelectorAll('.co-layer'), function (l) { return l.textContent; });
       extraLayers(ownLabels).forEach(function (x) {
         var l2 = document.createElement('label');
@@ -574,6 +720,8 @@
     // Weather radar on every map, off by default (Leah, 10-24). Same NEXRAD composite the
     // app's map uses (Iowa State Mesonet, refreshed about every 5 minutes upstream).
     layers.unshift({ label: 'Weather radar', color: '#2563EB', layer: radarLayer() });
+    // Ski resorts and mountain passes open with radar and road weather on (Leah 12/18).
+    if (SNOWY) layers[0].layer.addTo(gm);
     var bases = O.bases || {};
     var baseNames = Object.keys(bases);
     var Opts = L.Control.extend({
@@ -586,6 +734,9 @@
         btn.title = 'Map options';
         btn.setAttribute('role', 'button');
         btn.setAttribute('aria-label', 'Map options');
+        // Pulse until the visitor opens the layers once (Leah 12/18), remembered per browser.
+        try { if (!localStorage.getItem('mc.layers.seen')) bar.classList.add('cm-pulse'); } catch (e) {}
+        btn.addEventListener('click', function () { bar.classList.remove('cm-pulse'); try { localStorage.setItem('mc.layers.seen', '1'); } catch (e) {} });
         btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg>';
         var panel = L.DomUtil.create('div', 'cm-opts-panel', wrap);
         panel.setAttribute('role', 'group');
@@ -676,6 +827,10 @@
   // with ×, and does not come back for 14 days. Page views are what the site earns
   // on, so this is a nudge, not a wall.
   (function appCard() {
+    // Off (Leah 12/18: one app prompt per page). The page's app row is that prompt.
+    return;
+    // Ski pages have one permanent, route-specific store card below the map.
+    if (window.mcCameraPilot || document.querySelector('[data-ski-app]')) return;
     var KEY = 'mcAppCard', seen = {}, n = 0;
     function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
     var last = +store(KEY) || 0;
@@ -694,7 +849,7 @@
       return 'Get the app';
     }
     // Page-tied headline (Leah 11-18 plan item 3): name the pass, road or state the page is about.
-    function place() {
+    function alertArea() {
       var path = location.pathname, m, h;
       var title = function (x) { return x.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); };
       if ((m = path.match(/^\/corridors\/(i-\d+[a-z]?)\/?$/i))) return m[1].toUpperCase() + ' alerts';
@@ -707,7 +862,7 @@
     }
     function show(inline) {
       if (document.getElementById('mcAppCard')) return;
-      var where = place();
+      var where = alertArea();
       var d = document.createElement('div');
       d.id = 'mcAppCard';
       d.setAttribute('role', 'dialog');
@@ -1336,7 +1491,7 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
     if (st.busy) return;
     st.busy = true;
     st.btn.disabled = true;
-    st.btn.textContent = 'Refreshing…';
+    st.btn.classList.add('is-busy');
     var u = st.base + (st.base.indexOf('?') < 0 ? '?' : '&') + 'fresh=1&t=' + Date.now();
     fetch(u, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1359,7 +1514,7 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
       st.busy = false;
       st.last = Date.now();
       st.btn.disabled = false;
-      st.btn.textContent = 'Refresh picture';
+      st.btn.classList.remove('is-busy');
       render(st);
     });
   }
@@ -1379,7 +1534,7 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cc-refresh';
-    btn.textContent = 'Refresh picture';
+    btn.textContent = '\u21BB'; btn.setAttribute('aria-label', 'Refresh picture'); btn.title = 'Refresh picture';
     row.appendChild(text);
     row.appendChild(btn);
     var a = img.closest ? img.closest('a') : null;
@@ -1503,10 +1658,155 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
       live = live.filter(function (v) { if (v.isConnected && v.offsetParent !== null) return true; stop(v); return false; });
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
   }
-  window.MCMaps = window.MCMaps || {};
+  /* MapLibre-only pages (compare, nav) have no Leaflet, so section 1 never made MCMaps.each. Give it a no-op so
+     the `if (window.MCMaps) MCMaps.each(...)` guards above do not throw. */
+  window.MCMaps = window.MCMaps || { each: function () {} };
+  if (typeof window.MCMaps.each !== 'function') window.MCMaps.each = function () {};
   window.MCMaps.videoTag = function (url, img, label) {
     var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     return '<video class="cc-img" controls muted playsinline autoplay preload="none" data-hls="' + esc(url) + '"' + (img ? ' data-img="' + esc(img) + '" poster="' + esc(img) + '"' : '') + ' aria-label="' + esc(label || 'Live video') + '"></video>';
   };
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+
+/* Gesture handling (Leah 12/18: "when you're scrolling down, it scrolls out on the map").
+   Computer: the wheel scrolls the page; hold Ctrl or Cmd to zoom the map.
+   Phone: one finger scrolls the page; two fingers move and zoom the map.
+   In full screen the map takes every gesture, as before. */
+(function () {
+  if (typeof L === 'undefined') return;
+  var touch = window.matchMedia('(pointer:coarse)').matches;
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  function full(el) {
+    return !!(document.fullscreenElement && document.fullscreenElement.contains(el)) || !!el.closest('.cm-fs-on,.cm-fs');
+  }
+  function apply(m) {
+    if (!m || m._mcGest || !m.getContainer) return;
+    m._mcGest = true;
+    var el = m.getContainer(), hint = document.createElement('div'), t = 0;
+    hint.className = 'cm-gest-hint';
+    hint.textContent = touch ? 'Use two fingers to move the map' : 'Use ' + (mac ? '\u2318' : 'Ctrl') + ' + scroll to zoom the map';
+    el.appendChild(hint);
+    function show() { hint.classList.add('on'); clearTimeout(t); t = setTimeout(function () { hint.classList.remove('on'); }, 1400); }
+    function sync() {
+      var f = full(el);
+      el.classList.toggle('cm-gest', !f && touch);
+      if (touch && m.dragging) { if (f) m.dragging.enable(); else m.dragging.disable(); }
+    }
+    el.addEventListener('wheel', function (e) {
+      if (full(el) || e.ctrlKey || e.metaKey) return;
+      e.stopPropagation(); show();
+    }, { capture: true, passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!full(el) && e.touches.length === 1) show();
+    }, { passive: true });
+    document.addEventListener('fullscreenchange', sync);
+    new MutationObserver(sync).observe(el.parentElement || el, { attributes: true, attributeFilter: ['class'], subtree: true });
+    sync();
+  }
+  function scan() {
+    if (window.MCMaps && MCMaps.each) MCMaps.each(apply);
+    if (typeof map !== 'undefined' && map instanceof L.Map) apply(map);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scan(); setTimeout(scan, 1500); });
+  else { scan(); setTimeout(scan, 1500); }
+})();
+
+/* 12. Phone map sheets (Leah, 2026-12-19). On a phone a Leaflet popup was a white box over most of
+   the map: it covered the search box, ran off the right edge, clipped its text and sat on the map
+   credit. On screens up to 600px wide or 520px high, the popup's content now moves into one sheet
+   at the bottom of the map (map-kit.css section 12), with a close button on the prev/next row.
+   The content node itself moves, so buttons inside it (prev/next, links) keep working; it goes back
+   into the popup when the popup closes. While a sheet or camera card is open, <html> carries
+   mc-sheet-open, which support-card.js reads to hide its Support tab and Roy. */
+(function () {
+  if (typeof L === 'undefined' || !L.Popup || L.Popup.prototype._mcSheet) return;
+  var mq = window.matchMedia ? window.matchMedia('(max-width:600px),(max-height:520px)') : { matches: false };
+  var root = document.documentElement;
+  function cardOpen() {
+    var c = document.querySelectorAll('.co-card,.sk-card');
+    for (var i = 0; i < c.length; i++) if (c[i].offsetParent !== null && getComputedStyle(c[i]).display !== 'none') return true;
+    return false;
+  }
+  // A card's box can include rows under the map (the layers list on phones), so 60% of the box is more
+  // than 60% of the map. Cap it at 60% of the map itself.
+  function capCards() {
+    if (!mq.matches) return;
+    var wide = window.innerHeight <= 520;
+    Array.prototype.forEach.call(document.querySelectorAll('.co-card,.sk-card'), function (c) {
+      var m = c.parentNode && c.parentNode.querySelector('.leaflet-container');
+      if (!m) return;
+      var mr = m.getBoundingClientRect(), pr = c.parentNode.getBoundingClientRect();
+      var cap = Math.floor(mr.height * 0.6) - 1, v = cap + 'px', bt = Math.max(0, Math.round(pr.bottom - mr.bottom)) + 22 + 'px';
+      if (c.style.maxHeight !== v) c.style.maxHeight = v;
+      if (c.style.bottom !== bt) c.style.bottom = bt;
+      if (c.offsetParent !== null) fitImage(c, cap);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.mc-sheet.mc-on'), function (s) {
+      var m = s.parentNode; if (m) fitImage(s, Math.floor(m.getBoundingClientRect().height * 0.6) - 1);
+    });
+  }
+  // The camera picture gets whatever height is left after the title, nav, caption and time, so the
+  // whole card fits inside the cap without scrolling (12-19: the picture was cut off at 375-430).
+  function fitImage(c, cap) {
+    var img = c.querySelector('.cc-img') || c.querySelector('img');
+    if (!img) return;
+    img.style.maxHeight = '';
+    var cs = getComputedStyle(c), padB = parseFloat(cs.borderBottomWidth) || 0;
+    var ih = img.getBoundingClientRect().height;
+    var t = c.querySelector('.cc-title'), side = t && t.getBoundingClientRect().left > img.getBoundingClientRect().right - 1;
+    var other = side ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + padB + (parseFloat(cs.borderTopWidth) || 0) : c.scrollHeight + padB - ih;
+    var v = Math.max(60, Math.floor(cap - other - 2)) + 'px';
+    img.style.maxHeight = v;
+  }
+  function sync() { capCards(); root.classList.toggle('mc-sheet-open', !!(document.querySelector('.mc-sheet.mc-on') || cardOpen())); }
+  var P = L.Popup.prototype, onAdd = P.onAdd, onRemove = P.onRemove, adjust = P._adjustPan;
+  P._mcSheet = true;
+  P._adjustPan = function () { if (this._mcInSheet) return; return adjust.apply(this, arguments); };
+  P.onAdd = function (map) {
+    var r = onAdd.apply(this, arguments);
+    if (!mq.matches || !this._contentNode || !this._container) return r;
+    var box = map.getContainer(), sheet = box.querySelector(':scope > .mc-sheet');
+    if (!sheet) {
+      sheet = document.createElement('div');
+      sheet.className = 'mc-sheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-label', 'Map details');
+      sheet.innerHTML = '<button type="button" class="mc-sheet-x" aria-label="Close">\u00d7</button>';
+      L.DomEvent.disableClickPropagation(sheet); L.DomEvent.disableScrollPropagation(sheet);
+      box.appendChild(sheet);
+    }
+    var self = this;
+    sheet.querySelector('.mc-sheet-x').onclick = function () { map.closePopup(self); };
+    Array.prototype.slice.call(sheet.querySelectorAll('.leaflet-popup-content')).forEach(function (n) { n.parentNode.removeChild(n); });
+    sheet.appendChild(this._contentNode);
+    sheet.scrollTop = 0;
+    sheet.classList.add('mc-on');
+    L.DomUtil.addClass(this._container, 'mc-hidden');
+    this._mcInSheet = sheet;
+    sync();
+    return r;
+  };
+  P.onRemove = function (map) {
+    var sheet = this._mcInSheet;
+    if (sheet) {
+      this._mcInSheet = null;
+      if (this._contentNode && this._contentNode.parentNode === sheet && this._wrapper) this._wrapper.appendChild(this._contentNode);
+      L.DomUtil.removeClass(this._container, 'mc-hidden');
+      if (!sheet.querySelector('.leaflet-popup-content')) sheet.classList.remove('mc-on');
+    }
+    var r = onRemove.apply(this, arguments);
+    setTimeout(sync, 0);
+    return r;
+  };
+  // Camera cards are plain divs the page shows and hides with style.display; watch them too.
+  function watch() {
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(sync);
+    Array.prototype.forEach.call(document.querySelectorAll('.co-card,.sk-card'), function (c) { mo.observe(c, { attributes: true, attributeFilter: ['style', 'class'] }); });
+    // New card content and late-loading pictures change the heights, so fit again.
+    var mo2 = new MutationObserver(function () { requestAnimationFrame(sync); });
+    Array.prototype.forEach.call(document.querySelectorAll('.co-card,.sk-card,.leaflet-container'), function (c) { mo2.observe(c, { childList: true, subtree: true }); });
+    document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest && t.closest('.co-card,.sk-card,.mc-sheet')) sync(); }, true);
+    window.addEventListener('resize', function () { requestAnimationFrame(sync); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();

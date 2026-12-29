@@ -27,7 +27,7 @@ const W = 'https://milepost-proxy.leahgerber93.workers.dev';
 const UA = 'MileCheck/1.10 CFNetwork road-today';
 const BASE = 'https://milecheckapp.com';
 const esc = RT.esc;
-const V = '20261211';
+const V = '20261223';
 
 // ---- Reading the feeds (bake only) --------------------------------------------------------------------------
 async function getJson(url) {
@@ -131,12 +131,12 @@ function head({ title, desc, url, ld }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-${GA}
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)} | MileCheck</title>
+${GA}
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${url}">
   <meta property="og:title" content="${esc(title)} | MileCheck">
@@ -249,6 +249,7 @@ function highwayPage(h, st, read) {
 <script type="application/json" id="rt-config">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
 ` + tail(ct, `<script src="/assets/mc-routes.js" defer></script>
 <script src="/assets/nearby-mile-marker.js" defer></script>
+<script src="/assets/pass-answer.js?v=2" defer></script>
 <script src="/assets/road-today.js?v=${V}" defer></script>`);
 }
 
@@ -301,6 +302,7 @@ function statePage(code, st, hws, read) {
 <script type="application/json" id="rt-config">${JSON.stringify(cfg).replace(/</g, '\\u003c')}</script>
 ` + tail(ct, `<script src="/assets/mc-routes.js" defer></script>
 <script src="/assets/nearby-mile-marker.js" defer></script>
+<script src="/assets/pass-answer.js?v=2" defer></script>
 <script src="/assets/road-today.js?v=${V}" defer></script>`);
 }
 

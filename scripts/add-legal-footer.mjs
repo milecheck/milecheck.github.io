@@ -81,6 +81,7 @@ if (isMain) {
     const html = readFileSync(p, 'utf8');
     if (!html.includes('<footer class="site-footer">')) continue;
     if (SKIP_REASONS.has(exclusion(rel, ''))) continue;
+    if (rel.startsWith('mountain-visibility-privacy/')) continue; // another app's own legal page
     const lang = (/<html[^>]*\blang="([^"]+)"/i.exec(html) || [, 'en'])[1].toLowerCase();
     if (!lang.startsWith('en')) continue;
     seen++;

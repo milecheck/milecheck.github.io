@@ -387,7 +387,8 @@
   "title": "North Carolina Traffic Cameras on a Live NCDOT Map | MileCheck"
  },
  "/cameras/ontario/": {
-  "title": "Ontario 511 cameras and road conditions | MileCheck"
+  "title": "Ontario 511 Cameras Live | MileCheck",
+  "desc": "See live traffic cameras from Ontario 511 on a map by route and mile marker. Check Highway 401, the QEW or your own road before you drive."
  },
  "/cameras/orlando/": {
   "desc": "Watch live Orlando traffic cameras on one map, with FDOT freeway cameras across the metro, each tagged with route and mile marker. See traffic before you leave."
@@ -874,6 +875,10 @@
  "/pa/what-is-my-mile-marker/": {
   "desc": "ਹਾਈਵੇ ਦਾ mile marker ਕੀ ਹੁੰਦਾ ਹੈ ਅਤੇ ਆਪਣਾ ਨੰਬਰ ਕਿਵੇਂ ਲੱਭਣਾ ਹੈ? ਸਾਈਨ, exit ਅਤੇ GPS ਨਾਲ ਆਪਣੀ ਥਾਂ ਦੱਸਣ ਦਾ ਤਰੀਕਾ ਇੱਥੇ ਦੇਖੋ."
  },
+ "/partners/dot-corridor-program.html": {
+  "title": "How can a state DOT put its road alerts on TVs in stores along its highways? | MileCheck",
+  "desc": "MileCheck shows a DOT's own closures, chain controls, crashes and cameras on TVs in truck stops and travel plazas on its highways. The agency controls its messages and pays nothing."
+ },
  "/partners/corridor-boards.html": {
   "title": "How can my gas station show roads on a TV? | MileCheck",
   "desc": "Show live DOT road reports on your store's TV, with closures, crashes, chain controls and cameras for the highway outside. No charge. You supply TV and Wi-Fi."
@@ -1091,7 +1096,8 @@
   "desc": "Live Alaska road conditions from AK 511, with closures and crashes by route and mile marker, chain and traction rules, and cameras. Checked every five minutes."
  },
  "/road-conditions/alberta/": {
-  "title": "Alberta road conditions closures and cameras | MileCheck"
+  "title": "Alberta Road Conditions Today | MileCheck",
+  "desc": "Check Alberta road conditions today from 511 Alberta. Highway closures, incidents, roadwork and cameras, with updates checked every five minutes."
  },
  "/road-conditions/arizona/": {
   "title": "Arizona road conditions and closures now | MileCheck",
@@ -1428,7 +1434,7 @@
   "title": "Duwamish Waterway drawbridge status and rules"
  },
  "/seattle-drawbridges/first-avenue-south-bridge/": {
-  "title": "Is the First Avenue South Bridge up right now?",
+  "title": "Is the 1st Ave S Bridge up right now? Status and closures",
   "desc": "Live up or down status for the First Avenue South Bridge on SR 99 over the Duwamish from Seattle DOT, and when it opens for boats under 33 CFR 117.1041(a)(1)."
  },
  "/seattle-drawbridges/fremont-bridge/": {
@@ -1439,7 +1445,7 @@
   "desc": "How long the Fremont, Ballard, Montlake, 1st Ave S and South Park bridges typically stay up for a boat, what makes a lift run long, and how we measure it."
  },
  "/seattle-drawbridges/montlake-bridge/": {
-  "title": "Is the Montlake Bridge up right now?",
+  "title": "Is the Montlake Bridge up right now? Status and schedule",
   "desc": "Live up or down status for Montlake Bridge over the Ship Canal from Seattle DOT, how long it has been up, and when it opens for boats under 33 CFR 117.1051(e)."
  },
  "/seattle-drawbridges/opening-rules/": {
@@ -1793,5 +1799,21 @@
  },
  "/cameras/british-columbia/": {
   "title": "Drive BC Cameras: Live DriveBC Highway Cameras"
+ },
+ "/cameras/idaho/": {
+  "title": "Idaho 511 Cameras Live | MileCheck",
+  "desc": "See live Idaho road cameras from 511 Idaho on a map by route and mile marker. Check snow, traffic and closures before you drive."
+ },
+ "/cameras/oregon/": {
+  "title": "ODOT Traffic Cameras in Oregon | MileCheck",
+  "desc": "See live ODOT traffic cameras across Oregon on a map by route and mile marker. Check the road, snow and closures before you drive."
+ },
+ "/road-conditions/manitoba/": {
+  "title": "Manitoba Road Conditions Today | MileCheck",
+  "desc": "Check Manitoba road conditions today from Manitoba 511. Highway closures, incidents, roadwork and cameras, with updates checked every five minutes."
+ },
+ "/mountains/rainier/roads/": {
+  "title": "Mount Rainier Road Conditions and Cameras | MileCheck",
+  "desc": "Mount Rainier road conditions with live Park Service and WSDOT cameras, closures and construction on the roads to Paradise, Longmire and Sunrise."
  }
 }
