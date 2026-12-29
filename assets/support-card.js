@@ -5,7 +5,7 @@
   if (!ENABLED) return;
   var ASK = 'https://api.milecheckapp.com/assistant';
   var D = document, W = window, DAY = 864e5, WAIT = 15, NOW = Date.now();
-  var IMG = NOW < Date.parse('2026-12-31T23:59:59-08:00') ? '/assets/roy-santa.webp' : '/assets/roy-support.webp';
+  var IMG = '/assets/roy-winter.webp';
   var storageOk = true;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
