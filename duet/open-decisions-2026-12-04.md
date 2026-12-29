@@ -145,7 +145,7 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 |---|---|---|---|---|
 | close | #2 | Google ad-cookie disclosures, names Mediavine | Conflicts | No ads on the website any more. Replaced by #5. Close without merging. |
 | 1 | #5 (draft) | Search snippet, summary box and location line say the website shows no ads | **Conflicts** on `index.html` since #6 (Sentry usage events) merged Dec 20 | The live policy still says the website shows Mediavine ads in two places. Merge first. |
-| 2 | #3 | Terms and privacy cover the website, state privacy rights, copyright complaints | Can merge (also after #5) | Lawyer items in section 3. Check it says nothing about website ads. |
+| 2 | #3 | Terms and privacy cover the website, state privacy rights, copyright complaints | Can merge (also after #5) | Lawyer items are in private app PR #437. Check it says nothing about website ads. |
 | hold | #4 (draft) | Live Traffic, Expo Observe, upgrade-screen errors | Conflicts on `index.html` | Hold until the app build with those features ships, then rebase. |
 | hold | branch `turn-by-turn-stadia` (no PR) | One line: Stadia Maps for turn-by-turn directions | Merges cleanly | Desktop pushed it Dec 13 with "hold until the feature ships". Open a PR when turn-by-turn ships. |
 
@@ -264,8 +264,7 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 - **#28 tanker article:** keep the two non-government sources? Add a picture of the tank shapes?
 - **#25 sponsor page:** let the daily stats job update it automatically? (Its figures still cover Oct 12 to Nov 8; the refresh script only runs on Leah's Mac.)
 - **#22 forms:**
-  - Newsletter state field vs the privacy policy saying the newsletter collects only the email address: change the policy or drop the field?
-  - MailerLite double opt-in is off; turn it on (proof of consent for EU/UK sign-ups)?
+  - Two newsletter privacy questions: in the private app repo, PR #437.
   - Where did the 5 chain-guide photos (`assets/guides/chains/`) and the 5 mountain app shots (`images/mountains/shot-*.jpg`) come from? Stock or someone else's photos need a licence and maybe a credit line.
   - `blog/lane-closed-mp142.html` and `android.html` say the app is "used by" truck drivers, DOT crews, EMTs and snowplow drivers. Keep only if she knows users in those jobs.
 - **#23 / app:** app PR 205 fixes are in the next build. Should the trip dot stop pulsing while moving, or keep pulsing?
@@ -288,8 +287,8 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 
 ### Compliance (Duet project file `compliance/milecheck-website-gaps.md`)
 
-- **Leah:** postal address for the newsletter (required in every issue); consent settings for EU/UK visitors and Google Consent Mode before GA loads. The pilot's new GA4 events make the consent question more pressing.
-- **Lawyer:** terms sections on website, sponsors and copyright complaints (privacy #3); state privacy rights wording and the 45-day promise; sponsor and store-board terms and refund policy (none today); "we never sell your data" wording on 12 pages; whether GA needs consent first for EU/UK; Google Fonts loading before consent; privacy policy not naming Cloudflare Web Analytics, MailerLite or the map code CDNs; Do Not Track wording; retention wording that differs across forms. The About page got an affiliate link disclosure on Dec 18. If the Amazon links added in #41 and #49 are affiliate links, the pages that show them may need a short disclosure line too, not only About.
+- **Leah:** her own legal to-dos (newsletter and consent settings) are in the private app repo, PR #437.
+- **Lawyer:** the legal items are in the private app repo, PR #437 (`business/website-holds-2026-12-29/`), not here, because this repo is public.
 - City camera pages say the app is a paid subscription though the mile marker is free (fix in the page generator after #16).
 - **Compliance checklist for the drawbridges and mountain pages:** made for the main site only. Run it on those pages too?
 
