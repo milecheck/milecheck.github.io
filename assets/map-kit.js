@@ -555,7 +555,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 
     // The search box below goes over the top of every map, where some pages already keep a button
     // or a status line ("Cameras near me", "Loading..."), and it hid them (found Dec 28 2026).
-    // Whatever it would cover now drops just under it, then the phone credit line under that.
+    // Whatever it would cover now drops just under it.
     // Anything the box does not reach (a wide map) stays where the page put it.
     // A new page button or status line on a map: add its class here. Test: scripts/tests/map-top-stack.test.cjs
     // stack:start
