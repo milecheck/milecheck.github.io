@@ -228,9 +228,18 @@
         fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
-            out.textContent = j.code === 'daily_limit' ? '' : (j.summary || j.error || 'Roy could not answer right now.');
+            // 12/29: the Worker sends a list of links and may send no sentence (j.text === ''). Older Workers send page only.
+            var list = Array.isArray(j.links) ? j.links : (j.page ? [j.page] : []);
+            var hasList = Array.isArray(j.links);
+            out.textContent = j.code === 'daily_limit' ? '' : (hasList ? (j.text || '') : (j.summary || j.error || 'Roy could not answer right now.'));
             if (j.code === 'daily_limit') out.hidden = true;
-            if (j.page && j.page.url) { var a = D.createElement('a'); a.href = j.page.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'See ' + j.page.title + ' \u2192'; out.appendChild(D.createElement('br')); out.appendChild(a); }
+            for (var li = 0; li < list.length; li++) {
+              var l = list[li];
+              if (!l || !l.url || !/^(https:\/\/milecheckapp\.com\/|\/(?!\/))/.test(l.url)) continue;
+              var a = D.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (hasList ? '' : 'See ') + l.title + ' \u2192';
+              if (out.firstChild || li > 0) out.appendChild(D.createElement('br'));
+              out.appendChild(a);
+            }
             if (j.code === 'daily_limit') { ls('mc_roy_limit', new Date().toDateString()); limit(); } else count(j);
           })
           .catch(function () { out.textContent = 'Roy could not answer right now.'; })
