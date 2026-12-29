@@ -63,6 +63,7 @@
     .sw-storm{border-color:#e08a00;background:rgba(224,138,0,.20);}
     .sw-wind{border-color:#5b7a99;background:rgba(91,122,153,.20);}
     .sw-hur{display:inline-block;width:15px;height:11px;border:1.5px solid #d61f1f;border-radius:50% 50% 50% 3px;background:rgba(214,31,31,.14);}
+    .sw-temp{display:inline-block;border-radius:4px;background:#1d5fa8;color:#fff;font-size:11px;font-weight:700;line-height:15px;padding:0 4px;}
     .sw-radar{display:inline-block;width:15px;height:11px;border-radius:3px;background:linear-gradient(90deg,#7ec8e3,#f7e463,#e08a00,#d61f1f);border:1.5px solid #b9c0c7;}
     #wxmap{position:absolute;inset:0;}
     .leaflet-container{font-family:Inter,sans-serif;}
@@ -200,6 +201,7 @@
         <button class="lg-item tog" id="togWind" aria-pressed="false" title="High wind &amp; extreme wind warnings"><span class="sw sw-wind"></span> Wind</button>
         <button class="lg-item tog on" id="togHur" aria-pressed="true" title="Hurricane forecast tracks &amp; cones — National Hurricane Center"><span class="sw-hur"></span> <span id="hurChipTxt">Hurricanes</span></button>
         <button class="lg-item tog" id="togRadar" data-mc-radar aria-pressed="false" title="Live NEXRAD radar composite — NOAA / Iowa Environmental Mesonet"><span class="sw-radar"></span> Radar</button>
+        <button class="lg-item tog on" id="togTemps" aria-pressed="true" title="Forecast temperature for this hour, US only. Blue is 32° or below. National Weather Service"><span class="sw-temp">32°</span> Temperatures</button>
         <button class="lg-item tog" id="togClos" aria-pressed="false" title="Live DOT road closures via MileCheck — optional overlay">⛔ Road closed</button>
       </div>
     </div>
@@ -221,7 +223,7 @@
   </div>
 
   <div class="wx-notes">
-    <b>About this data:</b> weather warnings come from the National Weather Service live alert feed and refresh every 5 minutes. Warnings shown for driving-relevant events only — winter storms, tropical systems, floods, severe storms, and high wind — this is a road map, not a forecast site. Hurricane forecast tracks and cones come from the National Hurricane Center; the cone shows where the storm's <b>center</b> could go, not the size of the storm. Radar is NOAA NEXRAD data served by the Iowa Environmental Mesonet. Road closures come live from state DOTs via MileCheck (zoom in to a state to load them). Zoom and pan the map; the warning list updates to what's in view.
+    <b>About this data:</b> weather warnings come from the National Weather Service live alert feed and refresh every 5 minutes. Temperatures are the National Weather Service forecast for the current hour, US only. Warnings shown for driving-relevant events only — winter storms, tropical systems, floods, severe storms, and high wind — this is a road map, not a forecast site. Hurricane forecast tracks and cones come from the National Hurricane Center; the cone shows where the storm's <b>center</b> could go, not the size of the storm. Radar is NOAA NEXRAD data served by the Iowa Environmental Mesonet. Road closures come live from state DOTs via MileCheck (zoom in to a state to load them). Zoom and pan the map; the warning list updates to what's in view.
   </div>
 
   <div class="cl-notes" style="max-width:1160px;margin:0 auto 40px;padding:0 20px;">
@@ -413,12 +415,13 @@
     </div>
   </footer>
 
+<script src="/assets/temps-layer.js?v=20261229-1"></script>
 <script>
 const map=L.map('wxmap',{gestureHandling:('ontouchstart' in window),scrollWheelZoom:true,attributionControl:true});
 // basemap choices (all keyless Esri services)
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 L.Popup.mergeOptions({autoPanPaddingTopLeft: L.point(14,118), autoPanPaddingBottomRight: L.point(14,14), maxHeight: 340});
-const ATTR='Esri, USGS · warnings: NWS · hurricanes: NHC';
+const ATTR='Esri, USGS · warnings and temperatures: NWS · hurricanes: NHC';
 const baseTerrain=L.tileLayer(ESRI+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:ATTR,maxZoom:14});
 const baseSat=L.layerGroup([
   L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:ATTR,maxZoom:17}),
@@ -767,6 +770,15 @@ async function loadClosures(){
   lg.style.display=n?"":"none";
   if(n)lg.textContent=`⛔ ${n} road closure${n>1?"s":""} · live DOT data via MileCheck`;
 }
+// ===== temperatures: this hour's NWS forecast, about 600 US cities and passes (assets/temps-layer.js) =====
+const temps=window.MCTemps?MCTemps.attach(map,{url:WORKER+'/temps'}):null;
+let tempsOn=!!temps;
+if(temps)temps.show();else document.getElementById('togTemps').remove();
+if(temps)document.getElementById('togTemps').onclick=e=>{
+  tempsOn=!tempsOn;
+  e.currentTarget.classList.toggle('on',tempsOn);e.currentTarget.setAttribute('aria-pressed',tempsOn);
+  if(tempsOn)temps.show();else temps.hide();
+};
 map.on('moveend',()=>{clearTimeout(window._clT);window._clT=setTimeout(loadClosures,450);});
 map.on('moveend',()=>{clearTimeout(window._wxT);window._wxT=setTimeout(updateWx,250);});
 
