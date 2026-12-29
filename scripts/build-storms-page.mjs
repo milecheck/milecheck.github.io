@@ -83,12 +83,14 @@ if (process.argv.includes('--dry')) { console.log(flagged.map(f => `${f.st}: ${f
 const now = new Date();
 const stamp = now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' PT';
 const iso = now.toISOString();
+// The live I-80 / US-50 answer page (scripts/add-sierra-pages.mjs), on the California and Nevada cards.
+const SIERRA = '<p class="st-pass"><strong>I-80 and US-50 over the Sierra:</strong> <a href="/is-i-80-open-donner-pass/">Closures, chains and when the snow is worst, live</a></p>';
 const card = ({ st, why }) => {
   const s = slug(st), N = NAMES[st];
   const links = [[`/road-conditions/${s}/`, 'Alerts and conditions', has(`road-conditions/${s}/index.html`)], [`/cameras/${s}/`, 'Cameras', has(`cameras/${s}/index.html`)], [`/blog/mile-markers-${s}.html`, 'Mile marker map', has(`blog/mile-markers-${s}.html`)]]
     .filter(l => l[2]).map(l => `<a class="st-btn" href="${l[0]}">${l[1]}</a>`).join('');
   const passes = (PASSES[st] || []).filter(p => has(`passes/${p[0]}/index.html`)).map(p => `<a href="/passes/${p[0]}/">${esc(p[1])}</a>`).join('');
-  return `<article class="st-card" id="${s}"><h2>${N}</h2><p class="st-why">${esc(why)}</p><p class="st-up">Last updated ${stamp}</p><div class="st-links">${links}</div>${passes ? `<p class="st-pass"><strong>By pass:</strong> ${passes}</p>` : ''}</article>`;
+  return `<article class="st-card" id="${s}"><h2>${N}</h2><p class="st-why">${esc(why)}</p><p class="st-up">Last updated ${stamp}</p><div class="st-links">${links}</div>${passes ? `<p class="st-pass"><strong>By pass:</strong> ${passes}</p>` : ''}${st === 'CA' || st === 'NV' ? SIERRA : ''}</article>`;
 };
 const listAll = Object.keys(NAMES).sort((a, b) => NAMES[a].localeCompare(NAMES[b])).filter(st => has(`road-conditions/${slug(st)}/index.html`))
   .map(st => `<li><a href="/road-conditions/${slug(st)}/">${NAMES[st]}</a></li>`).join('');
