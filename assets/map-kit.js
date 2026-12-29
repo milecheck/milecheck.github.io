@@ -44,7 +44,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 (function () {
   if (window.MCMapSwitch || document.querySelector('script[src*="map-switch.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/assets/map-switch.js?v=20261229a';
+  s.src = '/assets/map-switch.js?v=20261229b';
   s.async = true;
   document.head.appendChild(s);
 })();

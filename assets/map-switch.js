@@ -19,7 +19,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '20261229a';
+  var VERSION = '20261229b';
 
   /* ---------- pure decision logic (also run by scripts/test-map-switch.js in node) ---------- */
 

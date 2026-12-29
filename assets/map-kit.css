@@ -155,6 +155,10 @@ html .co-card{z-index:1100;}
 /* Credits sit in one line under the map (map-kit.js section 11). The in-map control only shows in full screen. */
 .mc-credit{margin:4px 0 0;padding:0 2px;min-height:18px;font-size:11px;line-height:18px;color:#6b7280;text-align:left;overflow-wrap:anywhere;}
 .mc-credit a{color:inherit;}
+/* Reserve the credit line's height (4px gap + 18px line) on the map wrapper, so the page below does not jump 22px
+   when map-kit.js adds the line after the map loads. The line pulls itself up into the reserved space. */
+#comap,.rc-mapbox,.br-mapbox,#mile-map,.mc-credit-cell>.leaflet-container{margin-bottom:22px;}
+#comap+.mc-credit,.rc-mapbox+.mc-credit,.br-mapbox+.mc-credit,#mile-map+.mc-credit,.mc-credit-cell>.leaflet-container+.mc-credit{margin-top:-18px;margin-bottom:-4px;}
 html .leaflet-container .leaflet-control-attribution{display:none;}
 html .cm-fs-on .leaflet-container .leaflet-control-attribution,html .cm-fs-on.leaflet-container .leaflet-control-attribution{display:block;}
 /* Shared layer rows (10-30): 44px tap rows on phones, and the panel scrolls inside the
