@@ -12,6 +12,8 @@ Leah, Dec 25: "push everything, have some instructions to do like whatever is im
 
 **Urgent first (Dec 28, 10:40 PM):** website #282. #271's storm pages are live and show a red "Closed" for trucks-only closures on I-80 and US-50, and miss the eastbound I-80 hold. #282 fixes both and needs Leah's yes, which she hasn't given yet. Ask her before anything else.
 
+Then #122 and #123, then **#286** (camera map fixes and Roy camera mockups; see "Website: do these first").
+
 Each repo has its own "Do these first" list. Work them in this order:
 
 1. `milecheck-native` main app: `docs/reviews/desktop-start-2026-12-25.md`, now on `next-build` (PR 367 merged Dec 26).
@@ -34,12 +36,13 @@ Each repo has its own "Do these first" list. Work them in this order:
 
 > 1. **Urgent:** "Can I merge #282? The live Donner, Echo and 'Is I-80 open' pages show a red 'Closed' when Caltrans has closed I-80 or US-50 only to certain trucks, and they miss the eastbound I-80 hold." (Asked in Duet at 10:21 PM, no answer yet.)
 > 2. "Can I merge #122 and #123? #122: two pages count every view twice in Analytics. #123: California message signs about another road mark their own spot 'Closed'; they'd read 'Road sign' instead."
-> 3. "Should I build all nine phone road boards the way the #274 mockup shows?"
-> 4. For #276 with app PR 400 (store boards run the store's own ads): "Can the price and terms go in the public PR? Is the offer wording right? Are the two new videos and the draft agreement right? And the five picks in #276, including whether to build a Donner board." The price, terms and agreement stay out of this repo until she answers.
-> 5. "The public TV code file lists store names, and one concept board names a real business. Can we move that file to a private repo and use a made-up name on the board?" (My suggestion: yes to both.) Don't repeat the names here.
-> 6. "Should I ask the social channel to redo the board videos posted on social?"
-> 7. For #269 (car shipping article): "What did you change after reading it? May we name the route, car and companies? Did quote 2 use the same pickup city?" Don't write those details in this repo.
-> 8. Older picks, still waiting: #115 (ski day mockup), #39 (Oregon and Idaho storm page, 9 picks), #71 (radar ideas, picks and a phone check).
+> 3. For #286 (camera map and Roy's camera answers): the nine picks listed in #286's own notes. Its fixes are ready but haven't been tried on a real iPhone or with live feeds.
+> 4. "Should I build all nine phone road boards the way the #274 mockup shows?"
+> 5. For #276 with app PR 400 (store boards run the store's own ads): "Can the price and terms go in the public PR? Is the offer wording right? Are the two new videos and the draft agreement right? And the five picks in #276, including whether to build a Donner board." The price, terms and agreement stay out of this repo until she answers.
+> 6. "The public TV code file lists store names, and one concept board names a real business. Can we move that file to a private repo and use a made-up name on the board?" (My suggestion: yes to both.) Don't repeat the names here.
+> 7. "Should I ask the social channel to redo the board videos posted on social?"
+> 8. For #269 (car shipping article): "What did you change after reading it? May we name the route, car and companies? Did quote 2 use the same pickup city?" Don't write those details in this repo.
+> 9. Older picks, still waiting: #115 (ski day mockup), #39 (Oregon and Idaho storm page, 9 picks), #71 (radar ideas, picks and a phone check).
 
 ### Things only Leah can do (no question needed)
 
@@ -52,11 +55,12 @@ Each repo has its own "Do these first" list. Work them in this order:
 1. **#282, trucks-only closures shown as "Closed" (urgent, live pages are wrong now).** Draft, 5 files, clean with main, checks pass. The storm thread keeps its description current; follow the steps there. *After merge:* the `sierra-status` job saves fresh copies of the three pages by itself. Open one on a phone and read the Road line. At the first chain control, check that the pages show it. *If not:* write what the page shows and what Caltrans shows in a new draft PR.
 2. **#122, two pages count views twice.** Clean, checks pass. Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Their views should roughly halve; that's the fix. *If not:* revert the merge commit.
 3. **#123, California sign labels and road conditions page width.** Clean, checks pass, fine with #122 in either order. *Worked if:* on `/road-conditions/california/` at phone width, sign spots about another road read "Road sign" and the page doesn't scroll sideways. *If not:* revert.
-4. **#274, phone road boards mockup (one file, nothing live changes).** Clean, checks pass. Waits on question 3. The boards thread does the build.
-5. **#276 with app PR 400.** Merge them together. **#276 now conflicts with main on `search-index.json`** (because #271 merged). App PR 400 (`milecheck-native`) is a draft, tests pass. Waits on questions 4 and 5. Don't merge until the two partner page videos are replaced (see #276).
-6. **#269, car shipping article.** **Now conflicts with main on `search-index.json`** (because #271 merged). Checks pass. Waits on question 7. Phone-check before merge.
+4. **#286, camera map fixes and Roy camera mockups.** Draft, 4 files (`assets/map-kit.js`, `cameras/index.html` and two tests), clean with main, checks pass. The fixes (search box no longer covers the map buttons, big states load) are ready but untested on a real iPhone or with live feeds. Nine picks wait on Leah and are in #286's own notes. Roy's part also needs a change in the app repo (`milecheck-native`), so it isn't done when #286 merges. Overlap: #71 and #11 also change `assets/map-kit.js`; both already conflict with main there, and #286 adds to that, so redo their map-kit changes on top of main after #286. *Before merge:* try `/cameras/` on a real phone.
+5. **#274, phone road boards mockup (one file, nothing live changes).** Clean, checks pass. Waits on question 4. The boards thread does the build.
+6. **#276 with app PR 400.** Merge them together. **#276 now conflicts with main on `search-index.json`** (because #271 merged). App PR 400 (`milecheck-native`) is a draft, tests pass. Waits on questions 5 and 6. Don't merge until the two partner page videos are replaced (see #276).
+7. **#269, car shipping article.** **Now conflicts with main on `search-index.json`** (because #271 merged). Checks pass. Waits on question 8. Phone-check before merge.
 
-**Merge order and the search index:** #282 first. Then, for #269 and #276 (and again for whichever merges second): merge main into the branch, take main's `search-index.json`, run `node scripts/build-search-index.mjs`, commit, and let the checks run. #122, #123, #274 and #245 are clean with main and each other.
+**Merge order and the search index:** #282 first. Then, for #269 and #276 (and again for whichever merges second): merge main into the branch, take main's `search-index.json`, run `node scripts/build-search-index.mjs`, commit, and let the checks run. #122, #123, #274, #286 and #245 are clean with main and each other.
 
 ### A) No decision needed, in this order
 
@@ -86,7 +90,7 @@ Write Leah a short summary: what's live now, what's left, and any check that fai
 
 ## Where things stand
 
-Dec 28, 10:40 PM Pacific: main at `a19168e49`. Open: #282, #276, #274, #269, #245, #123, #122, #117, #115, #85, #71, #40, #39, #38, #36, #21, #20, #19, #15, #14, #13, #12, #11, #10. Merged since 1:40 PM: #271 (live 10:09 PM), #17, #16, #278, #279, #280, #281. #269 and #276 now conflict with main on `search-index.json`.
+Dec 28, 10:40 PM Pacific: main at `a19168e49`. Open: #286, #282, #276, #274, #269, #245, #123, #122, #117, #115, #85, #71, #40, #39, #38, #36, #21, #20, #19, #15, #14, #13, #12, #11, #10. Merged since 1:40 PM: #271 (live 10:09 PM), #17, #16, #278, #279, #280, #281. #269 and #276 now conflict with main on `search-index.json`.
 
 Dec 28, 1:40 PM Pacific: main at `601348131`. Open: #276, #274, #271, #269, #245, #123, #122, #117, #115, #85, #71, #40, #39, #38, #36, #21, #20, #19, #17, #16, #15, #14, #13, #12, #11, #10. Merged since 5:50 AM: #18, #272, #273, #275, #277. #271 now conflicts with main on one file (see "do these first").
 
@@ -155,6 +159,7 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 | B1d (Leah's answer) | #276 (draft) + app PR 400 | Store boards run the store's own ads | Conflicts with main on `search-index.json` (after #271) | Merge together. Open question: price and term in the public PR? |
 | B1 (Leah's yes) | #122 (draft) | "What highway am I on" and "What mile marker am I at" stop counting views twice; GA4 check flags any second loader | Can merge; all checks pass, 15 tests fail as on main | Their views roughly halve in Analytics after merge; that's the fix. Overlaps #40 (section 2). |
 | B2 (Leah's yes) | #123 (draft) | California message signs about another road read "Road sign", not "Closed"; road conditions pages fit the phone again | Can merge; clean with #122 either order; check passed | 390 files (generators re-run). Other states' signs not all checked (see "Do these first" A7). |
+| B2b (Leah's picks) | #286 (draft) | Camera map: search box no longer covers buttons, big states load; Roy camera mockups | Can merge; also touches `assets/map-kit.js` like #71 and #11 | Untested on a real iPhone and live feeds; 9 picks in its notes; Roy needs an app repo change too. |
 | any time | #245 (Desktop's) | Map test page: camera symbol option A | Can merge | Desktop opened it Dec 27; merge if done. |
 | any time | #117 (draft) | Notes only: Google AI Overview named MileCheck on Snoqualmie AWD and chains (Dec 24) | Can merge | Not a page (`published: false`). Search Console steps below in section 4; its suggestions are picks in section 3. |
 | hold (picks) | #115 (draft) | Mockup only: ski pages and Ask Roy answer "Should I ski tomorrow?" with Go, Maybe or Skip | Can merge | Picks for Leah (section 3). Build nothing until she picks. |
