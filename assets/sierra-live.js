@@ -18,7 +18,7 @@
     gr_donner: NWS + 'gridpoints/STO/87,93', gr_echo: NWS + 'gridpoints/STO/94,69'
   };
   // How old each source may be before the page stops using it.
-  var MAX = { cc: 30 * MIN, lcs: 45 * MIN, cms: 45 * MIN, inc: 45 * MIN, al: 60 * MIN, gr: 24 * HOUR, rr: 3 * HOUR };
+  var MAX = { cc: 30 * MIN, lcs: 45 * MIN, cms: 45 * MIN, inc: 45 * MIN, al: 60 * MIN, gr: 24 * HOUR, rr: 3 * HOUR, hold: 90 * MIN };
   var QM = 'https://quickmap.dot.ca.gov/';
   var ROADS = {
     donner: { route: 'I-80', num: '80', pass: 'Donner Pass', lo: 120, hi: 212, lat: 39.3155, lon: -120.328, from: 'Applegate', to: 'the Nevada line', page: '/passes/donner/',
@@ -207,10 +207,26 @@
       if (t && area) o.items.push(t);
     });
     if (!o.items.length) return null;
-    o.closed = o.items.filter(function (t) { return /\bclosed\b/i.test(t) && !/\bramps?\b|rest area|connector|\blanes? (is|are)? ?closed/i.test(t); });
+    return sorted(o);
+  }
+  // "Is closed to eastbound tractor-semitrailers" is a truck rule, not a closed road. It counts as one only if every "closed" in the line
+  // names who it is for and leaves everyone else out of it. Any other wording stays a closure.
+  function someOnly(t) {
+    var said = t.split(/\bclosed\b/i).slice(1);
+    return said.length > 0 && said.every(function (x) {
+      var m = x.match(/^ to (.*?)(?= from | at | between | in | near | over | - |[.;(]|$)/i), who = m ? m[1] : '';
+      return /truck|tractor|semi|trailer|big ?rig|permit load|high[- ]profile|over[- ]?(size|width|length|weight)|camper|motor ?home/i.test(who) && !/all (traffic|vehicles|motorists)|through traffic|except|\bcars?\b|\bautos?\b/i.test(who);
+    });
+  }
+  function sorted(o) {
+    var c = o.items.filter(function (t) { return /\bclosed\b/i.test(t) && !/\bramps?\b|rest area|connector|\blanes? (is|are)? ?closed/i.test(t); });
+    o.closed = c.filter(function (t) { return !someOnly(t); }); o.some = c.filter(someOnly);
+    o.held = o.items.filter(function (t) { return /\btraffic (is|are) (currently |now )?(being )?(held|stopped)\b/i.test(t); });
     o.chains = o.items.filter(function (t) { return /chains? (or traction devices )?(are|is) required/i.test(t); });
     return o;
   }
+  // Caltrans' own words, without the list marks and the advice after them.
+  function said(t) { return '"' + t.replace(/^\**\s*For \w+ Traffic:\s*/i, '').split(' - ').slice(0, 2).join(' - ') + '"'; }
 
   // ---- put it together --------------------------------------------------------------------------------
   // raw = { cc, lcs, cms, inc, al_donner, ... } each { j, t } with t = when we fetched it. rr = { donner, echo } from roadReport().
@@ -220,7 +236,7 @@
       var R = ROADS[k], p = M[k] = { R: R };
       p.chain = chains(g('cc').j, R, now); p.lcs = closures(g('lcs').j, R, now); p.signs = signs(g('cms').j, R, now);
       p.chp = chp(g('inc').j, R, now, g('inc').t); p.alerts = alerts(g('al_' + k).j, now, g('al_' + k).t); p.fc = forecast(g('gr_' + k).j, now); p.fc.read = g('gr_' + k).t; p.fetched = { cc: g('cc').t, lcs: g('lcs').t };
-      var q = rr && rr[k]; p.rr = q && now - q.at <= MAX.rr && now >= q.at - 10 * MIN ? q : null;
+      var q = rr && rr[k]; p.rr = q && now - q.at <= MAX.rr && now >= q.at - 10 * MIN ? sorted(q) : null; p.now = now;
       p.road = road(p);
       p.storm = p.alerts.all.some(function (a) { return a.snow; }) || p.fc.spells.some(function (s) { return s.start - now < 72 * HOUR && s.mm >= 152; });
     });
@@ -234,9 +250,11 @@
     if (p.chp && p.chp.length) return { s: 'bad', v: 'Closure reported', sub: 'From the CHP: ' + p.chp[0].where + '.', at: p.lcs.at, src: 'CHP and Caltrans' };
     if (p.rr && p.rr.closed.length) return { s: 'bad', v: 'Closed in Caltrans\u2019 road report', sub: 'It says: "' + p.rr.closed[0] + '"', at: p.rr.at, src: 'Caltrans' };
     if (ht.length) return { s: 'warn', v: 'Traffic is being held', sub: posted(ht).replace(/: at /g, ' at ') + ' Caltrans is stopping everyone there for now.', at: p.chain.at, src: 'Caltrans' };
+    if (p.rr && p.rr.held.length && p.now - p.rr.at <= MAX.hold) return { s: 'warn', v: 'Traffic is being held', sub: 'Caltrans\u2019 road report says: ' + p.rr.held.slice(0, 2).map(said).join(' and ') + '.', at: p.rr.at, src: 'Caltrans' };
     if (p.signs.closed.length) return { s: 'warn', v: 'A road sign says closed', sub: 'The sign at ' + p.signs.closed[0].name + ' reads "' + p.signs.closed[0].text + '". The closure list doesn\u2019t show it yet.', at: p.signs.at, src: 'Caltrans' };
     if (!p.lcs.ok) return { s: 'unknown', v: 'Unknown right now', sub: 'Caltrans\u2019 closure list isn\u2019t answering, so we can\u2019t tell you.', at: p.lcs.at, last: true, src: 'Caltrans' };
     if (p.lcs.unsure.length) return { s: 'warn', v: 'A closure is scheduled now', sub: 'At ' + p.lcs.unsure[0].where + '. Caltrans hasn\u2019t confirmed that it\u2019s in place.', at: p.lcs.at, src: 'Caltrans' };
+    if (p.rr && p.rr.some.length) return { s: 'warn', v: p.rr.some.every(function (t) { return /truck|tractor|semi|big ?rig/i.test(t); }) ? 'Closed to some trucks' : 'Closed to some vehicles', sub: 'No closure is listed for cars.' + (p.chain.ok ? '' : ' But the chain list, which also shows closures, isn\u2019t answering.') + ' Caltrans\u2019 road report says: ' + p.rr.some.slice(0, 2).map(said).join(' and ') + '.', at: p.rr.at, src: 'Caltrans' };
     return { s: p.chain.ok ? 'ok' : 'unknown', v: 'No closure listed', sub: 'Between ' + R.from + ' and ' + R.to + '.' + (p.chain.ok ? '' : ' But the chain list, which also shows closures, isn\u2019t answering.') + (p.lcs.next.length ? ' One is planned at ' + p.lcs.next[0].where + ' from ' + hr(p.lcs.next[0].start) + '.' : ''), at: p.lcs.at, src: 'Caltrans' };
   }
   var MEANS = {

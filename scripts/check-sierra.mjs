@@ -26,7 +26,7 @@ export function compare(M, now = Date.now()) {
     const fresh = p.chain.pts.some((x) => now - x.since < LAG); // a level that just changed may not be on the road page yet
     const cars = p.chain.pts.filter((x) => /^R-[123]/.test(x.code)), page = p.rr.chains;
     if (!fresh && !cars.length && page.length) wrong.push(`${r}: we say no chains, Caltrans' road page says "${page[0]}"`);
-    if (!fresh && cars.length && !page.length && !p.rr.closed.length) wrong.push(`${r}: we say ${cars[0].code}, Caltrans' road page (as of ${S.at(p.rr.at)}) lists no chains`);
+    if (!fresh && cars.length && !page.length && !p.rr.closed.length && !p.rr.held.length) wrong.push(`${r}: we say ${cars[0].code}, Caltrans' road page (as of ${S.at(p.rr.at)}) lists no chains`);
     const top = cars.map((x) => x.code.slice(0, 3)).sort().at(-1), theirs = page.map(level).sort().at(-1);
     if (!fresh && top && theirs && top !== theirs) wrong.push(`${r}: we say ${top} at most, Caltrans' road page reads like ${theirs}: "${page.find((t) => level(t) === theirs)}"`);
     const shut = p.lcs.now.length || p.chain.pts.some((x) => x.code === 'RC');
@@ -43,7 +43,7 @@ export function copies(now = Date.now(), read = (f) => fs.readFileSync(path.join
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { raw, now, rr } = await readAll(), M = S.build(raw, now, rr), { wrong, warn } = compare(M, now), old = copies(now);
-  for (const k of ['donner', 'echo']) console.log(`${S.ROADS[k].route}: ${M[k].road.v}; chains: ${S.chainRow(M[k]).v}; Caltrans' road page: ${M[k].rr ? `${M[k].rr.closed.length} closed, ${M[k].rr.chains.length} chain lines` : 'not read'}`);
+  for (const k of ['donner', 'echo']) console.log(`${S.ROADS[k].route}: ${M[k].road.v}; chains: ${S.chainRow(M[k]).v}; Caltrans' road page: ${M[k].rr ? `${M[k].rr.closed.length} closed, ${M[k].rr.some.length} closed to some, ${M[k].rr.held.length} held, ${M[k].rr.chains.length} chain lines` : 'not read'}`);
   for (const x of warn) console.log(`::warning::${x}`);
   for (const x of [...wrong, ...old]) console.log(`::error::${x}`);
   if (wrong.length || old.length) process.exit(1);
