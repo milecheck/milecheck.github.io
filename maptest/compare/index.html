@@ -495,7 +495,7 @@ function addLate(m,pl){if(m._late)return;m._late=true;
  pl.late.filter(l=>pl.srcs[l.source]||m.getSource(l.source)).forEach(l=>{const i=pl.all.indexOf(l.id);const before=pl.all.slice(i+1).find(id=>m.getLayer(id));m.addLayer(l,before)});applyShow(m);northMask(m)})}
 // The US hillshade tiles end at 50.0017 N. The tile row that straddles it draws no-data as dark grey, a band across BC and ON at z10. Cover everything north of the edge with the land colour, just above the hillshade.
 function northMask(m){if(!isCA(cur.code)||!m.getLayer('ic')||!m.getLayer('hs')||m.getSource('nmask'))return;const c=m.getPaintProperty('bg','background-color')||'#f1ece0';
- m.addSource('nmask',{type:'geojson',data:{type:'Feature',geometry:{type:'MultiPolygon',coordinates:[[[[-180,50.0017],[-40,50.0017],[-40,85],[-180,85],[-180,50.0017]]],[[[-66.95,24],[-40,24],[-40,50.0017],[-66.95,50.0017],[-66.95,24]]]]}}});
+ m.addSource('nmask',{type:'geojson',data:{type:'Feature',geometry:{type:'MultiPolygon',coordinates:[[[[-180,50.0017],[-40,50.0017],[-40,85],[-180,85],[-180,50.0017]]],[[[-66.95,24],[-40,24],[-40,50.0017],[-66.95,50.0017],[-66.95,24]]],[[[-180,49.0005],[-95.15,49.0005],[-95.15,50.0017],[-180,50.0017],[-180,49.0005]]]]}}});
  m.addLayer({id:'hs-mask',type:'fill',source:'nmask',paint:{'fill-color':c,'fill-antialias':false}},m.getLayer('ocean')?'ocean':undefined);
  // Canada relief: NRCan CDEM hillshade (OGL-Canada 2.0), 150 m, z4-10, transparent where there is no Canadian data. Sits on top of the mask.
  if(!m.getSource('chs')){m.addSource('chs',{type:'raster',url:'pmtiles://https://api.milecheckapp.com/basemap/ca-hillshade.pmtiles',tileSize:256,maxzoom:10,attribution:'Relief: Natural Resources Canada CDEM, Open Government Licence - Canada'});
