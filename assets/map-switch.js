@@ -13,13 +13,18 @@
      5. group.engine is "own" and the visitor's bucket is under group.percent -> own map, else old map.
    Any failure reading the config keeps the old map.
 
-   If the own map fails (no WebGL, library blocked, first tiles not drawn in timeoutMs, repeated tile
+   Start-up runs in steps (see STEPS). timeoutMs is how long any one step may stall while the page is on
+   screen. Time in a background tab does not count: browsers pause drawing there, so our map cannot ask for
+   a tile until the visitor looks at the tab. Found 12/29/2026, when pages opened in a background tab gave
+   up after 8 s and stayed on the old map. A failure logs the step it stopped at, to the console and GA4.
+
+   If the own map fails (no WebGL, library blocked, a step stalled for timeoutMs, repeated tile
    errors): groups with neverEsri (the default) show a plain notice and the page's markers keep working,
    and the Esri tiles are NOT brought back. Groups with neverEsri false get the old map back. */
 (function (root) {
   'use strict';
 
-  var VERSION = '20261229b';
+  var VERSION = '20261229c';
 
   /* ---------- pure decision logic (also run by scripts/test-map-switch.js in node) ---------- */
 
@@ -66,7 +71,25 @@
     return res('own', 'group-own');
   }
 
-  var api = { decide: decide, findGroup: findGroup, pageSlug: pageSlug, VERSION: VERSION };
+  // Start-up steps, in order. The one named in a fallback report is the one that never finished.
+  var STEPS = ['load-maplibre', 'load-pmtiles', 'load-leaflet-bridge', 'webgl', 'start-map', 'tile-file-header', 'first-tile', 'ready'];
+
+  // Watches start-up. next(step) moves on and restarts the clock. tick(ms, hidden) adds time on screen and
+  // calls onStall(step) once if a step takes longer than stepMs, or the whole start-up longer than 4 times that.
+  function watcher(stepMs, onStall) {
+    var w = { step: STEPS[0], inStep: 0, total: 0, hiddenMs: 0, over: false };
+    w.next = function (step) { if (STEPS.indexOf(step) > STEPS.indexOf(w.step)) { w.step = step; w.inStep = 0; } };
+    w.stop = function () { w.over = true; };
+    w.tick = function (ms, hidden) {
+      if (w.over) return;
+      if (hidden) { w.hiddenMs += ms; return; }
+      w.inStep += ms; w.total += ms;
+      if (w.inStep >= stepMs || w.total >= stepMs * 4) { w.over = true; onStall(w.step); }
+    };
+    return w;
+  }
+
+  var api = { decide: decide, watcher: watcher, STEPS: STEPS, findGroup: findGroup, pageSlug: pageSlug, VERSION: VERSION };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof window === 'undefined' || root !== window) return;
   if (root.MCMapSwitch) return;
@@ -118,11 +141,15 @@
       document.head.appendChild(s);
     });
   }
-  var libs = null;
-  function loadLibs() {
+  var libs = null, libStep = STEPS[0], libSubs = [];
+  // onStep hears each library step, starting with the one under way (a second map on the page shares the load).
+  function loadLibs(onStep) {
+    libSubs.push(onStep); onStep(libStep);
     if (libs) return libs;
+    var step = function (s) { libStep = s; libSubs.forEach(function (f) { f(s); }); };
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = CDN.css; document.head.appendChild(l);
-    libs = loadScript(CDN.gl).then(function () { return loadScript(CDN.pm); }).then(function () { return loadScript(CDN.leaf); }).then(function () {
+    libs = loadScript(CDN.gl).then(function () { step('load-pmtiles'); return loadScript(CDN.pm); }).then(function () { step('load-leaflet-bridge'); return loadScript(CDN.leaf); }).then(function () {
+      step('webgl');
       if (!root.__mtP) root.__mtP = new pmtiles.Protocol();
       if (!root.__mcSwitchProto) { maplibregl.addProtocol('pmtiles', root.__mtP.tile); root.__mcSwitchProto = 1; }
     });
@@ -194,7 +221,7 @@
   function report(kind, info) {
     try { root.dispatchEvent(new CustomEvent('mc-map-' + kind, { detail: info })); } catch (e) {}
     try { if (typeof console !== 'undefined') console.warn('[map-switch] ' + kind + ' ' + JSON.stringify(info)); } catch (e) {}
-    try { if (kind === 'fallback' && typeof root.gtag === 'function') root.gtag('event', 'map_fallback', { page_path: location.pathname, reason: info.reason, engine: 'own' }); } catch (e) {}
+    try { if (info.step && typeof root.gtag === 'function') root.gtag('event', 'map_fallback', { page_path: location.pathname, reason: info.reason, step: info.step, engine: 'own' }); } catch (e) {}
   }
 
   var applied = [];
@@ -209,10 +236,11 @@
     applied.push(map);
     var st = pickState(map, group, location.pathname);
     if (!st) { report('skip', { reason: 'state-not-built', path: location.pathname }); return; }
+    var watch = watcher(dec.timeoutMs || 5000, function () { fail('timeout'); });
     var done = false, tileOk = false, errs = 0, late = 0, glLayer = null, timer = null;
     var fail = function (reason) {
-      if (done) return; done = true; clearTimeout(timer);
-      report('fallback', { reason: reason, path: location.pathname, neverEsri: dec.neverEsri });
+      if (done) return; done = true; watch.stop(); clearInterval(timer);
+      report('fallback', { reason: reason, step: watch.step, onScreenMs: watch.total, hiddenMs: watch.hiddenMs, path: location.pathname, neverEsri: dec.neverEsri });
       try { if (glLayer) map.removeLayer(glLayer); } catch (e) {}
       if (dec.neverEsri) { notice(map, 'The base map did not load. The alerts and cameras on this page still work.'); return; }
       old.forEach(function (l) { restore(l); if (!map.hasLayer(l)) l.addTo(map); });
@@ -222,18 +250,22 @@
     var style = document.createElement('style');
     style.textContent = '.mc-style{display:none!important}'; // Satellite, Terrain and Dark are Esri tiles
     document.head.appendChild(style);
-    timer = setTimeout(function () { if (!tileOk) fail('timeout'); }, dec.timeoutMs || 5000); // covers library load too
-    loadLibs().then(function () {
+    timer = setInterval(function () { watch.tick(250, document.hidden); }, 250); // covers library load too
+    loadLibs(watch.next).then(function () {
       if (done) return;
       if (!hasWebGL()) { fail('no-webgl'); return; }
+      watch.next('start-map');
       glLayer = L.maplibreGL({ padding: 0.3, style: buildStyle(st), attribution: st.attr + ' (MileCheck map)' });
       glLayer.addTo(map);
       var gl = glLayer.getMaplibreMap();
       gl.on('error', function (e) { try { console.warn('[map-switch] gl error ' + (e && e.error && e.error.message)); } catch (x) {} if (!tileOk) { if (++errs >= 3) fail('tile-errors'); } else if (++late >= 8) { done = false; fail('late-tile-errors'); } });
       try { gl.getCanvas().addEventListener('webglcontextlost', function () { if (tileOk) done = false; fail('webgl-lost'); }); } catch (x) {}
+      gl.on('style.load', function () { watch.next('tile-file-header'); });
       gl.on('data', function (e) {
-        if (tileOk || done || e.dataType !== 'source' || !e.tile) return;
-        tileOk = true; clearTimeout(timer);
+        if (tileOk || done || e.dataType !== 'source') return;
+        if (e.sourceId === 'b' && e.sourceDataType === 'metadata') watch.next('first-tile');
+        if (!e.tile || e.sourceId !== 'b') return; // the roads file, not the water one, or the old map comes off with no roads under it
+        tileOk = true; watch.next('ready'); watch.stop(); clearInterval(timer);
         if (!dec.neverEsri) old.forEach(function (l) { if (map.hasLayer(l)) map.removeLayer(l); });
         root.dispatchEvent(new CustomEvent('mc-map-own-ready', { detail: { state: st.code } }));
       });
@@ -274,7 +306,7 @@
       var run = function () { if (root.MCMaps) root.MCMaps.each(function (m) { applyOwn(m, dec, group || { paths: [] }); }); };
       run();
     };
-    fetch('/assets/own-map-states.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (d) { states = d.states; go(); }).catch(function () { report('skip', { reason: 'states-unavailable' }); });
+    fetch('/assets/own-map-states.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (d) { states = d.states; go(); }).catch(function () { report('skip', { reason: 'states-unavailable', step: 'state-list', path: path }); });
   }
 
   // Config read. Cached by the browser for about 10 minutes (GitHub Pages), so a rollback reaches visitors
@@ -282,5 +314,5 @@
   fetch('/assets/map-switch.json?v=' + Math.floor(Date.now() / 300000), { credentials: 'omit' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(start)
-    .catch(function () { root.MCMapSwitch.last = { engine: 'esri', reason: 'config-unreadable' }; });
+    .catch(function () { root.MCMapSwitch.last = { engine: 'esri', reason: 'config-unreadable' }; report('skip', { reason: 'config-unreadable', step: 'config', path: location.pathname }); });
 })(typeof window !== 'undefined' ? window : this);

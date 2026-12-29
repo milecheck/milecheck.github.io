@@ -50,4 +50,16 @@ const gk = clone(shipped); gk.killSwitch = true;
 g1.forEach((p) => t('group1 kill ' + p, decide(gk, ctx(p)), 'esri', 'kill-switch'));
 const gp = clone(shipped); gp.groups.group1.pageOff = [g1[0]];
 t('group1 pageOff', decide(gp, ctx(g1[0])), 'esri', 'page-off');
+// start-up watcher: only time on screen counts, each step gets its own clock, and the stalled step is named
+const { watcher, STEPS } = require('../assets/map-switch.js');
+const run = (steps) => { const out = []; const w = watcher(8000, (s) => out.push(s)); steps(w); return { w, out }; };
+let r = run((w) => { w.next('start-map'); for (let i = 0; i < 400; i++) w.tick(250, true); }); // 100 s in a background tab
+assert.deepStrictEqual(r.out, []); assert.strictEqual(r.w.hiddenMs, 100000); n++;
+r = run((w) => { w.next('start-map'); for (let i = 0; i < 400; i++) w.tick(250, true); for (let i = 0; i < 40; i++) w.tick(250, false); });
+assert.deepStrictEqual(r.out, ['start-map']); n++;
+r = run((w) => { STEPS.slice(0, 4).forEach((s) => { w.next(s); for (let i = 0; i < 28; i++) w.tick(250, false); }); w.stop(); }); // 4 slow steps of 7 s each
+assert.deepStrictEqual(r.out, []); n++;
+r = run((w) => { STEPS.forEach((s) => { w.next(s); for (let i = 0; i < 28; i++) w.tick(250, false); }); }); // never longer than 4 times the limit in all
+assert.strictEqual(r.out.length, 1); assert.strictEqual(r.w.total, 32000); n++;
+r = run((w) => { w.next('first-tile'); w.next('load-pmtiles'); }); assert.strictEqual(r.w.step, 'first-tile'); n++;
 console.log('map-switch decision tests: ' + n + ' passed');
