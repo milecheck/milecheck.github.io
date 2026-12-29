@@ -44,3 +44,8 @@
 @media(min-width:861px){.sk-grid{grid-auto-flow:row dense}.sk-grid .sk-cams,.sk-grid .sk-plows{grid-column:1;grid-row:span 2}.sk-grid .sk-snow,.sk-grid .sk-alerts{grid-column:2;align-self:start}}
 /* Phones and small tablets (Leah 12/18): snow report, then road alerts, then cameras. */
 @media(max-width:860px){.sk-grid>*{order:4}.sk-grid .sk-snow{order:1}.sk-grid .sk-alerts{order:2}.sk-grid .sk-cams,.sk-grid .sk-plows{order:3}}
+
+/* 12/29: the Map layers panel on ski maps was taller than half the map and hid the lower left. It now stops at 60% of the map
+   and scrolls inside. #comap is made a size container so the panel can use cqh (Safari 16+, Chrome 105+; older browsers keep the old height). */
+#comap{container-type:size}
+#comap .cm-opts-panel{max-height:60cqh}

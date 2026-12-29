@@ -19,7 +19,7 @@
 (function (root) {
   'use strict';
 
-  var VERSION = '20261228a';
+  var VERSION = '20261229a';
 
   /* ---------- pure decision logic (also run by scripts/test-map-switch.js in node) ---------- */
 
@@ -244,8 +244,31 @@
     }).catch(function () { fail('library-load'); });
   }
 
+  // Radar starts OFF on the page groups listed in cfg.radarOff (path prefixes). map-kit turns it on for
+  // ski and pass pages; the visitor still turns it on in Map layers or with the Radar button. This clicks
+  // the same checkbox a visitor would, so the layer, the tile and the label stay in step. Runs once, only
+  // while the box is still checked, and gives up after about 8 seconds.
+  function radarOff(cfg, path) {
+    var prefixes = (cfg && cfg.radarOff) || [];
+    if (!prefixes.some(function (p) { return path.indexOf(p) === 0; })) return;
+    var tries = 0, t = setInterval(function () {
+      tries++;
+      var boxes = document.querySelectorAll('.cm-opts-panel input[type=checkbox], .co-layers input[type=checkbox]');
+      for (var i = 0; i < boxes.length; i++) {
+        var lab = boxes[i].closest('label');
+        if (lab && /weather radar/i.test(lab.textContent)) {
+          clearInterval(t);
+          if (boxes[i].checked) { boxes[i].checked = false; boxes[i].dispatchEvent(new Event('change', { bubbles: true })); }
+          return;
+        }
+      }
+      if (tries > 32) clearInterval(t);
+    }, 250);
+  }
+
   function start(cfg) {
     var path = location.pathname.replace(/index\.html$/, '');
+    try { radarOff(cfg, path); } catch (e) {}
     var group = cfg && cfg.groups && cfg.groups[findGroup(cfg, path)];
     var dec = decide(cfg, { path: path, override: readOverride(), bucket: bucket() });
     root.MCMapSwitch.last = dec;
