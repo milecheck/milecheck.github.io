@@ -139,8 +139,8 @@
 
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
-  <script src="/assets/map-kit.js?v=20261229b" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229c">
+  <script src="/assets/map-kit.js?v=20261229c" defer></script>
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
@@ -187,7 +187,7 @@
       </div>
       <div class="co-card sk-card" id="skCard"></div><!-- co-* classes: assets/map-kit.css phone layout (bottom-sheet card, one-line status, 2-up stats) applies to this page too -->
     </div>
-    <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span><span><i style="background:#5b7083"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
+    <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span><span><i class="mi mi-camera"></i>Camera</span><span><i class="mi mi-closure"></i>Full closure</span><span><i class="mi mi-crash"></i>Crash</span><span><i class="mi mi-weather"></i>Weather</span><span><i class="mi mi-partial"></i>Ramp or lane</span></div>
   </div>
 
   <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=ski-summit-at-snoqualmie&mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dski-summit-at-snoqualmie" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
@@ -364,7 +364,7 @@ function kind(r){var t=String(r['event-type-id']||'').toUpperCase(),txt=(clean(r
 function when(r){var v=r['last-updated']||r['update-time']||r['date-updated'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
 function dirN(d){d=String(d||'').trim().toLowerCase();if(!d||/^(both|all|unknown|n\/a)/.test(d))return '';var m=d.match(/^(north|south|east|west)/);if(m)return m[1][0].toUpperCase()+'B';return /^(nb|sb|eb|wb)$/.test(d)?d.toUpperCase():'';}
 function starts(r){var v=r['start-time'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
-function ago(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' d ago';}
+function ago(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';if(h<336)return Math.round(h/24)+' d ago';return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
 
 function ends(r){var v=r['end-time'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
 // A short "what is it" for the row, read from the DOT's own words. The full text stays under the row until it is tapped.
@@ -387,7 +387,7 @@ function what(a){var t=(a.fh+' '+(a.fd||'')).toLowerCase(),m;
 var COLOR={closure:'#cf3320',crash:'#f97316',weather:'#3B82F6',hazard:'#7C3AED',partial:'#a16207',work:'#F59E0B',other:'#6B7280'};
 var LABEL={closure:'Closed',crash:'Crash',weather:'Weather',hazard:'Hazard',partial:'Ramp / lane',work:'Work zone',other:'Alert'};
 var LISTED={closure:1,crash:1,weather:1,hazard:1,partial:1};
-function aIcon(k){return L.divIcon({className:'',html:'<span class="rc-dot'+(k==='closure'?' big':'')+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
+function aIcon(k){return L.divIcon({className:'',html:'<span class="rc-dot mi mi-'+k+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
 var showCam=true,showPlow=true,showAlert=true;
 function draw(){
   camLayer.clearLayers();alertLayer.clearLayers();plowLayer.clearLayers();plowMarkers=[];alertMarkers=[];
@@ -436,7 +436,7 @@ function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(fun
   ALERTS=list;
   var ul=document.getElementById('alertList');
   var SHOWN=3,MD=function(d){return d.toLocaleDateString([],{month:'short',day:'numeric'});};
-  if(ul){ul.innerHTML=list.length?list.slice(0,30).map(function(a,i){var dates=a.future&&a.start?' · '+MD(a.start)+' – '+(a.end&&a.end>a.start?MD(a.end):'to be announced'):'';return '<li class="sk-row'+(isFinite(a.lat)&&a.lat?' sk-go':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-expanded="false"><b>'+esc(a.route||LABEL[a.k])+(a.mp?' · '+MKR+' '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</b><span class="kd '+a.k+'">'+(a.future?'Scheduled'+dates:LABEL[a.k])+'</span>'+(a.k==='closure'?'<span class="kd delay">Expect delays</span>':'')+'<span class="m"><b class="sk-what">'+esc(what(a))+'</b>'+(a.at?' · '+ago(a.at):'')+' <span class="sk-more">Details &#9662;</span></span><div class="sk-det">'+bulletsHtml(a)+(isFinite(a.lat)&&a.lat?'<button type="button" class="sk-map">Show on the map</button>':'')+'</div></li>';}).join(''):'<li class="none">No closure, crash, weather or lane report from '+esc(TRAFFIC)+' on these roads right now. A quiet feed is not an all-clear; '+esc(TRAFFIC)+' is the official list.</li>';
+  if(ul){ul.innerHTML=list.length?list.slice(0,30).map(function(a,i){var dates=a.future&&a.start?' · '+MD(a.start)+' – '+(a.end&&a.end>a.start?MD(a.end):'to be announced'):'';return '<li class="sk-row'+(isFinite(a.lat)&&a.lat?' sk-go':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-expanded="false"><b>'+esc(a.route||LABEL[a.k])+(a.mp?' · '+MKR+' '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</b><span class="kd '+a.k+'">'+(a.future?'Scheduled'+dates:LABEL[a.k])+'</span>'+(a.k==='closure'?'<span class="kd delay">Expect delays</span>':'')+'<span class="m"><b class="sk-what">'+esc(what(a))+'</b>'+(a.at?' · updated '+ago(a.at):'')+' <span class="sk-more">Details &#9662;</span></span><div class="sk-det">'+bulletsHtml(a)+(isFinite(a.lat)&&a.lat?'<button type="button" class="sk-map">Show on the map</button>':'')+'</div></li>';}).join(''):'<li class="none">No closure, crash, weather or lane report from '+esc(TRAFFIC)+' on these roads right now. A quiet feed is not an all-clear; '+esc(TRAFFIC)+' is the official list.</li>';
     // Leah 2026-10-29: the box shows three alerts and scrolls inside itself for the rest, so the page never grows past the snow forecast.
     var rows=ul.querySelectorAll('li.sk-row'),cap=document.getElementById('alertCap');
     if(!cap){cap=document.createElement('p');cap.id='alertCap';cap.className='pnote';cap.style.margin='6px 0 0';ul.parentNode.insertBefore(cap,ul.nextSibling);}

@@ -38,6 +38,184 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   if (document.querySelectorAll('.leaflet-container').length > maps.length) window.dispatchEvent(new Event('resize'));
 })();
 
+/* 0a. The app's map icons (Leah, 2026-12-29: "can we just match the icons to the app icons on the
+   map?"). Every camera, closure, crash, work zone, weather, hazard, fire and bridge pin is drawn with
+   the app's own symbol, color and size. Pages keep adding plain circleMarkers. This changes how a
+   circle is painted, so all the maps change here and a page's own clicks keep working.
+   Which icon: options.mi if set (a kind below, or a feed code like CL or RW), else the page's color.
+   Cameras that would pile up: the first one keeps the full pin, one close by is a small dot, and one
+   hidden under a pin waits until you zoom in. From zoom 14 every camera has its pin. */
+(function () {
+  if (typeof L === 'undefined' || !L.CircleMarker || window.MCIcons) return;
+  /* map-icons:start */
+  var ICONS = {
+    camera: { c: '#3B82F6', s: 24, d: 'M32.3 36.0L32.3 36.0Q32.9 35.9 42.1 35.9Q51.3 35.9 52.0 36.0L52.0 36.0Q54.2 36.3 55.7 37.8L55.7 37.8Q57.0 39.1 57.6 40.9L57.6 40.9L57.8 41.5L57.8 50Q57.8 57.1 57.7 58.2Q57.6 59.3 57.0 60.4L57.0 60.4Q56.6 61.3 55.8 62.1Q55.0 62.9 54.2 63.3L54.2 63.3Q52.9 63.9 51.8 64.0Q50.6 64.1 42.0 64.1L42.0 64.1L32.1 64.1L31.3 63.8Q27.9 62.7 26.8 59.3L26.8 59.3L26.6 58.6L26.6 50L26.6 41.4L26.8 40.7Q27.4 38.8 28.9 37.5Q30.3 36.2 32.3 36.0ZM69.3 37.6L69.3 37.6Q69.3 37.6 69.3 37.6L69.3 37.6Q70.5 37.2 71.5 37.8L71.5 37.8Q72.6 38.2 73.1 39.3L73.1 39.3Q73.1 39.3 73.3 39.7L73.3 39.7L73.4 49.9Q73.4 60.0 73.2 60.4L73.2 60.4Q72.6 61.9 71.2 62.4L71.2 62.4Q70.2 62.7 69.2 62.3L69.2 62.3Q68.9 62.2 64.9 59.4Q60.9 56.6 60.4 56.2L60.4 56.2Q59.5 55.5 59.3 54.3L59.3 54.3Q59.3 53.8 59.3 50Q59.3 46.2 59.3 45.7L59.3 45.7Q59.5 44.6 60.2 43.9L60.2 43.9Q60.6 43.6 64.8 40.6Q69.0 37.7 69.3 37.6Z' },
+    closure: { c: '#DC2626', s: 28, d: 'M48.4 26.9L48.4 26.9Q56.2 26.3 62.7 30.6L62.7 30.6Q64.6 31.9 66.4 33.7L66.4 33.7Q72.0 39.2 73.1 47.3L73.1 47.3Q73.2 48.1 73.2 50.0Q73.2 51.9 73.1 52.7L73.1 52.7Q72.0 60.8 66.4 66.4Q60.8 72.0 52.7 73.1L52.7 73.1Q51.9 73.2 50.0 73.2Q48.1 73.2 47.3 73.1L47.3 73.1Q39.2 72.0 33.6 66.4L33.6 66.4Q28.0 60.8 27.0 52.8L27.0 52.8Q25.9 44.4 30.6 37.3L30.6 37.3Q33.7 32.7 38.3 29.9Q43.0 27.2 48.4 26.9ZM43.6 41.3L43.6 41.3Q43.6 41.3 43.6 41.3L43.6 41.3Q43.0 40.9 42.2 41.3L42.2 41.3Q41.5 41.5 41.3 42.2L41.3 42.2Q41.0 42.9 41.3 43.6L41.3 43.6Q41.4 43.9 44.4 47.0L44.4 47.0Q44.4 47.0 47.4 50.0L47.4 50.0L44.4 53.0Q41.4 56.0 41.3 56.3L41.3 56.3Q41.0 57.0 41.3 57.8L41.3 57.8Q41.5 58.5 42.2 58.7L42.2 58.7Q42.9 59.0 43.6 58.7L43.6 58.7Q43.9 58.7 46.9 55.6L46.9 55.6Q46.9 55.6 50.0 52.5L50.0 52.5L53.1 55.6Q55.6 58.1 56.2 58.6Q56.8 59.0 57.4 58.9L57.4 58.9Q58.3 58.8 58.7 58.0Q59.1 57.2 58.8 56.4L58.8 56.4Q58.7 56.1 55.6 53.1L55.6 53.1Q55.6 53.1 52.6 50.0L52.6 50.0L55.6 47.0Q58.6 43.9 58.7 43.6L58.7 43.6Q59.0 42.9 58.7 42.2L58.7 42.2Q58.5 41.5 57.8 41.3L57.8 41.3Q57.0 40.9 56.4 41.3L56.4 41.3Q56.0 41.4 53.0 44.4L53.0 44.4Q53.0 44.4 50.0 47.4L50.0 47.4L47.0 44.4Q44.0 41.4 43.6 41.3Z' },
+    partial: { c: '#F59E0B', s: 28, d: 'M48.4 26.9L48.4 26.9Q56.2 26.3 62.7 30.6L62.7 30.6Q64.6 31.9 66.4 33.7L66.4 33.7Q72.0 39.2 73.1 47.3L73.1 47.3Q73.2 48.1 73.2 50.0Q73.2 51.9 73.1 52.7L73.1 52.7Q72.0 60.8 66.4 66.4Q60.8 72.0 52.7 73.1L52.7 73.1Q51.9 73.2 50.0 73.2Q48.1 73.2 47.3 73.1L47.3 73.1Q39.2 72.0 33.6 66.4L33.6 66.4Q28.0 60.8 27.0 52.8L27.0 52.8Q25.9 44.4 30.6 37.3L30.6 37.3Q33.7 32.7 38.3 29.9Q43.0 27.2 48.4 26.9ZM43.6 41.3L43.6 41.3Q43.6 41.3 43.6 41.3L43.6 41.3Q43.0 40.9 42.2 41.3L42.2 41.3Q41.5 41.5 41.3 42.2L41.3 42.2Q41.0 42.9 41.3 43.6L41.3 43.6Q41.4 43.9 44.4 47.0L44.4 47.0Q44.4 47.0 47.4 50.0L47.4 50.0L44.4 53.0Q41.4 56.0 41.3 56.3L41.3 56.3Q41.0 57.0 41.3 57.8L41.3 57.8Q41.5 58.5 42.2 58.7L42.2 58.7Q42.9 59.0 43.6 58.7L43.6 58.7Q43.9 58.7 46.9 55.6L46.9 55.6Q46.9 55.6 50.0 52.5L50.0 52.5L53.1 55.6Q55.6 58.1 56.2 58.6Q56.8 59.0 57.4 58.9L57.4 58.9Q58.3 58.8 58.7 58.0Q59.1 57.2 58.8 56.4L58.8 56.4Q58.7 56.1 55.6 53.1L55.6 53.1Q55.6 53.1 52.6 50.0L52.6 50.0L55.6 47.0Q58.6 43.9 58.7 43.6L58.7 43.6Q59.0 42.9 58.7 42.2L58.7 42.2Q58.5 41.5 57.8 41.3L57.8 41.3Q57.0 40.9 56.4 41.3L56.4 41.3Q56.0 41.4 53.0 44.4L53.0 44.4Q53.0 44.4 50.0 47.4L50.0 47.4L47.0 44.4Q44.0 41.4 43.6 41.3Z' },
+    crash: { c: '#EF4444', s: 28, d: 'M49.1 28.9L49.1 28.9Q50.3 28.6 51.5 29.1L51.5 29.1Q51.6 29.1 51.6 29.2L51.6 29.2Q52.4 29.6 53.6 31.6Q54.8 33.6 61.2 45.5L61.2 45.5Q62.1 47.3 62.7 48.2L62.7 48.2Q72.4 66.3 72.5 66.9L72.5 66.9Q72.7 67.9 72.3 69.0L72.3 69.0Q71.8 70.4 70.4 71.0L70.4 71.0L69.8 71.2L50.0 71.2L30.2 71.2L29.6 71.0Q28.2 70.4 27.6 69.0L27.6 69.0Q27.3 67.9 27.5 66.9L27.5 66.9Q27.6 66.3 37.1 48.8Q46.5 31.4 46.8 30.8L46.8 30.8Q47.7 29.2 49.1 28.9ZM51.0 41.0L51.0 41.0Q50.0 40.6 48.9 41.1Q47.9 41.5 47.7 42.6L47.7 42.6Q47.5 43.0 47.9 50.2Q48.3 57.4 48.4 57.7L48.4 57.7Q49.1 59.0 50.5 58.6L50.5 58.6Q51.2 58.4 51.6 57.7L51.6 57.7Q51.7 57.4 52.1 50.2Q52.4 43.0 52.4 42.8L52.4 42.8Q52.1 41.5 51.0 41.0ZM50.8 61.5L50.8 61.5Q50.8 61.5 50.8 61.5L50.8 61.5Q50.5 61.4 50.0 61.4Q49.4 61.4 49.2 61.5L49.2 61.5Q47.8 62.1 47.8 63.5L47.8 63.5Q47.8 64.5 48.6 65.2L48.6 65.2Q49.3 65.9 50.0 65.9Q50.7 65.9 51.4 65.2L51.4 65.2Q52.2 64.5 52.2 63.5L52.2 63.5Q52.2 62.1 50.8 61.5Z' },
+    work: { c: '#F59E0B', s: 28, d: 'M48.0 25.2L48.0 25.2Q50.5 24.7 53.3 25.3L53.3 25.3Q56.5 26.0 60.3 28.3Q64.1 30.6 66.5 33.3L66.5 33.3Q68.1 34.9 68.6 35.8Q69.0 36.6 69.0 37.6L69.0 37.6L69.1 38.5L69.5 38.4Q69.9 38.2 70.5 38.2L70.5 38.2Q71.3 38.2 71.8 38.6Q72.4 39.0 74.3 40.8L74.3 40.8Q76.1 42.6 76.4 43.2Q76.7 43.8 76.7 44.5L76.7 44.5Q76.6 45.1 76.5 45.4L76.5 45.4Q76.3 45.8 72.9 49.1Q69.6 52.3 69.3 52.6L69.3 52.6Q68.4 53.0 67.5 52.7L67.5 52.7Q66.8 52.6 64.6 50.3Q62.4 48.1 62.2 47.8Q62.0 47.5 61.9 47.1L61.9 47.1Q61.8 46.1 62.4 45.1L62.4 45.1Q62.8 44.6 62.7 44.5Q62.6 44.4 61.9 44.4Q61.3 44.3 60.5 44.6L60.5 44.6Q59.8 45.1 57.6 46.9L57.6 46.9Q56.5 47.9 56.2 48.1L56.2 48.1Q55.5 48.4 54.6 48.0L54.6 48.0Q54.3 47.8 52.2 45.7Q50.2 43.6 49.9 43.3L49.9 43.3Q49.6 42.5 50.1 41.7L50.1 41.7Q50.3 41.4 51.0 40.3Q51.7 39.3 52.1 38.6Q52.4 37.8 52.3 37.1Q52.3 36.4 52.1 35.7L52.1 35.7Q51.4 33.1 48.3 32.0L48.3 32.0Q46.0 31.3 44.0 31.8L44.0 31.8Q42.8 32.3 42.2 32.1L42.2 32.1Q41.4 31.8 41.1 31.0Q40.8 30.1 41.4 29.4L41.4 29.4Q42.4 27.9 43.7 27.0L43.7 27.0Q45.6 25.7 48.0 25.2ZM46.4 44.6L46.4 44.6Q46.4 44.6 46.4 44.6L46.4 44.6Q46.7 44.5 47.4 44.6L47.4 44.6Q48.4 44.6 48.9 45.0Q49.5 45.4 51.2 47.1L51.2 47.1Q53.0 48.9 53.3 49.4Q53.6 50.0 53.6 51.0L53.6 51.0Q53.6 52.2 52.6 53.5Q51.6 54.7 43.8 62.9L43.8 62.9Q34.7 72.8 33.9 73.7L33.9 73.7Q32.2 75.2 30.5 75.0L30.5 75.0Q29.7 74.8 29.1 74.3Q28.5 73.9 26.4 71.8L26.4 71.8Q24.2 69.4 23.7 68.8Q23.3 68.2 23.3 67.1L23.3 67.1Q23.3 66.2 23.5 65.6Q23.7 65.1 24.0 64.7Q24.3 64.4 33.5 55.9L33.5 55.9Q43.8 46.4 43.9 46.3L43.9 46.3Q45.5 44.9 46.4 44.6Z' },
+    weather: { c: '#3B82F6', s: 28, d: 'M47.9 30.5L47.9 30.5Q47.9 30.5 47.9 30.5L47.9 30.5Q48.7 30.4 50.4 30.5Q52.2 30.5 53.0 30.6L53.0 30.6Q60.4 32.0 64.5 38.3L64.5 38.3Q66.3 41.0 67.5 45.6L67.5 45.6Q67.7 46.6 69.2 46.9L69.2 46.9Q73.5 48.1 75.9 50.9Q78.3 53.6 78.6 57.5L78.6 57.5Q78.7 60.8 77.3 63.4L77.3 63.4Q75.1 68.1 69.0 69.3L69.0 69.3Q69.0 69.3 67.9 69.6L67.9 69.6L51.2 69.6L34.5 69.6L33.5 69.3Q30.2 68.8 27.7 67.0L27.7 67.0Q22.9 63.9 21.6 58.2L21.6 58.2Q21.5 57.2 21.4 55.4L21.4 55.4Q21.4 52.8 22.1 50.9L22.1 50.9Q23.2 47.5 26.1 45.0Q28.9 42.6 32.9 41.6L32.9 41.6Q33.9 41.3 34.2 41.1Q34.5 40.8 35.0 39.8L35.0 39.8Q37.8 34.6 42.5 32.2L42.5 32.2Q45.0 31.0 47.9 30.5Z' },
+    hazard: { c: '#F97316', s: 28, d: 'M49.1 28.7L49.1 28.7Q49.9 28.5 50.8 28.7L50.8 28.7Q52.8 29.0 53.4 31.0L53.4 31.0Q53.6 31.6 53.2 45.2L53.2 45.2Q52.7 56.7 52.6 57.0Q52.5 57.3 52.2 57.9L52.2 57.9Q51.4 58.9 50.0 58.9Q48.7 58.9 47.9 57.8L47.9 57.8Q47.6 57.3 47.5 56.9Q47.4 56.6 46.9 44.3Q46.5 32.1 46.5 31.5Q46.6 30.9 46.8 30.7L46.8 30.7Q47.6 29.0 49.1 28.7ZM49.1 64.4L49.1 64.4Q49.1 64.4 49.1 64.4L49.1 64.4Q50.0 64.3 50.8 64.4L50.8 64.4Q52.0 64.6 52.8 65.6L52.8 65.6Q53.7 66.8 53.5 68.4Q53.3 69.9 51.9 70.8L51.9 70.8Q51.2 71.4 50.0 71.4Q48.9 71.4 48.1 70.8L48.1 70.8Q47.0 70.2 46.6 68.9Q46.2 67.7 46.7 66.6L46.7 66.6Q47.4 64.8 49.1 64.4Z' },
+    chains: { c: '#DC2626', s: 28, d: 'M35.3 36.8L35.3 36.8Q35.9 36.7 40.2 36.7L40.2 36.7L44.3 36.7L44.9 36.9Q46.4 37.6 46.4 39.2L46.4 39.2Q46.4 40.9 44.8 41.7L44.8 41.7Q44.2 41.9 40.1 42.0Q35.9 42.0 35.3 42.2L35.3 42.2Q33.2 42.8 31.6 44.5Q30.1 46.1 29.7 48.2L29.7 48.2Q29.4 49.9 29.7 51.7L29.7 51.7Q30.5 55.4 33.9 57.2L33.9 57.2Q35.7 58.1 41.2 58.1L41.2 58.1Q44.5 58.1 44.9 58.2L44.9 58.2Q45.8 58.6 46.2 59.5L46.2 59.5Q46.4 59.9 46.4 60.7Q46.4 61.4 46.2 61.8L46.2 61.8Q45.8 62.7 44.9 63.1L44.9 63.1Q44.4 63.3 40.3 63.3L40.3 63.3Q35.4 63.3 33.6 62.8L33.6 62.8Q30.0 61.7 27.5 58.8L27.5 58.8Q23.6 54.5 24.2 48.8L24.2 48.8Q24.7 43.5 28.7 39.9L28.7 39.9Q31.5 37.4 35.3 36.8ZM55.1 36.9L55.1 36.9L55.7 36.7L59.7 36.7Q64.5 36.7 66.3 37.1L66.3 37.1Q69.2 38.0 71.3 39.9L71.3 39.9Q75.3 43.5 75.8 48.8L75.8 48.8Q76.2 52.7 74.3 56.1L74.3 56.1Q71.2 61.9 64.7 63.1L64.7 63.1Q63.8 63.3 59.7 63.3Q55.6 63.3 55.1 63.1L55.1 63.1Q54.2 62.7 53.8 61.8L53.8 61.8Q53.6 61.4 53.6 60.7Q53.6 59.9 53.8 59.5L53.8 59.5Q54.2 58.6 55.1 58.2L55.1 58.2Q55.5 58.1 58.8 58.1L58.8 58.1Q63.6 58.1 64.9 57.6L64.9 57.6Q68.3 56.6 69.8 53.3L69.8 53.3Q70.4 51.8 70.4 49.9L70.4 49.9Q70.4 48.9 70.3 48.2L70.3 48.2Q69.9 46.1 68.4 44.5Q66.9 42.8 64.7 42.2L64.7 42.2Q64.1 42.0 59.9 42.0Q55.8 41.9 55.3 41.7L55.3 41.7Q53.6 40.9 53.6 39.2L53.6 39.2Q53.6 37.6 55.1 36.9ZM39.6 47.4L39.6 47.4Q39.6 47.4 39.6 47.4L39.6 47.4Q39.9 47.3 50.1 47.3Q60.4 47.3 60.8 47.5L60.8 47.5Q62.6 48.0 62.6 49.9Q62.6 51.8 60.8 52.4L60.8 52.4Q60.4 52.6 50.1 52.6L50.1 52.6Q41.5 52.6 40.4 52.6Q39.2 52.5 38.5 52.0L38.5 52.0Q37.6 51.2 37.6 49.9L37.6 49.9Q37.6 49.3 37.8 48.8L37.8 48.8Q38.5 47.7 39.6 47.4Z' },
+    delay: { c: '#F97316', s: 28, d: 'M48.4 26.9L48.4 26.9Q50.8 26.7 53.0 27.0L53.0 27.0Q57.6 27.6 61.6 29.9Q65.7 32.2 68.4 35.9L68.4 35.9Q74.6 44.1 72.9 54.0L72.9 54.0Q71.8 59.5 68.4 64.1L68.4 64.1Q66.6 66.6 64.0 68.4L64.0 68.4Q59.1 72.1 53.1 73.0L53.1 73.0Q51.9 73.2 50.0 73.2Q48.1 73.2 46.8 73.0L46.8 73.0Q40.8 72.1 35.9 68.4L35.9 68.4Q33.3 66.6 31.6 64.1L31.6 64.1Q27.9 59.1 27.0 53.1L27.0 53.1Q26.5 50.0 27.0 46.9L27.0 46.9Q27.8 41.6 30.6 37.2Q33.5 32.8 38.0 30.1L38.0 30.1Q42.8 27.2 48.4 26.9ZM51.0 34.3L51.0 34.3Q51.0 34.3 51.0 34.3L51.0 34.3Q49.4 33.2 48.4 34.8L48.4 34.8Q48.4 34.8 48.2 35.1L48.2 35.1L48.2 43.7L48.2 52.2L48.4 52.7Q48.7 53.1 49.1 53.3L49.1 53.3Q49.1 53.3 49.5 53.6L49.5 53.6L55.0 53.6Q61.2 53.7 61.8 53.1L61.8 53.1Q62.5 52.6 62.4 51.6Q62.4 50.5 61.5 50.2L61.5 50.2Q61.0 50.0 56.4 50.0L56.4 50.0Q56.4 50.0 51.8 50.0L51.8 50.0L51.8 42.6L51.8 35.1L51.5 34.8Q51.3 34.5 51.0 34.3Z' },
+    fire: { c: '#EA580C', s: 28, d: 'M44.2 26.8L44.2 26.8Q45.4 26.2 48.5 27.2L48.5 27.2Q53.1 28.7 57.3 33.0L57.3 33.0Q64.6 40.2 66.3 51.2L66.3 51.2Q67.1 56.4 66.4 60.0L66.4 60.0Q65.1 66.1 60.1 70.0L60.1 70.0Q54.2 74.6 46.7 73.1L46.7 73.1Q41.2 72.0 37.5 67.7Q33.8 63.5 33.3 58.0L33.3 58.0Q33.0 55.1 34.1 52.1L34.1 52.1Q35.0 49.3 38.4 44.0L38.4 44.0Q39.7 42.0 40.4 40.8L40.4 40.8Q44.4 34.3 43.5 29.3L43.5 29.3Q43.2 28.0 43.4 27.5Q43.7 27.0 44.2 26.8ZM49.4 51.3L49.4 51.3Q49.4 51.3 49.4 51.3L49.4 51.3Q48.8 50.8 48.4 51.3L48.4 51.3Q48.2 51.5 47.9 52.4Q47.6 53.4 46.7 55.2L46.7 55.2Q44.9 59.1 44.9 61.7L44.9 61.7Q44.9 65.4 46.7 67.1L46.7 67.1Q48.0 68.4 50.0 68.4L50.0 68.4Q53.6 68.4 54.7 64.4L54.7 64.4Q54.9 63.5 54.9 61.9Q54.9 60.4 54.7 59.4L54.7 59.4Q54.1 56.9 52.5 54.5L52.5 54.5Q50.9 52.2 49.4 51.3Z' },
+    rxfire: { c: '#F59E0B', s: 28, d: 'M44.2 26.8L44.2 26.8Q45.4 26.2 48.5 27.2L48.5 27.2Q53.1 28.7 57.3 33.0L57.3 33.0Q64.6 40.2 66.3 51.2L66.3 51.2Q67.1 56.4 66.4 60.0L66.4 60.0Q65.1 66.1 60.1 70.0L60.1 70.0Q54.2 74.6 46.7 73.1L46.7 73.1Q41.2 72.0 37.5 67.7Q33.8 63.5 33.3 58.0L33.3 58.0Q33.0 55.1 34.1 52.1L34.1 52.1Q35.0 49.3 38.4 44.0L38.4 44.0Q39.7 42.0 40.4 40.8L40.4 40.8Q44.4 34.3 43.5 29.3L43.5 29.3Q43.2 28.0 43.4 27.5Q43.7 27.0 44.2 26.8ZM49.4 51.3L49.4 51.3Q49.4 51.3 49.4 51.3L49.4 51.3Q48.8 50.8 48.4 51.3L48.4 51.3Q48.2 51.5 47.9 52.4Q47.6 53.4 46.7 55.2L46.7 55.2Q44.9 59.1 44.9 61.7L44.9 61.7Q44.9 65.4 46.7 67.1L46.7 67.1Q48.0 68.4 50.0 68.4L50.0 68.4Q53.6 68.4 54.7 64.4L54.7 64.4Q54.9 63.5 54.9 61.9Q54.9 60.4 54.7 59.4L54.7 59.4Q54.1 56.9 52.5 54.5L52.5 54.5Q50.9 52.2 49.4 51.3Z' },
+    bridge: { c: '#7C3AED', s: 26, d: 'M34.4 53.4L38.8 53.4L38.8 46.5Q36.4 45.3 34.4 43.8L34.4 43.8L34.4 53.4ZM34.4 57.8L34.4 62.3L29.9 62.3L29.9 57.8L25.4 57.8L25.4 53.4L29.9 53.4L29.9 37.7L34.4 37.7L34.4 40.9Q37.4 43.7 41.5 45.2Q45.5 46.7 50 46.7Q54.5 46.7 58.5 45.2Q62.6 43.7 65.6 40.9L65.6 40.9L65.6 37.7L70.1 37.7L70.1 53.4L74.6 53.4L74.6 57.8L70.1 57.8L70.1 62.3L65.6 62.3L65.6 57.8L34.4 57.8ZM61.2 46.5L61.2 46.5L61.2 53.4L65.6 53.4L65.6 43.8Q63.6 45.3 61.2 46.5ZM54.5 53.4L58.9 53.4L58.9 47.3Q56.9 48.2 54.5 48.6L54.5 48.6L54.5 53.4ZM47.8 53.4L52.2 53.4L52.2 48.8L50 48.9L47.8 48.8L47.8 53.4ZM41.1 53.4L45.5 53.4L45.5 48.6Q43.1 48.2 41.1 47.3L41.1 47.3L41.1 53.4Z' },
+    bridgeup: { c: '#DC2626', s: 26, d: 'M34.4 53.4L38.8 53.4L38.8 46.5Q36.4 45.3 34.4 43.8L34.4 43.8L34.4 53.4ZM34.4 57.8L34.4 62.3L29.9 62.3L29.9 57.8L25.4 57.8L25.4 53.4L29.9 53.4L29.9 37.7L34.4 37.7L34.4 40.9Q37.4 43.7 41.5 45.2Q45.5 46.7 50 46.7Q54.5 46.7 58.5 45.2Q62.6 43.7 65.6 40.9L65.6 40.9L65.6 37.7L70.1 37.7L70.1 53.4L74.6 53.4L74.6 57.8L70.1 57.8L70.1 62.3L65.6 62.3L65.6 57.8L34.4 57.8ZM61.2 46.5L61.2 46.5L61.2 53.4L65.6 53.4L65.6 43.8Q63.6 45.3 61.2 46.5ZM54.5 53.4L58.9 53.4L58.9 47.3Q56.9 48.2 54.5 48.6L54.5 48.6L54.5 53.4ZM47.8 53.4L52.2 53.4L52.2 48.8L50 48.9L47.8 48.8L47.8 53.4ZM41.1 53.4L45.5 53.4L45.5 48.6Q43.1 48.2 41.1 47.3L41.1 47.3L41.1 53.4Z' },
+    other: { c: '#6B7280', s: 28, d: 'M48.4 26.9L48.4 26.9Q56.2 26.3 62.7 30.6L62.7 30.6Q64.6 31.9 66.4 33.7L66.4 33.7Q72.0 39.2 73.1 47.3L73.1 47.3Q73.2 48.1 73.2 50.0Q73.2 51.9 73.1 52.7L73.1 52.7Q72.0 60.8 66.4 66.4Q60.8 72.0 52.7 73.1L52.7 73.1Q51.9 73.2 50.0 73.2Q48.1 73.2 47.3 73.1L47.3 73.1Q39.2 72.0 33.6 66.4L33.6 66.4Q28.0 60.8 27.0 52.8L27.0 52.8Q25.9 44.4 30.6 37.3L30.6 37.3Q33.7 32.7 38.3 29.9Q43.0 27.2 48.4 26.9ZM51.1 37.8L51.1 37.8Q50.2 37.3 49.3 37.6L49.3 37.6Q48.2 37.9 47.8 39.0L47.8 39.0Q47.5 39.5 47.9 47.0L47.9 47.0Q48.2 54.1 48.4 54.4L48.4 54.4Q48.9 55.4 50.0 55.4L50.0 55.4Q50.7 55.4 51.2 55.0L51.2 55.0Q51.6 54.6 51.7 53.8Q51.8 53.1 52.0 48.6L52.0 48.6Q52.5 39.5 52.2 38.9L52.2 38.9Q51.9 38.3 51.1 37.8ZM50.7 58.1L50.7 58.1Q50.7 58.1 50.7 58.1L50.7 58.1Q50.0 57.9 49.3 58.1L49.3 58.1Q47.8 58.6 47.8 60.2L47.8 60.2Q47.8 61.2 48.5 61.9L48.5 61.9Q50.0 63.3 51.4 61.9L51.4 61.9Q52.2 61.2 52.2 60.2L52.2 60.2Q52.2 58.6 50.7 58.1Z' },
+    vfire: { c: '#DC2626', s: 28, d: 'M44.2 26.8L44.2 26.8Q45.4 26.2 48.5 27.2L48.5 27.2Q53.1 28.7 57.3 33.0L57.3 33.0Q64.6 40.2 66.3 51.2L66.3 51.2Q67.1 56.4 66.4 60.0L66.4 60.0Q65.1 66.1 60.1 70.0L60.1 70.0Q54.2 74.6 46.7 73.1L46.7 73.1Q41.2 72.0 37.5 67.7Q33.8 63.5 33.3 58.0L33.3 58.0Q33.0 55.1 34.1 52.1L34.1 52.1Q35.0 49.3 38.4 44.0L38.4 44.0Q39.7 42.0 40.4 40.8L40.4 40.8Q44.4 34.3 43.5 29.3L43.5 29.3Q43.2 28.0 43.4 27.5Q43.7 27.0 44.2 26.8ZM49.4 51.3L49.4 51.3Q49.4 51.3 49.4 51.3L49.4 51.3Q48.8 50.8 48.4 51.3L48.4 51.3Q48.2 51.5 47.9 52.4Q47.6 53.4 46.7 55.2L46.7 55.2Q44.9 59.1 44.9 61.7L44.9 61.7Q44.9 65.4 46.7 67.1L46.7 67.1Q48.0 68.4 50.0 68.4L50.0 68.4Q53.6 68.4 54.7 64.4L54.7 64.4Q54.9 63.5 54.9 61.9Q54.9 60.4 54.7 59.4L54.7 59.4Q54.1 56.9 52.5 54.5L52.5 54.5Q50.9 52.2 49.4 51.3Z' },
+    road: { c: '#3B82F6', s: 22, d: 'M47.9 30.5L47.9 30.5Q47.9 30.5 47.9 30.5L47.9 30.5Q48.7 30.4 50.4 30.5Q52.2 30.5 53.0 30.6L53.0 30.6Q60.4 32.0 64.5 38.3L64.5 38.3Q66.3 41.0 67.5 45.6L67.5 45.6Q67.7 46.6 69.2 46.9L69.2 46.9Q73.5 48.1 75.9 50.9Q78.3 53.6 78.6 57.5L78.6 57.5Q78.7 60.8 77.3 63.4L77.3 63.4Q75.1 68.1 69.0 69.3L69.0 69.3Q69.0 69.3 67.9 69.6L67.9 69.6L51.2 69.6L34.5 69.6L33.5 69.3Q30.2 68.8 27.7 67.0L27.7 67.0Q22.9 63.9 21.6 58.2L21.6 58.2Q21.5 57.2 21.4 55.4L21.4 55.4Q21.4 52.8 22.1 50.9L22.1 50.9Q23.2 47.5 26.1 45.0Q28.9 42.6 32.9 41.6L32.9 41.6Q33.9 41.3 34.2 41.1Q34.5 40.8 35.0 39.8L35.0 39.8Q37.8 34.6 42.5 32.2L42.5 32.2Q45.0 31.0 47.9 30.5Z' }
+  };
+/* map-icons:end */
+  var CODE = { CL: 'closure', AC: 'crash', IN: 'crash', RW: 'work', WE: 'weather', HZ: 'hazard', OT: 'other' };
+  var BRIDGES = /\/(bridges|seattle-drawbridges|drawbridges)\//.test(location.pathname);
+  var PLAIN = /^\/truck-restrictions\//.test(location.pathname); // its colors mean height, weight and so on
+  function kindOf(l) {
+    if (l._mcKind !== undefined) return l._mcKind;
+    var o = l.options, f = String(o.fillColor || '').toLowerCase(), k = null;
+    if (PLAIN || (L.Circle && l instanceof L.Circle)) k = null;
+    else if (o.mi !== undefined) k = ICONS[o.mi] ? o.mi : CODE[o.mi] || (o.mi ? 'other' : null);
+    else if (f === '#5b7083' || f === '#0f7a4f' || f === '#1d6fd1' || f === '#c2410c') k = 'camera';
+    else if (f === '#7c3aed') k = o.color === '#4c1d95' || BRIDGES ? 'bridge' : 'camera';
+    else if (f === '#dc2626' && o.color === '#4c1d95') k = 'bridgeup';
+    else if (f === '#ea580c' || (f === '#b91c1c' && o.color === '#7f1d1d')) k = 'fire';
+    else if (f === '#9ca3af') k = 'rxfire';
+    return (l._mcKind = k);
+  }
+  // Pin radius in pixels at this zoom, or 0 for a circle that is not one of ours.
+  function pinR(l) {
+    var k = kindOf(l), z;
+    if (!k || !l._map) return 0;
+    z = l._map.getZoom();
+    if (k === 'fire') return Math.max(9, Math.min(15, l._radius || 9));
+    return ICONS[k].s / 2 * (z >= 10 ? 1 : z >= 7 ? 0.82 : 0.68) * (l._mcPicked ? 1.25 : 1);
+  }
+  var CM = L.CircleMarker.prototype, bounds0 = CM._updateBounds, hit0 = CM._containsPoint, style0 = CM.setStyle;
+  CM.setStyle = function (s) {
+    // A page marks the open camera by changing its border. The pin grows, as in the app.
+    kindOf(this);
+    if (s && s.color) this._mcPicked = !!this._mcKind && !/^#fff(fff)?$/i.test(s.color);
+    return style0.apply(this, arguments);
+  };
+  CM._updateBounds = function () {
+    var r = pinR(this);
+    if (!r) return bounds0.apply(this, arguments);
+    r += 6; this._pxBounds = new L.Bounds(this._point.subtract([r, r]), this._point.add([r, r]));
+  };
+  CM._containsPoint = function (p) {
+    var r = pinR(this);
+    if (!r) return hit0.apply(this, arguments);
+    return this._mcMode !== 2 && p.distanceTo(this._point) <= (this._mcMode === 1 ? 5 : r) + Math.min(8, this._clickTolerance());
+  };
+
+  // Who gets a pin. Runs once per zoom or change, over the circles one renderer holds.
+  function arrange(rd) {
+    var z = rd._map.getZoom(), cells = {}, C = 32, changed = [];
+    Object.keys(rd._layers).forEach(function (id) {
+      var l = rd._layers[id], r = pinR(l), mode = 0, p = l._point;
+      if (!r || !p) return;
+      if (l._mcKind !== 'fire' && z < 14) {
+        var cam = l._mcKind === 'camera', cx = Math.floor(p.x / C), cy = Math.floor(p.y / C), near = Infinity;
+        for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) (cells[(cx + i) + ',' + (cy + j)] || []).forEach(function (q) {
+          if (q.cam === cam) near = Math.min(near, p.distanceTo(q.p));
+        });
+        // Only cameras are ever held back. An alert that overlaps another still shows as a dot.
+        if (near < r * 2) mode = cam && near < r + 3 ? 2 : 1;
+        if (!mode) (cells[cx + ',' + cy] = cells[cx + ',' + cy] || []).push({ p: p, cam: cam });
+      }
+      if (l._mcPicked) mode = 0;
+      if ((l._mcMode || 0) !== mode) changed.push(l);
+      l._mcMode = mode;
+    });
+    rd._mcZoom = z; rd._mcDirty = false;
+    return changed;
+  }
+  function stale(rd) { return rd._map && (rd._mcDirty || rd._mcZoom !== rd._map.getZoom()); }
+
+  var CV = L.Canvas && L.Canvas.prototype, SV = L.SVG && L.SVG.prototype;
+  if (CV) {
+    ['_addPath', '_removePath'].forEach(function (n) { var f = CV[n]; CV[n] = function () { this._mcDirty = true; return f.apply(this, arguments); }; });
+    var draw0 = CV._draw, circ0 = CV._updateCircle, shapes = {};
+    CV._draw = function () { if (stale(this)) arrange(this); return draw0.apply(this, arguments); };
+    CV._updateCircle = function (l) {
+      var r = pinR(l);
+      if (!r) return circ0.apply(this, arguments);
+      if (!this._drawing || l._empty() || l._mcMode === 2) return;
+      var c = this._ctx, p = l._point, k = l._mcKind, ic = ICONS[k], o = l.options;
+      c.save();
+      if (c.setLineDash) c.setLineDash([]); // a dashed ring drawn before this one leaves its dashes on
+      c.globalAlpha = o.fillOpacity < 0.6 ? 0.5 : k === 'road' || k === 'bridge' ? 0.8 : 1;
+      c.translate(p.x, p.y);
+      if (k === 'fire') {
+        c.font = Math.round(r * 1.7) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+        c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000'; c.fillText('\uD83D\uDD25', 0, 1);
+        return c.restore();
+      }
+      var dot = l._mcMode === 1, R = dot ? 4 : r - 1;
+      if (k === 'closure' && !dot && l._map.getZoom() >= 10) {
+        c.save(); c.globalAlpha *= 0.5; c.beginPath(); c.arc(0, 0, r + 2, 0, 7); c.lineWidth = 2; c.strokeStyle = ic.c; c.stroke(); c.restore();
+      }
+      c.beginPath(); c.arc(0, 0, R, 0, 7); c.fillStyle = ic.c; c.fill();
+      c.lineWidth = dot ? 1.5 : 2; c.strokeStyle = l._mcPicked ? '#0E1116' : '#fff'; c.stroke();
+      if (!dot && window.Path2D) {
+        var s = r / 50; c.scale(s, s); c.translate(-50, -50);
+        c.fillStyle = '#fff'; c.fill(shapes[k] || (shapes[k] = new Path2D(ic.d)));
+      }
+      c.restore();
+    };
+  }
+  if (SV) {
+    // Maps that draw with SVG paint the same pins through a fill pattern.
+    var defs = function () {
+      if (document.getElementById('mc-pins')) return;
+      var d = document.createElement('div');
+      d.id = 'mc-pins'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+      d.innerHTML = '<svg width="0" height="0"><defs>' + Object.keys(ICONS).map(function (k) {
+        return '<pattern id="mcp-' + k + '" width="1" height="1" viewBox="0 0 100 100">' + (k === 'fire'
+          ? '<text x="50" y="82" font-size="84" text-anchor="middle">\uD83D\uDD25</text>'
+          : '<rect width="100" height="100" fill="' + ICONS[k].c + '"/><path fill="#fff" d="' + ICONS[k].d + '"/>') + '</pattern>';
+      }).join('') + '</defs></svg>';
+      document.body.appendChild(d);
+    };
+    var later = function (rd) {
+      rd._mcDirty = true;
+      if (rd._mcRaf) return;
+      rd._mcRaf = requestAnimationFrame(function () {
+        rd._mcRaf = 0;
+        if (rd._map && stale(rd)) arrange(rd).forEach(function (l) { rd._updateCircle(l); rd._updateStyle(l); });
+      });
+    };
+    ['_addPath', '_removePath'].forEach(function (n) { var f = SV[n]; SV[n] = function () { var x = f.apply(this, arguments); later(this); return x; }; });
+    var scirc0 = SV._updateCircle, sstyle0 = SV._updateStyle;
+    SV._updateCircle = function (l) {
+      var r = pinR(l), keep = l._radius;
+      if (!r) return scirc0.apply(this, arguments);
+      if (this._mcZoom !== this._map.getZoom()) later(this);
+      if (l._mcMode === 2) return this._setPath(l, 'M0 0');
+      l._radius = l._mcMode === 1 ? 4 : r - 1;
+      scirc0.apply(this, arguments);
+      l._radius = keep;
+    };
+    SV._updateStyle = function (l) {
+      sstyle0.apply(this, arguments);
+      if (!l._path || !(l instanceof L.CircleMarker) || !kindOf(l)) return;
+      defs();
+      var k = l._mcKind, p = l._path;
+      p.setAttribute('fill', l._mcMode === 1 ? ICONS[k].c : 'url(#mcp-' + k + ')');
+      p.setAttribute('fill-opacity', l.options.fillOpacity < 0.6 ? 0.5 : k === 'road' || k === 'bridge' ? 0.8 : 1);
+      p.setAttribute('stroke', k === 'fire' ? 'none' : '#fff');
+      p.setAttribute('stroke-width', l._mcMode === 1 ? 1.5 : 2);
+    };
+  }
+  // HTML pins (.mi) shrink with the same zoom steps, in map-kit.css.
+  function level(m) {
+    var c = m.getContainer(), f = function () { var z = m.getZoom(); c.classList.toggle('mi-mid', z < 10); c.classList.toggle('mi-far', z < 7); };
+    m.on('zoomend viewreset', f); if (m._loaded) f(); else m.whenReady(f);
+  }
+  if (window.MCMaps) MCMaps.each(level);
+  window.MCIcons = ICONS;
+})();
+
 /* 0a. Own-map switch (default off). assets/map-switch.js reads assets/map-switch.json and, only for a
    page group set to "own" (or ?map=own for testing), swaps the base tiles for our own map. With the
    shipped config every page keeps its current map. Kill switch: "killSwitch": true in that file. */
@@ -130,7 +308,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   function soften(map, layer) {
     var c = layer.getContainer && layer.getContainer(); if (!c) return;
     var over = map.getZoom() - 8;
-    c.style.filter = over > 0 ? 'blur(' + Math.min(5, 0.35 * Math.pow(2, over)).toFixed(1) + 'px)' : '';
+    c.style.filter = over > 0 ? 'blur(' + Math.min(10, 0.6 * Math.pow(2, over)).toFixed(1) + 'px)' : '';
   }
 
   // The loop. Same colors as before: 55% opacity, a small "Radar now" / "Radar 20 min ago"
@@ -310,7 +488,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       return '<br><span style="color:#8A939B">Source: ' + (a ? '<a href="' + e(a[1]) + '" target="_blank" rel="noopener" style="color:inherit">' + e(name) + '</a>' : e(name)) + (what && a ? ' ' + e(what) : '') + '</span>';
     };
     var get = function (path) { return fetch(W + path, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-    var dot = function (la, lo, fill, r, rend) { return L.circleMarker([la, lo], { renderer: rend, radius: r || 7, color: '#fff', weight: 1.5, fillColor: fill, fillOpacity: .95 }); };
+    var dot = function (la, lo, fill, r, rend, mi) { return L.circleMarker([la, lo], { renderer: rend, mi: mi, radius: r || 7, color: '#fff', weight: 1.5, fillColor: fill, fillOpacity: .95 }); };
     var ok = function (la, lo) { return isFinite(la) && isFinite(lo) && !(!la && !lo); };
     var clean = function (t) { return String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
     var canvas = L.canvas({ padding: 0.3 });
@@ -340,6 +518,10 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       noteT = setTimeout(function () { note.hidden = true; }, 2600);
     }
 
+    // Feed names as people write them: "MT BACHELOR" to "Mt Bachelor", "I5" to "I-5". Oregon's HWY372 is
+    // the state's own highway number, not always the number on the sign, so it is left out.
+    function nice(t) { return /[a-z]/.test(t) ? t : t.toLowerCase().replace(/\b[a-z]/g, function (x) { return x.toUpperCase(); }).replace(/\b(nb|sb|eb|wb|mp|us|sr|nw|ne|sw|se|i-?\d+)\b/gi, function (x) { return x.toUpperCase(); }); }
+    function road(t) { t = clean(t); return /^HWY ?\d/i.test(t) ? '' : t.replace(/^(I|[A-Z]{2})[ -]?(\d+[A-Z]?)$/, '$1-$2'); }
     // One fetch per state per feed, shared by the tiles that read it.
     var cache = {};
     function normPosts(d) {
@@ -380,8 +562,9 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
             var loc = r.location || {}, sl = loc['start-location'] || {};
             var la = +(r.latitude || sl['start-lat']), lo = +(r.longitude || sl['start-long']), cond = clean(r['road-surface-condition']);
             if (!ok(la, lo) || !cond || /^(bare|dry|normal|bare\s*\/\s*dry|bare and dry|no report)/i.test(cond)) return;
-            var name = clean(r['location-name'] || loc['location-name']);
-            dot(la, lo, '#0F766E', 6).bindPopup('<b>Road weather' + (r['route-id'] ? ' · ' + e(r['route-id']) : '') + '</b><br>' + (name ? e(name.slice(0, 140)) + '<br>' : '') + e(cond.slice(0, 200)) + src(st)).addTo(G.weather);
+            var name = nice(clean(r['location-name'] || loc['location-name'])), rid = road(r['route-id']), air = parseFloat(r['air-temperature']), sky = clean(r['weather-condition']);
+            var more = [isFinite(air) && air > -60 && air < 130 && !/^(BC|AB|SK|MB|ON|QC|NB|NS|PE|NL|YT|NT)$/.test(st) ? Math.round(air) + '\u00B0F' : '', sky].filter(Boolean).join(', ');
+            dot(la, lo, '#3B82F6', 6, undefined, 'road').bindPopup('<b>Road weather' + (rid ? ' · ' + e(rid) : '') + '</b><br>' + (name ? e(name.slice(0, 140)) + '<br>' : '') + e(cond.slice(0, 200)) + (more ? '<br>' + e(more.slice(0, 120)) : '') + src(st)).addTo(G.weather);
           });
         });
       },
@@ -391,7 +574,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         return feed('cameras', st).then(function (d) {
           ((d && d.cameras) || []).forEach(function (c) {
             if (!ok(+c.lat, +c.lon) || c.isActive === false) return;
-            dot(+c.lat, +c.lon, '#5b7083', 5, canvas).bindPopup(function () {
+            dot(+c.lat, +c.lon, '#3B82F6', 5, canvas, 'camera').bindPopup(function () {
               return '<b>' + e(c.title || 'Camera') + '</b>' + (c.imageUrl ? '<br><a href="' + e(c.imageUrl) + '" target="_blank" rel="noopener"><img src="' + e(c.imageUrl) + '" alt="' + e(c.title || 'Traffic camera') + '" loading="lazy" style="display:block;width:240px;max-width:100%;margin-top:6px;border-radius:6px"></a>' : '') + src(st);
             }, { maxWidth: 260 }).addTo(G.cameras);
           });
@@ -404,6 +587,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         });
       }
     };
+    var ICON_OF = { RW: 'work', WE: 'weather', HZ: 'hazard' };
     function incidents(d, wantClos, st) {
       var out = [];
       ((d && d['incident-reports']) || []).forEach(function (r) {
@@ -417,7 +601,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         var vfire = !isClos && /\b(vehicle|car|truck|semi|rv|bus|auto)\s+fire\b/i.test(txt);
         var kind = isClos ? (t === 'AC' ? 'Crash' : 'Closure') : vfire ? 'Vehicle fire' : (t === 'RW' ? 'Work zone' : t === 'WE' ? 'Weather' : t === 'HZ' ? 'Hazard' : 'Alert');
         var span = m1 > 0 && m2 > 0 && Math.abs(m2 - m1) >= 0.3 ? 'Mile ' + mpLabel(Math.min(m1, m2)) + ' to ' + mpLabel(Math.max(m1, m2)) : '';
-        out.push({ hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, m1: m1, m2: m2,
+        out.push({ mi: isClos ? (t === 'AC' || !/\b(closed|closure)\b/i.test(txt) && t !== 'CL' ? 'crash' : 'closure') : vfire ? 'vfire' : (ICON_OF[t] || 'other'), hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, m1: m1, m2: m2,
           html: '<b>' + e(kind) + (rt ? ' · ' + e(rt) : '') + '</b>' + (span ? '<br><span style="font-weight:600">' + e(span) + '</span>' : '') + '<br>' + e(txt.slice(0, 280)) + src(st) });
       });
       return out;
@@ -428,7 +612,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     // between the two ends if they are close, otherwise just the dot.
     var rkey = function (r) { return String(r || '').toUpperCase().replace(/^(SR|WA|OR|ID|CO|UT|STATE ROUTE)\s*/, 'S').replace(/[^A-Z0-9]/g, ''); };
     function place(x, color, r, group, st) {
-      var m = dot(x.la, x.lo, color, r).bindPopup(x.html).addTo(group);
+      var m = dot(x.la, x.lo, color, r, undefined, x.mi).bindPopup(x.html).addTo(group);
       var hasEnd = ok(x.la2, x.lo2) && (Math.abs(x.la2 - x.la) > 0.002 || Math.abs(x.lo2 - x.lo) > 0.002);
       if (!hasEnd && !(isFinite(x.m1) && isFinite(x.m2) && Math.abs(x.m2 - x.m1) >= 0.3)) return;
       // Long stretches (a whole highway's restriction) stay a dot; a 150-mile line paints
@@ -677,10 +861,10 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     var camPage = /^\/(es\/|pt\/)?cameras\//.test(location.pathname);
     var rows = [
       // Cameras first, as in app build 107's Map Options (Leah 11/21: cameras drive growth).
-      { key: 'cameras', label: 'Cameras', color: '#5b7083', skip: all || camPage },
+      { key: 'cameras', label: 'Cameras', color: '#3B82F6', skip: all || camPage },
       { key: 'alerts', label: 'Alerts', color: '#F59E0B', skip: all },
       { key: 'closures', label: 'Closures and crashes', color: '#DC2626', skip: all },
-      { key: 'weather', label: 'Road weather', color: '#0F766E', skip: all },
+      { key: 'weather', label: 'Road weather', color: '#3B82F6', skip: all },
       { key: 'mileposts', label: 'Mile markers', color: '#0f7a4f', skip: all },
       { key: 'exits', label: 'Exits', color: '#1d4ed8', skip: all },
       { key: 'fires', label: 'Wildfires', color: '#EA580C' }
@@ -1294,7 +1478,8 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     } catch (e) {}
     return null;
   }
-  function routeKey(c) { return String(c.route || '').toUpperCase().replace(/\s+/g, ' ').trim(); }
+  // Some feeds send CITY or CNTY where the road name goes. That is not a road.
+  function routeKey(c) { var r = String(c.route || '').toUpperCase().replace(/\s+/g, ' ').trim(); return /^(CITY|CNTY|COUNTY|LOCAL)$/.test(r) ? '' : r; }
   function dist(a, b) { var p = Math.PI / 180, x = (b.lat - a.lat) * p, y = (b.lon - a.lon) * p, h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a.lat * p) * Math.cos(b.lat * p) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * 6371 * Math.asin(Math.sqrt(h)); }
   // The sequence the arrows walk, and where the open camera sits in it.
   function sequence(all, cur) {
@@ -1328,7 +1513,18 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     busy = true; A.open(curSeq.list[j], true); busy = false;
     decorate();
   }
+  // Tidy the open card: drop a CITY or CNTY road name, and number pictures that share one title.
+  function tidy() {
+    [].forEach.call(card.querySelectorAll('.cc-meta'), function (el) {
+      var n = el.firstChild;
+      if (n && n.nodeType === 3 && /^\s*(city|cnty|county|local)\b/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/^\s*(city|cnty|county|local)( \u00B7 (MP|km) [\d.]+)?( \u00B7 )?/i, '');
+    });
+    var b = [].filter.call(card.querySelectorAll('.cc-meta > b:first-child'), function (x) { return !x._mcN; }), by = {};
+    b.forEach(function (x) { var t = x.textContent.trim(); (by[t] = by[t] || []).push(x); });
+    Object.keys(by).forEach(function (t) { if (by[t].length > 1) by[t].forEach(function (x, i) { x._mcN = 1; x.textContent = t + ', view ' + (i + 1); }); });
+  }
   function decorate() {
+    if (card.style.display !== 'none') tidy();
     if (card.style.display === 'none' || card.querySelector('.cm-camnav')) return;
     var A = api(); if (!A) return;
     var all = A.list(); if (!all || all.length < 2) return;
@@ -1805,7 +2001,14 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
     hint.className = 'cm-gest-hint';
     hint.textContent = touch ? 'Use two fingers to move the map' : 'Use ' + (mac ? '\u2318' : 'Ctrl') + ' + scroll to zoom the map';
     el.appendChild(hint);
-    function show() { hint.classList.add('on'); clearTimeout(t); t = setTimeout(function () { hint.classList.remove('on'); }, 1400); }
+    // Leah's recording, 12/29: it covered the map and open cards, stayed up while pinching, and kept
+    // coming back. Now it is a small tag at the top, shown at most twice per page, never over a card.
+    var shown = 0, up = false;
+    function hide() { clearTimeout(t); up = false; hint.classList.remove('on'); }
+    function show() {
+      if (up || shown >= 2 || document.documentElement.classList.contains('mc-sheet-open')) return;
+      up = true; shown++; hint.classList.add('on'); t = setTimeout(hide, 1600);
+    }
     function sync() {
       var f = full(el);
       el.classList.toggle('cm-gest', !f && touch);
@@ -1816,7 +2019,8 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
       e.stopPropagation(); show();
     }, { capture: true, passive: true });
     el.addEventListener('touchmove', function (e) {
-      if (!full(el) && e.touches.length === 1) show();
+      if (e.touches.length > 1) { shown = 2; hide(); return; }
+      if (!full(el)) show();
     }, { passive: true });
     document.addEventListener('fullscreenchange', sync);
     new MutationObserver(sync).observe(el.parentElement || el, { attributes: true, attributeFilter: ['class'], subtree: true });
@@ -1869,6 +2073,10 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
   function fitImage(c, cap) {
     var img = c.querySelector('.cc-img') || c.querySelector('img');
     if (!img) return;
+    // Two or more views on one pole: each is a readable size and the card scrolls. Fitting them all
+    // without scrolling left the first one a thumbnail (Leah's recording, 12/29).
+    var many = c.querySelectorAll('.cc-img');
+    if (many.length > 1) { [].forEach.call(many, function (x) { x.style.maxHeight = Math.max(150, Math.floor(cap * 0.62)) + 'px'; }); return; }
     img.style.maxHeight = '';
     var cs = getComputedStyle(c), padB = parseFloat(cs.borderBottomWidth) || 0;
     var ih = img.getBoundingClientRect().height;

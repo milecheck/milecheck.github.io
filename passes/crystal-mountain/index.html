@@ -114,8 +114,8 @@
   </style>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
-  <script src="/assets/map-kit.js?v=20261229b" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229c">
+  <script src="/assets/map-kit.js?v=20261229c" defer></script>
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
@@ -406,7 +406,7 @@ function closureKind(t){var r={none:0,unspecified:1,partial:2,full:3},k='none';S
 function isFullClosure(a){if(!liveNow(a))return false;return a.type==='CL'&&closureKind(a.title+' '+(a.desc||''))==='full';}
 function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();cndLayer.clearLayers();
   if(showCam)CAMS.forEach(c=>L.circleMarker([c.lat,c.lon],{radius:RS(6),color:'#fff',weight:1.5,fillColor:'#0f7a4f',fillOpacity:.95}).on('click',()=>showCard(camCard(c),false)).addTo(camLayer));
-  if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});
+  if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,mi:a.type,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});
   if(showCnd)CONDS.forEach(c=>L.circleMarker([c.lat,c.lon],{radius:RS(8),color:'#fff',weight:1.5,fillColor:'#3B82F6',fillOpacity:.95}).on('click',()=>showCard(cndCard(c),false)).addTo(cndLayer));
   const bits=[];if(showCam)bits.push(CAMS.length+' cameras');if(showAlr)bits.push(ALERTS.length+' alerts');if(showCnd)bits.push(CONDS.length+' road reports');document.getElementById('coStatus').textContent=bits.length?bits.join(' · ')+' on this route':'Toggle a layer to view route data';}
 document.getElementById('layersToggle').onclick=()=>{document.getElementById('layersPanel').classList.toggle('open');};
