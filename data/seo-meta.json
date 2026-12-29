@@ -1086,14 +1086,14 @@
   "desc": "Yes, you can stay up to 24 hours. The official Texas rule for cars, trucks and camping at rest areas, with its source so you can check it yourself."
  },
  "/road-conditions/": {
-  "title": "Road conditions by state, with live closures | MileCheck",
-  "desc": "Current road conditions for all 50 states, one page per state, with live DOT closures and crashes, cameras, mountain passes and interstate corridors."
+  "title": "Road conditions today by state | MileCheck",
+  "desc": "Check road conditions by state, route and mile marker. See reported closures, crashes, roadwork and cameras from live state DOT feeds for all 50 states."
  },
  "/road-conditions/alabama/": {
   "title": "Alabama road conditions, closures and cameras | MileCheck"
  },
  "/road-conditions/alaska/": {
-  "title": "Alaska road conditions, chains and closures | MileCheck",
+  "title": "Alaska 511 road conditions and cameras | MileCheck",
   "desc": "Live Alaska road conditions from AK 511, with closures and crashes by route and mile marker, chain and traction rules, and cameras. Checked every five minutes."
  },
  "/road-conditions/alberta/": {
@@ -1148,7 +1148,7 @@
   "title": "Kentucky road conditions, closures and cameras | MileCheck"
  },
  "/road-conditions/louisiana/": {
-  "title": "Louisiana road conditions and cameras | MileCheck"
+  "title": "Louisiana 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/maryland/": {
   "title": "Maryland road conditions, closures and cameras | MileCheck"
@@ -1160,7 +1160,7 @@
   "title": "Michigan road conditions, closures and cameras | MileCheck"
  },
  "/road-conditions/minnesota/": {
-  "title": "Minnesota road conditions and cameras | MileCheck"
+  "title": "Minnesota 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/mississippi/": {
   "title": "Mississippi road conditions and cameras now | MileCheck"
@@ -1169,11 +1169,11 @@
   "title": "Missouri road conditions and cameras now | MileCheck"
  },
  "/road-conditions/montana/": {
-  "title": "Montana road conditions, snow and chains | MileCheck",
+  "title": "Montana 511 road conditions and cameras | MileCheck",
   "desc": "Live Montana road conditions from MDT 511, with snow and ice reports, chain rules, closures and crashes by mile marker, cameras and passes."
  },
  "/road-conditions/nebraska/": {
-  "title": "Nebraska road conditions and cameras | MileCheck"
+  "title": "Nebraska 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/nevada/": {
   "title": "Nevada road conditions, chains and closures | MileCheck",
@@ -1206,7 +1206,7 @@
   "desc": "Live Oregon road conditions from TripCheck, with snow and ice reports, chain rules, closures and crashes by mile marker, and cameras. Checked every 5 minutes."
  },
  "/road-conditions/pennsylvania/": {
-  "title": "Pennsylvania road conditions and cameras now | MileCheck"
+  "title": "Pennsylvania 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/rhode-island/": {
   "title": "Rhode Island road conditions and closures | MileCheck"
@@ -1215,7 +1215,7 @@
   "title": "South Carolina road conditions and cameras | MileCheck"
  },
  "/road-conditions/south-dakota/": {
-  "title": "South Dakota road conditions, closures, cameras | MileCheck"
+  "title": "South Dakota 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/tennessee/": {
   "title": "Tennessee road conditions and cameras now | MileCheck"
@@ -1227,14 +1227,14 @@
   "title": "Vermont road conditions and cameras | MileCheck"
  },
  "/road-conditions/virginia/": {
-  "title": "Virginia road conditions, closures and cameras | MileCheck"
+  "title": "Virginia 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/washington/": {
   "title": "Washington road conditions, snow and chains | MileCheck",
   "desc": "Washington road conditions from WSDOT, with snow and ice reports, chain rules, closures and crashes by route and mile marker, cameras. Checked every 5 minutes."
  },
  "/road-conditions/west-virginia/": {
-  "title": "West Virginia road conditions and closures | MileCheck"
+  "title": "West Virginia 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/wisconsin/": {
   "title": "Wisconsin road conditions and cameras | MileCheck"
@@ -1816,5 +1816,9 @@
  "/mountains/rainier/roads/": {
   "title": "Mount Rainier Road Conditions and Cameras | MileCheck",
   "desc": "Mount Rainier road conditions with live Park Service and WSDOT cameras, closures and construction on the roads to Paradise, Longmire and Sunrise."
+ },
+ "/what-is-511/": {
+  "title": "What is 511 and how do you check road conditions?",
+  "desc": "Learn what 511 is, how to find your state's 511 road conditions and cameras, and how MileCheck uses live state DOT feeds across all 50 states."
  }
 }

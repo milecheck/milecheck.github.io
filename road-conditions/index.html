@@ -6,18 +6,18 @@
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Road conditions by state, with live closures | MileCheck</title>
+  <title>Road conditions today by state | MileCheck</title>
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
-  <meta name="description" content="Current road conditions for all 50 states, one page per state, with live DOT closures and crashes, cameras, mountain passes and interstate corridors.">
+  <meta name="description" content="Check road conditions by state, route and mile marker. See reported closures, crashes, roadwork and cameras from live state DOT feeds for all 50 states.">
   <link rel="canonical" href="https://milecheckapp.com/road-conditions/">
-  <meta property="og:title" content="Road conditions by state, with live closures | MileCheck">
-  <meta property="og:description" content="Current road conditions for all 50 states, one page per state, with live DOT closures and crashes, cameras, mountain passes and interstate corridors.">
+  <meta property="og:title" content="Road conditions today by state | MileCheck">
+  <meta property="og:description" content="Check road conditions by state, route and mile marker. See reported closures, crashes, roadwork and cameras from live state DOT feeds for all 50 states.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/road-conditions/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Road conditions by state, with live closures | MileCheck">
-  <meta name="twitter:description" content="Current road conditions for all 50 states, one page per state, with live DOT closures and crashes, cameras, mountain passes and interstate corridors.">
+  <meta name="twitter:title" content="Road conditions today by state | MileCheck">
+  <meta name="twitter:description" content="Check road conditions by state, route and mile marker. See reported closures, crashes, roadwork and cameras from live state DOT feeds for all 50 states.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -36,7 +36,7 @@
     .rc-lede{font-size:16.5px;line-height:1.6;color:#3a444d;max-width:78ch;margin:0 0 18px;}
     .rc-lede a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .rc-live{display:grid;grid-template-columns:1.45fr .55fr;gap:16px;}
-    @media(max-width:860px){.rc-live{grid-template-columns:1fr;}}
+    @media(max-width:860px){.rc-live{grid-template-columns:minmax(0,1fr);}}
     .rc-mapbox{position:relative;border:1px solid #E5E5E5;border-radius:14px;overflow:hidden;min-height:400px;height:58vh;background:#eef0e9;}
     #rcmap{position:absolute;inset:0;}
     .leaflet-container{font-family:Inter,sans-serif;}
@@ -142,8 +142,8 @@
 
   <div id="main-content" class="rc-wrap" tabindex="-1">
         <p class="rc-eyebrow">Road conditions</p>
-    <h1>Road conditions by state</h1>
-    <p class="rc-lede">One page per state. Each one checks that state's DOT feed through MileCheck every five minutes and puts closures and crashes on a map with the route and mile marker, then links the state's cameras, mountain passes and interstate corridors, and says what the season does to its highways. For one national view, use the <a href="/closures/">US closures map</a>.</p>
+    <h1>Check road conditions by state</h1>
+    <p class="rc-lede">Select your state to check road conditions. See reported closures, crashes, roadwork and cameras by route and mile marker. For one national view, use the <a href="/closures/">US closures map</a>.</p>
     <div class="rc-states">
       <a class="rc-state" href="/road-conditions/alabama/"><b>Alabama</b><span>ALGO Traffic</span></a>
       <a class="rc-state" href="/road-conditions/alaska/"><b>Alaska</b><span>AK 511</span></a>
@@ -199,6 +199,7 @@
   </div>
   <div class="rc-body">
     <h2>How these pages work</h2>
+    <p>Each page checks that state's DOT feed through MileCheck every five minutes and puts closures and crashes on a map with the route and mile marker, then links the state's cameras, mountain passes and interstate corridors, and says what the season does to its highways. New to 511? Read <a href="/what-is-511/">what 511 is and how to find your state's 511 site</a>.</p>
     <p>Every state DOT publishes road alerts, and no two publish them the same way. MileCheck's server reads each feed and converts it to one format, the same one the app uses. A closure in Washington and a closure in Texas arrive looking identical. These pages show that feed for one state at a time, so the map is the DOT's own list, not a summary of it. <a href="/blog/how-one-app-reads-fifty-dot-systems.html">How one app reads 50 DOT systems</a> explains the plumbing.</p>
     <p>What a page can show depends on what the DOT publishes. Some states post closures and crashes with a mile marker on every one. Some post closures only. A quiet map in Kentucky is normal, and a busy one in California is too. Where a feed cannot be reached the page says so instead of showing an empty map.</p>
     <p class="rc-related">Also: <a href="/passes/">Mountain passes</a> · <a href="/corridors/">Interstate corridors</a> · <a href="/cameras/">Cameras by state and city</a> · <a href="/states/">Mile markers by state</a> · <a href="/canada/">Canada</a></p>
