@@ -57,6 +57,24 @@
       lay('nm-r' + c, 'r', c, { sl: 'rv', filter: ['==', ['get', 'c'], c], layout: { 'symbol-placement': 'line', 'symbol-spacing': 320, 'text-max-angle': 30, 'text-padding': 4 } });
     });
   }
+  // The base water layer (wlab) also names the big lakes our tiles name. Where both draw, hide the base one by name.
+  function dedupe(m) {
+    try {
+      if (!m.getLayer('wlab') || !m.getSource('nms')) return;
+      if (!m._wlab0) m._wlab0 = m.getFilter('wlab') || ['all'];
+      var seen = {}, list = [];
+      if (on && m.getZoom() >= 7) {
+        m.querySourceFeatures('nms', { sourceLayer: 'nm', filter: ['all', ['==', ['get', 'k'], 'l'], ['!=', ['get', 'u'], 1]] }).forEach(function (f) {
+          var n = f.properties && f.properties.n, c = (f.properties && f.properties.c) || 5; if (n && m.getZoom() >= MZ.l[c - 1] && !seen[n]) { seen[n] = 1; list.push(n); }
+        });
+      }
+      list.sort();
+      var key = list.join('|');
+      if (m._wlabKey === key) return;
+      m._wlabKey = key;
+      m.setFilter('wlab', list.length ? ['all', m._wlab0, ['!', ['in', ['get', 'n'], ['literal', list]]]] : m._wlab0);
+    } catch (e) {}
+  }
   function apply(m) {
     try {
       if (!m.getSource('nms')) return;
@@ -72,7 +90,7 @@
   }
   function tickMaps() {
     var list = window.__cmpMaps || [];
-    list.forEach(function (m) { try { add(m); apply(m); } catch (e) {} });
+    list.forEach(function (m) { try { add(m); apply(m); if (!m._nmDd && m.getSource('nms')) { m._nmDd = 1; var t; var go = function () { clearTimeout(t); t = setTimeout(function () { dedupe(m); }, 400); }; m.on('moveend', go); m.on('sourcedata', go); go(); } } catch (e) {} });
   }
   setInterval(tick, 800);
   document.addEventListener('DOMContentLoaded', tick);
