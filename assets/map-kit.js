@@ -350,7 +350,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     function normPosts(d) {
       if (d && d._mcNorm) return d._mcNorm;
       var arr = [];
-      var push = function (p, k) { if (!p) return; var lo = p.lon != null ? p.lon : p.lng; arr.push({ highway: p.highway || p.route || k, milepost: p.milepost != null ? p.milepost : p.mile, lat: p.lat, lon: lo }); };
+      var push = function (p, k) { if (!p) return; var lo = p.lon != null ? p.lon : p.lng; arr.push({ hn: p.hwynumb, highway: p.highway || p.route || k, milepost: p.milepost != null ? p.milepost : p.mile, lat: p.lat, lon: lo }); };
       if (Array.isArray(d)) d.forEach(function (p) { push(p); });
       else if (d && typeof d === 'object') Object.keys(d).forEach(function (k) { if (Array.isArray(d[k])) d[k].forEach(function (p) { push(p, k); }); });
       if (d && typeof d === 'object') try { Object.defineProperty(d, '_mcNorm', { value: arr }); } catch (er) {}
@@ -400,12 +400,12 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         if (!ok(la, lo)) return;
         var isClos = (t === 'CL' || t === 'AC' || /\b(closed|closure|crash)\b/i.test(txt)) && !/\b(ramp|exit|rest area|shoulder)\b/i.test(txt);
         if (isClos !== wantClos) return;
-        var rt = (loc['route-id'] || '').trim(), m1 = parseFloat(sl['start-mile-marker']), m2 = parseFloat(el['end-mile-marker']);
+        var rt = (loc['route-id'] || '').trim(), m1 = parseFloat(sl['start-mile-marker'] != null ? sl['start-mile-marker'] : sl['start-milepost']), m2 = parseFloat(el['end-mile-marker'] != null ? el['end-mile-marker'] : el['end-milepost']);
         // Vehicle fires are a high hazard, as in app build 107 (classifyAlert.ts): red, larger dot.
         var vfire = !isClos && /\b(vehicle|car|truck|semi|rv|bus|auto)\s+fire\b/i.test(txt);
         var kind = isClos ? (t === 'AC' ? 'Crash' : 'Closure') : vfire ? 'Vehicle fire' : (t === 'RW' ? 'Work zone' : t === 'WE' ? 'Weather' : t === 'HZ' ? 'Hazard' : 'Alert');
         var span = m1 > 0 && m2 > 0 && Math.abs(m2 - m1) >= 0.3 ? 'Mile ' + mpLabel(Math.min(m1, m2)) + ' to ' + mpLabel(Math.max(m1, m2)) : '';
-        out.push({ hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, m1: m1, m2: m2,
+        out.push({ hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, hid: String(loc['hwy-id'] || ''), m1: m1, m2: m2,
           html: '<b>' + e(kind) + (rt ? ' · ' + e(rt) : '') + '</b>' + (span ? '<br><span style="font-weight:600">' + e(span) + '</span>' : '') + '<br>' + e(txt.slice(0, 280)) + src(st) });
       });
       return out;
@@ -417,31 +417,59 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     function place(x, color, r, group, st) {
       var m = dot(x.la, x.lo, color, r).bindPopup(x.html).addTo(group);
       var hasEnd = ok(x.la2, x.lo2) && (Math.abs(x.la2 - x.la) > 0.002 || Math.abs(x.lo2 - x.lo) > 0.002);
-      if (!hasEnd && !(isFinite(x.m1) && isFinite(x.m2) && Math.abs(x.m2 - x.m1) >= 0.3)) return;
-      // Long stretches (a whole highway's restriction) stay a dot; a 150-mile line paints
-      // the map without saying where the work actually is.
-      if (isFinite(x.m1) && isFinite(x.m2) && Math.abs(x.m2 - x.m1) > 30) return;
-      if (hasEnd && gm.distance([x.la, x.lo], [x.la2, x.lo2]) > 50000) return;
+      var hasMi = isFinite(x.m1) && isFinite(x.m2) && Math.abs(x.m2 - x.m1) >= 0.3;
+      if (!hasEnd && !hasMi) return;
+      if (hasMi && Math.abs(x.m2 - x.m1) > 100) return;
+      if (hasEnd && gm.distance([x.la, x.lo], [x.la2, x.lo2]) > 150000) return;
       var line = function (pts) {
         L.polyline(pts, { color: '#fff', weight: 8, opacity: .9, interactive: false }).addTo(group);
         L.polyline(pts, { color: color, weight: 5, opacity: .9 }).bindPopup(x.html).addTo(group);
         m.bringToFront();
       };
-      // 12/29: never draw a straight line across country. Without road geometry that matches
-      // with confidence the alert stays a pin with its popup (Leah: "alert didnt snap").
-      if (!(isFinite(x.m1) && isFinite(x.m2) && x.rt)) return;
+      // 12/29 (Leah: "i want it to snap as much as possible"): never a straight line across country.
+      // The road path is the state's mile marker posts for the same route, from the post nearest the
+      // start to the post nearest the end (or the reported mile range). No confident path, a pin.
+      var dist = function (p, la, lo) { return gm.distance([+p.lat, +p.lon], [la, lo]); };
       feed('mileposts', st).then(function (d) {
-        var arr = normPosts(d), lo = Math.min(x.m1, x.m2), hi = Math.max(x.m1, x.m2), k = rkey(x.rt), seen = {};
-        var pts = arr.filter(function (p) { return rkey(p.highway) === k && +p.milepost >= lo - 0.5 && +p.milepost <= hi + 0.5 && ok(+p.lat, +p.lon); })
+        var arr = normPosts(d).filter(function (p) { return ok(+p.lat, +p.lon) && isFinite(+p.milepost); }), k = rkey(x.rt);
+        // Same route by ref (WA, CO, MT), by the DOT's highway number (OR), or the road under the start point.
+        var same = function (p) { return k && rkey(p.highway) === k; };
+        if (!arr.some(same)) {
+          same = x.hid && arr.some(function (p) { return p.hn && String(p.hn) === x.hid; }) ? function (p) { return String(p.hn) === x.hid; } : null;
+        }
+        if (!same) {
+          var nb = null, nd = 1500;
+          arr.forEach(function (p) { var dd = dist(p, x.la, x.lo); if (dd < nd) { nd = dd; nb = p; } });
+          if (!nb) return;
+          same = function (p) { return p.highway === nb.highway && p.hn === nb.hn; };
+        }
+        var seen = {}, route = arr.filter(same)
           .sort(function (a, b) { return a.milepost - b.milepost; })
           .filter(function (p) { var q = Math.round(+p.milepost * 10); if (seen[q]) return false; seen[q] = 1; return true; });
-        // Posts must sit near the reported start, and no gap may be wider than 8 km,
-        // or the match is the wrong road and we fall back.
-        var good = pts.length >= 2 && gm.distance([x.la, x.lo], [pts[0].lat, pts[0].lon]) < 15000 || pts.length >= 2 && gm.distance([x.la, x.lo], [pts[pts.length - 1].lat, pts[pts.length - 1].lon]) < 15000;
-        for (var i = 1; good && i < pts.length; i++) if (gm.distance([pts[i - 1].lat, pts[i - 1].lon], [pts[i].lat, pts[i].lon]) > 8000) good = false;
-        // The far end of the road path must also sit near the reported end point.
-        if (good && hasEnd) { var f = pts[0], l = pts[pts.length - 1], d = function (p, la, lo) { return gm.distance([p.lat, p.lon], [la, lo]); }; good = Math.min(d(f, x.la2, x.lo2), d(l, x.la2, x.lo2)) < 15000; }
-        if (good) line(pts.map(function (p) { return [+p.lat, +p.lon]; }));
+        if (route.length < 2) return;
+        var a = -1, b = -1;
+        if (hasEnd) {
+          var da = 1e12, db = 1e12;
+          route.forEach(function (p, n) {
+            var d1 = dist(p, x.la, x.lo), d2 = dist(p, x.la2, x.lo2);
+            if (d1 < da) { da = d1; a = n; } if (d2 < db) { db = d2; b = n; }
+          });
+          if (da > 15000 || db > 25000) return;
+        } else {
+          var lo = Math.min(x.m1, x.m2), hi = Math.max(x.m1, x.m2);
+          route.forEach(function (p, n) { if (+p.milepost >= lo - 0.5 && +p.milepost <= hi + 0.5) { if (a < 0) a = n; b = n; } });
+          if (a < 0 || dist(route[a], x.la, x.lo) > 25000 && dist(route[b], x.la, x.lo) > 25000) return;
+        }
+        if (a === b) return;
+        var seg = route.slice(Math.min(a, b), Math.max(a, b) + 1), len = 0;
+        for (var i = 1; i < seg.length; i++) {
+          var g = gm.distance([+seg[i - 1].lat, +seg[i - 1].lon], [+seg[i].lat, +seg[i].lon]);
+          if (g > 15000) return;
+          len += g;
+        }
+        var straight = gm.distance([+seg[0].lat, +seg[0].lon], [+seg[seg.length - 1].lat, +seg[seg.length - 1].lon]);
+        if (len > 150000 || (straight > 500 && len > 3 * straight)) return;
+        line(seg.map(function (p) { return [+p.lat, +p.lon]; }));
       });
     }
     function sync(key, fromTap) {
