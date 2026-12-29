@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const S = createRequire(import.meta.url)('../assets/sierra-live.js');
 export const ROADSCELL = (n) => `https://roads.dot.ca.gov/roadscell.php?roadnumber=${n}`;
-export const JS_V = '1';
+export const JS_V = '2';
 export const PAGES = [
   { file: 'passes/donner/index.html', boxes: [{ road: 'donner' }] },
   { file: 'passes/echo-summit/index.html', boxes: [{ road: 'echo' }] },
