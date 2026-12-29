@@ -554,6 +554,60 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       });
     });
 
+    // The search box below goes over the top of every map, where some pages already keep a button
+    // or a status line ("Cameras near me", "Loading..."), and it hid them (found Dec 28 2026).
+    // Whatever it would cover now drops just under it.
+    // Anything the box does not reach (a wide map) stays where the page put it.
+    // A new page button or status line on a map: add its class here. Test: scripts/tests/map-top-stack.test.cjs
+    // stack:start
+    var TOP_ITEMS = '.nearme,.km-nearme,.km-count,.bigstatus,.rc-status,.wk-status,.co-bs,.sk-bs,.cl-legend';
+    // The top edge at which box r no longer touches any of the boxes already placed.
+    function stackBelow(r, placed) {
+      var top = r.top, h = r.bottom - r.top, moved = true;
+      while (moved) {
+        moved = false;
+        placed.forEach(function (p) {
+          if (r.left < p.right && p.left < r.right && top < p.bottom && p.top < top + h) { top = p.bottom + 6; moved = true; }
+        });
+      }
+      return top;
+    }
+    // stack:end
+    function stackTop(box) {
+      var c = gm.getContainer(), wrap = c.parentElement, tr = c.querySelector('.leaflet-top.leaflet-right');
+      var items = wrap ? [].slice.call(wrap.querySelectorAll(TOP_ITEMS)) : [];
+      function place() {
+        var search = box.querySelector('input').getBoundingClientRect(), placed = [search];
+        function put(i) {
+          i.style.removeProperty('top'); i.style.removeProperty('left');
+          var r = i.getBoundingClientRect();
+          if (!r.width || getComputedStyle(i).position !== 'absolute') return;
+          var top = stackBelow(r, placed);
+          // Dropped off the top row, a line that starts at the map's edge would sit behind the zoom and layers buttons.
+          if (!isHint(i) && top !== r.top && r.left < search.left) i.style.setProperty('left', Math.round(i.offsetLeft + search.left - r.left) + 'px', 'important');
+          if (top !== r.top) i.style.setProperty('top', Math.round(i.offsetTop + top - r.top) + 'px', 'important');
+          placed.push(i.getBoundingClientRect());
+        }
+        function isHint(i) { return i.classList.contains('hint'); }
+        items.filter(function (i) { return !isHint(i); }).forEach(put);
+        if (tr) {
+          tr.style.top = '54px';
+          var t = tr.getBoundingClientRect();
+          if (t.width && t.height) {
+            tr.style.top = Math.round(54 + stackBelow(t, placed) - t.top) + 'px';
+            placed.push(tr.getBoundingClientRect());
+          }
+        }
+        // "Pick a state or zoom in" sits mid-map, so it goes last and only moves on the smallest phones.
+        items.filter(isHint).forEach(put);
+      }
+      place();
+      gm.on('resize', place);
+      window.addEventListener('load', place);
+      // A status line changes its words, and hides or shows, as the page loads.
+      items.forEach(function (i) { new MutationObserver(place).observe(i, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class'] }); });
+    }
+
     // Jump-to search (Leah 11/14: "the one search box"). Highways and mile markers come from
     // the mile marker file of the states in view; towns from OpenStreetMap's Nominatim, asked
     // only on Enter or a pause, US and Canada only.
@@ -564,7 +618,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       box.style.cssText = 'position:absolute;left:58px;right:10px;top:10px;z-index:1001;max-width:360px;font:15px/1.3 system-ui,sans-serif';
       box.innerHTML = '<input type="search" aria-label="Jump to a highway, town or mile marker" placeholder="Highway, town or I-17 mile 252" style="width:100%;box-sizing:border-box;height:40px;border:1px solid #cfd6d1;border-radius:10px;padding:0 12px;font:16px system-ui,sans-serif;background:#fff;color:#0E1116;box-shadow:0 1px 4px rgba(0,0,0,.18)"><div class="mc-sr" style="display:none;margin-top:4px;background:#fff;color:#0E1116;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.2);overflow:hidden;max-height:260px;overflow-y:auto"></div>';
       gm.getContainer().appendChild(box);
-      var tr = gm.getContainer().querySelector('.leaflet-top.leaflet-right'); if (tr) tr.style.top = '54px';
+      stackTop(box);
       L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
       var inp = box.querySelector('input'), list = box.querySelector('.mc-sr'), timer, townReq = 0;
       var norm = function (t) { return String(t || '').toUpperCase().replace(/[\s_-]+/g, ''); };
