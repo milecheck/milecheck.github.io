@@ -26,7 +26,7 @@ function rad(d){return d*Math.PI/180}
 function seg(p,a,b){var k=Math.cos(rad(p[1])),X=function(q){return[(q[0]-p[0])*111320*k,(q[1]-p[1])*110540]},A=X(a),B=X(b),dx=B[0]-A[0],dy=B[1]-A[1],L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,-(A[0]*dx+A[1]*dy)/L)):0,x=A[0]+t*dx,y=A[1]+t*dy;return[Math.sqrt(x*x+y*y),[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]]}
 function nearestOnLines(p,g){var best=[1e12,null],ls=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];ls.forEach(function(l){for(var i=1;i<l.length;i++){var r=seg(p,l[i-1],l[i]);if(r[0]<best[0])best=r}});return best}
 var FMP=['FM ','RM ','RR '],FMRE=/^(FM|RM|RR) \d+$/;
-var GENERIC=/^(\d+ Highway|State Rte|US Hwy|US Highway|State (Route|Rte|Rt|Hwy|Highway)|Interstate|I-\s*\d|SR[ -]\d|Hwy \d|Highway \d|Route \d|[A-Z]{2}[ -]\d|[A-Z]{2} (Rte|Route|Rt|Hwy|Highway) \d)/i;
+var GENERIC=/^(\d+ Highway|State Rte|US Hwy|US Highway|State (Route|Rte|Rt|Hwy|Highway)|Interstate|I-\s*\d|SR[ -]\d|Hwy \d|Highway \d|Route \d|[A-Z]{2}[ -]\d|[A-Z]{2} (Rte|Route|Rt|Hwy|Highway) \d|(State )?(Loop|Spur) \d)/i;
 
 
 // Tiles carry a real name for some roads. A few well known ones are added by area where the tile only has the generic name.
