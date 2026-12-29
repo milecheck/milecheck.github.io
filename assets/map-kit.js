@@ -412,8 +412,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     }
     // A closure or work zone with a start and end draws as a line along the road from
     // its first mile marker to its last (Leah, 10-30), with a dot at the start. The road
-    // shape comes from the state's mile marker posts; without them, a straight line
-    // between the two ends if they are close, otherwise just the dot.
+    // shape comes from the state's mile marker posts; without a confident match, just the pin.
     var rkey = function (r) { return String(r || '').toUpperCase().replace(/^(SR|WA|OR|ID|CO|UT|STATE ROUTE)\s*/, 'S').replace(/[^A-Z0-9]/g, ''); };
     function place(x, color, r, group, st) {
       var m = dot(x.la, x.lo, color, r).bindPopup(x.html).addTo(group);
@@ -428,8 +427,9 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         L.polyline(pts, { color: color, weight: 5, opacity: .9 }).bindPopup(x.html).addTo(group);
         m.bringToFront();
       };
-      var straight = function () { if (hasEnd && gm.distance([x.la, x.lo], [x.la2, x.lo2]) < 40000) line([[x.la, x.lo], [x.la2, x.lo2]]); };
-      if (!(isFinite(x.m1) && isFinite(x.m2) && x.rt)) return straight();
+      // 12/29: never draw a straight line across country. Without road geometry that matches
+      // with confidence the alert stays a pin with its popup (Leah: "alert didnt snap").
+      if (!(isFinite(x.m1) && isFinite(x.m2) && x.rt)) return;
       feed('mileposts', st).then(function (d) {
         var arr = normPosts(d), lo = Math.min(x.m1, x.m2), hi = Math.max(x.m1, x.m2), k = rkey(x.rt), seen = {};
         var pts = arr.filter(function (p) { return rkey(p.highway) === k && +p.milepost >= lo - 0.5 && +p.milepost <= hi + 0.5 && ok(+p.lat, +p.lon); })
@@ -439,7 +439,9 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         // or the match is the wrong road and we fall back.
         var good = pts.length >= 2 && gm.distance([x.la, x.lo], [pts[0].lat, pts[0].lon]) < 15000 || pts.length >= 2 && gm.distance([x.la, x.lo], [pts[pts.length - 1].lat, pts[pts.length - 1].lon]) < 15000;
         for (var i = 1; good && i < pts.length; i++) if (gm.distance([pts[i - 1].lat, pts[i - 1].lon], [pts[i].lat, pts[i].lon]) > 8000) good = false;
-        if (good) line(pts.map(function (p) { return [+p.lat, +p.lon]; })); else straight();
+        // The far end of the road path must also sit near the reported end point.
+        if (good && hasEnd) { var f = pts[0], l = pts[pts.length - 1], d = function (p, la, lo) { return gm.distance([p.lat, p.lon], [la, lo]); }; good = Math.min(d(f, x.la2, x.lo2), d(l, x.la2, x.lo2)) < 15000; }
+        if (good) line(pts.map(function (p) { return [+p.lat, +p.lon]; }));
       });
     }
     function sync(key, fromTap) {
