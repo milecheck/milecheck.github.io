@@ -188,7 +188,7 @@
       if (card && kind === 'ask') return;
       var c = shell(' mcs-r', 'Ask Roy a road question', '<div class="mcs-ask"><p class="mcs-h">Ask Roy a road question <span class="mcs-beta">BETA</span></p><p class="mcs-d">Answers come from live DOT feeds and can be wrong or out of date. Check the linked page and posted signs before you drive.</p>' +
         '<form><textarea rows="3" maxlength="300" placeholder="Is there ice on Snoqualmie Pass?" aria-label="Your question"></textarea><button class="mcs-go" type="submit">Ask</button></form>' +
-        '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day. Ask a follow-up any time.</p></div>');
+        '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day.</p></div>');
       kind = 'ask';
       var pane = c.querySelector('.mcs-ask'), form = pane.querySelector('form'), ta = pane.querySelector('textarea'), go = pane.querySelector('.mcs-go'), out = pane.querySelector('.mcs-ans'), qc = pane.querySelector('.mcs-qc');
       try { ta.focus({ preventScroll: true }); } catch (e) {}
