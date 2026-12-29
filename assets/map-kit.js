@@ -38,6 +38,17 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   if (document.querySelectorAll('.leaflet-container').length > maps.length) window.dispatchEvent(new Event('resize'));
 })();
 
+/* 0a. Own-map switch (default off). assets/map-switch.js reads assets/map-switch.json and, only for a
+   page group set to "own" (or ?map=own for testing), swaps the base tiles for our own map. With the
+   shipped config every page keeps its current map. Kill switch: "killSwitch": true in that file. */
+(function () {
+  if (window.MCMapSwitch || document.querySelector('script[src*="map-switch.js"]')) return;
+  var s = document.createElement('script');
+  s.src = '/assets/map-switch.js?v=20261228a';
+  s.async = true;
+  document.head.appendChild(s);
+})();
+
 /* 0b. Weather radar loop, shared by every map (window.MCRadar). Leah 12/19: "How can we
    creatively get the weather Doppler to be faster on both mobile and web?"
    What makes it faster, with no change to how it looks:
