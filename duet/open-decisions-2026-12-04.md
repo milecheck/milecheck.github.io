@@ -2,93 +2,94 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 28, 2026, 10:40 PM)
+# Website: everything open from Duet (updated Dec 29, 2026, 2:00 PM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-## Start here, all repos (Dec 25, pointers re-checked Dec 28, for Claude Desktop)
+## Merge list (Dec 29, 1:52 PM Pacific): start here
 
-Leah, Dec 25: "push everything, have some instructions to do like whatever is important and quick, so that when I have Claude desktop, pull it, it knows what to do, because I don't have a lot of time today", then "Oh, and not just for the website, but for all of the sessions."
+Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge, close or deploy anything. Leah merges; Duet never does. This list replaces the older start lists (Dec 25 and Dec 28). Checked on GitHub at 2:00 PM, main at `1a2c7d44f`.
 
-**Urgent first (Dec 28, 10:40 PM):** website #282. #271's storm pages are live and show a red "Closed" for trucks-only closures on I-80 and US-50, and miss the eastbound I-80 hold. #282 fixes both and needs Leah's yes, which she hasn't given yet. Ask her before anything else.
+### Website, in merge order
 
-Then #122 and #123, then **#286** (camera map fixes and Roy camera mockups; see "Website: do these first").
+1. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed" (snow due tonight). Clean with main, checks pass, 27 tests pass on a trial merge.
+2. **#122** Two pages count views twice in Analytics. Clean, checks pass.
+3. **#123** California message signs no longer mark their own spot "Closed". Now conflicts with main in one file, `maptest/compare/own-layers.js` (since #289). Fix: keep main's lines and add #123's sign check (skip feed ids with `-cms-`, `-dms-` or `-vms-`) to the closed test.
+4. **#286** Camera map fixes and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It now conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
+5. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
+6. **#291** (new) Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
+7. **#292** (new) Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
+8. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
+9. **#274** Phone road boards mockup. Clean, checks pass.
+10. **#276** with app **#400** Store boards run the store's own ads. Merge together. #276 conflicts on `search-index.json`.
+11. **#269** Car shipping article. Conflicts on `search-index.json`.
+12. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #36, #21, #19, #15, #14, #13, #12, #10.
+13. **#20** (this file) last.
 
-Each repo has its own "Do these first" list. Work them in this order:
+Privacy repo: #3 is clean. #5, #4 and #2 conflict with main.
 
-1. `milecheck-native` main app: `docs/reviews/desktop-start-2026-12-25.md`, now on `next-build` (PR 367 merged Dec 26).
-2. `milecheck-native` PR 255 (maps): the two maps jobs at the top of its description.
-3. `milecheck-native` PR 370 (dev-2): "Do these first" in that docs-only draft into `next-build`.
-4. `milecheck-native` PR 308 (licensing): the nine quick jobs at the top.
-5. This repo (website): the list below.
-6. `seattle-drawbridges` PR 41: the list at the top.
-7. `mountain-engine` PR 51: `docs/duet/open-items-2026-12-25.md`.
+App repo (private): **#437** (new) Website papers kept private. Merge or close, her call.
 
-**How:** read each repo's own rules first (its `CLAUDE.md`) and follow them over anything here. Do every list's no-decision items first, across all repos. Then bring Leah all the yes questions together, in one go. "Push everything" approves no merge or deploy. Business, pricing, legal and people questions live in the private repos' own notes, not here, because this repo is public.
+**Search index:** for #269 and #276 (and again for whichever merges second), merge main into the branch, take main's `search-index.json`, run `node scripts/build-search-index.mjs`, commit, and let the checks run.
 
-## Website: do these first
+### Needs her pick
 
-**Updated Dec 28, 10:40 PM Pacific** (main at `a19168e49`, right after #16). Leah wants everything open in GitHub so Desktop can pick it up. That's not a yes to merge, close or deploy anything.
+- #286: nine picks (in #286).
+- #274: build all nine phone boards the way the mockup shows?
+- #276: five picks, including whether to build a Donner board.
+- #292: list-page upgrades 1 to 6 and AI-look fixes A to D; founder name or photo on About; five road today questions.
+- #291: which free listings to claim, which page ideas to build.
+- #39 (9 picks), #71 (radar picks, then a phone check), #115 (ski day picks).
 
-**Done since 1:40 PM, nothing to do:** #271 (Donner and Echo Summit storm pages, "Is I-80 open?") went live at 10:09 PM. Also merged: #17 (legal footer and accessibility page), #16 (site speed: no phone menu jump, self-hosted Leaflet, AVIF/WebP photos), #278 (drawbridge legal footer), #279 and #280 (own map), #281 (Louisiana drawbridge map).
+### Needs her yes
 
-### The website's yes questions for Leah (ask them with the other repos' questions, most urgent first)
+- Merge #282, then #122 and #123.
+- #291: build the Google Preferred Sources link.
+- #276: may the price and terms go in the public PR? Is the offer wording right? Are the two new videos and the draft agreement right?
+- The public TV code file lists store names, and one concept board names a real business. Move the file to a private repo and use a made-up name? (My suggestion: yes to both.)
+- Ask the social channel to redo the board videos posted on social?
+- #269: what she changed after reading it; whether the route, car and companies can be named; whether quote 2 used the same pickup city.
 
-> 1. **Urgent:** "Can I merge #282? The live Donner, Echo and 'Is I-80 open' pages show a red 'Closed' when Caltrans has closed I-80 or US-50 only to certain trucks, and they miss the eastbound I-80 hold." (Asked in Duet at 10:21 PM, no answer yet.)
-> 2. "Can I merge #122 and #123? #122: two pages count every view twice in Analytics. #123: California message signs about another road mark their own spot 'Closed'; they'd read 'Road sign' instead."
-> 3. For #286 (camera map and Roy's camera answers): the nine picks listed in #286's own notes. Its fixes are ready but haven't been tried on a real iPhone or with live feeds.
-> 4. "Should I build all nine phone road boards the way the #274 mockup shows?"
-> 5. For #276 with app PR 400 (store boards run the store's own ads): "Can the price and terms go in the public PR? Is the offer wording right? Are the two new videos and the draft agreement right? And the five picks in #276, including whether to build a Donner board." The price, terms and agreement stay out of this repo until she answers.
-> 6. "The public TV code file lists store names, and one concept board names a real business. Can we move that file to a private repo and use a made-up name on the board?" (My suggestion: yes to both.) Don't repeat the names here.
-> 7. "Should I ask the social channel to redo the board videos posted on social?"
-> 8. For #269 (car shipping article): "What did you change after reading it? May we name the route, car and companies? Did quote 2 use the same pickup city?" Don't write those details in this repo.
-> 9. Older picks, still waiting: #115 (ski day mockup), #39 (Oregon and Idaho storm page, 9 picks), #71 (radar ideas, picks and a phone check).
+### Held, and why
 
-### Things only Leah can do (no question needed)
+- **App #437:** store board terms, the agreement draft, the draft videos, the legal gap check and the forecast. Private, so they're not in this public repo.
+- **#276:** don't merge until the partner page videos are replaced.
+- **#85** (crash records sales page): held since Dec 20.
+- **Donner board:** mockup only, after everything else.
 
-- **Search Console, now that #271 is live:** URL Inspection, then Request indexing, for the "Is I-80 open" page, `/passes/donner/` and `/passes/echo-summit/`. Do it again after #282 merges.
-- **Check the shared sales inbox** for replies from stores that were emailed about boards in October. Duet couldn't see that inbox. Anything a store was promised there matters for #276.
-- **Private decisions for #276** (kept out of this repo): the offer's terms questions for her lawyer, and one store that already has a free board. They're in Duet's private notes and the private files #276 lists.
+### Things only Leah can do
 
-### B) Needs Leah's yes, a pick or her review, in this order
+- Search Console: resubmit the sitemap. Request indexing for the "Is I-80 open" page, `/passes/donner/` and `/passes/echo-summit/`, and again after #282 merges. Same for `/is-my-car-all-wheel-drive/` and `/chains-required-snoqualmie-pass/` (#117).
+- Check the shared sales inbox for replies from stores emailed in October.
+- Set the GoFundMe profile to public, then open it signed out.
 
-1. **#282, trucks-only closures shown as "Closed" (urgent, live pages are wrong now).** Draft, 5 files, clean with main, checks pass. The storm thread keeps its description current; follow the steps there. *After merge:* the `sierra-status` job saves fresh copies of the three pages by itself. Open one on a phone and read the Road line. At the first chain control, check that the pages show it. *If not:* write what the page shows and what Caltrans shows in a new draft PR.
-2. **#122, two pages count views twice.** Clean, checks pass. Ready for review, then Squash and merge. *Worked if:* the live source of `/what-highway-am-i-on/` and `/what-mile-marker-am-i-at/` shows `googletagmanager.com/gtag/js` once each. Their views should roughly halve; that's the fix. *If not:* revert the merge commit.
-3. **#123, California sign labels and road conditions page width.** Clean, checks pass, fine with #122 in either order. *Worked if:* on `/road-conditions/california/` at phone width, sign spots about another road read "Road sign" and the page doesn't scroll sideways. *If not:* revert.
-4. **#286, camera map fixes and Roy camera mockups.** Draft, 4 files (`assets/map-kit.js`, `cameras/index.html` and two tests), clean with main, checks pass. The fixes (search box no longer covers the map buttons, big states load) are ready but untested on a real iPhone or with live feeds. Nine picks wait on Leah and are in #286's own notes. Roy's part also needs a change in the app repo (`milecheck-native`), so it isn't done when #286 merges. Overlap: #71 and #11 also change `assets/map-kit.js`; both already conflict with main there, and #286 adds to that, so redo their map-kit changes on top of main after #286. *Before merge:* try `/cameras/` on a real phone.
-5. **#274, phone road boards mockup (one file, nothing live changes).** Clean, checks pass. Waits on question 4. The boards thread does the build.
-6. **#276 with app PR 400.** Merge them together. **#276 now conflicts with main on `search-index.json`** (because #271 merged). App PR 400 (`milecheck-native`) is a draft, tests pass. Waits on questions 5 and 6. Don't merge until the two partner page videos are replaced (see #276).
-7. **#269, car shipping article.** **Now conflicts with main on `search-index.json`** (because #271 merged). Checks pass. Waits on question 8. Phone-check before merge.
+### For Desktop, no decision needed
 
-**Merge order and the search index:** #282 first. Then, for #269 and #276 (and again for whichever merges second): merge main into the branch, take main's `search-index.json`, run `node scripts/build-search-index.mjs`, commit, and let the checks run. #122, #123, #274, #286 and #245 are clean with main and each other.
+1. Check that app PR 369's fix is in the app's `next-build` (check the code, not the commit ids).
+2. Google Analytics "(not set)" check for #112: views should be near zero from Dec 26.
+3. Check the other states' road conditions pages for #123's sign mistake (Washington, Oregon, Vermont and Nevada are done).
+4. Phone-check the storm pass pages against each state DOT's own page.
+5. Sponsor bar missing on 14 Oregon and Washington road conditions pages and `/storms/`: fix the generators in a draft PR.
+6. Self-host Google Fonts (#16 is merged), then a phone check.
+7. Map pages still wait about 1.5 to 2 seconds on the map library (#291, site-speed.md).
 
-### A) No decision needed, in this order
+### Branches with no PR
 
-1. **Check that PR 369's fix is in the app's `next-build`** (it's in the app repo's list too; do it once). 369's two commits aren't on `next-build` under their own ids. Check the code, not the ids. *If it's missing:* add it to the app repo's list.
-2. **Google Analytics "(not set)" check for #112 (due now).** Follow the steps in #112. *Worked if:* "(not set)" views are near zero from Dec 26. *If not:* list the pages in #112.
-3. **Check the other states' road conditions pages for #123's sign mistake.** Washington, Oregon, Vermont and Nevada are done; Colorado's list didn't load. *If found:* list the state, road and sign text in #123.
-4. **Phone-check the storm pass pages** (Donner, Echo Summit, "Is I-80 open", Stevens, Crystal Mountain, Lookout) against each state DOT's own pass page. *If wrong:* fix the generator or its job in a new draft PR. Don't hand-edit pages that jobs rewrite.
-5. **Search Console for #117** (needs Leah's Google sign-in): URL Inspection, then Request indexing, for `/is-my-car-all-wheel-drive/` and `/chains-required-snoqualmie-pass/`.
-6. **GoFundMe profile to public** (Leah's own ask, Dec 18). Then open the link signed out. *If you can't:* tell her in one line.
-7. **#245 (camera symbol option A on the map test page)**, Desktop's own, not a draft, clean, checks pass. Merge it if it's done, or say what it's waiting on.
-8. **Sponsor bar missing on job-made pages.** `node scripts/add-sponsor-bar.mjs --check` on main (Dec 28, 1:40 PM) listed 14 Oregon and Washington road conditions pages and `/storms/`. Those jobs rewrite the pages without the tag. Fix the generators in a draft PR. The bar shows nothing until a sponsor is set.
-9. **Self-host Google Fonts**, the next step planned after #16 (from #22's notes), now that #16 is merged. Draft PR, then a phone check.
+- Desktop's own, Dec 26 to 29: `alert-snap-2026-12-29` and `map-credits-below-2026-12-29` (look folded into #287), `roy-camera-map-rebased-2026-12-29` (went in through #290), `crash-archive-page-2026-12-29` (noindex crash camera archive page, not on main), `weather-temps` (forecast temperatures on the weather map, needs the server's /temps), `own-map-switch-mechanism`, `cleanup/dev-folder-2026-12-26` (weekly report notes). Open a PR or delete, her call.
+- Picture branches, not for merging: `claude/sierra-storm-shots` (#282), `claude/roy-camera-shots` (#286), `claude/boards-phone-shots` (#274), `claude/boards-store-ads-shots` (#276 and the Donner board), `claude/sign-labels-shots` (#123), `claude/report-fix-shots`, `claude/pr110-shots`, `pr-assets/keep-exploring`.
+- Old: `claude/probe-caltrans-1225` (a test), `claude/ad-wording-only`, and the seven in section 5.
 
-### C) Can wait (full list in sections 1 and 3)
+### Couldn't check from Duet
 
-- Picks (mockups only): the storm pass pages mockup (https://claude.ai/artifact/7TLzqYVkEFMv859uDqVHEX), #115 (ski day), the VIN link on chain pages (#117's notes). Don't ask about #114; the December Highway Report is done.
-- #39 (9 picks), #71 (picks and a phone check; conflicts on `assets/map-kit.js`).
-- Left over from #112: the Google tag on 10 TV board pages, and the text size button on 28 road pages (check again after #255 moved the button).
-- `boards/all-concepts.html` is a public page of old sales ideas; #276 suggests taking it down (my suggestion too).
-- The older PRs that conflict with main (section 2): #40 (8 files), #38, #36, #21, #19, #15 (184 files), #14, #13, #12, #11, #10. #16, #17 and #18 are merged now.
-- Privacy repo: #5, #4 and #2 conflict with main after privacy #9 (Dec 28); #3 is clean.
-- Branches `claude/report-fix-shots` and `claude/pr110-shots` (section 5).
+Real phones, live feeds, the live site, Search Console and the shared sales inbox.
 
-### When you finish
+### Other repos (unchanged since Dec 25)
 
-Write Leah a short summary: what's live now, what's left, and any check that failed. Record what you did here, or in the PR it belongs to.
+Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Dec 29, 2:00 PM Pacific: main at `1a2c7d44f`. Merged since Dec 28 10:40 PM: #283, #284, #285, #287, #288, #289 (mile marker fixes; made #123 conflict on one map test file), #290 (camera map; took in #286's two code fixes, so #286 now conflicts). #282 is still open, clean and passing. New draft PRs: #291 (research notes), #292 (design ideas), app #437 (private papers). The merge list at the top replaces the older start lists.
 
 Dec 28, 10:40 PM Pacific: main at `a19168e49`. Open: #286, #282, #276, #274, #269, #245, #123, #122, #117, #115, #85, #71, #40, #39, #38, #36, #21, #20, #19, #15, #14, #13, #12, #11, #10. Merged since 1:40 PM: #271 (live 10:09 PM), #17, #16, #278, #279, #280, #281. #269 and #276 now conflict with main on `search-index.json`.
 
