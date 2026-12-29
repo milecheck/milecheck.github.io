@@ -44,7 +44,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 (function () {
   if (window.MCMapSwitch || document.querySelector('script[src*="map-switch.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/assets/map-switch.js?v=20261229b';
+  s.src = '/assets/map-switch.js?v=20261229c';
   s.async = true;
   document.head.appendChild(s);
 })();
@@ -483,10 +483,11 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       for (var i = 0; i < posts.length && n < 400; i++) {
         var p = posts[i], mi = Math.round(+p.milepost);
         if (mi % step || (!mi && step > 1) || !b.contains([p.lat, p.lon])) continue;
-        // One sign per road and number (some feeds list each direction separately).
-        var k = p.highway + '|' + mpLabel(p.milepost);
-        if (seen[k]) continue;
-        seen[k] = 1;
+        // One sign per road, number and spot. Some feeds list each side of the road separately, about 20 m apart, and those
+        // share a sign. The same number farther away is another post (Georgia and California restart at the county line).
+        var k = p.highway + '|' + mpLabel(p.milepost), at = seen[k] || (seen[k] = []);
+        if (at.some(function (q) { return Math.abs(q.lat - p.lat) < 0.0025 && Math.abs(q.lon - p.lon) < 0.0035; })) continue;
+        at.push(p);
         n++;
         L.marker([p.lat, p.lon], { pane: mpPane(), icon: L.divIcon({ className: 'cm-mp', html: '<span>' + (MMAIN ? 'Mile ' : '') + e(mpLabel(p.milepost)) + '</span>', iconSize: [0, 0] }), keyboard: false })
           .bindPopup('<b>' + e(p.highway) + ' · mile ' + e(mpLabel(p.milepost)) + '</b>' + src(p.st, 'mile marker data'))
