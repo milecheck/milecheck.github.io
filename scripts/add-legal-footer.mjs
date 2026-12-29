@@ -53,6 +53,16 @@ export function patch(html) {
       f = f.slice(0, end) + nl + m[1] + SAFETY_P + '\n' + f.slice(end).replace(/^\n/, '');
     }
   }
+  // Slim footer (the /bridges/ state pages): one centered line, no link columns. Safety line plus a row of links.
+  if (!f.includes('footer-safety')) {
+    const m = /( *)<p class="footer-fineprint" style="text-align:center;">[\s\S]*?<\/p>\n?/.exec(f);
+    if (m) {
+      const end = m.index + m[0].length;
+      const row = LINKS.map(([href, t]) => `<a href="${href}" style="display:inline-block;padding:14px 8px;">${t}</a>`).join('\n        ');
+      f = f.slice(0, end) + `${m[1]}<p class="footer-fineprint footer-safety" style="text-align:center;">${SAFETY}</p>\n`
+        + `${m[1]}<p class="footer-fineprint" style="text-align:center;">\n        ${row}\n${m[1]}</p>\n` + f.slice(end);
+    }
+  }
   // 2. Help & legal links
   const h = /(Help &amp; legal<\/p>\s*<ul class="footer-list">)([\s\S]*?)(\n?\s*<\/ul>)/.exec(f);
   if (h) {
