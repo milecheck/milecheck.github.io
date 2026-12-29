@@ -69,7 +69,7 @@
     // 12/27 (Leah picked option B): on phones the support note is a small vertical "Chip in" tab on the LEFT edge
     // and Ask Roy is a 52px round bubble bottom-RIGHT. 12/27: the tab is 17px wide so it sits in the page margin (page text starts at 20px or more) and never hides letters. The tab never opens on its own. The ::after is an invisible 44px-wide hit area.
     '@media(max-width:599px),(max-height:500px) and (max-width:950px){.mcs-tab{left:env(safe-area-inset-left,0px);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:17px;height:90px;min-height:0;padding:0;border:0;border-radius:0 8px 8px 0;background:#14502B;color:#fff;box-shadow:none;font:700 11px/1 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center}' +
-    '.mcs-tab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.02em}.mcs-tab::after{content:"";position:absolute;top:0;bottom:0;left:0;width:44px}' +
+    '.mcs-tab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.02em}.mcs-tab::after{content:"";position:absolute;top:0;bottom:0;left:0;width:29px}' +
     '.mcs-tab.mcs-away,html.mc-sheet-open .mcs-tab,.mcs-tab.mcs-clear{transform:translateX(-110%)}' +
     '.mcs-fab{width:52px;height:52px;right:calc(12px + env(safe-area-inset-right,0px))}.mcs-fab::after{content:"";position:absolute;inset:-4px}' +
     '.mcs-card:not(.mcs-r){left:calc(44px + env(safe-area-inset-left,0px));right:auto;width:min(340px,calc(100vw - 56px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100vh - 24px);overflow:auto}}';
@@ -134,11 +134,12 @@
     var clearOn = false, clearSet = [];
     function watchClear() {
       if (clearOn || !W.IntersectionObserver) return; clearOn = true;
+      // 12/29: from 600px wide the tab is a 74px pill that sat on the map's left edge, so it also steps aside while a map is in the bottom strip.
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { var i = clearSet.indexOf(e.target); if (e.isIntersecting && i < 0) clearSet.push(e.target); if (!e.isIntersecting && i >= 0) clearSet.splice(i, 1); });
         [tab, fab].forEach(function (x) { if (x) x.classList.toggle('mcs-clear', clearSet.length > 0); });
       }, { rootMargin: '-' + Math.max(0, W.innerHeight - 170) + 'px 0px 0px 0px' });
-      Array.prototype.forEach.call(D.querySelectorAll('.sk-legend,.co-legend,.rc-legend,.co-app,.leaflet-control-attribution'), function (n) { io.observe(n); });
+      Array.prototype.forEach.call(D.querySelectorAll('.sk-legend,.co-legend,.rc-legend,.co-app,.leaflet-control-attribution' + (W.innerWidth >= 600 ? ',.leaflet-container' : '')), function (n) { io.observe(n); });
     }
     function hideCorners() { [tab, fab].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); tab = fab = null; }
     // Both step aside while the reader scrolls down, so they never sit on the text being read.
