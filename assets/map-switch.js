@@ -158,7 +158,6 @@
     var WI = zw(5, 1.4, 8, 2.6, 11, 5, 14, 11), WU = zw(5, .8, 8, 1.6, 11, 3.2, 14, 7.5), WS = zw(6, .5, 8, 1, 11, 2.2, 14, 5);
     var src = { b: { type: 'vector', url: 'pmtiles://' + abs(st.b), attribution: st.attr } };
     if (st.w) src.w = { type: 'vector', url: 'pmtiles://' + abs(st.w) };
-    if (st.m) src.m = { type: 'vector', url: 'pmtiles://' + abs(st.m) };
     var road = function (id, cls, color, w, minz) {
       return { id: id, type: 'line', source: 'b', 'source-layer': 'roads', minzoom: minz, filter: ['==', ['get', 'c'], cls], layout: { 'line-cap': 'round' }, paint: { 'line-color': color, 'line-width': w } };
     };
@@ -172,13 +171,10 @@
       road('minor', 'minor', C.minor, ['interpolate', ['exponential', 1.6], ['zoom'], 6, .3, 12, 1.2, 14, 3.4, 17, 18], 9),
       road('sr', 'state', C.st, WS, 0), road('us', 'us', C.us, WU, 0), road('i', 'interstate', C.i, WI, 0),
       { id: 'place', type: 'symbol', source: 'b', 'source-layer': 'places', filter: ['>=', ['get', 'p'], ['step', ['zoom'], 150000, 6, 50000, 7, 15000, 8, 3000, 9, 800, 10, 1, 11, 0]],
-        layout: { 'text-field': ['get', 'n'], 'text-font': ['bold'], 'symbol-sort-key': ['-', 0, ['get', 'p']], 'text-size': ['interpolate', ['linear'], ['get', 'p'], 0, 10, 20000, 11, 100000, 13, 500000, 15], 'text-max-width': 8 },
+        layout: { 'text-field': ['get', 'n'], 'text-font': ['bold'], 'symbol-sort-key': ['-', 0, ['get', 'p']], 'text-size': ['interpolate', ['linear'], ['get', 'p'], 0, 10, 20000, 11, 100000, 13, 500000, 15], 'text-max-width': 8, 'text-anchor': 'bottom', 'text-offset': [0, -0.7] },
         paint: { 'text-color': '#4a463b', 'text-halo-color': C.halo, 'text-halo-width': 1.8 } }
     );
-    if (st.m) layers.push(
-      { id: 'mp', type: 'circle', source: 'm', 'source-layer': 'mp', minzoom: 10, paint: { 'circle-color': C.mk, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2, 12, 4], 'circle-stroke-color': C.halo, 'circle-stroke-width': 1 } },
-      { id: 'mpl', type: 'symbol', source: 'm', 'source-layer': 'mp', minzoom: 11, layout: { 'text-field': ['to-string', ['get', 'mp']], 'text-font': ['bold'], 'text-size': 10, 'text-offset': [0, 1] }, paint: { 'text-color': C.mk, 'text-halo-color': C.halo, 'text-halo-width': 1.5 } }
-    );
+    // Mile markers come from the page's Mile markers layer (one style), not from the tiles.
     return { version: 8, glyphs: location.origin + '/maptest/tiles/fonts/{fontstack}/{range}.pbf', sources: src, layers: layers };
   }
 

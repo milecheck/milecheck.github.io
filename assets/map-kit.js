@@ -44,7 +44,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 (function () {
   if (window.MCMapSwitch || document.querySelector('script[src*="map-switch.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/assets/map-switch.js?v=20261228a';
+  s.src = '/assets/map-switch.js?v=20261229a';
   s.async = true;
   document.head.appendChild(s);
 })();
@@ -221,11 +221,6 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 (function () {
   // 2. Credit line, on every Leaflet map on the page (any template): tap to read all of
   // it. Delegated, so maps created after this file runs are covered too.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('.leaflet-control-attribution');
-    if (!a || e.target.closest('a')) return;
-    a.classList.toggle('cm-open');
-  });
 
 
   // ---- Any Leaflet map whose page declares `const map` (all templates) ----------------
@@ -369,7 +364,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
             var la = +(r.latitude || sl['start-lat']), lo = +(r.longitude || sl['start-long']), cond = clean(r['road-surface-condition']);
             if (!ok(la, lo) || !cond || /^(bare|dry|normal|bare\s*\/\s*dry|bare and dry|no report)/i.test(cond)) return;
             var name = clean(r['location-name'] || loc['location-name']);
-            dot(la, lo, '#0EA5E9', 6).bindPopup('<b>Road weather' + (r['route-id'] ? ' · ' + e(r['route-id']) : '') + '</b><br>' + (name ? e(name.slice(0, 140)) + '<br>' : '') + e(cond.slice(0, 200)) + src(st)).addTo(G.weather);
+            dot(la, lo, '#0F766E', 6).bindPopup('<b>Road weather' + (r['route-id'] ? ' · ' + e(r['route-id']) : '') + '</b><br>' + (name ? e(name.slice(0, 140)) + '<br>' : '') + e(cond.slice(0, 200)) + src(st)).addTo(G.weather);
           });
         });
       },
@@ -379,7 +374,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         return feed('cameras', st).then(function (d) {
           ((d && d.cameras) || []).forEach(function (c) {
             if (!ok(+c.lat, +c.lon) || c.isActive === false) return;
-            dot(+c.lat, +c.lon, '#475569', 5, canvas).bindPopup(function () {
+            dot(+c.lat, +c.lon, '#5b7083', 5, canvas).bindPopup(function () {
               return '<b>' + e(c.title || 'Camera') + '</b>' + (c.imageUrl ? '<br><a href="' + e(c.imageUrl) + '" target="_blank" rel="noopener"><img src="' + e(c.imageUrl) + '" alt="' + e(c.title || 'Traffic camera') + '" loading="lazy" style="display:block;width:240px;max-width:100%;margin-top:6px;border-radius:6px"></a>' : '') + src(st);
             }, { maxWidth: 260 }).addTo(G.cameras);
           });
@@ -455,6 +450,8 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     // plain green dots looked like the page's camera dots). Drawn only for the area in view
     // once zoomed in, and thinned as you zoom out, so a state's 15,000 posts stay fast.
     var posts = [];
+    var MMAIN = /^\/(maps\/mile-markers|what-mile-marker-am-i-at|what-km-marker-am-i-at)\//.test(location.pathname);
+    if (MMAIN) document.documentElement.classList.add('mc-mm-main');
     // Signs sit above road lines and just to the right of the post, so they do not hide camera or closure dots.
     function mpPane() { if (!gm.getPane('mcMp')) { var pn = gm.createPane('mcMp'); pn.style.zIndex = 450; } return 'mcMp'; }
     function mpLabel(v) { var n = +v; return Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1); }
@@ -474,7 +471,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         if (seen[k]) continue;
         seen[k] = 1;
         n++;
-        L.marker([p.lat, p.lon], { pane: mpPane(), icon: L.divIcon({ className: 'cm-mp', html: '<span>' + e(mpLabel(p.milepost)) + '</span>', iconSize: [0, 0] }), keyboard: false })
+        L.marker([p.lat, p.lon], { pane: mpPane(), icon: L.divIcon({ className: 'cm-mp', html: '<span>' + (MMAIN ? 'Mile ' : '') + e(mpLabel(p.milepost)) + '</span>', iconSize: [0, 0] }), keyboard: false })
           .bindPopup('<b>' + e(p.highway) + ' · mile ' + e(mpLabel(p.milepost)) + '</b>' + src(p.st, 'mile marker data'))
           .addTo(G.mileposts);
       }
@@ -513,7 +510,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         d.exits.forEach(function (x) {
           if (n >= 300 || !b.contains([x.la, x.lo])) return;
           n++;
-          L.marker([x.la, x.lo], { pane: mpPane(), icon: L.divIcon({ className: 'cm-exit', html: '<span>Exit ' + e(x.x) + '</span>', iconSize: [0, 0] }), keyboard: false })
+          L.marker([x.la, x.lo], { pane: mpPane(), icon: L.divIcon({ className: 'cm-exit', html: '<span>' + (MMAIN ? 'Exit ' : '') + e(x.x) + '</span>', iconSize: [0, 0] }), keyboard: false })
             .bindPopup('<b>' + e(x.r) + ' · Exit ' + e(x.x) + '</b>' + (x.n ? '<br>' + e(x.n) : '') + '<div style="font-size:12px;color:#5b6670;margin-top:4px">Source: ' + e(d.source) + '</div>')
             .addTo(G.exits);
         });
@@ -608,10 +605,10 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     var camPage = /^\/(es\/|pt\/)?cameras\//.test(location.pathname);
     var rows = [
       // Cameras first, as in app build 107's Map Options (Leah 11/21: cameras drive growth).
-      { key: 'cameras', label: 'Cameras', color: '#475569', skip: all || camPage },
+      { key: 'cameras', label: 'Cameras', color: '#5b7083', skip: all || camPage },
       { key: 'alerts', label: 'Alerts', color: '#F59E0B', skip: all },
       { key: 'closures', label: 'Closures and crashes', color: '#DC2626', skip: all },
-      { key: 'weather', label: 'Road weather', color: '#0EA5E9', skip: all },
+      { key: 'weather', label: 'Road weather', color: '#0F766E', skip: all },
       { key: 'mileposts', label: 'Mile markers', color: '#0f7a4f', skip: all },
       { key: 'exits', label: 'Exits', color: '#1d4ed8', skip: all },
       { key: 'fires', label: 'Wildfires', color: '#EA580C' }
@@ -709,7 +706,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       var rl = radarLayer();
       var lab = document.createElement('label');
       lab.className = 'co-layer';
-      lab.innerHTML = '<input type="checkbox"><span class="co-sw"></span><span class="co-dot" style="background:#2563EB"></span>Weather radar';
+      lab.innerHTML = '<input type="checkbox"><span class="co-sw"></span><span class="co-dot" style="background:#0891B2"></span>Weather radar';
       var first = own.querySelector('.co-layer');
       own.insertBefore(lab, first || null);
       lab.querySelector('input').onchange = function (e) { if (e.target.checked) rl.addTo(gm); else gm.removeLayer(rl); };
@@ -730,7 +727,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     layers = layers.filter(function (l) { return /camera/i.test(l.label); }).concat(layers.filter(function (l) { return !/camera/i.test(l.label); }));
     // Weather radar on every map, off by default (Leah, 10-24). Same NEXRAD composite the
     // app's map uses (Iowa State Mesonet, refreshed about every 5 minutes upstream).
-    layers.unshift({ label: 'Weather radar', color: '#2563EB', layer: radarLayer() });
+    layers.unshift({ label: 'Weather radar', color: '#0891B2', layer: radarLayer() });
     // Ski resorts and mountain passes open with radar and road weather on (Leah 12/18).
     if (SNOWY) layers[0].layer.addTo(gm);
     var bases = O.bases || {};
@@ -1395,23 +1392,61 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   new MutationObserver(function () { if (card.style.display !== 'none' && card.querySelector('img.cc-img')) load(); }).observe(card, { childList: true, subtree: true });
 })();
 
-/* 11. Credit line at the top right on phones and short screens (map-kit.css section 11). Safari's
-   floating address bar covers the bottom of the screen, where Leaflet puts the credit. A copy of
-   the credit goes in the top-right corner; CSS shows it and hides the bottom one at those sizes. */
+/* 11. Credits: one small muted line directly below the map, bottom left, outside the map (Leah 12/29/2026:
+   "right below the map", no more credits than needed). The Leaflet control inside the map is hidden by CSS
+   (shown again only in full screen, where nothing sits below the map). The line is built from the control's
+   own list, so each credit appears only while its layer is on: Esri only when Esri tiles are showing, radar
+   only when radar is on. The "Leaflet" prefix is removed. Wording rules are in docs/map-credits-2026-12-29.md. */
 (function () {
-  if (!window.MCMaps) return;
+  if (!window.MCMaps || typeof L === 'undefined') return;
+  function clean(list) {
+    var out = [];
+    list.forEach(function (t) {
+      t = String(t || '').replace(/\s+/g, ' ').trim();
+      if (!t) return;
+      // Our own map (Census, USGS and FHWA data are public domain): one short credit.
+      if (/\(MileCheck map\)\s*$/.test(t) || /^(Roads, water, places|Data):/.test(t)) t = 'MileCheck map';
+      // Page-supplied text trails the Esri credit ("Esri, USGS · DOT and TRAFFIC"). Keep the Esri part.
+      else if (/^Esri\b/.test(t)) t = t.split(' \u00b7 ')[0];
+      else if (/^Radar:/.test(t)) t = 'Radar: NWS via Iowa Environmental Mesonet';
+      if (out.indexOf(t) < 0) out.push(t);
+    });
+    return out;
+  }
   window.MCMaps.each(function (m) {
-    var c = m.getContainer(), src = c.querySelector('.leaflet-control-attribution');
-    var tr = c.querySelector('.leaflet-top.leaflet-right');
-    if (!src || !tr || tr.querySelector('.cm-attr-top')) return;
-    var d = document.createElement('div');
-    d.className = 'leaflet-control cm-attr-top';
-    function sync() { d.innerHTML = src.innerHTML; }
+    if (m.__mcCredit) return;
+    var c = m.getContainer(), ctl = m.attributionControl;
+    if (!ctl) return;
+    m.__mcCredit = 1;
+    try { ctl.setPrefix(false); } catch (e) {}
+    // Directly after the map container, before the style picker and feedback row.
+    var host = c, hp = c.parentElement;
+    // Same box rule as the feedback row (5b): a clipped map box is climbed out of, so the line is not cut off.
+    if (hp && (/mapbox|map-wrap|rc-mapbox/.test(hp.className) || getComputedStyle(hp).overflow !== 'visible')) host = hp;
+    var line = document.createElement('p');
+    line.className = 'mc-credit';
+    line.setAttribute('aria-label', 'Map credits');
+    // In a grid or flex row the line would become a cell of its own, so the map and its line share a wrapper there.
+    if (/grid|flex/.test(getComputedStyle(host.parentNode).display)) {
+      var cell = document.createElement('div');
+      cell.className = 'mc-credit-cell';
+      cell.style.cssText = 'min-width:0;grid-column:' + getComputedStyle(host).gridColumnStart + ';';
+      host.parentNode.insertBefore(cell, host);
+      cell.appendChild(host);
+    }
+    host.parentNode.insertBefore(line, host.nextSibling);
+    function sync() {
+      var list = [];
+      try { Object.keys(ctl._attributions || {}).forEach(function (k) { if (ctl._attributions[k] > 0) list.push(k); }); } catch (e) {}
+      var html = clean(list).join(' \u00b7 ');
+      if (line.textContent !== html) line.textContent = html;
+    }
+    // Other scripts add rows after the map (style picker, "See any issues?"). The credit stays first, right under the map.
+    function park() { if (host.nextSibling !== line && host.parentNode) host.parentNode.insertBefore(line, host.nextSibling); }
+    new MutationObserver(park).observe(host.parentNode, { childList: true });
     sync();
-    new MutationObserver(sync).observe(src, { childList: true, subtree: true, characterData: true });
-    d.addEventListener('click', function (e) { if (!e.target.closest('a')) d.classList.toggle('cm-open'); });
-    L.DomEvent.disableClickPropagation(d);
-    tr.appendChild(d);
+    new MutationObserver(sync).observe(ctl.getContainer(), { childList: true, subtree: true, characterData: true });
+    m.on('layeradd layerremove', function () { setTimeout(sync, 0); });
   });
 })();
 

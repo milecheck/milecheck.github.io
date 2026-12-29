@@ -49,7 +49,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;} .co-layer input:checked+.co-sw.plow{background:#0369A1;} .co-layer input:checked+.co-sw.alert{background:#cf3320;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;} .co-layer input:checked+.co-sw.plow{background:#0369A1;} .co-layer input:checked+.co-sw.alert{background:#cf3320;}
     .co-layer input:checked+.co-sw::after{left:16px;}
     .sk-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
     .sk-base{width:30px;height:30px;border-radius:50%;background:#0E1116;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800;line-height:1;}
@@ -139,8 +139,8 @@
 
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229a">
+  <script src="/assets/map-kit.js?v=20261229a" defer></script>
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
@@ -183,12 +183,12 @@
       <div class="co-layers" role="group" aria-label="Map layers">
         <div class="lt">Map layers</div>
         <label class="co-layer"><input type="checkbox" id="tgPlow" checked><span class="co-sw plow"></span><span class="sk-dot" style="background:#0369A1"></span>Snowplows</label>
-        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="sk-dot" style="background:#0f7a4f"></span>Cameras</label>
+        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="sk-dot" style="background:#5b7083"></span>Cameras</label>
         <label class="co-layer"><input type="checkbox" id="tgAlert" checked><span class="co-sw alert"></span><span class="sk-dot" style="background:#cf3320"></span>Closures and crashes</label>
       </div>
       <div class="co-card sk-card" id="skCard"></div><!-- co-* classes: assets/map-kit.css phone layout (bottom-sheet card, one-line status, 2-up stats) applies to this page too -->
     </div>
-    <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span><span><i style="background:#0369A1"></i>Plow truck, last reported position</span><span><i style="background:#0f7a4f"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
+    <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span><span><i style="background:#0369A1"></i>Plow truck, last reported position</span><span><i style="background:#5b7083"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
   </div>
 
   <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=ski-snowbasin&mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dski-snowbasin" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
@@ -392,7 +392,7 @@ function aIcon(k){return L.divIcon({className:'',html:'<span class="rc-dot'+(k==
 var showCam=true,showPlow=true,showAlert=true;
 function draw(){
   camLayer.clearLayers();alertLayer.clearLayers();plowLayer.clearLayers();plowMarkers=[];alertMarkers=[];
-  if(showCam)GROUPS.forEach(function(g,gi){L.circleMarker([g[0].lat,g[0].lon],{radius:RS(g.length>1?6:5),color:'#fff',weight:1.5,fillColor:'#0f7a4f',fillOpacity:.95}).on('click',function(){openCam(gi,false);}).addTo(camLayer);});
+  if(showCam)GROUPS.forEach(function(g,gi){L.circleMarker([g[0].lat,g[0].lon],{radius:RS(g.length>1?6:5),color:'#fff',weight:1.5,fillColor:'#5b7083',fillOpacity:.95}).on('click',function(){openCam(gi,false);}).addTo(camLayer);});
   if(showAlert)ALERTS.forEach(function(a,i){if(!isFinite(a.lat)||!isFinite(a.lon)||!a.lat)return;var m=L.marker([a.lat,a.lon],{icon:aIcon(a.k),zIndexOffset:a.k==='closure'?900:a.k==='crash'?800:100,opacity:a.future?0.55:1});var ids=[];ALERTS.forEach(function(x,k){if(isFinite(x.lat)&&isFinite(x.lon)&&x.lat)ids.push(k);});var pos=ids.indexOf(i);var nav=ids.length>1?'<div class="fp-nav"><button type="button" aria-label="Previous closure" onclick="skAlertGo('+i+',-1)">&#8249;</button><span>'+(pos+1)+' of '+ids.length+'</span><button type="button" aria-label="Next closure" onclick="skAlertGo('+i+',1)">&#8250;</button></div>':'';m.bindPopup('<div class="fpop">'+nav+'<div class="fp-nm">'+esc(a.route?a.route+(a.mp?' · '+MKR+' '+a.mp:''):LABEL[a.k])+'</div><div class="fp-what">'+esc(what(a))+'</div><div class="fp-st">'+LABEL[a.k]+(a.dir?' · '+esc(a.dir):'')+(a.at?' · updated '+ago(a.at):'')+(a.future?' · scheduled':'')+'</div><div class="fp-row">'+bulletsHtml(a,4)+(a.bl&&a.bl.length>4?'<div class="fp-more">More in the list under the map.</div>':'')+'</div></div>',{maxHeight:260,maxWidth:320});alertLayer.addLayer(m);alertMarkers[i]=m;});
   if(PLOWS&&showPlow)PLOWLIST.forEach(function(t,i){plowMarkers[i]=L.marker([t.lat,t.lon],{icon:MCPlows.icon(t,L),zIndexOffset:t.stale?400:700}).on('click',function(){showCard(MCPlows.card(t));}).addTo(plowLayer);});
   var bits=[];

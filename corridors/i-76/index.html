@@ -58,7 +58,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;}
     .co-layer input:checked+.co-sw.alr{background:#DC2626;}
     .co-layer input:checked+.co-sw.poi{background:#7C3AED;}
     .co-layer input:checked+.co-sw::after{left:16px;}
@@ -103,8 +103,8 @@
 
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229a">
+  <script src="/assets/map-kit.js?v=20261229a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
@@ -152,7 +152,7 @@
       <div id="comap"></div>
       <div class="co-layers" role="group" aria-label="Map layers">
         <div class="lt">Map layers</div>
-        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#0f7a4f"></span>Cameras</label>
+        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#5b7083"></span>Cameras</label>
         <label class="co-layer"><input type="checkbox" id="tgAlr" checked><span class="co-sw alr"></span><span class="co-dot" style="background:#DC2626"></span>Alerts &amp; closures</label>
         <label class="co-layer"><input type="checkbox" id="tgPoi" checked><span class="co-sw poi"></span><span class="co-dot" style="background:#7C3AED"></span>Passes &amp; summits</label>
       </div>
