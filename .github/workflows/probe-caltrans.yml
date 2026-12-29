@@ -11,9 +11,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm install --no-save --no-package-lock playwright-core@1.49.1
-      - run: node scripts/bake-sierra.mjs
-      - run: node scripts/check-sierra.mjs
-        continue-on-error: true
-      - run: node scripts/dump-sierra.mjs
-      - run: node scripts/live-shot.mjs
+      - run: node scripts/dump-lcs.mjs
