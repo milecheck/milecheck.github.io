@@ -11,6 +11,7 @@
     "passes":          { "paths": ["/passes/"],          "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
     "corridors":       { "paths": ["/corridors/"],       "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
     "ski":             { "paths": ["/ski/"],             "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
-    "bridges-ferries": { "paths": ["/bridges/", "/ferries/"], "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true }
+    "bridges-ferries": { "paths": ["/bridges/", "/ferries/"], "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
+    "group1":          { "paths": ["/ski/mt-bachelor/", "/ski/bridger-bowl/", "/ski/mission-ridge/", "/ski/loup-loup/", "/passes/anthony-lakes/", "/passes/willamette/", "/passes/santiam/", "/road-conditions/hawaii/", "/bridges/texas/", "/cameras/colorado-springs/"], "engine": "own", "percent": 100, "states": null, "stateMap": { "/passes/anthony-lakes/": "or", "/passes/willamette/": "or", "/passes/santiam/": "or", "/cameras/colorado-springs/": "co" }, "pageOff": [], "neverEsri": false }
   }
 }

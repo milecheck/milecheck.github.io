@@ -9,7 +9,9 @@ const t = (name, got, engine, reason) => { assert.strictEqual(got.engine, engine
 
 // shipped config: every group old map, whatever the bucket
 ['/road-conditions/washington/', '/cameras/washington/', '/passes/blewett/', '/corridors/i-90/', '/ski/crystal-mountain/', '/bridges/alabama/', '/ferries/x/', '/', '/report/'].forEach((p) => t('default ' + p, decide(shipped, ctx(p)), 'esri'));
-t('shipped kill off', decide(shipped, ctx('/passes/blewett/', { override: 'own' })), 'own', 'override-own'); // test override works
+t('override own works', decide(shipped, ctx('/passes/blewett/', { override: 'own' })), 'own', 'override-own');
+t('override own cannot beat pageOff', decide((() => { const c = clone(shipped); c.groups.passes.pageOff = ['/passes/blewett/']; return c; })(), ctx('/passes/blewett/', { override: 'own' })), 'esri', 'page-off');
+t('override own cannot beat state list', decide((() => { const c = clone(shipped); c.groups['road-conditions'].states = ['oregon']; return c; })(), ctx('/road-conditions/washington/', { override: 'own' })), 'esri', 'state-off');
 const on = clone(shipped); on.groups.passes.engine = 'own';
 t('group on', decide(on, ctx('/passes/blewett/')), 'own', 'group-own');
 t('other group stays', decide(on, ctx('/cameras/washington/')), 'esri', 'group-esri');
@@ -38,5 +40,14 @@ const nev = clone(on); nev.groups.passes.neverEsri = false;
 assert.strictEqual(decide(nev, ctx('/passes/blewett/')).neverEsri, false); n++;
 // the shipped file must keep the safe defaults
 assert.strictEqual(shipped.killSwitch, false);
-Object.keys(shipped.groups).forEach((g) => { assert.strictEqual(shipped.groups[g].engine, 'esri', g); assert.strictEqual(shipped.groups[g].neverEsri, true, g); n++; });
+Object.keys(shipped.groups).forEach((g) => { assert.strictEqual(shipped.groups[g].engine, g === 'group1' ? 'own' : 'esri', g); assert.strictEqual(shipped.groups[g].neverEsri, g === 'group1' ? false : true, g); n++; });
+// group 1: exactly these 10 pages are on our map; their neighbours and parents are not
+const g1 = shipped.groups.group1.paths;
+assert.strictEqual(g1.length, 10); n++;
+g1.forEach((p) => t('group1 on ' + p, decide(shipped, ctx(p)), 'own', 'group-own'));
+['/bridges/washington/', '/cameras/washington/', '/cameras/', '/road-conditions/oregon/', '/passes/snoqualmie/', '/ski/crystal-mountain/'].forEach((p) => t('group1 neighbour off ' + p, decide(shipped, ctx(p)), 'esri'));
+const gk = clone(shipped); gk.killSwitch = true;
+g1.forEach((p) => t('group1 kill ' + p, decide(gk, ctx(p)), 'esri', 'kill-switch'));
+const gp = clone(shipped); gp.groups.group1.pageOff = [g1[0]];
+t('group1 pageOff', decide(gp, ctx(g1[0])), 'esri', 'page-off');
 console.log('map-switch decision tests: ' + n + ' passed');

@@ -53,13 +53,13 @@
     var neverEsri = g ? g.neverEsri !== false : true;
     var res = function (engine, reason) { return { engine: engine, reason: reason, group: name, neverEsri: neverEsri, timeoutMs: cfg.timeoutMs || 5000 }; };
     if (ctx.override === 'esri') return res('esri', 'override-esri');
+    if (g && (g.pageOff || []).indexOf(ctx.path) >= 0) return res('esri', 'page-off'); // beats ?map=own
+    if (g && g.states && g.states.length) {
+      var slug = ctx.stateSlug || pageSlug(g, ctx.path);
+      if (g.states.indexOf(slug) < 0) return res('esri', 'state-off'); // beats ?map=own
+    }
     if (ctx.override === 'own') return res('own', 'override-own');
     if (!g) return res('esri', 'no-group'); // a page outside every group never goes own
-    if ((g.pageOff || []).indexOf(ctx.path) >= 0) return res('esri', 'page-off');
-    if (g.states && g.states.length) {
-      var slug = ctx.stateSlug || pageSlug(g, ctx.path);
-      if (g.states.indexOf(slug) < 0) return res('esri', 'state-off');
-    }
     if (g.engine !== 'own') return res('esri', 'group-esri');
     var pct = typeof g.percent === 'number' ? g.percent : 100;
     if (ctx.bucket == null || ctx.bucket >= pct) return res('esri', 'bucket-out');
@@ -137,8 +137,10 @@
 
   function pickState(map, group, path) {
     var table = states || {}, slug = pageSlug(group || { paths: [] }, path), k, byName = null;
+    if (group && group.stateMap && group.stateMap[path] && table[group.stateMap[path]]) return table[group.stateMap[path]]; // set in config where the page has no state in its path
     if (root.MC_MAP_STATE && table[String(root.MC_MAP_STATE).toLowerCase()]) return table[String(root.MC_MAP_STATE).toLowerCase()];
-    for (k in table) if (table[k].n.toLowerCase().replace(/ /g, '-') === slug) byName = table[k];
+    var segs = path.split('/').filter(Boolean); segs.push(slug);
+    for (k in table) if (segs.indexOf(table[k].n.toLowerCase().replace(/ /g, '-')) >= 0) byName = table[k];
     if (byName) return byName;
     var c = map.getCenter(), best = null, bd = 1e9;
     for (k in table) {
@@ -204,35 +206,41 @@
     if (applied.indexOf(map) >= 0) return;
     var old = [];
     map.eachLayer(function (l) { if (root.L && l instanceof L.TileLayer && BASE_URL.test(l._url || '') && !/nexrad|mesonet/.test(l._url)) old.push(l); });
-    if (!old.length) return;
+    if (!old.length) { // base layer not added yet: try again when a base tile layer arrives
+      if (!map.__mcWait) { map.__mcWait = 1; map.on('layeradd', function h(e) { if (e.layer && e.layer._url && BASE_URL.test(e.layer._url) && !/nexrad|mesonet/.test(e.layer._url)) { map.off('layeradd', h); map.__mcWait = 0; applyOwn(map, dec, group); } }); }
+      return;
+    }
     applied.push(map);
     var st = pickState(map, group, location.pathname);
     if (!st) { report('skip', { reason: 'state-not-built', path: location.pathname }); return; }
-    var done = false, tileOk = false, errs = 0, glLayer = null, timer = null;
+    var done = false, tileOk = false, errs = 0, late = 0, glLayer = null, timer = null;
     var fail = function (reason) {
       if (done) return; done = true; clearTimeout(timer);
       report('fallback', { reason: reason, path: location.pathname, neverEsri: dec.neverEsri });
       try { if (glLayer) map.removeLayer(glLayer); } catch (e) {}
       if (dec.neverEsri) { notice(map, 'The base map did not load. The alerts and cameras on this page still work.'); return; }
       old.forEach(function (l) { restore(l); if (!map.hasLayer(l)) l.addTo(map); });
+      try { if (style.parentNode) style.parentNode.removeChild(style); } catch (e) {}
     };
     if (dec.neverEsri) old.forEach(function (l) { map.removeLayer(l); neuter(l); });
     var style = document.createElement('style');
     style.textContent = '.mc-style{display:none!important}'; // Satellite, Terrain and Dark are Esri tiles
     document.head.appendChild(style);
+    timer = setTimeout(function () { if (!tileOk) fail('timeout'); }, dec.timeoutMs || 5000); // covers library load too
     loadLibs().then(function () {
+      if (done) return;
       if (!hasWebGL()) { fail('no-webgl'); return; }
       glLayer = L.maplibreGL({ padding: 0.3, style: buildStyle(st), attribution: st.attr + ' (MileCheck map)' });
       glLayer.addTo(map);
       var gl = glLayer.getMaplibreMap();
-      gl.on('error', function (e) { try { console.warn('[map-switch] gl error ' + (e && e.error && e.error.message)); } catch (x) {} if (!tileOk && ++errs >= 3) fail('tile-errors'); });
+      gl.on('error', function (e) { try { console.warn('[map-switch] gl error ' + (e && e.error && e.error.message)); } catch (x) {} if (!tileOk) { if (++errs >= 3) fail('tile-errors'); } else if (++late >= 8) { done = false; fail('late-tile-errors'); } });
+      try { gl.getCanvas().addEventListener('webglcontextlost', function () { if (tileOk) done = false; fail('webgl-lost'); }); } catch (x) {}
       gl.on('data', function (e) {
         if (tileOk || done || e.dataType !== 'source' || !e.tile) return;
         tileOk = true; clearTimeout(timer);
         if (!dec.neverEsri) old.forEach(function (l) { if (map.hasLayer(l)) map.removeLayer(l); });
         root.dispatchEvent(new CustomEvent('mc-map-own-ready', { detail: { state: st.code } }));
       });
-      timer = setTimeout(function () { if (!tileOk) fail('timeout'); }, dec.timeoutMs || 5000);
     }).catch(function () { fail('library-load'); });
   }
 
