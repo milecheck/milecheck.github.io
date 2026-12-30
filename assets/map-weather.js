@@ -118,6 +118,7 @@
   // whole view. Asked for as f=json: with f=geojson a failed query comes back as an empty list, which would
   // read as "no warnings". An error, or a list cut short, is always said on the map.
   var WWA = 'https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/MapServer/1/query?where=1%3D1&geometryType=esriGeometryEnvelope&inSR=102100&outSR=4326&spatialRel=esriSpatialRelEnvelopeIntersects&outFields=prod_type,sig,ends,expiration&f=json';
+  var TOTAL = 'https://mapservices.weather.noaa.gov/eventdriven/rest/services/WWA/watch_warn_adv/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json';
   function warnings(o) {
     var map = o.map, group = o.group, run = 0, got = null;
     var until = function (r) { var t = Date.parse(r.ends); return isFinite(t) ? t : Date.parse(r.expiration); };
@@ -159,15 +160,23 @@
         var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 15000);
         return fetch(url, { signal: c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
           if (d.error || !Array.isArray(d.features)) throw new Error('query');
-          return d;
+          // While the service reloads its list, it answers "success" with nothing in it, or with only part of
+          // it. The country always has notices in force somewhere, so a short view is checked against the
+          // national total before the map says there are none.
+          if (d.features.length) return d;
+          return fetch(TOTAL, { signal: c.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (n) {
+            if (!(n.count >= 100)) throw new Error('reloading');
+            return d;
+          });
         }).finally(function () { clearTimeout(t); });
       };
-      // The service refuses a request now and then, in short bursts, so it is asked up to three times.
+      // Its list goes empty for 10 to 13 seconds at each reload (watched 2026-12-30), so it is asked up to five
+      // times over about 15 seconds.
       var tries = function (n) {
         return ask().catch(function (err) {
-          if (n >= 3 || me !== run) throw err;
+          if (n >= 5 || me !== run) throw err;
           o.say('Loading weather warnings');
-          return new Promise(function (go) { setTimeout(go, n * 1500); }).then(function () { return tries(n + 1); });
+          return new Promise(function (go) { setTimeout(go, 1000 + n * 1000); }).then(function () { return tries(n + 1); });
         });
       };
       tries(1).then(function (d) {
