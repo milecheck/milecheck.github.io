@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mockup: how long a road has been closed, and when it reopened</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- MOCKUP ONLY, for Leah's review. No live page links here and nothing here reads a feed.
+     Every time on this page is a sample. The words come from closure-words.js. Notes: NOTES.md -->
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f7f4ed;color:#1b2420;font:16px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;overflow-wrap:break-word}
+.mk{background:#2b2a26;color:#fff;padding:9px 16px;font-size:14px}.mk b{color:#ffd98a}
+main{max-width:1200px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:27px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;line-height:1.25;margin:34px 0 4px}main>p{margin:0 0 12px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,343px),1fr));gap:20px 18px}
+figure{margin:0;min-width:0}figcaption{font-size:14px;line-height:1.4;color:#46514b;margin:0 0 7px}figcaption b{display:block;font-size:16px;color:#0E1116}
+.sg{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;margin:0 0 3px;background:#e3ecf5;color:#1c4a73}.sg.me{background:#fdeccb;color:#7a4b00}
+.tvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr));gap:22px 18px}
+/* Pass page answer box, as the live pass pages draw it */
+.pa{background:#fff;border:1px solid #cfdad3;border-radius:14px;padding:14px 16px}.pa h3{font-size:17px;margin:0 0 4px;color:#56616b;font-weight:600}
+.pa .hd{margin:0;font-size:22px;line-height:1.3;font-weight:800;color:#475569}.pa .hd:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:2px}
+.pa .tm{margin:6px 0 0;font-size:18px;line-height:1.35;font-weight:700;color:#0E1116}.pa .nt{margin:2px 0 0;font-size:15px;color:#3b4650}
+.pa .ds{margin:8px 0 0;font-size:15px}.pa .up{margin:8px 0 0;padding-top:8px;border-top:1px solid #e8eeea;font-size:14px;color:#56616b}
+.closed .hd{color:#b91c1c}.trucks .hd,.held .hd{color:#a34b00}
+/* Road page stretch, as the live road pages draw it */
+.st{background:#fff;border:1px solid #dfe5e1;border-radius:12px;padding:12px;margin:0 0 10px;display:grid;grid-template-columns:86px 1fr;gap:0 10px}
+.st i{font-style:normal;font-weight:700;font-size:14px;text-align:center;border-radius:5px;padding:2px 4px;height:25px;background:#1b1b1b;color:#fff}.st i.sn{background:#6d3fb0}.st i.no{background:#e8edf1;color:#46514b}.st i.tr{background:#a34b00}
+.st b{font-size:17px;line-height:1.3}.st span{color:#56616b;font-size:14px}.st p{grid-column:1/-1;margin:8px 0 0;font-size:15px;line-height:1.4}.st .tm{font-size:17px;font-weight:700}.st .nt{margin-top:2px;color:#3b4650}
+/* TV board: the live board's own sizes, with vh and vw turned into parts of the frame */
+.tv{container-type:size;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px #cfc9b9}
+.tb{--panel:#fff;--line:#e0dbcd;--dim:#6b665b;--ink:#14140f;--green:#0f7a4f;--amber:#9a5f00;--red:#cf3320;--blue:#2f6ea0;height:100%;background:#f3f1e8;color:var(--ink);font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;letter-spacing:-.01em;display:flex;flex-direction:column;padding:5cqh 5cqw;gap:1.2cqh;line-height:1.25}
+.tb .head{display:flex;align-items:center;gap:1.2cqw}.tb .logo{width:2.2cqh;height:2.2cqh;border-radius:50%;background:var(--green)}.tb .h1{font-size:2.7cqh;font-weight:800}.tb .pb{font-size:1.7cqh;color:var(--dim);font-weight:600;font-style:italic}.tb .sp{flex:1}.tb .clock{font-size:2.8cqh;font-weight:800}.tb .live{font-size:1.7cqh;font-weight:800;letter-spacing:.14em;color:var(--green)}
+.tb .top{display:grid;grid-template-columns:1.15fr .85fr;gap:1.2cqw;height:27cqh}
+.tb .box{background:var(--panel);border:1px solid var(--line);border-radius:1cqh;padding:1.4cqh 1.6cqw;display:flex;flex-direction:column;justify-content:center;gap:.7cqh}
+.tb .sl{font-size:1.7cqh;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}.tb .sv{font-size:4.6cqh;font-weight:900;line-height:1;color:var(--green)}.tb .tm{font-size:3.7cqh;font-weight:800;line-height:1.1}.tb .sd{font-size:2.2cqh;font-weight:700;color:var(--dim);line-height:1.2}
+.tb .cam{background:#23241f;border-radius:1cqh;color:#cfcabb;display:flex;align-items:center;justify-content:center;font-size:2.2cqh;font-weight:700}
+.tb .bs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;min-height:0}.tb .bd{background:var(--panel);border:1px solid var(--line);border-radius:1cqh;overflow:hidden;display:flex;flex-direction:column}
+.tb .bh{display:flex;align-items:baseline;justify-content:space-between;padding:1.2cqh 1.4cqw;border-bottom:2px solid var(--line);font-size:2.4cqh;font-weight:900}.tb .bh em{font-style:normal;font-size:2.1cqh;font-weight:700;color:var(--dim)}
+.tb .rw{padding:1.5cqh 1.4cqw;display:grid;grid-template-columns:1fr auto;gap:1cqw}.tb .nm{font-size:3cqh;font-weight:800;line-height:1.15}.tb .im{font-size:2.5cqh;font-weight:600;line-height:1.22;margin-top:.7cqh}.tb .up{font-size:2.1cqh;font-weight:700;color:#5d584d;margin-top:.8cqh}
+.tb .rt{text-align:right;font-weight:900;font-size:2.4cqh;color:var(--red);white-space:nowrap}.tb .rt em{display:block;font-style:normal;color:var(--ink);font-size:2.4cqh}
+.tb .cs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:.9cqw;padding:1.4cqh 1.2cqw}.tb .cs .cam{align-items:flex-end;padding:1cqh .8cqw;justify-content:flex-start;font-size:2cqh;color:#fff}
+.tb .ft{display:flex;justify-content:space-between;font-size:1.9cqh;font-weight:700;color:var(--dim)}
+.tb.closed .sv{color:var(--red)}.tb.trucks .sv,.tb.held .sv,.tb.unknown .sv,.tb.trucks .rt{color:var(--amber)}
+.no{background:#fff;border:1px solid #cfdad3;border-radius:14px;padding:12px 16px;max-width:760px}.no ul{margin:4px 0 0;padding-left:20px}.no li{margin:5px 0}
+ol.pk{max-width:760px;padding-left:22px}ol.pk li{margin:9px 0}
+</style>
+</head>
+<body>
+<div class="mk"><b>Mockup, not live.</b> Every time and closure on this page is a sample.</div>
+<main>
+<h1>How long has it been closed? When did it open?</h1>
+<p>The same words would show on the TV boards, the pass pages, the road pages and the app.</p>
+<p><span class="sg">Main channel&rsquo;s suggestion</span> <span class="sg me">My suggestion</span> Labels show whose idea each one is. Nothing gets built until you say so.</p>
+
+<h2>On the store TV</h2><p>One new line in the big box, large enough to read from the counter.</p>
+<div class="tvs" id="tvs"></div>
+
+<h2>On the pass pages</h2><p>The new line sits right under the answer.</p>
+<div class="grid" id="pass"></div>
+
+<h2>On the road pages</h2><p>The same line, on the stretch that&rsquo;s closed.</p>
+<div class="grid" id="road"></div>
+
+<h2>Where I&rsquo;d leave the timer off</h2>
+<div class="no"><span class="sg me">My suggestion</span><ul>
+<li><b>Ramps, single lanes and drawbridges.</b> The road itself is open.</li>
+<li><b>Planned work that hasn&rsquo;t started,</b> or whose planned end has passed while it&rsquo;s still listed.</li>
+<li><b>Work that closes and opens every night.</b> One long count would be wrong most of the day.</li>
+<li><b>Roadside signs.</b> They say what&rsquo;s happening, not when it began.</li>
+<li><b>Any guess at when it will open.</b> A road closed for 8 hours isn&rsquo;t &ldquo;almost done.&rdquo; We&rsquo;d show the DOT&rsquo;s own estimate, or nothing.</li></ul></div>
+
+<h2>Your picks</h2>
+<ol class="pk">
+<li><b>A closure drops off the DOT&rsquo;s list, but nobody says it opened:</b> &ldquo;Reopened&rdquo; or &ldquo;No longer listed as closed&rdquo;? I suggest the second, because a list can drop a road that&rsquo;s still shut.</li>
+<li><b>We only know when we first saw it:</b> &ldquo;Closed since at least 10:15 PM&rdquo;, or no time? I suggest &ldquo;at least&rdquo;.</li>
+<li><b>Trucks-only closures:</b> show the time too? I suggest yes, in orange, always saying &ldquo;to trucks&rdquo;.</li>
+<li><b>Traffic held:</b> show a time? I suggest not yet. The DOTs announce holds on signs, and signs carry no start time.</li>
+<li><b>Closed longer than two days:</b> hours or the date? I suggest the date.</li>
+</ol>
+</main>
+<script src="closure-words.js"></script>
+<script>
+var T = function (s) { return s + '-08:00'; }, L = { tz: 'America/Los_Angeles' };
+var MAIN = '<span class="sg">Main channel&rsquo;s suggestion</span>', ME = '<span class="sg me">My suggestion</span>';
+var B = { status: 'closed', who: 'all', kind: 'closed', dotTimeKind: 'actual', dotClosedAt: T('2026-12-29T22:15:00'), firstSeenClosedAt: T('2026-12-29T22:27:00'), dotUpdatedAt: T('2026-12-30T01:17:00'), lastGoodCheckAt: T('2026-12-30T01:30:00') };
+var NIGHT = T('2026-12-30T01:35:00'), MORN = T('2026-12-30T08:05:00');
+var WA = { road: 'US 2', pass: 'Stevens Pass', dot: 'WSDOT', box: 'US 2 · near Stevens Pass, Washington', why: 'US 2 is closed in both directions at Stevens Pass for avalanche control.', west: 'toward Skykomish and Everett', east: 'toward Coles Corner and Wenatchee' };
+var CA = { road: 'I-80', pass: 'Donner Pass', dot: 'Caltrans', box: 'I-80 · near Donner Pass, California', why: 'I-80 eastbound is closed to trucks at Colfax because of snow.', west: 'toward Colfax and Sacramento', east: 'toward Truckee and Reno' };
+var S = {
+  exact: { p: WA, now: NIGHT, r: {}, cap: 'The DOT gave a closing time', by: MAIN, hd: 'Closure reported on US 2 near mile 64.', sv: 'CLOSURE REPORTED', up: '18 min ago' },
+  seen: { p: WA, now: NIGHT, r: { dotClosedAt: null, firstSeenClosedAt: T('2026-12-29T22:15:00') }, cap: 'We only know when we first saw it', by: MAIN, hd: 'Closure reported on US 2 near mile 64.', sv: 'CLOSURE REPORTED', up: '18 min ago' },
+  open: { p: WA, now: MORN, r: { status: 'reopened', endedAt: T('2026-12-30T06:40:00') }, cap: 'The DOT said it reopened', by: MAIN, hd: 'No closures listed.', sv: 'NO CLOSURES REPORTED', up: '4 min ago', open: 1 },
+  off: { p: WA, now: MORN, r: { status: 'off_list', endedAt: T('2026-12-30T06:40:00') }, cap: 'It just dropped off the DOT’s list', by: ME, hd: 'No closures listed.', sv: 'NO CLOSURES REPORTED', up: '4 min ago', open: 1 },
+  down: { p: WA, now: T('2026-12-30T06:20:00'), r: { status: 'unknown', lastGoodCheckAt: T('2026-12-30T05:50:00') }, cap: 'The DOT’s feed stops answering', by: ME, hd: 'We can’t tell right now.', sv: 'REPORTS UNAVAILABLE', up: '', open: 1 },
+  trucks: { p: CA, now: T('2026-12-25T05:30:00'), r: { who: 'trucks', dotClosedAt: T('2026-12-25T02:40:00'), firstSeenClosedAt: T('2026-12-25T02:52:00'), dotUpdatedAt: T('2026-12-25T05:20:00') }, cap: 'Closed to trucks only', by: ME, hd: 'Truck closure on I-80 near Colfax.', sv: 'TRUCK CLOSURE REPORTED', up: '10 min ago' },
+  held: { p: CA, now: NIGHT, r: { kind: 'held', dotClosedAt: null, firstSeenClosedAt: null }, cap: 'Traffic held, from a roadside sign', by: ME, hd: 'Traffic held near Donner Pass.', sv: 'TRAFFIC HELD', up: '5 min ago', why: 'The sign says “Spinouts holding traffic.”' },
+  again: { p: WA, now: T('2026-12-30T10:20:00'), r: { dotClosedAt: T('2026-12-30T09:05:00'), firstSeenClosedAt: T('2026-12-30T09:10:00'), previous: { reopenedAt: T('2026-12-30T06:40:00') } }, cap: 'It opened, then closed again', by: ME, hd: 'Closure reported on US 2 near mile 64.', sv: 'CLOSURE REPORTED', up: '6 min ago' },
+  season: { p: { road: 'SR 410', pass: 'Chinook Pass', dot: 'WSDOT' }, now: NIGHT, r: { kind: 'seasonal', dotClosedAt: T('2026-11-18T09:00:00'), firstSeenClosedAt: T('2026-11-18T09:12:00') }, cap: 'Closed every winter', by: MAIN, hd: 'Closure reported on SR 410.', up: '', why: 'It opens again in spring, when WSDOT clears the snow.' }
+};
+function rec(s) { var r = {}; for (var k in B) r[k] = B[k]; for (k in s.r) r[k] = s.r[k]; return r; }
+function say(k) { var s = S[k]; return ClosureWords.words(rec(s), Date.parse(s.now), { tz: L.tz, dot: s.p.dot }); }
+function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function clk(t) { return new Date(t).toLocaleString('en-US', { timeZone: L.tz, hour: 'numeric', minute: '2-digit' }); }
+function fig(k, body) { var s = S[k]; return '<figure id="' + body[0] + '-' + k + '"><figcaption>' + s.by + '<b>' + esc(s.cap) + '</b></figcaption>' + body[1] + '</figure>'; }
+function pass(k) {
+  var s = S[k], w = say(k), main = w.main;
+  return fig(k, ['pass', '<div class="pa ' + w.tone + '"><h3>Is ' + s.p.pass + ' open today?</h3><p class="hd">' + esc(s.hd) + '</p>' + (main === 'Traffic held' ? '' : '<p class="tm">' + esc(main) + '</p>') + (w.note ? '<p class="nt">' + esc(w.note) + '</p>' : '') +
+    (s.open ? '' : '<p class="ds">' + esc(s.why || s.p.why) + '</p>') + '<p class="up">' + (s.up ? s.p.dot + ' updated ' + s.up + '. ' : '') + (s.open ? 'No closure listed doesn’t guarantee the pass is open. ' : '') + 'Check ' + s.p.dot + ' before you leave.</p></div>']);
+}
+function tv(k) {
+  var s = S[k], w = say(k), p = s.p, short = ClosureWords.start(rec(s), Date.parse(s.now)).from === 'dot' ? w.main.split(',')[0].replace(/^Closed( to trucks)? /, '') : '';
+  var row = s.open ? '<div class="cs"><div class="cam">Camera · 1 mi</div><div class="cam">Camera · 8 mi</div></div>' : '<div class="rw"><div><div class="nm">' + (k === 'trucks' ? 'Trucks only · Colfax' : 'Closure · ' + p.pass) + '</div><div class="im">' + esc(p.why) + '</div><div class="up">' + p.dot + ' updated ' + s.up + '</div></div><div class="rt">CLOSED<em>' + esc(short) + '</em></div></div>';
+  return fig(k, ['tv', '<div class="tv"><div class="tb ' + w.tone + '"><div class="head"><span class="logo"></span><span class="h1">Your store name</span><span class="pb">powered by MileCheck</span><span class="sp"></span><span class="pb">Sample times</span><span class="clock">' + clk(s.now) + '</span><span class="live"' + (k === 'down' ? ' style="color:var(--amber)">RECONNECTING' : '>● LIVE') + '</span></div>' +
+    '<div class="top"><div class="box"><span class="sl">' + esc(p.box) + '</span><span class="sv">' + s.sv + '</span><span class="tm">' + esc(w.main) + '</span><span class="sd">' + esc(w.note) + '</span></div><div class="cam">Camera picture goes here</div></div>' +
+    '<div class="bs"><div class="bd"><div class="bh"><span style="color:var(--green)">◀ WEST OF HERE</span><em>' + p.west + '</em></div>' + row + '</div><div class="bd"><div class="bh"><span style="color:var(--blue)">EAST OF HERE ▶</span><em>' + p.east + '</em></div><div class="cs"><div class="cam">Camera · 1 mi</div><div class="cam">Camera · 21 mi</div></div></div></div>' +
+    '<div class="ft"><span>' + (k === 'down' ? 'Trying WSDOT again every minute' : p.dot + ' road reports') + '</span><span>MileCheck app: scan for your phone</span></div></div></div>']);
+}
+function stretch(tag, cls, name, sub, w, line) { return '<div class="st"><i class="' + cls + '">' + tag + '</i><div><b>' + name + '</b><br><span>' + sub + '</span></div>' + (w ? '<p class="tm">' + esc(w.main) + '</p>' + (w.note ? '<p class="nt">' + esc(w.note) + '</p>' : '') : '') + '<p>' + line + '</p></div>'; }
+function road(k, cap, x) { return '<figure id="road-' + k + '"><figcaption><b>' + cap + '</b></figcaption>' + stretch('No report', 'no', 'Seattle to North Bend', 'Issaquah', null, 'No road surface report from WSDOT on this stretch.') + x + '</figure>'; }
+document.getElementById('tvs').innerHTML = ['exact', 'open', 'seen', 'trucks', 'down'].map(tv).join('');
+document.getElementById('pass').innerHTML = ['exact', 'seen', 'open', 'off', 'down', 'again', 'trucks', 'held', 'season'].map(pass).join('');
+document.getElementById('road').innerHTML = road('exact', 'I-90, while it’s closed', stretch('Closed', '', 'Snoqualmie Pass', 'North Bend to Cle Elum', say('exact'), 'I-90 is closed in both directions for avalanche control. WSDOT updated 18 min ago.')) +
+  road('open', 'I-90, after it opens', stretch('Snow', 'sn', 'Snoqualmie Pass', 'North Bend to Cle Elum', say('open'), 'Compact snow and ice on the road. WSDOT updated 4 min ago.'));
+</script>
+</body>
+</html>
