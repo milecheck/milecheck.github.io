@@ -50,6 +50,11 @@
   .bhd .dir{font-size:2.4vh;font-weight:900;letter-spacing:.04em}
   .bhd.west .dir{color:var(--green)}.bhd.east .dir{color:var(--blue)}
   .bhd .to{font-size:2.1vh;font-weight:700;color:var(--dim)}
+  .quiet{flex:1;min-height:0;display:flex;gap:.8vw;padding:1.2vh 1vw}
+  .camslot{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;border-radius:1vh;background:#e4dfd1;border:1px solid var(--line)}
+  .camslot img{position:absolute;top:0;left:0;width:100%;height:calc(100% - 5.6vh);object-fit:contain;display:block}
+  .camslot .hc{position:absolute;left:0;right:0;bottom:0;height:5.6vh;display:flex;flex-direction:column;justify-content:center;padding:0 .8vw;background:#11130f;color:#fff;line-height:1.2}
+  .camslot .hc b{font-size:2vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camslot .hc .mi{font-size:1.8vh;color:#d8d3c5;font-weight:700;white-space:nowrap}
   .rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
   .row{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1vw;padding:0 1.4vw;border-bottom:1px solid var(--line)}
   .row:nth-child(even){background:#faf8f1}
@@ -433,9 +438,9 @@ function renderRows(elId, list, side) {
   rowCams[elId] = sideCams.length ? "Cameras: " + sideCams.join(" \xB7 ") : "";
   if (!total) {
     delete rowFrames[elId];
-    el.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 22px">' + list.slice(0, 2).map((x) => {
+    el.innerHTML = '<div class="quiet">' + list.slice(0, 2).map((x) => {
       const d = Math.round(Math.abs(x.mp - P.mile));
-      return '<div style="position:relative;border-radius:10px;overflow:hidden;background:#1d1d1a;aspect-ratio:4/3"><img src="' + CAM_BASE + encodeURIComponent(x.file) + "&t=" + Math.floor(Date.now() / 6e4) + `" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.visibility='hidden'"><div style="position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:20px">\u{1F4F7} ` + escapeText(x.name) + ' <span style="opacity:.8;font-weight:500">\xB7 ' + (d < 1 ? "here" : d + " mi") + "</span></div></div>";
+      return '<div class="camslot"><img src="' + CAM_BASE + encodeURIComponent(x.file) + "&t=" + Math.floor(Date.now() / 6e4) + `" alt="" onerror="this.style.visibility='hidden'"><div class="hc"><b>` + escapeText(x.name) + '</b><span class="mi">' + (d < 1 ? "here" : d + " mi") + "</span></div></div>";
     }).join("") + "</div>";
     return;
   }
