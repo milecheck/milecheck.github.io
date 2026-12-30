@@ -59,9 +59,6 @@
     .section-h2,section h2{font-family:var(--serif);font-weight:650;font-size:clamp(28px,3.8vw,42px);letter-spacing:-.01em;margin:12px 0 0}
 
     /* ---- header on the dusk scene ---- */
-    .scene{position:relative;overflow:hidden;color:#fff;
-      background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 46%,var(--sky3) 78%,#d99a6c 100%)}
-    .scene .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.7)}
     .site-header{position:relative;z-index:20}
     .header-inner{display:flex;align-items:center;height:62px;gap:16px}
     .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:#fff;text-decoration:none}
@@ -83,61 +80,17 @@
     }
 
     /* ---- hero ---- */
-    .hero-grid{position:relative;display:grid;grid-template-columns:1.4fr .6fr;gap:14px;align-items:end;padding-top:46px}
-    @media (max-width:840px){.hero-grid{grid-template-columns:1fr;text-align:center;padding-top:16px}}
-    .eyebrow{display:inline-block;font:600 12px var(--mono);letter-spacing:.1em;border:1.5px solid rgba(255,255,255,.8);padding:5px 10px;transform:rotate(-1deg);color:#fff;margin:0}
-    .hero-h1{font-family:var(--serif);font-weight:650;font-size:clamp(36px,5.4vw,60px);line-height:1.07;letter-spacing:-.01em;margin:20px 0 0;max-width:22ch;color:#fff}
-    @media (max-width:840px){.hero-h1{margin-left:auto;margin-right:auto}}
-    .hero-sub{margin:16px 0 0;font-size:16px;color:rgba(255,255,255,.85);max-width:46ch}
-    @media (max-width:840px){.hero-sub{margin-left:auto;margin-right:auto}}
-    .hero-icp{margin:14px 0 0;font:600 13px var(--mono);letter-spacing:.06em;color:#ffd479}
-    .hero-trust{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72);max-width:46ch}
-    @media (max-width:840px){.hero-trust{margin-left:auto;margin-right:auto}}
-    .hero-trust a{color:inherit;text-decoration:underline;display:inline-block;padding:10px 2px}
-    .hero-carplay{display:inline-block;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#ffd479;margin:14px 0 0}
-    .hero-ctas{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-    @media (max-width:840px){.hero-ctas{justify-content:center}}
     .btn{padding:13px 22px;font:600 14.5px var(--mono);text-decoration:none;border:2px solid #fff;display:inline-block;color:#fff;cursor:pointer}
     .btn-primary{background:var(--safety);color:#23261f;border-color:var(--safety)}
-    .hero-fineprint{margin:16px 0 0;font-size:13px;color:rgba(255,255,255,.68);max-width:44ch}
-    @media (max-width:840px){.hero-fineprint{margin-left:auto;margin-right:auto}}
-    .hero-fineprint strong{color:#ffd479}
-    .hero-fineprint a{display:inline-block;padding:10px 2px}
-    .hero-features{margin:12px 0 56px;max-width:46ch;font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.6)}
-    @media (max-width:840px){.hero-features{margin-left:auto;margin-right:auto}}
-    .hero-copy{padding-bottom:28px}
-    .hero-roy{align-self:end;margin-bottom:-5px}
-    .hero-roy img{width:min(280px,80%);display:block;margin:0 auto}
-    @media (max-width:768px){.hero-roy{display:none}}
 
     /* ---- immediate highway tools ---- */
     /* home sponsor line: small, one line, in the highway-tools band (Leah 10/27) */
-    .home-spon .spon.spon-house{min-height:0;margin:0;padding:6px 12px;gap:10px;flex-wrap:nowrap;background:transparent;border-color:var(--rule)}
-    .home-spon .spon.spon-house .spon-roy{height:30px}
-    .home-spon .spon.spon-house .spon-body{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:10px}
-    .home-spon .spon.spon-house .spon-text{font-size:13px;color:var(--ink)}
-    .home-spon .spon.spon-house .spon-text strong{font-weight:600;color:inherit}
-    .home-spon .spon.spon-house .spon-cta{font-size:13px;margin-left:auto}
-    .home-spon{padding:14px 0;background:var(--paper)}
-    .highway-tools{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);background:var(--paper);padding:32px 0}
-    .highway-tools-inner{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-    .location-tool{display:block;color:var(--ink);text-decoration:none;padding:8px 0}
-    .location-tool h2{font:650 clamp(25px,3vw,32px)/1.2 var(--serif);margin:0 0 10px}
-    .location-tool span{display:inline-block;background:var(--safety);color:var(--ink);padding:11px 16px;font:600 14px var(--mono)}
-    .location-tool:hover span{text-decoration:underline}
-    .highway-search label{display:block;font-weight:600;margin-bottom:8px}
-    .highway-search-row{display:flex;gap:8px}
-    .highway-search input{min-width:0;width:100%;padding:12px;border:1px solid var(--ink2);background:#fff;color:var(--ink);font:16px var(--sans)}
-    .highway-search button{border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:600 13px var(--mono);padding:10px 16px;cursor:pointer;white-space:nowrap}
-    .highway-tool-links{font-size:14px;margin:14px 0 0;line-height:1.8}
-    .highway-tool-links a{color:var(--green);font-weight:600}
     .home-report{padding:26px 0;background:var(--paper2)}
     .home-report p{margin:0;font-size:16px;line-height:1.5}
     .home-report a{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
     .home-report .home-report-signup{margin-top:6px;font-size:15px}
     .home-report .home-report-signup a{font-weight:500}
     .aws-member{display:inline-block;white-space:nowrap}
-    @media(max-width:700px){.highway-tools-inner{grid-template-columns:1fr;gap:24px}.highway-tools{padding:26px 0}.highway-search-row{flex-wrap:wrap}.highway-search button{width:100%}}
 
     /* ---- generic sections ---- */
     section{padding:56px 0}
@@ -145,13 +98,6 @@
     .lede,.mp-sub{margin:12px 0 0;font-size:15.5px;color:var(--ink2);max-width:62ch}
 
     /* ---- logbook entries ---- */
-    .entries{margin-top:30px}
-    .entry{display:grid;grid-template-columns:96px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--rule)}
-    @media (max-width:640px){.entry{grid-template-columns:1fr;gap:6px}}
-    .entry .no{font:600 14px var(--mono);color:var(--ink2)}
-    .entry h3{margin:0;font-family:var(--serif);font-size:20px;font-weight:650}
-    .entry p{margin:6px 0 0;font-size:15.5px;color:var(--ink2);max-width:66ch}
-    .entry .tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.1em;border:1.5px solid var(--green);color:var(--green);padding:2px 7px;margin-left:8px;vertical-align:2px}
 
     /* ---- link rows (live maps + routes) ---- */
     .linklist{margin-top:28px;border-top:1px solid var(--rule)}
@@ -161,9 +107,6 @@
     .linkrow h3{margin:0;font-family:var(--serif);font-size:20px;font-weight:650}
     .linkrow p{margin:4px 0 0;font-size:14.5px;color:var(--ink2);max-width:62ch}
     .linkrow .go{font-size:20px;color:var(--green)}
-    #livemaps .linkrow{grid-template-columns:150px 1fr;padding:14px 0}
-    @media (max-width:700px){#livemaps .linkrow{grid-template-columns:1fr;gap:4px}}
-    #livemaps .linkrow h3 .go{font-size:18px;margin-left:6px}
     .linkrow:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
     .more-guides{margin-top:22px}
     .more-guides summary{cursor:pointer;font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green);list-style:none}
@@ -174,17 +117,6 @@
     .basics a{color:var(--green);font-weight:600}
 
     /* ---- screenshots ---- */
-    .screens{border-top:2px solid var(--ink);background:var(--paper2)}
-    .carousel-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 32px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:center}
-    .carousel-track::-webkit-scrollbar{display:none}
-    @media (max-width:700px){.carousel-track{justify-content:flex-start}}
-    .carousel-card{flex-shrink:0;width:190px;scroll-snap-align:center}
-    .cc-phone{border-radius:28px;background:#23261f;padding:6px;box-shadow:0 14px 40px rgba(35,38,31,.25);margin-bottom:14px}
-    .cc-phone-inner{border-radius:22px;overflow:hidden;background:#fff;aspect-ratio:1284/2778}
-    .cc-phone-inner img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-    .cc-eyebrow{font:600 10px var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.14em;margin-bottom:5px}
-    .cc-title{font-family:var(--serif);font-size:15px;font-weight:650;color:var(--ink);margin-bottom:4px}
-    .cc-sub{font-size:12px;color:var(--ink2);line-height:1.5}
 
     /* ---- prose bands ---- */
     .prose{margin:14px 0 0;font-size:16.5px;line-height:1.7;color:var(--ink2);max-width:70ch}
@@ -342,6 +274,82 @@
     .dl-ios{background:var(--ink);color:var(--paper)}
     .dl-android{background:var(--safety);color:#23261f;border-color:var(--safety);margin-bottom:0}
     #dlClose{position:absolute;top:10px;right:14px;border:0;background:none;font-size:24px;color:var(--ink2);cursor:pointer;line-height:1}
+    
+    /* ---- sky and glass first screens (2026-12-30) ---- */
+    :root{--paper:#f4f8fa;--paper2:#edf4f7;--rule:#c3cfd6;--hi:#0B1420;--hi2:#33424f}
+    .hs-w{width:min(1200px,100% - 40px);margin-inline:auto}
+    .hs-hero{position:relative;display:flex;flex-direction:column;color:var(--hi);background:#7DB7E2;padding-top:12px}
+    .hs-sky,.hs-night{position:absolute;inset:0;overflow:hidden;display:block}
+    .hs-sky img,.hs-night img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
+    .hs-hero h1,.hs-maps h2,.hs-maps h3,.hs-app h2,.hs-card strong{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+    .hs-top{position:relative;padding:0;flex:1;display:flex}
+    .hs-first{position:relative;min-height:556px;padding-bottom:64px}
+    .hs-copy{position:relative;z-index:1;padding-top:clamp(36px,7vh,84px);max-width:700px}
+    .hs-hero h1{font-size:clamp(34px,4.7vw,58px)}
+    .hs-copy p{font-size:19px;line-height:1.55;margin:18px 0 0;max-width:30em}
+    .hs-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .hs-b{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:18px;font-weight:700;font-size:17px;text-decoration:none;background:#f0ab1d;color:#17130a;box-shadow:0 8px 22px rgba(11,20,32,.22)}
+    .hs-g{background:rgba(250,252,253,.72);color:var(--hi);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+    .hs-b:active,.hs-card:active,.hs-tile:active{transform:scale(.985)}
+    .hs-hero a:focus-visible,.hs-hero button:focus-visible,.hs-dock a:focus-visible,.hs-maps a:focus-visible{outline:3px solid #1769d1;outline-offset:3px}
+    .hs-roy{position:absolute;right:3%;bottom:92px;height:270px;width:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25))}
+    .hs-dock{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-56px;padding:0}
+    .hs-card,.hs-tile{display:flex;border-radius:18px;color:var(--hi);text-decoration:none;border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(11,20,32,.12),0 12px 32px rgba(11,20,32,.12);transition:transform .2s ease-out,box-shadow .2s ease-out}
+    @media(hover:hover){.hs-card:hover,.hs-tile:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(11,20,32,.18)}}
+    .hs-card{align-items:center;gap:14px;padding:10px;background:#fff}
+    .hs-card img{width:92px;height:92px;flex:none;border-radius:12px;object-fit:cover}
+    .hs-card>span{min-width:0}.hs-card strong{display:block;font-size:17px}
+    .hs-card span span{display:block;color:var(--hi2);font-size:14px;line-height:1.45;margin-top:3px}
+    .hs-maps{padding:44px 0 54px;background:linear-gradient(#f4f8fa,#edf4f7);color:var(--hi);margin-top:-1px}
+    .hs-maps h2,.hs-app h2{font-size:clamp(32px,4.4vw,50px);margin:0}
+    .hs-sub{color:var(--hi2);font-size:19px;line-height:1.55;margin:12px 0 30px;max-width:36em}
+    .hs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .hs-tile{align-items:flex-start;gap:13px;padding:15px 16px;background:rgba(255,255,255,.86)}
+    .hs-tile>span{min-width:0}.hs-tile h3{font-size:18px}
+    .hs-tile p{color:var(--hi2);font-size:14.5px;line-height:1.45;margin:3px 0 0}
+    .hs-tile svg{flex:none;width:40px;height:40px;border-radius:12px;padding:9px;background:linear-gradient(#d5e9f4,#b3d3e4);color:#133c52}
+    .hs-more{margin:14px 0 0;font-size:15px;color:var(--hi2)}
+    .hs-more a{display:inline-flex;align-items:center;min-height:44px;margin-left:16px;color:inherit;font-weight:600}
+    .hs-app{position:relative;overflow:hidden;color:#fff;background:#0a1d30;border-radius:32px 32px 0 0;padding:36px 0 0;margin-top:-32px}
+    .hs-app .hs-w{position:relative}.hs-app .hs-sub{color:#d3dce2;margin:8px 0 22px}.hs-app h2{color:#fff}
+    .hs-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+    .hs-ph figure{margin:0;display:flex;flex-direction:column;min-width:0}
+    .hs-ph figcaption{flex:1;padding:16px 20px;border-radius:20px;background:rgba(12,22,32,.62);border:1px solid rgba(255,255,255,.2)}
+    .hs-ph b{display:block;font-size:19px;line-height:1.3;margin-bottom:4px}
+    .hs-ph span{display:block;color:#d3dce2;font-size:16px;line-height:1.45}
+    .hs-ph img{display:block;flex:none;width:min(270px,100%);height:auto;aspect-ratio:270/430;object-fit:cover;object-position:top;margin:18px auto 0;border-radius:34px 34px 0 0;border:7px solid #0a141c;border-bottom:0;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 -10px 60px rgba(90,180,210,.25)}
+    .home-report .more-guides{margin-top:14px}.home-report .more-guides summary{min-height:44px;display:flex;align-items:center;gap:6px}
+    @media(min-width:641px){.hs-card>span{align-self:flex-start;padding-top:8px}}
+    [data-panel="home"] .container{width:min(1200px,100% - 40px);max-width:none;padding-inline:0}
+    .hs-hero .mc-ts{border-color:rgba(11,20,32,.22);border-radius:12px}
+    /* shared header as a glass bar, this page only */
+    .hs-hero .mc-site-header{top:12px;width:min(1200px,100% - 40px);margin:0 auto;border:1px solid rgba(255,255,255,.6);border-radius:20px;background:rgba(250,252,253,.72);color:var(--hi);box-shadow:0 6px 24px rgba(11,20,32,.12);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+    .hs-hero .mc-site-header .mc-header-inner{min-height:58px;padding:0 10px 0 16px}
+    .hs-hero .mc-site-header .mc-brand,.hs-hero .mc-site-header .mc-primary-nav a,.hs-hero .mc-site-header .mc-primary-nav a:hover{color:var(--hi)}
+    .hs-hero .mc-site-header .mc-primary-nav a[aria-current]{color:#0f5a3b}
+    .hs-hero .mc-site-header .mc-primary-nav .mc-nav-cta,.hs-hero .mc-site-header .mc-primary-nav .mc-nav-cta:hover{background:var(--hi);border:0;border-radius:14px;color:#fff;padding:0 16px;font-size:14px}
+    .hs-hero .mc-site-header .mc-nav-toggle{border:0;color:var(--hi)}
+    .hs-hero .mc-site-header a:focus-visible,.hs-hero .mc-site-header button:focus-visible{outline-color:#1769d1}
+    @media(max-width:1152px){
+      .hs-hero .mc-site-header .mc-primary-nav{top:66px;background:#fff;color:var(--hi);border:0;border-radius:18px;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}
+      .hs-hero .mc-site-header .mc-primary-nav a{border-bottom-color:rgba(11,20,32,.1)}
+      .hs-hero .mc-site-header .mc-primary-nav .mc-nav-cta{padding:10px 16px}
+    }
+    @media(max-width:1000px){
+      .hs-first{min-height:446px}.hs-roy{height:215px;bottom:86px}.hs-copy{padding-top:36px}
+      .hs-dock,.hs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(min-width:641px) and (max-width:1000px){.hs-ph{gap:14px}.hs-ph figcaption{padding:14px}.hs-ph b{font-size:17px}.hs-ph span{font-size:15px}}
+    @media(max-width:640px){
+      .hs-first{min-height:476px;padding-bottom:52px}.hs-copy{padding-top:34px}.hs-copy p{font-size:17px}
+      .hs-roy{height:138px;bottom:58px;right:-6px}
+      .hs-dock{width:calc(100% - 32px);margin-top:-40px;gap:10px}
+      .hs-card{flex-direction:column;align-items:flex-start;gap:8px}.hs-card img{width:72px;height:72px}.hs-card strong{font-size:clamp(12.5px,4vw,16px);white-space:nowrap}
+      .hs-maps{padding:32px 0 46px}.hs-grid{grid-template-columns:minmax(0,1fr)}.hs-more{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}.hs-more a{margin:0}
+      .hs-app{border-radius:24px 24px 0 0;padding-top:28px}
+      .hs-ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.hs-ph::-webkit-scrollbar{display:none}
+      .hs-ph figure{flex:0 0 78%;scroll-snap-align:center}
+    }
     </style>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does MileCheck do?","acceptedAnswer":{"@type":"Answer","text":"MileCheck shows road conditions from official state feeds across all 50 states (some publish work zones only). It also shows your nearest highway mile marker, live. New to mile markers? Mile markers vs. GPS — why both still matter →"}},{"@type":"Question","name":"Which states are covered?","acceptedAnswer":{"@type":"Answer","text":"Mile markers in all 50 states, plus kilometre markers on supported highways in 10 Canadian provinces and territories. State DOT and 511 feeds in all 50 states (some states publish work zones only). Road conditions for British Columbia, Alberta and Manitoba are on the website and in the app."}},{"@type":"Question","name":"Does it work without cell service?","acceptedAnswer":{"@type":"Answer","text":"Yes — mile markers are stored on your phone, so they work in dead zones. Live alerts need a connection."}},{"@type":"Question","name":"What’s included without a subscription, and what’s Premium?","acceptedAnswer":{"@type":"Answer","text":"Your current mile marker is included without a subscription. Premium costs $19.99/yr or $4.99/mo and includes a 2-week trial. It adds the live map, state DOT feeds and trip tools."}},{"@type":"Question","name":"Does it work with CarPlay and Android Auto?","acceptedAnswer":{"@type":"Answer","text":"Yes, both. The car screen shows your mile marker and route, weather, a crosswind warning, state DOT alerts ahead in a scrollable list, and trip start and stop. The phone app adds the map, alert filters and trip history."}},{"@type":"Question","name":"Do I need an account? What happens to my location data?","acceptedAnswer":{"@type":"Answer","text":"No sign-up, no email, no phone number — just open it and drive. Your mile marker is found on your device, not a server, so where you are never gets sent anywhere just to show you a mile marker. Trips you log stay on your device too — export or delete them any time from the Trips tab. Background tracking while your phone is locked is off by default and only turns on if you enable it. MileCheck doesn’t sell personal data. Read the full privacy policy →"}},{"@type":"Question","name":"Can my company license the data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mile marker file for all 50 states and 10 Canadian provinces and territories is available to license, and the API turns a GPS point into a highway and mile marker. Fleets on Geotab can add MileCheck today from the Geotab Marketplace. For API access, a data license or fleet licensing, email sales@milecheckapp.com. Every product and price is on MileCheck for business."}},{"@type":"Question","name":"Can I embed or republish MileCheck’s maps and data?","acceptedAnswer":{"@type":"Answer","text":"Contact us about embedding maps or republishing data: info@milecheckapp.com . Newsrooms and public-interest sites can ask to cite the data with credit and a link. Commercial use of the data or maps requires a license."}}],"@id":"https://milecheckapp.com/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
@@ -357,11 +365,8 @@
 </head>
 <body>
 
-  <div class="scene">
-    <div class="stars">
-      <i style="left:8%;top:110px"></i><i style="left:17%;top:190px"></i><i style="left:28%;top:95px"></i>
-      <i style="left:48%;top:150px"></i><i style="left:70%;top:120px"></i><i style="left:83%;top:220px"></i><i style="left:93%;top:105px"></i>
-    </div>
+  <div class="hs-hero">
+    <picture class="hs-sky" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture>
     <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
     <div class="mc-header-inner">
@@ -385,60 +390,65 @@
   </header>
 <!-- /site-nav:header -->
 
-    <!-- ============== HERO (Night Shift) ============== -->
-    <section data-panel="home" style="padding:0;">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">WEB · iOS · ANDROID</p>
-            <h1 class="hero-h1">Mile markers and road conditions for all 50 states.</h1>
-            <p class="hero-sub">Check DOT reports and highway cameras. Find your nearest mile marker on the web or in the app.</p>
-            <p class="hero-carplay">Now on CarPlay &amp; Android Auto</p>
-            <div class="hero-ctas">
-              <a href="/what-mile-marker-am-i-at/?go=1" class="btn btn-primary">FIND MY MILE MARKER</a>
-              <a href="/get/" data-dl class="btn">GET THE APP</a>
-            </div>
-            <p class="hero-trust">Live on the <a href="/partners/">Geotab Marketplace</a> &middot; <span class="aws-member">AWS Partner Network member</span></p>
-          </div>
-          <div class="hero-roy" aria-hidden="true">
-            <picture style="display:contents"><source type="image/avif" srcset="images/roy-nightshift.avif"><source type="image/webp" srcset="images/roy-nightshift.webp"><img width="629" height="1100" src="images/roy-nightshift.png" alt="Roy, MileCheck's road-crew badger, on the night shift"></picture>
-          </div>
+    <!-- ============== HERO (sky, 2026-12-30) ============== -->
+    <section data-panel="home" class="hs-top">
+      <div class="hs-w hs-first">
+        <div class="hs-copy">
+          <h1>Mile markers and road conditions across the US and Canada.</h1>
+          <p>Check DOT reports and highway cameras. Find your nearest mile or kilometer marker on the web or in the app.</p>
+          <div class="hs-btns"><a href="/what-mile-marker-am-i-at/?go=1" class="hs-b">Find my mile marker</a><a href="/get/" data-dl class="hs-b hs-g">Get the app</a></div>
         </div>
+        <img class="hs-roy" src="/assets/home/roy.webp" width="360" height="630" alt="Roy, MileCheck's road-crew badger">
       </div>
     </section>
   </div>
 
   <main>
-    <!-- ============== ADVERTISE LINE (Leah 10/27: replaces the mile-marker + search band) ============== -->
-    <section data-panel="home" class="home-spon" aria-label="Advertise">
-      <div class="container home-spon-inner">
+    <section data-panel="home" class="hs-dock hs-w" aria-label="Main maps">
+      <a class="hs-card" href="/maps/mile-markers/"><img src="/assets/home/card-miles.webp" width="320" height="320" alt="" decoding="async"><span><strong>Mile Marker Map</strong><span>Mile and kilometer markers across the US and Canada.</span></span></a>
+      <a class="hs-card" href="/closures/"><img src="/assets/home/card-closed.webp" width="320" height="320" alt="" decoding="async"><span><strong>Road Closures Map</strong><span>From live state DOT feeds.</span></span></a>
+      <a class="hs-card" href="/cameras/"><img src="/assets/home/card-camera.webp" width="320" height="320" alt="" decoding="async"><span><strong>Highway Cameras</strong><span>Live DOT cameras by state.</span></span></a>
+      <a class="hs-card" href="/passes/"><img src="/assets/home/card-pass.webp" width="320" height="320" alt="" decoding="async"><span><strong>Mountain Passes</strong><span>Snow conditions and chain rules, with cameras.</span></span></a>
+    </section>
+
+    
+
+    <!-- ============== LIVE ROAD MAPS ============== -->
+    <section data-panel="home" class="hs-maps" id="livemaps">
+      <div class="hs-w">
+        <h2 id="routes">Live road maps.</h2>
+        <p class="hs-sub">Built on the same data as the app, with no sign-in. Plus guides to the road itself.</p>
+        <div class="hs-grid">
+          <a class="hs-tile" href="/storms/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4 7.5l16 9M4 16.5l16-9"/></svg><span><h3>Where are the winter storms right now?</h3><p>Winter alerts by state, plus unusually high closure counts.</p></span></a>
+          <a class="hs-tile" href="/passes/grapevine/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l6-2 5 2 5-2v14l-5 2-5-2-6 2zM10 4v14M15 6v14"/></svg><span><h3>Grapevine and Tejon Pass</h3><p>I-5 traffic cameras and road conditions.</p></span></a>
+          <a class="hs-tile" href="/cameras/virginia/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h12v9H3zM15 11l6-3v9l-6-3"/></svg><span><h3>Virginia cameras</h3><p>VDOT cameras on a live map.</p></span></a>
+          <a class="hs-tile" href="/cameras/washington/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h12v9H3zM15 11l6-3v9l-6-3"/></svg><span><h3>Washington cameras</h3><p>WSDOT cameras on a live map.</p></span></a>
+          <a class="hs-tile" href="/corridors/i-5/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l6-2 5 2 5-2v14l-5 2-5-2-6 2zM10 4v14M15 6v14"/></svg><span><h3>I-5 road conditions</h3><p>Cameras and conditions from border to border.</p></span></a>
+          <a class="hs-tile" href="/passes/lookout/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L9 7l4 6 3-4 6 11z"/></svg><span><h3>Lookout Pass</h3><p>I-90 road conditions and cameras at the Idaho-Montana border.</p></span></a>
+          <a class="hs-tile" href="/mountains/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L9 7l4 6 3-4 6 11z"/></svg><span><h3>Mountain Visibility</h3><p>Is the mountain out right now? Rainier, Hood, Baker and more.</p></span></a>
+          <a class="hs-tile" href="/seattle-drawbridges/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V9m18 10V9M3 14h6l3-6m9 6h-6l-1-2"/></svg><span><h3>Seattle Drawbridges</h3><p>Live status for Ballard, Fremont, Montlake and more.</p></span></a>
+        </div>
+        <p class="hs-more">Also: <a href="/road-conditions/">Road conditions by state</a><a href="/passes/siskiyou/">Siskiyou Summit</a><a href="/chain-laws/">Chain laws</a><a href="/rest-areas/">Rest area rules</a><a href="/seasonal/">Seasonal closures</a></p>
+      </div>
+    </section>
+
+    <!-- ============== THE APP ============== -->
+    <section data-panel="home" class="hs-app" id="the-app">
+      <picture class="hs-night" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/night-sm.webp" width="860" height="1520"><source media="(max-width:1000px)" srcset="/assets/home/night-md.webp" width="1600" height="1024"><img src="/assets/home/night-xl.webp" width="2000" height="720" alt="" loading="lazy" decoding="async"></picture>
+      <div class="hs-w">
+        <h2>Mile markers and DOT alerts on your phone</h2>
+        <p class="hs-sub">Also on CarPlay &amp; Android Auto</p>
+        <div class="hs-ph" tabindex="0" role="group" aria-label="App screens">
+          <figure><figcaption><b>Your mile marker.</b><span>Shown to a tenth of a mile, with the next exit.</span></figcaption><img loading="lazy" decoding="async" src="/assets/home/app-mile.webp" width="640" height="1070" alt="Mile tab showing I-90 East, mile 54.7"></figure>
+          <figure><figcaption><b>Alerts ahead.</b><span>Live state DOT reports on chain requirements, crashes and closures.</span></figcaption><img loading="lazy" decoding="async" src="/assets/home/app-alerts.webp" width="640" height="1070" alt="Chains required alert on I-90"></figure>
+          <figure><figcaption><b>Wind on your highway.</b><span>Orange shows strong wind. The bar shows wind speed and mile markers.</span></figcaption><img loading="lazy" decoding="async" src="/assets/home/app-wind.webp" width="640" height="1070" alt="Map showing 32 mph wind on I-80 between mile 249 and 279"></figure>
+        </div>
       </div>
     </section>
 
     <section data-panel="home" class="home-report" aria-label="Monthly Highway Report">
       <div class="container"><p><a href="/blog/road-report-november-2026.html">Read the latest Highway Report &rarr;</a></p><p class="home-report-signup"><em><a href="#subscribe">Sign up to receive the monthly Highway Report</a></em></p></div>
-    </section>
-
-    <!-- ============== THE WEBSITE ============== -->
-    <section data-panel="home" class="alt" id="livemaps">
-      <div class="container">
-        <span class="section-label" id="routes">The website</span>
-        <h2 class="section-h2">Live maps for every state.</h2>
-        <p class="mp-sub">Built on the same data as the app, with no sign-in. Plus guides to the road itself.</p>
-        <div class="linklist">
-          <a class="linkrow" href="maps/mile-markers/"><span class="tag">&#9679; Live</span><span><h3>Mile Marker Map <span class="go">&rarr;</span></h3><p>Browse the mile markers of any highway in all 50 states.</p></span></a>
-          <a class="linkrow" href="closures/"><span class="tag">&#9679; Live</span><span><h3>Road Closures Map <span class="go">&rarr;</span></h3><p>Highway closures reported by state DOT feeds, all 50 states.</p></span></a>
-          <a class="linkrow" href="cameras/"><span class="tag">&#9679; Live</span><span><h3>Highway Cameras <span class="go">&rarr;</span></h3><p>Live DOT cameras in <!--cov:cameras.us_states-->45<!--/cov--> states.</p></span></a>
-          <a class="linkrow" href="passes/"><span class="tag">&#9679; <!--cov:pages.passes-->32<!--/cov--> passes</span><span><h3>Mountain pass conditions <span class="go">&rarr;</span></h3><p>Snoqualmie, Donner, the Grapevine, Siskiyou, Cajon.</p></span></a>
-          <a class="linkrow" href="road-conditions/"><span class="tag">&#9679; Live</span><span><h3>Road conditions by state <span class="go">&rarr;</span></h3><p>One page per state: live closures and crashes, cameras and passes.</p></span></a>
-          <a class="linkrow" href="chain-laws/"><span class="tag">&#9679; Rules</span><span><h3>Chain laws by state <span class="go">&rarr;</span></h3><p>Chain and traction rules for the western states and British Columbia.</p></span></a>
-          <a class="linkrow" href="rest-areas/"><span class="tag">&#9679; Rules</span><span><h3>Rest area rules by state <span class="go">&rarr;</span></h3><p>Time limits and overnight rules, with the official source.</p></span></a>
-          <a class="linkrow" href="seasonal/"><span class="tag">&#9679; Winter</span><span><h3>Seasonal road closures <span class="go">&rarr;</span></h3><p>Mountain roads that close every winter, and when they reopen.</p></span></a>
-          <a class="linkrow" href="mountains/"><span class="tag">&#9679; Live</span><span><h3>Mountain Visibility <span class="go">&rarr;</span></h3><p>Is the mountain out right now? Rainier, Hood, Baker, St. Helens, Denali and more.</p></span></a>
-          <a class="linkrow" href="seattle-drawbridges/"><span class="tag">&#9679; Live</span><span><h3>Seattle Drawbridges <span class="go">&rarr;</span></h3><p>Is the bridge up right now? Live status for Ballard, Fremont, Montlake, 1st Ave S and South Park.</p></span></a>
-          <a class="linkrow" href="maps/"><span class="tag">&#9679; All maps</span><span><h3>All live maps <span class="go">&rarr;</span></h3><p>Drawbridges, ferries, border waits and the rest.</p></span></a>
-        </div>
-        <details class="more-guides">
+    <div class="container"><details class="more-guides">
           <summary>More maps and driving guides</summary>
           <p class="basics">
           <a href="corridors/">interstate corridors</a> &middot;
@@ -456,45 +466,7 @@
           <a href="check-road-conditions-before-a-trip/">how to check road conditions</a> &middot;
           <a href="sand-vs-salt-vs-brine/">sand vs salt vs brine</a> &middot;
           <a href="guides/">all highway guides</a></p>
-        </details>
-      </div>
-    </section>
-
-    <!-- ============== WHAT IT SHOWS ============== -->
-    <section data-panel="home" id="the-app" style="padding-bottom:8px;">
-      <div class="container">
-        <span class="section-label">The app</span>
-        <h2 class="section-h2">Where you are, and what&rsquo;s ahead.</h2>
-        <div class="entries">
-          <div class="entry"><span class="no">01</span><div><h3>Your mile marker.</h3><p>Your nearest highway mile marker, shown to a tenth of a mile. The data is stored on your phone, so it works with no signal. All 50 states, plus kilometre markers in 10 Canadian provinces and territories. Included without a subscription.</p></div></div>
-          <div class="entry"><span class="no">02</span><div><h3>Road conditions and cameras.<span class="tag">PREMIUM</span></h3><p>Closures, crashes, chain controls and construction from official state feeds, on a live map, with DOT cameras where states publish them.</p></div></div>
-          <div class="entry"><span class="no">03</span><div><h3>Trip planning.<span class="tag">PREMIUM</span></h3><p>Plan a corridor to filter road alerts for your route and see an estimated arrival time. Border waits, Seattle drawbridges and crosswind warnings are in there too.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== SCREENSHOTS ============== -->
-    <section data-panel="home" class="screens">
-      <div class="carousel-track">
-        <div class="carousel-card">
-          <div class="cc-phone"><div class="cc-phone-inner"><img loading="lazy" decoding="async" width="660" height="1434" src="images/cs-2026-10-alerts.webp" alt="Alerts tab with live crash alerts on I-5 in Washington"></div></div>
-          <div class="cc-eyebrow">Alerts</div>
-          <div class="cc-title">Live state DOT feeds in your state.</div>
-          <div class="cc-sub">Grouped by route, straight from the official feed.</div>
-        </div>
-        <div class="carousel-card">
-          <div class="cc-phone"><div class="cc-phone-inner"><img loading="lazy" decoding="async" width="660" height="1434" src="images/cs-2026-10-mile.webp" alt="Mile tab showing I-90 East at mile 50.4"></div></div>
-          <div class="cc-eyebrow">Mile Tab</div>
-          <div class="cc-title">Your nearest mile marker.</div>
-          <div class="cc-sub">Shown to a tenth of a mile, live as you drive.</div>
-        </div>
-        <div class="carousel-card">
-          <div class="cc-phone"><div class="cc-phone-inner"><img loading="lazy" decoding="async" width="660" height="1434" src="images/cs-2026-10-route.webp" alt="Map with a planned route to I-81 mile 194 southbound"></div></div>
-          <div class="cc-eyebrow">Map</div>
-          <div class="cc-title">Route to any mile marker.</div>
-          <div class="cc-sub">Pick a mile marker, see the route, then open it in your nav app.</div>
-        </div>
-      </div>
+        </details></div>
     </section>
 
     <section data-panel="home" id="faq">
