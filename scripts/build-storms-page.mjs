@@ -8,6 +8,7 @@
 //   node scripts/build-storms-page.mjs            # fetch live data, write the page
 //   node scripts/build-storms-page.mjs --dry      # print flagged states only
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +16,11 @@ const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HIST = path.resolve(SITE, '..', 'marketing', 'social-media', 'storm', 'storm-history.json');
 const W = 'https://milepost-proxy.leahgerber93.workers.dev';
 const UA = 'MileCheck/1.10 CFNetwork storm-check';
+// The feed checker's own daily allowance (2026-12-30), for runs on the laptop. GitHub's runner has no such
+// file and reads the feeds without it. Sent to the Worker only, never to weather.gov.
+const CHECK_FILE = path.join(os.homedir(), 'Developer', 'tools', 'feed-check.header');
+const check = fs.existsSync(CHECK_FILE) ? /^\s*x-mc-check\s*:\s*(\S+)\s*$/im.exec(fs.readFileSync(CHECK_FILE, 'utf8')) : null;
+const CHECK = check ? { 'x-mc-check': check[1] } : {};
 const NAMES = { WA:'Washington',OR:'Oregon',ID:'Idaho',MT:'Montana',WY:'Wyoming',UT:'Utah',CO:'Colorado',NV:'Nevada',CA:'California',AZ:'Arizona',NM:'New Mexico',AK:'Alaska',SD:'South Dakota',ND:'North Dakota',NE:'Nebraska',MN:'Minnesota',WI:'Wisconsin',MI:'Michigan',IA:'Iowa',NY:'New York',PA:'Pennsylvania',VT:'Vermont',NH:'New Hampshire',ME:'Maine' };
 const PASS_STATES = ['WA','OR','ID','CA','CO','UT','WY'];
 const PASS_AREA = /cascade|pass|mountain|sierra|siskiyou|wasatch|uinta|crest|summit|higher elevation|western chelan|western okanogan/i;
@@ -34,7 +40,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const median = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 
 async function j(url, headers = {}) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA, ...headers } });
+  const r = await fetch(url, { headers: { 'User-Agent': UA, ...(url.startsWith(W + '/') ? CHECK : {}), ...headers } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 }
