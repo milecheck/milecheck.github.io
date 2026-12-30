@@ -21,7 +21,7 @@ const STATES = [
   { slug:'washington', code:'WA', name:'Washington', dot:'WSDOT', title:'Where can I see WSDOT cameras? | MileCheck', h1:'WSDOT traffic cameras across Washington', bounds:'[[45.54,-124.85],[49,-116.91]]',
     blurb:`Washington State DOT runs one of the most-watched camera networks in the country, from the Seattle–Tacoma freeways to the mountain passes and the Washington State Ferries terminals.`,
     notable:`The big ones are <a href="../../corridors/i-5/">I-5</a> through the Seattle metro, <a href="../../corridors/i-90/">I-90</a> over <a href="../../passes/snoqualmie/">Snoqualmie Pass</a>, US-2 over <a href="../../passes/stevens/">Stevens Pass</a>, and the ferry-terminal cameras on Puget Sound.` },
-  { slug:'oregon', code:'OR', name:'Oregon', dot:'ODOT (TripCheck)', bounds:'[[41.99,-124.57],[46.29,-116.46]]',
+  { slug:'oregon', title:'ODOT Traffic Cameras in Oregon | MileCheck', desc:'See live ODOT traffic cameras across Oregon on a map by route and mile marker. Check the road, snow and closures before you drive.', code:'OR', name:'Oregon', dot:'ODOT (TripCheck)', bounds:'[[41.99,-124.57],[46.29,-116.46]]',
     blurb:`Oregon DOT's TripCheck cameras cover the Willamette Valley, the Cascade passes, and the high desert of Eastern Oregon.`,
     notable:`Watch <a href="../../corridors/i-5/">I-5</a> from Portland south over <a href="../../passes/siskiyou/">Siskiyou Summit</a>, plus I-84 through the Columbia Gorge and the mountain passes on US-97 and US-26.`,
     crossLinkHtml:'<p class="sub" style="font-size:14px">Looking for Ohio\'s ODOT cameras? <a href="https://milecheckapp.com/cameras/ohio/">View the Ohio camera map</a>.</p>' },
@@ -96,7 +96,7 @@ const STATES = [
    { slug:'north-carolina', title:'NCDOT Cameras | MileCheck', desc:'View live NCDOT highway cameras across North Carolina on a map. Check current camera views on highways throughout the state.', code:'NC', name:'North Carolina', dot:'NCDOT (DriveNC)', bounds:'[[33.84,-84.32],[36.59,-75.46]]',
      blurb:`NCDOT's cameras on DriveNC run along I-40 from the mountains to Wilmington, I-85 and I-77 through Charlotte, I-95 down the east, I-26 and I-40 around Asheville, and the Raleigh and Charlotte beltways, with more on US and NC routes toward the coast. Most carry a mile marker.`,
      notable:`Watch I-40 through the Pigeon River Gorge and across the state, I-77 and I-85 through Charlotte, <a href="../../corridors/i-95/">I-95</a> down the east, and US-64 and NC-12 toward the Outer Banks.` },
-   { slug:'idaho', code:'ID', name:'Idaho', dot:'ITD (511 Idaho)', bounds:'[[42.00,-117.24],[49.00,-111.04]]',
+   { slug:'idaho', title:'Idaho 511 Cameras Live | MileCheck', desc:'See live Idaho road cameras from 511 Idaho on a map by route and mile marker. Check snow, traffic and closures before you drive.', code:'ID', name:'Idaho', dot:'ITD (511 Idaho)', bounds:'[[42.00,-117.24],[49.00,-111.04]]',
      blurb:`ITD's cameras on 511 Idaho follow I-84 across the Snake River Plain through Boise, I-15 up the east side, I-90 across the panhandle, and US-95 north and south, with more on the mountain routes, SH-55 up the Payette River, SH-75 to Sun Valley, US-12 over Lolo Pass and US-93 over Lost Trail Pass. Cameras on Boise city streets are not on this map.`,
      notable:`Watch I-84 through Boise and across the plain, <a href="../../corridors/i-90/">I-90</a> across the panhandle to Montana, <a href="../../corridors/i-15/">I-15</a> north to Monida Pass, and SH-55 on the Payette River run to McCall.` },
    { slug:'british-columbia', code:'BC', country:'CA', name:'British Columbia', dot:'DriveBC (BC Ministry of Transportation)', bounds:'[[48.30,-139.06],[60.00,-114.03]]',
@@ -108,7 +108,7 @@ const STATES = [
    { slug:'manitoba', code:'MB', country:'CA', name:'Manitoba', dot:'Manitoba 511', bounds:'[[49.00,-102.00],[60.00,-89.00]]',
      blurb:`Manitoba 511's cameras sit on the Trans-Canada (Highway 1) east and west of Winnipeg, Highway 75 south to the border at Emerson, the Perimeter Highway (100) around Winnipeg, and Highways 6 and 10 north.`,
      notable:`Watch Highway 1 across the prairie, Highway 75 to the US border, and the Perimeter around Winnipeg. In winter the Snowplows layer shows Manitoba's trucks that have reported in the last few hours.` },
-   { slug:'ontario', code:'ON', country:'CA', name:'Ontario', dot:'Ontario 511', bounds:'[[41.68,-95.16],[56.86,-74.32]]',
+   { slug:'ontario', title:'Ontario 511 Cameras Live | MileCheck', desc:'See live traffic cameras from Ontario 511 on a map by route and mile marker. Check Highway 401, the QEW or your own road before you drive.', code:'ON', country:'CA', name:'Ontario', dot:'Ontario 511', bounds:'[[41.68,-95.16],[56.86,-74.32]]',
      blurb:`Ontario 511's cameras run the length of Highway 401 from Windsor to the Quebec line, the QEW around the lake to Niagara, and Highways 400, 407 and 417, with more on Highways 11 and 17 across the north.`,
      notable:`Watch Highway 401 through Toronto, the QEW to the Niagara crossings, Highway 400 north to cottage country, and Highway 417 through Ottawa.` },
    { slug:'quebec', code:'QC', country:'CA', name:'Québec', dot:'Québec 511 (Transports Québec)', bounds:'[[44.99,-79.76],[62.58,-57.10]]',
@@ -126,6 +126,13 @@ const STATES = [
   { slug:'texas', code:'TX', name:'Texas', dot:'TxDOT', bounds:'[[25.84,-106.65],[36.5,-93.51]]',
     blurb:`TxDOT's cameras cover Houston, Dallas-Fort Worth, San Antonio, Austin and El Paso, plus the interstates between them.`,
     notable:`Watch I-35 through Austin and San Antonio, <a href="../../corridors/i-10/">I-10</a> from El Paso to Houston, and I-45 between Dallas and Houston.` },
+  { slug:'colorado', code:'CO', name:'Colorado', dot:'CDOT (COtrip)', bounds:'[[36.99,-109.06],[41.0,-102.04]]',
+    blurb:`CDOT's COtrip cameras follow I-70 through the mountains and across the eastern plains, I-25 from Raton Pass to the Wyoming line, and the US and state routes over the passes. Most carry the mile marker in the camera name, with the direction it faces.`,
+    notable:`Watch <a href="../../corridors/i-70/">I-70</a> at the <a href="../../passes/eisenhower/">Eisenhower Tunnel</a>, <a href="../../passes/vail/">Vail Pass</a> and <a href="../../passes/loveland/">Loveland Pass</a>, <a href="../../corridors/i-76/">I-76</a> northeast of Denver, I-25 through the Front Range, and US-550 and <a href="../../passes/wolf-creek/">Wolf Creek Pass</a> in the southwest.` },
+  { slug:'oklahoma', code:'OK', name:'Oklahoma', dot:'ODOT (Oklahoma DOT)', bounds:'[[33.62,-103.0],[37.0,-94.43]]', blankRoute:true,
+    sub:'Live Oklahoma DOT cameras on one map. The feed gives a location for each camera but no route or mile marker, so cameras are listed by where they sit on the map. Tap any camera for the latest image.',
+    blurb:`Oklahoma DOT shares about 200 camera images. The feed has no route or mile marker for them, so they show as dots on the map and in the list as Oklahoma DOT cameras.`,
+    notable:`Zoom to the metro you are driving through. <a href="../tulsa/">Tulsa</a> and <a href="../oklahoma-city/">Oklahoma City</a> have their own camera pages.` },
   { slug:'missouri', code:'MO', name:'Missouri', dot:'MoDOT', bounds:'[[35.99,-95.77],[40.61,-89.1]]',
     blurb:`MoDOT's cameras are mostly live video, concentrated around St. Louis and Kansas City, with more along the interstates between them.`,
     notable:`Watch <a href="../../corridors/i-70/">I-70</a> across the state between Kansas City and St. Louis, I-44 toward Springfield and Joplin, and I-55 south of St. Louis.` },
@@ -227,8 +234,8 @@ const CITIES_BY_STATE = {
   LA: [{slug:'new-orleans', name:'New Orleans'}, {slug:'baton-rouge', name:'Baton Rouge'}, {slug:'lafayette', name:'Lafayette, LA'}, {slug:'shreveport', name:'Shreveport'}],
   AL: [{slug:'birmingham', name:'Birmingham'}, {slug:'mobile', name:'Mobile'}, {slug:'montgomery', name:'Montgomery'}],
   VA: [{slug:'washington-dc', name:'Washington DC'}, {slug:'roanoke', name:'Roanoke'}, {slug:'fredericksburg', name:'Fredericksburg'}],
-  CO: [{slug:'colorado-springs', name:'Colorado Springs'}],
-  OK: [{slug:'tulsa', name:'Tulsa'}],
+  CO: [{slug:'denver', name:'Denver'}, {slug:'colorado-springs', name:'Colorado Springs'}],
+  OK: [{slug:'oklahoma-city', name:'Oklahoma City'}, {slug:'tulsa', name:'Tulsa'}],
   AR: [{slug:'little-rock', name:'Little Rock'}],
   MS: [{slug:'jackson-ms', name:'Jackson, MS'}],
   SC: [{slug:'charleston', name:'Charleston, SC'}, {slug:'columbia-sc', name:'Columbia, SC'}, {slug:'greenville-sc', name:'Greenville, SC'}],
@@ -336,10 +343,10 @@ ${ES_PAGES.has(s.slug) ? `  <link rel="alternate" hreflang="en" href="https://mi
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">${faqJsonLd(s)}</script>
   <script type="application/ld+json">${crumbJsonLd(s)}</script>
   <style>
@@ -395,8 +402,8 @@ ${ES_PAGES.has(s.slug) ? `  <link rel="alternate" hreflang="en" href="https://mi
 ${sp.css}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
+  <script src="/assets/map-kit.js?v=20261229b" defer></script>
   <script src="/assets/plows.js"></script>
 </head>
 <body>
@@ -457,14 +464,7 @@ ${s.crossLinkHtml || ''}
 ${faqHtml}
   </section>
 
-  <div class="co-cta">
-    <h2>Check the nearest ${s.name} camera before you go</h2>
-    <p>In the MileCheck app, the nearest camera and your exact ${w.marker} follow you hands-free on ${s.name}'s highways, plus ${w.alerts}. Works offline and runs on CarPlay and Android Auto.</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
+  <div class="co-app" style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <p class="co-related">More: <a href="../">all highway cameras</a>${(CITIES_BY_STATE[s.code] || []).map(c => ` · <a href="../${c.slug}/">${c.name} cameras</a>`).join('')} · <a href="../../passes/">mountain passes</a> · <a href="../../corridors/">interstate corridors</a>${BRIDGE_STATES.has(s.slug) ? ` · <a href="../../bridges/${s.slug}/">${s.name} drawbridges</a>` : ''} · <a href="../../maps/">all maps</a></p>
 
@@ -554,7 +554,7 @@ let _t=null;map.on('moveend',()=>{clearTimeout(_t);_t=setTimeout(draw,200);});
 async function fetchJSON(url,tries){for(let i=0;i<tries;i++){try{const r=await fetch(url);if(r.ok)return await r.json();}catch(e){}if(i<tries-1)await new Promise(res=>setTimeout(res,1200));}return null;}
 fetchJSON(WORKER+'/cameras?state='+CODE,4).then(d=>{
   if(!d){document.getElementById('coStatus').textContent='Live cameras are busy right now — please refresh in a moment.';return;}
-  CAMS=(d.cameras||[]).filter(c=>c.isActive!==false&&isFinite(+c.lat)&&+c.lat&&(c.imageUrl||c.streamUrl)&&(ROAD_RE.test((c.route||'').trim())||FERRY_RE.test(c.route||'')||(CODE==='AK'&&AK_HWY_RE.test(c.route||'')))).map(c=>({lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:(c.route||'').trim(),mp:c.mile,county:(c.county||'').trim(),img:c.imageUrl||'',stream:(c.streamUrl||'')}));
+  CAMS=(d.cameras||[]).filter(c=>c.isActive!==false&&isFinite(+c.lat)&&+c.lat&&(c.imageUrl||c.streamUrl)&&(ROAD_RE.test((c.route||'').trim())||(${s.blankRoute?'true':'false'}&&!(c.route||'').trim())||FERRY_RE.test(c.route||'')||(CODE==='AK'&&AK_HWY_RE.test(c.route||'')))).map(c=>({lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:(c.route||'').trim(),mp:c.mile,county:(c.county||'').trim(),img:c.imageUrl||'',stream:(c.streamUrl||'')}));
   document.getElementById('statCams').textContent=CAMS.length;
   draw();
 });
@@ -573,7 +573,7 @@ for(const s of STATES){
   if(only.length&&!only.includes(s.slug))continue;
   const dir=path.join('cameras',s.slug);
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),page(s));
+  fs.writeFileSync(path.join(dir,'index.html'),require('./lib/camera-pilot.cjs')(dir,page(s)));
   n++;
   console.log('wrote cameras/'+s.slug+'/index.html  ('+s.name+', '+s.dot+')');
 }

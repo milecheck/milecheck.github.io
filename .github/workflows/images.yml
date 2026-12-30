@@ -1,0 +1,34 @@
+# Photos as AVIF/WebP with the PNG/JPG kept as fallback (Leah, Dec 1: a build step, not by hand).
+# Runs when a photo is added or replaced on main, and once a day for pages the bots regenerate.
+# Not on every page push: the bots push pages many times a day. Commits only photo copies, pages and the log.
+name: images
+on:
+  push:
+    branches: [main]
+    paths: ['**.png', '**.jpg', '**.jpeg', 'scripts/build-images.mjs']
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: images
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock sharp@0.33.5
+      - run: node scripts/build-images.mjs
+      - run: node scripts/check-mediavine.mjs
+      - run: node scripts/check-page-structure.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "milecheck-bot"
+          git config user.email "info@milecheckapp.com"
+          git add -- '*.html' '*.avif' '*.webp' data/image-variants.json
+          git diff --cached --quiet && exit 0
+          git commit -m "WebP/AVIF images $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main && git push origin HEAD:main

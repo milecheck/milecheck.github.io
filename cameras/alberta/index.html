@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alberta road conditions and 511 cameras | MileCheck</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
   <meta name="description" content="Live 511 Alberta traffic cameras across Alberta on a map, by route and mile marker. Check the road, snow and closures before you drive.">
   <link rel="canonical" href="https://milecheckapp.com/cameras/alberta/">
 
@@ -26,10 +27,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css?v=20261015-2">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I watch live Alberta traffic cameras?","acceptedAnswer":{"@type":"Answer","text":"Right here — the map above shows live 511 Alberta highway cameras across Alberta, each tagged with its route and kilometre marker so you know which stretch you're seeing. For cameras beyond Alberta, see every highway camera on MileCheck."}},{"@type":"Question","name":"Are Alberta traffic cameras free?","acceptedAnswer":{"@type":"Answer","text":"Yes. 511 Alberta publishes its traffic cameras publicly, and MileCheck puts them on one map, with no account needed. The MileCheck app also has a Cameras page that lists the cameras nearest you."}},{"@type":"Question","name":"Which highways have cameras in Alberta?","acceptedAnswer":{"@type":"Answer","text":"Watch Highway 2 between Calgary and Edmonton, Highway 1 west through Canmore to Banff, Highway 16 toward Jasper, and Highway 63 north to Fort McMurray."}},{"@type":"Question","name":"How often do Alberta traffic cameras update?","acceptedAnswer":{"@type":"Answer","text":"Most 511 Alberta cameras refresh every minute or two, straight from 511 Alberta. Open the app image full-size by tapping it on the map above. Weather, snow, and traffic can all change between refreshes, so always drive to the conditions you actually see."}}],"@id":"https://milecheckapp.com/cameras/alberta/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Cameras","item":"https://milecheckapp.com/cameras/"},{"@type":"ListItem","position":3,"name":"Alberta Cameras","item":"https://milecheckapp.com/cameras/alberta/"}]}</script>
   <style>
@@ -51,7 +52,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;} .co-layer input:checked+.co-sw.plow{background:#0369A1;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;} .co-layer input:checked+.co-sw.plow{background:#0369A1;}
     .co-layer input:checked+.co-sw::after{left:16px;}
     .co-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
     .plow-icon{color:#0369A1;font-size:20px;line-height:22px;text-align:center;text-shadow:0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;font-weight:900;}
@@ -100,8 +101,8 @@
     @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:62px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
+  <script src="/assets/map-kit.js?v=20261229b" defer></script>
   <script src="/assets/plows.js"></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
@@ -109,8 +110,10 @@
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -121,6 +124,7 @@
         <a href="/" data-nav-link="home">Home</a>
         <a href="/maps/" data-nav-link="maps">Maps</a>
         <a href="/cameras/" data-nav-link="cameras" aria-current="page">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
         <a href="/states/" data-nav-link="states">United States</a>
         <a href="/canada/" data-nav-link="canada">Canada</a>
         <a href="/#story" data-nav-link="story">Story</a>
@@ -134,9 +138,9 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="co-hero">
+  <div id="main-content" class="co-hero" tabindex="-1">
     <div class="eyebrow">Live traffic cameras · Alberta · 511 Alberta</div>
-    <h1>Alberta traffic cameras, live</h1><!-- toplinks:start --><!-- toplinks:end --><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">Your mile marker on screen as you drive.</b> Plus live alerts and cameras in the MileCheck app.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=cameras-alberta-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dcameras-alberta-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end --><!-- dot-source:start --><p class="mc-dot-source" style="margin:-6px 0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#2a333b">Official source: <a href="https://511.alberta.ca" target="_blank" rel="noopener" style="color:#00704A;font-weight:600;text-decoration:underline">Alberta Transportation (511 Alberta)</a></p><!-- dot-source:end -->
+    <h1>Alberta traffic cameras, live</h1><!-- toplinks:start --><!-- toplinks:end --><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=cameras-alberta-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dcameras-alberta-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end --><!-- dot-source:start --><p class="mc-dot-source" style="margin:-6px 0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#2a333b">Official source: <a href="https://511.alberta.ca" target="_blank" rel="noopener" style="color:#00704A;font-weight:600;text-decoration:underline">Alberta Transportation (511 Alberta)</a></p><!-- dot-source:end -->
     <p class="sub">See the actual road before you drive it. Live 511 Alberta highway cameras across Alberta on one map, each tagged with its route and kilometre marker. Tap any camera for the latest image.</p>
 
     <div class="co-stats">
@@ -152,7 +156,7 @@
       <div class="co-bs" id="coStatus">Loading live Alberta cameras…</div>
       <div class="co-layers" role="group" aria-label="Map layers">
         <div class="lt">Map layers</div>
-        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#0f7a4f"></span>Cameras</label>
+        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#5b7083"></span>Cameras</label>
         <label class="co-layer"><input type="checkbox" id="tgPlow" checked><span class="co-sw plow"></span><span class="co-dot" style="background:#0369A1"></span>Snowplows</label>
       </div>
       <div class="co-card" id="coCard"></div>
@@ -175,19 +179,14 @@
     <details><summary>How often do Alberta traffic cameras update?</summary><p>Most 511 Alberta cameras refresh every minute or two, straight from 511 Alberta. Open the app image full-size by tapping it on the map above. Weather, snow, and traffic can all change between refreshes, so always drive to the conditions you actually see.</p></details>
   </section>
 
-  <div class="co-cta">
-    <h2>Check the nearest Alberta camera before you go</h2>
-    <p>In the MileCheck app, the nearest camera and your exact kilometre marker follow you hands-free on Alberta's highways, plus live road alerts where the province publishes them. Works offline and runs on CarPlay and Android Auto.</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=cameras-alberta&mt=8" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcameras-alberta" target="_blank" rel="noopener">Google Play</a>
-    </div>
-    <p class="co-price" style="font-size:13px;line-height:1.5;color:#5b6670;margin:12px auto 0;max-width:560px">Mile marker lookup works without a subscription. Premium is $19.99/yr or $4.99/mo, with a 2-week trial.</p>
-  </div>
+  
 
   <p class="co-related">More: <a href="../">all highway cameras</a> · <a href="../calgary/">Calgary cameras</a> · <a href="../edmonton/">Edmonton cameras</a> · <a href="../../passes/">mountain passes</a> · <a href="../../corridors/">interstate corridors</a> · <a href="../../maps/">all maps</a></p>
 
-  <!-- related:start -->
+  <!-- qlinks:start -->
+<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/what-is-511/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What is 511?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a></p>
+<!-- qlinks:end -->
+<!-- related:start -->
   <section class="mc-related" aria-label="Keep exploring">
     <style>
       .mc-related{max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
@@ -419,10 +418,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera data: 511 Alberta via MileCheck. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -486,5 +490,6 @@ if(PLOWS)fetchJSON(WORKER+'/plows?state='+CODE,3).then(d=>{const list=(d&&d.plow
   <!-- End MailerLite Universal -->
   <script src="/assets/state-pick.js" defer></script>
 <script src="/assets/support-card.js" defer></script>
+<script src="/assets/text-size.js" defer></script>
 </body>
 </html>

@@ -15,6 +15,8 @@
 // /closures/ rule, ChatGPT review 2026-08-21).
 'use strict';
 const fs = require('fs');
+// States with no camera feed yet: the title and description must not promise cameras (Leah 12/29/2026).
+const NO_CAM_PROMISE = new Set(['new-jersey']);
 const CAM_STATES = require('../data/coverage-ledger.json').feeds.cameras.us_states; // ledger number, never typed by hand
 const path = require('path');
 const WINTER = require('./lib/winter-titles.cjs');
@@ -115,7 +117,7 @@ const CSS = `    .rc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;
     .rc-lede{font-size:16.5px;line-height:1.6;color:#3a444d;max-width:78ch;margin:0 0 18px;}
     .rc-lede a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .rc-live{display:grid;grid-template-columns:1.45fr .55fr;gap:16px;}
-    @media(max-width:860px){.rc-live{grid-template-columns:1fr;}}
+    @media(max-width:860px){.rc-live{grid-template-columns:minmax(0,1fr);}}
     .rc-mapbox{position:relative;border:1px solid #E5E5E5;border-radius:14px;overflow:hidden;min-height:400px;height:58vh;background:#eef0e9;}
     #rcmap{position:absolute;inset:0;}
     .leaflet-container{font-family:Inter,sans-serif;}
@@ -211,8 +213,8 @@ ${SLOT_CSS}
 /* /spon:css */
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
+  <script src="/assets/map-kit.js?v=20261229b" defer></script>
 </head>
 <body>
 
@@ -275,10 +277,10 @@ ${NAV_JS}
 }
 
 const LEAFLET = `  <script src="/assets/plows.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 `;
 
 // The live block. Classification mirrors /closures/ (isClosed) and the app's type codes:
@@ -375,8 +377,8 @@ function statePage(s) {
   // 2026-10-29 winter pass: what people type in a storm. Chain rules only where the site has a chain-law page.
   const hasChains = exists(`chain-laws/${slug}/index.html`) || ['arizona', 'new-mexico', 'alaska'].includes(slug);
   const snow = WINTER.SNOW_STATES.has(slug) ? WINTER.snowState(s.name, s.dot) : null; // 2026-11-01: snow, ice and chains wording
-  const title = snow ? snow.title : hasChains ? `${s.name} road conditions, chain rules and closures now | MileCheck` : `${s.name} road conditions, closures and cameras now | MileCheck`;
-  const desc = snow ? snow.desc : `Live ${s.name} road conditions from ${s.dot}: closures and crashes by route and mile marker${hasChains ? ', chain and traction rules,' : ','} cameras, passes and corridors. Checked every five minutes.`;
+  const title = snow ? snow.title : hasChains ? `${s.name} road conditions, chain rules and closures now | MileCheck` : (NO_CAM_PROMISE.has(slug) ? `${s.name} road conditions and closures now | MileCheck` : `${s.name} road conditions, closures and cameras now | MileCheck`);
+  const desc = snow ? snow.desc : `Live ${s.name} road conditions from ${s.dot}: closures and crashes by route and mile marker${hasChains ? ', chain and traction rules,' : ','} ${NO_CAM_PROMISE.has(slug) ? '' : 'cameras, '}passes and corridors. Checked every five minutes.`;
   const cams = exists(`cameras/${slug}/index.html`);
   const cities = Object.entries(CITY_CAMS).filter(([, st]) => st === s.code).map(([c]) => c);
   const passes = PASSES.filter((p) => p[3] === s.code);
@@ -401,7 +403,8 @@ function statePage(s) {
   if (bridges) cards.push(['Drawbridges', `${s.name} drawbridges`, `Where the movable spans are and the federal opening rule for each.`, `/bridges/${slug}/`]);
   for (const m of mountains) cards.push(['Mountain visibility', `Is ${MOUNTAIN_NAMES[m]} out?`, `Whether the mountain is visible right now, and from where.`, `/mountains/${m}/`]);
   if (guide) cards.push(['Mile markers', `Mile markers in ${s.name}`, `How ${s.name} numbers its highways and where the markers matter most.`, `/blog/mile-markers-${slug}.html`]);
-  if (recap) cards.push(['Report', `Labor Day 2026 in ${s.name}`, `What the ${s.dot} feed carried over the holiday weekend.`, `/blog/labor-day-weekend-recap-2026-states/${slug}.html`]);
+  // Labor Day 2026 recap card disabled 2026-12-26 (stale, ~4 months old). Re-enable only for a current holiday.
+  if (false && recap) cards.push(['Report', `Labor Day 2026 in ${s.name}`, `What the ${s.dot} feed carried over the holiday weekend.`, `/blog/labor-day-weekend-recap-2026-states/${slug}.html`]);
   const cardsHtml = cards.map(([k, h, p, href, ext, more]) => {
     const link = `<a class="rc-card" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="k">${k}</span><h3>${h}</h3><p>${p}</p></a>`;
     // The official-app line is not part of the DOT-site link (ChatGPT review 2026-10-16), so it sits beside the anchor.
@@ -542,14 +545,15 @@ function indexPage() {
 ${sp.html}
 <!-- spon:end -->
     <p class="rc-eyebrow">Road conditions</p>
-    <h1>Road conditions by state</h1>
-    <p class="rc-lede">One page per state. Each one checks that state's DOT feed through MileCheck every five minutes and puts closures and crashes on a map with the route and mile marker, then links the state's cameras, mountain passes and interstate corridors, and says what the season does to its highways. For one national view, use the <a href="/closures/">US closures map</a>.</p>
+    <h1>Check road conditions by state</h1>
+    <p class="rc-lede">Select your state to check road conditions. See reported closures, crashes, roadwork and cameras by route and mile marker. For one national view, use the <a href="/closures/">US closures map</a>.</p>
     <div class="rc-states">
 ${cards}
     </div>
   </div>
   <div class="rc-body">
     <h2>How these pages work</h2>
+    <p>Each page checks that state's DOT feed through MileCheck every five minutes and puts closures and crashes on a map with the route and mile marker, then links the state's cameras, mountain passes and interstate corridors, and says what the season does to its highways. New to 511? Read <a href="/what-is-511/">what 511 is and how to find your state's 511 site</a>.</p>
     <p>Every state DOT publishes road alerts, and no two publish them the same way. MileCheck's server reads each feed and converts it to one format, the same one the app uses. A closure in Washington and a closure in Texas arrive looking identical. These pages show that feed for one state at a time, so the map is the DOT's own list, not a summary of it. <a href="/blog/how-one-app-reads-fifty-dot-systems.html">How one app reads 50 DOT systems</a> explains the plumbing.</p>
     <p>What a page can show depends on what the DOT publishes. Some states post closures and crashes with a mile marker on every one. Some post closures only. A quiet map in Kentucky is normal, and a busy one in California is too. Where a feed cannot be reached the page says so instead of showing an empty map.</p>
     <p class="rc-related">Also: <a href="/passes/">Mountain passes</a> · <a href="/corridors/">Interstate corridors</a> · <a href="/cameras/">Cameras by state and city</a> · <a href="/states/">Mile markers by state</a> · <a href="/canada/">Canada</a></p>

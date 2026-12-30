@@ -17,6 +17,9 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 // ---- the changelog: newest first. One line per change a developer could notice. ----
 const CHANGELOG = [
+  { date: 'December 2026', tag: 'Changed', items: [
+    'The API sells mile marker data only. Live alerts, wildfire, border wait times and drawbridge status are not part of any plan.',
+  ] },
   { date: '2026-11-01', tag: 'Added', items: [
     '<code>POST /v1/keys/test</code>: a free test key with no email and no sign-up. 100 calls a day for 14 days. One key per network per day. The key is shown once and not emailed. Get one on the <a href="/api/#get-key">API page</a>.',
   ] },
@@ -27,16 +30,8 @@ const CHANGELOG = [
     '<code>GET /v1/usage</code>: calls today, your daily limit, the reset time, and calls by endpoint for the last 30 days. It does not count against your limit.',
     '<code>POST /v1/keys/rotate</code>: a new key with the same plan and end date. The old key keeps working for 24 hours.',
   ] },
-  { date: '2026-10-29', tag: 'Added', items: [
-    '<code>GET /v1/borders</code>: live land-border waits. CBP into the US (standard, FAST, NEXUS/SENTRI, Ready lanes) and CBSA into Canada. Filter by state, country, or point and radius.',
-  ] },
   { date: '2026-10-25', tag: 'Changed', items: [
     'Daily limits are enforced: a dev key is 100 calls a day and ends 14 days after it starts; Business is 100,000 a day. Over the limit returns 429.',
-  ] },
-  { date: '2026-09-14', tag: 'Added', items: ['<code>GET /v1/bridges/history</code>: past raises and lowers for the bridges that publish a live status.'] },
-  { date: '2026-09-12', tag: 'Added', items: [
-    '<code>GET /v1/bridges</code>: USCG-regulated drawbridges with the federal opening rule and live status where an agency publishes one.',
-    '<code>POST /v1/bridges/subscribe</code>: bridge-raise push notifications for a device (Seattle).',
   ] },
   { date: '2026-08-31', tag: 'Launched', items: [
     'MileCheck API v1: <code>GET /v1/locate</code>, <code>GET /v1/alerts</code>, <code>GET /v1/fires</code>.',

@@ -24,6 +24,7 @@ const PAGES = {
   },
   'seasonal/tioga-pass': { title: 'Is Tioga Pass open? Road status today and opening dates | MileCheck' },
   'seasonal/chinook-pass': { title: 'Is Chinook Pass open? Road status today and opening dates | MileCheck' },
-  'road-conditions/alberta': { title: 'Alberta road conditions today: closures and highway cameras | MileCheck' },
+  'road-conditions/alberta': { title: 'Alberta Road Conditions Today | MileCheck', desc: 'Check Alberta road conditions today from 511 Alberta. Highway closures, incidents, roadwork and cameras, with updates checked every five minutes.' },
+  'road-conditions/manitoba': { title: 'Manitoba Road Conditions Today | MileCheck', desc: 'Check Manitoba road conditions today from Manitoba 511. Highway closures, incidents, roadwork and cameras, with updates checked every five minutes.' },
 };
 module.exports = { SNOW_STATES, snowState, PAGES };

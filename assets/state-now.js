@@ -23,8 +23,9 @@ api.summarize=function(payload,now){
 // The summary paragraph and list, as HTML. dot is the agency name (WSDOT).
 api.bodyHtml=function(s,dot){
   var lines=s.closures.slice(0,3).map(function(a){var loc=a.location||{};return '<li>'+esc(((loc['route-id']||'')+' '+(loc.direction||'')+': '+clean(a.description||a.headline||a['impact-desc'],130)).replace(/^\s+/,'').replace(/\s+:/,':'))+'</li>';}).join('');
-  return '<p style="margin:0">The '+esc(dot)+' feed lists '+plural(s.closures.length,'closure-type alert')+', '+plural(s.crashes,'crash','crashes')+' and '+plural(s.work,'roadwork alert')+' on numbered highways. Closure-type alerts include lane closures, so read each one.'+(s.closures.length?' Listed:':'')+'</p>'+
-    (lines?'<ul style="margin:6px 0 0 18px;padding:0">'+lines+'</ul>'+(s.closures.length>3?'<p style="margin:6px 0 0">And '+(s.closures.length-3)+' more on the map below.</p>':''):'');
+  var head=s.closures.length?'Closures on numbered highways from the '+esc(dot)+' feed.':'No closures on numbered highways in the '+esc(dot)+' feed at the last read.';
+  return '<p style="margin:0">'+head+' Closures include lane closures, so read each one.</p>'+
+    (lines?'<ul style="margin:6px 0 0 18px;padding:0">'+lines+'</ul>'+(s.closures.length>3?'<p style="margin:6px 0 0">More closures, crashes and roadwork are on the map below.</p>':''):'');
 };
 // "Nov 24, 8:52 AM PST" in the state's own time zone, with the zone named.
 api.stamp=function(ms,tz){

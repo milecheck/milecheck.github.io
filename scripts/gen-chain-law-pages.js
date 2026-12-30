@@ -494,19 +494,20 @@ const CTA = (campaign, dot) => `    <div class="cta">
 
 // Live block: same feeds and the same chain test as /chains/.
 function liveJs(code, dot) {
+  if (code === 'WA') return '<script src="/assets/wa-pass-reports.js" defer></script>';
   return `<script>
 (function(){
 var ST=${JSON.stringify(code)},DOT=${JSON.stringify(dot)},WORKER="https://api.milecheckapp.com";
 var status=document.getElementById('clStatus'),rows=document.getElementById('clRows'),when=document.getElementById('clWhen');
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function clean(t){return String(t||'').replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/g,' ').replace(/\\s+/g,' ').trim().slice(0,200);}
-function isChain(r){var t=((r.headline||'')+' '+(r['impact-desc']||'')+' '+(r.description||'')+' '+(r['road-surface-condition']||'')+' '+(r['location-name']||'')).toLowerCase();
+function isChain(r){var t=((r.headline||'')+' '+(r['impact-desc']||'')+' '+(r.description||'')+' '+(r['road-surface-condition']||'')+' '+(r['location-name']||'')+' '+(r['restriction-one']||'')+' '+(r['restriction-two']||'')).toLowerCase();
   if(/chain[- ]?link/.test(t))return false;
-  return /\\bchains?\\b[^.]{0,40}\\b(required|control|controls|law|in effect)\\b|\\bchain control\\b|traction (law|device|tire|tyre)s?\\b|\\br-[123]\\b/.test(t);}
+  return /\\bchains?\\b[^.]{0,40}\\b(required|control|controls|law|in effect)\\b|\\bchain control\\b|traction (law|device)s?\\b|traction (tire|tyre)s? (required|in effect)\\b|\\br-[123]\\b/.test(t);}
 function get(path,key){return fetch(WORKER+path+'?state='+ST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){if(!Array.isArray(d[key]))throw new Error('payload');return d[key];});}
 function load(){
   Promise.all([get('/incidents','incident-reports'),get('/conditions','road-weather-reports').catch(function(){return [];})]).then(function(res){
-    var cond=res[1].map(function(r){return Object.assign({},r,{headline:((r['location-name']||'')+': '+(r['road-surface-condition']||'')).trim(),location:r.location||{'route-id':r['route-id']}});});
+    var cond=res[1].map(function(r){return Object.assign({},r,{headline:((r['location-name']||'')+': '+([r['restriction-one-direction']?r['restriction-one-direction']+': '+(r['restriction-one']||''):r['restriction-one'],r['restriction-two']&&r['restriction-two']!==r['restriction-one']?(r['restriction-two-direction']?r['restriction-two-direction']+': ':'')+r['restriction-two']:''].filter(Boolean).join(' · ')||r['road-surface-condition']||'')).trim(),location:r.location||{'route-id':r['route-id']}});});
     var list=res[0].concat(cond).filter(isChain).map(function(r){var loc=r.location||{},sl=loc['start-location']||{};return {route:(loc['route-id']||'').trim(),mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',head:clean(r.headline||r.description||r['impact-desc']||'Chain rule posted')};});
     if(list.length){status.className='sc-status on';status.innerHTML=list.length+(list.length===1?' chain or traction report':' chain or traction reports')+' in the '+esc(DOT)+' feed right now.<small>The DOT posting and the sign on the road are the record.</small>';}
     else{status.className='sc-status';status.innerHTML='No chain or traction report in the '+esc(DOT)+' feed right now.<small>This is what the feed holds. Some rules are posted only on signs or on the DOT site.</small>';}
@@ -584,7 +585,7 @@ ${sp.html}
       <div class="lh"><span style="color:#0E1116;font-size:14px;">Chain and traction reports right now</span><span>${esc(s.dot)} via MileCheck · <span id="clWhen">loading</span></span></div>
       <div class="sc-status" id="clStatus">Reading the ${esc(s.dot)} feed&hellip;</div>
       <div id="clRows"></div>
-      <div class="sc-note">Reports whose text names a chain control, chain law or traction rule. Reloads every five minutes.</div>
+      ${p.code === 'WA' ? `<div class="sc-note"><a href="https://wsdot.com/travel/real-time/mountainpasses/">WSDOT pass reports by direction</a> · <a href="/best-tire-chains-for-mountain-passes/">Where to buy tire chains</a></div>` : `<div class="sc-note">Reports whose text names a chain control, chain law or traction rule. Reloads every five minutes.</div>`}
     </div>`}
   </div>
 

@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
 <meta name="robots" content="noindex,nofollow">
-<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mt. Baker road conditions now | MileCheck</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
   <meta name="description" content="WSDOT cameras, closures and crashes on SR 542, the road to Mt. Baker. Washington publishes no plow positions; this page shows what WSDOT does publish.">
   <link rel="canonical" href="https://milecheckapp.com/ski/mt-baker/">
   <meta property="og:title" content="Mt. Baker road conditions now | MileCheck">
@@ -25,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
@@ -34,8 +35,8 @@
 <style>.leaflet-bar a,.leaflet-bar a:hover{background-color:#fff!important;opacity:1!important}</style>
 <style id="one-width">body>:not(header):not(footer):not(script):not(style):not(.mc-signup){max-width:1040px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important;box-sizing:border-box}</style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script src="/assets/plows.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The road to Mt. Baker right now","url":"https://milecheckapp.com/ski/mt-baker/","description":"WSDOT cameras, closures and crashes on SR 542, the road to Mt. Baker. Washington publishes no plow positions; this page shows what WSDOT does publish.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"about":{"@type":"SkiResort","name":"Mt. Baker","geo":{"@type":"GeoCoordinates","latitude":48.8617,"longitude":-121.6538}},"@id":"https://milecheckapp.com/ski/mt-baker/#webpage"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the road to Mt. Baker open right now?","acceptedAnswer":{"@type":"Answer","text":"The map shows every closure and crash WSDOT is publishing on SR 542 as a red or orange marker, and the list under it says when the DOT last updated each one. No marker means WSDOT has not posted a closure, not that the road is open. It reloads every five minutes. For the official word, open WSDOT."}},{"@type":"Question","name":"Why are there no plows on this map?","acceptedAnswer":{"@type":"Answer","text":"WSDOT does not publish its trucks' positions. Seventeen states and provinces do, and the snowplow map shows them. For Washington, the cameras and the WSDOT reports on this page are what exists."}},{"@type":"Question","name":"Are chains required on the road to Mt. Baker?","acceptedAnswer":{"@type":"Answer","text":"Chain and traction requirements are set by WSDOT per road and per storm, and they show up in the WSDOT feed as restrictions, which this page lists when they are on SR 542. Washington's chain law explains the levels and who they apply to. Always follow the posted signs."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the WSDOT and WSDOT feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it."}}],"@id":"https://milecheckapp.com/ski/mt-baker/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
@@ -62,7 +63,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;} .co-layer input:checked+.co-sw.plow{background:#0369A1;} .co-layer input:checked+.co-sw.alert{background:#cf3320;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;} .co-layer input:checked+.co-sw.plow{background:#0369A1;} .co-layer input:checked+.co-sw.alert{background:#cf3320;}
     .co-layer input:checked+.co-sw::after{left:16px;}
     .sk-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
     .sk-base{width:30px;height:30px;border-radius:50%;background:#0E1116;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800;line-height:1;}
@@ -137,8 +138,12 @@
     .sk-fc th,.sk-fc td{padding:7px 6px;border-top:1px solid #F0F0EE;text-align:left;white-space:nowrap;}
     .sk-fc th{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#5b6670;}
     .sk-fc td.sn{font-weight:800;color:#0369A1;} .sk-fc td.z{color:#8A939B;font-weight:600;}
+    .sk-fc .n{text-align:right;font-variant-numeric:tabular-nums;} .sk-fc td.big{background:#E0F2FE;color:#075985;} .sk-fc td.hl{color:#3a444d;}
+    .sk-fc tr.tot td{border-top:2px solid #D6E4EE;font-weight:800;}
+    @media(max-width:600px){ .sk-fc th,.sk-fc td{padding:7px 4px;} }
     .sk-fcw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
     .sk-src{font-size:12.5px;color:#5b6670;margin:8px 0 0;line-height:1.5;} .sk-src a{color:#0f7a4f;font-weight:700;text-decoration:none;}
+    details.sk-src summary{cursor:pointer;color:#0f7a4f;font-weight:700;list-style:none;} details.sk-src summary::-webkit-details-marker{display:none;} details.sk-src>span{display:block;margin-top:6px;}
     .sk-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 0;}
     .sk-kv div{border:1px solid #F0F0EE;border-radius:10px;padding:8px 10px;} .sk-kv b{display:block;font-size:20px;color:#0E1116;} .sk-kv span{font-size:12px;color:#5b6670;}
     .sk-btn{display:inline-block;margin-top:10px;padding:11px 14px;border-radius:9px;background:#0f7a4f;color:#fff !important;font-weight:700;font-size:14px;text-decoration:none;}
@@ -163,8 +168,8 @@
     @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:62px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/maptest/assets/map-kit.css?v=20261111a">
-  <script src="/maptest/assets/map-kit.js?v=20261114b" defer></script>
+  <link rel="stylesheet" href="/maptest/assets/map-kit.css?v=20261229b">
+  <script src="/maptest/assets/map-kit.js?v=20261229b" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -173,6 +178,7 @@
   <!-- /site-nav:assets -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -196,7 +202,7 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="sk-hero">
+  <div id="main-content" class="sk-hero" tabindex="-1">
     <div class="eyebrow">Ski resort roads · Washington · WSDOT</div>
     <h1>What is the road to Mt. Baker like right now?</h1>
     <p class="sub">SR 542, the Mt. Baker Highway, 56 miles east of Bellingham. This page puts WSDOT's cameras and its closure and crash reports for that road on one map. Washington publishes no plow positions, and the page says so instead of guessing. The resort's own <a href="https://www.mtbaker.us/snow-report/" target="_blank" rel="noopener">snow report</a> covers the mountain itself.</p>
@@ -466,10 +472,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Plow, camera and alert data: WSDOT via MileCheck. A plow pin is a reported position, not a statement about the road surface. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -700,10 +711,14 @@ async function forecast(){var box=document.getElementById('fcBody');if(!C.foreca
     if(ci===0){['maxTemperature','minTemperature'].forEach(function(n,j){(P[n]&&P[n].values||[]).forEach(function(v){var k=dayKey(v.validTime.split('/')[0]);if(days[k])days[k][j?'lo':'hi']=Math.round(v.value*9/5+32);});});}});
   if(!cols.length){box.innerHTML='<p class="hint">The National Weather Service forecast did not load. <a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Open it on weather.gov</a>.</p>';return;}
   order.sort();var today=dayKey(Date.now());order=order.filter(function(k){return k>=today;}).slice(0,7);
-  var inch=function(mm){if(mm==null)return '<td class="z">no data</td>';var x=mm/25.4;return x<0.05?'<td class="z">0 in</td>':'<td class="sn">'+(x<1?x.toFixed(1):Math.round(x))+' in</td>';};
-  var hd='<tr><th>Day</th>'+cols.map(function(c){return '<th>'+esc(c.label)+(c.ft?' · '+c.ft.toLocaleString()+' ft':'')+'</th>';}).join('')+'<th>High / low'+(cols.length>1?' (base)':'')+'</th></tr>';
-  var rows=order.map(function(k){var d=days[k],dt=new Date(k+'T12:00:00');return '<tr><td>'+dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+'</td>'+cols.map(function(c){return inch(d.s[c.ci]);}).join('')+'<td>'+(d.hi!=null?d.hi+'°':'–')+' / '+(d.lo!=null?d.lo+'°':'–')+'</td></tr>';}).join('');
-  box.innerHTML='<div class="sk-fcw"><table class="sk-fc">'+hd+rows+'</table></div><p class="sk-src">Snowfall is the National Weather Service gridded forecast for each 2.5 km cell; the elevation shown is the cell average, which is lower than a summit. Totals are summed by local day. '+(updated?'NWS updated it '+new Date(updated).toLocaleString('en-US',{timeZone:tz,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. ':'')+'<a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Full forecast on weather.gov</a>.</p>';}
+  // Leah 2026-12-19 (draft, waits on her pick): one row per day with no sideways scroll on a phone. Short headers, elevations on the line under the title, big snow days filled, 7-day total, short NWS note.
+  var one=cols.length===1,shortLbl=function(c){return one?'Snow':/^upper/i.test(c.label)?'Upper':/^base/i.test(c.label)?'Base':esc(c.label);};
+  var inch=function(mm,t){if(mm==null)return '<td class="n z">–</td>';var x=mm/25.4;return x<0.05?'<td class="n z">0</td>':'<td class="n sn'+(!t&&x>=5.5?' big':'')+'">'+(x<1?x.toFixed(1):Math.round(x))+'&Prime;</td>';};
+  var hn=box.previousElementSibling;if(hn&&hn.classList.contains('hint'))hn.innerHTML=cols.map(function(c){return '<b>'+(one?esc(c.label):shortLbl(c))+'</b>'+(c.ft?' '+c.ft.toLocaleString()+' ft':'');}).join(' · ')+' · National Weather Service';
+  var hd='<tr><th>Day</th>'+cols.map(function(c){return '<th class="n">'+shortLbl(c)+'</th>';}).join('')+'<th class="n">Hi / Lo</th></tr>';
+  var rows=order.map(function(k){var d=days[k],dt=new Date(k+'T12:00:00');return '<tr><td>'+(k===today?'<b>Today</b>':dt.toLocaleDateString('en-US',{weekday:'short'})+' '+dt.getDate())+'</td>'+cols.map(function(c){return inch(d.s[c.ci]);}).join('')+'<td class="n hl">'+(d.hi!=null?d.hi+'°':'–')+' / '+(d.lo!=null?d.lo+'°':'–')+'</td></tr>';}).join('');
+  var tot='<tr class="tot"><td>7 days</td>'+cols.map(function(c){var s=0;order.forEach(function(k){s+=days[k].s[c.ci]||0;});return inch(s,1);}).join('')+'<td></td></tr>';
+  box.innerHTML='<div class="sk-fcw"><table class="sk-fc">'+hd+rows+tot+'</table></div><details class="sk-src"><summary>'+(updated?'NWS updated it '+new Date(updated).toLocaleString('en-US',{timeZone:tz,month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' · ':'')+'More about this forecast ›</summary><span>Snowfall is the National Weather Service gridded forecast for each 2.5 km cell; the elevation shown is the cell average, which is lower than a summit. Totals are summed by local day. Days with 6 inches or more are shaded. <a href="https://forecast.weather.gov/MapClick.php?lat='+LAT+'&lon='+LON+'" target="_blank" rel="noopener">Full forecast on weather.gov</a>.</span></details>';}
 // Nearby SNOTEL snow depth (NRCS, hourly, inches). Depth change is not the same as new snow: snow settles.
 async function snotel(){var el=document.getElementById('stBody');if(!C.snotel||!el)return;
   var pad=function(n){return (n<10?'0':'')+n;},fmt=function(d){var x=new Date(d.getTime()-8*3600000);return x.getUTCFullYear()+'-'+pad(x.getUTCMonth()+1)+'-'+pad(x.getUTCDate())+'%20'+pad(x.getUTCHours())+':00';};
@@ -730,5 +745,6 @@ forecast();snotel();passes();setInterval(passes,600000);
   <!-- End MailerLite Universal -->
   <script src="/assets/state-pick.js" defer></script>
 <div id="mt-banner" style="position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#14532d;color:#fff;font:13px -apple-system,sans-serif;padding:6px 12px;text-align:center">Map test: MileCheck's own map, built from US government data. Washington only. Not a public page.</div>
+<script src="/assets/text-size.js" defer></script>
 </body>
 </html>

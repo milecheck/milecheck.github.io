@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Live US wildfire map with acres and containment | MileCheck</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
   <meta name="description" content="Live map of active US wildfires from NIFC with fire perimeters, acres burned and percent containment, updated every 5 minutes. See fires near your route.">
 
   <meta property="og:title" content="Live US wildfire map with acres and containment | MileCheck">
@@ -25,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does this wildfire data come from?","acceptedAnswer":{"@type":"Answer","text":"Fire locations, sizes, containment percentages, and perimeters come from NIFC/WFIGS, the National Interagency Fire Center's official incident data — the same source behind government fire maps. This page refreshes every 5 minutes."}},{"@type":"Question","name":"Do wildfires close highways?","acceptedAnswer":{"@type":"Answer","text":"Yes — every summer, fires and heavy smoke close Western highways, often with little warning. State DOTs issue the closures, and the MileCheck app shows them as live road alerts tied to the mile marker, so you know what's ahead before you're stuck in it."}},{"@type":"Question","name":"What does percent containment mean?","acceptedAnswer":{"@type":"Answer","text":"Containment is how much of the fire's perimeter has a control line around it that firefighters expect to hold. 60% contained means crews have secured about 60% of the fire's edge — it does not mean the fire is 60% out."}}],"@id":"https://milecheckapp.com/fire/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
@@ -185,8 +186,8 @@
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/fire/">
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
+  <script src="/assets/map-kit.js?v=20261229b" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
 <style id="mc-min44">.fire-filter button{min-height:44px}small{font-size:14px}.lg-item,button.lg-item,.border-pin{min-height:44px}select,input[type=search],input[type=text],input[type=email],button.primary{min-height:44px;box-sizing:border-box}li>a{display:inline-flex;align-items:center;min-height:44px}summary{min-height:44px;box-sizing:border-box;padding-top:11px;padding-bottom:11px}.a2hs-how,.a2hs-x{min-height:44px;min-width:44px}.site-footer a,footer p a{display:inline-flex;align-items:center;min-height:44px}</style>
@@ -194,8 +195,10 @@
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -206,6 +209,7 @@
         <a href="/" data-nav-link="home">Home</a>
         <a href="/maps/" data-nav-link="maps" aria-current="page">Maps</a>
         <a href="/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
         <a href="/states/" data-nav-link="states">United States</a>
         <a href="/canada/" data-nav-link="canada">Canada</a>
         <a href="/#story" data-nav-link="story">Story</a>
@@ -219,7 +223,7 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="fire-hero">
+  <div id="main-content" class="fire-hero" tabindex="-1">
     <h1>Live US <span class="accent">wildfire map</span></h1>
     <p class="sub">Every active wildfire in the country — location, acres, percent containment, and burned-area perimeters — straight from NIFC, the national fire agency. Updates every 5 minutes. When a fire closes a highway, the closure shows up in the MileCheck app the moment the state DOT issues it.</p>
   </div>
@@ -455,6 +459,10 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -467,6 +475,7 @@
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Fire data &amp; historic perimeters: NIFC/WFIGS. Evacuation &amp; red-flag alerts, wind observations: National Weather Service. Smoke forecast: NOAA air-quality guidance. Air quality: EPA AirNow. Cameras: state DOTs. Aircraft positions: <a href="https://adsb.lol" target="_blank" rel="noopener">ADSB.lol</a> (ODbL). Map: Esri, USGS. Positions are approximate — always follow official evacuation and closure orders.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -1280,5 +1289,6 @@ setInterval(()=>{if(windOn)loadWind();},600000);      // wind obs: 10 min, only 
 
 <!-- #10: Add-to-Home-Screen nudge removed — the fire map is native in the app now. -->
 <script src="/assets/support-card.js" defer></script>
+<script src="/assets/text-size.js" defer></script>
 </body>
 </html>

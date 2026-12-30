@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const W = 'https://milepost-proxy.leahgerber93.workers.dev';
@@ -53,9 +54,13 @@ const META = {
   'kootenay-pass': { q: 'Kootenay Pass', dot: 'DriveBC', url: 'https://drivebc.ca/' },
 };
 // Pages whose JS has no PASS constant (hand-built layout).
-const MANUAL = { 'crystal-mountain': { states: ['WA'], lat: 46.9355, lon: -121.4743, radiusKm: 30, only: null } };
+// Crystal Mountain (2026-12-23): the turnoff is at SR 410 mile 57, and SR 410 closes for the winter from there east over
+// Chinook Pass. That closure is not on the way to the resort, so only SR 410 short of mile 57 counts, and the Chinook and
+// Cayuse Pass reports are left out. Before this the page said "Closure reported on SR 410" all winter.
+const MANUAL = { 'crystal-mountain': { states: ['WA'], lat: 46.9355, lon: -121.4743, radiusKm: 30, only: null, route: 'SR 410', maxMile: 57, skip: 'chinook|cayuse' } };
 
 const km = (a, b, c, d) => { const p = Math.PI / 180, x = Math.sin((c - a) * p / 2) ** 2 + Math.cos(a * p) * Math.cos(c * p) * Math.sin((d - b) * p / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+const PA = createRequire(import.meta.url)('../assets/pass-answer.js'); // the rules and the answer block, shared with the browser
 const feeds = new Map();
 async function feed(kind, st) {
   const key = kind + st;
@@ -64,9 +69,7 @@ async function feed(kind, st) {
       try {
         const r = await fetch(`${W}/${kind}?state=${st}`, { headers: { 'User-Agent': UA } });
         if (!r.ok) return null;
-        const j = await r.json();
-        if (j.source_status && j.source_status !== 'live') return null;
-        return j;
+        return PA.usable(kind, await r.json());
       } catch { return null; }
     })());
   }
@@ -76,9 +79,7 @@ const PT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', m
 const stamp = (d) => PT.format(d).replace(',', ',') + ' PT';
 const clean = (s, n = 140) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
-// Same highway if the numbers match (WA reports "090", we hold "I-90"). No route on the alert = keep it.
 const routeNum = (r) => { const m = String(r || '').match(/(\d+)/); return m ? String(+m[1]) : ''; };
-const sameRoute = (mine, theirs) => !routeNum(theirs) || !routeNum(mine) || routeNum(mine) === routeNum(theirs);
 const FRESH_MS = 36 * 3600e3;
 const JUNK = /^(unknown|n\/a|no current information available\.?)$/i;
 const useful = (x) => { const t = clean(x, 120); return t && !JUNK.test(t) ? t : ''; };
@@ -102,7 +103,7 @@ async function status(slug, P) {
   const reports = []; const closures = []; let other = 0;
   for (const st of P.states) {
     const [c, i] = await Promise.all([P.conds === false ? null : feed('conditions', st), feed('incidents', st)]);
-    if (c) { anyFeed = true; for (const r of c['road-weather-reports'] || []) {
+    if (c) { if (!c.none) anyFeed = true; for (const r of c['road-weather-reports'] || []) {
       const sl = r.location && r.location['start-location'];
       const lat = +(r.latitude != null ? r.latitude : sl && sl['start-lat']); const lon = +(r.longitude != null ? r.longitude : sl && sl['start-long']);
       if (!isFinite(lat) || !isFinite(lon)) continue;
@@ -110,18 +111,19 @@ async function status(slug, P) {
       // An undated report counts only if it carries a live air-temperature reading.
       const upd = Date.parse(r['date-updated'] || '');
       const onRoute = !routeNum(P.route) || new RegExp('(^|\\D)' + routeNum(P.route) + '(\\D|$)').test(`${r['location-name'] || ''} ${r['route-id'] || ''}`);
-      const closedText = onRoute && /\bclosed\b|\bclosure\b/i.test(`${r['road-surface-condition']} ${r['weather-condition']} ${r['restriction-one']} ${r['restriction-two']}`) && !/\bno (road )?closure/i.test(String(r['road-surface-condition']));
+      if (P.skip && new RegExp(P.skip, 'i').test(r['location-name'] || '')) continue;
+      const words = [r['road-surface-condition'], r['weather-condition'], r['restriction-one'], r['restriction-two']].join('\n');
+      const closedText = onRoute && PA.closedNow(words);
       const hasTemp = r['air-temperature'] != null && r['air-temperature'] !== '' && isFinite(+r['air-temperature']);
       const fresh = isFinite(upd) ? Date.now() - upd <= FRESH_MS : hasTemp;
       if (!fresh && !closedText) continue;
-      const d = km(P.lat, P.lon, lat, lon); if (d <= P.radiusKm) reports.push({ r, d, closedText });
+      const d = km(P.lat, P.lon, lat, lon); if (d <= P.radiusKm) reports.push({ r, d, closedText, notice: onRoute ? PA.notice(words) : '' });
     } }
     if (i) { anyFeed = true; for (const a of i['incident-reports'] || []) {
       const sl = a.location && a.location['start-location']; if (!sl) continue;
       const lat = +sl['start-lat'], lon = +sl['start-long']; if (!isFinite(lat) || !isFinite(lon)) continue;
       if (km(P.lat, P.lon, lat, lon) > P.radiusKm) continue;
-      if (P.only && P.only.length && !P.only.includes(a.location['route-id'])) continue;
-      if (!P.only && !sameRoute(P.route, a.location['route-id'])) continue;
+      if (!PA.onRoad(P, meta.q, a)) continue;
       const t0 = Date.parse(a['start-time'] || ''); if (isFinite(t0) && t0 > Date.now()) continue; // scheduled for later, not closed now
       const end = Date.parse(a['end-time'] || ''); if (isFinite(end) && end < Date.now()) continue;
       if (a['event-type-id'] === 'CL' && !/rest area/i.test(`${a.headline} ${a.description}`)) closures.push(a); else other++;
@@ -136,8 +138,9 @@ async function status(slug, P) {
 // (2026-12-11). GitHub runs this job about twice a day, not every 3 hours, so the baked read can be 12 hours old.
 // The block opens with "Last updated <time>". If the live read fails and the bake is over an hour old, that line turns
 // large and orange. There is no "out of date" box (Leah, 12/10: "Just say when last updated in larger like orange letters").
-const LIVE = '<script src="/assets/passnow-live.js?v=1" defer></script>';
-export const liveAttrs = (P, meta, kind) => ` data-kind="${kind}" data-q="${esc(meta.q)}" data-dot="${esc(meta.dot)}" data-pass="${esc(JSON.stringify({ states: P.states, lat: P.lat, lon: P.lon, radiusKm: P.radiusKm, route: P.route || '', only: P.only || null, conds: P.conds === false ? false : undefined }))}"`;
+// pass-answer.js holds the shared rules, so it always loads first.
+const LIVE = '<script src="/assets/pass-answer.js?v=2" defer></script>\n<script src="/assets/passnow-live.js?v=3" defer></script>';
+export const liveAttrs = (P, meta, kind) => ` data-kind="${kind}" data-q="${esc(meta.q)}" data-dot="${esc(meta.dot)}" data-pass="${esc(JSON.stringify({ states: P.states, lat: P.lat, lon: P.lon, radiusKm: P.radiusKm, route: P.route || '', only: P.only || null, conds: P.conds === false ? false : undefined, maxMile: P.maxMile, skip: P.skip }))}"`;
 
 // Chains pages (/chains-required-<pass>/) take the same reading but lead with the restriction line.
 const CHAINS = { 'chains-required-snoqualmie-pass': 'snoqualmie', 'chains-required-stevens-pass': 'stevens', 'chains-required-mt-hood': 'mt-hood' };
@@ -164,38 +167,30 @@ ${LIVE}
 <!-- passnow:end -->`;
 }
 
+// The answer block (rewritten 2026-12-18): instant answer, one line of what and where, "More details", one caveat.
+// The HTML comes from assets/pass-answer.js, the same file the browser uses to rewrite it live.
 function render(slug, name, s, now) {
-  const { meta, rMi, reports, closures, other } = s;
-  const when = stamp(now);
-  const repClosed = reports.filter((x) => x.closedText).slice(0, 1);
-  const closeLine = closures.length === 0 && repClosed.length
-    ? `A road report below describes a closure on this highway. The ${meta.dot} incident list shows no separate closure.`
-    : closures.length === 0
-    ? `No closure reports within ${rMi} mi of ${meta.q} in the latest ${meta.dot} data MileCheck received.`
-    : `${closures.length} closure-type alert${closures.length > 1 ? 's are' : ' is'} listed within ${rMi} mi. These include lane closures, so read each one: ${closures.slice(0, 2).map((a) => esc(`${a.location['route-id'] || ''} ${a.location.direction || ''}: ${clean(a.description || a.headline || a['impact-desc'], 130)}`.replace(/^\s*:?\s*/, '').replace(/\s+:/, ':'))).join('; ')}.`;
-  const lead = closures.length ? `<strong>Closure alert listed.</strong>` : repClosed.length ? `<strong>Closure noted in a road report.</strong>` : `<strong>No closure listed.</strong>`;
-  let repLine = '';
-  const rows = reports.filter(({ r }) => useful(r['road-surface-condition']) || useful(r['weather-condition'])).sort((a, b) => (b.closedText ? 1 : 0) - (a.closedText ? 1 : 0)).slice(0, 4).map(({ r }) => {
-    const nm = clean(r['location-name'] || (r.location && r.location['location-name']) || 'Road report', 70);
-    const surf = useful(r['road-surface-condition']).replace(/\.$/, ''), wx = useful(r['weather-condition']).replace(/\.$/, '');
-    const t = r['air-temperature'] != null && r['air-temperature'] !== '' ? `${Math.round(+r['air-temperature'])}°F` : '';
-    const rs = restrictionText(r);
-    const upd = Date.parse(r['date-updated'] || ''); const u = isFinite(upd) ? `reported ${stamp(new Date(upd))}` : '';
-    return `<li><strong>${esc(nm)}</strong>: ${[surf, wx, t].filter(Boolean).map(esc).join(', ') || 'no surface reading'}${rs ? `. Chains and traction: ${esc(rs)}` : ''}${u ? ` <span style="color:#5b6670">(${u})</span>` : ''}</li>`;
-  });
-  if (rows.length) repLine = `<ul style="margin:8px 0 0 18px;padding:0">${rows.join('')}</ul>`;
-  else repLine = `<p style="margin:8px 0 0">The ${meta.dot} feed has no current road-weather report within ${rMi} mi of the pass, so there is no surface reading here.${s.ca ? ' MileCheck does not yet show Caltrans chain controls, so check QuickMap for the chain level.' : ' MileCheck has no chain reading here.'} Check the ${meta.dot} page linked below.</p>`;
-  const otherLine = other ? ` ${other} other alert${other > 1 ? 's' : ''} (crashes, roadwork or hazards) ${other > 1 ? 'are' : 'is'} listed in the same area.` : '';
+  const { meta } = s;
+  const inner = PA.html(PA.model(s, meta.q, meta.dot, meta.url, now.getTime()), now.getTime());
   return `<!-- passnow:start -->
-<section class="mc-passnow" aria-label="Is ${esc(meta.q)} open" data-read="${now.toISOString()}"${liveAttrs(s.P, meta, 'pass')} style="max-width:1000px;margin:18px auto;padding:16px 20px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420">
-<h2 style="font-size:19px;margin:0 0 6px">Is ${esc(meta.q)} open today?</h2>
-<p class="mc-pn-asof" style="margin:0 0 6px;font-size:14px;color:#5b6670">Last updated ${esc(stamp(now))}</p>
-<p class="mc-pn-lead" style="margin:0">${lead} ${closeLine}${otherLine}</p>
-<div class="mc-pn-rows">${repLine}</div>
-${meta.weather ? `<p style="margin:10px 0 0">${esc(meta.weather)}</p>` : ''}
-<p style="margin:10px 0 0;font-size:14px;color:#5b6670">Read from the ${esc(meta.dot)} feed on <span class="mc-pn-when">${esc(when)}</span>. A pass with no closure listed is not a promise it is open, and a camera picture does not show the gates. Confirm on the <a href="${esc(meta.url)}" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">${esc(meta.dot)} page</a> before you leave. The map below updates live.</p>
+<section class="mc-passnow" aria-label="Is ${esc(meta.q)} open" data-read="${now.toISOString()}"${liveAttrs(s.P, meta, 'pass')} data-url="${esc(meta.url)}" style="max-width:1000px;margin:10px auto 18px;padding:12px 18px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">
+<div class="mc-pa">${inner}</div>
 </section>
 ${LIVE}
+<!-- passnow:end -->`;
+}
+
+// The Grapevine has its own answer block ("Is the Grapevine closed right now?", Leah approved the mockup 2026-12-21).
+// It is filled in the browser by assets/grapevine-now.js from the Caltrans incident feed, so the bake only writes the shell.
+// This keeps the block between the same passnow markers so the other scripts that anchor on them still work, and so a
+// bake never puts the generic "Is the Grapevine open today?" block back.
+const GV_CSS = '.mc-gv{max-width:1000px;margin:12px auto 16px;box-sizing:border-box;background:#fff;border:2px solid #0f7a4f;border-radius:12px;padding:14px 16px 12px;font:15px/1.45 Inter,-apple-system,"Segoe UI",sans-serif;color:#0F1419;overflow-wrap:anywhere}.mc-gv p{margin:0}.mc-gv .mc-gv-q{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f7a4f;margin:0 0 6px}.mc-gv .mc-gv-a{font-size:20px;font-weight:800;margin:0 0 6px;line-height:1.25}.mc-gv .mc-gv-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:1px}.mc-gv .mc-gv-d{margin:0 0 8px}.mc-gv .mc-gv-c{font-size:14px;color:#3b4650;margin:0 0 6px}.mc-gv .mc-gv-s{font-size:13px;color:#5A6670;margin:0 0 6px}.mc-gv .mc-gv-l{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#0f7a4f;text-decoration:none}.mc-gv.closed{border-color:#b91c1c}.mc-gv.closed .mc-gv-q{color:#b91c1c}.mc-gv.none{border-color:#d1d5db}.mc-gv.none .mc-gv-q{color:#4a5560}.mc-gv.down{border-color:#9ca3af;background:#fafafa}.mc-gv.down .mc-gv-q{color:#6b7280}';
+function renderGrapevine(s) {
+  const { meta, P } = s;
+  const data = esc(JSON.stringify({ lat: P.lat, lon: P.lon, radiusKm: P.radiusKm, route: P.route }));
+  return `<!-- passnow:start -->
+<style>${GV_CSS}</style><section class="mc-gv" aria-live="polite" data-gv="${data}"><p class="mc-gv-q">Is the Grapevine closed right now?</p><p class="mc-gv-a">Checking the road report…</p><p class="mc-gv-d">Reading ${esc(meta.dot)} for ${esc(P.route)} near Tejon Pass.</p><p class="mc-gv-c" style="display:none"></p><p class="mc-gv-s"></p><a class="mc-gv-l" href="${esc(meta.url)}" target="_blank" rel="noopener">Check ${esc(meta.dot)} QuickMap before you go →</a></section>
+<script src="/assets/grapevine-now.js?v=1" defer></script>
 <!-- passnow:end -->`;
 }
 
@@ -210,13 +205,14 @@ for (const job of jobs) {
   n++;
   const { slug, file } = job;
   let html = fs.readFileSync(file, 'utf8');
+  if (html.includes('<!-- sierra:start -->')) { skipped.push(`${job.page} (has its own live answer, scripts/bake-sierra.mjs)`); continue; }
   if (!META[slug]) { skipped.push(`${job.page} (no META)`); continue; }
   const passHtml = job.chains ? fs.readFileSync(path.join(SITE, 'passes', slug, 'index.html'), 'utf8') : html;
   const P = parsePass(passHtml, slug);
   if (!P) { skipped.push(`${job.page} (no PASS)`); continue; }
-  const s = await status(slug, P);
+  const s = (slug === 'grapevine' && !job.chains) ? { meta: META[slug], P } : await status(slug, P); // the Grapevine shell needs no feed read
   if (!s) { skipped.push(`${job.page} (feed not live)`); continue; }
-  const block = job.chains ? renderChains(slug, s, now) : render(slug, META[slug].q, s, now);
+  const block = job.chains ? renderChains(slug, s, now) : slug === 'grapevine' ? renderGrapevine(s) : render(slug, META[slug].q, s, now);
   let out;
   if (job.chains) out = RE.test(html) ? html.replace(RE, block) : html;
   else {
@@ -227,9 +223,11 @@ for (const job of jobs) {
     // (before 12/11 every run left one more blank line above the answer).
     let bare = card ? html.replace(card, '') : html;
     bare = bare.replace(/<!-- passnow:start -->[\s\S]*?<!-- passnow:end -->\s*/, '');
-    const m = bare.match(/<p class="sub">/);
-    if (!m) { skipped.push(`${job.page} (no hero paragraph)`); continue; }
-    const k = bare.indexOf(m[0]);
+    // Right under the H1 (12/18), so the answer is on the first phone screen, above the app card.
+    const h1 = bare.indexOf('</h1>');
+    const m = h1 >= 0 ? null : bare.match(/<p class="sub">/);
+    if (h1 < 0 && !m) { skipped.push(`${job.page} (no hero paragraph)`); continue; }
+    const k = h1 >= 0 ? h1 + 5 : bare.indexOf(m[0]);
     out = bare.slice(0, k).replace(/\s*$/, '') + '\n    ' + block + card + '\n    ' + bare.slice(k);
   }
   // The map's loading text is what a crawler sees first. Say what the map is.

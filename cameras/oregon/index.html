@@ -1,34 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
+  <script src="/assets/camera-pilot.js?v=3" defer></script>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oregon Traffic Cameras on a Live ODOT Map | MileCheck</title>
-  <meta name="description" content="Live ODOT traffic cameras across Oregon on a map, by route and mile marker. Check the road, snow and closures before you drive.">
+  <title>ODOT Traffic Cameras in Oregon | MileCheck</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+  <meta name="description" content="See live ODOT traffic cameras across Oregon on a map by route and mile marker. Check the road, snow and closures before you drive.">
   <link rel="canonical" href="https://milecheckapp.com/cameras/oregon/">
 
-  <meta property="og:title" content="ODOT cameras and road conditions in Oregon | MileCheck">
-  <meta property="og:description" content="Live ODOT traffic cameras across Oregon on a map, by route and mile marker. Check the road, snow and closures before you drive.">
+  <meta property="og:title" content="ODOT Traffic Cameras in Oregon | MileCheck">
+  <meta property="og:description" content="See live ODOT traffic cameras across Oregon on a map by route and mile marker. Check the road, snow and closures before you drive.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/cameras/oregon/">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ODOT cameras and road conditions in Oregon | MileCheck">
-  <meta name="twitter:description" content="Live ODOT traffic cameras across Oregon on a map, by route and mile marker. Check the road, snow and closures before you drive.">
+  <meta name="twitter:title" content="ODOT Traffic Cameras in Oregon | MileCheck">
+  <meta name="twitter:description" content="See live ODOT traffic cameras across Oregon on a map by route and mile marker. Check the road, snow and closures before you drive.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <link rel="icon" type="image/png" href="../../images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css?v=20261015-2">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I watch live Oregon traffic cameras?","acceptedAnswer":{"@type":"Answer","text":"Right here — the map above shows live ODOT (TripCheck) highway cameras across Oregon, each tagged with its route and mile marker so you know which stretch you're seeing. For cameras beyond Oregon, see every highway camera in 45 states."}},{"@type":"Question","name":"Are Oregon DOT traffic cameras free?","acceptedAnswer":{"@type":"Answer","text":"Yes. ODOT (TripCheck) publishes its traffic cameras publicly, and MileCheck puts them on one map, with no account needed. The MileCheck app also has a Cameras page that lists the cameras nearest you."}},{"@type":"Question","name":"Which highways have cameras in Oregon?","acceptedAnswer":{"@type":"Answer","text":"Watch I-5 from Portland south over Siskiyou Summit, plus I-84 through the Columbia Gorge and the mountain passes on US-97 and US-26."}},{"@type":"Question","name":"How often do Oregon traffic cameras update?","acceptedAnswer":{"@type":"Answer","text":"Most ODOT (TripCheck) cameras refresh every minute or two, straight from the DOT. Open the app image full-size by tapping it on the map above. Weather, snow, and traffic can all change between refreshes, so always drive to the conditions you actually see."}}],"@id":"https://milecheckapp.com/cameras/oregon/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Cameras","item":"https://milecheckapp.com/cameras/"},{"@type":"ListItem","position":3,"name":"Oregon Cameras","item":"https://milecheckapp.com/cameras/oregon/"}]}</script>
   <style>
@@ -50,7 +52,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;} .co-layer input:checked+.co-sw.plow{background:#0369A1;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;} .co-layer input:checked+.co-sw.plow{background:#0369A1;}
     .co-layer input:checked+.co-sw::after{left:16px;}
     .co-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
     .plow-icon{color:#0369A1;font-size:20px;line-height:22px;text-align:center;text-shadow:0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;font-weight:900;}
@@ -99,16 +101,18 @@
     @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:62px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
+  <script src="/assets/map-kit.js?v=20261229b" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -119,6 +123,7 @@
         <a href="/" data-nav-link="home">Home</a>
         <a href="/maps/" data-nav-link="maps">Maps</a>
         <a href="/cameras/" data-nav-link="cameras" aria-current="page">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
         <a href="/states/" data-nav-link="states">United States</a>
         <a href="/canada/" data-nav-link="canada">Canada</a>
         <a href="/#story" data-nav-link="story">Story</a>
@@ -132,9 +137,9 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="co-hero">
+  <div id="main-content" class="co-hero" tabindex="-1">
     <div class="eyebrow">Live traffic cameras · Oregon · ODOT (TripCheck)</div>
-    <h1>Oregon traffic cameras, live</h1><!-- toplinks:start --><!-- toplinks:end --><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">Your mile marker on screen as you drive.</b> Plus live alerts and cameras in the MileCheck app.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=cameras-oregon-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dcameras-oregon-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end --><!-- mountain-card:start --><div class="mc-mountain-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b">Is Mount Hood visible right now? <a href="/mountains/hood/" target="_blank" rel="noopener" style="color:#0E1116;font-weight:600">See Mount Hood now</a></span><span class="mc-store-btns" style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6810003955?pt=128447811&amp;ct=mc-cameras-oregon-mtn&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.rainier&amp;referrer=utm_source%3Dmilecheck%26utm_medium%3Dweb%26utm_campaign%3Dmc-cameras-oregon-mtn" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Google Play</a></span></div><!-- mountain-card:end --><!-- dot-source:start --><p class="mc-dot-source" style="margin:-6px 0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#2a333b">Official source: <a href="https://tripcheck.com" target="_blank" rel="noopener" style="color:#00704A;font-weight:600;text-decoration:underline">Oregon DOT (TripCheck)</a></p><!-- dot-source:end -->
+    <h1>Oregon traffic cameras, live</h1><!-- toplinks:start --><!-- toplinks:end --><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=cameras-oregon-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dcameras-oregon-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end --><!-- mountain-card:start --><div class="mc-mountain-card" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b">Is Mount Hood visible right now? <a href="/mountains/hood/" target="_blank" rel="noopener" style="color:#0E1116;font-weight:600">See Mount Hood now</a></span><span class="mc-store-btns" style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6810003955?pt=128447811&amp;ct=mc-cameras-oregon-mtn&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.rainier&amp;referrer=utm_source%3Dmilecheck%26utm_medium%3Dweb%26utm_campaign%3Dmc-cameras-oregon-mtn" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Google Play</a></span></div><!-- mountain-card:end --><!-- dot-source:start --><p class="mc-dot-source" style="margin:-6px 0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;color:#2a333b">Official source: <a href="https://tripcheck.com" target="_blank" rel="noopener" style="color:#00704A;font-weight:600;text-decoration:underline">Oregon DOT (TripCheck)</a></p><!-- dot-source:end -->
     <p class="sub">See the actual road before you drive it. Live ODOT (TripCheck) highway cameras across Oregon on one map, each tagged with its route and mile marker. Tap any camera for the latest image.</p>
     <p class="sub" style="font-size:14px">Looking for Ohio's ODOT cameras? <a href="https://milecheckapp.com/cameras/ohio/">View the Ohio camera map</a>.</p>
 
@@ -183,19 +188,14 @@
     <details><summary>How often do Oregon traffic cameras update?</summary><p>Most ODOT (TripCheck) cameras refresh every minute or two, straight from the DOT. Open the app image full-size by tapping it on the map above. Weather, snow, and traffic can all change between refreshes, so always drive to the conditions you actually see.</p></details>
   </section>
 
-  <div class="co-cta">
-    <h2>Check the nearest Oregon camera before you go</h2>
-    <p>In the MileCheck app, the Cameras page lists the cameras nearest you, and your exact mile marker shows as you drive on Oregon's highways, plus live state DOT feeds on your route. The mile marker works offline and runs on CarPlay and Android Auto.</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=cameras-oregon&mt=8" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcameras-oregon" target="_blank" rel="noopener">Google Play</a>
-    </div>
-    <p class="co-price" style="font-size:13px;line-height:1.5;color:#5b6670;margin:12px auto 0;max-width:560px">Mile marker lookup works without a subscription. Premium is $19.99/yr or $4.99/mo, with a 2-week trial.</p>
-  </div>
+  
 
   <p class="co-related">More: <a href="../">all highway cameras</a> · <a href="../eugene/">Eugene cameras</a> · <a href="../bend/">Bend cameras</a> · <a href="../portland/">Portland cameras</a> · <a href="../../passes/">mountain passes</a> · <a href="../../corridors/">interstate corridors</a> · <a href="../../bridges/oregon/">Oregon drawbridges</a> · <a href="../../maps/">all maps</a></p>
 
-  <!-- related:start -->
+  <!-- qlinks:start -->
+<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/what-is-511/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What is 511?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a></p>
+<!-- qlinks:end -->
+<!-- related:start -->
   <section class="mc-related" aria-label="Keep exploring">
     <style>
       .mc-related{max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
@@ -431,10 +431,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera data: ODOT (TripCheck) via MileCheck. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -463,7 +468,7 @@ const cameraRouteFilter=MCCameraRoutes.create({map:map,draw:draw,plows:PLOWS,clo
 function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 const cardEl=document.getElementById('coCard');
 function showCard(html){if(window.stopStream)stopStream();cardEl.innerHTML='<button class="cx" aria-label="Close">×</button>'+html;cardEl.style.display='block';cardEl.querySelector('.cx').onclick=function(){cardEl.style.display='none';if(window.stopStream)stopStream();};}
-function camCard(c){if(c.stream){return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+esc(c.route||'')+(c.mp>0?' · '+MKR+' '+Math.round(c.mp):'')+' · live video from '+DOT+'</div><video class="cc-img" id="ccVid" controls muted playsinline autoplay preload="none"'+(c.img?' poster="'+c.img+'" data-img="'+c.img+'"':'')+' aria-label="Live video: '+esc(c.title)+'"></video><div class="cc-meta">A live stream, a few seconds behind the road. Tap play if it does not start.</div>';}const bust=c.img+(c.img.includes('?')?'&':'?')+'t='+Date.now();return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+esc(c.route||'')+(c.mp>0?' · '+MKR+' '+Math.round(c.mp):'')+' · '+DOT+'</div><div class="cc-app" style="display:flex;gap:8px;margin:6px 0"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=cameras-oregon&mt=8" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcameras-oregon" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">Google Play</a></div><a href="'+c.img+'" target="_blank" rel="noopener" title="Open full image"><img class="cc-img" src="'+bust+'" alt="Live: '+esc(c.title)+'" onerror="this.alt=\'image unavailable\'"></a>';}
+function camCard(c){if(window.mcCameraPilot && mcCameraPilot.locked())return mcCameraPilot.offer();if(c.stream){return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+esc(c.route||'')+(c.mp>0?' · '+MKR+' '+Math.round(c.mp):'')+' · live video from '+DOT+'</div><video class="cc-img" id="ccVid" controls muted playsinline autoplay preload="none"'+(c.img?' poster="'+c.img+'" data-img="'+c.img+'"':'')+' aria-label="Live video: '+esc(c.title)+'"></video><div class="cc-meta">A live stream, a few seconds behind the road. Tap play if it does not start.</div>';}const bust=c.img+(c.img.includes('?')?'&':'?')+'t='+Date.now();return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+esc(c.route||'')+(c.mp>0?' · '+MKR+' '+Math.round(c.mp):'')+' · '+DOT+'</div><div class="cc-app" style="display:flex;gap:8px;margin:6px 0"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=cameras-oregon&mt=8" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcameras-oregon" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">Google Play</a></div><a href="'+c.img+'" target="_blank" rel="noopener" title="Open full image"><img class="cc-img" src="'+bust+'" alt="Live: '+esc(c.title)+'" onerror="this.alt=\'image unavailable\'"></a>';}
 // HLS playback for stream cameras (DelDOT publishes video only, 2026-09-25): hls.js wherever the browser has Media Source Extensions (every desktop and Android browser), loaded once on the first stream card; iPhone Safari plays the playlist itself, with play retried once the metadata arrives (the first call stalled in testing). One player at a time; closing the card stops it.
 var hlsInst=null,hlsLoading=null,streamGeneration=0;function loadHls(){if(window.Hls)return Promise.resolve();if(hlsLoading)return hlsLoading;hlsLoading=new Promise(function(res,rej){var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.15/hls.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);}).catch(function(e){hlsLoading=null;throw e;});return hlsLoading;}
 function stopStream(){streamGeneration++;if(hlsInst){try{hlsInst.destroy();}catch(e){}hlsInst=null;}var v=document.getElementById('ccVid');if(v){try{v.pause();v.removeAttribute('src');v.load();}catch(e){}}}
@@ -496,6 +501,6 @@ if(PLOWS)fetchJSON(WORKER+'/plows?state='+CODE,3).then(d=>{const list=(d&&d.plow
   </script>
   <!-- End MailerLite Universal -->
   <script src="/assets/state-pick.js" defer></script>
-<script src="/assets/support-card.js" defer></script>
+<script src="/assets/text-size.js" defer></script>
 </body>
 </html>

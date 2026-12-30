@@ -96,15 +96,15 @@ const PASSES = [
   },
   {
     slug: 'donner', name: 'Donner Pass', route: 'I-80', state: 'CA', stateName: 'California',
-    dot: 'Caltrans', lat: 39.3126, lon: -120.3269, r: 30, elev: '7,056 ft', dist: 'near Truckee,', distNote: 'in the Sierra Nevada on I-80',
+    dot: 'Caltrans', lat: 39.3126, lon: -120.3269, r: 30, elev: 'about 7,240 ft', dist: 'near Truckee,', distNote: 'in the Sierra Nevada on I-80',
     range: 'Sierra Nevada',
     hero: `See the summit before you drive it. Live Caltrans cameras and real-time conditions on I-80 over Donner Pass, one of the snowiest stretches of interstate in America and the main Sierra Nevada crossing between Sacramento and Reno.`,
     closes: `Donner is in a league of its own for snow. Sierra storms can drop feet in a day, and Caltrans runs chain controls and full closures on I-80 over the summit throughout the winter. When a big system lines up on the Sierra crest, this pass can close for a day or more. Check the cameras and chain status before you head up.`,
-    extra: { h: 'Chain controls are the norm', p: `At 7,056 feet, Donner sees chain requirements far more often than the lower coastal passes. In a wet winter, R2 (chains required) is a regular weekend condition, not a rare event. The name comes from the Donner Party of 1846, stranded here by exactly the kind of snow the cameras now let you check from your couch.` },
+    extra: { h: 'Chain controls are the norm', p: `At about 7,240 feet, Donner Summit sees chain requirements far more often than the lower coastal passes. In a wet winter, R2 (chains on everything except AWD and 4WD with snow tires) is a regular weekend condition, not a rare event. The name comes from the Donner Party of 1846, stranded here by exactly the kind of snow the cameras now let you check from your couch.` },
     faq: [
-      ['Is Donner Pass open right now?', `The <a href="#comap">live map above</a> shows active closures and incidents on I-80 over the summit, straight from Caltrans. See the whole route on the <a href="../../corridors/i-80/">I-80 corridor page</a> or the <a href="../../closures/">US closures map</a>.`],
-      ['Are chains required on Donner Pass?', `Very often in winter. Caltrans sets chain controls (R1/R2/R3) on I-80 that change with each storm. Watch the <a href="#comap">live cameras above</a> for snow on the roadway and always follow the posted control level.`],
-      ['How high is Donner Pass?', `The I-80 summit is 7,056 feet in the Sierra Nevada, far higher and snowier than the coastal passes. That is why chain controls here are routine, not rare.`],
+      ['Is Donner Pass open right now?', `The box at the top of this page reads Caltrans’ closure list when you open it. If Caltrans doesn’t answer, it says so. For the storm answers in one place, see <a href="/is-i-80-open-donner-pass/">Is I-80 open over Donner Pass?</a> See the whole route on the <a href="../../corridors/i-80/">I-80 corridor page</a> or the <a href="../../closures/">US closures map</a>.`],
+      ['Are chains required on Donner Pass?', `Very often in winter. The box at the top of this page shows the level Caltrans has posted right now (R1, R2 or R3), where it starts and ends, and what it means for two-wheel drive, AWD and 4WD. The signs on the road have the final word.`],
+      ['How high is Donner Pass?', `The I-80 summit is about 7,240 feet in the Sierra Nevada. The old Donner Pass, on Donner Pass Road just south of it, is 7,056 feet. Both are far higher and snowier than the coastal passes. That is why chain controls here are routine, not rare.`],
       ['Where is Donner Pass?', `On I-80 in the Sierra Nevada near Truckee, between Sacramento and Reno. Track your exact mile marker over the summit with the <a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">MileCheck app</a>.`],
     ],
   },
@@ -420,11 +420,11 @@ const PASSES = [
     range: 'Sierra Nevada', markerLabel: 'Echo Summit · 7,380 ft',
     hero: `Live Caltrans road alerts and snow on US 50 over Echo Summit, the Sierra Nevada crossing between Placerville and South Lake Tahoe.`,
     closes: `Caltrans closes US 50 over Echo Summit for snow slides and rock slides, and runs chain controls through the winter. A snowslide closed it for hours in January 2023, and a boulder blocked both directions in March 2022. Slides can close the road with little warning.`,
-    extra: { h: 'Chain controls', p: `Caltrans sets chain controls on US 50 by segment as storms arrive, and under R2 a four-wheel-drive vehicle that meets Caltrans’ conditions, including snow-tread tires on all four wheels, may proceed without installing chains but must carry them, and under R3 every vehicle installs chains. See <a href="../../chain-laws/california/">California chain laws</a> for R1, R2 and R3. MileCheck does not yet read Caltrans chain-control status, so confirm the level on QuickMap or the signs.` },
+    extra: { h: 'Chain controls', p: `Caltrans sets chain controls on US 50 by segment as storms arrive, and under R2 a four-wheel-drive vehicle that meets Caltrans’ conditions, including snow-tread tires on all four wheels, may proceed without installing chains but must carry them, and under R3 every vehicle installs chains. See <a href="../../chain-laws/california/">California chain laws</a> for R1, R2 and R3. The box at the top of this page shows the level Caltrans has posted right now. The signs on the road have the final word.` },
     snow: { station: '463:CA:SNTL', stationName: 'Echo Peak', stationElev: '7,650 ft', stationNote: 'about 3.5 miles from the summit and 270 feet above it', avyCenter: 'SAC', title: 'Snow at Echo Summit' },
     faq: [
-      ['Is Echo Summit open right now?', `The <a href="#comap">live map above</a> shows closures and incidents on US 50 near the summit, from Caltrans, and the box above it says what the Caltrans feed listed at the last update. See the <a href="../../road-conditions/california/">California road conditions map</a>.`],
-      ['Are chains required on Echo Summit?', `Caltrans posts chain controls on US 50 by segment, and they change with the storm. Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">QuickMap</a> or the signs. See <a href="../../chain-laws/california/">California chain laws</a> for what R1, R2 and R3 mean.`],
+      ['Is Echo Summit open right now?', `The box at the top of this page reads Caltrans’ closure list when you open it. If Caltrans doesn’t answer, it says so. For I-80 and US 50 side by side, see <a href="/is-i-80-open-donner-pass/">Is I-80 open over Donner Pass?</a> See the <a href="../../road-conditions/california/">California road conditions map</a>.`],
+      ['Are chains required on Echo Summit?', `Caltrans posts chain controls on US 50 by segment, and they change with the storm. The box at the top of this page shows the level posted right now and where. The signs on the road have the final word. See <a href="../../chain-laws/california/">California chain laws</a> for what R1, R2 and R3 mean.`],
       ['How high is Echo Summit?', `About 7,380 feet on US 50 in El Dorado County.`],
       ['Why does Echo Summit close?', `Snow slides, rock slides and storms. A snowslide closed it for hours in January 2023.`],
     ],
@@ -541,9 +541,9 @@ const AREAS = [
     dot: 'WSDOT', credit: 'WSDOT, National Park Service and NIFC via MileCheck',
     // Summit coordinates from side-projects/mountain-engine/mountains (the visibility pages use the same point).
     lat: 46.8523, lon: -121.7603, rMi: 30,
-    title: 'What are Mount Rainier road conditions right now?',
-    desc: 'Live cameras on the roads to Mount Rainier from the National Park Service and WSDOT, with closures, construction, pass reports and wildfires within 30 miles of the summit. No account.',
-    ogTitle: 'What are Mount Rainier road conditions right now?',
+    title: 'Mount Rainier Road Conditions and Cameras | MileCheck',
+    desc: 'Mount Rainier road conditions with live Park Service and WSDOT cameras, closures and construction on the roads to Paradise, Longmire and Sunrise.',
+    ogTitle: 'Mount Rainier Road Conditions and Cameras | MileCheck',
     eyebrow: 'SR 706 · SR 410 · SR 123 · US 12 · Washington',
     // For the printable map sheet: the state highways plus the park roads they lead to,
     // which are not state highways and would otherwise drop Paradise and Longmire off
@@ -555,7 +555,7 @@ const AREAS = [
       { label: 'Sunrise. Road open about July to early October', lat: 46.91445, lon: -121.64345 },
     ],
     h1: 'Mount Rainier road cameras and conditions',
-    hero: `The cameras on the roads to the park, on one map. Paradise, Longmire and Sunrise from the National Park Service, plus WSDOT cameras on SR 410, on US 12 at Packwood and White Pass, and on SR 7 at Elbe. Closures, construction, pass reports and wildfires within 30 miles of the summit sit under the map.`,
+    hero: `Check Mount Rainier road conditions before you drive. Live cameras from the National Park Service and WSDOT show Paradise, Longmire, Sunrise, SR 410, US 12 at Packwood and White Pass, and SR 7 at Elbe. Closures, construction, pass reports and wildfires within 30 miles of the summit are under the map.`,
     camLabel: 'live cameras within 30 mi', elev: '5,400 ft', elevLabel: 'Paradise, per the Park Service',
     dist: '30 mi', distNote: 'radius from the summit', nearWord: 'within 30 miles of the summit', bannerWhere: 'on the roads around Mount Rainier',
     aboutH: 'The roads to Mount Rainier',
@@ -1416,10 +1416,10 @@ function page(p){
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${up}style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">${faqJsonLd(p)}</script>
   <script type="application/ld+json">${breadcrumbJsonLd(p)}</script>
   <style>
@@ -1531,8 +1531,8 @@ function page(p){
 ${sp.css}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229b">
+  <script src="/assets/map-kit.js?v=20261229b" defer></script>
 </head>
 <body>
 
@@ -1630,14 +1630,7 @@ ${p.vis ? `
       <a class="ghost" href="https://apps.apple.com/us/app/mountain-visibility-forecast/id6810003955" target="_blank" rel="noopener">Mountain Visibility Forecast on the App Store</a>
     </div>
   </div>` : ''}
-  <div class="co-cta">
-    <h2>${p.ctaH || 'Watch the climb live, hands-free'}</h2>
-    <p>${p.ctaP || `MileCheck shows your exact mile marker in real time as you drive ${p.route} over ${p.name}, plus the nearest camera and any alert on your route. Works offline and runs on CarPlay and Android Auto.`}</p>
-    <div class="btns">
-      <a class="primary" href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">iOS App Store</a>
-      <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener">Google Play</a>
-    </div>
-  </div>
+  <div class="co-app" style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
 
   <p class="co-related">${relatedHtml}</p>
 
@@ -1820,7 +1813,10 @@ function liveNow(a){var n=Date.now();return !(a.t0>n)&&!(a.t1<n);}
 // count as no closure. No stated extent is unspecified, not full. ChatGPT review 3, 2026-10-08.
 function closureKind(t){var r={none:0,unspecified:1,partial:2,full:3},k='none';String(t||'').toLowerCase().split(/[.;]+/).forEach(function(c){if(!/clos/.test(c)||/\\b(no|not)\\s+(a\\s+)?(full\\s+)?(closure|closed)|\\breopen/.test(c))return;var feat=/(on-?ramp|off-?ramp|\\bramps?\\b|connector|rest area|shoulder)/.test(c)||/\\bexit\\b/.test(c.replace(/\\b(near|at|past|before|after|by|from|to|between)\\s+exit\\b/g,''));var full=/(all lanes (are )?closed|roadway is closed|full closure|closed in both directions|\\b(highway|hwy|road|roadway|route|pass|interstate|(i|us|sr|ca|or|wa|id|mt|ut|co|nv|az)-?\\s?\\d+[a-z]?)\\s+(is\\s+|are\\s+)?closed\\b)/.test(c);var x=feat?'partial':full?'full':/\\blanes?\\b/.test(c)?'partial':'unspecified';if(r[x]>r[k])k=x;});return k;}
 function isFullClosure(a){if(!liveNow(a))return false;return a.type==='CL'&&closureKind(a.title+' '+(a.desc||''))==='full';}
-Promise.all([loadCams(),loadAlerts(),PASS.area&&PASS.conds?loadConds():Promise.resolve([]),PASS.area?loadFires():Promise.resolve([]),PLOWS?loadPlows():Promise.resolve([])]).then(([c,a,w,f,pl])=>{CAMS=c.slice().sort(function(x,y){return (/airport/i.test(x.route||'')?1:0)-(/airport/i.test(y.route||'')?1:0);});ALERTS=a;CONDS=w;FIRES=f;PLOWLIST=pl;const kp=document.getElementById('keyPark');if(kp&&CAMS.some(x=>x.src))kp.hidden=false;(document.getElementById('statCams')||{}).textContent=CAMS.length;document.getElementById('statAlerts').textContent=alertCount();draw();renderLists();if(PLOWS)renderPlows();const fc=ALERTS.filter(isFullClosure);if(fc.length){const fl=fc[0];const bn=document.getElementById('critBanner');bn.innerHTML=PASS.area?('⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' within ${p.rMi || ''} miles: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'. Details in the closures list below.'):('⚠ CRITICAL: the ${p.name} area has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' ${p.bannerWhere || `on ${p.route}`}'+(fl.mp>0?' near MP '+Math.round(fl.mp):'')+'. Tap a red marker for details.');bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
+// The red banner names this page's highway, so it counts only closures on it. Before 2026-12-23 it counted any closure in the
+// radius: SR 410's winter closure showed on White Pass as "on US-12", a county road on Lookout Pass as "on I-90".
+function ownRoad(a){var n=routeNum(PASS.route),m=routeNum(a.route);if(PASS.area||!n||!a.route)return true;if(m)return m===n;return new RegExp('\\\\b(I|US|SR|OR|ID|MT|CA|NV|UT|CO|WY|Hwy|Highway|Interstate|Route)[- ]?0*'+n+'\\\\b','i').test(a.title+' '+(a.desc||''))||/\\b(hwy|highway|fwy|freeway|interstate)\\b/i.test(a.route);}
+Promise.all([loadCams(),loadAlerts(),PASS.area&&PASS.conds?loadConds():Promise.resolve([]),PASS.area?loadFires():Promise.resolve([]),PLOWS?loadPlows():Promise.resolve([])]).then(([c,a,w,f,pl])=>{CAMS=c.slice().sort(function(x,y){return (/airport/i.test(x.route||'')?1:0)-(/airport/i.test(y.route||'')?1:0);});ALERTS=a;CONDS=w;FIRES=f;PLOWLIST=pl;const kp=document.getElementById('keyPark');if(kp&&CAMS.some(x=>x.src))kp.hidden=false;(document.getElementById('statCams')||{}).textContent=CAMS.length;document.getElementById('statAlerts').textContent=alertCount();draw();renderLists();if(PLOWS)renderPlows();const fc=ALERTS.filter(a=>isFullClosure(a)&&ownRoad(a));if(fc.length){const fl=fc[0];const bn=document.getElementById('critBanner');bn.innerHTML=PASS.area?('⚠ '+fc.length+' full closure'+(fc.length>1?'s':'')+' within ${p.rMi || ''} miles: '+fc.slice(0,3).map(x=>esc(x.route||'road')+(x.mp>0?' near MP '+Math.round(x.mp):'')).join(', ')+'. Details in the closures list below.'):('⚠ CRITICAL: the ${p.name.replace(/^The /, '')} area has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' ${p.bannerWhere || `on ${p.route}`}'+(fl.mp>0?' near MP '+Math.round(fl.mp):'')+'. Tap a red marker for details.');bn.style.display='block';}}).catch(()=>{document.getElementById('coStatus').textContent='Live data is unavailable right now. Try again shortly.';});
 if(SNOW){loadSnow().catch(()=>{document.getElementById('snAsOf').textContent='The station did not answer. Try again in a few minutes.';});loadForecast().catch(()=>{});loadAvy().catch(()=>{});}
 </script>
 
@@ -1842,7 +1838,7 @@ for(const p of [...PASSES, ...AREAS]){
   if(only.length&&!only.includes(p.slug))continue;
   const dir=p.out||path.join('passes',p.slug);
   fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),page(p));
+  fs.writeFileSync(path.join(dir,'index.html'),require('./lib/camera-pilot.cjs')(dir,require('./lib/pass-shortcuts.cjs')(dir,page(p))));
   n++;
   console.log('wrote '+dir+'/index.html  ('+p.name+', '+p.route+')');
 }
