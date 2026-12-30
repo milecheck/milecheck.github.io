@@ -160,16 +160,6 @@
     /* ---- story / roy panel ---- */
     .roy-grid{display:grid;grid-template-columns:200px minmax(0,640px);gap:40px;align-items:center;justify-content:center}
     @media (max-width:720px){.roy-grid{grid-template-columns:1fr;gap:24px;text-align:center}}
-    .roy-img img{width:200px;height:auto;filter:drop-shadow(0 14px 28px rgba(35,38,31,.2))}
-    @media (max-width:720px){.roy-img img{width:200px}.roy-grid p{margin-left:auto;margin-right:auto}}
-    .roy-tag{display:inline-block;font:600 12px var(--mono);letter-spacing:.06em;color:var(--ink);border:1.5px solid var(--rule);background:#fff;padding:6px 14px;margin-top:6px}
-    .story-body{margin-top:24px;max-width:720px}
-    .story-body p{font-size:17px;line-height:1.7;color:var(--ink2);margin:0 0 20px}
-    .story-body p:last-child{color:var(--ink)}
-    .story-icon-wrap{display:inline-flex;align-items:center;gap:20px;background:#fff;border:1.5px solid var(--rule);padding:20px 32px;text-decoration:none;color:inherit;cursor:pointer}
-    .story-icon-wrap img{width:64px;height:64px;border-radius:14px}
-    .story-icon-text strong{display:block;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px}
-    .story-icon-text span{font-size:13px;color:var(--ink2)}
 
     /* ---- B2B (ent) sections ---- */
     .ent-hero{background:var(--ink);color:var(--paper);padding:64px 0}
@@ -350,6 +340,34 @@
       .hs-ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.hs-ph::-webkit-scrollbar{display:none}
       .hs-ph figure{flex:0 0 78%;scroll-snap-align:center}
     }
+    /* ---- Story tab (2026-12-30) ---- */
+    .hs-sfirst{min-height:232px;padding-top:clamp(36px,5vh,56px);padding-bottom:84px}
+    .hs-sfirst h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.7vw,58px);line-height:1.08;letter-spacing:-.01em;margin:0;color:#fff;text-shadow:0 1px 14px rgba(20,16,40,.55);text-wrap:balance}
+    .hs-story{position:relative;z-index:2;margin-top:-56px;padding:0 0 76px;color:var(--hi)}
+    .hs-paper,.hs-box,.hs-vals{background:#fff;box-shadow:0 1px 0 rgba(11,20,32,.12),0 12px 32px rgba(11,20,32,.1)}
+    .hs-paper{border-radius:24px;padding:44px clamp(22px,6vw,84px)}
+    .hs-paper p{font-size:19px;line-height:1.7;color:var(--hi2);max-width:40em;margin:0 auto 22px}
+    .hs-paper p:last-child{margin-bottom:0;color:var(--hi)}
+    .hs-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .hs-box{border-radius:18px;padding:24px 26px}
+    .hs-box h3,.hs-vals h3{font-family:var(--serif);font-weight:600;line-height:1.2;font-size:20px}.hs-box h3{font-size:26px}
+    .hs-box p{color:var(--hi2);margin:8px 0 0}
+    .hs-story .hs-vh{font-weight:600;font-size:clamp(32px,4.4vw,46px);line-height:1.08;margin:44px 0 22px}
+    .hs-vals{border-radius:24px;padding:8px 26px}
+    .hs-vals>div{display:grid;grid-template-columns:40px 230px 1fr;gap:18px;align-items:start;padding:22px 0;border-bottom:1px solid #dbe3e8}.hs-vals>div:last-child{border:0}
+    .hs-vals svg{width:40px;height:40px;border-radius:12px;padding:9px;background:linear-gradient(#d5e9f4,#b3d3e4);color:#133c52}
+    .hs-vals h3{padding-top:8px}.hs-vals p{font-size:17px;line-height:1.55;margin:0;padding-top:6px;color:var(--hi2)}
+    .hs-pp{margin:18px 0 0;color:var(--hi2)}.hs-pp a{color:inherit;font-weight:600}
+    .hs-royband{padding:44px 0 56px}
+    .hs-rg{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center;max-width:920px}.hs-rg img{width:240px;height:auto;display:block}
+    .hs-rg p{color:#d3dce2;font-size:18px;margin:14px 0 0}
+    .hs-ig{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+    .hs-end{text-align:center;padding:48px 20px 64px;background:#f4f8fa}.hs-end p{font-size:19px;color:var(--hi2);margin:0 0 18px}
+    @media(max-width:640px){
+      .hs-sfirst{min-height:172px}.hs-story{width:calc(100% - 24px)}.hs-paper{padding:28px 20px}.hs-paper p{font-size:18px}
+      .hs-two{grid-template-columns:1fr}.hs-vals{padding:4px 18px}.hs-vals>div{grid-template-columns:40px 1fr;gap:6px 14px}.hs-vals p{grid-column:1/-1}
+      .hs-rg{grid-template-columns:1fr;gap:20px}.hs-rg img{width:170px}
+    }
     </style>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does MileCheck do?","acceptedAnswer":{"@type":"Answer","text":"MileCheck shows road conditions from official state feeds across all 50 states (some publish work zones only). It also shows your nearest highway mile marker, live. New to mile markers? Mile markers vs. GPS — why both still matter →"}},{"@type":"Question","name":"Which states are covered?","acceptedAnswer":{"@type":"Answer","text":"Mile markers in all 50 states, plus kilometre markers on supported highways in 10 Canadian provinces and territories. State DOT and 511 feeds in all 50 states (some states publish work zones only). Road conditions for British Columbia, Alberta and Manitoba are on the website and in the app."}},{"@type":"Question","name":"Does it work without cell service?","acceptedAnswer":{"@type":"Answer","text":"Yes — mile markers are stored on your phone, so they work in dead zones. Live alerts need a connection."}},{"@type":"Question","name":"What’s included without a subscription, and what’s Premium?","acceptedAnswer":{"@type":"Answer","text":"Your current mile marker is included without a subscription. Premium costs $19.99/yr or $4.99/mo and includes a 2-week trial. It adds the live map, state DOT feeds and trip tools."}},{"@type":"Question","name":"Does it work with CarPlay and Android Auto?","acceptedAnswer":{"@type":"Answer","text":"Yes, both. The car screen shows your mile marker and route, weather, a crosswind warning, state DOT alerts ahead in a scrollable list, and trip start and stop. The phone app adds the map, alert filters and trip history."}},{"@type":"Question","name":"Do I need an account? What happens to my location data?","acceptedAnswer":{"@type":"Answer","text":"No sign-up, no email, no phone number — just open it and drive. Your mile marker is found on your device, not a server, so where you are never gets sent anywhere just to show you a mile marker. Trips you log stay on your device too — export or delete them any time from the Trips tab. Background tracking while your phone is locked is off by default and only turns on if you enable it. MileCheck doesn’t sell personal data. Read the full privacy policy →"}},{"@type":"Question","name":"Can my company license the data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mile marker file for all 50 states and 10 Canadian provinces and territories is available to license, and the API turns a GPS point into a highway and mile marker. Fleets on Geotab can add MileCheck today from the Geotab Marketplace. For API access, a data license or fleet licensing, email sales@milecheckapp.com. Every product and price is on MileCheck for business."}},{"@type":"Question","name":"Can I embed or republish MileCheck’s maps and data?","acceptedAnswer":{"@type":"Answer","text":"Contact us about embedding maps or republishing data: info@milecheckapp.com . Newsrooms and public-interest sites can ask to cite the data with credit and a link. Commercial use of the data or maps requires a license."}}],"@id":"https://milecheckapp.com/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
@@ -366,7 +384,8 @@
 <body>
 
   <div class="hs-hero">
-    <picture class="hs-sky" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture>
+    <picture class="hs-sky" data-panel="story" style="display:none" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sunset-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sunset-md.webp" width="1600" height="848"><img src="/assets/home/sunset-xl.webp" width="2000" height="640" alt="" loading="lazy" decoding="async"></picture>
+    <picture class="hs-sky" data-panel="home" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture>
     <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
     <div class="mc-header-inner">
@@ -390,6 +409,9 @@
   </header>
 <!-- /site-nav:header -->
 
+    <section data-panel="story" class="hs-top" style="display:none">
+      <div class="hs-w hs-sfirst"><h2 id="story-title">Why we built MileCheck.</h2></div>
+    </section>
     <!-- ============== HERO (sky, 2026-12-30) ============== -->
     <section data-panel="home" class="hs-top">
       <div class="hs-w hs-first">
@@ -541,64 +563,48 @@
     </section>
 
     <!-- ===== STORY TAB ===== -->
-    <section data-panel="story" id="roy">
-      <div class="container">
-        <div class="roy-grid">
-          <div class="roy-img"><picture style="display:contents"><source type="image/avif" srcset="assets/roy.avif"><source type="image/webp" srcset="assets/roy.webp"><img loading="lazy" decoding="async" width="1024" height="1536" src="assets/roy.png" alt="Roy, MileCheck's road-crew foreman — a badger in a hard hat and hi-vis vest holding a clipboard"></picture></div>
-          <div>
-            <span class="section-label">Meet the crew</span>
-            <h2 class="section-h2">This is Roy.</h2>
-            <p class="prose">Roy is MileCheck&rsquo;s road-crew foreman &mdash; named for the dad who first showed me that on a highway, everything comes back to the mile marker.</p>
-            <p class="prose">He works nights, distrusts unmarked detours, and takes road conditions personally. Every so often he drops by with a reminder: check the cameras before the pass, know your mile marker before you need it, turn on fire alerts for your area.</p>
-            <a class="roy-tag" href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Reminders from Roy &middot; on our Instagram &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- id is "our-story", NOT "story": the tab switcher writes location.hash="#story",
      and an element with that id made the browser anchor to THIS section, scrolling
      straight past the Roy panel above it (Leah, 2026-09-02). Tab hashes must never
      collide with an element id. -->
-    <section data-panel="story" id="our-story" class="alt">
-      <div class="container">
-        <span class="section-label">Our story</span>
-        <h2 class="section-h2">Why we built MileCheck.</h2>
-        <div class="story-body">
-          <p>My dad took a seasonal job driving snowplows for ODOT. Before long I realized how much of that job revolves around mile markers &mdash; radio calls, crash reports, and closures. They&rsquo;re how crews track where sand, salt, and brine have been applied, and how dispatchers coordinate a response.</p>
-          <p>If you call for help on a mountain highway, how do you tell anyone exactly where you are? That&rsquo;s what mile markers are for. Most drivers pass hundreds of them without a second thought. But the people who keep roads open, respond to emergencies, and help stranded motorists rely on them every day.</p>
-          <p>There was one app for this, but it only worked on iPhone. My dad uses Android. So I built him a web app that showed his nearest Oregon mile marker from GPS. My mom, my sister, and I spent hours driving highways and back roads, checking numbers, making adjustments. I still remember the first time the number changed at exactly the right moment.</p>
-          <p>My dad showed it to coworkers. They showed it to others. Feedback came from truck drivers, road crews, first responders, and everyday drivers. Nearly every feature in MileCheck exists because someone on a real road asked for it.</p>
-          <p><strong>What started as a simple tool for my dad turned out to be useful for a lot of other people, too.</strong></p>
-        </div>
-        <div class="story-body story-values" style="margin-top:36px;padding-top:28px;border-top:1px solid var(--rule)">
-          <h3 style="font-family:var(--serif);font-size:24px;margin:0 0 8px">Our mission</h3>
-          <p>Become the trusted source for road information across North America, from today&rsquo;s closures to next season&rsquo;s roadwork.</p>
-          <h3 style="font-family:var(--serif);font-size:24px;margin:26px 0 8px">What we do</h3>
-          <p>We put every state&rsquo;s Department of Transportation data in one place, on your phone, in your car and in your browser.</p>
-          <h3 style="font-family:var(--serif);font-size:24px;margin:26px 0 8px">Our values</h3>
-          <ul style="margin:0 0 18px;padding-left:20px;font-size:17px;line-height:1.7;color:var(--ink2)">
-            <li style="margin-bottom:10px"><strong>No ads in the app.</strong> Our website has no paywall, so it may have ads or a sponsor to help pay for it, without pop-ups.</li>
-            <li style="margin-bottom:10px"><strong>Road data, not your data.</strong> We collect road data from state DOTs, not data about you. You don&rsquo;t need an account, your mile marker is calculated on your phone, your trip history stays there, and we never sell your data.</li>
-            <li style="margin-bottom:10px"><strong>Only what&rsquo;s needed.</strong> Weather sends your approximate location to the National Weather Service, route planning sends your location and destination to Google, and wildfire alerts send a location rounded to about 7 miles only if you turn them on. Sentry receives anonymous crash reports, we count feature use without location or identity, and Apple or Google handles subscriptions.</li>
-            <li style="margin-bottom:10px"><strong>Built for real roads.</strong> Nearly every feature exists because someone on a real road asked for it.</li>
-          </ul>
-          <p>You can read more in our <a href="https://milecheckapp.com/milecheck-privacy/" style="color:var(--green);text-decoration:underline">privacy policy</a>.</p>
-        </div>
-        <figure style="margin:44px 0 0;text-align:center;">
-          <a href="/get/" data-dl class="story-icon-wrap" aria-label="Get the MileCheck app">
-            <img width="120" height="120" src="assets/app-icon-60.png" alt="MileCheck app icon">
-            <span class="story-icon-text" style="text-align:left;">
-              <strong>MileCheck</strong>
-              <span>iOS &middot; Android &middot; CarPlay &middot; Android Auto</span>
-            </span>
-          </a>
-        </figure>
-        <div style="text-align:center;margin-top:44px;">
-          <p style="font-size:17px;color:var(--ink2);margin:0 0 18px;">Find your milepost &mdash; it&rsquo;s the first thing dispatch asks for.</p>
-          <a href="/get/" data-dl class="btn btn-primary" style="border-color:var(--safety);">GET THE APP &rarr;</a>
+    <section data-panel="story" id="our-story" class="hs-story hs-w" aria-labelledby="story-title">
+      <div class="hs-paper">
+        <p>My dad took a seasonal job driving snowplows for ODOT. Before long I realized how much of that job revolves around mile markers &mdash; radio calls, crash reports, and closures. They&rsquo;re how crews track where sand, salt, and brine have been applied, and how dispatchers coordinate a response.</p>
+        <p>If you call for help on a mountain highway, how do you tell anyone exactly where you are? That&rsquo;s what mile markers are for. Most drivers pass hundreds of them without a second thought. But the people who keep roads open, respond to emergencies, and help stranded motorists rely on them every day.</p>
+        <p>There was one app for this, but it only worked on iPhone. My dad uses Android. So I built him a web app that showed his nearest Oregon mile marker from GPS. My mom, my sister, and I spent hours driving highways and back roads, checking numbers, making adjustments. I still remember the first time the number changed at exactly the right moment.</p>
+        <p>My dad showed it to coworkers. They showed it to others. Feedback came from truck drivers, road crews, first responders, and everyday drivers. Nearly every feature in MileCheck exists because someone on a real road asked for it.</p>
+        <p><strong>What started as a simple tool for my dad turned out to be useful for a lot of other people, too.</strong></p>
+      </div>
+      <div class="hs-two">
+        <div class="hs-box"><h3>Our mission</h3><p>Become the trusted source for road information across North America, from today&rsquo;s closures to next season&rsquo;s roadwork.</p></div>
+        <div class="hs-box"><h3>What we do</h3><p>We put every state&rsquo;s Department of Transportation data in one place, on your phone, in your car and in your browser.</p></div>
+      </div>
+      <h2 class="hs-vh">Our values</h2>
+      <div class="hs-vals">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><h3>No ads in the app.</h3><p>Our website has no paywall, so it may have ads or a sponsor to help pay for it, without pop-ups.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><h3>Road data, not your data.</h3><p>We collect road data from state DOTs, not data about you. You don&rsquo;t need an account, your mile marker is calculated on your phone, your trip history stays there, and we never sell your data.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg><h3>Only what&rsquo;s needed.</h3><p>Weather sends your approximate location to the National Weather Service, route planning sends your location and destination to Google, and wildfire alerts send a location rounded to about 7 miles only if you turn them on. Sentry receives anonymous crash reports, we count feature use without location or identity, and Apple or Google handles subscriptions.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21L11 3M15 21L13 3M12 6v2M12 11v2M12 16v2"/></svg><h3>Built for real roads.</h3><p>Nearly every feature exists because someone on a real road asked for it.</p></div>
+      </div>
+      <p class="hs-pp">You can read more in our <a href="https://milecheckapp.com/milecheck-privacy/">privacy policy</a>.</p>
+    </section>
+
+    <section data-panel="story" id="roy" class="hs-app hs-royband">
+      <picture class="hs-night" aria-hidden="true"><img src="/assets/home/night-xl.webp" width="2000" height="720" alt="" loading="lazy" decoding="async"></picture>
+      <div class="hs-w hs-rg">
+        <img loading="lazy" decoding="async" src="/assets/home/roy-story.webp" width="480" height="720" alt="Roy, MileCheck's road-crew foreman, a badger in a hard hat and hi-vis vest holding a clipboard">
+        <div>
+          <h2>This is Roy.</h2>
+          <p>Roy is MileCheck&rsquo;s road-crew foreman &mdash; named for the dad who first showed me that on a highway, everything comes back to the mile marker.</p>
+          <p>He works nights, distrusts unmarked detours, and takes road conditions personally. Every so often he drops by with a reminder: check the cameras before the pass, know your mile marker before you need it, turn on fire alerts for your area.</p>
+          <a class="hs-ig" href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Reminders from Roy on our Instagram</a>
         </div>
       </div>
+    </section>
+
+    <section data-panel="story" class="hs-end">
+      <p>Find your milepost &mdash; it&rsquo;s the first thing dispatch asks for.</p>
+      <a href="/get/" data-dl class="hs-b">Get the app</a>
     </section>
 
   </main>
