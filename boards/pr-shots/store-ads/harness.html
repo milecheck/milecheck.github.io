@@ -7,7 +7,8 @@ pre{background:#111;color:#dfe;padding:10px;margin:10px;white-space:pre-wrap;fon
 const q=new URLSearchParams(location.search),W=document.getElementById('w'),out=document.getElementById('out');
 // ?mk=<commit>&c=board:case,board:case is a short way to open the mockup page
 const MK=q.get('mk'),pages=MK?q.get('c').split(',').map(x=>location.origin+'/milecheck/milecheck.github.io/'+MK+'/boards/mockup-phone/index.html?b='+x.replace(':','&case=')):q.get('p').split(','),sizes=(q.get('s')||'375x553,393x660,430x740').split(','),mocks=(q.get('m')||'').split(','),z=+(q.get('z')||1),live=!!MK||q.get('live')==='1',wait=+(q.get('w')||5000);
-const root=location.pathname.split('/boards/pr-shots/')[0];
+// &at=<commit>: show pages and boards as they stand at that commit
+const root=q.get('at')?'/milecheck/milecheck.github.io/'+q.get('at'):location.pathname.split('/boards/pr-shots/')[0];
 // #<base64 JSON>: other wording for the offer spots, to look at a draft. The part after # stays in the browser.
 let OF=null;try{OF=location.hash.length>2?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(decodeURIComponent(location.hash.slice(1))),c=>c.charCodeAt(0)))):null}catch(e){}
 function stub(kind){
