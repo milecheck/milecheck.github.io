@@ -9,7 +9,7 @@
 var api={};
 var CLOSURE='CL',CRASH='AC',WORK='RW';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function clean(s,n){return String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);}
+function clean(s,n){return String(s||'').replace(/&#0?39;|&apos;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);}
 function plural(n,w,pl){return n+' '+(n===1?w:(pl||w+'s'));}
 // Active right now: not scheduled for later, not already ended. Same rule the bake has used since 11-01.
 api.summarize=function(payload,now){
