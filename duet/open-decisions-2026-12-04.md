@@ -14,20 +14,23 @@ Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge,
 
 1. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed". Clean with main, checks pass.
 2. **#293** Storm pages keep the road report fresh and say so when it's old (draft, separate from #282). Clean, checks pass. Its new job hasn't run on GitHub yet, and three new wordings wait on Leah's OK. #282 and #293 both set `JS_V` to '2': set it to '3' when merging the second.
-3. **#274** Corridor boards on phones. Leah, Dec 30: "put that into a PR, and then when I ask Claude Desktop to pull PRs, it will know to do all that". First fix the broken board previews on iPhone, then take TV-size screenshots of Snoqualmie and I-84 Pendleton for Trucker Facebook. The steps are at the top of #274. Clean, checks pass.
-4. **#122** Two pages count views twice in Analytics. Clean, checks pass.
-5. **#123** California message signs no longer mark their own spot "Closed". Since #295 (Dec 30) it conflicts with main on 287 files, mostly road conditions pages the generator rewrites. Redo its two changes on main (the sign check in `scripts/gen-road-conditions-pages.js` and the map test file), regenerate, and push to the same branch rather than merging old pages.
-6. **#296** Closure pages: pins use the app's closure icon (Desktop's own). Clean, checks pass.
-7. **#286** Camera map and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
-8. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
-9. **#291** Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
-10. **#292** Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
-11. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
-12. **#276** with app **#400** Store boards run the store's own ads. Merge together. Since #298 (sponsor page, Dec 30) it conflicts on `partners/index.html`, `llms.txt` and `search-index.json`; check its partner page wording against what #298 put live.
-13. **#269** Car shipping article. Conflicts on `blog/index.html` and `search-index.json`.
-14. **#297** Ski trip articles, gear cards and app row (Desktop's own draft). Conflicts on `blog/index.html`, `llms.txt`, `search-index.json` and one more file.
-15. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #21, #19, #15, #14, #13, #12, #10.
-16. **#20** (this file) last.
+3. **#299** Fix giant camera labels on the road boards at phone size (draft, 9 board pages). Clean, checks pass.
+4. **#274** Corridor boards on phones. Leah, Dec 30: "put that into a PR, and then when I ask Claude Desktop to pull PRs, it will know to do all that". First fix the broken board previews on iPhone, then take TV-size screenshots of Snoqualmie and I-84 Pendleton for Trucker Facebook. The steps are at the top of #274. Clean, checks pass.
+5. **#122** Two pages count views twice in Analytics. Clean, checks pass.
+6. **#123** California message signs no longer mark their own spot "Closed". Since #295 (Dec 30) it conflicts with main on 287 files, mostly road conditions pages the generator rewrites. Redo its two changes on main (the sign check in `scripts/gen-road-conditions-pages.js` and the map test file), regenerate, and push to the same branch rather than merging old pages.
+7. **#296** Closure pages: pins use the app's closure icon (Desktop's own). Clean, checks pass.
+8. **#286** Camera map and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
+9. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
+10. **#291** Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
+11. **#292** Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
+12. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
+13. **#276** with app **#400** Store boards run the store's own ads. Merge together. Since #298 (sponsor page, Dec 30) it conflicts on `partners/index.html`, `llms.txt` and `search-index.json`; check its partner page wording against what #298 put live. **Don't merge #276 or app #400 until Leah decides whether board sponsors stay on the site:** #276 contradicts the live sponsor page from #298. She has been asked.
+14. **#269** Car shipping article. Conflicts on `blog/index.html` and `search-index.json`.
+15. **#297** Ski trip articles, gear cards and app row (Desktop's own draft). Conflicts on `blog/index.html`, `llms.txt`, `search-index.json` and one more file.
+16. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #21, #19, #15, #14, #13, #12, #10.
+17. **#20** (this file) last.
+
+**#300** (draft) Mockup only: how long a road has been closed, and when it reopened. Not to merge; waits on Leah's picks.
 
 Merged since Dec 29, 2:00 PM: #294 (Roy boxes show a list of links), #36 (snow socks article, Dec 30 1:04 AM), #295 (site maps use the app's icons), #298 (sponsor page with two options).
 
@@ -39,6 +42,7 @@ App repo (private): **#437** Website papers kept private. Merge or close, her ca
 
 ### Needs her pick
 
+- #300: picks for the closed-for and reopened times.
 - #286: nine picks (in #286).
 - #274: build all nine phone boards the way the mockup shows? (The iPhone fix and screenshots in its steps come first.)
 - #276: five picks, including whether to build a Donner board.
@@ -59,7 +63,7 @@ App repo (private): **#437** Website papers kept private. Merge or close, her ca
 ### Held, and why
 
 - **App #437:** store board terms, the agreement draft, the draft videos, the legal gap check and the forecast. Private, so they're not in this public repo.
-- **#276:** don't merge until the partner page videos are replaced.
+- **#276 and app #400:** don't merge until Leah decides whether board sponsors stay on the site (it contradicts the live sponsor page from #298), and until the partner page videos are replaced.
 - **#85** (crash records sales page): held since Dec 20.
 - **Donner board:** mockup only, after everything else.
 
