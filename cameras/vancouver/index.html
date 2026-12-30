@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I see Vancouver traffic cameras?","acceptedAnswer":{"@type":"Answer","text":"On the map above. Green dots are DriveBC highway cameras, with the route and kilometre marker where the agency provides one. Orange dots are City of Vancouver cameras. For cameras across the province, see British Columbia traffic cameras."}},{"@type":"Question","name":"Do I need an account to view the cameras?","acceptedAnswer":{"@type":"Answer","text":"No. You can view the cameras on this website without an account. The MileCheck app is a paid subscription with a 2-week trial. It shows highway cameras and your kilometre marker as you drive. City street cameras are on this website only."}},{"@type":"Question","name":"Which highways have cameras in Vancouver?","acceptedAnswer":{"@type":"Answer","text":"Watch Highway 1 and the Second Narrows (Ironworkers) Bridge, Highway 99 through the Massey crossing and the Lions Gate Bridge, and Highway 91."}},{"@type":"Question","name":"How do I check Vancouver traffic before I leave?","acceptedAnswer":{"@type":"Answer","text":"Open the map above and tap a camera near your route to see its latest image. Images refresh every few minutes, so check the time on the picture. The app updates your kilometre marker as you drive."}}],"@id":"https://milecheckapp.com/cameras/vancouver/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Cameras","item":"https://milecheckapp.com/cameras/"},{"@type":"ListItem","position":3,"name":"Vancouver Cameras","item":"https://milecheckapp.com/cameras/vancouver/"}]}</script>
   <style>
@@ -74,8 +74,8 @@
 
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229c">
+  <script src="/assets/map-kit.js?v=20261229c" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -345,10 +345,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera data: DriveBC via MileCheck. Contains information licensed under the Open Government Licence – Vancouver. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -374,7 +379,7 @@ const cardEl=document.getElementById('coCard');
 function showCard(html){cardEl.innerHTML='<button class="cx" aria-label="Close">×</button>'+html;cardEl.style.display='block';cardEl.querySelector('.cx').onclick=function(){cardEl.style.display='none';};}
 function camCard(c){const bust=c.img+(c.img.includes('?')?'&':'?')+'t='+Date.now();return '<div class="cc-title">'+esc(c.title)+'</div><div class="cc-meta">'+esc(c.route||'')+(c.mp>0?' · KM '+Math.round(c.mp):'')+' · '+DOT+'</div><div class="cc-app" style="display:flex;gap:8px;margin:6px 0"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=cameras-vancouver&mt=8" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcameras-vancouver" target="_blank" rel="noopener" style="flex:1;background:#0E1116;color:#fff;border-radius:8px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-decoration:none">Google Play</a></div><a href="'+c.img+'" target="_blank" rel="noopener" title="Open full image"><img class="cc-img" src="'+bust+'" alt="Live: '+esc(c.title)+'" onerror="this.alt=\'image unavailable\'"></a>';}
 function thin(items,cellPx){const z=map.getZoom();if(z>=12||items.length<80)return items;const cell=cellPx*360/(256*Math.pow(2,z));const seen=new Set(),out=[];for(const it of items){const k=Math.round(it.lat/cell)+'|'+Math.round(it.lon/cell);if(seen.has(k))continue;seen.add(k);out.push(it);}return out;}
-function draw(){camLayer.clearLayers();const b=map.getBounds();thin(CAMS.filter(c=>b.contains([c.lat,c.lon])),16).forEach(c=>L.circleMarker([c.lat,c.lon],{radius:RS(5),color:'#fff',weight:1.5,fillColor:FERRY_RE.test(c.route)?'#1d6fd1':'#0f7a4f',fillOpacity:.95}).on('click',()=>showCard(camCard(c))).addTo(camLayer));document.getElementById('coStatus').textContent=CAMS.length?('📷 '+CAMS.length+' highway cameras around Vancouver'):'No cameras loaded — try again shortly.';}
+function draw(){camLayer.clearLayers();const b=map.getBounds();thin(CAMS.filter(c=>b.contains([c.lat,c.lon])),16).forEach(c=>L.circleMarker([c.lat,c.lon],{radius:RS(5),color:'#fff',weight:1.5,fillColor:FERRY_RE.test(c.route)?'#1d6fd1':'#5b7083',fillOpacity:.95}).on('click',()=>showCard(camCard(c))).addTo(camLayer));document.getElementById('coStatus').textContent=CAMS.length?('📷 '+CAMS.length+' highway cameras around Vancouver'):'No cameras loaded — try again shortly.';}
 let _t=null;map.on('moveend',()=>{clearTimeout(_t);_t=setTimeout(draw,200);});
 async function fetchJSON(url,tries){for(let i=0;i<tries;i++){try{const r=await fetch(url);if(r.ok)return await r.json();}catch(e){}if(i<tries-1)await new Promise(res=>setTimeout(res,1200));}return null;}
 fetchJSON(WORKER+'/cameras?state='+CODE,4).then(d=>{

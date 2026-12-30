@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Map switch test (not a public page)</title>
+<style>
+body{margin:0;font:15px/1.4 system-ui,-apple-system,sans-serif;color:#1b2620;background:#f6f7f5}
+header{padding:12px 16px;background:#fff;border-bottom:1px solid #d5dad6}
+h1{font-size:18px;margin:0 0 6px}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=text]{flex:1 1 280px;min-height:44px;padding:0 10px;font:inherit;border:1px solid #b8c0ba;border-radius:8px}
+button,select{min-height:44px;padding:0 14px;font:inherit;border:1px solid #14532d;background:#14532d;color:#fff;border-radius:8px;cursor:pointer}
+select{background:#fff;color:#14532d}
+#info{padding:8px 16px;font-size:13px;background:#eef1ee;border-bottom:1px solid #d5dad6;white-space:pre-wrap}
+iframe{display:block;width:100%;height:calc(100vh - 190px);min-height:420px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<header>
+<h1>Map switch test</h1>
+<form id="f">
+<label for="p" class="sr" style="position:absolute;left:-9999px">Page path</label>
+<input id="p" type="text" value="/passes/blewett/" aria-label="Page path on this site">
+<select id="m" aria-label="Map engine"><option value="own">own map (?map=own)</option><option value="esri">old map (?map=esri)</option><option value="reset">config only (?map=reset)</option></select>
+<button type="submit">Show page</button>
+</form>
+</header>
+<div id="info" role="status">Loading config.</div>
+<iframe id="fr" title="Page under test"></iframe>
+<script src="/assets/map-switch.js?v=20261228a"></script>
+<script>
+(function () {
+  var p = document.getElementById('p'), m = document.getElementById('m'), fr = document.getElementById('fr'), info = document.getElementById('info');
+  var q = new URLSearchParams(location.search);
+  if (q.get('page')) p.value = q.get('page');
+  if (q.get('map')) m.value = q.get('map');
+  function show() {
+    var path = p.value.trim(); if (path.charAt(0) !== '/') path = '/' + path;
+    fr.src = path + (path.indexOf('?') < 0 ? '?' : '&') + 'map=' + m.value;
+    fetch('/assets/map-switch.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (cfg) {
+      var d = MCMapSwitch.decide(cfg, { path: path, override: null, bucket: 0 });
+      info.textContent = 'Config for ' + path + ': group ' + (d.group || 'none') + ', engine ' + d.engine + ' (' + d.reason + '), kill switch ' + (cfg.killSwitch ? 'ON' : 'off') + ', never Esri ' + d.neverEsri + '.\nThe frame below uses ?map=' + m.value + '. A kill switch ON beats ?map=own.';
+    }).catch(function () { info.textContent = 'Config not readable. Pages keep the old map.'; });
+  }
+  document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); show(); });
+  show();
+})();
+</script>
+</body>
+</html>

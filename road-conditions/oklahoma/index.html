@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-itunes-app" content="app-id=6759212851">
   <meta charset="UTF-8">
@@ -26,12 +25,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script src="/assets/plows.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Oklahoma road conditions","url":"https://milecheckapp.com/road-conditions/oklahoma/","description":"Live Oklahoma road conditions from OK Traffic: closures and crashes by route and mile marker, cameras, passes and corridors. Checked every five minutes.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"about":{"@type":"Place","name":"Oklahoma"},"@id":"https://milecheckapp.com/road-conditions/oklahoma/#webpage"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the highway closed in Oklahoma right now?","acceptedAnswer":{"@type":"Answer","text":"The map above shows full closures from the OK Traffic feed as red markers, crashes in orange, and weather and hazard alerts in blue and purple. Closures the DOT has posted for a future date are listed as scheduled, and ramp and lane closures sit under the toggle so the list stays readable. The page checks MileCheck's feed every five minutes. If the feed cannot be reached the page says so instead of showing an empty map. For the official list, open OK Traffic."}},{"@type":"Question","name":"Where do I check Oklahoma road conditions?","acceptedAnswer":{"@type":"Answer","text":"OK Traffic is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same OK Traffic feed and adds the corridor and pass pages, and your own mile marker if you carry the app."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"This page checks MileCheck's feed every five minutes. OK Traffic updates individual reports on its own schedule. Source update times are shown when available."}},{"@type":"Question","name":"Does the MileCheck app show these alerts?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app shows the same OK Traffic alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week trial."}}],"@id":"https://milecheckapp.com/road-conditions/oklahoma/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the highway closed in Oklahoma right now?","acceptedAnswer":{"@type":"Answer","text":"The map above shows full closures from the OK Traffic feed as red markers, crashes in orange, and weather and hazard alerts in blue and purple. Closures the DOT has posted for a future date are listed as scheduled, and ramp and lane closures sit under the toggle so the list stays readable. The page checks MileCheck's feed every five minutes. If the feed cannot be reached the page says so instead of showing an empty map. For the official list, open OK Traffic."}},{"@type":"Question","name":"Where do I check Oklahoma road conditions?","acceptedAnswer":{"@type":"Answer","text":"OK Traffic is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same OK Traffic feed and adds the Oklahoma cameras, the corridor and pass pages, and your own mile marker if you carry the app."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"This page checks MileCheck's feed every five minutes. OK Traffic updates individual reports on its own schedule. Source update times are shown when available."}},{"@type":"Question","name":"Does the MileCheck app show these alerts?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app shows the same OK Traffic alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week trial."}}],"@id":"https://milecheckapp.com/road-conditions/oklahoma/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Road conditions","item":"https://milecheckapp.com/road-conditions/"},{"@type":"ListItem","position":3,"name":"Oklahoma","item":"https://milecheckapp.com/road-conditions/oklahoma/"}]}</script>
   <style>
     .rc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;}
@@ -42,7 +41,7 @@
     .rc-lede{font-size:16.5px;line-height:1.6;color:#3a444d;max-width:78ch;margin:0 0 18px;}
     .rc-lede a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .rc-live{display:grid;grid-template-columns:1.45fr .55fr;gap:16px;}
-    @media(max-width:860px){.rc-live{grid-template-columns:1fr;}}
+    @media(max-width:860px){.rc-live{grid-template-columns:minmax(0,1fr);}}
     .rc-mapbox{position:relative;border:1px solid #E5E5E5;border-radius:14px;overflow:hidden;min-height:400px;height:58vh;background:#eef0e9;}
     #rcmap{position:absolute;inset:0;}
     .leaflet-container{font-family:Inter,sans-serif;}
@@ -110,8 +109,8 @@
     @media(max-width:760px){.rc-mapbox{height:52vh;} .leaflet-control-zoom{display:none;} .rc-status{left:56px;font-size:14px;padding:6px 10px;} .rc-list{max-height:none;} .rc-rows{max-height:48vh;}}
     </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229c">
+  <script src="/assets/map-kit.js?v=20261229c" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -149,7 +148,7 @@
   <div id="main-content" class="rc-wrap" tabindex="-1">
         <p class="rc-eyebrow">Road conditions</p>
     <h1>Oklahoma road conditions right now</h1>
-    <p class="rc-lede">Closures and crashes from OK Traffic, on one map with the route and mile marker. Below it: the <a href="/corridors/i-40/">I-40</a> and <a href="/corridors/i-35/">I-35</a> corridor pages, and what the season does to Oklahoma's highways. For the whole country, see the <a href="/closures/">US closures map</a>. City traffic cameras: <a href="/cameras/oklahoma-city/">Oklahoma City</a> and <a href="/cameras/tulsa/">Tulsa</a>.</p>
+    <p class="rc-lede">Closures and crashes from OK Traffic, on one map with the route and mile marker. Below it: the <a href="/cameras/oklahoma/">live cameras</a>, the <a href="/corridors/i-40/">I-40</a> and <a href="/corridors/i-35/">I-35</a> corridor pages, and what the season does to Oklahoma's highways. For the whole country, see the <a href="/closures/">US closures map</a>.</p>
 
     <div class="rc-live">
       <div class="rc-mapbox">
@@ -157,7 +156,7 @@
         <div id="rcmap" role="region" aria-label="Oklahoma road alerts map"></div>
       </div>
       <div class="rc-side">
-        <div class="rc-legend" style="margin:0"><span class="rc-work">More on the map: tap the layers button at the top left of the map.</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#7C3AED"></i>Hazard</span><span><i style="background:#a16207"></i>Ramp or lane</span><span><i style="background:#F59E0B"></i>Work zone</span><span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
+        <div class="rc-legend" style="margin:0"><span class="rc-work">More on the map: tap the layers button at the top left of the map.</span><span><i class="mi mi-closure"></i>Full closure</span><span><i class="mi mi-crash"></i>Crash</span><span><i class="mi mi-weather"></i>Weather</span><span><i class="mi mi-hazard"></i>Hazard</span><span><i class="mi mi-partial"></i>Ramp or lane</span><span><i class="mi mi-work"></i>Work zone</span><span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
         <div class="rc-list">
           <div class="lh"><span>Closures and crashes <span id="rcCount" style="color:#8A939B;font-weight:600;font-size:14px;"></span></span></div>
           <div class="rc-rows" id="rcRows"><div class="rc-empty">Loading the OK Traffic feed&hellip;</div></div>
@@ -171,6 +170,7 @@
     <h2>Where to look next</h2>
     <div class="rc-cards">
       <div class="rc-card rc-src"><a class="rc-src-link" href="https://www.oktraffic.org/" target="_blank" rel="noopener"><span class="k">Official source</span><h3>OK Traffic</h3><p>Oklahoma's DOT traveler site. The list of record for closures, restrictions and detours.</p></a><p class="rc-app">Oklahoma's official road conditions app is Drive Oklahoma.</p></div>
+      <a class="rc-card" href="/cameras/oklahoma/"><span class="k">Cameras</span><h3>Oklahoma highway cameras</h3><p>Every OK Traffic camera on one map, with the route and mile marker where the DOT gives one.</p></a>
       <a class="rc-card" href="/corridors/i-40/"><span class="k">Corridor</span><h3>I-40 conditions</h3><p>The whole I-40 corridor, every state it crosses, alerts by mile marker.</p></a>
       <a class="rc-card" href="/corridors/i-35/"><span class="k">Corridor</span><h3>I-35 conditions</h3><p>The whole I-35 corridor, every state it crosses, alerts by mile marker.</p></a>
       <a class="rc-card" href="/blog/mile-markers-oklahoma.html"><span class="k">Mile markers</span><h3>Mile markers in Oklahoma</h3><p>How Oklahoma numbers its highways and where the markers matter most.</p></a>
@@ -185,19 +185,19 @@
     <h2>Before a Oklahoma road trip</h2>
     <ol class="rc-steps">
       <li>Check the map above for anything red on your route, then open <a href="https://www.oktraffic.org/" target="_blank" rel="noopener">OK Traffic</a> for the DOT's own detour and restriction text.</li>
-      <li>Look at the road where you can. MileCheck's <a href="/cameras/">camera maps</a> cover <!--cov:cameras.us_states-->45<!--/cov--> states; OK Traffic may carry Oklahoma's own.</li>
+      <li>Look at the road. The <a href="/cameras/oklahoma/">Oklahoma cameras</a> show the pavement itself, and most carry the mile marker.</li>
       
       <li>For the long haul, the <a href="/corridors/i-40/">I-40</a> and <a href="/corridors/i-35/">I-35</a> corridor pages carry alerts for every state the route crosses, not only Oklahoma.</li>
       <li>Know how to say where you are. Dispatch, 911 and tow companies ask for the route, the direction and the mile marker. <a href="/report-location/">How to report your location on the highway</a>.</li>
       <li>Carry the app. The mile marker works offline in all 50 states, and the same OK Traffic alerts show on your route as you drive.</li>
     </ol>
 
-    <h2>What October looked like</h2>
-    <p class="rc-sept">In October 2026, MileCheck's archive of the OK Traffic feed held 63 unique reports, including 4 closure reports and 59 work-zone reports. The routes with the most reports were I-35, I-40 and US-412. Counts reflect what the feed publishes, so a state whose DOT posts only closures shows only closures. <a href="/blog/road-report-october-2026.html">Read the latest Highway Report</a>.</p>
+    <h2>What November looked like</h2>
+    <p class="rc-sept">In November 2026, MileCheck's archive of the OK Traffic feed held 67 unique reports, including 5 closure reports and 62 work-zone reports. The routes with the most reports were I-35, I-40 and US-412. Counts reflect what the feed publishes, so a state whose DOT posts only closures shows only closures. <a href="/blog/road-report-november-2026.html">Read the latest Highway Report</a>.</p>
     <h2>Questions, answered</h2>
     <div class="faq">
       <details><summary>Is the highway closed in Oklahoma right now?</summary><p>The map above shows full closures from the OK Traffic feed as red markers, crashes in orange, and weather and hazard alerts in blue and purple. Closures the DOT has posted for a future date are listed as scheduled, and ramp and lane closures sit under the toggle so the list stays readable. The page checks MileCheck's feed every five minutes. If the feed cannot be reached the page says so instead of showing an empty map. For the official list, open <a href="https://www.oktraffic.org/" target="_blank" rel="noopener">OK Traffic</a>.</p></details>
-      <details><summary>Where do I check Oklahoma road conditions?</summary><p><a href="https://www.oktraffic.org/" target="_blank" rel="noopener">OK Traffic</a> is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same OK Traffic feed and adds the corridor and pass pages, and your own mile marker if you carry the app.</p></details>
+      <details><summary>Where do I check Oklahoma road conditions?</summary><p><a href="https://www.oktraffic.org/" target="_blank" rel="noopener">OK Traffic</a> is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same OK Traffic feed and adds the <a href="/cameras/oklahoma/">Oklahoma cameras</a>, the corridor and pass pages, and your own mile marker if you carry the app.</p></details>
       <details><summary>How often does this page update?</summary><p>This page checks MileCheck's feed every five minutes. OK Traffic updates individual reports on its own schedule. Source update times are shown when available.</p></details>
       <details><summary>Does the MileCheck app show these alerts?</summary><p>Yes. The app shows the same OK Traffic alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week trial.</p></details>
     </div>
@@ -214,8 +214,8 @@
     <p class="rc-related">Other states: <a href="/road-conditions/">road conditions by state</a> · <a href="/closures/">US closures map</a> · <a href="/passes/">Mountain passes</a> · <a href="/corridors/">Interstate corridors</a> · <a href="/cameras/">Cameras</a></p>
   </div>
 
-                          <!-- qlinks:start -->
-<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/why-is-the-highway-closed/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why is the highway closed?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a> &middot; <a href="/how-do-i-tell-911-where-i-am-on-the-highway/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I tell 911 where I am on the highway?</a></p>
+  <!-- qlinks:start -->
+<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/why-is-the-highway-closed/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why is the highway closed?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a> &middot; <a href="/how-do-i-tell-911-where-i-am-on-the-highway/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I tell 911 where I am on the highway?</a> &middot; <a href="/what-is-511/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What is 511?</a></p>
 <!-- qlinks:end -->
 <!-- related:start -->
   <section class="mc-related" aria-label="Keep exploring">
@@ -232,12 +232,12 @@
     <h2>Keep exploring</h2>
     <ul>
       <li><a href="/blog/highway-report-november-2026-states/oklahoma.html" data-k="Monthly report">Oklahoma highway report, November 2026</a></li><!-- report-link -->
+      <li><a href="/cameras/oklahoma/" data-k="Live cameras">ODOT cameras and road conditions in Oklahoma</a></li>
       <li><a href="/road-conditions/kansas/" data-k="Road conditions">Kansas road conditions, closures and cameras now</a></li>
       <li><a href="/road-conditions/missouri/" data-k="Road conditions">Missouri road conditions and cameras now</a></li>
       <li><a href="/corridors/i-40/" data-k="Interstate corridor">I-40 cameras and road conditions</a></li>
       <li><a href="/corridors/i-35/" data-k="Interstate corridor">I-35 cameras and road conditions</a></li>
       <li><a href="/blog/highway-report-november-2026-states/oklahoma.html" data-k="Monthly report">Oklahoma road report, November 2026</a></li>
-      <li><a href="/blog/mile-markers-oklahoma.html" data-k="Mile marker guide">Highway Mile Markers in Oklahoma</a></li>
     </ul>
   </section>
 <!-- related:end -->
@@ -268,11 +268,29 @@
   </section>
 <!-- signup:end -->
 
-  <!-- dq:start -->
+  <!-- gear-card -->
+<section class="mc-gear" aria-label="Gear guides" style="max-width:760px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box">
+  <div style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.5">
+    <div style="font-weight:700;font-size:16px;margin-bottom:6px">Winter gear for this drive</div>
+    <p style="margin:0 0 6px">Our pick for tight wheel-well clearance: <a href="https://www.amazon.com/s?k=Security+Chain+Company+SZ143+Super+Z6+cable+tire+chain&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Security Chain Company SZ143 Super Z6 cable tire chain on Amazon</a></p>
+    <p style="margin:0 0 6px">Our pick for a winter emergency kit: <a href="https://www.amazon.com/s?k=Vetoos+roadside+emergency+car+kit&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Vetoos roadside emergency car kit on Amazon</a></p>
+    <p style="margin:0 0 6px">Our pick for a jump starter: <a href="https://www.amazon.com/s?k=NOCO+Boost+Plus+GB40&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">NOCO Boost Plus GB40 on Amazon</a></p>
+    <div style="font-size:14px;font-weight:700;margin:10px 0 4px">More picks, compared</div>
+    <ul style="margin:0 0 8px;padding-left:20px;list-style:disc">
+      <li style="margin:2px 0"><a href="/best-tire-chains-for-mountain-passes/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best tire chains for mountain passes</a></li>
+      <li style="margin:2px 0"><a href="/best-winter-car-emergency-kits/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best winter car emergency kits</a></li>
+      <li style="margin:2px 0"><a href="/best-portable-jump-starters/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best portable jump starters</a></li>
+    </ul>
+    <div style="font-size:14px;opacity:.75">Product links go to Amazon. MileCheck earns a commission if you buy through them. The price is the same for you.</div>
+  </div>
+</section>
+<!-- /gear-card -->
+
+<!-- dq:start -->
 <aside class="dq" aria-label="Get MileCheck on your phone"><style>.dq{display:none}@media (min-width:900px) and (hover:hover) and (pointer:fine){.dq{display:flex;align-items:center;gap:18px;max-width:760px;margin:8px auto 28px;padding:16px 20px;border:1px solid #E5E5E5;border-radius:14px;background:#fff}.dq img{width:112px;height:112px;flex:none}.dq b{display:block;font-size:17px;margin-bottom:4px;color:#0E1116}.dq span{font-size:14.5px;line-height:1.5;color:#3a444d}}</style><img src="/assets/qr/get-road-conditions.svg" width="112" height="112" alt="QR code to get MileCheck" loading="lazy"><div><b>On a computer? Scan to get MileCheck on your phone.</b><span>Your mile marker works with no signal. Live DOT alerts and cameras need a connection. iPhone and Android.</span></div></aside>
 <!-- dq:end -->
 <!-- api-link:start -->
-<aside class="mc-api-link" style="max-width:760px;margin:28px auto;padding:16px 20px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420"><h2 style="font-size:17px;margin:0 0 6px">Building software with this data?</h2><p style="margin:0">The alerts here come from state DOT feeds. MileCheck reads Oklahoma DOT (OK Traffic) at least every 5 minutes. That is how often we check, not how fast the agency posts. MileCheck does not resell these alerts. Your software can read them from each state’s own feed. What MileCheck sells software teams is mile marker data: a GPS-to-mile-marker lookup and the mile marker file. <a href="/api/" style="color:#0f7a4f;font-weight:700">See the mile marker API</a> &middot; <a href="/one-api-for-every-states-511-road-alerts/" style="color:#0f7a4f;font-weight:700">Is there one API for every state&rsquo;s 511 road alerts?</a> &middot; <a href="/data-sources/" style="color:#0f7a4f;font-weight:700">Where the data comes from</a></p></aside>
+<aside class="mc-api-link" style="max-width:760px;margin:28px auto;padding:16px 20px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420"><h2 style="font-size:17px;margin:0 0 6px">Use this data in your own software</h2><p style="margin:0">The alerts here come from state DOT feeds. MileCheck reads Oklahoma DOT (OK Traffic) at least every 5 minutes. That is how often we check, not how fast the agency posts. MileCheck’s API returns them for all 50 states in one format, with the highway and a mile marker where the state provides one. <a href="/api/" style="color:#0f7a4f;font-weight:700">See the API</a> &middot; <a href="/one-api-for-every-states-511-road-alerts/" style="color:#0f7a4f;font-weight:700">Is there one API for every state&rsquo;s 511 road alerts?</a> &middot; <a href="/data-sources/" style="color:#0f7a4f;font-weight:700">Where the data comes from</a></p></aside>
 <!-- api-link:end -->
 <!-- footer-hub:start -->
 <nav class="mc-hub" aria-label="Browse road conditions, cameras, chain laws and passes">
@@ -317,6 +335,7 @@
           <li><a href="/cameras/washington/">Washington cameras</a></li>
           <li><a href="/cameras/oregon/">Oregon cameras</a></li>
           <li><a href="/cameras/california/">California cameras</a></li>
+          <li><a href="/cameras/colorado/">Colorado cameras</a></li>
           <li><a href="/cameras/utah/">Utah cameras</a></li>
           <li><a href="/cameras/idaho/">Idaho cameras</a></li>
           <li><a href="/cameras/montana/">Montana cameras</a></li>
@@ -412,24 +431,6 @@
   <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
 </nav>
 <!-- footer-hub:end -->
-<!-- gear-card -->
-<section class="mc-gear" aria-label="Gear guides" style="max-width:760px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box">
-  <div style="border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.5">
-    <div style="font-weight:700;font-size:16px;margin-bottom:6px">Winter gear for this drive</div>
-    <p style="margin:0 0 6px">Our pick for tight wheel-well clearance: <a href="https://www.amazon.com/s?k=Security+Chain+Company+SZ143+Super+Z6+cable+tire+chain&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Security Chain Company SZ143 Super Z6 cable tire chain on Amazon</a></p>
-    <p style="margin:0 0 6px">Our pick for a winter emergency kit: <a href="https://www.amazon.com/s?k=Vetoos+roadside+emergency+car+kit&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Vetoos roadside emergency car kit on Amazon</a></p>
-    <p style="margin:0 0 6px">Our pick for a jump starter: <a href="https://www.amazon.com/s?k=NOCO+Boost+Plus+GB40&tag=trailapps-20" target="_blank" rel="sponsored noopener" onclick="window.gtag&&gtag('event','affiliate_click',{partner:'amazon',placement:'gear-card',page_path:location.pathname})" style="color:#0f7a4f;text-decoration:underline;font-weight:600">NOCO Boost Plus GB40 on Amazon</a></p>
-    <div style="font-size:14px;font-weight:700;margin:10px 0 4px">More picks, compared</div>
-    <ul style="margin:0 0 8px;padding-left:20px;list-style:disc">
-      <li style="margin:2px 0"><a href="/best-tire-chains-for-mountain-passes/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best tire chains for mountain passes</a></li>
-      <li style="margin:2px 0"><a href="/best-winter-car-emergency-kits/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best winter car emergency kits</a></li>
-      <li style="margin:2px 0"><a href="/best-portable-jump-starters/" style="color:#0f7a4f;text-decoration:underline;font-weight:600">Best portable jump starters</a></li>
-    </ul>
-    <div style="font-size:14px;opacity:.75">Product links go to Amazon. MileCheck earns a commission if you buy through them. The price is the same for you.</div>
-  </div>
-</section>
-<!-- /gear-card -->
-
 <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -459,10 +460,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Road data: state DOTs via MileCheck. Always follow posted signs and official detours.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -508,8 +514,8 @@ function kind(r){var t=String(r['event-type-id']||'').toUpperCase(),txt=(clean(r
 function when(r){var v=r['last-updated']||r['update-time']||r['date-updated'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
 function dirN(d){d=String(d||'').trim().toLowerCase();if(!d||/^(both|all|unknown|n\/a)/.test(d))return '';var m=d.match(/^(north|south|east|west)/);if(m)return m[1][0].toUpperCase()+'B';return /^(nb|sb|eb|wb)$/.test(d)?d.toUpperCase():'';}
 function starts(r){var v=r['start-time'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
-function ago(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' d ago';}
-function icon(k){return L.divIcon({className:'',html:'<span class="rc-dot'+(k==='closure'?' big':'')+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
+function ago(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';if(h<336)return Math.round(h/24)+' d ago';return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+function icon(k){return L.divIcon({className:'',html:'<span class="rc-dot mi mi-'+k+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
 var markers={};
 function render(list){
   layer.clearLayers();workLayer.clearLayers();markers={};
@@ -519,7 +525,7 @@ function render(list){
     (ON_TOGGLE[a.k]?workLayer:layer).addLayer(m);markers[i]=m;shown++;});
   var listed=list.filter(function(a){return !ON_TOGGLE[a.k];}).slice(0,80);
   if(!listed.length){rows.innerHTML='<div class="rc-empty"><b>No closures or crashes in the '+esc(DOT)+' feed right now.</b>Restrictions, roadwork and other reports are on the map when the box above is checked. '+esc(DOT)+' is the official source.</div>';}
-  else rows.innerHTML=listed.map(function(a){var i=list.indexOf(a);return '<div class="rc-row" data-i="'+i+'"><div class="t"><span class="rt">'+esc(a.route||LABEL[a.k])+(a.mp?' · MP '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</span><span class="kd '+a.k+'">'+(a.future?'Scheduled':LABEL[a.k])+'</span></div><div class="sub">'+(a.future?'<b>Starts '+a.start.toLocaleDateString([], {month:'short',day:'numeric'})+'.</b> ':'')+esc(a.head)+(a.at?' <span style="white-space:nowrap">· '+ago(a.at)+'</span>':'')+'</div></div>';}).join('');
+  else rows.innerHTML=listed.map(function(a){var i=list.indexOf(a);return '<div class="rc-row" data-i="'+i+'"><div class="t"><span class="rt">'+esc(a.route||LABEL[a.k])+(a.mp?' · MP '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</span><span class="kd '+a.k+'">'+(a.future?'Scheduled':LABEL[a.k])+'</span></div><div class="sub">'+(a.future?'<b>Starts '+a.start.toLocaleDateString([], {month:'short',day:'numeric'})+'.</b> ':'')+esc(a.head)+(a.at?' <span style="white-space:nowrap">· updated '+ago(a.at)+'</span>':'')+'</div></div>';}).join('');
   // Counts left the map 2026-10-16 (Leah: they repeat the list below and clutter the map, as on /fire/).
   // The pill now shows only while loading or when the feed fails; the feed time moved to the list header,
   // source first ("TripCheck as of 2:55 PM") so the time reads as the DOT feed's, not MileCheck's (Leah, 2026-10-16).
@@ -556,7 +562,5 @@ if(plowToggle)plowToggle.addEventListener('change',function(){if(plowToggle.chec
 load();loadPlows();setInterval(load,300000);setInterval(loadPlows,60000);
 })();</script>
   <script src="/assets/state-pick.js" defer></script>
-<script src="/assets/support-card.js" defer></script>
-<script src="/assets/text-size.js" defer></script>
 </body>
 </html>

@@ -25,10 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How far is Crystal Mountain from Seattle?","acceptedAnswer":{"@type":"Answer","text":"About 84 miles southeast of Seattle, roughly a 2-hour drive: I-5 south to WA-18 east, then WA-164 east past Enumclaw to SR 410 east."}},{"@type":"Question","name":"Is there cell service on the drive to Crystal Mountain?","acceptedAnswer":{"@type":"Answer","text":"Coverage is limited to none on SR 410 between Enumclaw and Crystal Mountain Boulevard. Download directions and any conditions you need before you leave cell range."}},{"@type":"Question","name":"Does the road to Crystal Mountain close in winter?","acceptedAnswer":{"@type":"Answer","text":"No. The access road (Enumclaw to Crystal Mountain Boulevard) stays open all winter for the ski area. SR 410 continuing east over Chinook Pass, and SR 123 over Cayuse Pass, close for the season separately, typically mid-November to late May, starting just past the resort."}},{"@type":"Question","name":"What is the elevation at Crystal Mountain?","acceptedAnswer":{"@type":"Answer","text":"Base elevation is 4,400 feet, summit 7,012 feet, per Crystal Mountain Resort's own mountain stats."}}],"@id":"https://milecheckapp.com/passes/crystal-mountain/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Mountain Passes","item":"https://milecheckapp.com/passes/"},{"@type":"ListItem","position":3,"name":"Crystal Mountain","item":"https://milecheckapp.com/passes/crystal-mountain/"}]}</script>
   <style>
@@ -51,7 +51,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:24px;height:14px;border-radius:8px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;}
     .co-layer input:checked+.co-sw.alr{background:#DC2626;}
     .co-layer input:checked+.co-sw.cnd{background:#3B82F6;}
     .co-layer input:checked+.co-sw::after{left:12px;}
@@ -114,8 +114,8 @@
   </style>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229c">
+  <script src="/assets/map-kit.js?v=20261229c" defer></script>
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
@@ -150,8 +150,8 @@
     <div class="eyebrow">I-5 &middot; SR 18 &middot; SR 164 &middot; SR 410 &middot; Washington</div>
     <h1>Getting to Crystal Mountain</h1>
     <!-- passnow:start -->
-<section class="mc-passnow" aria-label="Is the road to Crystal Mountain (SR 410) open" data-read="2026-12-28T11:32:21.224Z" data-kind="pass" data-q="the road to Crystal Mountain (SR 410)" data-dot="WSDOT" data-pass="{&quot;states&quot;:[&quot;WA&quot;],&quot;lat&quot;:46.9355,&quot;lon&quot;:-121.4743,&quot;radiusKm&quot;:30,&quot;route&quot;:&quot;SR 410&quot;,&quot;only&quot;:null,&quot;maxMile&quot;:57,&quot;skip&quot;:&quot;chinook|cayuse&quot;}" data-url="https://wsdot.com/travel/real-time/mountainpasses/" style="max-width:1000px;margin:10px auto 18px;padding:12px 18px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">
-<div class="mc-pa"><h2 style="font-size:17px;margin:0 0 4px;color:#5b6670;font-weight:600">Is the road to Crystal Mountain (SR 410) open today?</h2><p class="mc-pa-head" data-state="open" style="margin:0;font-size:22px;line-height:1.3;font-weight:800;color:#15803d"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#15803d;margin-right:8px;vertical-align:2px"></span>No closures listed.</p><p class="mc-pa-sub" style="margin:6px 0 0;font-size:15px">No closure alerts reported by WSDOT. Updated <span class="mc-pa-ago" data-t="2026-12-28T11:32:21.224Z">just now</span>.</p><details class="mc-pa-more" style="margin:10px 0 0"><summary style="cursor:pointer;font-weight:700;color:#0f7a4f;min-height:44px;line-height:44px">More details</summary><ul style="margin:0 0 0 18px;padding:0;font-size:15px"><li style="margin:4px 0">No other road alerts nearby.</li><li style="margin:4px 0">Road surface last reported as roadway is bare and wet with snow and ice in places, partly sunny.</li><li style="margin:4px 0">Check <a href="https://wsdot.com/travel/real-time/mountainpasses/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">WSDOT</a> for current chain requirements.</li><li style="margin:4px 0"><a href="#comap" style="color:#0f7a4f;font-weight:700">View road cameras</a> for a look at current conditions. Cameras do not confirm whether the pass is open.</li><li style="margin:4px 0">Source WSDOT. Last checked Dec 28, 3:32 AM PT.</li></ul></details><p class="mc-pa-caveat" style="margin:10px 0 0;font-size:14px;color:#5b6670">No closure listed doesn't guarantee the pass is open. Check <a href="https://wsdot.com/travel/real-time/mountainpasses/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">WSDOT</a> before you leave.</p></div>
+<section class="mc-passnow" aria-label="Is the road to Crystal Mountain (SR 410) open" data-read="2026-12-30T06:30:15.538Z" data-kind="pass" data-q="the road to Crystal Mountain (SR 410)" data-dot="WSDOT" data-pass="{&quot;states&quot;:[&quot;WA&quot;],&quot;lat&quot;:46.9355,&quot;lon&quot;:-121.4743,&quot;radiusKm&quot;:30,&quot;route&quot;:&quot;SR 410&quot;,&quot;only&quot;:null,&quot;maxMile&quot;:57,&quot;skip&quot;:&quot;chinook|cayuse&quot;}" data-url="https://wsdot.com/travel/real-time/mountainpasses/" style="max-width:1000px;margin:10px auto 18px;padding:12px 18px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">
+<div class="mc-pa"><h2 style="font-size:17px;margin:0 0 4px;color:#5b6670;font-weight:600">Is the road to Crystal Mountain (SR 410) open today?</h2><p class="mc-pa-head" data-state="open" style="margin:0;font-size:22px;line-height:1.3;font-weight:800;color:#15803d"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#15803d;margin-right:8px;vertical-align:2px"></span>No closures listed.</p><p class="mc-pa-sub" style="margin:6px 0 0;font-size:15px">No closure alerts reported by WSDOT. Updated <span class="mc-pa-ago" data-t="2026-12-30T06:30:15.538Z">just now</span>.</p><details class="mc-pa-more" style="margin:10px 0 0"><summary style="cursor:pointer;font-weight:700;color:#0f7a4f;min-height:44px;line-height:44px">More details</summary><ul style="margin:0 0 0 18px;padding:0;font-size:15px"><li style="margin:4px 0">No other road alerts nearby.</li><li style="margin:4px 0">Road surface last reported as roadway is bare and wet, raining.</li><li style="margin:4px 0">Check <a href="https://wsdot.com/travel/real-time/mountainpasses/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">WSDOT</a> for current chain requirements.</li><li style="margin:4px 0"><a href="#comap" style="color:#0f7a4f;font-weight:700">View road cameras</a> for a look at current conditions. Cameras do not confirm whether the pass is open.</li><li style="margin:4px 0">Source WSDOT. Last checked Dec 29, 10:30 PM PT.</li></ul></details><p class="mc-pa-caveat" style="margin:10px 0 0;font-size:14px;color:#5b6670">No closure listed doesn't guarantee the pass is open. Check <a href="https://wsdot.com/travel/real-time/mountainpasses/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">WSDOT</a> before you leave.</p></div>
 </section>
 <script src="/assets/pass-answer.js?v=2" defer></script>
 <script src="/assets/passnow-live.js?v=3" defer></script>
@@ -172,7 +172,7 @@
       <button type="button" class="co-layers-toggle" id="layersToggle" aria-label="Map layers" title="Map layers">&#9776;</button>
       <div class="co-layers" role="group" aria-label="Map layers" id="layersPanel">
         <div class="lt">Map layers</div>
-        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#0f7a4f"></span>Cameras</label>
+        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#5b7083"></span>Cameras</label>
         <label class="co-layer"><input type="checkbox" id="tgAlr" checked><span class="co-sw alr"></span><span class="co-dot" style="background:#DC2626"></span>Alerts &amp; closures</label>
         <label class="co-layer"><input type="checkbox" id="tgCnd" checked><span class="co-sw cnd"></span><span class="co-dot" style="background:#3B82F6"></span>Road reports</label>
       </div>
@@ -318,10 +318,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera and condition data: WSDOT. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -401,7 +406,7 @@ function closureKind(t){var r={none:0,unspecified:1,partial:2,full:3},k='none';S
 function isFullClosure(a){if(!liveNow(a))return false;return a.type==='CL'&&closureKind(a.title+' '+(a.desc||''))==='full';}
 function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();cndLayer.clearLayers();
   if(showCam)CAMS.forEach(c=>L.circleMarker([c.lat,c.lon],{radius:RS(6),color:'#fff',weight:1.5,fillColor:'#0f7a4f',fillOpacity:.95}).on('click',()=>showCard(camCard(c),false)).addTo(camLayer));
-  if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});
+  if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,mi:a.type,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});
   if(showCnd)CONDS.forEach(c=>L.circleMarker([c.lat,c.lon],{radius:RS(8),color:'#fff',weight:1.5,fillColor:'#3B82F6',fillOpacity:.95}).on('click',()=>showCard(cndCard(c),false)).addTo(cndLayer));
   const bits=[];if(showCam)bits.push(CAMS.length+' cameras');if(showAlr)bits.push(ALERTS.length+' alerts');if(showCnd)bits.push(CONDS.length+' road reports');document.getElementById('coStatus').textContent=bits.length?bits.join(' · ')+' on this route':'Toggle a layer to view route data';}
 document.getElementById('layersToggle').onclick=()=>{document.getElementById('layersPanel').classList.toggle('open');};

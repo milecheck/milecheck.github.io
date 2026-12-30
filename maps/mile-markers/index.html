@@ -27,8 +27,8 @@
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/maps/mile-markers/">
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229c">
+  <script src="/assets/map-kit.js?v=20261229c" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
@@ -62,7 +62,7 @@
 <!-- /site-nav:header -->
 
     <!-- ============== NEW: LIVE MILE MARKER MAP ============== -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css"/>
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
     <section id="main-content" class="mile-map-sec" tabindex="-1">
@@ -86,6 +86,11 @@
           .mm-dash{font-size:14px;color:#525252;margin:-6px 0 14px;}
           .mm-dash a{color:#007a4d;font-weight:700;}
           .mm-answer small{display:block;color:#525252;font-size:13px;margin-top:2px;}
+          .mile-map-status:has(+ .mm-choices:not([hidden])){font-size:16px;font-weight:600;color:#0F1419;margin-bottom:10px;}
+          .mm-choices{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
+          .mm-choices button{font:600 15px/1.3 'Inter',sans-serif;min-height:44px;padding:9px 14px;border:1px solid #0f7a4f;border-radius:10px;background:#fff;color:#0f5c3c;text-align:left;cursor:pointer;}
+          .mm-choices button:hover,.mm-choices button:focus-visible{background:#ECFDF5;}
+          .mm-choices small{display:block;font-weight:400;font-size:13px;color:#525252;}
           .mm-list{margin:4px 0 2px 18px;padding:0;}
           .mm-pin.mm-near{background:#0F1419;font-size:13px;padding:5px 8px;}
           .mm-you{width:14px;height:14px;border-radius:50%;background:#2563EB;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);}
@@ -150,6 +155,7 @@
         </div>
         <p id="mile-map-lookup-note" style="font-size:13px;color:#525252">Pins show recorded DOT mileposts. Positions are approximate.</p>
         <p class="mile-map-status" id="mile-map-status" role="status">Loading mile markers&hellip;</p>
+        <div class="mm-choices" id="mile-map-choices" role="group" aria-labelledby="mile-map-status" hidden></div>
         <p class="mm-answer" id="mile-map-answer" role="status" hidden></p>
         <p class="mm-dash" id="mile-map-dash" hidden>We're building a dash display that shows your mile marker. We need sign-ups to get funding to make it real. <a href="/dash-preorder.html?utm_source=site&amp;utm_campaign=dash-mile-marker-map">Sign up</a></p>
         <div id="mile-map"></div>
@@ -162,12 +168,12 @@
         <nav id="mile-map-links" aria-label="More in this state"></nav>
       </div>
     </section>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+    <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="/assets/mc-routes.js"></script>
-    <script src="/assets/mile-map-context.js"></script>
+    <script src="/assets/mile-map-context.js?v=20261229"></script>
     <script>
     (function(){
       var WORKER='https://api.milecheckapp.com/mileposts?state=';
@@ -192,10 +198,10 @@
       map.addLayer(cluster);
       var sel=document.getElementById('mile-map-state');
       var status=document.getElementById('mile-map-status');
-      var context=window.MileMapContext,routeSel=document.getElementById('mile-map-route'),mileInput=document.getElementById('mile-map-mile'),revision=0;
+      var context=window.MileMapContext,routeSel=document.getElementById('mile-map-route'),mileInput=document.getElementById('mile-map-mile'),choicesBox=document.getElementById('mile-map-choices'),choicePins=[],revision=0;
       function esc(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
       function share(code,route,mile){document.getElementById('mile-map-copy-fallback').hidden=true;document.getElementById('mile-map-copy-status').textContent='';var u=new URL(location.href);u.searchParams.delete('state');u.searchParams.delete('route');u.searchParams.delete('mp');new URLSearchParams(context.query(code,route,mile)).forEach(function(v,k){u.searchParams.set(k,v);});history.replaceState(null,'',u);}
-      function clearHighlights(){[nearMarker,youMarker,jumpMarker].forEach(function(m){if(m)map.removeLayer(m);});nearMarker=youMarker=jumpMarker=null;answer.hidden=true;}
+      function clearHighlights(){[nearMarker,youMarker,jumpMarker].forEach(function(m){if(m)map.removeLayer(m);});nearMarker=youMarker=jumpMarker=null;answer.hidden=true;choicePins.forEach(function(m){map.removeLayer(m);});choicePins=[];choicesBox.hidden=true;}
       function options(code,list,chosen){routeSel.innerHTML='';var all=document.createElement('option');all.value='';all.textContent='All highways';routeSel.appendChild(all);context.routes(list,routeName).forEach(function(name){var o=document.createElement('option');o.value=name;o.textContent=name;routeSel.appendChild(o);});routeSel.value=chosen||'';routeSel.disabled=!list.length;}
       var STATE_LINKS={"AK":[["/blog/mile-markers-alaska.html","Alaska mile marker guide"],["/road-conditions/alaska/","Alaska road conditions"],["/cameras/alaska/","Alaska cameras"]],"AL":[["/blog/mile-markers-alabama.html","Alabama mile marker guide"],["/road-conditions/alabama/","Alabama road conditions"],["/cameras/alabama/","Alabama cameras"]],"AR":[["/blog/mile-markers-arkansas.html","Arkansas mile marker guide"],["/road-conditions/arkansas/","Arkansas road conditions"],["/cameras/arkansas/","Arkansas cameras"]],"AZ":[["/blog/mile-markers-arizona.html","Arizona mile marker guide"],["/road-conditions/arizona/","Arizona road conditions"],["/cameras/arizona/","Arizona cameras"]],"CA":[["/blog/mile-markers-california.html","California mile marker guide"],["/road-conditions/california/","California road conditions"],["/cameras/california/","California cameras"]],"CO":[["/blog/mile-markers-colorado.html","Colorado mile marker guide"],["/road-conditions/colorado/","Colorado road conditions"]],"CT":[["/blog/mile-markers-connecticut.html","Connecticut mile marker guide"],["/road-conditions/connecticut/","Connecticut road conditions"],["/cameras/connecticut/","Connecticut cameras"]],"DE":[["/blog/mile-markers-delaware.html","Delaware mile marker guide"],["/road-conditions/delaware/","Delaware road conditions"],["/cameras/delaware/","Delaware cameras"]],"FL":[["/blog/mile-markers-florida.html","Florida mile marker guide"],["/road-conditions/florida/","Florida road conditions"],["/cameras/florida/","Florida cameras"]],"GA":[["/blog/mile-markers-georgia.html","Georgia mile marker guide"],["/road-conditions/georgia/","Georgia road conditions"],["/cameras/georgia/","Georgia cameras"]],"HI":[["/blog/mile-markers-hawaii.html","Hawaii mile marker guide"],["/road-conditions/hawaii/","Hawaii road conditions"]],"IA":[["/blog/mile-markers-iowa.html","Iowa mile marker guide"],["/road-conditions/iowa/","Iowa road conditions"],["/cameras/iowa/","Iowa cameras"]],"ID":[["/blog/mile-markers-idaho.html","Idaho mile marker guide"],["/road-conditions/idaho/","Idaho road conditions"],["/cameras/idaho/","Idaho cameras"]],"IL":[["/blog/mile-markers-illinois.html","Illinois mile marker guide"],["/road-conditions/illinois/","Illinois road conditions"],["/cameras/illinois/","Illinois cameras"]],"IN":[["/blog/mile-markers-indiana.html","Indiana mile marker guide"],["/road-conditions/indiana/","Indiana road conditions"],["/cameras/indiana/","Indiana cameras"]],"KS":[["/blog/mile-markers-kansas.html","Kansas mile marker guide"],["/road-conditions/kansas/","Kansas road conditions"],["/cameras/kansas/","Kansas cameras"]],"KY":[["/blog/mile-markers-kentucky.html","Kentucky mile marker guide"],["/road-conditions/kentucky/","Kentucky road conditions"],["/cameras/kentucky/","Kentucky cameras"]],"LA":[["/blog/mile-markers-louisiana.html","Louisiana mile marker guide"],["/road-conditions/louisiana/","Louisiana road conditions"],["/cameras/louisiana/","Louisiana cameras"]],"MA":[["/blog/mile-markers-massachusetts.html","Massachusetts mile marker guide"],["/road-conditions/massachusetts/","Massachusetts road conditions"],["/cameras/massachusetts/","Massachusetts cameras"]],"MD":[["/blog/mile-markers-maryland.html","Maryland mile marker guide"],["/road-conditions/maryland/","Maryland road conditions"],["/cameras/maryland/","Maryland cameras"]],"ME":[["/blog/mile-markers-maine.html","Maine mile marker guide"],["/road-conditions/maine/","Maine road conditions"],["/cameras/maine/","Maine cameras"]],"MI":[["/blog/mile-markers-michigan.html","Michigan mile marker guide"],["/road-conditions/michigan/","Michigan road conditions"],["/cameras/michigan/","Michigan cameras"]],"MN":[["/blog/mile-markers-minnesota.html","Minnesota mile marker guide"],["/road-conditions/minnesota/","Minnesota road conditions"],["/cameras/minnesota/","Minnesota cameras"]],"MO":[["/blog/mile-markers-missouri.html","Missouri mile marker guide"],["/road-conditions/missouri/","Missouri road conditions"],["/cameras/missouri/","Missouri cameras"]],"MS":[["/blog/mile-markers-mississippi.html","Mississippi mile marker guide"],["/road-conditions/mississippi/","Mississippi road conditions"]],"MT":[["/blog/mile-markers-montana.html","Montana mile marker guide"],["/road-conditions/montana/","Montana road conditions"],["/cameras/montana/","Montana cameras"]],"NC":[["/blog/mile-markers-north-carolina.html","North Carolina mile marker guide"],["/road-conditions/north-carolina/","North Carolina road conditions"],["/cameras/north-carolina/","North Carolina cameras"]],"ND":[["/blog/mile-markers-north-dakota.html","North Dakota mile marker guide"],["/road-conditions/north-dakota/","North Dakota road conditions"]],"NE":[["/blog/mile-markers-nebraska.html","Nebraska mile marker guide"],["/road-conditions/nebraska/","Nebraska road conditions"],["/cameras/nebraska/","Nebraska cameras"]],"NH":[["/blog/mile-markers-new-hampshire.html","New Hampshire mile marker guide"],["/road-conditions/new-hampshire/","New Hampshire road conditions"],["/cameras/new-hampshire/","New Hampshire cameras"]],"NJ":[["/blog/mile-markers-new-jersey.html","New Jersey mile marker guide"],["/road-conditions/new-jersey/","New Jersey road conditions"]],"NM":[["/blog/mile-markers-new-mexico.html","New Mexico mile marker guide"],["/road-conditions/new-mexico/","New Mexico road conditions"],["/cameras/new-mexico/","New Mexico cameras"]],"NV":[["/blog/mile-markers-nevada.html","Nevada mile marker guide"],["/road-conditions/nevada/","Nevada road conditions"],["/cameras/nevada/","Nevada cameras"]],"NY":[["/blog/mile-markers-new-york.html","New York mile marker guide"],["/road-conditions/new-york/","New York road conditions"],["/cameras/new-york/","New York cameras"]],"OH":[["/blog/mile-markers-ohio.html","Ohio mile marker guide"],["/road-conditions/ohio/","Ohio road conditions"],["/cameras/ohio/","Ohio cameras"]],"OK":[["/blog/mile-markers-oklahoma.html","Oklahoma mile marker guide"],["/road-conditions/oklahoma/","Oklahoma road conditions"]],"OR":[["/blog/mile-markers-oregon.html","Oregon mile marker guide"],["/road-conditions/oregon/","Oregon road conditions"],["/cameras/oregon/","Oregon cameras"]],"PA":[["/blog/mile-markers-pennsylvania.html","Pennsylvania mile marker guide"],["/road-conditions/pennsylvania/","Pennsylvania road conditions"],["/cameras/pennsylvania/","Pennsylvania cameras"]],"RI":[["/blog/mile-markers-rhode-island.html","Rhode Island mile marker guide"],["/road-conditions/rhode-island/","Rhode Island road conditions"]],"SC":[["/blog/mile-markers-south-carolina.html","South Carolina mile marker guide"],["/road-conditions/south-carolina/","South Carolina road conditions"],["/cameras/south-carolina/","South Carolina cameras"]],"SD":[["/blog/mile-markers-south-dakota.html","South Dakota mile marker guide"],["/road-conditions/south-dakota/","South Dakota road conditions"],["/cameras/south-dakota/","South Dakota cameras"]],"TN":[["/blog/mile-markers-tennessee.html","Tennessee mile marker guide"],["/road-conditions/tennessee/","Tennessee road conditions"],["/cameras/tennessee/","Tennessee cameras"]],"TX":[["/blog/mile-markers-texas.html","Texas mile marker guide"],["/road-conditions/texas/","Texas road conditions"],["/cameras/texas/","Texas cameras"]],"UT":[["/blog/mile-markers-utah.html","Utah mile marker guide"],["/road-conditions/utah/","Utah road conditions"],["/cameras/utah/","Utah cameras"]],"VA":[["/blog/mile-markers-virginia.html","Virginia mile marker guide"],["/road-conditions/virginia/","Virginia road conditions"],["/cameras/virginia/","Virginia cameras"]],"VT":[["/blog/mile-markers-vermont.html","Vermont mile marker guide"],["/road-conditions/vermont/","Vermont road conditions"],["/cameras/vermont/","Vermont cameras"]],"WA":[["/blog/mile-markers-washington.html","Washington mile marker guide"],["/road-conditions/washington/","Washington road conditions"],["/cameras/washington/","Washington cameras"]],"WI":[["/blog/mile-markers-wisconsin.html","Wisconsin mile marker guide"],["/road-conditions/wisconsin/","Wisconsin road conditions"],["/cameras/wisconsin/","Wisconsin cameras"]],"WV":[["/blog/mile-markers-west-virginia.html","West Virginia mile marker guide"],["/road-conditions/west-virginia/","West Virginia road conditions"],["/cameras/west-virginia/","West Virginia cameras"]],"WY":[["/blog/mile-markers-wyoming.html","Wyoming mile marker guide"],["/road-conditions/wyoming/","Wyoming road conditions"]]};
       function links(code){var box=document.getElementById('mile-map-links');box.replaceChildren();(STATE_LINKS[code]||[]).forEach(function(item,i){if(i)box.appendChild(document.createTextNode(' · '));var a=document.createElement('a');a.href=item[0];a.textContent=item[1];box.appendChild(a);});var top=document.querySelector('.mc-toplinks');if(top){top.replaceChildren();(STATE_LINKS[code]||[]).forEach(function(item){var a=document.createElement('a');a.href=item[0];a.textContent=item[1];a.style.cssText='font-size:14px;font-weight:600;color:#00704A;background:#E8F6EF;border-radius:999px;padding:12px 14px;text-decoration:none;line-height:1.3;display:inline-block;min-height:44px;box-sizing:border-box;margin:0 6px 6px 0;';top.appendChild(a);});}}
@@ -221,7 +227,7 @@
             var lon=num(mp.lon!=null?mp.lon:(mp.lng!=null?mp.lng:mp.longitude));
             var mile=num(mp.milepost!=null?mp.milepost:mp.mile);
             if(!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(mile)||Math.abs(lat)>90||Math.abs(lon)>180) return;
-            out.push({lat:lat,lon:lon,mile:mile,route:mp.route||mp.highway||mp['route-id']||key||'',code:code});
+            out.push({lat:lat,lon:lon,mile:mile,route:mp.route||mp.highway||mp['route-id']||key||'',code:code,county:mp.county||'',dir:mp.direction||mp.dir||''});
           }
           var arr=Array.isArray(d)?d:(d.mileposts||d.data||null);
           if(Array.isArray(arr)) arr.forEach(function(mp){add(mp);});
@@ -233,17 +239,25 @@
       }
       function label(mile){return String(Number(mile));}
       var nearMarker=null, youMarker=null;
+      var DIRS={NB:'northbound',SB:'southbound',EB:'eastbound',WB:'westbound'};
+      function county(p){return p.county+(/county|parish|city$/i.test(p.county)?'':' County');}
+      // Where in the state a post is, for telling two posts with one number apart: the county, or "western Wyoming".
+      function whereIs(p){
+        if(p.county)return county(p);
+        var b=((window.MCRoutes&&MCRoutes.STATE_BOUNDS)||{})[p.code];if(!b)return p.lat.toFixed(2)+', '+p.lon.toFixed(2);
+        var y=(p.lat-b.minLat)/(b.maxLat-b.minLat),x=(p.lon-b.minLon)/(b.maxLon-b.minLon);
+        var ns=y<1/3?'south':y>2/3?'north':'',ew=x<1/3?'west':x>2/3?'east':'';
+        return (ns||ew?ns+ew+'ern ':'central ')+CODES[p.code];
+      }
       function render(code,list){
         cluster.clearLayers();
-        var markers=[],seen={};
-        list.forEach(function(p){
-          var whole=Math.round(p.mile);
-          if(Math.abs(p.mile-whole)>0.15) return;
-          var key=p.route+'-'+whole; if(seen[key]) return; seen[key]=1;
-          var icon=L.divIcon({className:'',html:'<div class="mm-pin">'+whole+'</div>',iconSize:null});
-          var m=L.marker([p.lat,p.lon],{icon:icon});
-          m.bindPopup('<b>'+esc(routeName(p.route,code)||'Mile marker')+'</b><br>Mile '+whole);
-          markers.push(m);
+        // Every post in the file is on the map. The old rule kept one pin per road and whole number, which hid
+        // the repeats (38 percent of road and mile pairs in CA) and drew 52.1 as 52 (fixed 12/29/2026).
+        var markers=context.distinct(list,routeName).map(function(p){
+          var shown=context.pinNumber(p.mile),exact=label(p.mile),dir=DIRS[p.dir];
+          var m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<div class="mm-pin">'+shown+'</div>',iconSize:null})});
+          m.bindPopup('<b>'+esc(routeName(p.route,code)||'Mile marker')+(dir?' '+dir:'')+'</b><br>Mile '+shown+(shown!==exact?' (recorded at '+exact+')':'')+(p.county?'<br>'+esc(county(p)):''));
+          return m;
         });
         cluster.addLayers(markers);
         return markers.length;
@@ -260,7 +274,7 @@
           var n=render(code,context.filter(list,route,routeName));share(code,route);
           if(n){try{map.fitBounds(cluster.getBounds().pad(0.08));}catch(e){}
             status.textContent=n.toLocaleString()+' displayed mile markers in '+CODES[code]+(route?' on '+route:'')+'. Zoom in and tap a marker.';
-          }else status.textContent='No whole-mile markers to display'+(route?' on '+route:' in '+CODES[code])+'. This does not establish whether the highway has posted signs.';
+          }else status.textContent='No mile markers to display'+(route?' on '+route:' in '+CODES[code])+'. This does not establish whether the highway has posted signs.';
           return true;
         }).catch(function(){if(request!==revision)return false;options(code,[],'');status.textContent='Mile marker data for '+CODES[code]+' is unavailable right now. Try again later.';return false;});
       }
@@ -342,7 +356,16 @@
 
       // Existing route+mp links may omit state; a visible form lookup always supplies it.
       var jumpMarker=null;
-      function jump(rawRoute,mpRaw,stateRaw){
+      // The short list shown when a road and number fit more than one spot.
+      function choices(items){
+        choicesBox.replaceChildren();
+        function add(item){var b=document.createElement('button');b.type='button';b.textContent=item.text;if(item.small){var s=document.createElement('small');s.textContent=item.small;b.appendChild(s);}b.addEventListener('click',item.go);choicesBox.appendChild(b);return b;}
+        var first=items.length>14?12:items.length;
+        items.slice(0,first).forEach(add);
+        if(items.length>first){var more=add({text:'Show '+(items.length-first)+' more',go:function(){choicesBox.removeChild(more);var b=items.slice(first).map(add);b[0].focus();}});}
+        choicesBox.hidden=false;
+      }
+      function jump(rawRoute,mpRaw,stateRaw,picked){
         var request=++revision;clearHighlights();cluster.clearLayers();
         var mp=context.parseMile(mpRaw),nice=String(rawRoute),st=String(stateRaw||'').toUpperCase();
         if(!context.routeKey(rawRoute)||mp===null){status.textContent='That link needs a highway and a valid mile marker number of zero or more.';return Promise.resolve(false);}
@@ -353,7 +376,17 @@
         return Promise.all(codes.map(function(c){return posts(c).catch(function(){failed.push(c);return [];});})).then(function(lists){
           if(request!==revision)return false;
           var results=lists.map(function(list,i){return {code:codes[i],list:list,result:context.lookup(list,rawRoute,mp,routeName)};});
-          var hits=results.filter(function(h){return !!h.result.post;}).sort(function(a,b){return a.result.delta-b.result.delta;});
+          var hits=results.filter(function(h){return !!h.result.post;}).map(function(h){h.delta=h.result.delta;return h;});
+          hits=context.closest(hits);
+          // More than one state has it and the link names none: ask, do not pick.
+          if(hits.length>1){
+            status.textContent=nice+', mile '+label(mp)+' is in '+hits.length+' states. Which one?'+(failed.length?' Some other states could not be checked.':'');
+            choices(hits.map(function(h){
+              var n=context.places(h.list,rawRoute,mp,routeName).length,got=h.result.post.mile;
+              return {text:CODES[h.code],small:n>1?n+' places':Math.abs(got-mp)>=.05?'Nearest is mile '+label(got):'',go:function(){jump(rawRoute,mp,h.code);}};
+            }));
+            return false;
+          }
           if(!hits.length){
             if(CODES[st]){links(st);options(st,lists[0],'');var available=context.routes(lists[0],routeName).find(function(r){return context.routeKey(r)===context.routeKey(rawRoute);});if(available)routeSel.value=available;}
             if(failed.length)status.textContent='Some mile marker data is unavailable. We could not complete that lookup.';
@@ -367,17 +400,36 @@
           var chosen=context.routes(h.list,routeName).find(function(r){return context.routeKey(r)===context.routeKey(rawRoute);});
           if(chosen)routeSel.value=chosen;
           render(h.code,context.filter(h.list,rawRoute,routeName));share(h.code,rawRoute,mp);
+          // The same road can have this number in several counties or sections. Show them all and let the visitor choose.
+          var spots=context.places(h.list,rawRoute,mp,routeName);
+          if(!picked&&spots.length>1){
+            var names=spots.map(function(s){return whereIs(s.post);}),box=[];
+            var items=spots.map(function(s,i){
+              var twin=names.filter(function(n){return n===names[i];}).length>1;
+              box.push([s.post.lat,s.post.lon]);
+              choicePins.push(L.marker([s.post.lat,s.post.lon],{icon:L.divIcon({className:'',html:'<div class="mm-pin mm-near">'+context.pinNumber(s.post.mile)+'</div>',iconSize:null}),zIndexOffset:1000}).bindPopup('<b>'+esc(nice)+', mile '+label(s.post.mile)+'</b><br>'+esc(names[i])).addTo(map));
+              return {text:names[i].charAt(0).toUpperCase()+names[i].slice(1),small:[Math.abs(s.post.mile-mp)>=.05?'Nearest is mile '+label(s.post.mile):'',twin?s.post.lat.toFixed(2)+', '+s.post.lon.toFixed(2):''].filter(Boolean).join(' · '),go:function(){jump(rawRoute,mp,h.code,s.post);}};
+            });
+            items.sort(function(a,b){return a.text.localeCompare(b.text);});
+            try{map.fitBounds(L.latLngBounds(box).pad(.2));}catch(e){}
+            status.textContent=nice+', mile '+label(mp)+' is in '+spots.length+' places in '+CODES[h.code]+'. Which one?';
+            choices(items);
+            return true;
+          }
+          if(picked)post=picked;
+          var at=!picked?CODES[h.code]:post.county?county(post)+', '+CODES[h.code]:whereIs(post);
           var nm=nice+', recorded mile '+label(post.mile);
-          jumpMarker=L.marker([post.lat,post.lon],{icon:L.divIcon({className:'',html:'<div class="mm-pin mm-near">'+label(post.mile)+'</div>',iconSize:null}),zIndexOffset:1000}).bindPopup('<b>'+esc(nm)+'</b><br>'+CODES[h.code]).addTo(map);
+          jumpMarker=L.marker([post.lat,post.lon],{icon:L.divIcon({className:'',html:'<div class="mm-pin mm-near">'+label(post.mile)+'</div>',iconSize:null}),zIndexOffset:1000}).bindPopup('<b>'+esc(nm)+'</b><br>'+esc(at.replace(/^./,function(c){return c.toUpperCase();}))).addTo(map);
           map.setView([post.lat,post.lon],14);jumpMarker.openPopup();
-          status.textContent=h.result.kind==='exact'?'Showing '+nice+', mile '+label(post.mile)+' in '+CODES[h.code]+'.':'No post recorded at requested mile '+label(mp)+'. Showing '+nm+' in '+CODES[h.code]+', '+String(Number(h.result.delta.toFixed(6)))+' numbered mile'+(Math.abs(h.result.delta-1)<1e-8?'':'s')+' from the requested number.';
-          status.textContent+=(hits.length>1?' Matching or nearby recorded posts also found in '+hits.slice(1).map(function(x){return CODES[x.code];}).join(', ')+'. Specify a state to choose one.':'')+(failed.length?' Some other states could not be checked.':'');
+          var off=Math.abs(post.mile-mp);
+          status.textContent=off===0?'Showing '+nice+', mile '+label(post.mile)+' in '+at+'.':'No post recorded at requested mile '+label(mp)+'. Showing '+nm+' in '+at+', '+String(Number(off.toFixed(6)))+' numbered mile'+(Math.abs(off-1)<1e-8?'':'s')+' from the requested number.';
+          status.textContent+=(failed.length?' Some other states could not be checked.':'');
           return true;
         });
       }
       var initial=context.parse(location.search,STATES.map(function(s){return s[0];}));
       if(initial.error){sel.value='WA';status.textContent=initial.error;links('WA');}
-      else if(initial.mile!==null){sel.value=initial.state||'WA';jump(initial.route,initial.mile,initial.state);}
+      else if(initial.mile!==null){if(initial.state)sel.value=initial.state;else{var blank=document.createElement('option');blank.value='';blank.textContent='Choose a state';blank.disabled=true;sel.insertBefore(blank,sel.firstChild);sel.value='';}jump(initial.route,initial.mile,initial.state);}
       else {sel.value=initial.state||'WA';load(sel.value,initial.route);}
 
     })();
