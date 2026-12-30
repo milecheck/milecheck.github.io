@@ -180,7 +180,7 @@ const SUPPORT = `<!-- supportline:start --><div class="mc-supportline" style="ma
 const more = (items) => `<h2>Keep exploring</h2><ul class="rt-more">${items.filter((x) => x && fs.existsSync(path.join(SITE, x.href.replace(/^\//, ''), 'index.html'))).map((x) => `<li><a href="${x.href}"><span>${esc(x.tag)}</span>${esc(x.text)}</a></li>`).join('')}</ul>`;
 function roy(chips) {
   return `<form class="rt-roy" id="rt-roy"><div class="rt-roy-h"><img src="/assets/roy.png" alt="" width="44" height="66"><p>Ask Roy<span>BETA</span></p></div>
-<small>Roy reads the same live DOT feeds as this page. Answers can be wrong or out of date, so check the list above and posted signs before you drive. 5 questions a day.</small>
+<small>Roy reads the same live DOT feeds as this page. Answers can be wrong or out of date. 5 questions a day.</small>
 <div class="rt-chips">${chips.map((q) => `<button type="button" data-roy-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
 <textarea maxlength="300" rows="3" aria-label="Your road question" placeholder="${esc(chips[0])}"></textarea><button type="submit">Ask Roy</button><div class="rt-roy-out" id="rt-roy-out" aria-live="polite" hidden></div></form>`;
 }

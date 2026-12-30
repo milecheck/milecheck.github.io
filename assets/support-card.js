@@ -186,7 +186,7 @@
     var FB = 'That’s your questions for today. We have one for you: tell us what you think of the website, the good and the bad. We want to make it better.';
     function openAsk() {
       if (card && kind === 'ask') return;
-      var c = shell(' mcs-r', 'Ask Roy a road question', '<div class="mcs-ask"><p class="mcs-h">Ask Roy a road question <span class="mcs-beta">BETA</span></p><p class="mcs-d">Answers come from live DOT feeds and can be wrong or out of date. Check the linked page and posted signs before you drive.</p>' +
+      var c = shell(' mcs-r', 'Ask Roy a road question', '<div class="mcs-ask"><p class="mcs-h">Ask Roy a road question <span class="mcs-beta">BETA</span></p><p class="mcs-d">Answers come from live DOT feeds and can be wrong or out of date.</p>' +
         '<form><textarea rows="3" maxlength="300" placeholder="Is there ice on Snoqualmie Pass?" aria-label="Your question"></textarea><button class="mcs-go" type="submit">Ask</button></form>' +
         '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day.</p></div>');
       kind = 'ask';
