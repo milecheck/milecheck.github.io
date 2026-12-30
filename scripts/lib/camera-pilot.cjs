@@ -9,7 +9,7 @@ function pilot(dir, source) {
   return s.replace(/<head[^>]*>/, '$&\n  <script src="/assets/camera-pilot.js?v=3" defer></script>')
     .replace(/(function camCard\([^)]*\)\{)/, '$1if(window.mcCameraPilot && mcCameraPilot.locked())return mcCameraPilot.offer();')
     .replace(/(function loadCamImg\([^)]*\)\{)/, '$1if(window.mcCameraPilot && mcCameraPilot.locked()){mcCameraPilot.listOffer();return;}')
-    .replace('map-kit.js?v=20261229b','map-kit.js?v=20261229b');
+    .replace('map-kit.js?v=20261229c','map-kit.js?v=20261229c');
 }
 module.exports = pilot;
 if (require.main === module) {
