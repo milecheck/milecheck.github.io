@@ -2,41 +2,45 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 29, 2026, 2:00 PM)
+# Website: everything open from Duet (updated Dec 30, 2026, 1:45 AM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-## Merge list (Dec 29, 1:52 PM Pacific): start here
+## Merge list (Dec 30, 1:45 AM Pacific): start here
 
-Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge, close or deploy anything. Leah merges; Duet never does. This list replaces the older start lists (Dec 25 and Dec 28). Checked on GitHub at 2:00 PM, main at `1a2c7d44f`.
+Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge, close or deploy anything. Leah merges; Duet never does. This list replaces the older start lists (Dec 25 and Dec 28). Checked on GitHub Dec 30 at 1:45 AM, main at `aa0ef6961`.
 
 ### Website, in merge order
 
-1. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed" (snow due tonight). Clean with main, checks pass, 27 tests pass on a trial merge.
-2. **#293** Storm pages keep the road report fresh and say so when it's old (draft, separate from #282). Its new job hasn't run on GitHub yet, and three new wordings wait on Leah's OK. #282 and #293 both set `JS_V` to '2': set it to '3' when merging the second.
-3. **#122** Two pages count views twice in Analytics. Clean, checks pass.
-4. **#123** California message signs no longer mark their own spot "Closed". Now conflicts with main in one file, `maptest/compare/own-layers.js` (since #289). Fix: keep main's lines and add #123's sign check (skip feed ids with `-cms-`, `-dms-` or `-vms-`) to the closed test.
-5. **#286** Camera map fixes and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It now conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
-6. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
-7. **#291** (new) Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
-8. **#292** (new) Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
-9. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
-10. **#274** Phone road boards mockup. Clean, checks pass.
-11. **#276** with app **#400** Store boards run the store's own ads. Merge together. #276 conflicts on `search-index.json`.
-12. **#269** Car shipping article. Conflicts on `search-index.json`.
-13. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #36, #21, #19, #15, #14, #13, #12, #10.
-14. **#20** (this file) last.
+1. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed". Clean with main, checks pass.
+2. **#293** Storm pages keep the road report fresh and say so when it's old (draft, separate from #282). Clean, checks pass. Its new job hasn't run on GitHub yet, and three new wordings wait on Leah's OK. #282 and #293 both set `JS_V` to '2': set it to '3' when merging the second.
+3. **#274** Corridor boards on phones. Leah, Dec 30: "put that into a PR, and then when I ask Claude Desktop to pull PRs, it will know to do all that". First fix the broken board previews on iPhone, then take TV-size screenshots of Snoqualmie and I-84 Pendleton for Trucker Facebook. The steps are at the top of #274. Clean, checks pass.
+4. **#122** Two pages count views twice in Analytics. Clean, checks pass.
+5. **#123** California message signs no longer mark their own spot "Closed". Since #295 (Dec 30) it conflicts with main on 287 files, mostly road conditions pages the generator rewrites. Redo its two changes on main (the sign check in `scripts/gen-road-conditions-pages.js` and the map test file), regenerate, and push to the same branch rather than merging old pages.
+6. **#296** Closure pages: pins use the app's closure icon (Desktop's own). Clean, checks pass.
+7. **#286** Camera map and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
+8. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
+9. **#291** Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
+10. **#292** Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
+11. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
+12. **#276** with app **#400** Store boards run the store's own ads. Merge together. Since #298 (sponsor page, Dec 30) it conflicts on `partners/index.html`, `llms.txt` and `search-index.json`; check its partner page wording against what #298 put live.
+13. **#269** Car shipping article. Conflicts on `blog/index.html` and `search-index.json`.
+14. **#297** Ski trip articles, gear cards and app row (Desktop's own draft). Conflicts on `blog/index.html`, `llms.txt`, `search-index.json` and one more file.
+15. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #21, #19, #15, #14, #13, #12, #10.
+16. **#20** (this file) last.
+
+Merged since Dec 29, 2:00 PM: #294 (Roy boxes show a list of links), #36 (snow socks article, Dec 30 1:04 AM), #295 (site maps use the app's icons), #298 (sponsor page with two options).
 
 Privacy repo: #3 is clean. #5, #4 and #2 conflict with main.
 
-App repo (private): **#437** (new) Website papers kept private. Merge or close, her call.
+App repo (private): **#437** Website papers kept private. Merge or close, her call.
 
-**Search index:** for #269 and #276 (and again for whichever merges second), merge main into the branch, take main's `search-index.json`, run `node scripts/build-search-index.mjs`, commit, and let the checks run.
+**Search index:** for #269, #276 and #297 (and again for each one after the first), merge main into the branch, take main's `search-index.json`, run `node scripts/build-search-index.mjs`, commit, and let the checks run.
 
 ### Needs her pick
 
 - #286: nine picks (in #286).
-- #274: build all nine phone boards the way the mockup shows?
+- #274: build all nine phone boards the way the mockup shows? (The iPhone fix and screenshots in its steps come first.)
 - #276: five picks, including whether to build a Donner board.
 - #292: list-page upgrades 1 to 6 and AI-look fixes A to D; founder name or photo on About; five road today questions.
 - #291: which free listings to claim, which page ideas to build.
@@ -90,6 +94,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Dec 30, 1:45 AM Pacific: main at `aa0ef6961`. Merged: #294, #36, #295, #298. New open: #296 and #297 (Desktop's own). #274 moved up to third. #123 now conflicts on 287 files and #276 on three.
 
 Dec 29, 2:00 PM Pacific: main at `1a2c7d44f`. Merged since Dec 28 10:40 PM: #283, #284, #285, #287, #288, #289 (mile marker fixes; made #123 conflict on one map test file), #290 (camera map; took in #286's two code fixes, so #286 now conflicts). #282 is still open, clean and passing. New draft PRs: #291 (research notes), #292 (design ideas), app #437 (private papers). The merge list at the top replaces the older start lists.
 
@@ -180,7 +186,7 @@ Re-checked Dec 25: nothing new since #7 and #8 merged Dec 21; the conflicts belo
 | 9 | #12 | Article: federal road data rule | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | |
 | 10 | #13 | Article: Cascadia earthquake | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | |
 | 11 | #21 (draft) | Article: what trucker light flashes mean | **Conflicts with main** (`search-index.json`, `sitemap.xml`) | Forum citation is Leah's call. |
-| 12 | #36 (draft) | Article: snow socks instead of chains, state by state | **Conflicts with main** (`blog/index.html`, `search-index.json`) | Picks in section 3. |
+| 12 | #36 | Article: snow socks instead of chains, state by state | Merged Dec 30 | Done. Follow-ups in section 3. |
 | 13 | #38 (draft) | Article: snow blocking your exhaust | **Conflicts with main** (`blog/index.html`, `search-index.json`) | Picks in section 3. |
 | close? | #14 | Thanksgiving page fix | Conflicts on `blog/thanksgiving-2026.html` | The holiday has passed. Close it? |
 | last | #20 (draft) | This notes file (`published: false`) | Can merge | Merge or close once everything here is handled. |
@@ -239,7 +245,7 @@ Build only what she says yes to, as PRs. "My suggestion" is Claude's.
 - **#50 API docs:** closed by desktop Dec 19 (feed for sale, against the licensing decision). If the health check should be documented, add only `/v1/health` to #55 once it's confirmed live.
 - **#21 trucker light flashes:** keep the forum citation? Slug OK?
 - **#14:** close it?
-- **#36 snow socks:**
+- **#36 snow socks (merged Dec 30; still offered: links from the chain law pages after #15, the Oregon row, a phone check of the live page):**
   - Title: keep "Are Snow Socks Legal Instead of Chains? State by State" (My suggestion) or "Are Snow Socks DOT Approved? What Each State Says".
   - Link it from `/chain-laws/` and the CA, CO, WA, OR, UT, MT, NV, ID, WY chain law pages in a small PR after #15 merges? My suggestion: yes.
   - Email ODOT Motor Carrier to ask whether textile devices count as chains, to firm up the Oregon row?
