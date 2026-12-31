@@ -2,7 +2,7 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 31, 2026, 2:20 PM)
+# Website: everything open from Duet (updated Dec 31, 2026, 2:30 PM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
@@ -66,7 +66,7 @@ Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in 
 - **#437** Website papers kept private: store paperwork lives here only.
 - **#454** Website sponsor notes. Notes only.
 - **#463** Board pictures for reference. Close without merging.
-- **Roy's answer for Crystal Mountain and the other ski roads** (pairs with #325): PR number to come.
+- **#465** Roy's answer: Crystal Mountain's road isn't in the winter closure (pairs with #325; server change, based on `worker-live`). **Needs her yes.** Desktop runs the full app test set first. Merging it may put the server change live by itself.
 
 ## Detail behind the start list (Dec 31)
 
