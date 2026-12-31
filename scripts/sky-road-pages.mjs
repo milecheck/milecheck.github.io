@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const RN = createRequire(import.meta.url)('../assets/road-now.js');
-const V = '20261230-3';
+const V = '20261231-1';
 const COPY = {
   stateSub: 'Emergency closures and chain requirements, interstates first.',
   natSub: 'Emergency closures, truck bans and chain requirements on interstates.',
@@ -131,6 +131,10 @@ function words() {
       .replace(/In \w+ \d{4}, (MileCheck's archive of the [^<]*? feed) held [\d,]+ unique reports?[^<]*?(?: The routes with the most reports were [^<]*?\.)? Counts reflect/, (m, a) => `In ${MONTH} ${RY}, ${a} held ${n(j.total)} unique reports${bits.length ? `, including ${and(bits)}` : ''}.${routes.length ? ` The routes with the most reports were ${and(routes)}.` : ''} Counts reflect`)
       .replace(/\/blog\/road-report-[a-z]+-\d{4}\.html">Read the latest/, `/blog/road-report-${RM}-${RY}.html">Read the latest`);
   }
+  // The national camera map, beside the state's own cameras (Leah, 2026-12-30).
+  s = s.replace(/\n *<a class="rc-card" href="\/cameras\/">[^\n]*/, '');
+  const card = /\n *<a class="rc-card" href="\/cameras\/[a-z-]+\/"[^>]*><span class="k">Cameras<\/span>[^\n]*/.exec(s) || /\n *<div class="rc-card rc-src">[^\n]*/.exec(s); if (!card) die('camera card');
+  s = s.replace(card[0], () => `${card[0]}\n      <a class="rc-card" href="/cameras/"><span class="k">All cameras</span><h3>US and Canada camera map</h3><p>Live highway cameras from state and provincial DOTs on one map.</p></a>`);
   dated('<div class="rc-body">');
 }
 

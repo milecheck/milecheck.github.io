@@ -18,3 +18,10 @@ html[data-ts="2"] table{overflow-wrap:anywhere}
 @media (hover:hover) and (pointer:fine){.mc-ts-wrap{display:none}
 /* The hidden button no longer pushes the menu button right, so it needs its own margin back. */
 .mc-ts-wrap + .mc-nav-toggle,.mc-ts-wrap + .nav-toggle,.mc-site-header .mc-ts-wrap + .mc-nav-toggle,.site-header .mc-ts-wrap + .nav-toggle{margin-left:auto}}
+/* Search icon beside the menu button in the older header (Leah, 2026-12-30). Same width as the menu button's own rule. */
+.mc-find-old{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;color:inherit}
+@media (max-width:960px){.site-header .mc-find-old{display:inline-flex}.site-header .mc-ts-wrap{margin-right:2px}
+.site-header .mc-find-old + .nav-toggle{margin-left:2px}}
+@media (max-width:960px) and (hover:hover) and (pointer:fine){.site-header .mc-find-old{margin-left:auto}}
+/* The older header is dark; both buttons inherited the page text color and could not be seen. */
+.site-header .mc-find-old,.site-header .mc-ts:not([aria-pressed="true"]){color:var(--paper,#f6f4ec)}
