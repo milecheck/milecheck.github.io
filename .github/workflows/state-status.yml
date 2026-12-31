@@ -1,6 +1,6 @@
-# Every 3 hours: re-bake the dated "<State> at the last read" box on the 9 winter-state /road-conditions/ pages
+# Every 3 hours: re-bake "Closed right now" on the 9 winter-state /road-conditions/ pages
 # (scripts/bake-state-status.mjs). Added 2026-11-24: the box had been baked once by hand on 11/1 and sat three weeks
-# stale under a live map. In the browser, assets/state-now.js refreshes the same box from the live feed; this keeps the
+# stale under a live map. In the browser, assets/road-now.js refreshes the same box from the live feed; this keeps the
 # HTML itself (no JavaScript, crawlers, slow feed) no more than a few hours old.
 name: state-status
 on:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node --test assets/state-now.test.cjs
+      - run: node --test assets/road-now.test.cjs
       - run: node scripts/bake-state-status.mjs
       # Same guard as pass-status. Ads are off (Leah 12/11): strip any Mediavine markup, then verify none is left.
       - run: node scripts/add-mediavine.mjs && (node scripts/check-mediavine.mjs || echo "::warning::Mediavine check failed")

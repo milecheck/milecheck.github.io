@@ -10,7 +10,7 @@
   var DIRS = { NB: 'northbound', SB: 'southbound', EB: 'eastbound', WB: 'westbound' };
   var D = document;
 
-  function clean(s, n) { return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 140); }
+  function clean(s, n) { return String(s || '').replace(/&#0?39;|&apos;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 140); }
   function km(a, b, c, d) { var p = Math.PI / 180, x = Math.pow(Math.sin((c - a) * p / 2), 2) + Math.cos(a * p) * Math.cos(c * p) * Math.pow(Math.sin((d - b) * p / 2), 2); return 12742 * Math.asin(Math.sqrt(x)); }
   function rnum(r) { var m = String(r || '').match(/(\d+)/); return m ? String(+m[1]) : ''; }
   function ago(t) {

@@ -222,7 +222,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
 (function () {
   if (window.MCMapSwitch || document.querySelector('script[src*="map-switch.js"]')) return;
   var s = document.createElement('script');
-  s.src = '/assets/map-switch.js?v=20261229c';
+  s.src = '/assets/map-switch.js?v=20261230a';
   s.async = true;
   document.head.appendChild(s);
 })();
@@ -472,10 +472,16 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   // page already has under its own name (its own closures, cameras, roadwork) is left out
   // so nothing shows twice; camera pages leave out Cameras for the same reason.
   var SAME = { alerts: /restriction|roadwork|work zone|alert/i, closures: /closure|crash/i, weather: /road weather|road condition|surface/i,
-    cameras: /camera/i, mileposts: /mile ?(marker|post)/i, fires: /fire/i, exits: /\bexits?\b/i };
+    cameras: /camera/i, mileposts: /mile ?(marker|post)/i, fires: /fire/i, exits: /\bexits?\b/i, warnings: /warning/i, temps: /temperature/i, wind: /\bwind\b/i };
   var BOXES = {WA:[45.54,49,-124.85,-116.91],OR:[41.99,46.29,-124.57,-116.46],ID:[42,49,-117.24,-111.04],MT:[44.36,49,-116.05,-104.04],AZ:[31.33,36.999,-114.82,-109.04],UT:[37,42,-114.05,-109.04],CO:[37.001,41,-109.05,-102.04],NM:[31.33,37,-109.05,-103],AK:[54.5,71.5,-165,-129.5],SD:[42.48,45.94,-104.06,-96.43],ND:[45.94,49,-104.05,-96.55],NE:[40,43,-104.05,-95.31],KS:[37,40,-102.05,-94.59],WI:[42.49,47.08,-92.89,-86.8],MN:[43.5,49,-97.21,-89.6],IA:[40.37,43.5,-96.64,-90.14],IL:[36.97,42.51,-91.52,-87.02],WY:[40.99,45.01,-111.06,-104.05],ME:[43.06,47.46,-71.08,-66.95],RI:[41.15,42.02,-71.86,-71.12],MI:[41.7,48.3,-90.42,-82.12],NV:[35,42,-120.01,-114.04],NJ:[38.92,41.36,-75.56,-73.89],DE:[38.45,39.84,-75.79,-75.04],MD:[37.91,39.73,-79.49,-75.04],VA:[36.54,39.47,-83.68,-75.24],WV:[37.2,40.64,-82.65,-77.72],OH:[38.4,42,-84.82,-80.52],PA:[39.72,42.27,-80.52,-74.69],MA:[41.18,42.89,-73.51,-69.93],VT:[42.73,45.02,-73.43,-71.46],NH:[42.7,45.31,-72.56,-70.7],CT:[40.98,42.05,-73.73,-71.79],NY:[40.48,45.02,-79.77,-71.86],FL:[24.4,31,-87.63,-80.03],GA:[30.36,35,-85.61,-80.84],NC:[33.84,36.59,-84.32,-75.46],SC:[32.03,35.22,-83.35,-78.54],MS:[30.17,35,-91.66,-88.1],AL:[30.22,35.01,-88.47,-84.89],AR:[33,36.5,-94.62,-89.64],LA:[28.93,33.02,-94.04,-88.82],OK:[33.62,37,-103,-94.43],TN:[34.98,36.68,-90.31,-81.65],KY:[36.5,39.15,-89.57,-81.96],IN:[37.77,41.76,-88.1,-84.78],MO:[36,40.61,-95.77,-89.1],CA:[32.5,42,-124.5,-114.1],HI:[18.5,22.5,-160.5,-154.5],TX:[25.8,36.5,-106.7,-93.5],ON:[41.66,56.9,-95.16,-74.32],QC:[44.99,62.6,-79.77,-57.1],BC:[48.3,60.02,-139.06,-114.03],AB:[48.99,60,-120.01,-109.95],MB:[48.99,60,-102.11,-88.9]};
   // The agency each state's feed comes from, named and linked in every popup (10-30).
   var DOTS = {"WA":["WSDOT","https://wsdot.wa.gov/travel/real-time/map"],"BC":["DriveBC","https://www.drivebc.ca"],"AB":["511 Alberta","https://511.alberta.ca"],"MB":["Manitoba 511","https://www.manitoba511.ca"],"OR":["TripCheck","https://tripcheck.com"],"AZ":["AZ511","https://az511.gov"],"MT":["MDT","https://www.511mt.net"],"UT":["UDOT","https://udottraffic.utah.gov"],"ID":["ITD 511","https://511.idaho.gov"],"AK":["AK 511","https://511.alaska.gov"],"CO":["COtrip","https://www.cotrip.org"],"ND":["NDRoads","https://travel.dot.nd.gov/"],"SD":["SD511","https://www.sd511.org/"],"WI":["511WI","https://511wi.gov/"],"WY":["WYDOT","https://wyoroad.info"],"ME":["New England 511","https://newengland511.org/"],"RI":["RIDOT","https://www.dot.ri.gov/"],"MI":["Mi Drive","https://mdotjboss.state.mi.us/MiDrive"],"NV":["NVRoads","https://www.nvroads.com"],"PA":["511PA","https://www.511pa.com"],"MA":["MassDOT","https://www.mass511.com"],"VT":["VTrans","https://newengland511.org/"],"NH":["NHDOT","https://newengland511.org/"],"CT":["CTDOT","https://portal.ct.gov/dot"],"NJ":["511NJ","https://www.511nj.org/"],"NY":["511NY","https://511ny.org"],"MN":["511MN","https://511mn.org/"],"OH":["OHGO","https://www.ohgo.com/"],"IA":["511IA","https://511ia.org/"],"NE":["NE 511","https://www.511.nebraska.gov/"],"NM":["NMRoads","https://nmroads.com/"],"VA":["VA 511","https://511.vdot.virginia.gov/"],"WV":["WV 511","https://wv511.org/"],"DE":["DelDOT","https://deldot.gov/traffic"],"MD":["MD 511","https://chart.maryland.gov/"],"IL":["IDOT","https://www.gettingaroundillinois.com/"],"AL":["ALGO","https://algotraffic.com"],"AR":["IDrive","https://www.idrivearkansas.com"],"IN":["INDOT","https://indot.carsprogram.org/"],"KY":["goKY","https://goky.ky.gov/"],"LA":["511LA","https://www.511la.org/"],"OK":["OK 511","https://www.oktraffic.org/"],"TN":["SmartWay","https://smartway.tn.gov/traffic"],"FL":["FL511","https://fl511.com"],"GA":["511GA","https://511ga.org"],"KS":["KanDrive","https://www.kandrive.gov/"],"MO":["MoDOT","https://traveler.modot.org/"],"MS":["MDOTtraffic","https://www.mdottraffic.com/"],"NC":["NCDOT","https://www.ncdot.gov/travel-maps/traffic-travel/Pages/default.aspx"],"SC":["511SC","https://www.511sc.org/"],"CA":["QuickMap","https://quickmap.dot.ca.gov/"],"HI":["HI DOT","https://hidot.hawaii.gov/"],"TX":["DriveTexas","https://drivetexas.org/"]};
+  var codeBox = null;
+  function plainText(t) {
+    t = String(t || '');
+    for (var i = 0; i < 4 && /&(#\d+|#x[0-9a-f]+|[a-z]+\d*);/i.test(t); i++) { codeBox = codeBox || document.createElement('textarea'); codeBox.innerHTML = t; if (codeBox.value === t) break; t = codeBox.value; }
+    return t;
+  }
   function extraLayers(own) {
     own = own || [];
     var X = window.mcExtraLayers;
@@ -490,9 +496,10 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     var get = function (path) { return fetch(W + path, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
     var dot = function (la, lo, fill, r, rend, mi) { return L.circleMarker([la, lo], { renderer: rend, mi: mi, radius: r || 7, color: '#fff', weight: 1.5, fillColor: fill, fillOpacity: .95 }); };
     var ok = function (la, lo) { return isFinite(la) && isFinite(lo) && !(!la && !lo); };
-    var clean = function (t) { return String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+    // DOT text can carry web codes ("Seattle&#39;s"). Turned back into plain characters, then tags go, as in the app.
+    var clean = function (t) { return plainText(t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
     var canvas = L.canvas({ padding: 0.3 });
-    var G = { alerts: L.layerGroup(), closures: L.layerGroup(), weather: L.layerGroup(), cameras: L.layerGroup(), mileposts: L.layerGroup(), fires: L.layerGroup(), exits: L.layerGroup() };
+    var G = { alerts: L.layerGroup(), closures: L.layerGroup(), weather: L.layerGroup(), cameras: L.layerGroup(), mileposts: L.layerGroup(), fires: L.layerGroup(), exits: L.layerGroup(), warnings: L.layerGroup(), temps: L.layerGroup(), wind: L.layerGroup() };
 
     // Which states to load: the pinned one, or the ones in view.
     function inView() {
@@ -506,13 +513,13 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       return hits.length > 4 ? null : hits;
     }
     var note = null, noteT = null;
-    function zoomNote() {
+    function zoomNote(txt) {
       if (!note) {
         note = document.createElement('div');
-        note.style.cssText = 'position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:800;background:rgba(14,17,22,.86);color:#fff;border-radius:8px;padding:6px 12px;font:600 12.5px/1.4 system-ui,sans-serif;pointer-events:none;white-space:nowrap';
-        note.textContent = 'Zoom in to load this layer';
+        note.style.cssText = 'position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:800;background:rgba(14,17,22,.86);color:#fff;border-radius:8px;padding:6px 12px;font:600 12.5px/1.4 system-ui,sans-serif;pointer-events:none;white-space:nowrap';
         gm.getContainer().appendChild(note);
       }
+      note.textContent = typeof txt === 'string' ? txt : 'Zoom in to load this layer';
       note.hidden = false;
       clearTimeout(noteT);
       noteT = setTimeout(function () { note.hidden = true; }, 2600);
@@ -588,6 +595,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       }
     };
     var ICON_OF = { RW: 'work', WE: 'weather', HZ: 'hazard' };
+    function when(v) { return typeof v === 'number' ? (v < 1e12 ? v * 1000 : v) : Date.parse(v || ''); }
     function incidents(d, wantClos, st) {
       var out = [];
       ((d && d['incident-reports']) || []).forEach(function (r) {
@@ -595,14 +603,19 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         var txt = clean(r.headline || r.description || r['impact-desc']), la = +sl['start-lat'], lo = +sl['start-long'];
         if (!ok(la, lo)) return;
         var isClos = (t === 'CL' || t === 'AC' || /\b(closed|closure|crash)\b/i.test(txt)) && !/\b(ramp|exit|rest area|shoulder)\b/i.test(txt);
+        // A closure that has not started is not closed now: it shows with the alerts, with its start time, as in
+        // the app. A report whose own end passed over a day ago is a leftover and is not drawn.
+        var starts = when(r['start-time']), ends = when(r['end-time']), planned = isClos && t !== 'AC' && starts > Date.now();
+        if (ends < Date.now() - 864e5) return;
+        if (planned) isClos = false;
         if (isClos !== wantClos) return;
         var rt = (loc['route-id'] || '').trim(), m1 = parseFloat(sl['start-mile-marker']), m2 = parseFloat(el['end-mile-marker']);
         // Vehicle fires are a high hazard, as in app build 107 (classifyAlert.ts): red, larger dot.
         var vfire = !isClos && /\b(vehicle|car|truck|semi|rv|bus|auto)\s+fire\b/i.test(txt);
-        var kind = isClos ? (t === 'AC' ? 'Crash' : 'Closure') : vfire ? 'Vehicle fire' : (t === 'RW' ? 'Work zone' : t === 'WE' ? 'Weather' : t === 'HZ' ? 'Hazard' : 'Alert');
+        var kind = planned ? 'Planned closure' : isClos ? (t === 'AC' ? 'Crash' : 'Closure') : vfire ? 'Vehicle fire' : (t === 'RW' ? 'Work zone' : t === 'WE' ? 'Weather' : t === 'HZ' ? 'Hazard' : 'Alert');
         var span = m1 > 0 && m2 > 0 && Math.abs(m2 - m1) >= 0.3 ? 'Mile ' + mpLabel(Math.min(m1, m2)) + ' to ' + mpLabel(Math.max(m1, m2)) : '';
-        out.push({ mi: isClos ? (t === 'AC' || !/\b(closed|closure)\b/i.test(txt) && t !== 'CL' ? 'crash' : 'closure') : vfire ? 'vfire' : (ICON_OF[t] || 'other'), hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, m1: m1, m2: m2,
-          html: '<b>' + e(kind) + (rt ? ' · ' + e(rt) : '') + '</b>' + (span ? '<br><span style="font-weight:600">' + e(span) + '</span>' : '') + '<br>' + e(txt.slice(0, 280)) + src(st) });
+        out.push({ mi: isClos ? (t === 'AC' || !/\b(closed|closure)\b/i.test(txt) && t !== 'CL' ? 'crash' : 'closure') : vfire ? 'vfire' : planned ? 'work' : (ICON_OF[t] || 'other'), hi: vfire, la: la, lo: lo, la2: +el['end-lat'], lo2: +el['end-long'], rt: rt, m1: m1, m2: m2,
+          html: '<b>' + e(kind) + (rt ? ' · ' + e(rt) : '') + '</b>' + (span ? '<br><span style="font-weight:600">' + e(span) + '</span>' : '') + (planned ? '<br><b>Starts ' + e(new Date(starts).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) + '</b>' : '') + '<br>' + e(txt.slice(0, 280)) + src(st) });
       });
       return out;
     }
@@ -858,6 +871,19 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { clearTimeout(timer); run(true); } if (ev.key === 'Escape') show([]); });
     })();
 
+    // Warnings, Temperature and Wind, as in the app's Map Options. The file loads the first time one is turned on.
+    function pane(name, z) { if (!gm.getPane(name)) gm.createPane(name).style.zIndex = z; return name; }
+    ['warnings', 'temps', 'wind'].forEach(function (key) {
+      var begun = false;
+      G[key].on('add', function () {
+        if (begun) return;
+        begun = true;
+        loadWeather().then(function (W) { W.start(key, { map: gm, group: G[key], say: zoomNote, pane: function () { return pane('mcWx', 460); }, areaPane: function () { return pane('mcWarn', 350); } }); })
+          .catch(function () { begun = false; zoomNote('This layer did not load'); });
+      });
+    });
+    var ca = pinned && /^(BC|AB|SK|MB|ON|QC|NB|NS|PE|NL|YT|NT|NU)$/.test(pinned) || /^\/canada\//.test(location.pathname);
+
     var camPage = /^\/(es\/|pt\/)?cameras\//.test(location.pathname);
     var rows = [
       // Cameras first, as in app build 107's Map Options (Leah 11/21: cameras drive growth).
@@ -867,7 +893,10 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       { key: 'weather', label: 'Road weather', color: '#3B82F6', skip: all },
       { key: 'mileposts', label: 'Mile markers', color: '#0f7a4f', skip: all },
       { key: 'exits', label: 'Exits', color: '#1d4ed8', skip: all },
-      { key: 'fires', label: 'Wildfires', color: '#EA580C' }
+      { key: 'fires', label: 'Wildfires', color: '#EA580C' },
+      { key: 'warnings', label: 'Warnings', color: '#7C3AED', skip: ca },
+      { key: 'temps', label: 'Temperature', color: '#1D5FA8', skip: ca },
+      { key: 'wind', label: 'Wind', color: '#0F5C5C', skip: ca }
     ];
     var on = (X.on || []).concat(SNOWY ? ['weather'] : []);
     var dup = function (r) { return own.some(function (t) { return SAME[r.key].test(t); }); };
@@ -878,28 +907,61 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     });
   }
 
-  // One small line icon per layer, picked from its label so a page's own layers
-  // (snowplows, drawbridges, chain controls) get one too. Unknown labels get a dot.
+  // The app's own Map Options icons (2026-12-30), one per layer, picked from its label so a page's own
+  // layers (snowplows, drawbridges, chain controls) get one too. Shapes: scripts/tile-icons.json, from the
+  // app's icon fonts. Ferries, trains and border waits keep line icons. Unknown labels get a dot.
   var TILE_ICONS = [
-    [/radar/i, 'M12 12m-8 0a8 8 0 1016 0 8 8 0 10-16 0M12 12l6-4'],
-    [/closure|crash/i, 'M6 6l12 12M18 6L6 18'],
-    [/restriction|roadwork|work zone|construction/i, 'M4 20h16M7 20l3-12h4l3 12M9 13h6'],
-    [/road weather|condition|surface/i, 'M7 15a4 4 0 010-8 5 5 0 019.6 1.5A3.5 3.5 0 0117 15zM9 18l-1 2M13 18l-1 2'],
-    [/alert/i, 'M12 4l9 16H3zM12 10v4M12 17v.5'],
-    [/plow/i, 'M3 15h12v-5h3l3 5v2H3zM7 19a1.5 1.5 0 100-.1M17 19a1.5 1.5 0 100-.1'],
-    [/camera/i, 'M4 8h11v8H4zM15 11l5-3v8l-5-3'],
-    [/mile ?(marker|post)/i, 'M8 4h8v9H8zM12 13v7'],
-    [/fire/i, 'M12 3c3 4 5 6 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z'],
-    [/bridge/i, 'M3 16h18M5 16v-4a7 7 0 0114 0v4M9 16v-5M15 16v-5'],
-    [/chain/i, 'M9 15l6-6M7 11l-2 2a3 3 0 004 4l2-2M17 13l2-2a3 3 0 00-4-4l-2 2'],
+    [/radar/i, 'M11.4 2Q12 1.9 12.8 2.1Q15.6 2.5 17.1 5.2Q17.3 5.5 17.4 5.6Q17.5 5.7 17.9 5.8Q19.4 6.2 20.3 7.1Q21.3 8.1 21.6 9.5Q21.8 10.4 21.6 11.4Q21.3 12.8 20.3 13.8Q19 15.1 17 15.3Q16.6 15.3 11.3 15.3Q6 15.3 5.7 15.2Q4.6 15 3.9 14.6Q3.4 14.2 3 13.7Q2.4 12.8 2.3 11.6Q2.3 10.5 2.8 9.5Q3 9.1 3.4 8.7Q4.1 8 5.3 7.6Q5.8 7.5 5.9 7.4Q6 7.2 6.2 6.7Q6.8 4.2 8.8 2.9Q9.9 2.2 11.4 2ZM7.1 16.7Q7.6 16.5 7.9 17Q8.1 17.3 7.9 17.6Q7.8 17.8 7.1 18.8Q6.5 19.7 6.4 19.8Q6.1 20.1 5.7 19.9Q5.2 19.7 5.3 19.2Q5.4 19.1 6.1 18Q6.8 16.9 6.9 16.8Q7 16.7 7.1 16.7ZM10.4 16.7Q10.6 16.6 10.8 16.7Q11.1 16.8 11.3 17.1Q11.3 17.2 11.3 17.4Q11.3 17.6 9.9 19.7Q8.4 21.8 8.3 21.9Q7.9 22.1 7.5 21.8Q7.1 21.5 7.4 21Q7.5 20.9 8.8 18.9Q10.1 16.9 10.2 16.8Q10.3 16.7 10.4 16.7ZM13.8 16.7Q14.2 16.6 14.4 16.9Q14.8 17.2 14.6 17.6Q14.5 17.7 13.8 18.7Q13.1 19.7 13.1 19.8Q12.8 20.1 12.4 20Q12.1 19.8 12 19.5Q11.9 19.3 12 19.1Q12.1 19 12.8 17.9Q13.5 16.8 13.6 16.8Q13.7 16.7 13.8 16.7ZM17.2 16.7Q17.2 16.7 17.2 16.7Q17.4 16.6 17.7 16.7Q18.1 17 18 17.5Q17.9 17.6 16.6 19.6Q15.2 21.7 15.1 21.8Q14.9 22 14.7 22Q14.2 22 14 21.6Q13.9 21.3 14 21.1Q14.2 20.9 15.5 18.9Q16.9 16.9 16.9 16.8Q17 16.7 17.2 16.7Z', 1],
+    [/warnings?$/i, 'M11.6 2.7Q12.1 2.5 12.7 2.8Q12.7 2.8 12.7 2.8Q13.1 3 13.6 3.8Q14.1 4.7 17 10Q17.4 10.8 17.6 11.2Q21.9 19.2 22 19.5Q22.1 19.9 21.9 20.4Q21.7 21.1 21 21.3L20.8 21.4H12H3.2L3 21.3Q2.3 21.1 2.1 20.4Q1.9 19.9 2 19.5Q2.1 19.2 6.3 11.5Q10.4 3.7 10.6 3.5Q11 2.8 11.6 2.7ZM12.4 8Q12 7.8 11.5 8Q11.1 8.2 11 8.7Q10.9 8.9 11.1 12.1Q11.2 15.3 11.3 15.4Q11.6 16 12.2 15.8Q12.5 15.7 12.7 15.4Q12.8 15.3 12.9 12.1Q13.1 8.9 13.1 8.8Q12.9 8.2 12.4 8ZM12.4 17.1Q12.4 17.1 12.4 17.1Q12.2 17 12 17Q11.7 17 11.6 17.1Q11 17.3 11 18Q11 18.4 11.4 18.7Q11.7 19 12 19Q12.3 19 12.6 18.7Q13 18.4 13 18Q13 17.3 12.4 17.1Z', 1],
+    [/temperature/i, 'M11.5 2.1Q12.3 1.9 13.1 2.2Q14.1 2.7 14.5 3.7Q14.7 4.1 14.7 4.7Q14.7 5.3 14.7 8.9Q14.7 13.4 14.8 13.5Q14.8 13.6 15.1 13.8Q16 14.6 16.4 15.7Q16.7 16.4 16.7 17.4Q16.7 18.1 16.6 18.4Q16.2 19.7 15.3 20.7Q14.4 21.6 13.1 21.9Q12.7 22 12 22Q11.3 22 10.9 21.9Q9.6 21.6 8.7 20.7Q7.8 19.7 7.5 18.4Q7.3 17.6 7.4 16.6Q7.7 14.9 9 13.8Q9.2 13.6 9.3 13.5Q9.4 13.4 9.4 8.9Q9.4 5.2 9.4 4.6Q9.4 4 9.6 3.7Q10.1 2.4 11.5 2.1ZM12.4 5.4Q12.4 5.4 12.4 5.4Q12 5.2 11.8 5.4Q11.5 5.5 11.4 5.7Q11.4 5.8 11.4 10.6Q11.4 10.6 11.3 15.3L11.2 15.4Q11.1 15.5 10.9 15.7Q10.1 16.2 10 17.2Q10 18.2 10.7 18.9Q11.3 19.4 12 19.4Q12.9 19.4 13.4 18.8Q14.1 18.1 14 17.2Q13.9 16.2 13.1 15.7Q12.9 15.5 12.8 15.4Q12.8 15.4 12.7 15.3L12.7 10.6V5.8L12.6 5.7Q12.5 5.5 12.4 5.4Z', 1],
+    [/^wind/i, 'M6.5 2Q6.5 2 6.5 2Q6.7 2 7.7 2Q8.9 2 10.2 2.4Q10.9 2.5 13.7 3.5Q15.7 4.1 16.7 4.1Q17.9 4 19 3.6Q19.7 3.3 20 3.4Q20.3 3.5 20.5 3.8Q20.5 3.8 20.6 3.9V9Q20.6 13.3 20.6 13.9Q20.5 14.4 20.3 14.6Q20.1 14.8 19.6 15Q18.4 15.4 17.1 15.5Q15.6 15.6 12.4 14.9Q9.6 14.3 8.2 14.2Q6.3 14 5.2 14.4Q5.2 14.4 4.9 14.5L4.8 18Q4.8 21.5 4.8 21.6Q4.6 21.9 4.4 21.9Q4.2 22 4.2 22Q4 22 3.7 21.8Q3.5 21.7 3.5 21.6Q3.4 21.4 3.4 12.4Q3.4 11.7 3.4 10.5Q3.4 5 3.4 4Q3.5 3.1 3.6 2.9Q3.6 2.9 3.7 2.9Q4.2 2.3 6.1 2Q6.1 2 6.3 2Q6.4 2 6.4 2Q6.5 2 6.5 2Z', 1],
+    [/restriction|low bridge|limit/i, 'M11.6 2.7Q12.1 2.5 12.7 2.8Q12.7 2.8 12.7 2.8Q13.1 3 13.6 3.8Q14.1 4.7 17 10Q17.4 10.8 17.6 11.2Q21.9 19.2 22 19.5Q22.1 19.9 21.9 20.4Q21.7 21.1 21 21.3L20.8 21.4H12H3.2L3 21.3Q2.3 21.1 2.1 20.4Q1.9 19.9 2 19.5Q2.1 19.2 6.3 11.5Q10.4 3.7 10.6 3.5Q11 2.8 11.6 2.7ZM12.4 8Q12 7.8 11.5 8Q11.1 8.2 11 8.7Q10.9 8.9 11.1 12.1Q11.2 15.3 11.3 15.4Q11.6 16 12.2 15.8Q12.5 15.7 12.7 15.4Q12.8 15.3 12.9 12.1Q13.1 8.9 13.1 8.8Q12.9 8.2 12.4 8ZM12.4 17.1Q12.4 17.1 12.4 17.1Q12.2 17 12 17Q11.7 17 11.6 17.1Q11 17.3 11 18Q11 18.4 11.4 18.7Q11.7 19 12 19Q12.3 19 12.6 18.7Q13 18.4 13 18Q13 17.3 12.4 17.1Z', 1],
+    [/roadwork|work zone|construction/i, 'M9.7 3.9Q10.1 3.9 10.5 3.9Q11.1 3.9 11.7 4.2Q12.1 4.4 12.5 4.8Q12.8 5.1 12.8 5.3Q13 5.5 12.9 5.8Q12.8 6 12.6 6.1Q12.4 6.2 12.3 6.2Q12.2 6.2 11.9 6.1Q11.2 5.9 10.4 6.3Q9.9 6.5 9.7 6.9Q9.6 7.1 9.6 7.5Q9.6 7.7 9.7 7.9Q9.7 8.1 10.2 8.7L10.7 9.4L11 9.5Q11.4 9.6 11.5 9.8Q11.6 9.8 11.3 10.1Q11 10.3 10.4 10.9Q9.2 12 9.1 12.1L9 12.2L8.8 12Q8.7 11.8 8.7 11.5L8.7 11.3L8.3 10.9Q7.1 9.8 6.7 9.8Q6.6 9.8 6.6 9.8Q6.5 9.8 6.5 9.9Q6.5 10 6.6 10.1Q6.7 10.5 6.5 10.8Q6.4 10.9 5.8 11.6Q5.1 12.2 5 12.3Q4.6 12.4 4.3 12.2Q4.2 12.2 3.2 11.2Q2.3 10.3 2.2 10.1Q2 9.9 2 9.6Q2 9.4 2.1 9.3Q2.2 9.1 2.8 8.5Q3.5 7.9 3.6 7.8Q3.8 7.8 4 7.8Q4.3 7.8 4.3 7.4Q4.4 7.2 4.7 6.7Q5.9 5.3 7.9 4.4Q8.8 3.9 9.7 3.9ZM16.9 3.9Q17.4 3.8 18.1 3.9Q18.8 4 19.1 4.2Q19.5 4.5 19.3 5Q19.2 5.1 18.1 6.2Q17.1 7.3 17 7.5Q17 7.7 17.6 8.3Q18 8.7 18.1 8.8Q18.2 8.9 18.4 8.9Q18.5 8.9 19.6 7.8Q20.7 6.7 20.8 6.6Q21.3 6.4 21.6 6.7Q21.8 6.9 21.9 7.5Q22 7.9 22 8.5Q22 9.1 22 9.4Q21.6 10.8 20.8 11.6Q19.3 13.1 16.8 12.6Q16.3 12.5 16.2 12.5Q16.1 12.5 12.9 15.9Q9.7 19.3 9.5 19.5Q8.8 20.1 8 20.1Q7.5 20.1 7 19.9Q6.7 19.7 6.4 19.5Q6.2 19.3 6.1 19.1Q5.7 18.5 5.8 17.8Q5.8 17.1 6.2 16.5Q6.4 16.4 9.8 13.1Q13.3 9.9 13.4 9.8Q13.4 9.7 13.3 9.2Q12.8 7.1 13.9 5.6Q14.9 4.1 16.9 3.9ZM14.9 15.6Q16.2 14.2 16.3 14.2Q16.3 14.3 16.9 14.8Q18.3 16.1 18.9 16.6Q19.6 17.2 19.5 17.7Q19.5 18.1 19.3 18.3Q19.2 18.5 18.6 19.2Q17.9 19.8 17.7 19.9Q17.5 20.1 17.2 20.1Q17 20.2 16.8 20.1Q16.6 20 16.4 19.9Q16.3 19.9 15.8 19.3Q15.4 18.8 14.7 18.1Q14.3 17.6 13.8 17.2Q13.8 17.2 13.6 17Z', 1],
+    [/closure|closed/i, 'M3.2 2.1Q3.2 2.1 3.2 2.1Q3.8 1.9 4.5 2.2Q4.7 2.3 8.4 5.9Q8.4 5.9 12 9.5L15.7 5.9Q18.7 2.8 19.2 2.4Q19.7 2 20.3 2Q20.7 2.1 21 2.2Q21.6 2.5 21.8 3.1Q22.1 3.9 21.8 4.5Q21.7 4.7 18.1 8.4Q18.1 8.4 14.5 12L18.1 15.6Q21 18.5 21.5 19.1Q22 19.6 22 20.2Q22 21 21.5 21.5Q21 22 20.2 22Q19.6 22 19.1 21.5Q18.5 21 15.6 18.1Q15.6 18.1 12 14.5L8.4 18.1Q5.5 21 4.9 21.5Q4.4 22 3.8 22Q3 22 2.5 21.5Q2 21 2 20.2Q2 19.6 2.5 19.1Q3 18.5 5.9 15.6Q5.9 15.6 9.5 12L5.9 8.4Q3 5.4 2.5 4.9Q2 4.4 2 3.8Q2 2.5 3.2 2.1Z', 1],
+    [/crash/i, 'M6 3.8Q6.3 3.7 12 3.7Q17.6 3.7 18 3.8Q19.1 4.1 19.7 5Q19.9 5.2 21 7.7L22 10.2V14.9Q22 19.6 21.9 19.9Q21.7 20.2 21.3 20.3Q21.1 20.3 20.3 20.3Q19.6 20.3 19.3 20.3Q18.9 20.2 18.8 19.9Q18.7 19.6 18.7 19.2V18.7H12H5.3V19.2Q5.3 19.6 5.2 19.9Q5.1 20.2 4.7 20.3Q4.4 20.3 3.7 20.3Q2.9 20.3 2.7 20.3Q2.3 20.2 2.1 19.9Q2 19.6 2 14.9V10.2L3 7.7Q4.1 5.2 4.3 5Q4.9 4.1 6 3.8ZM17.8 5.5 17.5 5.3H12.1Q6.6 5.3 6.4 5.4Q6 5.5 5.7 5.8Q5.6 5.9 4.9 7.7L4.1 9.5H8Q12 9.5 16 9.5H19.9L19.1 7.7Q18.4 5.9 18.2 5.8Q18.1 5.6 17.8 5.5ZM6.8 12.1Q5.8 11.6 5 12.5Q4.5 13 4.5 13.7Q4.6 14.4 5 14.9Q5.6 15.4 6.4 15.3Q7.2 15.2 7.6 14.5Q7.8 14.1 7.8 13.5Q7.7 12.6 6.8 12.1ZM18.5 12.1Q18.5 12.1 18.5 12.1Q18 11.9 17.5 12Q16.6 12.3 16.3 13.1Q16 13.9 16.4 14.5Q16.8 15.2 17.6 15.3Q18.4 15.4 19 14.9Q19.6 14.3 19.4 13.4Q19.3 12.5 18.5 12.1Z', 1],
+    [/road weather|condition|surface|plow/i, 'M11.6 2.1Q11.6 2.1 11.6 2.1Q12.2 1.8 12.7 2.3Q12.9 2.6 12.9 3.5Q12.9 4.3 12.9 4.3Q13.1 4.3 13.8 4Q14.3 3.7 14.7 3.8Q15.3 4 15.3 4.7Q15.3 5 15 5.3Q14.7 5.6 14.1 5.8Q13.7 6 13.3 6.1Q13.3 6.1 12.9 6.2V8.3Q12.9 8.9 12.9 9.4Q12.9 9.8 12.9 10.1Q12.9 10.4 12.9 10.4Q13.1 10.3 14.8 9.3Q16.5 8.3 16.5 8.3Q16.6 8.3 16.5 8Q16 6.6 16.3 6Q16.5 5.3 17.2 5.3Q17.5 5.3 17.8 5.7Q18.1 5.9 18.1 6.5Q18.1 6.7 18.1 7Q18.2 7.2 18.2 7.3Q18.2 7.3 18.2 7.3Q18.3 7.3 19 6.9Q19.8 6.5 20 6.4Q20.4 6.4 20.7 6.7Q21 6.9 21 7.3Q21 7.7 20.7 8Q20.6 8.1 19.9 8.5Q19.2 8.9 19.1 8.9Q19.1 9 19.3 9.1Q19.6 9.3 19.8 9.5Q20.2 9.8 20.4 10Q20.5 10.4 20.4 10.8Q20.1 11.3 19.5 11.3Q19.3 11.3 19.1 11.2Q18.4 10.9 17.8 10.2Q17.5 9.9 17.5 9.9Q17.4 9.9 15.7 10.9Q13.9 12 13.9 12Q13.9 12 13.9 12.1Q14 12.1 14.2 12.2Q14.4 12.4 14.8 12.6Q15.2 12.7 15.7 13.1Q15.7 13.1 17.5 14.1L17.9 13.7Q18.7 12.8 19.3 12.7Q19.9 12.5 20.3 13.1Q20.7 13.6 20.2 14.2Q20.2 14.3 19.8 14.5Q19.7 14.6 19.5 14.7Q19.3 14.9 19.2 15Q19.1 15 19.1 15.1Q19.2 15.1 19.9 15.5Q20.9 16.1 21 16.4Q21.1 16.8 20.9 17.1Q20.7 17.4 20.4 17.6Q20 17.7 19 17.1Q18.2 16.7 18.2 16.7Q18.1 16.7 18.1 17.5Q18 18.3 17.5 18.6Q17.2 18.7 16.8 18.6Q16.4 18.4 16.3 18Q16 17.4 16.5 16Q16.6 15.7 16.6 15.7Q16.5 15.7 14.8 14.7Q13.2 13.7 13 13.7Q13 13.7 12.9 13.6V15.7V17.8L13.3 17.9Q14.4 18.2 15 18.7Q15.5 19.1 15.2 19.7Q15 20.3 14.3 20.2Q14.2 20.2 13.8 20Q13.1 19.7 12.9 19.7Q12.9 19.7 12.9 20.4Q12.9 21.1 12.9 21.3Q12.8 21.5 12.6 21.7Q12 22.3 11.4 21.7Q11.2 21.6 11.1 21.4Q11.1 21.2 11.1 20.5Q11.1 19.7 11 19.7Q10.9 19.7 10.2 20Q9.7 20.3 9.3 20.2Q8.8 20 8.7 19.5Q8.6 19 9 18.7Q9.5 18.2 10.7 17.9Q10.7 17.9 11.1 17.8V15.7V13.6L11 13.7Q10.8 13.7 9.1 14.7Q7.5 15.7 7.4 15.7Q7.4 15.7 7.5 16Q8 17.4 7.7 18Q7.6 18.4 7.2 18.6Q6.6 18.9 6.2 18.4Q5.9 18.1 5.9 17.6Q5.9 16.8 5.8 16.7Q5.8 16.7 5 17.1Q4.2 17.5 4 17.6Q3.3 17.6 3.1 17Q2.8 16.5 3.2 16Q3.4 15.9 4.1 15.5Q4.8 15.1 4.8 15.1Q4.9 15 4.8 14.9Q4.7 14.8 4.5 14.7Q4.3 14.6 4.2 14.5Q3.7 14.2 3.6 14Q3.4 13.5 3.7 13.1Q4 12.7 4.5 12.7Q4.7 12.7 4.9 12.8Q5.5 13.1 6.1 13.7Q6.5 14.1 6.5 14.1Q6.5 14.1 8.3 13Q8.9 12.7 9.2 12.6Q9.5 12.4 9.7 12.2Q10 12.1 10 12.1Q10.1 12 10.1 12Q10.1 12 8.3 10.9Q6.5 9.9 6.5 9.9Q6.5 9.9 6.2 10.2Q5.6 10.9 4.9 11.2Q4.7 11.3 4.5 11.3Q4 11.3 3.7 10.9Q3.4 10.5 3.6 10Q3.7 9.8 4.1 9.5Q4.4 9.3 4.6 9.1Q4.9 9 4.8 8.9Q4.8 8.9 4.1 8.5Q3.4 8.1 3.3 8Q3 7.7 3 7.3Q3 7 3.2 6.7Q3.5 6.5 3.8 6.4Q4.1 6.4 5.1 7Q5.7 7.3 5.7 7.3Q5.9 7.4 5.9 6.5Q6 5.9 6.2 5.6Q6.5 5.3 6.8 5.3Q7.5 5.3 7.7 6Q8 6.6 7.5 8Q7.4 8.3 7.5 8.3Q7.5 8.3 9.2 9.3Q10.9 10.3 11 10.4Q11 10.4 11.1 10.1Q11.1 9.8 11.1 9.4Q11.1 8.9 11.1 8.3Q11.1 8.3 11.1 6.2L10.9 6.1Q10.4 6 9.8 5.8Q9.2 5.5 9 5.3Q8.5 4.9 8.8 4.2Q9 3.9 9.3 3.8Q9.7 3.7 10.2 4Q10.9 4.3 11 4.3Q11.1 4.3 11.1 3.5Q11.1 2.7 11.2 2.5Q11.3 2.2 11.6 2.1Z', 1],
+    [/alert/i, 'M11.6 2Q12 2 12.4 2Q13.3 2.2 13.6 3.1Q13.7 3.4 13.5 9.7Q13.3 15.1 13.2 15.3Q13.2 15.4 13 15.7Q12.6 16.2 12 16.2Q11.4 16.2 11 15.6Q10.9 15.4 10.8 15.2Q10.8 15.1 10.6 9.4Q10.4 3.6 10.4 3.4Q10.4 3.1 10.5 3Q10.9 2.2 11.6 2ZM11.6 18.7Q11.6 18.7 11.6 18.7Q12 18.7 12.4 18.7Q13 18.8 13.3 19.3Q13.7 19.9 13.6 20.6Q13.5 21.3 12.9 21.7Q12.5 22 12 22Q11.5 22 11.1 21.7Q10.6 21.4 10.4 20.9Q10.2 20.3 10.5 19.8Q10.8 18.9 11.6 18.7Z', 1],
+    [/camera/i, 'M4.4 6Q4.7 6 8.6 6Q12.6 6 12.9 6Q13.8 6.2 14.4 6.8Q15 7.3 15.2 8.1L15.3 8.4V12Q15.3 15 15.3 15.5Q15.2 16 15 16.5Q14.8 16.8 14.5 17.2Q14.2 17.5 13.8 17.7Q13.2 17.9 12.8 18Q12.3 18 8.6 18H4.3L4 17.9Q2.5 17.4 2.1 16L2 15.7V12V8.3L2.1 8Q2.3 7.2 3 6.7Q3.6 6.1 4.4 6ZM20.2 6.7Q20.2 6.7 20.2 6.7Q20.7 6.5 21.2 6.8Q21.7 6.9 21.9 7.4Q21.9 7.4 22 7.6L22 12Q22 16.3 21.9 16.5Q21.7 17.1 21.1 17.3Q20.6 17.4 20.2 17.3Q20.1 17.2 18.4 16Q16.7 14.8 16.4 14.6Q16.1 14.3 16 13.8Q16 13.6 16 12Q16 10.4 16 10.2Q16.1 9.7 16.4 9.4Q16.5 9.2 18.3 8Q20.1 6.7 20.2 6.7Z', 1],
+    [/mile ?(marker|post)/i, 'M10.9 2Q11.3 2 12 2Q12.6 2 13 2Q16.3 2.5 18.1 5.2Q19.5 7.4 19 10Q18.4 13.7 14.7 19.3Q13.3 21.3 13 21.6Q12.5 22 12 22Q11.5 22 11.1 21.6Q10.6 21.2 8.9 18.5Q5.1 12.7 4.9 9.2Q4.7 6.6 6.4 4.5Q8.2 2.4 10.9 2ZM12.7 6.3Q12.1 6.2 11.5 6.3Q10.1 6.6 9.4 7.9Q9.1 8.5 9.1 9.1Q9.1 9.7 9.4 10.3Q9.9 11.4 11 11.8Q12.1 12.2 13.1 11.8Q13.9 11.4 14.4 10.7Q14.9 10 14.9 9.1Q14.9 7.8 13.8 6.9Q13.3 6.5 12.7 6.3ZM11.5 7.8Q11.5 7.8 11.5 7.8Q12.1 7.5 12.6 7.8Q13.3 8.1 13.4 8.9Q13.5 9.6 13 10.1Q12.4 10.7 11.6 10.5Q10.8 10.2 10.6 9.3Q10.5 8.8 10.8 8.4Q11.1 8 11.5 7.8Z', 1],
+    [/fire/i, 'M9.5 2.1Q10 1.8 11.4 2.3Q13.3 2.9 15.1 4.7Q18.2 7.8 18.9 12.5Q19.3 14.7 19 16.2Q18.5 18.9 16.3 20.5Q13.8 22.5 10.6 21.8Q8.2 21.4 6.7 19.6Q5.1 17.7 4.9 15.4Q4.8 14.2 5.2 12.9Q5.6 11.7 7 9.5Q7.6 8.6 7.9 8.1Q9.6 5.3 9.2 3.2Q9.1 2.6 9.2 2.4Q9.3 2.2 9.5 2.1ZM11.8 12.5Q11.8 12.5 11.8 12.5Q11.5 12.4 11.3 12.5Q11.2 12.6 11.1 13Q11 13.4 10.6 14.2Q9.8 15.9 9.8 17Q9.8 18.6 10.6 19.3Q11.1 19.8 12 19.8Q13.5 19.8 14 18.1Q14.1 17.7 14.1 17.1Q14.1 16.4 14 16Q13.7 14.9 13.1 13.9Q12.4 12.9 11.8 12.5Z', 1],
+    [/bridge/i, 'M7.4 13.4V10.6Q6.5 10.1 5.7 9.5V13.4ZM5.7 17H3.8V15.2H2V13.4H3.8V7H5.7V8.3Q6.9 9.4 8.5 10Q10.2 10.7 12 10.7Q13.8 10.7 15.5 10Q17.1 9.4 18.3 8.3V7H20.2V13.4H22V15.2H20.2V17H18.3V15.2H5.7ZM16.6 10.6V13.4H18.3V9.5Q17.5 10.1 16.6 10.6ZM15.6 13.4V10.9Q14.8 11.3 13.8 11.4V13.4ZM12.9 13.4V11.5L12 11.6L11.1 11.5V13.4ZM10.2 13.4V11.4Q9.2 11.3 8.4 10.9V13.4Z', 1],
+    [/chain/i, 'M19.7 9.7 19.3 8.7 21.2 8Q20.5 6.4 19.3 5.2Q18.1 3.9 16.6 3.1L15.8 4.9L14.8 4.5L15.6 2.7Q13.8 2 12 2Q10.7 2 8.9 2.5L9.7 4.3L8.7 4.7L8 2.8Q6.4 3.5 5.2 4.7Q3.9 5.9 3.1 7.4L4.9 8.2L4.5 9.2L2.7 8.4Q2 10.2 2 12Q2 13.3 2.5 15.1L4.3 14.3L4.7 15.3L2.8 16Q3.5 17.6 4.7 18.8Q5.9 20.1 7.4 20.9L8.2 19.1L9.2 19.5L8.4 21.3Q10.2 22 12 22Q13.3 22 15.1 21.5L14.3 19.7L15.3 19.3L16 21.2Q17.6 20.5 18.8 19.3Q20.1 18.1 20.9 16.6L19.1 15.8L19.5 14.8L21.3 15.6Q22 13.8 22 12Q22 10.7 21.5 8.9ZM14.3 17.5Q12.8 18.2 11.2 17.9Q9.6 17.7 8.3 16.8Q7.1 15.8 6.5 14.3Q5.8 12.8 6.1 11.2Q6.3 9.6 7.2 8.3Q8.2 7.1 9.7 6.5Q11.2 5.8 12.8 6.1Q14.4 6.3 15.7 7.2Q16.9 8.2 17.6 9.7Q18.2 11.2 18 12.8Q17.7 14.4 16.8 15.7Q15.8 16.9 14.3 17.5Z', 1],
     [/ferr|boat/i, 'M3 17l2 3h14l2-3zM6 17V10h12v7M10 10V6h4v4'],
     [/rail|train/i, 'M7 4h10v11H7zM7 11h10M9 19l-2 2M15 19l2 2M9 15v.5M15 15v.5'],
     [/border|wait/i, 'M12 3v18M5 7h7M12 12h7M5 17h7']
   ];
   function tileIcon(label) {
-    var d = 'M12 12m-4 0a4 4 0 108 0 4 4 0 10-8 0';
-    for (var i = 0; i < TILE_ICONS.length; i++) if (TILE_ICONS[i][0].test(label)) { d = TILE_ICONS[i][1]; break; }
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+    var d = 'M12 12m-4 0a4 4 0 108 0 4 4 0 10-8 0', solid = 0;
+    for (var i = 0; i < TILE_ICONS.length; i++) if (TILE_ICONS[i][0].test(label)) { d = TILE_ICONS[i][1]; solid = TILE_ICONS[i][2]; break; }
+    return '<svg viewBox="0 0 24 24" ' + (solid ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"') + ' aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  // Weather sits together under its own heading, like the app's one Weather row (2026-12-30).
+  function groupWeather(grid) {
+    var wx = [].filter.call(grid.children, function (t) { return /radar|^road weather|^warnings$|^temperature$|^wind$/i.test(t.textContent.trim()); });
+    if (wx.length < 3) return;
+    wx.sort(function (a, b) { var o = ['radar', 'warnings', 'road weather', 'temperature', 'wind'], n = function (t) { var x = t.textContent.trim().toLowerCase().replace('weather radar', 'radar'); return o.indexOf(x); }; return n(a) - n(b); });
+    var h = document.createElement('div'), g = document.createElement('div');
+    h.className = 'cm-opts-sub'; h.textContent = 'Weather'; g.className = 'cm-tiles cm-wx';
+    wx.forEach(function (t) { g.appendChild(t); });
+    grid.parentNode.insertBefore(h, grid.nextSibling); grid.parentNode.insertBefore(g, h.nextSibling);
+  }
+  // The search box steps aside while an open layers panel would sit under it (it hid the first row and the X).
+  function clearSearch(map, panel, open) {
+    var box = map.getContainer().querySelector('.mc-search');
+    if (!box) return;
+    var a = box.getBoundingClientRect(), b = panel.getBoundingClientRect();
+    box.style.visibility = open && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom ? 'hidden' : '';
+  }
+  var wxJob = null;
+  function loadWeather() {
+    if (window.MCWeather) return Promise.resolve(window.MCWeather);
+    return wxJob = wxJob || new Promise(function (yes, no) {
+      var t = document.createElement('script');
+      t.src = '/assets/map-weather.js?v=20261230a';
+      t.onload = function () { yes(window.MCWeather); };
+      t.onerror = function () { wxJob = null; t.remove(); no(new Error('map-weather')); };
+      document.head.appendChild(t);
+    });
   }
 
   // The pass, ski, corridor and mountain pages build their own layer box (.co-layers)
@@ -925,6 +987,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       r.insertAdjacentHTML('beforeend', '<span class="cm-ic">' + tileIcon(text) + '</span><span class="cm-tl">' + text.replace(/ and /g, ' & ').replace(/[<>"]/g, '') + '</span>');
       grid.appendChild(r);
     });
+    groupWeather(grid);
     box.classList.add('cm-tiled');
     // Close X, top right (Leah, 10-30). It presses the layers button, which closes the box.
     var x = document.createElement('button');
@@ -1019,6 +1082,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
           }).join('') + '</div>';
         }
         panel.innerHTML = html;
+        groupWeather(panel.querySelector('.cm-tiles'));
         L.DomEvent.disableClickPropagation(wrap);
         L.DomEvent.disableScrollPropagation(wrap);
         panel.addEventListener('change', function (e) {
@@ -1059,11 +1123,12 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
             }
           }
           if (pb.height > room) panel.style.maxHeight = Math.max(110, room) + 'px';
+          clearSearch(gm, panel, true);
         };
         gm.on('resize', fit);
         var set = function (open) {
           panel.classList.toggle('cm-closed', !open);
-          if (open) setTimeout(fit, 0);
+          if (open) setTimeout(fit, 0); else clearSearch(gm, panel, false);
           btn.classList.toggle('cm-on', open);
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         };
@@ -1418,6 +1483,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     var set = function (open) {
       panel.classList.toggle('cm-closed', !open);
       if (open) place();
+      clearSearch(m, panel, open);
       if (lbtn) { lbtn.setAttribute('aria-expanded', open ? 'true' : 'false'); lbtn.classList.toggle('cm-on', open); }
     };
     var Layers = L.Control.extend({
