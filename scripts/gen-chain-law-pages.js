@@ -258,7 +258,7 @@ const PAGES = [
     notes: ['Route lists and declarations are issued county by county.'],
   },
   {
-    code: 'PA', q: 'Do I need chains in Pennsylvania?', read2: true,
+    code: 'PA', q: 'Do I need chains in Pennsylvania?', read2: true, noLive: true, // 12/31/2026: no chain data in our 511PA feed. Run add-chain-coverage.mjs after this generator.
     lede: 'Pennsylvania does not require chains on passenger cars. In winter storms, PennDOT and the Turnpike restrict some commercial vehicles by tier, and some tiers require chains or approved traction devices.',
     levels: [],
     rules: [

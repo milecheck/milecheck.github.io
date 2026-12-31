@@ -7,10 +7,12 @@
 //   node scripts/sky-road-pages.mjs
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { NO_CHAIN_STATES, NOTE } from './lib/chain-coverage.mjs';
 const RN = createRequire(import.meta.url)('../assets/road-now.js');
 const V = '20261231-1';
 const COPY = {
   stateSub: 'Emergency closures and chain requirements, interstates first.',
+  stateSubNoChain: 'Emergency closures, interstates first.',
   natSub: 'Emergency closures, truck bans and chain requirements on interstates.',
   appTitle: 'See your mile marker in the app',
   natApp: 'Road closures can be posted by mile marker. MileCheck shows the mile marker you are passing, even offline, in all 50 states. Closure alerts on your route are part of MileCheck Premium and need a connection.',
@@ -44,6 +46,8 @@ function shell() {
   const skip = '<a class="skip-link" href="#main-content">Skip to content</a>';
   if (s.includes(skip)) put(skip, `${skip}\n${BAND}${SPONSOR}`); else put('<body>', `<body>\n${BAND}${SPONSOR}`);
 }
+// Say where chain alerts are missing (Leah, 2026-12-31). List: scripts/lib/chain-coverage.mjs.
+const NO_CHAIN_LINE = (t) => `<p class="rn-foot rn-nochain">${t}</p>`;
 const tidy = (h) => h.replace(/^\s*\n/gm, '');
 const JS = `<!-- sky:js --><script src="/assets/road-now.js?v=${V}"></script><!-- /sky:js -->\n`;
 
@@ -59,6 +63,9 @@ function state(slug) {
 <div class="rn-b" aria-live="polite"><div class="rn-none"><b>Loading the ${dot} feed.</b><span>If this stays here, check <a href="${url}" target="_blank" rel="noopener">${dot}</a>.</span></div></div>
 <p class="rn-foot"><span class="rn-s"></span>${law}</p>
 </section><!-- roadnow:end -->`;
+  now = now.replace(/<p class="rn-foot rn-nochain">[^\n]*\n/, '');
+  now = now.replace(/<p class="rn-sub">[^<]*<\/p>/, `<p class="rn-sub">${NO_CHAIN_STATES[st] ? COPY.stateSubNoChain : COPY.stateSub}</p>`);
+  if (NO_CHAIN_STATES[st]) now = now.replace('</section>', () => `${NO_CHAIN_LINE(`Chain alerts unavailable in ${name}. Check <a href="${url}" target="_blank" rel="noopener">${dot}</a>.`)}\n</section>`);
   if (!long) long = `<!-- roadlong:start --><div class="rn-two" hidden><section class="rn-box rn-winter-box" hidden><h2>Closed for winter</h2><div class="rn-r"></div></section><section class="rn-box rn-long-box" hidden><h2>Long-term closures</h2><div class="rn-r"></div></section></div><!-- roadlong:end -->`;
   const cta = cut(s.includes('<div data-card-moved="1" class="cta">') ? '<div data-card-moved="1" class="cta">' : '<div class="cta">').replace(' data-card-moved="1"', '').replace(/<h3>[^<]*<\/h3>/, `<h3>${COPY.appTitle}</h3>`);
   const main = '<div id="main-content" class="rc-wrap" tabindex="-1">'; if (s.split(main).length !== 2) die('no main');
@@ -147,6 +154,7 @@ function closures() {
 <p class="rn-sub">${COPY.natSub}</p>
 <div class="rn-b" aria-live="polite"><div class="rn-none"><b>Reading the state DOT feeds.</b><span>If this stays here, pick a state below.</span></div></div>
 <p class="rn-foot"><span class="rn-s"></span> <a href="/chain-laws/" target="_blank" rel="noopener">Chain laws by state</a></p>
+${NO_CHAIN_LINE(NOTE)}
 </section><!-- roadnow:end -->`;
   const big = cut('<!-- big:start -->', { end: '<!-- big:end -->' });
   const pick = cut('<div class="state-sel">'), cta = cut('<div class="cl-cta">').replace(/<h3>[^<]*<\/h3>/, `<h3>${COPY.appTitle}</h3>`).replace(/<p>[\s\S]*?<\/p>/, `<p>${COPY.natApp}</p>`), map = cut('<div class="cl-mapbox">');

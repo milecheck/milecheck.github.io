@@ -23,6 +23,7 @@ const STEPS = [
   'add-footer-hub.mjs', 'add-sponsor-bar.mjs', 'noindex-old-reports.mjs', 'fix-lang-hreflang.mjs', 'add-social-tags.mjs',
   'add-legal-footer.mjs', // road-safety line + Terms, Do Not Sell, Contact, Accessibility links in the footer (2026-12-01)
   ...(PAGES_ONLY ? [] : ['build-search-index.mjs', 'build-sitemap.mjs']),
+  'add-chain-coverage.mjs', // where chain alerts are unavailable (2026-12-31)
   'sky-road-pages.mjs', // /closures/ and state road conditions: her order and the sky look (2026-12-30). After every add-* step.
   'add-skip-link.mjs', // "Skip to content" link after <body> (2026-12-01)
   'add-analytics.mjs',
