@@ -22,8 +22,21 @@
     return dark ? { land: '#1b2420', water: '#0f2a3a', line: '#6f7f76', minor: '#3b4741', st: '#8a7a4a', us: '#c4954a', i: '#5a9fe0', ic: '#101915', txt: '#d5dfd9', halo: '#0e1411', cas: '#101915' }
       : { land: '#f1ecdf', water: '#b3d2e5', line: '#8d897c', minor: '#d8d0bf', st: '#dfb04c', us: '#e29636', i: '#4a7fcf', ic: '#f8f4ea', txt: '#3f3b31', halo: '#f7f3e9', cas: '#a9843f' };
   }
+  // The tile server sometimes answers 500 for a tile it serves fine a second later, and MapLibre never asks twice. This does.
+  function retry(url, signal, left) {
+    return fetch(url, { signal: signal }).then(function (r) {
+      if (r.ok) return r.arrayBuffer().then(function (d) { return { data: d }; });
+      if (r.status === 404) return { data: new ArrayBuffer(0) };
+      throw new Error('tile ' + r.status + ' ' + url);
+    }).catch(function (e) {
+      if (left < 1 || signal.aborted) throw e;
+      return new Promise(function (go) { setTimeout(go, 700); }).then(function () { return retry(url, signal, left - 1); });
+    });
+  }
+  function begin() { if (!begin.done) { begin.done = 1; root.maplibregl.addProtocol('mctile', function (q, ctl) { return retry(q.url.replace('mctile://', 'https://'), ctl.signal, 2); }); } }
+  var V = T.replace('https://', 'mctile://');
   function shared(f, min, max, bounds) {
-    var s = { type: 'vector', tiles: [T + f + '/{z}/{x}/{y}.pbf'], minzoom: min, maxzoom: max };
+    var s = { type: 'vector', tiles: [V + f + '/{z}/{x}/{y}.pbf'], minzoom: min, maxzoom: max };
     if (bounds) s.bounds = bounds;
     return s;
   }
@@ -37,6 +50,7 @@
 
   // The shared US and Canada map. dark: the Dark choice under the map.
   function style(dark) {
+    begin();
     var C = colors(dark), sat = dark ? .25 : 1;
     var src = {
       nb: shared('us-context', 3, 11), cb: shared('canada-base', 3, 11, [-141.1, 41.5, -52, 83]), oc: shared('ocean-na', 0, 11), bnd: shared('us-boundaries-v3', 3, 12),
@@ -96,7 +110,7 @@
 
   function fileSource(f) {
     var m = /\/basemap\/([a-z0-9-]+)\.pmtiles$/.exec(f);
-    return m ? { type: 'vector', tiles: [T + m[1] + '/{z}/{x}/{y}.pbf'], minzoom: 4, maxzoom: 12 } : { type: 'vector', url: 'pmtiles://' + location.origin + '/maptest/tiles/' + f };
+    return m ? { type: 'vector', tiles: [V + m[1] + '/{z}/{x}/{y}.pbf'], minzoom: 4, maxzoom: 12 } : { type: 'vector', url: 'pmtiles://' + location.origin + '/maptest/tiles/' + f };
   }
 
   // Adds detail for the states in view. states: the table in own-map-states.json. home: this page's own state code, or null.
