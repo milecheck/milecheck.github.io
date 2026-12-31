@@ -502,14 +502,21 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     var G = { alerts: L.layerGroup(), closures: L.layerGroup(), weather: L.layerGroup(), cameras: L.layerGroup(), mileposts: L.layerGroup(), fires: L.layerGroup(), exits: L.layerGroup(), warnings: L.layerGroup(), temps: L.layerGroup(), wind: L.layerGroup() };
 
     // Which states to load: the pinned one, or the ones in view.
-    function inView() {
+    // light: small feeds (cameras, road weather), so more places can load at once.
+    function inView(light) {
       if (pinned) return [pinned];
-      var b = gm.getBounds(), hits = [];
+      var b = gm.getBounds(), hits = [], home = X.near;
       Object.keys(BOXES).forEach(function (k) {
         var x = BOXES[k];
         var la = Math.min(b.getNorth(), x[1]) - Math.max(b.getSouth(), x[0]), lo = Math.min(b.getEast(), x[3]) - Math.max(b.getWest(), x[2]);
         if (la > 0 && lo > 0) hits.push(k);
       });
+      // A page about one place (near:'CO') always has that place, plus the ones around it once close enough.
+      if (home) {
+        if (gm.getZoom() < 5.5 || (!light && hits.length > 4)) return [home];
+        var c = gm.getCenter(), far = function (k) { var x = BOXES[k]; return Math.pow((x[0] + x[1]) / 2 - c.lat, 2) + Math.pow((x[2] + x[3]) / 2 - c.lng, 2); };
+        return [home].concat(hits.filter(function (k) { return k !== home; }).sort(function (a, b) { return far(a) - far(b); }).slice(0, light ? 8 : 4));
+      }
       return hits.length > 4 ? null : hits;
     }
     var note = null, noteT = null;
@@ -653,7 +660,8 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
     }
     function sync(key, fromTap) {
       if (!gm.hasLayer(G[key])) return;
-      var sts = inView();
+      var sts = inView(key === 'cameras' || key === 'weather');
+      if (sts && X.near && fromTap && sts.length === 1 && (key === 'cameras' || key === 'weather')) zoomNote('Zoom in to add nearby states');
       if (!sts) { if (fromTap) zoomNote(); return; }
       sts.forEach(function (st) { var k = key + st; if (drawn[k]) return; drawn[k] = 1; DRAW[key](st); });
     }
