@@ -2,13 +2,13 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 31, 2026, 1:45 PM)
+# Website: everything open from Duet (updated Dec 31, 2026, 1:55 PM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
 ## Website: start here
 
-Checked on GitHub Dec 31, 1:45 PM Pacific, main at `633d24d35e`. Every open website PR, in merge order, one line each. Hand Desktop this PR (#20); it is the one index. Leah, Dec 31, 1:39 PM, asked to push what's needed to PRs so she can pick up on her laptop. That is not a yes to any merge or pick.
+Checked on GitHub Dec 31, 1:45 PM Pacific (tests and #322 added 1:55 PM), main at `633d24d35e`. Every open website PR, in merge order, one line each. Hand Desktop this PR (#20); it is the one index. Leah, Dec 31, 1:39 PM, asked to push what's needed to PRs so she can pick up on her laptop. That is not a yes to any merge or pick.
 
 - Leah merges everything herself. Duet never merges, deploys, closes or deletes.
 - Visible changes are shown to Leah before they're built. A mockup is not a yes.
@@ -26,7 +26,7 @@ Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in 
 4. **#316** Chain pages say to check the owner's manual first and no longer guess an axle for all-wheel drive (wording only, 164 live pages). **Ready, no pick.**
 5. **#318** Car table: fills the empty makes, and fills trim and tire size from the VIN. **Her picks inside** (three). After #316. Real iPhone check after merging.
 6. **#320** Car table follow-up: adds GMC, Ram and missing years for Chevrolet, Ford, Kia and Volvo, and fixes 16 more wrong tire sizes. **Ready, no pick.** Right after #318. It is stacked on #318: once #318 merges, its base must read `main` before merging. Real iPhone check after merging.
-7. **#319** Says where chain alerts are unavailable, in the app's words, on the chain, closure and 511 pages (Desktop's own, 15 files). **Ready, no pick.** Seven site tests fail on it, the same seven that fail on main.
+7. **#319** Says where chain alerts are unavailable, in the app's words, on the chain, closure and 511 pages (Desktop's own, 15 files). **Ready, no pick.** Its site tests fail only where main's do; with #322 every test passes (checked together).
 8. **#317** Mockup and notes: does your carmaker allow chains, and socks (12 files, pictures included, nothing live changes). **Her picks inside** (eight). Build nothing until she picks. Nothing listed as unchecked in it goes live. Use "Squash and merge".
 9. **#[ski pages fix, number to come]** Ski pages: a wrong "road closed" near Crystal Mountain. Label to come.
 10. **#313** Mockup only: "Tell me when this pass closes" signup. Not approved. **Her picks inside** (six). #282, #293 and #123 go before any closure alert is built.
@@ -36,28 +36,29 @@ Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in 
 
 ### Then
 
-14. **#282** Donner and Echo: a trucks-only closure no longer shows as "Closed". **Ready, no pick.**
-15. **#293** Storm pages keep the road report fresh and say when it's old. **Needs her yes** on three new wordings. #282 and #293 both set `JS_V` to '2': use '3' for the second.
-16. **#299** iPhone preview fix for the board demos (giant camera labels at phone size). **Ready, no pick.** Any time.
-17. **#302** Ask Roy box drops the line about checking signs (17 files). **Ready, no pick**, but **unfinished**: since today's WebP/AVIF image change on main it conflicts on 14 Oregon and Washington road conditions pages. Fix: merge main into it, keep main's new Roy picture markup and #302's shorter sentence (or rerun the Pass status refresh after merging).
-18. **#122** Two pages count views once in Analytics. **Ready, no pick.**
-19. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but **unfinished**: conflicts on 390 files. Redo its two changes on main and regenerate.
-20. **#274** Mockup: road boards that work on a phone. **Her picks inside** (five small ones). Build only on her yes.
-21. **#286** Camera map and Roy camera mockups. Code already live. **Her picks inside** (nine). Conflicts: take main's files.
-22. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
-23. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
-24. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
-25. **#292** Design ideas and mockups. **Her picks inside.**
-26. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
-27. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
-28. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
-29. **#269** Car shipping article. **Needs her yes** (her review and three answers). Conflicts with main.
-30. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
-31. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
-32. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
-33. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
-34. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
-35. **#20** (this one) last.
+14. **#322** Site tests brought up to date with the live site: menu, camera pages, IndexNow job, switched-off app bar (tests only, 4 files, nothing live changes). **Ready, no pick.** Any time; all 136 tests pass after it.
+15. **#282** Donner and Echo: a trucks-only closure no longer shows as "Closed". **Ready, no pick.**
+16. **#293** Storm pages keep the road report fresh and say when it's old. **Needs her yes** on three new wordings. #282 and #293 both set `JS_V` to '2': use '3' for the second.
+17. **#299** iPhone preview fix for the board demos (giant camera labels at phone size). **Ready, no pick.** Any time.
+18. **#302** Ask Roy box drops the line about checking signs (17 files). **Ready, no pick**, but **unfinished**: since today's WebP/AVIF image change on main it conflicts on 14 Oregon and Washington road conditions pages. Fix: merge main into it, keep main's new Roy picture markup and #302's shorter sentence (or rerun the Pass status refresh after merging).
+19. **#122** Two pages count views once in Analytics. **Ready, no pick.**
+20. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but **unfinished**: conflicts on 390 files. Redo its two changes on main and regenerate.
+21. **#274** Mockup: road boards that work on a phone. **Her picks inside** (five small ones). Build only on her yes.
+22. **#286** Camera map and Roy camera mockups. Code already live. **Her picks inside** (nine). Conflicts: take main's files.
+23. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
+24. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
+25. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
+26. **#292** Design ideas and mockups. **Her picks inside.**
+27. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
+28. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
+29. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
+30. **#269** Car shipping article. **Needs her yes** (her review and three answers). Conflicts with main.
+31. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
+32. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
+33. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
+34. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
+35. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
+36. **#20** (this one) last.
 
 ### App PRs for the website (private app repo)
 
@@ -149,7 +150,7 @@ Sponsor notes: app PR #437.
 
 ### For Desktop, no decision needed
 
-1. Check that app PR 369's fix is in the app's `next-build` (check the code, not the commit ids).
+1. App PR 369's fix (open roads shown as closed) is in the app repo's `next-build` and `worker-live` (Duet checked the code Dec 31, 1:55 PM): nothing to do for the app build. It is not on the app repo's `main`, so if the server is ever deployed from `main`, the Grapevine "closed" bug comes back.
 2. Google Analytics "(not set)" check for #112: views should be near zero from Dec 26.
 3. Check the other states' road conditions pages for #123's sign mistake (Washington, Oregon, Vermont and Nevada are done).
 4. Phone-check the storm pass pages against each state DOT's own page.
@@ -173,6 +174,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Dec 31, 1:55 PM Pacific: the 8 failing site tests on main (7 tests plus one test file that stopped early) were all out of date, not live breakage: menu (Ski and Pricing), 65 camera pages not 47, IndexNow's full-history diff, the app bar switched off Dec 18. None runs on GitHub. Fixed in draft #322 (tests only). App PR 369's fix confirmed in `next-build`.
 
 Dec 31, 1:45 PM Pacific: main at `633d24d35e`. #310 and #321 merged. #302 now conflicts with main (today's WebP/AVIF image change). New: #319 (Desktop, chain alerts unavailable), #320 (car table follow-up). Start list rebuilt; Crystal Mountain ski fix PR to come.
 
