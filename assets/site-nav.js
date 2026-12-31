@@ -29,6 +29,16 @@
     var button = header.querySelector('.mc-nav-toggle'), nav = header.querySelector('.mc-primary-nav');
     if (!button || !nav) return;
     header.setAttribute('data-nav-bound', 'true');
+    // Search icon beside the menu button on phones and tablets (Leah, 2026-12-30). Laptops show Search in the menu bar.
+    try {
+      if (!header.querySelector('.mc-nav-find')) {
+        var find = doc.createElement('a');
+        find.className = 'mc-nav-find'; find.href = '/search/'; find.setAttribute('aria-label', 'Search cameras, roads and passes');
+        find.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>';
+        button.parentNode.insertBefore(find, button);
+        header.setAttribute('data-nav-find', '');
+      }
+    } catch (e) { /* the menu still has Search */ }
     // Footer link to the business data page on every page that carries the shared nav.
     try {
       var here = (win.location.pathname || '').replace(/\/index\.html$/, '/');

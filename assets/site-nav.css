@@ -87,3 +87,20 @@
 
 /* Leah 2026-12-18: no count boxes on any page; they push the map down. */
 .co-stats,.sk-stats{display:none!important}
+
+/* Search icon beside the phone menu button (site-nav.js adds it). Order: text size, search, menu. */
+.mc-site-header .mc-nav-find{display:none;align-items:center;justify-content:center;flex:none;width:44px;height:44px;color:inherit;border-radius:10px;}
+@media(max-width:1152px){
+  .mc-site-header[data-nav-find] .mc-nav-find{display:inline-flex;order:2;margin:0 2px;}
+  .mc-site-header[data-nav-find] .mc-brand{margin-right:auto;}
+  .mc-site-header[data-nav-find] .mc-header-inner .mc-ts-wrap{order:1;margin-left:0;margin-right:2px;}
+  .mc-site-header[data-nav-find] .mc-header-inner .mc-nav-toggle{order:3;margin-left:0;}
+  .mc-site-header[data-nav-find] .mc-primary-nav{order:4;}
+}
+@media(max-width:359px){
+  /* 320px phones: keep the menu button on the first line. */
+  .mc-site-header[data-nav-find] .mc-header-inner{padding-left:10px;padding-right:10px;}
+  .mc-site-header[data-nav-find] .mc-brand{gap:6px;font-size:17px;}
+  .mc-site-header[data-nav-find] .mc-nav-find,.mc-site-header[data-nav-find] .mc-header-inner .mc-ts-wrap{margin:0;}
+  .mc-site-header[data-nav-find] .mc-brand img{width:24px;height:24px;}
+}

@@ -213,8 +213,8 @@ ${SLOT_CSS}
 /* /spon:css */
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261229c">
-  <script src="/assets/map-kit.js?v=20261229c" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 </head>
 <body>
 
@@ -496,7 +496,7 @@ ${factsHtml}    <h2>Before a ${s.name} road trip</h2>
       ${cams ? `<li>Look at the road. The <a href="/cameras/${slug}/">${s.name} cameras</a> show the pavement itself, and most carry the mile marker.</li>` : `<li>Look at the road where you can. MileCheck's <a href="/cameras/">camera maps</a> cover <!--cov:cameras.us_states-->${CAM_STATES}<!--/cov--> states; ${s.dot} may carry ${s.name}'s own.</li>`}
       ${passLinks.length ? `<li>If the route crosses ${joinList(passLinks)}, read the pass page for the summit cameras, snow depth and chain rules.</li>` : ''}
       ${corridorLinks.length ? `<li>For the long haul, the ${joinList(corridorLinks)} corridor ${corridorLinks.length === 1 ? 'page carries' : 'pages carry'} alerts for every state the route crosses, not only ${s.name}.</li>` : ''}
-      <li>Know how to say where you are. Dispatch, 911 and tow companies ask for the route, the direction and the mile marker. <a href="/report-location/">How to report your location on the highway</a>.</li>
+      <li>Know how to say where you are. 911 dispatchers ask for the route, the direction and the mile marker. <a href="/report-location/">How to report your location on the highway</a>.</li>
       <li>Carry the app. The mile marker works offline in all 50 states, and the same ${s.dot} alerts show on your route as you drive.</li>
     </ol>
 

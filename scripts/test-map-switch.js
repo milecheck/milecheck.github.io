@@ -7,8 +7,10 @@ const ctx = (path, extra) => Object.assign({ path, override: null, bucket: 0 }, 
 let n = 0;
 const t = (name, got, engine, reason) => { assert.strictEqual(got.engine, engine, name + ' engine ' + JSON.stringify(got)); if (reason) assert.strictEqual(got.reason, reason, name + ' reason'); n++; };
 
-// shipped config: every group old map, whatever the bucket
-['/road-conditions/washington/', '/cameras/washington/', '/passes/blewett/', '/corridors/i-90/', '/ski/crystal-mountain/', '/bridges/alabama/', '/ferries/x/', '/', '/report/'].forEach((p) => t('default ' + p, decide(shipped, ctx(p)), 'esri'));
+// shipped config: state road pages and closures on our map (12/30), Canada and every other group on the old one
+['/road-conditions/washington/', '/road-conditions/hawaii/', '/closures/', '/closures/us-101-hoh-river-bridge/'].forEach((p) => t('ours ' + p, decide(shipped, ctx(p)), 'own', 'group-own'));
+['/road-conditions/', '/road-conditions/canada/', '/road-conditions/alberta/', '/road-conditions/british-columbia/', '/road-conditions/manitoba/'].forEach((p) => t('Canada stays ' + p, decide(shipped, ctx(p)), 'esri', 'page-off'));
+['/cameras/washington/', '/passes/blewett/', '/corridors/i-90/', '/ski/crystal-mountain/', '/bridges/alabama/', '/ferries/x/', '/', '/report/'].forEach((p) => t('default ' + p, decide(shipped, ctx(p)), 'esri'));
 t('override own works', decide(shipped, ctx('/passes/blewett/', { override: 'own' })), 'own', 'override-own');
 t('override own cannot beat pageOff', decide((() => { const c = clone(shipped); c.groups.passes.pageOff = ['/passes/blewett/']; return c; })(), ctx('/passes/blewett/', { override: 'own' })), 'esri', 'page-off');
 t('override own cannot beat state list', decide((() => { const c = clone(shipped); c.groups['road-conditions'].states = ['oregon']; return c; })(), ctx('/road-conditions/washington/', { override: 'own' })), 'esri', 'state-off');
@@ -40,12 +42,13 @@ const nev = clone(on); nev.groups.passes.neverEsri = false;
 assert.strictEqual(decide(nev, ctx('/passes/blewett/')).neverEsri, false); n++;
 // the shipped file must keep the safe defaults
 assert.strictEqual(shipped.killSwitch, false);
-Object.keys(shipped.groups).forEach((g) => { assert.strictEqual(shipped.groups[g].engine, g === 'group1' ? 'own' : 'esri', g); assert.strictEqual(shipped.groups[g].neverEsri, g === 'group1' ? false : true, g); n++; });
+const OURS = ['group1', 'road-conditions', 'closures']; // pages on our map get the old one back if ours fails
+Object.keys(shipped.groups).forEach((g) => { assert.strictEqual(shipped.groups[g].engine, OURS.includes(g) ? 'own' : 'esri', g); assert.strictEqual(shipped.groups[g].neverEsri, !OURS.includes(g), g); n++; });
 // group 1: exactly these 10 pages are on our map; their neighbours and parents are not
 const g1 = shipped.groups.group1.paths;
 assert.strictEqual(g1.length, 10); n++;
 g1.forEach((p) => t('group1 on ' + p, decide(shipped, ctx(p)), 'own', 'group-own'));
-['/bridges/washington/', '/cameras/washington/', '/cameras/', '/road-conditions/oregon/', '/passes/snoqualmie/', '/ski/crystal-mountain/'].forEach((p) => t('group1 neighbour off ' + p, decide(shipped, ctx(p)), 'esri'));
+['/bridges/washington/', '/cameras/washington/', '/cameras/', '/passes/snoqualmie/', '/ski/crystal-mountain/'].forEach((p) => t('group1 neighbour off ' + p, decide(shipped, ctx(p)), 'esri'));
 const gk = clone(shipped); gk.killSwitch = true;
 g1.forEach((p) => t('group1 kill ' + p, decide(gk, ctx(p)), 'esri', 'kill-switch'));
 const gp = clone(shipped); gp.groups.group1.pageOff = [g1[0]];
