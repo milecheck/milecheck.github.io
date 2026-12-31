@@ -30,12 +30,12 @@ const FIXES = {
   ],
   'chains-required-explained/index.html': [
     ['Check your tire size on the sidewall before ordering, and practice putting them on once in the driveway.',
-     'It fits only certain tire sizes. Before ordering, check that your owner\'s manual allows chains on your wheel size, then match your tire size to the chart. Practice putting them on once in the driveway.', 1],
+     'It fits only certain tire sizes. Before ordering, check that your owner\'s manual allows chains on your wheel size, then match your tire size to the maker\'s chart. Practice putting them on once in the driveway.', 1],
   ],
   // the generator that wrote the box above, so a rebuild keeps the new words
   'scripts/add-amazon-links.mjs': [
     ['Check your tire size on the sidewall before ordering, and practice putting them on once in the driveway.',
-     'It fits only certain tire sizes. Before ordering, check that your owner\\\'s manual allows chains on your wheel size, then match your tire size to the chart. Practice putting them on once in the driveway.', 1],
+     'It fits only certain tire sizes. Before ordering, check that your owner\\\'s manual allows chains on your wheel size, then match your tire size to the maker\\\'s chart. Practice putting them on once in the driveway.', 1],
   ],
 };
 
