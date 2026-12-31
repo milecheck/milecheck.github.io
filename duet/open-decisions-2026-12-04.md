@@ -2,38 +2,47 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 30, 2026, 1:45 AM)
+# Website: everything open from Duet (updated Dec 31, 2026, 12:45 AM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-## Merge list (Dec 30, 1:45 AM Pacific): start here
+## Merge list (Dec 31, 12:45 AM Pacific): start here
 
-Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge, close or deploy anything. Leah merges; Duet never does. This list replaces the older start lists (Dec 25 and Dec 28). Checked on GitHub Dec 30 at 1:45 AM, main at `aa0ef6961`.
+Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge, close or deploy anything. Leah merges; Duet never does. This list replaces the older start lists (Dec 25 and Dec 28). Checked on GitHub Dec 31 at 12:45 AM, main at `f9b840e36`.
 
 ### Website, in merge order
 
-1. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed". Clean with main, checks pass.
-2. **#293** Storm pages keep the road report fresh and say so when it's old (draft, separate from #282). Clean, checks pass. Its new job hasn't run on GitHub yet, and three new wordings wait on Leah's OK. #282 and #293 both set `JS_V` to '2': set it to '3' when merging the second.
-3. **#299** Fix giant camera labels on the road boards at phone size (draft, 9 board pages). Clean, checks pass.
-4. **#302** Ask Roy box: drop the line about checking signs, plus the close version on 14 road conditions pages (draft, 17 files). Clean, checks pass.
-5. **#312** Storms and road conditions jobs keep the shared page script tag (draft, 2 workflow files). Ready, no pick. Either order with #302. After merge, check that the next Storms page refresh leaves `sponsor-bar.js` on `/storms/`, and the next Pass status refresh on the 14 Oregon and Washington road conditions today pages.
-6. **#274** Corridor boards on phones. Leah, Dec 30: "put that into a PR, and then when I ask Claude Desktop to pull PRs, it will know to do all that". First fix the broken board previews on iPhone, then take TV-size screenshots of Snoqualmie and I-84 Pendleton for Trucker Facebook. The steps are at the top of #274. Clean, checks pass.
-7. **#122** Two pages count views twice in Analytics. Clean, checks pass.
-8. **#123** California message signs no longer mark their own spot "Closed". Since #295 (Dec 30) it conflicts with main on 287 files, mostly road conditions pages the generator rewrites. Redo its two changes on main (the sign check in `scripts/gen-road-conditions-pages.js` and the map test file), regenerate, and push to the same branch rather than merging old pages.
-9. **#286** Camera map and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
-10. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
-11. **#291** Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
-12. **#292** Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
-13. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
-14. **#276** with app **#400** Store boards run the store's own ads. Merge together. Since #298 (sponsor page, Dec 30) it conflicts on `partners/index.html`, `llms.txt` and `search-index.json`; check its partner page wording against what #298 put live. **Don't merge #276 or app #400 until Leah decides whether board sponsors stay on the site:** #276 contradicts the live sponsor page from #298. She has been asked.
-15. **#269** Car shipping article. Conflicts on `blog/index.html` and `search-index.json`.
-16. **#297** Ski trip articles, gear cards and app row (Desktop's own draft). Conflicts on `blog/index.html`, `llms.txt`, `search-index.json` and one more file.
-17. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #21, #19, #15, #14, #13, #12, #10.
-18. **#20** (this file) last.
+1. **#314** Take the corridor board TV sponsor spots off the site (draft, 11 files). **Ready, no pick. Merge soon.** Owner decision pending on board sponsor spots, so they come off the site for now. Stands alone, clean, checks pass. The $1,499 monthly sponsor is unchanged. `/sponsor/boards/` stays as a demo page with no prices. After merge, open `/sponsor/` and `/sponsor/boards/` on a phone.
+2. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed". Clean with main, checks pass.
+3. **#293** Storm pages keep the road report fresh and say so when it's old (draft, separate from #282). Clean, checks pass. Its new job hasn't run on GitHub yet, and three new wordings wait on Leah's OK. #282 and #293 both set `JS_V` to '2': set it to '3' when merging the second.
+4. **#299** Fix giant camera labels on the road boards at phone size (draft, 9 board pages). Clean, checks pass.
+5. **#302** Ask Roy box: drop the line about checking signs, plus the close version on 14 road conditions pages (draft, 17 files). Clean, checks pass.
+6. **#312** Storms and road conditions jobs keep the shared page script tag (draft, 2 workflow files). Ready, no pick. Either order with #302. After merge, check that the next Storms page refresh leaves `sponsor-bar.js` on `/storms/`, and the next Pass status refresh on the 14 Oregon and Washington road conditions today pages.
+7. **#310** Search icon, map zoom buttons, Roy and Chip in back, national camera links (Desktop's own, 270 files). Clean, checks pass. No shared files with #312, #314 or #315.
+8. **#311** VIN page: center the "i" buttons and even up the rows (draft). Clean, checks pass. Ready, no pick. Merge before the car table PR when that one opens. iPhone check after merge.
+9. **#274** Corridor boards on phones. Leah, Dec 30: "put that into a PR, and then when I ask Claude Desktop to pull PRs, it will know to do all that". First fix the broken board previews on iPhone, then take TV-size screenshots of Snoqualmie and I-84 Pendleton for Trucker Facebook. The steps are at the top of #274. Clean, checks pass.
+10. **#122** Two pages count views twice in Analytics. Clean, checks pass.
+11. **#123** California message signs no longer mark their own spot "Closed". Since #295 (Dec 30) it conflicts with main on 287 files, mostly road conditions pages the generator rewrites. Redo its two changes on main (the sign check in `scripts/gen-road-conditions-pages.js` and the map test file), regenerate, and push to the same branch rather than merging old pages.
+12. **#286** Camera map and Roy camera mockups. Its two code fixes already went live through #290. What's left is the nine picks and the Roy mockups. It conflicts on `assets/map-kit.js` and `cameras/index.html`: take main's versions.
+13. **#245** Camera symbol option A on the map test page (Desktop's own). Clean, checks pass.
+14. **#291** Research notes: speed, search checks, free listings, page ideas, Preferred Sources. Notes only, clean.
+15. **#292** Design ideas: list pages, AI-look fixes, road today and radar mockups. Notes and noindex mockups, clean.
+16. **#117**, **#115**, **#39** Notes and mockups (AI Overview win, ski day, Oregon and Idaho storm page). Clean.
+17. **#276** with app **#400** Store boards run the store's own ads. Merge together. It conflicts with main (partner page, `llms.txt`, search index and more). **Merge #314 first.** Then redo #276 on main and keep #314's removals, including the partner page line "Board $99 a month per screen", which #276's branch still carries from main. #276 itself sells no board sponsor spots. Still held until the partner page videos are replaced.
+18. **#269** Car shipping article. Conflicts on `blog/index.html` and `search-index.json`.
+19. **#297** Ski trip articles, gear cards and app row (Desktop's own draft). Conflicts on `blog/index.html`, `llms.txt`, `search-index.json` and one more file.
+20. Older PRs that conflict with main, redo on main or close (her call): #71, #11 (map-kit.js), #40, #38, #21, #19, #15, #14, #13, #12, #10.
+21. **#20** (this file) last.
 
 **#300** (draft) Mockup only: how long a road has been closed, and when it reopened. Not to merge; waits on Leah's picks.
 
+**#313** (draft) Mockup only: "Tell me when this pass closes" signup. Six picks, not approved. Nothing gets built or merged from it until Leah picks. Its notes say #282, #293 and #123 should merge before any closure alert is built, because of false closures.
+
+**#315** (draft) Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). Waits on Leah's yes. Any order with #312 and #314.
+
 Merged since Dec 29, 2:00 PM: #294 (Roy boxes show a list of links), #36 (snow socks article, Dec 30 1:04 AM), #295 (site maps use the app's icons), #298 (sponsor page with two options), #296 (closure pins use the app's icon).
+
+Merged since Dec 30, 1:45 AM (Desktop's own): #301 (weather layers and planned closures on site maps), #303 (storms builder header), #304 (New Year's Eve road report), #305, #306 and #307 (homepage and Story look), #308 and #309 (closures and state road pages). #123, #269, #276, #286 and #297 conflict with main.
 
 Privacy repo: #3 is clean. #5, #4 and #2 conflict with main.
 
@@ -46,6 +55,7 @@ Sponsor notes: app PR #437.
 ### Needs her pick
 
 - #300: picks for the closed-for and reopened times.
+- #313: six picks for the pass closure signup (mockup only, not approved). Build nothing from it until she picks. Merge #282, #293 and #123 before any closure alert is built.
 - #286: nine picks (in #286).
 - #274: build all nine phone boards the way the mockup shows? (The iPhone fix and screenshots in its steps come first.)
 - #276: five picks, including whether to build a Donner board.
@@ -56,6 +66,7 @@ Sponsor notes: app PR #437.
 ### Needs her yes
 
 - Merge #282 and #293, then #122 and #123.
+- #315: sponsor page strip mockups match the real strip. Keep claims to what we can show.
 - #293: three new wordings.
 - #291: build the Google Preferred Sources link.
 - #276: may the price and terms go in the public PR? Is the offer wording right? Are the two new videos and the draft agreement right?
@@ -66,7 +77,7 @@ Sponsor notes: app PR #437.
 ### Held, and why
 
 - **App #437:** store board terms, the agreement draft, the draft videos, the legal gap check and the forecast. Private, so they're not in this public repo.
-- **#276 and app #400:** don't merge until Leah decides whether board sponsors stay on the site (it contradicts the live sponsor page from #298), and until the partner page videos are replaced.
+- **#276 and app #400:** merge #314 first, redo #276 on main keeping #314's removals, and wait until the partner page videos are replaced.
 - **#85** (crash records sales page): held since Dec 20.
 - **Donner board:** mockup only, after everything else.
 
@@ -82,9 +93,10 @@ Sponsor notes: app PR #437.
 2. Google Analytics "(not set)" check for #112: views should be near zero from Dec 26.
 3. Check the other states' road conditions pages for #123's sign mistake (Washington, Oregon, Vermont and Nevada are done).
 4. Phone-check the storm pass pages against each state DOT's own page.
-5. Sponsor bar missing on 14 Oregon and Washington road conditions pages and `/storms/`: fix the generators in a draft PR.
+5. Sponsor bar missing on 14 Oregon and Washington road conditions pages and `/storms/`: the fix is #312. After merge, check each job's next run.
 6. Self-host Google Fonts (#16 is merged), then a phone check.
 7. Map pages still wait about 1.5 to 2 seconds on the map library (#291, site-speed.md).
+8. When last-30-days views pass 200,000, update the sponsor page's audience numbers and their date range together, from a fresh GA read. Not one without the other.
 
 ### Branches with no PR
 
@@ -101,6 +113,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Dec 31, 12:45 AM Pacific: main at `f9b840e36`. Merged since Dec 30: #301, #303 to #309 (Desktop's own). New open: #310 (Desktop's own), #311, #312, #313, #314, #315. #314 goes first. #123, #269, #276, #286 and #297 conflict.
 
 Dec 30, 1:45 AM Pacific: main at `aa0ef6961`. Merged: #294, #36, #295, #298. New open: #296 and #297 (Desktop's own). #274 moved up to third. #123 now conflicts on 287 files and #276 on three.
 
