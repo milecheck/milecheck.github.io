@@ -2,13 +2,13 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 31, 2026, 2:30 PM)
+# Website: everything open from Duet (updated Dec 31, 2026, 2:35 PM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
 ## Website: start here
 
-Checked on GitHub Dec 31, 2:20 PM Pacific, main at `3954a78896`. Every open website PR, in merge order, one line each. Hand Desktop this PR (#20); it is the one index. Leah, Dec 31, 1:39 PM, asked to push what's needed to PRs so she can pick up on her laptop. That is not a yes to any merge or pick.
+Checked on GitHub Dec 31, 2:20 PM Pacific (#299 and #465 added 2:35 PM), main at `3954a78896`. Every open website PR, in merge order, one line each. Hand Desktop this PR (#20); it is the one index. Leah, Dec 31, 1:39 PM, asked to push what's needed to PRs so she can pick up on her laptop. That is not a yes to any merge or pick.
 
 - Leah merges everything herself. Duet never merges, deploys, closes or deletes.
 - Visible changes are shown to Leah before they're built. A mockup is not a yes.
@@ -28,7 +28,7 @@ Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in 
 6. **#320** Car table follow-up: adds GMC, Ram and missing years for Chevrolet, Ford, Kia and Volvo, and fixes 16 more wrong tire sizes. **Ready, no pick.** Right after #318. It is stacked on #318: once #318 merges, its base must read `main` before merging. Real iPhone check after merging.
 7. **#317** Mockup and notes: does your carmaker allow chains, and socks (12 files, pictures included, nothing live changes). **Her picks inside** (eight). Build nothing until she picks. Nothing listed as unchecked in it goes live. Use "Squash and merge".
 8. **#325** Ski pages: a winter closure past the turn to the ski area (Chinook and Cayuse past Crystal Mountain, and 12 more ski areas) no longer reads as the road to it being closed; each page gets one new sentence saying what was left out (18 files). Clean, checks pass. **Needs her yes:** a look at the one new sentence per page, then merge. Phone check of Crystal Mountain after merging. Shares files with #316 (merges cleanly either order, checked 2:20 PM), #123, #297 and #15; its notes say how to handle a conflict.
-9. **Enumclaw board fix** (boards thread; PR number to come, likely added to #299). Label to come.
+9. **#299** Road boards: the Enumclaw board no longer shows the SR 410 winter closure past Crystal Mountain as a red closure, and the giant camera labels at phone size are fixed (10 files). Clean, checks pass. **Ready, no pick.** Checked against live WSDOT reports, not yet on a real TV or iPhone. The Phoenix, Blaine, Ballard and Magnolia boards were not checked for the same mistake. #276 and app #400 carry the same fix; #276 still merges cleanly after #299.
 10. **#313** Mockup only: "Tell me when this pass closes" signup. Not approved. **Her picks inside** (six). #282, #293 and #123 go before any closure alert is built.
 11. **#315** Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). **Needs her yes.**
 12. **#276** Store boards run the store's own ads, with app **#400**. After #314. Clean with main today, but it conflicts in eight files once #314 merges; tested fix steps are in #276's notes. **Needs her yes** (wording; whether price and terms can be public; two replacement videos) and **her picks inside** (four small picks, and whether to build a Donner board). Store paperwork: see private app PR #437.
@@ -39,26 +39,25 @@ Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in 
 14. **#322** Site tests brought up to date with the live site: menu, camera pages, IndexNow job, switched-off app bar, the mile marker finder, the I-75 signup heading (tests only, 6 files, nothing live changes). **Ready, no pick.** Any time; all 232 site tests pass after it, also with today's main.
 15. **#282** Donner and Echo: a trucks-only closure no longer shows as "Closed". **Ready, no pick.**
 16. **#293** Storm pages keep the road report fresh and say when it's old. **Needs her yes** on three new wordings. #282 and #293 both set `JS_V` to '2': use '3' for the second.
-17. **#299** iPhone preview fix for the board demos (giant camera labels at phone size). **Ready, no pick.** Any time.
-18. **#302** Ask Roy box drops the line about checking signs (3 files now). **Ready, no pick.** Draft, waiting for Leah to merge. Conflict cleared, clean with main, checks pass. The 14 Oregon and Washington road conditions pages were taken out of it: the Pass status refresh (every 3 hours) gives them the shorter line after merge.
-19. **#122** Two pages count views once in Analytics. **Ready, no pick.**
-20. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but **unfinished**: conflicts on 390 files. Redo its two changes on main and regenerate.
-21. **#274** Mockup: road boards that work on a phone. **Her picks inside** (five small ones). Build only on her yes.
-22. **#286** Camera map and Roy camera mockups. **Nothing left to merge: hers to close.** Checked 2:00 PM: no file differs from main; the fixes and nearly all nine picks went live through #290. Leftovers, so they aren't lost: the camera page still says "45 US states" (the feeds had cameras for 49 on Dec 29); the New Jersey road conditions title still says "cameras" though New Jersey has none (also in `data/seo-meta.json`); no camera pages yet for Hawaii, Mississippi, North Dakota, Rhode Island and Wyoming, if wanted; pick 3 (do camera questions use up one of Roy's 5) is unchecked, in the Worker; Roy's Oklahoma link could go to Oklahoma's own page; a look at the camera page on a real iPhone. Keep branch `claude/roy-camera-shots` while the pictures are needed.
-23. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
-24. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
-25. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
-26. **#292** Design ideas and mockups. **Her picks inside.**
-27. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
-28. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
-29. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
-30. **#269** Car shipping article. **Needs her yes** (her review and three answers). Conflicts with main.
-31. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
-32. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
-33. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
-34. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
-35. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
-36. **#20** (this one) last.
+17. **#302** Ask Roy box drops the line about checking signs (3 files now). **Ready, no pick.** Draft, waiting for Leah to merge. Conflict cleared, clean with main, checks pass. The 14 Oregon and Washington road conditions pages were taken out of it: the Pass status refresh (every 3 hours) gives them the shorter line after merge.
+18. **#122** Two pages count views once in Analytics. **Ready, no pick.**
+19. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but **unfinished**: conflicts on 390 files. Redo its two changes on main and regenerate.
+20. **#274** Mockup: road boards that work on a phone. **Her picks inside** (five small ones). Build only on her yes.
+21. **#286** Camera map and Roy camera mockups. **Nothing left to merge: hers to close.** Checked 2:00 PM: no file differs from main; the fixes and nearly all nine picks went live through #290. Leftovers, so they aren't lost: the camera page still says "45 US states" (the feeds had cameras for 49 on Dec 29); the New Jersey road conditions title still says "cameras" though New Jersey has none (also in `data/seo-meta.json`); no camera pages yet for Hawaii, Mississippi, North Dakota, Rhode Island and Wyoming, if wanted; pick 3 (do camera questions use up one of Roy's 5) is unchecked, in the Worker; Roy's Oklahoma link could go to Oklahoma's own page; a look at the camera page on a real iPhone. Keep branch `claude/roy-camera-shots` while the pictures are needed.
+22. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
+23. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
+24. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
+25. **#292** Design ideas and mockups. **Her picks inside.**
+26. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
+27. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
+28. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
+29. **#269** Car shipping article. **Needs her yes** (her review and three answers). Conflicts with main.
+30. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
+31. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
+32. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
+33. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
+34. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
+35. **#20** (this one) last.
 
 ### App PRs for the website (private app repo)
 
@@ -77,7 +76,7 @@ Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge,
 1. **#314** Take the corridor board TV sponsor spots off the site (draft, 11 files). **Ready, no pick. Merge soon.** Owner decision pending on board sponsor spots, so they come off the site for now. Stands alone, clean, checks pass. The $1,499 monthly sponsor is unchanged. `/sponsor/boards/` stays as a demo page with no prices. After merge, open `/sponsor/` and `/sponsor/boards/` on a phone.
 2. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed". Clean with main, checks pass.
 3. **#293** Storm pages keep the road report fresh and say so when it's old (draft, separate from #282). Clean, checks pass. Its new job hasn't run on GitHub yet, and three new wordings wait on Leah's OK. #282 and #293 both set `JS_V` to '2': set it to '3' when merging the second.
-4. **#299** Fix giant camera labels on the road boards at phone size (draft, 9 board pages). Clean, checks pass.
+4. **#299** Road boards: Enumclaw's false red closure (SR 410 winter closure) and the giant camera labels at phone size (draft, 10 files). Clean, checks pass. Checked against live WSDOT reports, not on a real TV or iPhone; Phoenix, Blaine, Ballard and Magnolia boards not checked for the same mistake.
 5. **#302** Ask Roy box: drop the line about checking signs (draft, 3 files since Dec 31). Clean, checks pass. The 14 road conditions pages get the shorter line from the Pass status refresh after merge.
 6. **#312** Storms and road conditions jobs keep the shared page script tag (draft, 2 workflow files). Ready, no pick. Either order with #302. After merge, check that the next Storms page refresh leaves `sponsor-bar.js` on `/storms/`, and the next Pass status refresh on the 14 Oregon and Washington road conditions today pages.
 7. **#310** merged Dec 31.
@@ -175,6 +174,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Dec 31, 2:35 PM Pacific: #299 now also fixes the Enumclaw board's false red closure (moved up to item 9). App #465 (Roy's ski answer) listed with the app PRs.
 
 Dec 31, 2:20 PM Pacific: main at `3954a78896`. #319 and #323 (Desktop's own) merged. New: #325 (ski road past the turn, item 8). #322 now also fixes 7 failing tests under `assets/` (mile marker finder, I-75 signup heading): 232 tests pass. Lines saved for the Enumclaw board fix and Roy's ski answer (app repo).
 
