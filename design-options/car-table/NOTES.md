@@ -10,7 +10,9 @@ What was wrong, what this changes, what is left, and the picks still open. The f
 4. `"complete": true` means the page shows every size that car came with. `"complete": false` means some may be missing. Leave it off if you don't know.
 5. Run `node scripts/build-tire-sizes.mjs`. It stops on a bad line instead of publishing it.
 
-What works fastest: Edmunds lists every trim of one model year on one page (`/make/model/year/trims/`), and cars.com has one page per trim. Order to go in: GMC and Ram trucks (none yet), Chevrolet 2014 to 2021 and 2024 on, Ford 2018, 2022 and 2023, Kia, Volvo, then Toyota Highlander, Camry and Corolla.
+What works fastest: Edmunds lists every trim of one model year on one page (`/make/model/year/trims/`), and cars.com has one page per trim. Order to go in: GMC Yukon, Acadia and Canyon, Chevrolet Tahoe, Suburban, Traverse and Colorado, Ford F-150 2014 to 2017 and Explorer, Ram 2500, Kia Soul and Sportage, then Buick, Cadillac and Lincoln (none yet). GAPS.md lists every missing year.
+
+Ram sold two different trucks as the 1500 from 2019 to 2024, and the government VIN lookup calls both "1500". The page asks which one instead of guessing.
 
 ## One table for the website and the app
 

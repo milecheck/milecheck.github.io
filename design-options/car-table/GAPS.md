@@ -17,13 +17,106 @@ Made Dec 31, 2026. The plain summary is in NOTES.md. This is the working list fo
 
 ## Year and make pairs with no car, after
 
-45 of 286. The total grew because Chevrolet, Ford, Kia and Volvo are new to the list. Of the 234 pairs that were there before, only Rivian 2014 to 2021 is still empty, and Rivian sold no cars then.
+8 of 312. The total grew because Chevrolet, Ford, GMC, Kia, Ram and Volvo are new to the list. Rivian sold no cars in the years that are left. Buick, Cadillac and Lincoln aren't in the table at all. A make counts as filled for a year with one model in it, so the next list matters more.
 
-- **Chevrolet:** 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2024, 2025, 2026
-- **Ford:** 2018, 2022, 2023
-- **Kia:** 2014, 2015, 2017, 2018, 2019, 2020, 2021, 2023, 2024, 2025, 2026
 - **Rivian:** 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021
-- **Volvo:** 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026
+
+## Model years still missing in the six new makes
+
+A year that is filled may still lack some trims. Those cars are marked in the table, and a VIN then fills in the trim but not the size.
+
+**Chevrolet**
+
+- Colorado: missing 2015 to 2020, 2025 to 2026
+- Equinox: missing 2023
+- Silverado 1500: missing 2025
+- Suburban: missing 2014 to 2021, 2023 to 2026
+- Tahoe: missing 2014 to 2021, 2025 to 2026
+- Traverse: missing 2014 to 2018, 2020, 2025 to 2026
+- Trax: missing 2015 to 2021, 2023 to 2026
+
+**Ford**
+
+- Edge: missing 2014, 2017, 2019 to 2021, 2024
+- Escape: missing 2020 to 2022
+- Explorer: missing 2015 to 2017, 2021, 2023
+- F-150: missing 2014 to 2017
+
+**GMC**
+
+- Acadia: missing 2014 to 2018, 2020 to 2021, 2023, 2025 to 2026
+- Sierra 1500: every year has at least one trim
+- Terrain: missing 2014 to 2019, 2026
+- Yukon: missing 2014 to 2020, 2022, 2024 to 2026
+
+**Kia**
+
+- Seltos: missing 2022 to 2023
+- Sorento: missing 2022
+- Soul: missing 2014 to 2022, 2024 to 2025
+- Sportage: missing 2014, 2016 to 2017, 2021 to 2023, 2025
+- Telluride: missing 2026
+
+**Ram**
+
+- 1500: every year has at least one trim
+- 1500 Classic: every year has at least one trim
+- 2500: missing 2014, 2017, 2022, 2024 to 2026
+
+**Volvo**
+
+- XC40: missing 2022 to 2026
+- XC60: every year has at least one trim
+- XC90: missing 2014 to 2015
+
+Not in the table at all yet: GMC Canyon, Ram 3500 and ProMaster, Ford Bronco, Bronco Sport, Maverick and Expedition, Kia Carnival and Kia cars, Volvo V60 Cross Country, XC70 and sedans, Chevrolet Blazer, Trailblazer and Chevrolet cars.
+
+In 2019 and 2022 GM sold an old-body truck beside the new one (Silverado LD, Silverado LTD, Sierra Limited). The rows for those years are the new body. A VIN for an old-body one is not matched, and the driver is asked to choose.
+
+## Older sizes: what the recheck found
+
+All 755 lines that were in the table before this work have now been looked up again, each for at least one model year. 16 lines were wrong for some of their years or trims, on top of the 3 fixed in #318. The main ones:
+
+| Car | Was | Now |
+|---|---|---|
+| 2021 Honda Pilot Special Edition | 245/60R18 | 245/50R20 |
+| 2019 to 2021 Acura RDX A-Spec | 255/40R20 | 255/45R20 |
+| 2020 Nissan Sentra S, SV | 205/55R16 | 205/60R16 |
+| 2020 to 2022 Nissan Sentra SV, 17 in option | 205/50R17 | 215/50R17 |
+| 2021 Jeep Grand Cherokee Laredo E and X | 245/70R17 | 265/60R18 |
+| 2021 and 2023 Jeep Wrangler Rubicon 392 | 315/70R17 | 285/70R17 |
+| 2020 Chrysler Pacifica Hybrid Limited | 235/60R18 | 235/65R17 |
+| 2022 to 2024 Chrysler Pacifica Limited | 235/60R18 | 245/60R18 |
+| 2025 Chrysler Pacifica Limited | 245/60R18 | 245/50R20 |
+| 2026 Jeep Grand Cherokee Laredo | 245/70R17 | 265/60R18 |
+| 2026 Jeep Grand Cherokee Summit | 265/50R20 | 275/45R21 |
+
+About 50 more could not be confirmed, nearly all optional wheels, because the second site doesn't print the size. Nothing disagreed with them. A line that covers several years was not checked for every one of its years.
+
+### Sizes the recheck saw that the table doesn't have
+
+72 of them, nearly all seen on one site only, so not added. One more source each would let them in.
+
+- **Honda Civic:** 2018 Hatchback Type R (20 in) 245/30R20
+- **Hyundai Tucson:** 2025 SEL, SEL Convenience, XRT, SEL Convenience Hybrid (18 in) 235/60R18
+- **Jeep Cherokee:** 2020 High Altitude, Overland (19 in) 235/50R19
+- **Jeep Compass:** 2019 MP Altitude, Limited (18 in) 225/55R18
+- **Jeep Gladiator:** 2024 Nighthawk (20 in) 275/55R20; 2026 Sahara (18 in) 255/70R18
+- **Jeep Wrangler:** 2021 JL Willys Sport (17 in) 255/75R17; 2020 JL Willys, Willys Sport (17 in) 255/75R17; 2020 JL High Altitude (20 in) 275/55R20; 2019 JL Moab (17 in) 255/75R17; 2025 Sport S 4xe, Sahara 4xe (20 in) 255/60R20
+- **Lexus NX:** 2015 NX 200t Base (17 in) 225/65R17
+- **Lexus RX:** 2018 RX 350 F SPORT (20 in) 235/55R20; 2017 RX 350 F SPORT (20 in) 235/55R20; 2018 RX 350L Luxury (20 in) 235/55R20
+- **Tesla Model Y:** 2026 Performance, 21 in wheel (staggered) 255/35R21
+- **Toyota 4Runner:** 2015 Limited 245/60R20; 2018 SR5, SR5 Premium, TRD Off-Road, TRD Off-Road Premium, TRD Pro 265/70R17; 2019 SR5, SR5 Premium, TRD Off-Road, TRD Off-Road Premium, TRD Pro 265/70R17; 2020 SR5, SR5 Premium, TRD Off-Road, TRD Off-Road Premium, Venture, TRD Pro 265/70R17; 2021 SR5, Trail Special Edition, SR5 Premium, TRD Off-Road, TRD Off-Road Premium, Venture, TRD Pro 265/70R17
+- **Toyota Camry:** 2015 LE 205/65R16; 2015 SE, XLE 215/55R17; 2016 LE 205/65R16; 2016 SE, XLE 215/55R17; 2017 LE 205/65R16; 2017 SE, XLE 215/55R17; 2020 L 205/65R16; 2020 LE 215/55R17; 2020 SE, SE Nightshade, XLE 235/45R18; 2021 LE 215/55R17; 2021 SE, SE Nightshade, XLE 235/45R18; 2022 LE 215/55R17; 2022 SE, SE Nightshade, XLE 235/45R18; 2024 LE 215/55R17; 2024 SE, XLE 235/45R18
+- **Toyota Corolla:** 2016 S Plus, Special Edition, S Premium 215/45R17; 2017 SE, 50th Anniversary, XSE 215/45R17; 2018 SE, XSE 215/45R17
+- **Toyota Highlander:** 2023 L, LE, XLE 235/65R18; 2024 LE, XLE 235/65R18; 2025 LE, XLE 235/65R18; 2026 XLE 235/65R18
+- **Toyota Prius:** 2018 One, Two, Two Eco, Three, Four 195/65R15; 2017 One, Two, Two Eco, Three, Four 195/65R15; 2016 Two, Two Eco, Three, Four 195/65R15
+- **Toyota RAV4 Hybrid:** 2019 LE, XLE 225/65R17
+- **Toyota RAV4:** 2019 LE, XLE 225/65R17; 2018 LE, XLE 225/65R17
+- **Toyota Sienna:** 2019 L, LE 8-Passenger, XLE 8-Passenger 235/60R17; 2019 SE 8-Passenger 235/50R19; 2020 L, LE 8-Passenger, XLE 8-Passenger 235/60R17; 2020 SE 8-Passenger 235/50R19; 2024 LE, XLE 235/65R17; 2024 Woodland Edition AWD, Limited 235/60R18; 2023 LE, XLE 235/65R17; 2023 Woodland Edition AWD, Limited 235/60R18; 2022 LE, XLE 235/65R17; 2022 Woodland Edition AWD, Limited 235/60R18; 2021 LE, XLE 235/65R17; 2021 Limited 235/60R18
+- **Toyota Tacoma:** 2015 Base 215/70R15; 2015 PreRunner, PreRunner V6, V6 245/75R16; 2014 Base 215/70R15
+- **Toyota Tundra:** 2014 SR, SR5 255/70R18; 2019 SR, SR5 255/70R18; 2019 Limited 275/55R20; 2020 SR5 255/70R18; 2020 Limited, 1794 Edition, Platinum 275/55R20; 2021 SR5 255/70R18; 2021 Limited, 1794 Edition, Platinum 275/55R20
+- **Volkswagen Tiguan:** 2015 SE (17 in) 235/55R17
 
 ## Sources that disagree, so no size went in
 
@@ -34,6 +127,13 @@ Made Dec 31, 2026. The plain summary is in NOTES.md. This is the working list fo
 - **2025 Lexus NX 350 Luxury / NX 350h Luxury:** Edmunds table: 235/60R18 (18 in); text on the same Edmunds page: 20-inch wheels on NX 350 Luxury. cars.com trim page (456781) not opened. [source 1](https://www.edmunds.com/lexus/nx/2025/trims/), [source 2](https://www.cars.com/research/lexus-nx_350-2025/specs/456781/)
 - **2021 Mitsubishi Outlander Sport 2.0 S:** 215/70R16 (features table) vs 225/55R18 (technical table), same press kit. [source 1](https://media.mitsubishicars.com/en-US/releases/release-befe1671ed48294d9fd218707e039f56-2021-mitsubishi-outlander-sport-press-kit)
 - **2024 Lexus NX 350 Luxury:** 235/60R18 (cars.com) vs 235/50R20 (Edmunds). [source 1](https://www.cars.com/research/lexus-nx_350-2024/specs/439567/), [source 2](https://www.edmunds.com/lexus/nx/2024/trims/)
+- **2021 GMC Yukon SLT:** 275/65R20 (Edmunds) vs 275/60R20 (cars.com). [source 1](https://www.edmunds.com/gmc/yukon/2021/trims/), [source 2](https://www.cars.com/research/gmc-yukon-2021/specs/412348/)
+- **Ram 1500 2017 EcoDiesel HFE:** 265/70R17 in the trim feature list, 275/60R20 in the Buyer's Guide grid of the same brochure. [source 1](https://www.auto-brochures.com/makes/ram/Ram_US%201500_2017.pdf)
+- **2024 Silverado 1500 LT Trail Boss:** 275/70R18 (Edmunds) vs 275/65R18 (TrueDelta). [source 1](https://www.edmunds.com/chevrolet/silverado-1500/2024/trims/), [source 2](https://www.truedelta.com/Chevrolet-Silverado-1500/specs-58)
+- **2021 Silverado 1500 RST All Star Z71 Plus:** brochure prints 275/70R20 all-terrain, a size missing from the same brochure's tire chart (chart has 275/60R20); likely a misprint, left out. [source 1](https://www.auto-brochures.com/makes/Chevrolet/Silverado/Chevrolet_US%20Silverado_2021.pdf)
+- **2020 Equinox Premier:** 235/50R19 (Edmunds) vs 225/60R18 (TrueDelta). [source 1](https://www.edmunds.com/chevrolet/equinox/2020/trims/), [source 2](https://www.truedelta.com/Chevrolet-Equinox/specs-62-2020)
+- **2016 Volvo XC90 T8 Momentum Twin Engine:** Edmunds: 235/60R19; the Volvo US manual for the 2016 XC90 lists 235/55R19 as its only 19 in size (no 235/60R19). Left out. [source 1](https://www.edmunds.com/volvo/xc90/2016/trims/), [source 2](https://www.volvocars.com/us/support/car/xc90/15w46/article/8711f632aa606d2bc0a801e8005b6d28_09c0c712aa61cc2fc0a801e80187f825_281b274c33c4f1ddc0a801514d587b83/)
+- **2026 Nissan Kicks S:** Nissan's own page says 215/65R16 and Edmunds has another size. [source 1](https://usa.nissannews.com/en-US/releases/2026-nissan-kicks-specifications)
 
 - **2022 Chevrolet Suburban Premier, 20 in:** the brochure says 275/60R20, cars.com says 275/65R20, and Edmunds prints a 22 in tire on a 20 in wheel.
 
@@ -86,9 +186,183 @@ A separate check found nothing against these. The second site just doesn't print
 - **2019 Audi Q5:** Premium Plus optional, Prestige optional (20 in) 255/45R20
 - **2019 Audi SQ5:** Premium optional, Premium Plus optional, Prestige optional (21 in) 255/40R21
 
-## Leads, make by make
+## Held back in the second round
 
-Pages opened, pages that would not load, and sizes seen on one site only.
+**Only a dealer-hosted copy of the brochure**
+
+- 2023 Ford Escape: ST-Line Select optional (19 in) 225/55R19
+- 2018 Ford Edge: SE optional snow chain-compatible, SEL optional snow chain-compatible, Titanium optional snow chain-compatible (18 in) 235/60R18
+- 2015 Ford Edge: SE optional snow chain-compatible, SEL optional snow chain-compatible, Titanium optional snow chain-compatible (18 in) 235/60R18
+- 2016 Ford Escape: SE optional (18 in) 235/50R18; Titanium optional (19 in) 235/45R19
+- 2015 Ram 1500: Big Horn/Lone Star optional, Laramie optional (17 in) 265/70R17; Outdoorsman optional (20 in) 275/60R20
+- 2016 Ram 2500: SLT optional, Big Horn/Lone Star optional, Outdoorsman optional, Laramie optional, Laramie Longhorn optional (20 in) 285/60R20
+
+**No second source found**
+
+- 2023 Ford F-150: XL 4x4 (17 in) 265/70R17; XLT 4x4 optional, Lariat 4x4 (18 in) 275/65R18; XLT with FX4 optional (18 in) 265/70R18; XLT optional, Lariat optional (20 in) 275/60R20
+- 2019 Ford F-150: XL with FX4 optional, XLT with FX4 optional (17 in) 245/70R17; XLT with FX4 optional, Lariat with FX4 optional (18 in) 275/65R18; XLT optional, Lariat optional, King Ranch optional (20 in) 275/55R20
+- 2020 Ford F-150: XL with FX4 optional, XLT with FX4 optional (17 in) 245/70R17; XLT 4x2 optional (18 in) 265/60R18; XLT 4x4 optional (18 in) 275/65R18; XLT with FX4 optional, Lariat with FX4 optional (18 in) 275/65R18; XLT optional, Lariat optional, King Ranch optional (20 in) 275/55R20
+
+**Trim read by inference**
+
+- 2018 Ford F-150: King Ranch 4x2 (18 in) 265/60R18
+
+**Brochure only, second page did not show it**
+
+- 2020 Ram 1500: Tradesman optional, Big Horn/Lone Star optional, Laramie optional (18 in) 275/65R18; Tradesman optional, Big Horn/Lone Star optional, Laramie optional (20 in) 275/55R20; Laramie optional, Laramie Longhorn optional, Limited optional (22 in) 285/45R22
+- 2023 Ram 1500: Tradesman optional, Big Horn/Lone Star optional, Laramie optional, Limited Longhorn optional, Limited optional (18 in) 275/65R18; Tradesman optional, Big Horn/Lone Star optional, Laramie optional (20 in) 275/55R20
+
+**Fitted to some cars, trim not named**
+
+- 2015 Volvo XC60: 235/55R19; 255/45R20
+- 2018 Volvo XC60: 255/45R20; 255/40R21; 265/35R22
+- 2019 Volvo XC60: 255/45R20; 255/40R21; 265/35R22
+- 2020 Volvo XC60: 255/45R20; 255/40R21; 265/35R22
+- 2021 Volvo XC60: 255/45R20; 255/40R21; 265/35R22
+- 2023 Volvo XC60: 255/40R21; 265/35R22
+- 2024 Volvo XC60: 265/35R22
+- 2025 Volvo XC60: 265/35R22
+- 2026 Volvo XC60: 265/35R22
+- 2016 Volvo XC90: 275/35R22
+- 2017 Volvo XC90: 275/40R21; 275/35R22
+- 2018 Volvo XC90: 275/40R21; 275/35R22
+- 2019 Volvo XC90: 275/40R21; 275/35R22
+- 2020 Volvo XC90: 235/60R18; 275/40R21; 275/35R22
+- 2021 Volvo XC90: 235/60R18; 275/40R21; 275/35R22
+- 2022 Volvo XC90: 235/60R18; 275/40R21; 275/35R22
+- 2023 Volvo XC90: 235/60R18; 275/35R22
+- 2024 Volvo XC90: 235/60R18; 275/35R22
+- 2025 Volvo XC90: 275/35R22
+- 2026 Volvo XC90: 275/40R21; 275/35R22
+- 2019 Volvo XC40: 235/60R17; 245/45R20; 245/40R21
+- 2020 Volvo XC40: 235/60R17; 245/45R20; 245/40R21
+- 2021 Volvo XC40: 235/60R17; 245/45R20; 245/40R21
+- 2022 Volvo XC40: 235/60R17; 235/55R18; 235/50R19; 245/45R20; 245/40R21
+
+## Leads from the second round
+
+What worked: one Edmunds page per model year, then the cars.com page for each trim. For Chevrolet, TrueDelta was the second guide on many lines. 20 of those 39 were looked up again on cars.com and all 20 matched.
+
+### GMC
+
+- Sierra 1500 2015: only Base is a row. Edmunds shows SLE 255/70R17, SLT 265/65R18, Denali 275/55R20; the cars.com 2015 page gave no links to its other trims, so there is no second guide.
+- Sierra 1500 2016: SLT and Denali missing. Edmunds lists only Base and SLE. cars.com pages not opened: /research/gmc-sierra_1500-2016/specs/379418/ (SLT) and /379419/ (Denali).
+- Sierra 1500 2017: only Base is a row. Edmunds shows SLE 255/70R17 and nothing for SLT and Denali; cars.com gave no trim links.
+- Sierra 1500, on Edmunds but cars.com trim page not opened, so left out: AT4 265/65R18 (2019, 2020, 2021), Elevation 275/60R20 (2020, 2022), AT4X 275/65R18 (2022) and 275/70R18 (2024, 2025), Denali Ultimate 275/50R22 (2022, 2024, 2025).
+- Sierra 1500 2019 Elevation: Edmunds has no table values for it; cars.com page not opened.
+- Every row is complete:false because optional sizes are known to exist but only one guide shows them, or no size is shown.
+- Optional sizes seen on cars.com only (package lines, not rows): X31 Off-Road Package 265/65R18 all-terrain on SLE pages 2019-2022, 2024, 2025; X31 Off-Road and Protection Package 275/60R20 all-terrain on SLT pages 2021, 2022, 2024, 2025. So an SLE or SLT with X31 may have a different size from its row.
+- Denali 2019-2022, 2024, 2025: cars.com lists optional 22 in wheels with no tire size. Denali rows cover the 20 in wheel only.
+- Larger optional wheels with no tire size given: 2014 (GMC brochure, up to 22 in), 2016 and 2018 SLE (cars.com, 18 in).
+- The cars.com Base and Pro pages are the 2WD Reg Cab; the SLE, SLT, Elevation, AT4 and Denali pages are the 4WD Crew Cab. Other cabs were not opened. Edmunds gives one size per trim and does not name the cab.
+- Edmunds has wheel lines that do not fit its own tire lines: 2020 Denali shows 275/60R20 with 22 X 9-in, 2021 SLT shows 265/65R18 with 20 X 9.0-in. The cars.com pages show 20 in and 18 in, which match the tire sizes, so the rows use those.
+- GMC brochures and spec sheets do not help: auto-brochures.com Sierra 2014, 2023-specs and 2024-specs opened, no tire sizes. Sierra 2019 and 2022 PDFs there failed to load.
+- Lead for next round: auto-brochures.com/gmc.html lists brochures and 2023/2024 -specs PDFs for Terrain, Acadia, Yukon and Canyon; not opened, and Sierra's printed no sizes. Edmunds trims plus the cars.com trim page is the pair that worked.
+
+### GMC and Chevrolet, second pass
+
+- Sierra 1500 2023: only Denali is a row. cars.com 2WD Reg Cab Pro shows 255/70R17; no second page naming the trim. Other trims not opened. Edmunds features-specs shows only its most popular trim (Denali in 2023, SLT in 2026).
+- Sierra 1500 2026: only SLT is a row. cars.com 2WD Reg Cab Pro shows 255/70R17, no second page. Other trims not opened.
+- Terrain: 2014-2019 and 2026 not reached. Seen on Edmunds only, cars.com trim page not opened: 2022, 2023, 2024 AT4 225/65R17; 2020 SLE 225/65R17, SLT 225/60R18, Denali 235/50R19; 2023 SLT 225/60R18, Denali 235/50R19; 2024 SLT 225/60R18.
+- Acadia: 2014-2018, 2020, 2021, 2023, 2025, 2026 not reached. Edmunds only: 2019 SLE-1 245/65R17, SLE-2 235/65R18, SLT-2 235/55R20.
+- Yukon: 2014-2020, 2022, 2024-2026 not reached. Edmunds only: 2023 SLT 275/60R20, Denali Ultimate 275/50R22; 2021 Denali 275/65R20, which looks doubtful because the same page's SLT size conflicts with cars.com.
+- Traverse: 2014-2018, 2020, 2025, 2026 not reached. Edmunds only: 2024 LT 255/65R18, Z71 265/65R18, RS 275/45R22; 2019 LS, LT Cloth 255/65R18, RS, High Country 255/55R20. 2021 LT Cloth, LT Leather, High Country: brochure gives no size of their own.
+- Tahoe: 2014-2021, 2025, 2026 not reached (2021 brochure opened, no tire sizes). Edmunds only: 2024 RST, High Country 275/50R22, Premier 275/60R20.
+- Colorado: 2015-2020, 2025, 2026 not reached. Edmunds only: 2023 and 2024 Trail Boss 265/65R18, ZR2 285/70R17.
+- Tahoe 2021 brochure on auto-brochures.com prints wheel diameters only, no tire sizes.
+- Colorado 2021 LT: brochure names no LT tire of its own (LT builds on WT, 255/65R17), so LT is left out.
+- Tahoe 2022: the brochure's 24 availability marks copy out as four per trim column in the order LS, LT, RST, Z71, Premier, High Country. Read that way they match its written notes and wheel captions.
+- complete is false on every row: optional wheel sizes are not all confirmed. Black or special editions were not checked.
+- Terrain 2023 specs PDF on auto-brochures.com has wheel diameters only. It shows 19 in wheels on SLE and SLT too, with no tire size.
+- Sierra 1500 2023 Denali (Edmunds) lists an optional 275/50R22; cars.com shows 22 in wheels in Denali Reserve packages but no tire size, so no row.
+- Sierra 1500 2026 SLT options on Edmunds only: 275/50R22 and LT275/65R18. On both sites the SLT all-terrain option (X31) is also 265/65R18.
+- Acadia 2019 SLE-1 and SLE-2, and SLT-1 and SLT-2, have different sizes: never shorten them to SLE or SLT.
+- cars.com pages are for one drivetrain (named in each quote). Edmunds gives one size per trim.
+- cars.com trim page addresses for next round are /research/<model>-<year>/specs/<id>/: Terrain 2024 AT4 438163, SLT 438162; Terrain 2022 AT4 419851; Terrain 2020 SLE 406830, SLT 406836, Denali 406837; Tahoe 2024 RST 446997, Premier 446998, High Country 446999; Yukon 2023 SLT 428106, Denali Ultimate 428109; Yukon 2021 Denali 412347; Colorado 2024 Trail Boss 445381, ZR2 445383; Colorado 2023 LT 431442, Trail Boss 431443, ZR2 431445; Traverse 2019 RS 401665, High Country 399673; Acadia 2019 SLE-1 398820, SLE-2 398821, SLT-2 398823; Sierra 2026 AT4 474998, Denali 475001; Sierra 2023 SLT 427286, AT4 427287.
+
+### Ram
+
+- Ram 1500 2019: Longhorn 275/55R20 on Edmunds only (cars.com lead: https://www.cars.com/research/ram-1500-2019/specs/398330/). Optional 20 and 22 inch tires not tied to trims.
+- Ram 1500 2022: Tradesman 275/65R18 on cars.com only; HFE, Laramie, Longhorn, TRX not confirmed. The 2022 brochure prints no tire lines; brochure copy 2022-2 would not open.
+- Ram 1500 2024: Laramie 275/65R18, Limited Longhorn 275/55R20 and TRX 325/65R18 on Edmunds only (cars.com leads: https://www.cars.com/research/ram-1500-2024/specs/443639/, 443640/, 448877/). Stellantis 2024 fleet guide would not open.
+- Ram 1500 2025 and 2026 RHO: 325/65R18 on Edmunds only.
+- Ram 1500 2015 Rebel and 2017 EcoDiesel HFE: see notes and conflicts.
+- Ram 2500 2014, 2017, 2022, 2024, 2025: the maker brochures or guides opened print no tire table for the 2500. Edmunds and cars.com not tried. 2026: sizes seen, trims not matched.
+- Ram ProMaster: no rows, only the 2025 fleet guide was seen.
+- Quotes with S/O/P marks are the brochure's Buyer's Guide grid; marks run in trim-column order, checked against the brochure's own wheel captions.
+- Ram 1500 2018: brochure lists an optional 17-inch chrome-clad wheel on Big Horn and Laramie but prints no tire size for it, so complete is false.
+- Ram 1500 2015: Ram's own US brochure, read from a dealer's copy because the auto-brochures.com copy would not open. It does not list the mid-year Rebel, so complete is false.
+- Ram 1500 2020, 2021, 2023: the brochure prints wheel diameter plus Ram's tire sales code by trim; Ram's Body Builder tire chart for this truck (DT, dated 7/20/2018, no model year printed) gives the full size for each code. Edmunds shows the same size for the standard tires each year.
+- Ram 1500 2023: optional 22-inch tires (codes TAR, TXR) and 20-inch all-terrain (TXP) have no size on a 2023 page opened, so left out. 2021: optional tires left out, the marks would not line up with trims.
+- Ram 1500 2025, 2026: the size and the number of standard marks come from Stellantis's own fleet buyer's guide; which trim each mark belongs to was matched with the Edmunds trims page (they agree). Optional tires the guide also lists (LT275/65R18C Off-Road Group, 275/55R20 and 285/45R22XL packages) could not be tied to trims, so left out.
+- Ram 1500 Classic: complete is false every year because Edmunds and cars.com list fleet trims (SLT, SSV, and Laramie in 2019) that Ram's brochures leave out. Warlock 2022 and 2024 also offer LT265/70R17E in the All Terrain Package (cars.com only).
+- Ram 2500 rows are the single-rear-wheel lines of Ram's HD Buyer's Guide; dual-rear-wheel LT235/80R17 lines are 3500 only and left out.
+- Ram 2500 2026: Stellantis fleet guide (buyers-guide/2026/26DOMMOP_FBG_RamHD.pdf) lists LT245/70R17E, LT285/70R17D, LT275/70R18E, LT285/60R20E but the marks could not be tied to trims. An Edmunds 2026 trims page would settle it.
+- Ram ProMaster 2025: fleet guide text read twice as LT255/75R16E standard and 225/75R16C optional. 255 looks odd and was not confirmed elsewhere, so no row.
+
+### Chevrolet
+
+- Silverado 1500 2025: no rows. Edmunds page opened but shows no tire sizes; TrueDelta page failed to load; cars.com not opened.
+- Silverado 1500, one source only, left out: 2014 and 2016 High Country 275/55R20 (TrueDelta); 2017 Work Truck, LS 255/70R17 (Edmunds); 2018 LS 255/70R17 (Edmunds); 2018 LTZ 265/65R18 (cars.com); 2026 High Country, LT Trail Boss 275/60R20, Custom Trail Boss 275/65R18, ZR2 275/70R18 (Edmunds).
+- Silverado 1500 2017 and 2018 Custom: no size read. 2018 High Country: not read.
+- Equinox 2015 LS and LT: Edmunds shows 225/65R17; only the L and LTZ pages were opened on cars.com.
+- complete is false on every row: optional sizes are not all confirmed.
+- Optional sizes TrueDelta lists without a readable trim, left out: Equinox 2018-2021 and 2024 225/60R18 and 235/50R19; Equinox 2014, 2016, 2017 235/55R18; Equinox 2014 also 235/55R19. Silverado 2014-2016 also lists 285/45R22 and 275/55R20 optional; Silverado 2020 also lists 275/50R22.
+- cars.com package text ties P275/55R20 to the High Desert Package on 2017 LT, LTZ and High Country and 2018 LT. Not made into rows: one guide only.
+- Silverado 2020 and 2021 brochures on auto-brochures.com DO print tire sizes in the text of each trim. The 2021 chart also lists LT265/70R17 with no trim readable. 2021 Tahoe, Suburban, Traverse, Colorado, Trax brochures are the best next pages to try.
+- The TrueDelta pages with no year in the address (Silverado specs-58, Equinox specs-62) showed model year 2024 when opened and may change.
+- media.gm.com spec PDFs refuse automated reads (robots). TrueDelta Silverado 2017, 2018, 2025 and Equinox 2015, 2026 pages failed to load.
+- 2019 Silverado 1500 rows are the new-body truck, not the 2019 Silverado 1500 LD.
+
+### Ford
+
+- F-150 2014-2017: not started. 2022: only XL, XLT, Lariat, King Ranch 4x2 have two sources. Edmunds alone shows Platinum 275/60R20, Limited 275/50R22, Tremor 275/70R18, Raptor 315/70R17; cars.com alone shows XLT 4x4 265/70R17. cars.com pages to open: /research/ford-f_150-2022/specs/425198/ (Platinum), 425199/ (Limited), 425206/ (Tremor), 425217/ (Raptor). 2019, 2020 and 2023: the order guides do not print the XLT standard tire; 2019 and 2020 not the King Ranch standard 18 in tire.
+- Explorer 2015-2017, 2021: not started. 2023: the Edmunds trims page has no tire sizes, no row. 2018 XLT optional 20 in tire not tied to XLT in the brochure. 2019 XLT, Limited, Sport, Platinum tires not tied to a trim. 2022 optional 20/21 in and hybrids not confirmed. 2024 XLT, ST and King Ranch standard tires and ST-Line optional 21 in not stated.
+- Escape 2020, 2021: not started (media.ford.com 2020 spec sheet would not load; same sheet is listed on scribd, not opened). 2022: Edmunds has no tire sizes, no row. 2018: SE/SEL optional 18-19 in sizes not confirmed by two sources (cars.com SEL page alone names P235/45R19 for the SEL Sport Appearance Package).
+- Edge 2014, 2017, 2019, 2020, 2021, 2024: no row. The 2017 and 2019 Ford brochures print only the P235/60R18 chain-compatible option. Edge Sport/ST optional 21 in tire and Titanium optional 20 in tire not stated in any year here.
+- EDGE AND CHAINS: Ford's 2015, 2017, 2018 and 2019 Edge brochures sell a separate "snow chain-compatible" tire, P235/60R18. That suggests the standard Edge sizes may not take chains. Check the owner manual before the table sends Edge owners to chains.
+- F-150 2018 King Ranch 4x2 and XLT rows: Ford's brochure table marks each 17 in tire S S and each 18 in tire S S without readable columns. Matched to the trims by standard wheel. cars.com confirms XLT 4x2, XLT 4x4 and King Ranch 4x4; King Ranch 4x2 rests on the brochure table alone. From May 2018 the XLT diesel had an 18 in standard wheel; its tire is not stated.
+- F-150 2023 Raptor R: 37x12.5R17, does not fit the table. An XLT fleet-only LT265/70R17 is also in the guide, no row.
+- Explorer 2024: the guide prints 255/60R18 for a fleet-only 18 in black steel wheel, against 255/65R18 standard. Could be real or a typo, so left out.
+- Explorer 2018 brochure is Ford's Spanish-language US edition (es.ford.com, 18EXLWEBPDFSPA).
+
+### Kia
+
+- Kia Telluride 2026 (searches showed 2025 and 2027 pages only)
+- Kia Sportage 2017, 2021, 2023, 2025
+- Kia Seltos 2023
+- Kia Soul 2014, 2015, 2017 to 2022, 2024 to 2026
+- Trims seen on Edmunds only, so no row: Sorento 2018 LX, SX Limited; 2019 L, S, EX Sport, SX Limited; 2024 LX, EX, X-Line EX, X-Line SX, X-Line SX Prestige; 2025 SX and the X-Lines; 2026 SX, the X-Lines, X-Pro SX Prestige. Telluride 2021 LX, S; 2024 LX, EX, SX, X-Lines, SX-Prestige trims; 2025 S, SX, X-Lines, SX-Prestige, EX X-Pro. Seltos 2024 and 2025 LX, S, X-Line; 2026 LX, S, EX. Each needs one cars.com page.
+- Sportage 18 in size changed: 235/55R18 for 2018 and 2019 (both guides), 225/55R18 for 2020 (Kia press page and cars.com). Checked on purpose; not a typo.
+- Sportage 2021, Edmunds only, no row: LX 225/60R17; S, EX 225/55R18; SX Turbo 245/45R19. cars.com list: https://www.cars.com/research/kia-sportage-2021/trims
+- Sportage 2018 and 2019: marked not complete because the EX Sport Appearance package has its own wheels with no size printed.
+- Sportage 2024: the Kia press page lists all seven gas trims. Marked not complete only because it does not cover Sportage Hybrid and Plug-in Hybrid. If the table treats those as separate models, these rows could be complete.
+- Telluride 2021: cars.com also lists 245/50R20 in the EX Premium Package (one guide only), so no row for it.
+- Sorento 2020: the Kia press page lists every trim; Edmunds agrees on standard sizes. The optional LX V6 18 in size is on the Kia page alone.
+- 2027 pages, not used: kia.com specs-compare for Sorento (even at the /2024/ address), Telluride and Seltos now show 2027 cars.
+- Failed at the site: kiamedia.com specifications for Sorento 2018, 2024, 2025; Telluride 2021, 2024; Sportage 2019; Soul 2020; auto-brochures.com Sportage 2020. The 2019 Sportage brochure gives wheel inches only.
+- Next leads, not opened: https://www.edmunds.com/kia/soul/2025/trims, https://www.cars.com/research/kia-soul-2025/specs/454692/ (LX), 454693 (S), 454694 (EX); https://www.cars.com/research/kia-soul-2024/specs/447484 (GT-Line); https://www.cars.com/research/kia-soul-2020/specs/405870/ (S); auto-brochures.com Soul 2017 to 2021 and Sportage 2023; https://www.edmunds.com/kia/sportage/2025/features-specs.
+
+### Volvo
+
+- XC60 2022: Volvo US manual page would not give its tire table; only B5 Momentum and B5 Inscription confirmed by two guides
+- XC60 2014: Volvo US manual page would not load; T6 (non R-Design) and optional wheels not confirmed
+- XC40 2023 to 2026: US manual addresses for 2024 and 2025 failed; 2023 and 2026 not opened
+- XC40 2022 trim names: not opened
+- Plug-in hybrid (T8, Recharge) and XC40 Recharge electric trims, all years: no confirmed row, see notes
+- XC60 2021, 2024, 2025 and XC90 2020, 2026, and XC60 2018 R-Design: Edmunds gave the wheel diameter by trim, not the tire size; the size is from the Volvo manual.
+- complete:true only for XC60 2016 and 2017: no plug-in version on Edmunds, every Edmunds trim matched, and every size Volvo approves has a row. Which 2017 trims could option larger wheels is not known. XC40 2019 and 2020 list every approved size too, but stay false because the 17, 20 and 21 in sizes have no trim named.
+- complete:false on years with a plug-in or electric version, because Volvo has a separate manual for those and it was not opened. The XC40 rows are from the regular XC40 manual, not the XC40 Recharge electric.
+- 2025 and 2026 XC90: Volvo lists only 20, 21 and 22 in sizes. 18 and 19 in are gone from its table.
+- Edmunds only, plug-in leads. XC60 T8 Momentum, R-Design, Inscription 2019-2020 235/55R19; T8 Polestar Engineered 2020, 2022, 2023, 2026 255/40R21; T8 2022 Inscription Expression 235/60R18, R-Design and Inscription 235/55R19; T8 2023 and 2026 Core 235/60R18, Plus 235/55R19, Ultimate or Ultra 255/45R20; 2026 T8 Ultra Black Edition 255/40R21.
+- Edmunds only, plug-in leads. XC90 T8 R-Design and Inscription 2016-2019 275/45R20; T8 Momentum 2018-2019 235/55R19; T8 Excellence 2017-2019 275/40R21; 2022 T8 Inscription Expression 235/55R19 (Extended Range 275/45R20), T8 R-Design and Inscription 275/45R20; 2023-2024 T8 Core and Plus 275/45R20, Ultimate 275/40R21; 2025 T8 Core and Plus 275/45R20, Ultra 275/40R21.
+- Edmunds only, 2022 XC60: B5 R-Design, B6 R-Design, B6 Inscription 235/55R19. cars.com pages that would confirm them: volvo-xc60-2022/specs/ ids 422517, 422512, 422514, 422515. 2014 XC60 T6 235/60R18: cars.com id 360295.
+- 2018 XC60 Inscription: Edmunds text says 20-inch wheels, but its table is blank and 2019 Inscription is 19 in. Not assigned; check cars.com ids 392786, 392787.
+- Unopened leads: volvocars.com/us/support/car/<model>/<year or NNw46>/article/<id>/ works when the market code of a search result is changed to us. Plug-in manual: xc90-recharge-plug-in-hybrid and xc40-recharge-pure-electric, same article id as the 2023 to 2026 rows. The US xc40-mild-hybrid page is for model year 2028, so not used.
+
+## Leads from the first round, make by make
+
+Pages opened, pages that would not load, and sizes seen on one site only. For Chevrolet, Ford, GMC, Kia, Ram and Volvo the lists above are newer.
 
 ### Audi, 2018 model year
 

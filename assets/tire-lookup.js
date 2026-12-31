@@ -126,6 +126,11 @@
     var names = modelNames(v);
     var o = [].find.call(md.options, function (x) { return x.value && names.indexOf(flat(x.value)) >= 0; });
     if (!o) { say('We could not match your model. Choose it from the list. If it is not there, ' + READ); return; }
+    // Ram sold two different 1500s side by side, and NHTSA calls both "1500". Only the driver can say which one it is.
+    if ([].some.call(md.options, function (x) { return x.value === o.value + ' Classic'; })) {
+      say('Two trucks were sold as the ' + o.value + ' that year, and they use different tires. Choose ' + o.value + ' or ' + o.value + ' Classic from the list, then your trim. Or ' + READ);
+      return;
+    }
     md.value = o.value; trims();
     var i = trimRow(v.trim);
     if (i >= 0) tr.value = String(i);
