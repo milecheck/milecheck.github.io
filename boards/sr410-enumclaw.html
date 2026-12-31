@@ -166,11 +166,11 @@ const PCFG={
   corridorLabel:"SR 410 · Enumclaw to Crystal Mountain, Washington", region:"Crystal Mountain",
   here:[47.1994,-121.9789], route:"SR 410", mile:_mp,
   condState:"WA", stateName:"Washington", towns:[{n:"Sumner",mp:10},{n:"Bonney Lake",mp:14},{n:"Buckley",mp:21},{n:"Enumclaw",mp:25},{n:"Greenwater",mp:46},{n:"Crystal Mtn Blvd",mp:57},{n:"Chinook Pass",mp:67}], tz:"America/Los_Angeles", dot:"WSDOT", alertRid:"SR 410", alertRe:/^(SR |US-? ?)?410$/, condNameRe:/410\b/,
+  dec:{name:"WEST OF HERE",short:"W"},
+  inc:{name:"EAST OF HERE",short:"E"},
   // Every winter WSDOT closes SR 410 from Crystal Mountain Boulevard (MP 57) east over Chinook Pass. That is past the
   // turn to the ski area, so it is not a closure of the road there. Same limits as scripts/lib/ski-past-turn.cjs.
   pastTurn:{mp:[57,90],place:"Crystal Mountain"},
-  dec:{name:"WEST OF HERE",short:"W"},
-  inc:{name:"EAST OF HERE",short:"E"},
   camBase:"https://api.milecheckapp.com/camera-image?state=WA&id=",
   // WSDOT has no cameras on SR 410 east of Enumclaw (checked 2026-10-25). Alerts cover the whole route.
   cameras:[
@@ -415,7 +415,8 @@ async function poll() {
       const known = mpOf(sl, "start") != null || mpOf(el, "end") != null, town = nearTown(mp);
       const span = known ? Math.round(hi) - Math.round(lo) >= 1 ? "mileposts " + Math.round(lo) + " to " + Math.round(hi) : "milepost " + Math.round(lo) : town ? "near " + town : "";
       const place = awayFrom ? span : ld && ld.length <= 40 ? ld : placeOf(t);
-      const impact = impactText(r), past = pastTurn(r, t + " " + impact, full);
+      const impact = impactText(r);
+      const past = pastTurn(r, t + " " + impact, full);
       return {
         kind: "alert",
         name: past ? "Winter closure past " + P.pastTurn.place : type + (place ? " \xB7 " + place : ""),
