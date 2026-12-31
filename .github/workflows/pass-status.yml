@@ -24,6 +24,9 @@ jobs:
       # Road conditions today pages (2026-12-11; add a state to the git add line below when data/road-today.json gets one): save a fresh reading for readers whose browser can't reach the live feed.
       # The pages re-read the feed live in the browser; this saved copy only shows (with an orange "Last updated") when that fails.
       - run: node scripts/gen-road-today-pages.mjs --bake || echo "::warning::road-today bake failed, pages keep the last saved reading"
+      # The page builder above rewrites pages without the shared script tag that every page carries.
+      # Put it back before the commit, so these pages match the rest of the site. Idempotent: no change, no commit.
+      - run: node scripts/add-sponsor-bar.mjs
       # Ads are off (data/ad-pages.json enabled:false, Leah 12/11): this strips any Mediavine markup a rewrite brings back, then verifies none is left.
       - run: node scripts/add-mediavine.mjs && (node scripts/check-mediavine.mjs || echo "::warning::Mediavine check failed")
       - name: Commit if changed
