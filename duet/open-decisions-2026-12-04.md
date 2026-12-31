@@ -22,38 +22,39 @@ Labels: **ready, no pick** (finished, clean, checks pass, she can merge it); **h
 2. **#314** Takes the corridor board TV sponsor spots off the site. The monthly sponsor spot is unchanged. **Ready, no pick.** Merge soon.
 3. **#311** VIN page: the "i" buttons are centered and the rows even. **Ready, no pick.** Two picks inside don't hold it up (shorter VIN paragraph; Roy and the "Make" arrow, see 9). Merge before 4. iPhone check after merge.
 4. **#316** Chain pages say to check the owner's manual first and no longer guess an axle for all-wheel drive (wording only, 164 live pages). **Ready, no pick.** Shares two files with #311 but merges cleanly in either order; no shared files with #312 or #314.
-5. **#[car table PR, number to come]** Chain finder car table gaps and VIN fill-in. Label to come. Merge after #311.
-6. **#317** Notes and a mockup data file: does your carmaker allow chains, and socks (two new files, nothing live changes). **Draw the mockup and show her first.** After the car table PR. Nothing listed as unchecked in it goes live.
-7. **#313** Mockup only: "Tell me when this pass closes" signup. **Her picks inside** (six). Build nothing until she picks. #282, #293 and #123 go before any closure alert is built.
-8. **#315** Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). **Needs her yes.**
-9. **#276** Store boards run the store's own ads (with app #400). After #314. Conflicts with main: redo on main and keep #314's removals. **Her picks inside** (five) and **needs her yes** on the offer wording and videos. Held until the partner page videos are replaced.
-10. **Roy and the "Make" arrow** (no PR yet). Pick 2 inside #311: A (my suggestion), B or C, with a picture. **Her picks inside.** Build her pick in its own PR after #310 merges. #311 gives the steps for A.
+5. **#318** Car table: fills the empty makes, and fills trim and tire size from the VIN (8 files). **Her picks inside** (three). After #316 and before #317; merges cleanly after #311 and #316. Real iPhone check after merging.
+6. **#[car table follow-up PR, number to come]** More makes (GMC, Ram) and more years. Goes right after #318.
+7. **#317** Notes and a mockup data file: does your carmaker allow chains, and socks (two new files, nothing live changes). **Draw the mockup and show her first.** After the car table PR. Nothing listed as unchecked in it goes live.
+8. **#313** Mockup only: "Tell me when this pass closes" signup. **Her picks inside** (six). Build nothing until she picks. #282, #293 and #123 go before any closure alert is built.
+9. **#315** Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). **Needs her yes.**
+10. **#276** Store boards run the store's own ads (with app #400). After #314. Conflicts with main: redo on main and keep #314's removals. **Her picks inside** (five) and **needs her yes** on the offer wording and videos. Held until the partner page videos are replaced.
+11. **Roy and the "Make" arrow** (no PR yet). Pick 2 inside #311: A (my suggestion), B or C, with a picture. **Her picks inside.** Build her pick in its own PR after #310 merges. #311 gives the steps for A.
 
 ### Then
 
-11. **#282** Donner and Echo: a trucks-only closure no longer shows as "Closed". **Ready, no pick.**
-12. **#293** Storm pages keep the road report fresh and say when it's old. **Needs her yes** on three new wordings. #282 and #293 both set `JS_V` to '2': use '3' for the second.
-13. **#299** Giant camera labels on the road boards at phone size. **Ready, no pick.**
-14. **#302** Ask Roy box drops the line about checking signs (17 files). **Ready, no pick.**
-15. **#310** Search icon, map zoom buttons, Roy and Chip in back, national camera links (Desktop's own). **Ready, no pick.**
-16. **#122** Two pages count views once in Analytics. **Ready, no pick.**
-17. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but it conflicts on 390 files: redo its two changes on main and regenerate.
-18. **#274** Mockup: road boards that work on a phone. Its first steps (iPhone fix, TV-size screenshots) need no pick. **Needs her yes** to build all nine.
-19. **#286** Camera map and Roy camera mockups. Code already live. **Her picks inside** (nine). Conflicts: take main's files.
-20. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
-21. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
-22. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
-23. **#292** Design ideas and mockups. **Her picks inside.**
-24. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it: **draw the mockup and show her first.**
-25. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
-26. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
-27. **#269** Car shipping article. **Needs her yes** (her review and three answers). Conflicts with main.
-28. **#297** Ski trip articles and gear cards (Desktop's own draft). **Needs her yes.** Conflicts on 359 files.
-29. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
-30. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
-31. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
-32. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
-33. **#20** (this one) last.
+12. **#282** Donner and Echo: a trucks-only closure no longer shows as "Closed". **Ready, no pick.**
+13. **#293** Storm pages keep the road report fresh and say when it's old. **Needs her yes** on three new wordings. #282 and #293 both set `JS_V` to '2': use '3' for the second.
+14. **#299** Giant camera labels on the road boards at phone size. **Ready, no pick.**
+15. **#302** Ask Roy box drops the line about checking signs (17 files). **Ready, no pick.**
+16. **#310** Search icon, map zoom buttons, Roy and Chip in back, national camera links (Desktop's own). **Ready, no pick.**
+17. **#122** Two pages count views once in Analytics. **Ready, no pick.**
+18. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but it conflicts on 390 files: redo its two changes on main and regenerate.
+19. **#274** Mockup: road boards that work on a phone. Its first steps (iPhone fix, TV-size screenshots) need no pick. **Needs her yes** to build all nine.
+20. **#286** Camera map and Roy camera mockups. Code already live. **Her picks inside** (nine). Conflicts: take main's files.
+21. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
+22. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
+23. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
+24. **#292** Design ideas and mockups. **Her picks inside.**
+25. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it: **draw the mockup and show her first.**
+26. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
+27. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
+28. **#269** Car shipping article. **Needs her yes** (her review and three answers). Conflicts with main.
+29. **#297** Ski trip articles and gear cards (Desktop's own draft). **Needs her yes.** Conflicts on 359 files.
+30. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
+31. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
+32. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
+33. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
+34. **#20** (this one) last.
 
 Other repos: app **#437** (private, website papers) and **#400** (with #276); privacy repo #3 clean, #5, #4 and #2 conflict.
 
@@ -165,7 +166,7 @@ Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/deskt
 
 ## Where things stand
 
-Dec 31, 1:05 AM Pacific: main at `09fd65704` (only a Storms page refresh since 12:45 AM). "Website: start here" added at the top, with #316 (chain pages wording fix). Chains and socks write-up is #317. Car table PR not open yet.
+Dec 31, 1:05 AM Pacific: main at `09fd65704` (only a Storms page refresh since 12:45 AM). "Website: start here" added at the top, with #316 (chain pages wording fix). Chains and socks write-up is #317. Car table is #318; its follow-up (more makes and years) is not open yet.
 
 Dec 31, 12:45 AM Pacific: main at `f9b840e36`. Merged since Dec 30: #301, #303 to #309 (Desktop's own). New open: #310 (Desktop's own), #311, #312, #313, #314, #315. #314 goes first. #123, #269, #276, #286 and #297 conflict.
 
