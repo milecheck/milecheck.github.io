@@ -8,7 +8,7 @@ Files here: `pass-page.html` (the pass page, tap through every state), `emails.h
 
 **My suggestion: don't launch this as a fast closure email. Build the same button as a phone alert in the app first.**
 
-- An email would reach people about 10 to 30 minutes after the road closes at best, and in California closer to an hour. WSDOT says avalanche control usually lasts 30 minutes to two hours [1], so some closures would be over before the email is read.
+- An email would reach people about 10 to 30 minutes after the road closes at best, and in California closer to an hour. WSDOT says avalanche control delays are typically 30 minutes to two hours, longer in severe weather [1], so some closures would be over before the email is read.
 - WSDOT already does this better for I-90. It ended its I-90 texts on Aug 31, 2026 and moved them to phone alerts in its own app [2]. It also sends pass emails [3]. Colorado has I-70 texts [4] and Caltrans has phone alerts [5].
 - Email suits something slower, like a Thursday "what to expect on the pass this weekend". Being 20 minutes late doesn't matter there. That people want it is a guess.
 
