@@ -56,6 +56,13 @@
         var w = doc.createElement('span'); w.className = 'mc-ts-wrap'; w.appendChild(cycler());
         var t = inner.querySelector('.mc-nav-toggle, .nav-toggle');
         inner.insertBefore(w, t || null);
+        // Older header (passes, corridors, some articles): the same search icon site-nav.js adds to the main header.
+        if (t && t.classList.contains('nav-toggle') && !inner.querySelector('.mc-find-old')) {
+          var f2 = doc.createElement('a');
+          f2.className = 'mc-find-old'; f2.href = '/search/'; f2.setAttribute('aria-label', 'Search cameras, roads and passes');
+          f2.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>';
+          inner.insertBefore(f2, t);
+        }
       }
     }
     sync();

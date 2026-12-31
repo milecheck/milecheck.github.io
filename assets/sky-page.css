@@ -5,7 +5,8 @@
 html body{background:linear-gradient(#e3eff6,#f4f8fa 900px,#edf4f7);color:var(--sky-ink);position:relative;overflow-x:clip;display:flow-root;font-family:'IBM Plex Sans',system-ui,sans-serif}
 .sky-band{position:absolute;top:0;left:0;right:0;height:400px;z-index:0;overflow:hidden;display:block;-webkit-mask:linear-gradient(#000 calc(100% - 54px),transparent);mask:linear-gradient(#000 calc(100% - 54px),transparent)}
 .sky-band img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
-body>*:not(.sky-band):not(script):not(style):not(.skip-link){position:relative;z-index:1}
+/* No weight (:where), so anything pinned to the screen by its own style (Ask Roy, Chip in, notices) stays pinned. */
+:where(body>*:not(.sky-band):not(script):not(style):not(.skip-link)){position:relative;z-index:1}
 #main-content h1,#main-content h2,.rc-body h2,.rc-body h3,.st-grid h2,.cta h3,.cl-cta h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;text-transform:none;text-wrap:balance}
 /* sponsor strip */
 .mc-sponsor-bar{background:#0B1420!important;color:#fff;padding:4px 16px;font-size:14px;line-height:1.4;text-align:center}

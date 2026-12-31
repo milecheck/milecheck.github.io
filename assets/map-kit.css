@@ -376,3 +376,5 @@ html .co-card .cc-meta ~ a > .cc-img,html .sk-card .cc-meta ~ a > .cc-img{backgr
 .cm-wind i{top:22px;}
 /* Page styles cap svg at 100% of its box, and a map pane is 0 wide, so the warning areas were drawn at no size. */
 .leaflet-container .leaflet-mcWarn-pane svg{max-width:none!important;max-height:none!important;width:auto;}
+/* + and - on every map, phones too (Leah, 2026-12-30). Older pages hid them on phones. */
+html .leaflet-container .leaflet-control-zoom{display:block!important;}
