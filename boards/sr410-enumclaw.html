@@ -51,6 +51,11 @@
   .bhd .dir{font-size:2.4vh;font-weight:900;letter-spacing:.04em}
   .bhd.west .dir{color:var(--green)}.bhd.east .dir{color:var(--blue)}
   .bhd .to{font-size:2.1vh;font-weight:700;color:var(--dim)}
+  .quiet{flex:1;min-height:0;display:flex;gap:.8vw;padding:1.2vh 1vw}
+  .camslot{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;border-radius:1vh;background:#e4dfd1;border:1px solid var(--line)}
+  .camslot img{position:absolute;top:0;left:0;width:100%;height:calc(100% - 5.6vh);object-fit:contain;display:block}
+  .camslot .hc{position:absolute;left:0;right:0;bottom:0;height:5.6vh;display:flex;flex-direction:column;justify-content:center;padding:0 .8vw;background:#11130f;color:#fff;line-height:1.2}
+  .camslot .hc b{font-size:2vh;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.camslot .hc .mi{font-size:1.8vh;color:#d8d3c5;font-weight:700;white-space:nowrap}
   .rows{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
   .row{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1vw;padding:0 1.4vw;border-bottom:1px solid var(--line)}
   .row:nth-child(even){background:#faf8f1}
@@ -109,6 +114,8 @@ body.noinset{padding:1.8vh 2vw}
   .boards{grid-template-columns:1fr;flex:none}
   .top>*,.boards>*,.board,.statusbox{min-width:0;max-width:100%}.statusbox .sv,.statusbox .sd,.statusbox .sl{overflow-wrap:anywhere}.row{grid-template-columns:minmax(0,1fr) auto}
   .bhd{padding:12px 14px;flex-wrap:wrap;gap:4px}.bhd .dir{font-size:20px}.bhd .to{font-size:15px}
+  .quiet{padding:12px;gap:8px}.quiet .camslot{height:calc(38vw + 46px)}.camslot .hc{height:46px;padding:0 12px}.camslot img{height:calc(100% - 46px)}
+  .camslot .hc b{font-size:15px}.camslot .hc .mi{font-size:14px}
   .rows{overflow:visible}.row,.row.alert-row{flex:none;padding:12px 14px;min-height:56px}
   .row .nm,.row.alert-row .nm{font-size:18px;white-space:normal}.row .impact,.row .nm .sub,.row.alert-row .nm .sub{font-size:15px}
   .row .delay-note{font-size:14px}.row .detail-counter{font-size:13px}.row .nm .cam-line{font-size:14px;white-space:normal}
@@ -161,6 +168,9 @@ const PCFG={
   condState:"WA", stateName:"Washington", towns:[{n:"Sumner",mp:10},{n:"Bonney Lake",mp:14},{n:"Buckley",mp:21},{n:"Enumclaw",mp:25},{n:"Greenwater",mp:46},{n:"Crystal Mtn Blvd",mp:57},{n:"Chinook Pass (closed in winter)",mp:67}], tz:"America/Los_Angeles", dot:"WSDOT", alertRid:"SR 410", alertRe:/^(SR |US-? ?)?410$/, condNameRe:/410\b/,
   dec:{name:"WEST OF HERE",short:"W"},
   inc:{name:"EAST OF HERE",short:"E"},
+  // Every winter WSDOT closes SR 410 from Crystal Mountain Boulevard (MP 57) east over Chinook Pass. That is past the
+  // turn to the ski area, so it is not a closure of the road there. Same limits as scripts/lib/ski-past-turn.cjs.
+  pastTurn:{mp:[57,90],place:"Crystal Mountain"},
   camBase:"https://api.milecheckapp.com/camera-image?state=WA&id=",
   // WSDOT has no cameras on SR 410 east of Enumclaw (checked 2026-10-25). Alerts cover the whole route.
   cameras:[
@@ -327,6 +337,13 @@ function mpOf(loc, k) {
   const raw = (_a = loc[k + "-mile-marker"]) != null ? _a : loc[k + "-milepost"];
   return raw !== "" && raw != null && isFinite(+raw) && +raw > 0 ? +raw : null;
 }
+// A winter closure that lies wholly past the board's turnoff: shown as a report, not as this road being closed.
+// One that starts below the turn, covers it, or lacks a mile marker stays a red closure.
+function pastTurn(r, t, full) {
+  const q = P.pastTurn, L = r.location || {}, a = mpOf(L["start-location"] || {}, "start"), b = mpOf(L["end-location"] || {}, "end");
+  if (!q || !full || !a || !b || P.mile >= q.mp[0] || !/\b(?:season|winter)/i.test(t)) return false;
+  return Math.min(a, b) >= q.mp[0] && Math.max(a, b) <= q.mp[1] && Math.max(a, b) > q.mp[0];
+}
 async function poll() {
   try {
     const [cond, inc] = await Promise.all([
@@ -367,18 +384,20 @@ async function poll() {
       const ld = String(sl["location-desc"] || "").replace(/^I-?\d+,?\s*/i, "").trim();
       const place = ld && ld.length <= 40 ? ld : placeOf(t);
       const impact = impactText(r);
+      const past = pastTurn(r, t + " " + impact, full);
       return {
         kind: "alert",
-        name: type + (place ? " \xB7 " + place : ""),
+        name: past ? "Winter closure past " + P.pastTurn.place : type + (place ? " \xB7 " + place : ""),
         mp,
-        stop: full && !future,
+        stop: full && !future && !past,
+        past: past && !future,
         future,
         when: future ? schedText(start, end) : "",
         dir: dirOf(r, t),
         upd: ago(updated),
         details: detailPages(impact),
         delayMissing: !/\bdelay|\btravel time|\bwait time/i.test(impact),
-        st: full ? "stop" : "warn"
+        st: full && !past ? "stop" : "warn"
       };
     }).filter(Boolean);
     const closed = alerts.filter((a) => a.stop).sort((a, b) => Math.abs(a.mp - P.mile) - Math.abs(b.mp - P.mile))[0];
@@ -409,7 +428,7 @@ async function poll() {
     } else {
       sv.className = "sv ok";
       sv.textContent = "NO CLOSURES REPORTED";
-      sd.textContent = P.dot + " reports no current closures on " + P.route + " within " + NEAR_MI + " mi";
+      sd.textContent = P.dot + " reports no current closures on " + P.route + (alerts.some((a) => a.past) ? " as far as " + P.pastTurn.place + ". Past it, the road is closed for the winter." : " within " + NEAR_MI + " mi");
     }
     const cams = P.cameras.filter((c) => Math.abs(c.mp - P.mile) <= NEAR_MI).map((c) => ({ kind: "cam", name: c.name, mp: c.mp, file: c.file }));
     const side = (f) => {
@@ -455,9 +474,9 @@ function renderRows(elId, list, side) {
   rowCams[elId] = sideCams.length ? "Cameras: " + sideCams.join(" \xB7 ") : "";
   if (!total) {
     delete rowFrames[elId];
-    el.innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 22px">' + list.slice(0, 2).map((x) => {
+    el.innerHTML = '<div class="quiet">' + list.slice(0, 2).map((x) => {
       const d = Math.round(Math.abs(x.mp - P.mile));
-      return '<div style="position:relative;border-radius:10px;overflow:hidden;background:#1d1d1a;aspect-ratio:4/3"><img src="' + CAM_BASE + encodeURIComponent(x.file) + "&t=" + Math.floor(Date.now() / 6e4) + `" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.visibility='hidden'"><div style="position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:20px">\u{1F4F7} ` + escapeText(x.name) + ' <span style="opacity:.8;font-weight:500">\xB7 ' + (d < 1 ? "here" : d + " mi") + "</span></div></div>";
+      return '<div class="camslot"><img src="' + CAM_BASE + encodeURIComponent(x.file) + "&t=" + Math.floor(Date.now() / 6e4) + `" alt="" onerror="this.style.visibility='hidden'"><div class="hc"><b>` + escapeText(x.name) + '</b><span class="mi">' + (d < 1 ? "here" : d + " mi") + "</span></div></div>";
     }).join("") + "</div>";
     return;
   }
