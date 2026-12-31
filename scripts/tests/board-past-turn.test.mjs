@@ -18,8 +18,8 @@ const closed = (a, b, text = 'SR 410 is closed in both directions. The road is c
 
 async function board(incidents, { mp = 25, surface = '' } = {}) {
   const els = {};
-  const el = (id) => els[id] || (els[id] = { id, textContent: '', innerHTML: '', className: '', style: {}, classList: { add() {} }, addEventListener() {}, appendChild() {}, querySelectorAll: () => [] });
-  const ctx = { console, URLSearchParams, Date, Math, JSON, Promise, encodeURIComponent, isFinite, parseFloat, AbortController,
+  const el = (id) => els[id] || (els[id] = { id, textContent: '', innerHTML: '', className: '', style: {}, classList: { add() {}, remove() {}, toggle() {} }, addEventListener() {}, appendChild() {}, removeChild() {}, dataset: {}, children: [], querySelector: (q) => (q === '.hc' ? {} : null), querySelectorAll: (q) => (/camslot$/.test(q) ? [el('slotA'), el('slotB')] : []) });
+  const ctx = { console, URLSearchParams, Date, Math, JSON, Promise, encodeURIComponent, isFinite, parseFloat, AbortController, Image: class {}, matchMedia: () => ({ matches: false, addEventListener() {} }),
     location: { search: '?mp=' + mp }, setInterval() {}, setTimeout: () => 0, clearTimeout() {},
     document: { getElementById: el, createElement: () => el('new' + Math.random()), body: el('body'), querySelectorAll: () => [], addEventListener() {} },
     fetch: async (u) => ({ ok: true, json: async () => String(u).includes('/incidents') ? { 'incident-reports': incidents } : { 'road-weather-reports': surface ? [{ 'location-name': 'SR 410', 'road-surface-condition': surface }] : [] } }) };
