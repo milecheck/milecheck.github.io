@@ -38,6 +38,8 @@ Privacy repo: #3 is clean. #5, #4 and #2 conflict with main.
 
 App repo (private): **#437** Website papers kept private. Merge or close, her call.
 
+Sponsor notes: app PR #437.
+
 **Search index:** for #269, #276 and #297 (and again for each one after the first), merge main into the branch, take main's `search-index.json`, run `node scripts/build-search-index.mjs`, commit, and let the checks run.
 
 ### Needs her pick
