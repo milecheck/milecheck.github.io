@@ -2,15 +2,66 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 31, 2026, 12:45 AM)
+# Website: everything open from Duet (updated Dec 31, 2026, 1:05 AM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
-## Merge list (Dec 31, 12:45 AM Pacific): start here
+## Website: start here
+
+Checked on GitHub Dec 31, 1:05 AM Pacific, main at `09fd65704`. Every open website PR, in merge order, one line each. Hand Desktop this PR (#20); it is the one index.
+
+- Leah merges everything herself. Duet never merges, deploys, closes or deletes.
+- Visible changes are shown to Leah before they're built. A mockup is not a yes.
+- Nothing marked unverified goes live.
+
+Labels: **ready, no pick** (finished, clean, checks pass, she can merge it); **her picks inside** (the PR lists her choices, build nothing until she picks); **draw the mockup and show her first**; **needs her yes**.
+
+### Tonight's group (first)
+
+1. **#312** The storms and road conditions jobs keep the shared page script tag on the 15 pages they rebuild. **Ready, no pick.** After merge, check each job's next run.
+2. **#314** Takes the corridor board TV sponsor spots off the site. The monthly sponsor spot is unchanged. **Ready, no pick.** Merge soon.
+3. **#311** VIN page: the "i" buttons are centered and the rows even. **Ready, no pick.** Two picks inside don't hold it up (shorter VIN paragraph; Roy and the "Make" arrow, see 9). Merge before 4. iPhone check after merge.
+4. **#316** Chain pages say to check the owner's manual first and no longer guess an axle for all-wheel drive (wording only, 164 live pages). **Ready, no pick.** Shares two files with #311 but merges cleanly in either order; no shared files with #312 or #314.
+5. **#[car table PR, number to come]** Chain finder car table gaps and VIN fill-in. Label to come. Merge after #311.
+6. **#[chains and socks PR, number to come]** Chains and socks: what each carmaker allows. Label to come.
+7. **#313** Mockup only: "Tell me when this pass closes" signup. **Her picks inside** (six). Build nothing until she picks. #282, #293 and #123 go before any closure alert is built.
+8. **#315** Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). **Needs her yes.**
+9. **#276** Store boards run the store's own ads (with app #400). After #314. Conflicts with main: redo on main and keep #314's removals. **Her picks inside** (five) and **needs her yes** on the offer wording and videos. Held until the partner page videos are replaced.
+10. **Roy and the "Make" arrow** (no PR yet). Pick 2 inside #311: A (my suggestion), B or C, with a picture. **Her picks inside.** Build her pick in its own PR after #310 merges. #311 gives the steps for A.
+
+### Then
+
+11. **#282** Donner and Echo: a trucks-only closure no longer shows as "Closed". **Ready, no pick.**
+12. **#293** Storm pages keep the road report fresh and say when it's old. **Needs her yes** on three new wordings. #282 and #293 both set `JS_V` to '2': use '3' for the second.
+13. **#299** Giant camera labels on the road boards at phone size. **Ready, no pick.**
+14. **#302** Ask Roy box drops the line about checking signs (17 files). **Ready, no pick.**
+15. **#310** Search icon, map zoom buttons, Roy and Chip in back, national camera links (Desktop's own). **Ready, no pick.**
+16. **#122** Two pages count views once in Analytics. **Ready, no pick.**
+17. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but it conflicts on 390 files: redo its two changes on main and regenerate.
+18. **#274** Mockup: road boards that work on a phone. Its first steps (iPhone fix, TV-size screenshots) need no pick. **Needs her yes** to build all nine.
+19. **#286** Camera map and Roy camera mockups. Code already live. **Her picks inside** (nine). Conflicts: take main's files.
+20. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
+21. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
+22. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
+23. **#292** Design ideas and mockups. **Her picks inside.**
+24. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it: **draw the mockup and show her first.**
+25. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
+26. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
+27. **#269** Car shipping article. **Needs her yes** (her review and three answers). Conflicts with main.
+28. **#297** Ski trip articles and gear cards (Desktop's own draft). **Needs her yes.** Conflicts on 359 files.
+29. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
+30. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
+31. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
+32. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
+33. **#20** (this one) last.
+
+Other repos: app **#437** (private, website papers) and **#400** (with #276); privacy repo #3 clean, #5, #4 and #2 conflict.
+
+## Detail behind the start list (Dec 31)
 
 Leah, Dec 29, 1:51 PM: "Send all outstanding to PRs". That's not a yes to merge, close or deploy anything. Leah merges; Duet never does. This list replaces the older start lists (Dec 25 and Dec 28). Checked on GitHub Dec 31 at 12:45 AM, main at `f9b840e36`.
 
-### Website, in merge order
+### Notes per PR (written Dec 31, 12:45 AM; the order in "Website: start here" wins)
 
 1. **#314** Take the corridor board TV sponsor spots off the site (draft, 11 files). **Ready, no pick. Merge soon.** Owner decision pending on board sponsor spots, so they come off the site for now. Stands alone, clean, checks pass. The $1,499 monthly sponsor is unchanged. `/sponsor/boards/` stays as a demo page with no prices. After merge, open `/sponsor/` and `/sponsor/boards/` on a phone.
 2. **#282** Donner and Echo: stop showing a trucks-only closure as "Closed". Clean with main, checks pass.
@@ -113,6 +164,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Dec 31, 1:05 AM Pacific: main at `09fd65704` (only a Storms page refresh since 12:45 AM). "Website: start here" added at the top, with #316 (chain pages wording fix). Car table and chains and socks write-up PRs not open yet.
 
 Dec 31, 12:45 AM Pacific: main at `f9b840e36`. Merged since Dec 30: #301, #303 to #309 (Desktop's own). New open: #310 (Desktop's own), #311, #312, #313, #314, #315. #314 goes first. #123, #269, #276, #286 and #297 conflict.
 
