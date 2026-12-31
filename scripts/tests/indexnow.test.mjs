@@ -176,9 +176,9 @@ test('automation is restricted to successful Pages builds and checks out the bui
   assert.match(workflow, /on:\s*\n\s+page_build:/);
   assert.match(workflow, /github\.event\.build\.status == 'built'/);
   assert.match(workflow, /ref: \$\{\{ github\.event\.build\.commit \}\}/);
-  assert.match(workflow, /fetch-depth: 2/);
+  assert.match(workflow, /fetch-depth: 0\n/, 'Full history: it diffs from the last submitted commit, not only BUILT_SHA^');
   assert.match(workflow, /contents: read/);
   assert.match(workflow, /persist-credentials: false/);
-  assert.match(workflow, /--from "\$\{BUILT_SHA\}\^" --to "\$BUILT_SHA" --submit/);
-  assert.doesNotMatch(workflow, /\bschedule:|\bpush:|contents: write|fetch-depth: 0/);
+  assert.match(workflow, /--from "\$FROM" --to "\$BUILT_SHA" --submit/);
+  assert.doesNotMatch(workflow, /\bschedule:|\bpush:|contents: write/);
 });
