@@ -38,8 +38,8 @@
     .cp h2{font-size:21px;margin:26px 0 6px}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
@@ -180,6 +180,7 @@
           <li><a href="/cameras/washington/">Washington cameras</a></li>
           <li><a href="/cameras/oregon/">Oregon cameras</a></li>
           <li><a href="/cameras/california/">California cameras</a></li>
+          <li><a href="/cameras/colorado/">Colorado cameras</a></li>
           <li><a href="/cameras/utah/">Utah cameras</a></li>
           <li><a href="/cameras/idaho/">Idaho cameras</a></li>
           <li><a href="/cameras/montana/">Montana cameras</a></li>
@@ -318,7 +319,7 @@
   </footer>
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
 <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
-<script>(function(){if(!window.L)return;var m=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([39.0618,-95.6792],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);L.circleMarker([39.0618,-95.6792],{radius:9,color:'#fff',weight:3,fillColor:'#8a5a00',fillOpacity:1}).addTo(m);})();</script>
+<script>(function(){if(!window.L)return;var m=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([39.0618,-95.6792],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);window.addEventListener('load',function(){L.circleMarker([39.0618,-95.6792],{mi:'partial',radius:9,color:'#fff',weight:3,fillColor:'#8a5a00',fillOpacity:1}).addTo(m);});})();</script>
 <script src="/assets/support-card.js" defer></script>
 </body>
 </html>

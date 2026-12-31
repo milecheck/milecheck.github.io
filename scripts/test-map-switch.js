@@ -7,8 +7,10 @@ const ctx = (path, extra) => Object.assign({ path, override: null, bucket: 0 }, 
 let n = 0;
 const t = (name, got, engine, reason) => { assert.strictEqual(got.engine, engine, name + ' engine ' + JSON.stringify(got)); if (reason) assert.strictEqual(got.reason, reason, name + ' reason'); n++; };
 
-// shipped config: every group old map, whatever the bucket
-['/road-conditions/washington/', '/cameras/washington/', '/passes/blewett/', '/corridors/i-90/', '/ski/crystal-mountain/', '/bridges/alabama/', '/ferries/x/', '/', '/report/'].forEach((p) => t('default ' + p, decide(shipped, ctx(p)), 'esri'));
+// shipped config: state road pages and closures on our map (12/30), Canada and every other group on the old one
+['/road-conditions/washington/', '/road-conditions/hawaii/', '/closures/', '/closures/us-101-hoh-river-bridge/'].forEach((p) => t('ours ' + p, decide(shipped, ctx(p)), 'own', 'group-own'));
+['/road-conditions/', '/road-conditions/canada/', '/road-conditions/alberta/', '/road-conditions/british-columbia/', '/road-conditions/manitoba/'].forEach((p) => t('Canada stays ' + p, decide(shipped, ctx(p)), 'esri', 'page-off'));
+['/cameras/washington/', '/passes/blewett/', '/corridors/i-90/', '/ski/crystal-mountain/', '/bridges/alabama/', '/ferries/x/', '/', '/report/'].forEach((p) => t('default ' + p, decide(shipped, ctx(p)), 'esri'));
 t('override own works', decide(shipped, ctx('/passes/blewett/', { override: 'own' })), 'own', 'override-own');
 t('override own cannot beat pageOff', decide((() => { const c = clone(shipped); c.groups.passes.pageOff = ['/passes/blewett/']; return c; })(), ctx('/passes/blewett/', { override: 'own' })), 'esri', 'page-off');
 t('override own cannot beat state list', decide((() => { const c = clone(shipped); c.groups['road-conditions'].states = ['oregon']; return c; })(), ctx('/road-conditions/washington/', { override: 'own' })), 'esri', 'state-off');
@@ -40,14 +42,27 @@ const nev = clone(on); nev.groups.passes.neverEsri = false;
 assert.strictEqual(decide(nev, ctx('/passes/blewett/')).neverEsri, false); n++;
 // the shipped file must keep the safe defaults
 assert.strictEqual(shipped.killSwitch, false);
-Object.keys(shipped.groups).forEach((g) => { assert.strictEqual(shipped.groups[g].engine, g === 'group1' ? 'own' : 'esri', g); assert.strictEqual(shipped.groups[g].neverEsri, g === 'group1' ? false : true, g); n++; });
+const OURS = ['group1', 'road-conditions', 'closures']; // pages on our map get the old one back if ours fails
+Object.keys(shipped.groups).forEach((g) => { assert.strictEqual(shipped.groups[g].engine, OURS.includes(g) ? 'own' : 'esri', g); assert.strictEqual(shipped.groups[g].neverEsri, !OURS.includes(g), g); n++; });
 // group 1: exactly these 10 pages are on our map; their neighbours and parents are not
 const g1 = shipped.groups.group1.paths;
 assert.strictEqual(g1.length, 10); n++;
 g1.forEach((p) => t('group1 on ' + p, decide(shipped, ctx(p)), 'own', 'group-own'));
-['/bridges/washington/', '/cameras/washington/', '/cameras/', '/road-conditions/oregon/', '/passes/snoqualmie/', '/ski/crystal-mountain/'].forEach((p) => t('group1 neighbour off ' + p, decide(shipped, ctx(p)), 'esri'));
+['/bridges/washington/', '/cameras/washington/', '/cameras/', '/passes/snoqualmie/', '/ski/crystal-mountain/'].forEach((p) => t('group1 neighbour off ' + p, decide(shipped, ctx(p)), 'esri'));
 const gk = clone(shipped); gk.killSwitch = true;
 g1.forEach((p) => t('group1 kill ' + p, decide(gk, ctx(p)), 'esri', 'kill-switch'));
 const gp = clone(shipped); gp.groups.group1.pageOff = [g1[0]];
 t('group1 pageOff', decide(gp, ctx(g1[0])), 'esri', 'page-off');
+// start-up watcher: only time on screen counts, each step gets its own clock, and the stalled step is named
+const { watcher, STEPS } = require('../assets/map-switch.js');
+const run = (steps) => { const out = []; const w = watcher(8000, (s) => out.push(s)); steps(w); return { w, out }; };
+let r = run((w) => { w.next('start-map'); for (let i = 0; i < 400; i++) w.tick(250, true); }); // 100 s in a background tab
+assert.deepStrictEqual(r.out, []); assert.strictEqual(r.w.hiddenMs, 100000); n++;
+r = run((w) => { w.next('start-map'); for (let i = 0; i < 400; i++) w.tick(250, true); for (let i = 0; i < 40; i++) w.tick(250, false); });
+assert.deepStrictEqual(r.out, ['start-map']); n++;
+r = run((w) => { STEPS.slice(0, 4).forEach((s) => { w.next(s); for (let i = 0; i < 28; i++) w.tick(250, false); }); w.stop(); }); // 4 slow steps of 7 s each
+assert.deepStrictEqual(r.out, []); n++;
+r = run((w) => { STEPS.forEach((s) => { w.next(s); for (let i = 0; i < 28; i++) w.tick(250, false); }); }); // never longer than 4 times the limit in all
+assert.strictEqual(r.out.length, 1); assert.strictEqual(r.w.total, 32000); n++;
+r = run((w) => { w.next('first-tile'); w.next('load-pmtiles'); }); assert.strictEqual(r.w.step, 'first-tile'); n++;
 console.log('map-switch decision tests: ' + n + ' passed');

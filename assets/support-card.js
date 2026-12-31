@@ -5,7 +5,7 @@
   if (!ENABLED) return;
   var ASK = 'https://api.milecheckapp.com/assistant';
   var D = document, W = window, DAY = 864e5, WAIT = 15, NOW = Date.now();
-  var IMG = NOW < Date.parse('2026-12-31T23:59:59-08:00') ? '/assets/roy-santa.webp' : '/assets/roy-support.webp';
+  var IMG = '/assets/roy-winter.webp';
   var storageOk = true;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
@@ -139,7 +139,12 @@
         es.forEach(function (e) { var i = clearSet.indexOf(e.target); if (e.isIntersecting && i < 0) clearSet.push(e.target); if (!e.isIntersecting && i >= 0) clearSet.splice(i, 1); });
         [tab, fab].forEach(function (x) { if (x) x.classList.toggle('mcs-clear', clearSet.length > 0); });
       }, { rootMargin: '-' + Math.max(0, W.innerHeight - 170) + 'px 0px 0px 0px' });
-      Array.prototype.forEach.call(D.querySelectorAll('.sk-legend,.co-legend,.rc-legend,.co-app,.leaflet-control-attribution' + (W.innerWidth >= 600 ? ',.leaflet-container' : '')), function (n) { io.observe(n); });
+      Array.prototype.forEach.call(D.querySelectorAll('.sk-legend,.co-legend,.rc-legend,.co-app,.leaflet-control-attribution' + (W.innerWidth >= 600 ? ',.leaflet-container' : '')), function (n) {
+        // A map narrower than the page leaves room beside it, so the corners stay.
+        var r = n.getBoundingClientRect();
+        if (W.innerWidth >= 600 && n.classList.contains('leaflet-container') && r.left >= 80 && W.innerWidth - r.right >= 80) return;
+        io.observe(n);
+      });
     }
     function hideCorners() { [tab, fab].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); tab = fab = null; }
     // Both step aside while the reader scrolls down, so they never sit on the text being read.
@@ -228,9 +233,18 @@
         fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
-            out.textContent = j.code === 'daily_limit' ? '' : (j.summary || j.error || 'Roy could not answer right now.');
+            // 12/29: the Worker sends a list of links and may send no sentence (j.text === ''). Older Workers send page only.
+            var list = Array.isArray(j.links) ? j.links : (j.page ? [j.page] : []);
+            var hasList = Array.isArray(j.links);
+            out.textContent = j.code === 'daily_limit' ? '' : (hasList ? (j.text || '') : (j.summary || j.error || 'Roy could not answer right now.'));
             if (j.code === 'daily_limit') out.hidden = true;
-            if (j.page && j.page.url) { var a = D.createElement('a'); a.href = j.page.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'See ' + j.page.title + ' \u2192'; out.appendChild(D.createElement('br')); out.appendChild(a); }
+            for (var li = 0; li < list.length; li++) {
+              var l = list[li];
+              if (!l || !l.url || !/^(https:\/\/milecheckapp\.com\/|\/(?!\/))/.test(l.url)) continue;
+              var a = D.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (hasList ? '' : 'See ') + l.title + ' \u2192';
+              if (out.firstChild || li > 0) out.appendChild(D.createElement('br'));
+              out.appendChild(a);
+            }
             if (j.code === 'daily_limit') { ls('mc_roy_limit', new Date().toDateString()); limit(); } else count(j);
           })
           .catch(function () { out.textContent = 'Roy could not answer right now.'; })

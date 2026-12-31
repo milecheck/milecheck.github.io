@@ -26,7 +26,7 @@
   }
   function link(href, text) { return '<a href="' + esc(href) + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + ' style="color:#0f7a4f;font-weight:700">' + esc(text) + '</a>'; }
   var JUNK = /^(unknown|n\/a|no current information available\.?)$/i;
-  function clean(x, n) { return String(x || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 140); }
+  function clean(x, n) { return String(x || '').replace(/&#0?39;|&apos;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 140); }
   function useful(x) { var t = clean(x, 80).replace(/\.$/, ''); return t && !JUNK.test(t) ? t : ''; }
   // ---- Is it closed now? (2026-12-23) ------------------------------------------------------------------
   // WSDOT's Stevens Pass line on Dec 23 ended "...an extended closure become necessary", part of a notice about a

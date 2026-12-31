@@ -52,7 +52,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;} .co-layer input:checked+.co-sw.plow{background:#0369A1;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;} .co-layer input:checked+.co-sw.plow{background:#0369A1;}
     .co-layer input:checked+.co-sw::after{left:16px;}
     .co-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
     .plow-icon{color:#0369A1;font-size:20px;line-height:22px;text-align:center;text-shadow:0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;font-weight:900;}
@@ -101,8 +101,8 @@
     @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:62px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261215pilot" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -152,6 +152,7 @@
     <p id="camera-route-note" role="status" style="font-size:14px;margin:8px 0">Highway choices load with the camera feed.</p>
   </div>
 <!-- camera-route:end -->
+  <!-- national-cams:start --><p class="co-wrap" style="margin-bottom:6px;font-size:15px"><a href="/cameras/" target="_blank" rel="noopener" style="color:#00704A;font-weight:600;display:inline-flex;align-items:center;min-height:44px">US and Canada camera map</a></p><!-- national-cams:end -->
   <div class="co-wrap">
     <div style="position:relative;">
       <div id="comap"></div>

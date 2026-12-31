@@ -70,7 +70,7 @@ var map;
    clear(camera);state.items=items;state.retrieved=Date.now();
    if(camera)showMore();
    else {status.textContent=(items.length?items.length+' matching I-75 DOT reports returned.':'No matching I-75 reports returned by '+config.dot+'.')+retrievedText(state);items.forEach(record=>list.append(card(record,false)));}
-   if(map)items.forEach(record=>{root.L.circleMarker(record.point,{radius:camera?5:7,color:camera?'#0f7a4f':'#b45309',fillOpacity:.85}).bindPopup(()=>card(record,camera),{maxHeight:300,maxWidth:320}).addTo(camera?cameraLayer:alertLayer);});
+   if(map)items.forEach(record=>{root.L.circleMarker(record.point,{radius:camera?5:7,color:camera?'#5b7083':'#b45309',fillOpacity:.85}).bindPopup(()=>card(record,camera),{maxHeight:300,maxWidth:320}).addTo(camera?cameraLayer:alertLayer);});
   }catch{
    if(version!==requestVersion)return;
    clear(camera);state.items=[];status.className='sc-error';status.textContent=(camera?'Camera feed':'DOT report feed')+' unavailable. '+(state.retrieved?'Refresh failed; earlier records have been removed. Last successful retrieval '+new Date(state.retrieved).toLocaleString()+'. ':'')+'Check '+config.dot+' using the official link above.';
