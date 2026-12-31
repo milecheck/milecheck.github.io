@@ -1,0 +1,120 @@
+{
+ "note": "Not used by any live page. Each row was read in the carmaker's own document. A size that is not listed has NO answer: never guess from a nearby size or year.",
+ "join": "make + model + year (from <= year <= to) + size. Same make, model and size spelling as data/tire-sizes.json. trim narrows it when the VIN gives one.",
+ "sources": {
+  "audi-2018-05": {
+   "title": "Audi MY 2018 Tire Chain Information, May 2018",
+   "market": "US (Audi of America, filed with NHTSA)",
+   "url": "https://static.nhtsa.gov/odi/tsbs/2018/MC-10145010-9999.pdf",
+   "read": "2026-12-31",
+   "row_page": 5
+  }
+ },
+ "rules": [
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "Q5 2.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": 17,
+   "size": "235/65R17",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05"
+  },
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "Q5 2.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": 18,
+   "size": "235/60R18",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05"
+  },
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "Q5 2.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": 19,
+   "size": "235/55R19",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05"
+  },
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "Q5 2.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": 20,
+   "size": "255/45R20",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05"
+  },
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "Q5 2.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": 21,
+   "size": "255/40R21",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05"
+  },
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "SQ5 3.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": null,
+   "size": "235/55R19",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05",
+   "check": "Audi's row pairs R18 in the wheel column with a 19 inch tire. Copied as a tire size only."
+  },
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "SQ5 3.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": 20,
+   "size": "255/45R20",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05"
+  },
+  {
+   "make": "Audi",
+   "model": "Q5",
+   "trim": "SQ5 3.0T",
+   "from": 2018,
+   "to": 2018,
+   "wheel_in": 21,
+   "size": "255/40R21",
+   "chains": "no",
+   "chain_axle": null,
+   "socks": null,
+   "source": "audi-2018-05"
+  }
+ ]
+}
