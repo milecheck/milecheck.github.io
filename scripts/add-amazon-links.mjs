@@ -43,7 +43,7 @@ for (const g of GUIDES) {
 const BOXES = {
   'chains-required-explained': {
     h: 'Chains that fit before you need them',
-    p: 'The pick for cars with tight wheel-well clearance is the Security Chain Company SZ143 Super Z6, a low-profile cable chain. Check your tire size on the sidewall before ordering, and practice putting them on once in the driveway.',
+    p: 'The pick for cars with tight wheel-well clearance is the Security Chain Company SZ143 Super Z6, a low-profile cable chain. It fits only certain tire sizes. Before ordering, check that your owner\'s manual allows chains on your wheel size, then match your tire size to the chart. Practice putting them on once in the driveway.',
     q: 'Security Chain Company SZ143 Super Z6 cable tire chain', label: 'See the SZ143 on Amazon',
     guide: ['../best-tire-chains-for-mountain-passes/', 'All three chain picks, by wheel-well clearance'] },
   'winter-car-prep-checklist': {
