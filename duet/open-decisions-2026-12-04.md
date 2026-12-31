@@ -20,7 +20,7 @@ Labels: **ready, no pick** (finished, clean, checks pass, she can merge it); **h
 
 1. **#312** The storms and road conditions jobs keep the shared page script tag on the 15 pages they rebuild. **Ready, no pick.** After merge, check each job's next run.
 2. **#314** Takes the corridor board TV sponsor spots off the site. The monthly sponsor spot is unchanged. **Ready, no pick.** Merge soon.
-3. **#311** VIN page: the "i" buttons are centered and the rows even. **Ready, no pick.** Two picks inside don't hold it up (shorter VIN paragraph; Roy and the "Make" arrow, see 9). Merge before 4. iPhone check after merge.
+3. **#311** VIN page: the "i" buttons are centered and the rows even. **Ready, no pick.** Two picks inside don't hold it up (shorter VIN paragraph; Roy and the "Make" arrow, see 11). Merge before #318. iPhone check after merge.
 4. **#316** Chain pages say to check the owner's manual first and no longer guess an axle for all-wheel drive (wording only, 164 live pages). **Ready, no pick.** Shares two files with #311 but merges cleanly in either order; no shared files with #312 or #314.
 5. **#318** Car table: fills the empty makes, and fills trim and tire size from the VIN (8 files). **Her picks inside** (three). After #316 and before #317; merges cleanly after #311 and #316. Real iPhone check after merging.
 6. **#[car table follow-up PR, number to come]** More makes (GMC, Ram) and more years. Goes right after #318.
