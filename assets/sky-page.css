@@ -89,3 +89,5 @@ body>footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;heig
 @media(max-width:900px){.rc-mapbox,.cl-mapbox{height:440px!important}}
 @media(max-width:640px){.sky-band{height:410px}#main-content{padding-top:28px}#main-content h1{margin-bottom:154px}#main-content>h1:first-child{margin-bottom:184px}.rn-foot{margin-bottom:16px}}
 @media(max-height:480px){.rc-mapbox,.cl-mapbox{height:300px!important}}
+html body .rn-date{width:min(1160px,100% - 32px);margin:26px auto 0;color:var(--sky-soft);font-size:14px}
+.rn-faq{margin:34px 0}.rn-faq h2{margin:0 0 8px}.rn-faq details{border-bottom:1px solid var(--sky-line)}.rn-faq summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}.rn-faq summary::after{content:'+';margin-left:auto;padding-left:16px;font-size:22px;font-weight:400}.rn-faq details[open] summary::after{content:'\2212'}.rn-faq p{margin:0 0 16px;font-size:16px;line-height:1.55;max-width:70ch}
