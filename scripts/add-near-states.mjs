@@ -3,11 +3,13 @@
 // the whole US and Canada at once. Idempotent. Runs after sky-road-pages.mjs.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 const TAG = '<!-- near-states --><script src="/assets/near-states.js?v=20261231"></script>\n';
+// These pages need the map-kit.js that knows near:'XX', not a copy a visitor's browser kept.
+const fresh = (t) => t.replace(/map-kit\.js\?v=[^"]+/g, 'map-kit.js?v=20261231b');
 let n = 0; const skipped = [];
 for (const d of readdirSync('road-conditions')) {
   const f = `road-conditions/${d}/index.html`; if (!existsSync(f)) continue;
   let s = readFileSync(f, 'utf8'); const o = s;
-  if (s.includes('<!-- near-states -->')) continue;
+  if (s.includes('<!-- near-states -->')) { s = fresh(s); if (s !== o) { writeFileSync(f, s); n++; } continue; }
   if (!s.includes('MCRoadNow.feed(d)') || !s.includes('<!-- sky:js -->')) { skipped.push(d); continue; } // hub and province pages: older script
   const swap = (a, b, times = 1) => { const c = s.split(a).length - 1; if (c !== times) throw new Error(`${f}: ${c} of ${a.slice(0, 70)}`); s = s.split(a).join(b); };
   // Two parents, so the page's own switches cover the page's state and the others together.
@@ -26,6 +28,7 @@ for (const d of readdirSync('road-conditions')) {
   swap('load();loadPlows();setInterval(load,300000);', 'load();loadPlows();setInterval(load,300000);\nif(window.MCNearStates)MCNearStates({map:map,home:ST,worker:WORKER,parse:report,popup:popup,main:mainAll,work:workAll});\n');
   swap('More on the map: tap the layers button at the top left of the map.', 'Zoom out to see nearby states, or all of the US and Canada. For more, tap the layers button at the top left of the map.');
   swap('<!-- sky:js -->', TAG + '<!-- sky:js -->');
+  s = fresh(s);
   if (s !== o) { writeFileSync(f, s); n++; }
 }
 {
@@ -62,5 +65,6 @@ async function loadClosures(){
     if (/\bbusy\b/.test(s.slice(s.indexOf('let run=0,LOADING'), s.indexOf('let mvTimer')))) throw new Error('busy');
     writeFileSync(f, s); n++;
   }
+  const t = fresh(s); if (t !== s) { writeFileSync(f, t); n++; }
 }
 console.log(`near states: ${n} pages changed, left alone: ${skipped.join(', ')}`);
