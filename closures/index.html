@@ -31,7 +31,8 @@
   <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
   <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find out if a highway is closed?","acceptedAnswer":{"@type":"Answer","text":"Each state DOT posts its own closures on its own 511 site, in its own format. This map pulls live closures from 50 state DOTs into one view — pick your state or zoom to your area, and every current closure shows with its route and mile marker."}},{"@type":"Question","name":"Where does this closure data come from?","acceptedAnswer":{"@type":"Answer","text":"Directly from state departments of transportation — the same official feeds that power the MileCheck app, normalized from dozens of different state systems into one format. It refreshes every 5 minutes."}},{"@type":"Question","name":"Why are closures given by mile marker?","acceptedAnswer":{"@type":"Answer","text":"Mile markers are how the road system actually locates things — every DOT closure, crash response, and dispatch call uses them. That's also why the MileCheck app shows your own mile marker in real time, so you know exactly where you are relative to a closure ahead."}}],"@id":"https://milecheckapp.com/closures/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"US road closures","url":"https://milecheckapp.com/closures/","dateModified":"2026-12-30","@id":"https://milecheckapp.com/closures/#webpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find out if a highway is closed?","acceptedAnswer":{"@type":"Answer","text":"Each state DOT posts closures on its 511 site. This map shows full closures from those feeds in one place. Select a state or zoom in. Tap a closure to see the road and mile marker if the DOT provides one."}},{"@type":"Question","name":"Where does this closure data come from?","acceptedAnswer":{"@type":"Answer","text":"This page uses the same state DOT feeds as the MileCheck app. It checks them every five minutes."}},{"@type":"Question","name":"Why are closures given by mile marker?","acceptedAnswer":{"@type":"Answer","text":"Many DOTs use route numbers and mile markers to identify closures because the signs are already on the road. The MileCheck app shows the mile marker you are passing so you can compare it with the reported closure."}}]}</script>
 
   <style>
     .cl-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
@@ -118,7 +119,7 @@
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
-<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261230-1"><!-- /sky:head -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261230-3"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -177,10 +178,12 @@
         <a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=closures&mt=8" class="btn btn-primary" target="_blank" rel="noopener">App Store</a>
         <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dclosures" class="btn btn-primary" target="_blank" rel="noopener">Google Play</a>
       </div></div>
+  <p class="rn-date">Page reviewed <time datetime="2026-12-30">December 30, 2026</time>. The map and closure listings above update automatically.</p>
   <div class="cl-notes">
-    <b>About this data:</b> closures come directly from state departments of transportation — the same official feeds that power the MileCheck app, normalized from dozens of different state systems into one format. Full road closures only (lane and shoulder closures are filtered out here; the app carries those too). If a state shows no closures, its DOT feed lists none right now. For one state at a time, with crashes and weather alerts as well as closures, see <a href="../road-conditions/" style="color:#0f7a4f;font-weight:700;">road conditions by state</a>.
+    <b>About this data.</b> Closures come from state DOT feeds. The map shows full closures only, not lane or shoulder closures. If a state has no closures on the map, none may be posted or the feed may not have loaded. Check the state's 511 site before you drive. For one state at a time, with crashes and weather alerts as well as closures, see <a href="../road-conditions/" style="color:#0f7a4f;font-weight:700;">road conditions by state</a>.
   </div>
 
+  <!-- clfaq:start --><section class="rn-faq"><h2>Questions, answered</h2><details><summary>How do I find out if a highway is closed?</summary><p>Each state DOT posts closures on its 511 site. This map shows full closures from those feeds in one place. Select a state or zoom in. Tap a closure to see the road and mile marker if the DOT provides one.</p></details><details><summary>Where does this closure data come from?</summary><p>This page uses the same state DOT feeds as the MileCheck app. It checks them every five minutes.</p></details><details><summary>Why are closures given by mile marker?</summary><p>Many DOTs use route numbers and mile markers to identify closures because the signs are already on the road. The MileCheck app shows the mile marker you are passing so you can compare it with the reported closure.</p></details></section><!-- clfaq:end -->
   <section class="st-grid" aria-label="Road conditions by state">
     <h2>Road conditions by state</h2>
     <p>Closures, crashes, construction and weather alerts for one state at a time.</p>
@@ -470,7 +473,7 @@
     </div>
   </footer>
 
-<!-- sky:js --><script src="/assets/road-now.js?v=20261230-1"></script><!-- /sky:js -->
+<!-- sky:js --><script src="/assets/road-now.js?v=20261230-3"></script><!-- /sky:js -->
 <script>
 const map=L.map('clmap',{gestureHandling:('ontouchstart' in window),scrollWheelZoom:true,attributionControl:true});
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';

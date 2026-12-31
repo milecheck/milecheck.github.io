@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const RN = createRequire(import.meta.url)('../assets/road-now.js');
-const V = '20261230-1';
+const V = '20261230-3';
 const COPY = {
   stateSub: 'Emergency closures and chain requirements, interstates first.',
   natSub: 'Emergency closures, truck bans and chain requirements on interstates.',
@@ -93,12 +93,45 @@ function state(slug) {
     .replace(/^ {4}if\(!last\)rows\.innerHTML=[^\n]*\n/m, "    if(window.MCRoadNow&&MCRoadNow.fail)MCRoadNow.fail();\n")
     .replace(",rows=document.getElementById('rcRows'),count=document.getElementById('rcCount')", '')
     .replace("window.mcExtraLayers={state:ST,on:['mileposts']};", "window.mcExtraLayers={state:ST,on:['mileposts'],search:false};");
+  // Quarter zoom steps, so the state fills its map instead of dropping a whole step (2026-12-30).
+  s = s.replace("L.map('rcmap',{gestureHandling", "L.map('rcmap',{zoomSnap:.25,gestureHandling").replace('map.fitBounds(B);', 'map.fitBounds(B,{padding:[14,14]});');
+  words();
   once("throw new Error('unexpected payload');\n    if(window.MCRoadNow&&MCRoadNow.feed)MCRoadNow.feed(d);", "throw new Error('unexpected payload');");
   for (const w of ['search:false', 'MCRoadNow.feed(d)', 'MCRoadNow.fail()']) if (s.split(w).length !== 2) die(`map script: ${w}`);
   if (/\b(?:rows|count)\.(?:innerHTML|textContent|addEventListener)|rcRows|rcCount/.test(s)) die('the old list is still wired up');
   const k = s.lastIndexOf('<script', s.indexOf('var ST="')); s = s.slice(0, k) + JS + s.slice(k);
   s = s.replaceAll(' are listed as scheduled, and ramp and lane closures sit under the toggle so the list stays readable.', ' show faded, and ramp and lane closures are under the layers button.')
     .replaceAll('closures are listed under the toggle, not as full closures.', 'closures are under the layers button, not shown as full closures.');
+}
+
+// Text that was wrong or old on the state pages (audit, 2026-12-30): marker colors, a tow-company claim, October counts, no date.
+const REVIEWED = '2026-12-30'; // the day the words were last checked. Change it only when they are.
+const RD = fs.readdirSync('data').filter((f) => /^road-report-[a-z]+-\d{4}\.json$/.test(f)).map((f) => ({ f, d: JSON.parse(fs.readFileSync(`data/${f}`, 'utf8')) })).sort((a, b) => b.d.month.localeCompare(a.d.month))[0];
+const [, RM, RY] = /report-([a-z]+)-(\d{4})/.exec(RD.f), MONTH = RM[0].toUpperCase() + RM.slice(1);
+const nice = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+function dated(anchor) {
+  s = s.replace(/\n[^\n]*<p class="rn-date">[^\n]*/g, '').replace(/,"dateModified":"[^"]*"/g, '');
+  if (s.split(anchor).length !== 2) die('date anchor');
+  s = s.replace(anchor, () => `<p class="rn-date">Page reviewed <time datetime="${REVIEWED}">${nice(REVIEWED)}</time>. The map and closure listings above update automatically.</p>\n  ${anchor}`);
+  s = s.replace(/("@type":"WebPage","name":"[^"]*","url":"[^"]*")/, `$1,"dateModified":"${REVIEWED}"`);
+  if (s.split('"dateModified"').length !== 2) die('dateModified');
+}
+function words() {
+  s = s.replaceAll(/shows full closures from the ([^<"]*?) feed as red markers, crashes in orange, and weather and hazard alerts in blue and purple\./g, 'shows full closures, crashes, weather and hazards from the $1 feed. Each has its own icon. The map key is below.')
+    .replaceAll('Crashes are orange, and weather and hazard alerts are blue and purple', 'Each kind of report has its own icon. The map key is below')
+    .replaceAll('Dispatch, 911 and tow companies ask for the route, the direction and the mile marker.', '911 dispatchers ask for your route, direction of travel and mile marker.');
+  const code = /var ST="([A-Z]{2})"/.exec(s)[1], j = RD.d.jurisdictionSummary.find((x) => x.state === code);
+  // Alaska opens on its road system: the first zoom that has its roads.
+  if (code === 'AK') s = s.replace(/B=innerWidth<700\?[^;]*?(?=;)|B=(?:\[\[54\.[58],-16[45]\],\[7[\d.]+,-1[\d.]+\]\])/, 'B=[[59,-152.8],[65.5,-142.5]]');
+  if (j && j.total >= 10) {
+    const n = (v) => v.toLocaleString('en-US'), and = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+    const bits = [['closure', 'closure'], ['crash', 'crash'], ['construction', 'work-zone'], ['weather', 'weather']].filter(([k]) => j[k]).map(([k, w]) => `${n(j[k])} ${w} ${j[k] === 1 ? 'report' : 'reports'}`);
+    const routes = (j.topRoutes || []).filter((r) => /^(I|US|SR|[A-Z]{2})-\d/.test(r)).slice(0, 3);
+    s = s.replace(/<h2>What \w+ looked like<\/h2>/, `<h2>What ${MONTH} looked like</h2>`)
+      .replace(/In \w+ \d{4}, (MileCheck's archive of the [^<]*? feed) held [\d,]+ unique reports?[^<]*?(?: The routes with the most reports were [^<]*?\.)? Counts reflect/, (m, a) => `In ${MONTH} ${RY}, ${a} held ${n(j.total)} unique reports${bits.length ? `, including ${and(bits)}` : ''}.${routes.length ? ` The routes with the most reports were ${and(routes)}.` : ''} Counts reflect`)
+      .replace(/\/blog\/road-report-[a-z]+-\d{4}\.html">Read the latest/, `/blog/road-report-${RM}-${RY}.html">Read the latest`);
+  }
+  dated('<div class="rc-body">');
 }
 
 function closures() {
@@ -132,6 +165,28 @@ function closures() {
   if (/clRows|in view"|cl-list"/.test(s.slice(s.indexOf('<body')))) die('the old list is still wired up');
   if (!s.includes('search:false') || !s.includes('bs.textContent=failedNote;')) die('map script');
   const k = s.lastIndexOf('<script', s.indexOf("const map=L.map('clmap'")); s = s.slice(0, k) + JS + s.slice(k);
+  closureWords();
+}
+
+// The closures page questions, shown on the page and in its structured data (ChatGPT edit, 2026-12-30). They were in the data only.
+const FAQ = [
+  ['How do I find out if a highway is closed?', 'Each state DOT posts closures on its 511 site. This map shows full closures from those feeds in one place. Select a state or zoom in. Tap a closure to see the road and mile marker if the DOT provides one.'],
+  ['Where does this closure data come from?', 'This page uses the same state DOT feeds as the MileCheck app. It checks them every five minutes.'],
+  ['Why are closures given by mile marker?', 'Many DOTs use route numbers and mile markers to identify closures because the signs are already on the road. The MileCheck app shows the mile marker you are passing so you can compare it with the reported closure.'],
+];
+function closureWords() {
+  const a = s.indexOf('<b>About this data:</b>');
+  if (a > 0) { const b = s.indexOf('For one state at a time', a); if (b < 0) die('about'); s = s.slice(0, a) + "<b>About this data.</b> Closures come from state DOT feeds. The map shows full closures only, not lane or shoulder closures. If a state has no closures on the map, none may be posted or the feed may not have loaded. Check the state's 511 site before you drive. " + s.slice(b); }
+  const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+  const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'US road closures', url: 'https://milecheckapp.com/closures/', '@id': 'https://milecheckapp.com/closures/#webpage', isPartOf: { '@id': 'https://milecheckapp.com/#website' } };
+  s = s.replace(/\n[^\n]*"@type":"WebPage"[^\n]*/g, '');
+  const m = /<script type="application\/ld\+json">\{[^\n]*"@type":"FAQPage"[^\n]*<\/script>/.exec(s); if (!m) die('faq data');
+  const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) };
+  s = s.replace(m[0], () => `${ld(page)}\n  ${ld(faq)}`);
+  s = s.replace(/\n[^\n]*<!-- clfaq:start -->[\s\S]*?<!-- clfaq:end -->/, '');
+  const g = '<section class="st-grid"'; if (s.split(g).length !== 2) die('state grid');
+  s = s.replace(g, () => `<!-- clfaq:start --><section class="rn-faq"><h2>Questions, answered</h2>${FAQ.map(([q, t]) => `<details><summary>${q}</summary><p>${t}</p></details>`).join('')}</section><!-- clfaq:end -->\n  ${g}`);
+  dated('<div class="cl-notes">');
 }
 
 let changed = 0, seen = 0;
