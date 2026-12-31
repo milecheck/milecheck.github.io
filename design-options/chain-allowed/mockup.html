@@ -60,21 +60,21 @@ body.notes .tag{display:inline-block;background:#EFE7FB;color:#5b2aa5;border:1px
 <header class="mc-site-header" data-nav-open="false"><div class="mc-header-inner"><a href="/" class="mc-brand"><img src="/assets/app-icon-60.png" width="28" height="28" alt="">MileCheck</a><button class="mc-nav-toggle" type="button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
 <main id="m"></main>
 <script>
-// Drawing only. Four fixed examples: ?car=q5 | ioniq5 | modely | unknown. Add &open=1 to open the taps.
+// Drawing only. Four fixed examples: ?car=outback | ioniq5 | modely | unknown. Add &open=1 to open the taps.
 var WSDOT='<a href="https://wsdot.com/travel/real-time/mountainpasses/tiresandchains">WSDOT, tires and chains</a>';
 var WSP='<a href="https://wsp.wa.gov/driver/vehicle-equipment-requirements/">Washington State Patrol, equipment rules</a>';
 var LIST='<a href="https://wsp.wa.gov/wp-content/uploads/2026/09/ATD_Approved-List.png">State Patrol approved list, September 2026</a>';
 var C={
-q5:{car:'2018 Audi Q5 · 255/45R20',cls:'no',h:'No regular chains on this tire size.',p:'Audi lists it as a no.{1}',
- awd:['Yes','Every 2018 Q5 has it.{2}'],
- many:['None on this tire size','Where Audi does allow chains, its manual says rear wheels only.{3}'],
- sock:['Audi doesn’t say','Ask an Audi dealer before you buy any.'],
+outback:{car:'2025 Subaru Outback · 225/65R17',cls:'no',h:'No regular chains on this car.',p:'Subaru says there isn’t enough room for them.{1}',
+ awd:['Yes','Every 2025 Outback has it.{2}'],
+ many:['No chains','Anything else Subaru allows goes on the front wheels only.{1}'],
+ sock:['Subaru doesn’t say','Ask a Subaru dealer before you buy any.'],
  pick:'',
- carry:'With traction tires on, you can drive without chains on. You still have to carry chains or an approved alternative.{4} <b>Ask the dealer what Audi allows.</b>',
- all:'AWD doesn’t get you out of this one.{4} If Audi allows nothing, <b>wait or take another road.</b>',
- more:['Audi’s two papers don’t match','The 2018 manual says rear wheels only.{3} A dealer notice from May 2018 says chains can go front and rear on AWD cars, if the tires can take them.{1} Neither one changes the no for this size.'],
- cant:['Audi','No chains on this tire size.{1}'],
- src:['<a href="https://static.nhtsa.gov/odi/tsbs/2018/MC-10145010-9999.pdf">Audi, 2018 tire chain notice, May 2018</a>, pages 5 and 7','<a href="https://s3.amazonaws.com/cdn.autoipacket.com/brochures/audi/2018/2018-audi-q5.pdf">Audi, 2018 Q5 brochure</a>','Audi, 2018 Q5 owner’s manual (North America), <a href="https://ownersmanuals2.com/audi/q5-2018-owners-manual-72225/page-342">page 340</a>',WSDOT,WSP]},
+ carry:'With traction tires on, you can drive without chains on. You still have to carry chains or an approved alternative.{3} <b>Carry one Subaru allows.</b>',
+ all:'AWD doesn’t get you out of this one.{3} Put on an approved alternative Subaru allows, <b>front wheels.</b> Don’t have one? <b>Wait or take another road.</b>',
+ more:['What does Subaru allow?','Something other than chains, like spring chains, may be OK. It has to be SAE class S, and its maker has to say it fits your car.{1}'],
+ cant:['Subaru','No chains, any model since 2010.{1}'],
+ src:['<a href="https://contactus.subaru.com/knowledgebase/article/1002123/en-us">Subaru of America, can tire chains be used on my Subaru?</a>','<a href="https://subaru.com/services/vehicles/pdf/trimComparison/2025/OBK">Subaru, 2025 Outback trims and specs</a>',WSDOT,WSP]},
 ioniq5:{car:'2026 Hyundai IONIQ 5 · 255/45R20',cls:'no',h:'No regular chains. Snow socks are OK.',p:'Hyundai says socks only on 20 inch tires.{1}',
  awd:['Yes','In 2026, the Limited AWD is the one sold on this tire.{2}'],
  many:['One pair, rear wheels','That also meets Washington’s minimum of one pair.{4}'],
@@ -100,7 +100,7 @@ unknown:{car:'2019 Ford Escape · 225/65R17',cls:'unk',h:'We don’t have Ford�
  all:'<b>Put on what your manual allows.</b> AWD doesn’t get you out of this one.{1} If it allows nothing, wait or take another road.',
  src:[WSDOT,WSP]}
 };
-var q=new URLSearchParams(location.search),k=C[q.get('car')]?q.get('car'):'q5',c=C[k],o=q.get('open')?' open':'';
+var q=new URLSearchParams(location.search),k=C[q.get('car')]?q.get('car'):'outback',c=C[k],o=q.get('open')?' open':'';
 if(q.get('tags')==='0')document.body.className='';
 // number of the WSDOT and State Patrol lines in this car's source list
 var nD=c.src.indexOf(WSDOT)+1,nP=c.src.indexOf(WSP)+1;

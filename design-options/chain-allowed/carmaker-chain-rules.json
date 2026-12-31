@@ -28,9 +28,30 @@
    "market": "US (en_us)",
    "url": "https://service.tesla.com/docs/Public/OwnersManual/modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html",
    "read": "2026-12-31"
+  },
+  "subaru-support": {
+   "title": "Subaru of America customer support, article 1002123, Can tire chains be used on my Subaru?",
+   "market": "US",
+   "url": "https://contactus.subaru.com/knowledgebase/article/1002123/en-us",
+   "read": "2026-12-31"
   }
  },
  "rules": [
+  {
+   "make": "Subaru",
+   "model": null,
+   "trim": null,
+   "from": 2010,
+   "to": null,
+   "wheel_in": null,
+   "size": null,
+   "chains": "no",
+   "socks": null,
+   "device_axle": "front",
+   "limits": "Another traction device, such as spring chains, may be OK if it is SAE class S and its maker recommends it for the car.",
+   "source": "subaru-support",
+   "check": "Subaru says any model, 2010 to the present model year. Read the owner's manual for each model before launch, above all the rear-wheel-drive BRZ."
+  },
   {
    "make": "Audi",
    "model": "Q5",
@@ -82,7 +103,7 @@
    "socks": null,
    "source": "audi-2018-05",
    "device_axle": null,
-   "check": "Audi's row is the 101W High Performance tire. Audi's 2018 Q5 brochure also sold a 101H all-season tire in this size, which the notice does not list. Treat as no; a dealer can confirm by VIN."
+   "check": "The notice's row is the 101W High Performance tire. Audi also sold a 101H all-season tire in this size, which the notice does not list. Treat as no; a dealer can confirm by VIN."
   },
   {
    "make": "Audi",
@@ -222,6 +243,7 @@
   "chains": "no | yes | wire_only (yes, but only the type in limits)",
   "socks": "yes | preferred | null (carmaker's document does not say)",
   "device_axle": "wheels the owner's manual names; null = not read",
-  "from/to": "null = the document states no years, so confirm before use"
+  "from/to": "to: null = up to the present model year when from is set. Both null = the document states no years, so confirm before use",
+  "model/size": "null on a \"no\" row = the carmaker says it for every model or every size. null on a \"yes\" row = not known yet, so don't use the row."
  }
 }
