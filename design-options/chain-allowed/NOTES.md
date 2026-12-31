@@ -2,13 +2,13 @@
 
 **Leah picks on Desktop. Nothing here is live, and nothing gets built until she has seen the drawing and said yes.**
 
-A tire size tells you what chain fits the tire. It does not tell you whether the car can take a chain. A 2018 Audi Q5 on 255/45R20 is the plain example used here: chains are sold in that size, and Audi says no.
+A tire size tells you what chain fits the tire. It does not tell you whether the car can take a chain. The proof is one tire size with two answers. On **255/45R20**, a 2018 Audi Q5 gets "no chains" and Audi names no sock. A 2026 Hyundai IONIQ 5 gets "no chains, use socks". Same tire, different advice.
 
 ## For Claude Desktop, in this order
 
 1. Read this file. Merge PR 316 first (wording fix on the live chain pages). It stands on its own.
-2. If this folder has no drawing yet, draw the page from the spec below: phone first, then computer. Put the pictures in this PR.
-3. Show Leah the pictures and the numbered picks. **Wait for her yes before building.**
+2. Open the drawing: `mockup.html?car=q5`, then `ioniq5`, `modely` and `unknown`. Add `&open=1` to open the taps and `&tags=0` to hide the purple "My suggestion" tags. Those tags are for Leah and never go live.
+3. Show Leah the pictures (`phone-all-four.png` first) and the numbered picks. **Wait for her yes before building.**
 4. Build only from the "Verified" list. A line under "Not verified yet" never goes on a live page.
 5. Re-open each source link on build day. If the words changed, the page changes.
 
@@ -34,16 +34,22 @@ Sources go at the very bottom with small numbers. Detail sits behind a tap.
 |---|---|
 | Traction tires advised | Nothing required. Traction tires are recommended. |
 | Traction tires required | Drive on approved traction tires. No traction tires? Put on chains or an approved alternative. |
-| Tire chains required | With traction tires on and all wheels engaged, you don't have to chain up. You must carry chains or an approved alternative. No traction tires? Put them on. |
+| Tire chains required | With traction tires on and all wheels engaged, you don't have to chain up. You must carry chains or an approved alternative. No traction tires? Put on chains or an approved alternative. |
 | Chains required on all vehicles | Put on chains or an approved alternative. AWD does not get you out of this one. |
 
 ### When your car can't take chains
 
 This is the answer most pages skip, so it gets its own box:
 
-> Washington still expects you to follow the sign. Carry a chain alternative that is on the State Patrol's approved list **and** that your carmaker allows. If you don't have one and the sign says "chains required on all vehicles", don't go over the pass. Wait, or take another road.
+> **Washington:** follow the sign, even if your carmaker discourages chains. **Your carmaker:** no chains on this tire size. Both count. Never put on chains your carmaker rules out. You need something on the State Patrol's list **and** OK with your carmaker. Can't find one? Wait, or take another road.
 
-The first two sentences come from WSDOT and the State Patrol. "Don't go, wait, or take another road" is my wording for what is left. (My suggestion)
+The two rules come from WSDOT and the carmaker. "Wait, or take another road" is my wording for what is left. (My suggestion)
+
+Three limits on this box:
+
+- It shows only when the carmaker allows nothing we have read about. When the manual allows a sock, the page shows the sock instead.
+- WSDOT's "even if a manufacturer discourages" line sits in its general section. It is not tied to one sign, so the page doesn't tie it to one either.
+- It never tells anyone to fit chains the carmaker rules out.
 
 ## Verified
 
@@ -67,36 +73,59 @@ All read December 31, 2026.
 
 The state's rule behind lines 7 and 13 is [WAC 204-24-050](https://app.leg.wa.gov/WAC/default.aspx?cite=204-24-050) and [WAC 204-24-040](https://apps.leg.wa.gov/WAC/default.aspx?cite=204-24-040) (4/32 inch of tread, which is the same eighth of an inch).
 
-**One mismatch to keep an eye on.** WSDOT's page reads as if a tire needs M+S *with* the mountain/snowflake symbol. The rule reads as M+S *or* the symbol. Until that is settled, the page quotes WSDOT and tells drivers to look for both.
+| # | More, word for word | Where |
+|---|---|---|
+| 14 | "Only install snow chains on the *rear* wheels." and "Use of snow chains is only permitted with certain rim/tire combinations due to technical reasons. Check with an authorized Audi dealer" | Audi Q5 2018 owner's manual, North America, 05.2017, [page 340](https://ownersmanuals2.com/audi/q5-2018-owners-manual-72225/page-342) (third-party copy, edition checked on its back cover) |
+| 15 | "With standard quattro all-wheel drive". It also lists a 20 inch wheel package with "255/45 R20 101H all-season tires" | [Audi 2018 Q5 brochure](https://s3.amazonaws.com/cdn.autoipacket.com/brochures/audi/2018/2018-audi-q5.pdf) |
+| 16 | "20 in. tires use only AutoSocks (fabric snow chains)." and "Install AutoSock (fabric snow chain) only in pairs and on the rear tires." | [Hyundai 2026 owner's manual, code NE1a](https://ownersmanual.hyundai.com/full_webhelp/NE1a/2026/en_US/id93143121fe0.html) |
+| 17 | "18 in., 19 in. tires use AutoSocks (Fabric Snow Chains) if possible, or wire chains less than 0.47 in. (12 mm)." | Same |
+| 18 | 2026 IONIQ 5 Limited AWD: 255/45R20. No other 2026 version lists that tire. | [Hyundai specs](https://www.hyundaiusa.com/us/en/vehicles/2026-ioniq-5/compare-specs) |
+| 19 | 255/45R20 is in the **697** row. 698 covers other 20 inch sizes, like 255/50R20 and 255/55R20. | [AutoSock US size chart](https://autosock.us/products/autosock-hp697) (a picture on that page) |
+| 20 | "Tire chains should only be installed on the rear tires." Table: "19/20, König XG-12 Pro size 252". "Do not use snow chains on the front tires." | [Tesla Model Y manual, US](https://service.tesla.com/docs/Public/OwnersManual/modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html) |
+| 21 | AutoSock is approved in every column: front, rear, and all-wheel drive, and heavier vehicles. No axle limit shown. "Approval does not guarantee compatibility with every vehicle. Consult your vehicle owner's manual" | [State Patrol approved list](https://wsp.wa.gov/wp-content/uploads/2026/09/ATD_Approved-List.png), "Updated as of September 2026" |
+| 22 | Traction tires "must be labeled M+S or with the mountain/snowflake symbol on the sidewall" | [State Patrol, equipment rules](https://wsp.wa.gov/driver/vehicle-equipment-requirements/) |
+
+**Where two sources disagree**
+
+- **Audi, which wheels:** the 2018 manual (line 14) says rear only. The May 2018 notice (line 4) says front and rear on AWD, if the tires can take chains. The page shows both behind a tap and picks neither. It changes nothing on a size that is a no.
+- **Audi, which 20 inch tire:** the notice's row is the high performance tire. The brochure also lists an all-season tire in the same size, and the notice doesn't mention it. Every row the notice does list for the Q5 is a no, so the page says no. A dealer can confirm by VIN.
+- **Washington, sidewall:** WSDOT (line 13) reads like you need both marks. The State Patrol (line 22) and the rule say either one. The page says either.
+- **Washington, what to carry on AWD:** WSDOT says chains or an approved alternative. The State Patrol page says "tire chains for at least one set of drive tires". The page follows WSDOT. Worth one email to WSDOT before launch.
+
+A rear pair works for Washington too: line 12 asks for one pair, front or back.
 
 ## Not verified yet (stays off any live page)
 
-- Which wheels, and how many, for a 2018 Q5. The US owner's manual has not been read. A claim that page 340 says "two rear wheels only" is unconfirmed, and Audi's notice (line 4) reads differently.
-- Whether Audi allows snow socks or a low-clearance device on that car. The notice says "some other type of tire traction device" may fit and points to the manual. It names none.
-- The sock model for 255/45R20. A UK size guide lists AS697. The maker's US chart has not been read, and US and Europe can differ.
-- Whether AutoSock is on the State Patrol's list for passenger cars today. A March 2020 list names it, but its check marks could not be read.
+- Whether Audi allows snow socks or a low-clearance device on the 2018 Q5. The notice says "some other type of tire traction device" may fit. Neither paper names one. A dealer has to answer.
+- Which model years the Tesla page covers. It states none.
+- The sign table for cars without AWD. Only the AWD lines have been copied, so the page heads that table "if you have AWD".
 - California, Oregon and other states. Each gets a table only from its own rules.
-- Every car except the 2018 Q5 and SQ5.
+- Every car not in the data file. The Ford in the drawing is a made-up example of "no answer yet".
 
 ## The data file
 
-`carmaker-chain-rules.json` holds 8 rows, all from line 2. It joins `data/tire-sizes.json` on make, model, year and tire size, with the same spelling. It does not edit that file. The car table PR owns that file and the lookup's code.
+`carmaker-chain-rules.json` holds 13 rows: 8 Audi, 3 Hyundai, 2 Tesla. The Tesla rows need years and full tire sizes before use. It joins `data/tire-sizes.json` on make, model, year and tire size, with the same spelling. It does not edit that file. The car table PR owns that file and the lookup's code.
 
 A missing row means "we don't have your carmaker's answer". It never means yes.
 
 ## How to get more carmakers
 
-- **Audi 2018 first.** The same notice lists every 2018 Audi, so the A3 through R8 can be copied from pages 3 to 7.
-- **Tesla next.** Its manuals are web pages, one per model, with the tire size and the wheels stated.
-- **Then** Subaru, Toyota and Honda manuals, one model and year range at a time.
-- **Never** from forums, stores or a chatbot. One wrong "yes" can tear a brake line.
-- Everyone else gets the honest "look in your manual" answer, with the words to search for.
+How many could we honestly cover first? In this order:
+
+1. **Hyundai and Kia.** Their US manuals are web pages, one per model and year, with the tire size, the wheels and socks spelled out. Fastest and cleanest.
+2. **2018 Audi.** The same notice lists every 2018 Audi with a yes or no per size, pages 3 to 7. Later years need the owner's manual or a dealer.
+3. **Tesla.** One web page per model.
+4. **Then** Subaru, Toyota and Honda manuals, one model and year range at a time.
+
+Start with the cars people look up most, not a whole brand. Never use forums, stores or a chatbot. Everyone else gets the honest "look in your manual" page, with the three things to find.
 
 ## Picks for Leah
 
-1. **How loud is a "no"?** a) red box at the top, products hidden until you scroll. b) a plain sentence. My suggestion: a.
+1. **How loud is a "no"?** a) red box at the top. b) a plain sentence. My suggestion: a.
 2. **What shows under a "no"?** a) only things the carmaker allows, or nothing. b) low-clearance options with a warning. My suggestion: a. Selling something the carmaker hasn't cleared is how we end up in someone's wheel well.
 3. **"The sign says / What you do" table.** a) all four signs. b) only the two chain signs, the rest behind a tap. My suggestion: b, it fits a phone.
 4. **"Do my tires qualify?"** a) its own short box. b) a tap inside the table. My suggestion: a, because the AWD exemption depends on it.
 5. **Cars we have no answer for.** a) say so and point to the manual. b) leave the line out. My suggestion: a.
-6. **"Can't take chains" box.** a) only on a "no" result. b) also as its own short article. My suggestion: a now, b later.
+6. **"When your car can't take chains" box.** a) only on a "no" result. b) also as its own short article. My suggestion: a now, b later.
+7. **Washington first?** a) Washington only at launch. b) wait for California and Oregon. My suggestion: a. The other two follow once their own rules are read.
+8. **One dry line on the "no answer" page:** "Your brake lines would prefer it that way." a) keep. b) cut. My suggestion: keep.

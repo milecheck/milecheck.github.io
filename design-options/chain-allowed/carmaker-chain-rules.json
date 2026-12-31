@@ -8,6 +8,26 @@
    "url": "https://static.nhtsa.gov/odi/tsbs/2018/MC-10145010-9999.pdf",
    "read": "2026-12-31",
    "row_page": 5
+  },
+  "audi-q5-2018-manual": {
+   "title": "Audi Q5 2018 owner's manual, North America, 05.2017, 80A012721BC, pages 340-341",
+   "market": "US and Canada",
+   "url": "https://ownersmanuals2.com/audi/q5-2018-owners-manual-72225/page-342",
+   "read": "2026-12-31",
+   "host": "third-party copy; edition checked on its back cover"
+  },
+  "hyundai-ioniq5-2026-manual": {
+   "title": "Hyundai owner's manual, NE1a, 2026, Tire chains",
+   "market": "US",
+   "url": "https://ownersmanual.hyundai.com/full_webhelp/NE1a/2026/en_US/id93143121fe0.html",
+   "read": "2026-12-31",
+   "match": "The page shows the code NE1a, not the name. Matched to the IONIQ 5 by that code and by its three tire sizes."
+  },
+  "tesla-model-y-manual": {
+   "title": "Tesla Model Y Owner's Manual, Using Tire Chains",
+   "market": "US (en_us)",
+   "url": "https://service.tesla.com/docs/Public/OwnersManual/modely/en_us/GUID-94F63B13-EA2C-45D9-83AB-5DCA6295D587.html",
+   "read": "2026-12-31"
   }
  },
  "rules": [
@@ -20,9 +40,9 @@
    "wheel_in": 17,
    "size": "235/65R17",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
-   "source": "audi-2018-05"
+   "source": "audi-2018-05",
+   "device_axle": null
   },
   {
    "make": "Audi",
@@ -33,9 +53,9 @@
    "wheel_in": 18,
    "size": "235/60R18",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
-   "source": "audi-2018-05"
+   "source": "audi-2018-05",
+   "device_axle": null
   },
   {
    "make": "Audi",
@@ -46,9 +66,9 @@
    "wheel_in": 19,
    "size": "235/55R19",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
-   "source": "audi-2018-05"
+   "source": "audi-2018-05",
+   "device_axle": null
   },
   {
    "make": "Audi",
@@ -59,9 +79,10 @@
    "wheel_in": 20,
    "size": "255/45R20",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
-   "source": "audi-2018-05"
+   "source": "audi-2018-05",
+   "device_axle": null,
+   "check": "Audi's row is the 101W High Performance tire. Audi's 2018 Q5 brochure also sold a 101H all-season tire in this size, which the notice does not list. Treat as no; a dealer can confirm by VIN."
   },
   {
    "make": "Audi",
@@ -72,9 +93,9 @@
    "wheel_in": 21,
    "size": "255/40R21",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
-   "source": "audi-2018-05"
+   "source": "audi-2018-05",
+   "device_axle": null
   },
   {
    "make": "Audi",
@@ -85,10 +106,10 @@
    "wheel_in": null,
    "size": "235/55R19",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
    "source": "audi-2018-05",
-   "check": "Audi's row pairs R18 in the wheel column with a 19 inch tire. Copied as a tire size only."
+   "check": "Audi's row pairs R18 in the wheel column with a 19 inch tire. Copied as a tire size only.",
+   "device_axle": null
   },
   {
    "make": "Audi",
@@ -99,9 +120,9 @@
    "wheel_in": 20,
    "size": "255/45R20",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
-   "source": "audi-2018-05"
+   "source": "audi-2018-05",
+   "device_axle": null
   },
   {
    "make": "Audi",
@@ -112,9 +133,95 @@
    "wheel_in": 21,
    "size": "255/40R21",
    "chains": "no",
-   "chain_axle": null,
    "socks": null,
-   "source": "audi-2018-05"
+   "source": "audi-2018-05",
+   "device_axle": null
+  },
+  {
+   "make": "Hyundai",
+   "model": "IONIQ 5",
+   "trim": null,
+   "from": 2026,
+   "to": 2026,
+   "wheel_in": 20,
+   "size": "255/45R20",
+   "chains": "no",
+   "socks": "yes",
+   "device_axle": "rear",
+   "how_many": "one pair",
+   "limits": "AutoSock only. Under 20 mph.",
+   "source": "hyundai-ioniq5-2026-manual",
+   "sock_model": "AutoSock HP697"
+  },
+  {
+   "make": "Hyundai",
+   "model": "IONIQ 5",
+   "trim": null,
+   "from": 2026,
+   "to": 2026,
+   "wheel_in": 19,
+   "size": "235/55R19",
+   "chains": "wire_only",
+   "socks": "preferred",
+   "device_axle": "rear",
+   "how_many": "one pair",
+   "limits": "AutoSock if possible, or SAE class S wire chains under 12 mm (0.47 in). Under 20 mph.",
+   "source": "hyundai-ioniq5-2026-manual",
+   "sock_model": "AutoSock HP697"
+  },
+  {
+   "make": "Hyundai",
+   "model": "IONIQ 5",
+   "trim": null,
+   "from": 2026,
+   "to": 2026,
+   "wheel_in": 18,
+   "size": "235/60R18",
+   "chains": "wire_only",
+   "socks": "preferred",
+   "device_axle": "rear",
+   "how_many": "one pair",
+   "limits": "AutoSock if possible, or SAE class S wire chains under 12 mm (0.47 in). Under 20 mph.",
+   "source": "hyundai-ioniq5-2026-manual",
+   "sock_model": "AutoSock HP697"
+  },
+  {
+   "make": "Tesla",
+   "model": "Model Y",
+   "trim": null,
+   "from": null,
+   "to": null,
+   "wheel_in": 19,
+   "size": null,
+   "chains": "yes",
+   "socks": null,
+   "device_axle": "rear",
+   "how_many": "one pair",
+   "limits": "König XG-12 Pro size 252 only. 30 mph or less. Not on summer tires. Remove aero covers. Never on the front.",
+   "source": "tesla-model-y-manual",
+   "check": "The manual gives wheel inches only, no years and no full tire size. Confirm both before this row is used."
+  },
+  {
+   "make": "Tesla",
+   "model": "Model Y",
+   "trim": null,
+   "from": null,
+   "to": null,
+   "wheel_in": 20,
+   "size": null,
+   "chains": "yes",
+   "socks": null,
+   "device_axle": "rear",
+   "how_many": "one pair",
+   "limits": "König XG-12 Pro size 252 only. 30 mph or less. Not on summer tires. Remove aero covers. Never on the front.",
+   "source": "tesla-model-y-manual",
+   "check": "The manual gives wheel inches only, no years and no full tire size. Confirm both before this row is used."
   }
- ]
+ ],
+ "fields": {
+  "chains": "no | yes | wire_only (yes, but only the type in limits)",
+  "socks": "yes | preferred | null (carmaker's document does not say)",
+  "device_axle": "wheels the owner's manual names; null = not read",
+  "from/to": "null = the document states no years, so confirm before use"
+ }
 }
