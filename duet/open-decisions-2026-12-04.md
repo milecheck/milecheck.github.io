@@ -23,7 +23,7 @@ Labels: **ready, no pick** (finished, clean, checks pass, she can merge it); **h
 3. **#311** VIN page: the "i" buttons are centered and the rows even. **Ready, no pick.** Two picks inside don't hold it up (shorter VIN paragraph; Roy and the "Make" arrow, see 9). Merge before 4. iPhone check after merge.
 4. **#316** Chain pages say to check the owner's manual first and no longer guess an axle for all-wheel drive (wording only, 164 live pages). **Ready, no pick.** Shares two files with #311 but merges cleanly in either order; no shared files with #312 or #314.
 5. **#[car table PR, number to come]** Chain finder car table gaps and VIN fill-in. Label to come. Merge after #311.
-6. **#[chains and socks PR, number to come]** Chains and socks: what each carmaker allows. Label to come.
+6. **#317** Notes and a mockup data file: does your carmaker allow chains, and socks (two new files, nothing live changes). **Draw the mockup and show her first.** After the car table PR. Nothing listed as unchecked in it goes live.
 7. **#313** Mockup only: "Tell me when this pass closes" signup. **Her picks inside** (six). Build nothing until she picks. #282, #293 and #123 go before any closure alert is built.
 8. **#315** Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). **Needs her yes.**
 9. **#276** Store boards run the store's own ads (with app #400). After #314. Conflicts with main: redo on main and keep #314's removals. **Her picks inside** (five) and **needs her yes** on the offer wording and videos. Held until the partner page videos are replaced.
@@ -165,7 +165,7 @@ Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/deskt
 
 ## Where things stand
 
-Dec 31, 1:05 AM Pacific: main at `09fd65704` (only a Storms page refresh since 12:45 AM). "Website: start here" added at the top, with #316 (chain pages wording fix). Car table and chains and socks write-up PRs not open yet.
+Dec 31, 1:05 AM Pacific: main at `09fd65704` (only a Storms page refresh since 12:45 AM). "Website: start here" added at the top, with #316 (chain pages wording fix). Chains and socks write-up is #317. Car table PR not open yet.
 
 Dec 31, 12:45 AM Pacific: main at `f9b840e36`. Merged since Dec 30: #301, #303 to #309 (Desktop's own). New open: #310 (Desktop's own), #311, #312, #313, #314, #315. #314 goes first. #123, #269, #276, #286 and #297 conflict.
 
