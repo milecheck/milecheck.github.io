@@ -164,7 +164,7 @@
       </div>
     </div>
     <div class="rn-below">
-      <div class="rc-legend" style="margin:0"><span class="rc-work">More on the map: tap the layers button at the top left of the map.</span><span><i class="mi mi-closure"></i>Full closure</span><span><i class="mi mi-crash"></i>Crash</span><span><i class="mi mi-weather"></i>Weather</span><span><i class="mi mi-hazard"></i>Hazard</span><span><i class="mi mi-partial"></i>Ramp or lane</span><span><i class="mi mi-work"></i>Work zone</span><span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
+      <div class="rc-legend" style="margin:0"><span class="rc-work">Zoom out to see nearby states, or all of the US and Canada. For more, tap the layers button at the top left of the map.</span><span><i class="mi mi-closure"></i>Full closure</span><span><i class="mi mi-crash"></i>Crash</span><span><i class="mi mi-weather"></i>Weather</span><span><i class="mi mi-hazard"></i>Hazard</span><span><i class="mi mi-partial"></i>Ramp or lane</span><span><i class="mi mi-work"></i>Work zone</span><span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
       <!-- roadlong:start --><div class="rn-two"><section class="rn-box rn-winter-box"><h2>Closed for winter</h2><div class="rn-r"><ul><li><b>SR 20</b><span>SR 20 North Cascades Highway is closed for the winter from the Ross Dam trailhead at milepost 134, across Washington and Rainy passes, to the Silver Star Gate at Milepost 171, 21 miles west of Winthrop.</span></li><li><b>SR 123</b><span>Beginning 10 a.m. Wednesday, Nov. 17, State Route 123/Cayuse Pass is closed from State Route 410 (milepost 16) to south of Stevens Canyon Road (milepost 2) for the season. Please visit the Mount Rainier…</span></li><li><b>SR 410</b><span>SR 410 Chinook Pass is closed for the season due to adverse conditions and avalanche risk. Eastbound closure is at milepost 57 Crystal Mountain Boulevard, 12 miles west of the summit. Westbound closure is at…</span></li><li><b>SR 542</b><span>Effective Oct. 25, 2026, State Route 542/Road to Artist Point has closed for the season. The final 2.7-mile section of the road, known as the Road to Artist Point, will reopen in the late spring/early summer…</span></li></ul></div></section><section class="rn-box rn-long-box"><h2>Long-term closures</h2><div class="rn-r"><ul><li><b>SR 165</b><span>SR 165 is closed at the Carbon River/Fairfax Bridge to all vehicles, bicyclists and pedestrians until further notice. The closure means there is no access across the bridge to Mount Rainier National Park…</span></li><li><b>SR 504</b><span>Beginning Monday, April 27th, 2026, until further notice: Both directions of SR 504 at milepost 45.0 remain CLOSED at the winter gate for construction to rebuild the bridge and roadway. Construction is…</span></li></ul></div></section></div><!-- roadlong:end -->
       <div class="cta">
       <h3>See your mile marker in the app</h3>
@@ -509,6 +509,7 @@
   ml('account', '2507175');
   </script>
   <!-- End MailerLite Universal -->
+<!-- near-states --><script src="/assets/near-states.js?v=20261231"></script>
 <!-- sky:js --><script src="/assets/road-now.js?v=20261231-1"></script><!-- /sky:js -->
 <script>
 (function(){
@@ -519,7 +520,7 @@ var map=window.map=L.map('rcmap',{zoomSnap:.25,gestureHandling:('ontouchstart' i
 var ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 L.tileLayer(ESRI+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, USGS · alerts: '+DOT+' via MileCheck',maxZoom:14}).addTo(map);
 map.fitBounds(B,{padding:[14,14]});
-var layer=L.layerGroup().addTo(map),workLayer=L.layerGroup(),plowLayer=L.layerGroup().addTo(map);
+var mainAll=L.layerGroup().addTo(map),workAll=L.layerGroup(),layer=L.layerGroup().addTo(mainAll),workLayer=L.layerGroup().addTo(workAll),plowLayer=L.layerGroup().addTo(map);
 // Snowplows (2026-10-15): only for states whose DOT publishes truck positions. assets/plows.js owns the pin and card.
 var PLOWS=!!(window.MCPlows&&MCPlows.AGENCY&&MCPlows.AGENCY[ST]),plowToggle=document.getElementById('rcPlows'),plowNote='';
 var status=document.getElementById('rcStatus'),workToggle=document.getElementById('rcWork');
@@ -547,12 +548,15 @@ function dirN(d){d=String(d||'').trim().toLowerCase();if(!d||/^(both|all|unknown
 function starts(r){var v=r['start-time'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
 function ago(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';if(h<336)return Math.round(h/24)+' d ago';return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
 function icon(k){return L.divIcon({className:'',html:'<span class="rc-dot mi mi-'+k+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
+function report(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,future:future,end:ends(r)};}
+function ends(r){var v=r['end-time'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
+function popup(a){return '<div class="fpop"><div class="fp-nm">'+esc(a.route?a.route+(a.mp?' · MP '+a.mp:''):LABEL[a.k])+'</div><div class="fp-st">'+LABEL[a.k]+(a.dir?' · '+esc(a.dir):'')+(a.at?' · updated '+ago(a.at):'')+'</div><div class="fp-row">'+esc(a.fd&&a.fd.indexOf(a.fh)>=0?a.fd:a.fh)+'</div>'+(a.fd&&a.fh.indexOf(a.fd)<0&&a.fd.indexOf(a.fh)<0?'<div class="fp-row">'+esc(a.fd)+'</div>':'')+'</div>';}
 var markers={};
 function render(list){
   layer.clearLayers();workLayer.clearLayers();markers={};
   var shown=0;
   list.forEach(function(a,i){if(!isFinite(a.lat)||!isFinite(a.lon)||!a.lat)return;if(ON_TOGGLE[a.k]&&shown>500)return;var m=L.marker([a.lat,a.lon],{icon:icon(a.k),zIndexOffset:a.k==='closure'?900:a.k==='crash'?800:100,opacity:a.future?0.55:1});
-    m.bindPopup('<div class="fpop"><div class="fp-nm">'+esc(a.route?a.route+(a.mp?' · MP '+a.mp:''):LABEL[a.k])+'</div><div class="fp-st">'+LABEL[a.k]+(a.dir?' · '+esc(a.dir):'')+(a.at?' · updated '+ago(a.at):'')+'</div><div class="fp-row">'+esc(a.fd&&a.fd.indexOf(a.fh)>=0?a.fd:a.fh)+'</div>'+(a.fd&&a.fh.indexOf(a.fd)<0&&a.fd.indexOf(a.fh)<0?'<div class="fp-row">'+esc(a.fd)+'</div>':'')+'</div>',{maxHeight:260,maxWidth:320});
+    m.bindPopup(popup(a),{maxHeight:260,maxWidth:320});
     (ON_TOGGLE[a.k]?workLayer:layer).addLayer(m);markers[i]=m;shown++;});
   // Counts left the map 2026-10-16 (Leah: they repeat the list below and clutter the map, as on /fire/).
   // The pill now shows only while loading or when the feed fails; the feed time moved to the list header,
@@ -560,22 +564,22 @@ function render(list){
   status.className='rc-status ok';
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-if(workToggle)workToggle.addEventListener('change',function(){if(workToggle.checked)workLayer.addTo(map);else map.removeLayer(workLayer);});
-// Wildfires (10-25): the Worker's /fires list (NIFC + BC), this state only, prescribed burns left out. Off by default.
+if(workToggle)workToggle.addEventListener('change',function(){if(workToggle.checked)workAll.addTo(map);else map.removeLayer(workAll);});
+// Wildfires (10-25): the Worker's /fires list (NIFC + BC), prescribed burns left out. Off by default.
 var fireLayer=L.layerGroup();
-fetch(WORKER+'/fires',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){((d&&d.fires)||[]).forEach(function(x){if(x.state!=='US-'+ST||x.isRx||!isFinite(x.lat))return;L.circleMarker([x.lat,x.lon],{radius:Math.min(14,5+Math.log10((x.acres||1)+1)*2),color:'#7f1d1d',weight:1,fillColor:'#B91C1C',fillOpacity:.8}).bindPopup('<b>'+esc(x.name||'Fire')+'</b><br>'+(x.acres!=null?Math.round(x.acres).toLocaleString()+' acres':'Size not reported')+(x.containedPct!=null?' · '+x.containedPct+'% contained':'')+'<br><span style="color:#8A939B">Source: NIFC via MileCheck</span>').addTo(fireLayer);});}).catch(function(){});
+fetch(WORKER+'/fires',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){((d&&d.fires)||[]).forEach(function(x){if(x.isRx||!isFinite(x.lat))return;L.circleMarker([x.lat,x.lon],{radius:Math.min(14,5+Math.log10((x.acres||1)+1)*2),color:'#7f1d1d',weight:1,fillColor:'#B91C1C',fillOpacity:.8}).bindPopup('<b>'+esc(x.name||'Fire')+'</b><br>'+(x.acres!=null?Math.round(x.acres).toLocaleString()+' acres':'Size not reported')+(x.containedPct!=null?' · '+x.containedPct+'% contained':'')+'<br><span style="color:#8A939B">Source: NIFC via MileCheck</span>').addTo(fireLayer);});}).catch(function(){});
 // Seattle drawbridges (10-25): the five bridges SDOT reports live, from /bridge-status. WA only.
 var bridgeLayer=L.layerGroup();
 if(ST==='WA'){var BR=[['fremont','Fremont Bridge',47.6476,-122.3499],['ballard','Ballard Bridge',47.6596,-122.3765],['montlake','Montlake Bridge',47.6473,-122.3045],['south-park','South Park Bridge',47.5290,-122.3140],['first-ave-s','1st Ave S Bridge',47.5420,-122.3343]];
 fetch(WORKER+'/bridge-status',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(d){var up=(d&&d.raised)||[];BR.forEach(function(b){var isUp=up.indexOf('WA-bridge-'+b[0])>=0;L.circleMarker([b[2],b[3]],{radius:7,color:'#4c1d95',weight:1,fillColor:isUp?'#DC2626':'#7C3AED',fillOpacity:.9}).bindPopup('<b>'+b[1]+'</b><br>'+(isUp?'Raised now':'Down, open to traffic')+'<br><a href="/seattle-drawbridges/" target="_blank" rel="noopener">Seattle drawbridges live</a>').addTo(bridgeLayer);});});}
-window.mcMapOptions={layers:[{label:'Closures and crashes',color:'#cf3320',layer:layer},{label:'Restrictions and roadwork',color:'#F59E0B',layer:workLayer},(typeof PLOWS!=='undefined'&&PLOWS)?{label:'Snowplows',color:'#0369A1',layer:plowLayer}:null,{label:'Wildfires',color:'#B91C1C',layer:fireLayer},(ST==='WA')?{label:'Seattle drawbridges',color:'#7C3AED',layer:bridgeLayer}:null].filter(Boolean)};
-window.mcExtraLayers={state:ST,on:['mileposts'],search:false};
+window.mcMapOptions={layers:[{label:'Closures and crashes',color:'#cf3320',layer:mainAll},{label:'Restrictions and roadwork',color:'#F59E0B',layer:workAll},(typeof PLOWS!=='undefined'&&PLOWS)?{label:'Snowplows',color:'#0369A1',layer:plowLayer}:null,{label:'Wildfires',color:'#B91C1C',layer:fireLayer},(ST==='WA')?{label:'Seattle drawbridges',color:'#7C3AED',layer:bridgeLayer}:null].filter(Boolean)};
+window.mcExtraLayers={near:ST,on:['mileposts'],search:false};
 var last=null;
 function load(){
   fetch(WORKER+'/incidents?state='+ST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
     if(!Array.isArray(d['incident-reports']))throw new Error('unexpected payload');
     if(window.MCRoadNow&&MCRoadNow.feed)MCRoadNow.feed(d);
-    var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,future:future};});
+    var list=d['incident-reports'].map(report);
     var order={closure:0,crash:1,weather:2,hazard:3,partial:4,other:5,work:6};
     list.sort(function(a,b){return (a.future-b.future)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
     last=list;render(list);
@@ -586,7 +590,9 @@ function load(){
 }
 function loadPlows(){if(!PLOWS)return;fetch(WORKER+'/plows?state='+ST,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){plowLayer.clearLayers();var list=MCPlows.sort(((d&&d.plows)||[]).filter(function(t){return isFinite(+t.lat)&&isFinite(+t.lon);}).map(function(t){return MCPlows.normalize(t);}));list.forEach(function(t){var m=L.marker([t.lat,t.lon],{icon:MCPlows.icon(t,L),zIndexOffset:t.stale?400:700});m.bindPopup('<div class="fpop">'+MCPlows.card(t)+'</div>');plowLayer.addLayer(m);});var el=document.getElementById('rcPlowCount');if(el)el.textContent=MCPlows.summary(list);var cn=document.getElementById('rcPlowNote');if(cn){var txt=MCPlows.cameraNote(list);cn.textContent=txt;cn.style.display=txt?'block':'none';}}).catch(function(){var el=document.getElementById('rcPlowCount');if(el)el.textContent='plow feed unavailable';});}
 if(plowToggle)plowToggle.addEventListener('change',function(){if(plowToggle.checked)plowLayer.addTo(map);else map.removeLayer(plowLayer);});
-load();loadPlows();setInterval(load,300000);setInterval(loadPlows,60000);
+load();loadPlows();setInterval(load,300000);
+if(window.MCNearStates)MCNearStates({map:map,home:ST,worker:WORKER,parse:report,popup:popup,main:mainAll,work:workAll});
+setInterval(loadPlows,60000);
 })();</script>
   <script src="/assets/state-pick.js" defer></script>
 <script src="/assets/support-card.js" defer></script>
