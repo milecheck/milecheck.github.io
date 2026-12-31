@@ -166,6 +166,9 @@ const PCFG={
   corridorLabel:"SR 410 · Enumclaw to Crystal Mountain, Washington", region:"Crystal Mountain",
   here:[47.1994,-121.9789], route:"SR 410", mile:_mp,
   condState:"WA", stateName:"Washington", towns:[{n:"Sumner",mp:10},{n:"Bonney Lake",mp:14},{n:"Buckley",mp:21},{n:"Enumclaw",mp:25},{n:"Greenwater",mp:46},{n:"Crystal Mtn Blvd",mp:57},{n:"Chinook Pass",mp:67}], tz:"America/Los_Angeles", dot:"WSDOT", alertRid:"SR 410", alertRe:/^(SR |US-? ?)?410$/, condNameRe:/410\b/,
+  // Every winter WSDOT closes SR 410 from Crystal Mountain Boulevard (MP 57) east over Chinook Pass. That is past the
+  // turn to the ski area, so it is not a closure of the road there. Same limits as scripts/lib/ski-past-turn.cjs.
+  pastTurn:{mp:[57,90],place:"Crystal Mountain"},
   dec:{name:"WEST OF HERE",short:"W"},
   inc:{name:"EAST OF HERE",short:"E"},
   camBase:"https://api.milecheckapp.com/camera-image?state=WA&id=",
@@ -363,6 +366,13 @@ function mpOf(loc, k) {
   const raw = (_a = loc[k + "-mile-marker"]) != null ? _a : loc[k + "-milepost"];
   return raw !== "" && raw != null && isFinite(+raw) && +raw > 0 ? +raw : null;
 }
+// A winter closure that lies wholly past the board's turnoff: shown as a report, not as this road being closed.
+// One that starts below the turn, covers it, or lacks a mile marker stays a red closure.
+function pastTurn(r, t, full) {
+  const q = P.pastTurn, L = r.location || {}, a = mpOf(L["start-location"] || {}, "start"), b = mpOf(L["end-location"] || {}, "end");
+  if (!q || !full || !a || !b || P.mile >= q.mp[0] || !/\b(?:season|winter)/i.test(t)) return false;
+  return Math.min(a, b) >= q.mp[0] && Math.max(a, b) <= q.mp[1] && Math.max(a, b) > q.mp[0];
+}
 async function poll() {
   try {
     const [cond, inc] = await Promise.all([
@@ -405,12 +415,13 @@ async function poll() {
       const known = mpOf(sl, "start") != null || mpOf(el, "end") != null, town = nearTown(mp);
       const span = known ? Math.round(hi) - Math.round(lo) >= 1 ? "mileposts " + Math.round(lo) + " to " + Math.round(hi) : "milepost " + Math.round(lo) : town ? "near " + town : "";
       const place = awayFrom ? span : ld && ld.length <= 40 ? ld : placeOf(t);
-      const impact = impactText(r);
+      const impact = impactText(r), past = pastTurn(r, t + " " + impact, full);
       return {
         kind: "alert",
-        name: type + (place ? " \xB7 " + place : ""),
+        name: past ? "Winter closure past " + P.pastTurn.place : type + (place ? " \xB7 " + place : ""),
         mp,
-        stop: full && !future,
+        stop: full && !future && !past,
+        past: past && !future,
         future,
         at: upd,
         today: future && fmtDay(start) === fmtDay(now),
@@ -420,7 +431,7 @@ async function poll() {
         upd: ago(updated),
         details: detailPages(impact),
         delayMissing: !/\bdelay|\btravel time|\bwait time/i.test(impact),
-        st: full ? "stop" : "warn"
+        st: full && !past ? "stop" : "warn"
       };
     }).filter(Boolean);
     const closed = alerts.filter((a) => a.stop).sort((a, b) => Math.abs(a.mp - P.mile) - Math.abs(b.mp - P.mile))[0];
@@ -451,7 +462,7 @@ async function poll() {
     } else {
       sv.className = "sv ok";
       sv.textContent = "NO CLOSURES REPORTED";
-      sd.textContent = P.dot + " reports no current closures on " + P.route + " within " + NEAR_MI + " mi";
+      sd.textContent = P.dot + " reports no current closures on " + P.route + (alerts.some((a) => a.past) ? " as far as " + P.pastTurn.place + ". Past it, the road is closed for the winter." : " within " + NEAR_MI + " mi");
     }
     const cams = P.cameras.filter((c) => Math.abs(c.mp - P.mile) <= NEAR_MI).map((c) => ({ kind: "cam", name: c.name, mp: c.mp, file: c.file }));
     const side = (f) => {
