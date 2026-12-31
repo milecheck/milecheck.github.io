@@ -60,12 +60,12 @@
   </header>
 <!-- /site-nav:header -->
 <main id="main-content" class="ca" tabindex="-1">
-<p class="ca-fb"><a href="mailto:feedback@milecheckapp.com?subject=Crash%20archive%20feedback">Feedback</a> <span>Wrong label, missing camera, or a crash we missed? Tell us.</span></p>
+<p class="ca-fb"><a href="mailto:feedback@milecheckapp.com?subject=MileCheck%20Archive%20feedback">Feedback</a> <span>Wrong label, missing camera, or a crash we missed? Tell us.</span></p>
 <p class="ca-test" id="test" hidden>Test mode. No real card is charged.</p>
 
 <div id="sales">
 <h1>Where can I get traffic camera photos of a highway crash?</h1>
-<p class="ca-lead">MileCheck saves pictures from state DOT traffic cameras near crashes and closures while they are posted. Buy access, then search by state, road, date and camera, and download the photos you need.</p>
+<p class="ca-lead">MileCheck Archive holds pictures MileCheck saved from state DOT traffic cameras near crashes and closures while they were posted. Buy access, then search by state, road, date and camera, and download the photos you need.</p>
 
 <section id="buy" aria-labelledby="buy-h">
 <h2 id="buy-h">How long do you need access?</h2>
@@ -79,7 +79,7 @@
 <p><b>How far back:</b> 30 days before you buy, on every plan, plus each new photo until your access ends.</p>
 <p><b>Downloads:</b> up to 50 photos a day. The 1-year plan also has a total of 5,000.</p>
 <div class="ca-before"><h3>Before you buy</h3>
-<p>Some states do not allow their camera images to be resold. Those are marked Barred below and are not in the archive. Check your state first.</p>
+<p>Some states do not allow their camera images to be resold. Those are marked Barred below and are not in MileCheck Archive. Check your state first.</p>
 <p>If a photo isn't here, it wasn't saved. Cameras go down, point the wrong way, or show nothing. A saved photo may not show the crash.</p></div>
 <label class="ca-agree"><input type="checkbox" id="agree"> <span>I agree to the <a href="#terms">terms</a>, and I checked that my state is not Barred.</span></label>
 <div id="ts-buy"></div>
@@ -89,8 +89,8 @@
 </section>
 
 <section aria-labelledby="states-h">
-<h2 id="states-h">Which states are in the archive?</h2>
-<ul class="ca-states" id="states"><li class="ca-wait">The state list loads when the archive is on.</li></ul>
+<h2 id="states-h">Which states are in MileCheck Archive?</h2>
+<ul class="ca-states" id="states"><li class="ca-wait">The state list loads when MileCheck Archive is on.</li></ul>
 </section>
 
 <section aria-labelledby="get-h">
@@ -113,11 +113,11 @@
 <section id="terms" data-version="2026-12-29-draft" aria-labelledby="terms-h">
 <h2 id="terms-h">Terms</h2>
 <ul class="ca-list">
-<li><b>What you buy.</b> Access time to a searchable archive of saved DOT camera photos. You can see photos saved from 30 days before you buy until your access ends.</li>
+<li><b>What you buy.</b> Access time to MileCheck Archive, a searchable collection of saved DOT camera photos. You can see photos saved from 30 days before you buy until your access ends.</li>
 <li><b>Limits.</b> 50 photos a day on every plan. The day resets at midnight Pacific. The 1-year plan includes 5,000 photos in total.</li>
 <li><b>One matter.</b> Use the photos for one claim, lawsuit or investigation. You can share them with the lawyers, experts, insurers and court in that matter. Not for resale, publication, a database or AI training.</li>
 <li><b>As-is.</b> Photos are sold as-is. MileCheck gives no custodian certification and no signed statement, and does not offer to testify or answer subpoenas. MileCheck makes no claim about admissibility or about what the photos show. These are not police records.</li>
-<li><b>Refunds.</b> Only if the archive is down. If it is down for more than 2 hours of your access, we add that time back, or refund you if you ask. No refund for a changed mind, for photos you already downloaded, or for photos a camera did not capture.</li>
+<li><b>Refunds.</b> Only if MileCheck Archive is down. If it is down for more than 2 hours of your access, we add that time back, or refund you if you ask. No refund for a changed mind, for photos you already downloaded, or for photos a camera did not capture.</li>
 <li><b>States can change.</b> If an agency asks us to remove its images, we remove them. That state then shows as temporarily unavailable.</li>
 <li><b>Your access is yours.</b> Every download carries your buyer ID. A refunded or disputed payment turns access off.</li>
 <li>MileCheck is not affiliated with any state DOT.</li>
@@ -127,7 +127,7 @@
 </div>
 
 <div id="archive" hidden>
-<h1 class="ca-h1s">Crash camera archive</h1>
+<h1 class="ca-h1s">MileCheck Archive</h1>
 <div class="ca-bar"><b id="left-time"></b><span id="left-count"></span></div>
 <div class="ca-cols">
 <button type="button" class="ca-btn ca-btn2" id="open-filters" aria-expanded="false" aria-controls="filters">Filters</button>
@@ -162,7 +162,7 @@
 
   function call(path, body) {
     return fetch(API + path, { method: body ? 'POST' : 'GET', credentials: 'include', headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined })
-      .catch(function () { throw { message: 'We could not reach the archive. Check your connection and try again.' }; });
+      .catch(function () { throw { message: 'We could not reach MileCheck Archive. Check your connection and try again.' }; });
   }
   function ask(path, body) { return call(path, body).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw Object.assign(j, { status: r.status }); return j; }); }); }
   function el(tag, props, kids) { var e = Object.assign(document.createElement(tag), props || {}); (kids || []).forEach(function (k) { e.append(k); }); return e; }
