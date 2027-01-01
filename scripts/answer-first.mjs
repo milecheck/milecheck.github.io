@@ -57,6 +57,11 @@ for (const [p, qa] of Object.entries(ROAD)) edit(`corridors/${p}/index.html`, (s
 const WA_OLD = 'return isRoute(rid)&&sl', WA_NEW = "return (isRoute(rid)||(st==='WA'&&isRoute(String(rid||'').replace(/^SR[ -]?/i,''))))&&sl";
 for (const p of ['corridors/i-5/index.html', 'corridors/i-90/index.html', 'corridors/i-205/index.html', 'scripts/gen-corridor-pages.js']) edit(p, (s) => once(s, WA_OLD, WA_NEW));
 
+// The red banner counted closure notices from years ago (Missouri lists "I-70 Closed" rows from 2005), so it said "12 full
+// closures" over an answer that said none. It now counts only notices that started in the last 14 days, like the answer.
+for (const p of fs.readdirSync('corridors').map((d) => `corridors/${d}/index.html`).filter((f) => fs.existsSync(f) && /const fc=/.test(fs.readFileSync(f, 'utf8'))).concat('scripts/gen-corridor-pages.js'))
+  edit(p, (s) => { const m = s.match(/const fc=[^;]*;/g); if (m?.length !== 1) throw new Error('banner list: ' + p); return m[0].includes('14*864e5') ? s : s.replace(m[0], () => m[0].slice(0, -1) + '.filter(a=>!(Date.now()-a.t0>14*864e5));'); });
+
 for (const [p, [st, name, dot]] of Object.entries(CAMERAS)) edit(`cameras/${p}/index.html`, (s) => {
   s = s.replace(/[ \t]*<p class="sub">See the actual road before you drive it\. Live [^<]* on one map, each tagged with its route and (?:mile marker|postmile)\. Tap any camera for the latest image\.<\/p>\n?/, '');
   const mark = st === 'CA' ? 'postmile' : 'mile marker';
@@ -68,6 +73,18 @@ for (const [p, [st, name, dot]] of Object.entries(CAMERAS)) edit(`cameras/${p}/i
 edit('cameras/index.html', (s) => {
   s = s.replace(/[ \t]*<p class="sub">See the actual road before you drive it\. Live highway cameras across [\s\S]*?More coverage coming\.<\/p>\n?/, '');
   if (!s.includes('<!-- answer:start -->')) s = once(s, 'highway cameras</span></h1>', 'highway cameras</span></h1><!-- answer:start --><p class="sub">MileCheck shows highway cameras from <!--cov:cameras.us_states-->45<!--/cov--> US states and <!--cov:cameras.provinces-->5<!--/cov--> Canadian provinces on one map. Pick a state or zoom in. Tap a camera for its latest image. Images come from state and provincial DOTs. The map also has Washington State Ferries, FAA weather and National Park cameras.</p><!-- answer:end -->');
+  s = once(s, '.state-sel select{flex:1;', '.cl-side>*,.state-sel select{min-width:0}.state-sel select{flex:1;'); // 5px of sideways scroll at 375
+  // The FAQ schema listed four questions that were not on the page, one with an old list of 27 states.
+  const QA = [
+    ['How do I see live highway cameras for my route?', 'Pick a state or zoom the map to your area. Each camera shows as a dot. Tap one for its latest image from the DOT.'],
+    ['Which states and provinces have live cameras here?', '45 US states and 5 Canadian provinces have cameras on this map. The provinces are British Columbia, Alberta, Manitoba, Ontario and Québec. Delaware, Maryland and West Virginia send video only.'],
+    ['Where do these camera images come from?', 'The images come from state and provincial DOTs. MileCheck puts them on one map.'],
+    ['Why are cameras listed by mile marker?', 'Mile markers show where on the highway a camera sits. A camera at mile 52 on I-90 shows the road near mile marker 52.'],
+  ];
+  if (!s.includes('<!-- cam-faq:start -->')) s = s.replace('<!-- guide:start -->', () => '<!-- cam-faq:start --><!-- cam-faq:end -->\n<!-- guide:start -->');
+  if (!s.includes('<!-- cam-faq:start -->')) throw new Error('no place for the camera questions');
+  s = s.replace(/<!-- cam-faq:start -->[\s\S]*?<!-- cam-faq:end -->/, () => '<!-- cam-faq:start --><section style="max-width:1160px;margin:28px auto 0;padding:0 20px">' + QA.map(([q, t]) => `<h2 style="font-size:20px;margin:18px 0 4px">${q}</h2><p style="margin:0;font-size:16px;line-height:1.6;max-width:760px">${t}</p>`).join('') + '</section><!-- cam-faq:end -->');
+  s = s.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (w, b) => { const d = JSON.parse(b); if (d['@type'] !== 'FAQPage') return w; d.mainEntity = QA.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })); return `<script type="application/ld+json">${JSON.stringify(d)}</script>`; });
   return setWebPage(s, DAY);
 });
 

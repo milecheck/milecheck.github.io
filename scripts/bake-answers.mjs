@@ -34,7 +34,7 @@ export function place(html, block) {
   return html.slice(0, k + 5) + b + html.slice(k + 5);
 }
 export function corridorBlock(m, iso) {
-  return `<section class="mc-ca" aria-live="polite" aria-label="Is ${m.route} closed right now" data-route="${m.route}" data-states="${m.states.join(',')}" data-read="${iso}" style="max-width:1000px;margin:10px auto 14px;padding:12px 18px 4px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">${CA.html(m)}</section><script src="/assets/corridor-answer.js?v=1" defer></script>`;
+  return `<section class="mc-ca" aria-live="polite" aria-label="Is ${m.route} closed right now" data-route="${m.route}" data-states="${m.states.join(',')}" data-read="${iso}" style="margin:10px 0 14px;padding:12px 18px 4px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">${CA.html(m)}</section><script src="/assets/corridor-answer.js?v=1" defer></script>`;
 }
 export function cameraBlock([st, name, dot, source], j, now) {
   const cams = ((j && j.cameras) || []).filter((c) => c.isActive !== false && +c.lat && (c.imageUrl || c.streamUrl));

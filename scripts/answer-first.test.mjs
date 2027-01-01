@@ -17,7 +17,7 @@ for (const p of P) test(p, () => {
   const web = ld.filter((d) => d['@type'] === 'WebPage'); assert.equal(web.length, 1); assert.ok(Date.parse(web[0].dateModified) <= Date.now() + 864e5);
   // Every question in the schema is on the page, with the same first sentence.
   const page = text(s.slice(s.indexOf('<body'))).replace(/[’]/g, "'");
-  if (p !== 'cameras') for (const d of ld.filter((x) => x['@type'] === 'FAQPage')) for (const q of d.mainEntity) assert.ok(page.includes(q.name.replace(/[’]/g, "'")), q.name);
+  for (const d of ld.filter((x) => x['@type'] === 'FAQPage')) for (const q of d.mainEntity) assert.ok(page.includes(q.name.replace(/[’]/g, "'")), q.name);
   if (/^(passes|corridors)/.test(p)) { assert.match(first, /(?:Updated|[Rr]ead) (?:\w{3} \d+, )\d+:\d\d\sPM PT|(?:Updated|[Rr]ead) \w{3} \d+, \d+:\d\d\sAM PT/); assert.ok(!/just now/.test(first)); }
 });
 test('Grapevine: no recent report and a dead feed are never an all-clear', () => {

@@ -370,7 +370,7 @@ function refresh(){
   CAMS=camsBy.flat();ALERTS=alertsBy.flat();
   document.getElementById('statCams').textContent=CAMS.length;document.getElementById('statAlerts').textContent=ALERTS.filter(liveNow).length;
   draw();
-  const fc=ALERTS.filter(isFullClosure);
+  const fc=ALERTS.filter(isFullClosure).filter(a=>!(Date.now()-a.t0>14*864e5));
   if(fc.length){const f=fc[0];const loc=NAME+(f.mp>0?' · MP '+Math.round(f.mp):'')+' · '+f.st;const bn=document.getElementById('critBanner');bn.innerHTML='⚠ CRITICAL: '+NAME+' has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' — nearest at '+loc+(fc.length>1?' (and '+(fc.length-1)+' more)':'')+'. Tap a red marker on the map for details.';bn.style.display='block';}
 }
 Promise.all(STATES.flatMap((st,i)=>[
