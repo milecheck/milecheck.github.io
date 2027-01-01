@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const html = fs.readFileSync('partners/corridor-boards.html', 'utf8');
 const main = html.match(/<main[\s\S]*<\/main>/)[0];
-const text = main.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace('Get your free mockup', ''); // her button, the only "free" allowed
-test('one mockup, not a choice of designs', () => { assert.match(main, /Get your free mockup/); assert.doesNotMatch(main, /three|designs|favorite/i); });
+const text = main.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
+test('one sample board, no calls, never "mockup"', () => { assert.match(main, /Get a sample board for your store/); assert.equal(main.split('No calls. We email you your sample. If you like it, sign up.').length, 3); assert.doesNotMatch(main, /mockup|three|designs|favorite/i); });
 const offer = JSON.parse(fs.readFileSync('data/board-offer.json', 'utf8'));
 test('no old terms in the offer or on the page', () => {
   for (const t of [text, ...Object.entries(offer).filter(([k]) => k !== '_readme').map(([, v]) => JSON.stringify(v))]) assert.doesNotMatch(t, /\bfree\b|12[- ]month|commitment|revenue share|sponsor|trial|\$0\b/i);
@@ -25,7 +25,7 @@ test('store count first, then the primary store; phone and the other stores stay
   assert.match(main, /<input id="cb-email"[^>]* required/); assert.match(main, /Phone \(optional\)/); assert.doesNotMatch(main, /id="cb-phone"[^>]* required/);
   assert.match(main, /Email us directly at <a href="mailto:stores@milecheckapp\.com">/);
   assert.equal((main.match(/<select id="cb-state"[\s\S]*?<\/select>/)[0].match(/<option value="[A-Z]{2}"/g) || []).length, 60);
-  assert.match(html, /state: v\('cb-state'\), extra_stores: more/); assert.match(html, /el\.required = false/);
+  assert.match(html, /address: v\('cb-address'\), city: v\('cb-city'\),\s*state: v\('cb-state'\), zip: v\('cb-zip'\), tv: v\('cb-tv'\), extra_stores: more/); assert.doesNotMatch(main, /Highway<|Exit or mile/); assert.match(html, /el\.required = false/);
 });
 test('the demo shows v7 boards that exist, and every linked board still opens', () => {
   const ids = [...html.matchAll(/\['([a-z0-9-]+)', '[^']+(?:Washington|Oregon|Arizona)'\]/g)].map((m) => m[1]);
