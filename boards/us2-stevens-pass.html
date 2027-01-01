@@ -217,7 +217,49 @@ function estimateMp(lat, lon) {
 }
 let lastFetch = 0, err = false;
 const CLOSE_RE = /\b(?:road|highway|interstate|all lanes)\b[^.]{0,40}\bclos|closed to (?:all )?traffic|no travel|avalanche|blocked/i, PARTIAL_RE = /lane|shoulder|ramp|frontage|exit/i, CHAIN_RE = /chain/i;
-const isFullClose = (t) => CLOSE_RE.test(t) && !PARTIAL_RE.test(t);
+// Is this road closed to everyone? Most states do not flag a full closure, so the report's own words decide, one sentence
+// at a time. Not a closed road: a lane, ramp, exit, rest area or side road, and a closure for trucks only.
+const ROUTE_NO = P.route.replace(/\D/g, ""), ROUTE_RE = /\b(?:I|US|SR|OR|WA|AZ|ORE|SH|interstate|state route|route|highway|hwy)[\s-]*(\d+)\b/gi;
+const ROAD_RE = /(?:^|\b(?:the|this|entire|full|state|mountain)\s+)(?:road(?:way)?|highway|freeway|interstate)\b|\bboth directions\b|\b(?:north|south|east|west)bound\s*(?:,|and\b|$|traffic|directions?)|\bpass\b/i;
+const ALL_LANES_RE = /\ball (?:(?:north|south|east|west)bound |travel |through |traffic |of the |\d+ )*lanes\b/gi;
+const PART_RE = /\b(?:lanes?|shoulders?|(?:on-?|off-?)?ramps?|exits?|frontage|rest (?:area|stop)s?|dump stations?|stations?|overpass|underpass|interchange|intersection|roundabout|turnouts?|pull-?outs?|viewpoint|trail\w*|parking|lot|campground|chain-?up|restrooms?|sidewalk|access|park)\b/i;
+const SIDE_ROAD_RE = /^(?:the\s+)?(?!The\s)(?:[A-Z][\w']+\s+){1,3}(?:Road|Rd|Street|St|Avenue|Ave|Drive|Dr|Boulevard|Blvd|Way)\b/;
+const RAMP_RE = /\bramps?\b[^.]{0,40}\bclosed\b|\bon (?:the )?(?:exit |entrance |on-?|off-?)?ramp\b/i;
+const TRUCKS_RE = /\bclosed\b[^.]{0,40}?\b(?:to|for) (?:all |any |most )?(?:(?:large|long|loaded|empty|heavy|oversized?|over-size|high[- ]profile|double|triple|articulated)[\s,]+(?:and |or )?)*(?:trucks\b|truck (?:traffic|travel)|semis?\b|semi-?trucks|(?:tractor|semi)[\s-]+(?:semi-?)?trailers|tractors\b|trailers\b|commercial (?:vehicles|traffic|trucks|motor)|combination vehicles|oversized? (?:loads|vehicles)|high[- ]profile vehicles|vehicles (?:over|longer|wider|taller|towing|with trailers)|(?:bi)?cycl\w+|bikes|pedestrians|foot traffic|snowmobiles)/i;
+const sentences = (t) => t.replace(/\b(St|Rd|Ave|Blvd|Dr|Mt|Ft|Jct|Hwy|No|Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\./g, "$1").replace(/\b([ap])\.m\./gi, "$1m").split(/[.!?;](?:\s+|$)/);
+const routesIn = (s) => (s.match(ROUTE_RE) || []).map((x) => x.replace(/\D/g, ""));
+function isRoad(s) {
+  const r = routesIn(s);
+  return r.length ? r.indexOf(ROUTE_NO) >= 0 : ROAD_RE.test(s);
+}
+// "trucks": closed to some vehicles only. "part": a lane, ramp, rest area or side road is what is closed. "road": the road is.
+function closedPart(s) {
+  const i = s.search(/\bclosed\b/i);
+  if (i < 0) return "";
+  if (TRUCKS_RE.test(s)) return "trucks";
+  const was = s.slice(0, i).trim(), after = s.slice(i + 6), now = /\b(?:is|are|remains?|stays?|still|now|been)(?:\s+\w+){0,2}$/i.test(was);
+  if (/\b(?:be|was|were|not|no longer|never|being|previously)(?:\s+\w+ly)?$|\b(?:if|when|whenever|while)\b/i.test(was) || !now && /\bre-?open|\bnow open\b/i.test(after)) return "";
+  const closes = /^\s+(?:the\s+)?(?:entire\s+)?((?:road(?:way)?|highway|freeway|interstate|both directions|all lanes)\b(?!['\u2019]s|\s+(?:shoulder|lane|ramp))|(?:I|US|SR|OR|interstate|highway|state route)[\s-]*\d+\b)/i.exec(after);
+  if (closes) return !/\d/.test(closes[1]) || isRoad(closes[1]) ? "road" : "";
+  const whole = was.replace(/\b(?:is|are|has|have|remains?|stays?|still|now|been)(?:\s+\w+){0,2}$/i, "").trim();
+  // what is closed, without where it is: "the right lane of I-5 near Exit 5" is the right lane of I-5
+  const what = whole.split(/[,:]\s*/).map((x) => x.replace(/\b(?:at|near|between|from|past|beyond|before|after|through|just|outside|in|due to|because of|(?:north|south|east|west) of)\b.*$/i, "").trim()).filter((x) => /[a-z]/i.test(x)).join(", ") || whole;
+  if (/\b(?:lanes?|shoulders?|ramps?)$/i.test(whole.replace(ALL_LANES_RE, " ").trim()) || SIDE_ROAD_RE.test(what) || /^\s+on\s+(?:the\s+)?(?:ramp\b|[^.]{0,30}\bfrontage)/i.test(after)) return "part";
+  const rest = what.replace(ALL_LANES_RE, " ");
+  if (PART_RE.test(rest)) return "part";
+  return rest !== what && !routesIn(rest).length || isRoad(rest) ? "road" : "";
+}
+const truckOnly = (t) => {
+  const k = sentences(t).map(closedPart);
+  return k.indexOf("trucks") >= 0 && k.indexOf("road") < 0;
+};
+function isFullClose(t, flagged) {
+  const s = sentences(t), k = s.map(closedPart), ramp = RAMP_RE.test(t);
+  if (s.some((x, i) => k[i] === "road" && !(ramp && /\ball lanes\s*$/i.test(x.slice(0, x.search(/\bclosed\b/i)))))) return true;
+  if (flagged) return !ramp && k.indexOf("trucks") < 0;
+  const left = s.filter((x, i) => k[i] !== "trucks" && k[i] !== "part").join(". ");
+  return CLOSE_RE.test(left) && !PARTIAL_RE.test(t);
+}
 function statusOf(txt) {
   if (isFullClose(txt)) return "stop";
   if (CHAIN_RE.test(txt) || /snow|ice|pack|slush/i.test(txt)) return "warn";
@@ -396,14 +438,14 @@ async function poll() {
       const lo = Math.min(a, b), hi = Math.max(a, b);
       const mp = P.mile < lo ? lo : P.mile > hi ? hi : P.mile;
       if (Math.abs(mp - P.mile) > NEAR_MI) return null;
-      const full = r["is-full-closure"] === true || isFullClose(t);
+      const full = isFullClose(t, r["is-full-closure"] === true);
       const start = toSec(r["start-time"]), end = toSec(r["end-time"]);
       if (end && end < now) return null;
       const updated = toSec((_a = r["last-updated"]) != null ? _a : r["update-time"]), upd = updated || start;
       if (/^(AC|IN|HZ|VH)$/.test(r["event-type-id"] || "") && !end && upd && now - upd > 12 * 3600) return null;
       const future = start > now;
       let type = TYPE[r["event-type-id"]] || "Notice";
-      if (type === "Closure" && !full) type = /ramp|exit/i.test(t) ? "Ramp closure" : "Lane closure";
+      if (type === "Closure" && !full) type = truckOnly(t) ? "Partial closure" : /ramp|exit/i.test(t) ? "Ramp closure" : "Lane closure";
       if (type === "Notice" && /ramp/i.test(t)) type = "Ramp work";
       const ld = String(sl["location-desc"] || "").replace(/^I-?\d+,?\s*/i, "").trim();
       const awayFrom = /\bmiles?\s+(?:north|south|east|west)\w*\s+of\b/i.test(ld);
