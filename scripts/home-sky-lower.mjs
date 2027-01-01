@@ -3,7 +3,7 @@
 // each business card, and writes two all-caps buttons in normal case. No wording or price changes. A second run changes nothing.
 //   node scripts/home-sky-lower.mjs
 import fs from 'node:fs';
-const V = '20261231-1', F = 'index.html';
+const V = '20261231-2', F = 'index.html';
 const was = fs.readFileSync(F, 'utf8'); let s = was.replace(/<!-- home-lower -->.*?<!-- \/home-lower -->\n?/g, '').replace(/<!-- bi -->.*?<!-- \/bi -->/g, '');
 const put = (from, to) => { const n = s.split(from).length - 1; if (n !== 1) throw new Error(`${F}: ${n} of ${from}`); s = s.replace(from, () => to); };
 put('</head>', `<!-- home-lower --><link rel="stylesheet" href="/assets/home-lower.css?v=${V}"><!-- /home-lower -->\n</head>`);
