@@ -15,8 +15,8 @@ test('what is due today sits right above the buy button, and adds up', () => {
   assert.match(offer.due_monthly, /\$59\.98/); assert.equal((49.99 + 9.99).toFixed(2), '59.98');
   assert.match(offer.due_yearly, /\$148\.99/); assert.equal((49.99 + 99).toFixed(2), '148.99');
 });
-test('checkout links are both empty or both Stripe', () => {
+test('both plans go to their own Stripe link', () => {
   const l = ['monthly', 'yearly'].map((k) => main.match(new RegExp(`data-${k}="([^"]*)"`))[1]);
-  assert.ok(l.every((u) => !u) || (l.every((u) => /^https:\/\/buy\.stripe\.com\/\w+$/.test(u)) && l[0] !== l[1]), l.join());
+  assert.ok(l.length === 2 && l.every((u) => /^https:\/\/buy\.stripe\.com\/\w+$/.test(u)) && l[0] !== l[1], l.join());
 });
 test('every demo in the list exists', () => { for (const m of html.matchAll(/\['([a-z0-9-]+)', '[^']+'\]/g)) assert.ok(fs.existsSync(`boards/${m[1]}.html`), m[1]); });

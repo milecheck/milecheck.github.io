@@ -36,7 +36,7 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-2"><!-- /sky:head -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-3"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -79,18 +79,18 @@
       </div>
       <div class="cb-buy" id="cost">
         <h2>What it costs</h2>
-        <!-- offer:setup --><p class="cb-setup">One-time setup is <b>$49.99</b> right now (normally <s>$99.99</s>).</p><!-- /offer -->
-        <!-- Stripe payment links: setup + monthly, setup + yearly. Until both are filled in, the button opens an email to sales@. -->
-        <form id="cb-plan" data-monthly="" data-yearly="">
+        <!-- offer:setup --><p class="cb-setup">One-time setup, launch price <b>$49.99</b>.</p><!-- /offer -->
+        <!-- Stripe payment links: setup + monthly, setup + yearly. -->
+        <form id="cb-plan" data-monthly="https://buy.stripe.com/fZuaEZcsAfukcmif5caAw0d" data-yearly="https://buy.stripe.com/eVqaEZ78ggyo2LIf5caAw0e">
           <label><input type="radio" name="plan" value="monthly" checked> <span><!-- offer:monthly --><b>$9.99 a month.</b> Cancel any month.<!-- /offer --></span></label>
-          <label><input type="radio" name="plan" value="yearly"> <span><!-- offer:yearly --><b>$99 for the year,</b> paid up front.<!-- /offer --></span></label>
+          <label><input type="radio" name="plan" value="yearly"> <span><!-- offer:yearly --><b>$99 for the year,</b> paid up front. Renews each year until you cancel.<!-- /offer --></span></label>
         </form>
         <p class="cb-due" aria-live="polite"><span id="cb-due-monthly"><!-- offer:due_monthly -->$59.98 due today for setup and your first month.<!-- /offer --></span><span id="cb-due-yearly" hidden><!-- offer:due_yearly -->$148.99 due today for setup and the full year.<!-- /offer --></span></p>
-        <a class="cb-go" id="cb-go" href="mailto:sales@milecheckapp.com?subject=Board%20for%20my%20store">Buy my store's board</a>
+        <a class="cb-go" id="cb-go" href="https://buy.stripe.com/fZuaEZcsAfukcmif5caAw0d" target="_blank" rel="noopener">Buy my store's board</a>
         <ul class="cb-list">
           <li>You'll get a confirmation email right away.</li>
           <li>Within 7 days, we'll email your board link and code. Enter them in your TV's browser. We'll email sooner if we need anything.</li>
-          <li><!-- offer:cancel -->To cancel the monthly plan, just reply to any of our emails.<!-- /offer --></li>
+          <li><!-- offer:cancel -->To cancel, just reply to any of our emails.<!-- /offer --></li>
         </ul>
       </div>
     </div>
@@ -313,13 +313,13 @@
     addEventListener('resize', fit); fit(); show(board);
 
     // One button, two Stripe payment links. Where the buyer came from goes along as the Stripe reference.
-    var plan = $('cb-plan'), go = $('cb-go'), mail = go.href;
+    var plan = $('cb-plan'), go = $('cb-go');
     var ref = [slug, q.get('utm_source'), q.get('utm_campaign'), board].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 200);
     function link(k){ var u = plan.getAttribute('data-' + k); return /^https:\/\/buy\.stripe\.com\/\w+$/.test(u) ? u : ''; }
     function choose(){
       var k = plan.elements.plan.value;
       $('cb-due-monthly').hidden = k !== 'monthly'; $('cb-due-yearly').hidden = k !== 'yearly';
-      go.href = link(k) ? link(k) + '?client_reference_id=' + encodeURIComponent(ref) : mail;
+      if (link(k)) go.href = link(k) + '?client_reference_id=' + encodeURIComponent(ref);
     }
     plan.addEventListener('change', choose); choose();
     go.addEventListener('click', function(){ if (window.gtag) gtag('event', 'begin_checkout', { plan: plan.elements.plan.value, board: board }); });

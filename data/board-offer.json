@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The store board offer, in one place. Set by Leah, 2027-01-01: one-time setup $49.99 (normally $99.99), then $9.99 a month, cancel any month, or $99 for the year paid up front. No trial, no \"free\", no 12-month lock.",
+    "The store board offer, in one place. Set by Leah, 2027-01-01: one-time setup $49.99 (launch price), then $9.99 a month, cancel any month, or $99 for the year paid up front. No trial, no \"free\", no 12-month lock.",
     "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
     "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
   ],
@@ -23,10 +23,10 @@
   ],
   "home": "$49.99 setup, then $9.99 a month or $99 for the year.",
   "dot": "Stores pay $49.99 for setup, then $9.99 a month or $99 for the year.",
-  "setup": "<p class=\"cb-setup\">One-time setup is <b>$49.99</b> right now (normally <s>$99.99</s>).</p>",
+  "setup": "<p class=\"cb-setup\">One-time setup, launch price <b>$49.99</b>.</p>",
   "monthly": "<b>$9.99 a month.</b> Cancel any month.",
-  "yearly": "<b>$99 for the year,</b> paid up front.",
+  "yearly": "<b>$99 for the year,</b> paid up front. Renews each year until you cancel.",
   "due_monthly": "$59.98 due today for setup and your first month.",
   "due_yearly": "$148.99 due today for setup and the full year.",
-  "cancel": "To cancel the monthly plan, just reply to any of our emails."
+  "cancel": "To cancel, just reply to any of our emails."
 }

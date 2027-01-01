@@ -13,7 +13,7 @@ html body{background:#f6f8f9}
 .cb-pick select{flex:1;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #7b8994;border-radius:6px;background-color:#fff;color:var(--sky-ink);font:400 16px 'IBM Plex Sans',system-ui,sans-serif}
 .cb :is(a,input,select):focus-visible{outline:3px solid #1769d1;outline-offset:2px}
 .cb-list{list-style:disc;margin:0 0 14px;padding:0 0 0 20px}.cb-list li{padding:0 0 8px 2px}
-.cb .cb-setup{font-size:19px;margin:0 0 8px}.cb-setup s{color:#55636f}
+.cb .cb-setup{font-size:19px;margin:0 0 8px}
 #cb-plan{margin:0 0 10px;border-top:1px solid #cfd8dd}
 #cb-plan label{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #cfd8dd;font-size:19px;cursor:pointer}
 #cb-plan input{width:22px;height:22px;margin:0;flex:none;accent-color:#0f5a3b}
