@@ -6,12 +6,12 @@
 //   node scripts/sky-hub-pages.mjs
 import fs from 'node:fs';
 import { headerPartial } from './add-site-nav.mjs';
-const V = '20270101-1';
+const V = '20270101-2';
 const road = fs.readFileSync(new URL('./sky-road-pages.mjs', import.meta.url), 'utf8');
 const piece = (n) => (new RegExp(`const ${n} = '(.*)';`).exec(road) || (() => { throw new Error(`no ${n} in sky-road-pages.mjs`); })())[1];
 const BAND = piece('BAND'), SPONSOR = piece('SPONSOR');
 const HEAD = `<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=${piece('V')}"><link rel="stylesheet" href="/assets/sky-hub.css?v=${V}"><!-- /sky:head -->\n`;
-export const HUBS = ['maps', 'cameras', 'passes', 'corridors', 'road-conditions', 'seasonal']; // 'states' and 'canada' wait for a new list design (Leah, 2027-01-01)
+export const HUBS = ['maps', 'cameras', 'passes', 'corridors', 'road-conditions', 'seasonal', 'states', 'canada'];
 const APP = /<!-- app-block:start -->[\s\S]*?<!-- app-block:end -->\n?/;
 let n = 0;
 for (const h of HUBS) {

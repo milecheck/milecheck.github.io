@@ -110,79 +110,32 @@ const graph = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'BreadcrumbList', '@id': 'https://milecheckapp.com/storms/#breadcrumb', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'MileCheck', item: 'https://milecheckapp.com/' }, { '@type': 'ListItem', position: 2, name: 'Current storms', item: 'https://milecheckapp.com/storms/' }] },
 ] };
 const GET = 'https://milecheckapp.com/get/?utm_source=site&utm_medium=storms_page&utm_campaign=storms';
-const tpl = fs.readFileSync(path.join(SITE, 'passes', 'index.html'), 'utf8');
-const ga = (tpl.match(/<!-- ga4 -->.*\n/) || [''])[0];
-const header = tpl.match(/<header class="site-header">[\s\S]*?<\/header>/)[0].replace(/(href|src)="\.\.\//g, '$1="/').replace(/href="\/get\/"/g, `href="${GET}"`);
-const footer = tpl.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0].replace(/(href|src)="\.\.\//g, '$1="/').replace(/href="\/get\/"/g, `href="${GET}"`).replace(/ct=passes/g, 'ct=storms').replace(/campaign%3Dpasses/g, 'campaign%3Dstorms');
-const appCard = `<aside class="st-app"><p><strong>Check the mile marker on any road, offline.</strong> Live state DOT feeds and alerts in the MileCheck app.</p><a class="st-btn st-get" href="${GET}">Get the app</a></aside>`;
-const navJs = (tpl.match(/<script>\(function\(\)\{var t=document\.querySelector\("\.nav-toggle"\)[\s\S]*?<\/script>/) || [''])[0];
-const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-${ga}  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Where Are the Winter Storms Right Now? | MileCheck</title>
-  <meta name="description" content="${esc(desc)}">
-  <link rel="canonical" href="https://milecheckapp.com/storms/">
-  <meta property="og:title" content="Where Are the Winter Storms Right Now? | MileCheck">
-  <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://milecheckapp.com/storms/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">${JSON.stringify(graph)}</script>
-  <style>
-    .st-wrap{max-width:1000px;margin:0 auto;padding:34px 20px 48px;}
-    .st-wrap h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 10px;}
-    .st-intro{font-size:17px;line-height:1.55;color:#3a444d;margin:0 0 22px;}
-    .st-check{font-size:14.5px;color:#5b6670;margin:-12px 0 18px;}
-    .st-stale{font-size:15px;line-height:1.45;border:1px solid #e3c98a;background:#fff8e6;border-radius:10px;padding:12px 14px;margin:0 0 18px;}
-    .st-stale[hidden]{display:none;}
-    .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
-    .st-card{border:1px solid #E5E5E5;border-radius:14px;background:#fff;padding:16px;}
-    .st-card h2{font-size:22px;margin:0 0 6px;}
-    .st-why{font-size:15px;line-height:1.45;color:#0E1116;margin:0 0 4px;font-weight:600;}
-    .st-up{font-size:13px;color:#5b6670;margin:0 0 12px;}
-    .st-links{display:flex;flex-wrap:wrap;gap:8px;}
-    .st-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #cfe3d7;border-radius:10px;background:#f3f7f4;color:#0f7a4f;font-weight:700;font-size:14.5px;text-decoration:none;}
-    .st-pass{font-size:14.5px;line-height:1.4;margin:12px 0 0;color:#3a444d;}
-    .st-pass a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px;color:#0f7a4f;font-weight:700;text-decoration:none;}
-    .st-h2{font-size:20px;margin:30px 0 8px;}
-    .st-calm{font-size:18px;font-weight:700;margin:0 0 14px;}
-    .st-all{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2px 12px;}
-    .st-all a{display:flex;align-items:center;min-height:44px;color:#0f7a4f;font-weight:600;text-decoration:none;font-size:15px;}
-    .st-app{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border:1px solid #cfe3d7;background:#f3f7f4;border-radius:14px;padding:14px 16px;margin:0 0 22px;}
-    .st-app p{margin:0;font-size:15px;line-height:1.4;flex:1 1 240px;}
-    .st-get{background:#0f7a4f;color:#fff;border-color:#0f7a4f;}
-    .st-report{margin:26px 0 14px;font-size:15px;}
-    .st-report a{display:inline-flex;align-items:center;min-height:44px;color:#0f7a4f;font-weight:700;}
-    .st-note{font-size:13.5px;color:#5b6670;margin-top:26px;line-height:1.55;}
-  </style>
-</head>
-<body>
-  ${header}
-  <main class="st-wrap" id="st-main" data-generated="${iso}">
+// The sky look (Leah, 2026-12-31). Header, footer and sky come from the finished /search/ page, so they match the site.
+const appLine = `<aside class="st-app"><a href="${GET}">Check the mile marker on any road, offline</a><p>In the MileCheck app.</p></aside>`;
+let html = fs.readFileSync(path.join(SITE, 'search', 'index.html'), 'utf8');
+const swap = (re, to) => { const m = html.match(new RegExp(re.source, 'g')); if (!m || m.length !== 1) throw new Error(`storms: ${m ? m.length : 0} of ${re}`); html = html.replace(re, () => to); };
+const TITLE = 'Where Are the Winter Storms Right Now? | MileCheck';
+swap(/<meta name="robots" content="noindex,follow">\n/, '');
+swap(/<title>[^<]*<\/title>/, `<title>${TITLE}</title>`);
+swap(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="https://milecheckapp.com/storms/">');
+for (const [k, v] of [['name="description"', desc], ['property="og:title"', TITLE], ['property="og:description"', desc], ['property="og:url"', 'https://milecheckapp.com/storms/'], ['name="twitter:title"', TITLE], ['name="twitter:description"', desc]]) swap(new RegExp(`<meta ${k} content="[^"]*">`), `<meta ${k} content="${esc(v)}">`);
+swap(/<link rel="stylesheet" href="\/assets\/sky-search\.css\?v=[^"]*">/, '<link rel="stylesheet" href="/assets/storms-page.css?v=20261231-1">');
+swap(/<style>\s*\.srch\{[\s\S]*?<\/style>\n?/, '');
+html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '').replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(graph)}</script>\n</head>`);
+swap(/<main id="main-content"[\s\S]*?<\/main>\s*<script>[\s\S]*?<\/script>/, `<main id="main-content" class="st" tabindex="-1"><div id="st-main" data-generated="${iso}">
     <h1>Where are the winter storms right now?</h1>
     <p class="st-intro">${esc(intro)}</p>
+    <a class="st-closures" href="/closures/"><span><b>Road closures</b>See closures reported by states on the map.</span></a>
     <p class="st-check">Checked about twice a day, morning and mid-afternoon Pacific. The time on each card is when it was last checked.</p>
     <p class="st-stale" id="st-stale" hidden>This page has not refreshed recently. The state pages linked below show live DOT feeds.</p>
-    ${appCard}
     ${body}
-    <p class="st-report"><em><a href="/#subscribe">Sign up to receive the monthly Highway Report</a></em></p>
-    ${appCard}
+    ${appLine}
+    <p class="st-report"><a href="/#subscribe">Sign up to receive the monthly Highway Report</a></p>
     <p class="st-note">A state is listed when the National Weather Service has an active winter storm warning or watch for it, mountain zones are under a winter weather advisory, or its closures and weather reports are at least twice its own usual count. Counts come from live state DOT feeds and are only compared with the same state's past week. Last reported data only; always follow posted signs.</p>
-  </main>
-  ${footer}
-  ${navJs}
-  <script>try{var m=document.getElementById('st-main'),g=Date.parse(m.getAttribute('data-generated'));if(g&&Date.now()-g>20*3600000){document.getElementById('st-stale').hidden=false;}}catch(e){}</script>
-</body>
-</html>
-`;
+  </div></main>
+  <script>try{var m=document.getElementById('st-main'),g=Date.parse(m.getAttribute('data-generated'));if(g&&Date.now()-g>20*3600000){document.getElementById('st-stale').hidden=false;}}catch(e){}</script>`);
+swap(/(<a href="\/search\/" data-nav-link="search" class="mc-nav-search") aria-current="page"/, '<a href="/search/" data-nav-link="search" class="mc-nav-search"');
+html = html.replace(/ct=search\b/g, 'ct=storms').replace(/utm_campaign%3Dsearch\b/g, 'utm_campaign%3Dstorms');
 fs.mkdirSync(path.join(SITE, 'storms'), { recursive: true });
 fs.writeFileSync(path.join(SITE, 'storms', 'index.html'), html);
 console.log(`wrote storms/index.html; flagged: ${flagged.map(f => f.st).join(', ') || 'none'}`);

@@ -28,7 +28,7 @@ html body :is(.passcard,.mapcard,.stcard,.sc-road,.sc-state,.sc-card,.rc-card) :
 .maps-section:first-of-type{margin-top:8px}
 /* states and provinces */
 .st-layout{max-width:1160px;margin-top:4px}
-.stcard h2{font-size:18px}html body .stcard.has-guide{border-left:4px solid #0f7a4f}
+.stcard h2{font-size:18px}
 .stcard.active{box-shadow:0 0 0 3px #1769d1!important}
 .stcard .st-status,.stcard .st-hook,.stcard .st-go,.stcard .st-ab,.border-pin{font-size:14px}
 .st-go{border:0!important;color:#0f5f8a!important}
@@ -56,3 +56,14 @@ html body .mc-app-block a{border-radius:14px!important}
 /* room for the pinned buttons goes inside the dark footer, not under it */
 @media(max-width:760px){html body{padding-bottom:0!important}body>footer{padding-bottom:96px!important}}
 @media(max-width:640px){.hero-top h1{font-size:28px!important}}
+/* states and provinces: one plain list */
+html body .st-list{background:#fff;border-radius:18px;box-shadow:var(--sky-shadow);overflow:hidden}
+html body .st-list a.stcard,html body .st-list a.stcard:hover{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;min-height:58px;box-sizing:border-box;padding:9px 20px;border:0;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid #e3e8ec}
+html body .st-list a.stcard:last-child{border-bottom:0}
+.st-list h2{font-size:18px!important;margin:0;white-space:nowrap}.st-list span{font-size:15px;color:var(--sky-soft);text-align:right}
+@media(hover:hover){html body .st-list a.stcard:hover{background:#f2f6f8}}
+html body .st-list a.stcard.active{background:#e6eff4;box-shadow:none!important}
+html body .st-list a.stcard:focus-visible{outline-offset:-3px}
+.st-rest{margin:14px 4px 0;font-size:15px;line-height:1.5;color:var(--sky-soft)}
+.st-side{max-width:1160px;margin:0 auto 30px;padding:0 20px}
+@media(min-width:961px){.st-side{padding:0;margin:0}.st-side .st-list{max-height:calc(100vh - 140px);overflow-y:auto}.st-reader .rd-empty{font-weight:400}}
