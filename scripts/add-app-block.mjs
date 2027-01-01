@@ -30,7 +30,7 @@ for (const f of pages) {
   const sub = f === 'maps/index.html' ? s.indexOf('</p>', s.indexOf('<p class="sub">')) : -1;
   let at = top ? -1 : s.indexOf('<!-- toplinks:end -->');
   if (sub >= 0) at = sub + 4 - '<!-- toplinks:end -->'.length;
-  if (at >= 0) at += '<!-- toplinks:end -->'.length; else { at = s.indexOf('</h1>'); if (at < 0) continue; at += 5; }
+  if (at >= 0) at += '<!-- toplinks:end -->'.length; else { at = s.indexOf('</h1>'); if (at < 0) continue; at += 5; at += (s.slice(at).match(/^\s*<!-- (passnow|answer):start -->[\s\S]*?<!-- \1:end -->/)?.[0] || '').length; } // the answer stays first, the app card second (2026-12-31)
   s = s.slice(0, at) + block(slug) + s.slice(at);
   if (s !== o) { writeFileSync(f, s); changed++; }
 }
