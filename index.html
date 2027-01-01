@@ -379,7 +379,7 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<!-- home-lower --><link rel="stylesheet" href="/assets/home-lower.css?v=20261231-2"><!-- /home-lower --><link rel="stylesheet" href="/assets/home-calm.css?v=20261231-1">
+<!-- home-lower --><link rel="stylesheet" href="/assets/home-lower.css?v=20261231-2"><!-- /home-lower --><link rel="stylesheet" href="/assets/home-calm.css?v=20270101-1">
 </head>
 <body>
 
@@ -435,18 +435,6 @@
     
 
     <!-- ============== LIVE ROAD MAPS ============== -->
-    <section data-panel="home" class="hs-ask hs-w" id="ask-roy-home" aria-labelledby="ask-roy-t">
-      <img src="/assets/home/roy.webp" width="360" height="630" alt="Roy, MileCheck’s badger in a hard hat" loading="lazy" decoding="async">
-      <div>
-        <h2 id="ask-roy-t">Ask Roy a road question.</h2>
-        <p class="hs-lede">Type a road and a place. Roy checks live state DOT feeds and tells you what they report.</p>
-        <form id="roy-form" data-where="home"><textarea id="roy-q" maxlength="300" rows="1" aria-label="Your road question" placeholder="Is there ice on Snoqualmie Pass?"></textarea><button type="submit">Ask Roy</button></form>
-        <div id="roy-out" aria-live="polite" hidden></div>
-        <p class="hs-fine"><span id="roy-count" aria-live="polite">5 questions a day.</span> Roy is in beta. Check the linked page and posted signs before you drive.</p>
-        <p class="hs-who">Who is Roy? <a href="/#story" data-tab="story" style="margin-left:6px">Read our story</a></p>
-      </div>
-    </section>
-
     <section data-panel="home" class="hs-maps" id="livemaps">
       <div class="hs-w">
         <h2 id="routes">Live road maps.</h2>
@@ -464,6 +452,7 @@
         <details class="more-guides">
           <summary>More maps and driving guides</summary>
           <p class="basics">
+          <a href="/ask-roy/">Ask Roy a road question</a> &middot;
           <a href="/road-conditions/">road conditions by state</a> &middot;
           <a href="/chain-laws/">chain laws</a> &middot;
           <a href="/rest-areas/">rest area rules</a> &middot;
@@ -530,7 +519,7 @@
         <div class="linklist">
           <a class="linkrow" href="milepost-dataset/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><!-- /bi --><span><h3>Mile marker data license</h3><p>All 50 states and Canada. Flat yearly fee from $600.</p></span><span class="go">&rarr;</span></a>
           <a class="linkrow" href="fleets/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20a2 2 0 100-4 2 2 0 000 4zM18 20a2 2 0 100-4 2 2 0 000 4z"/></svg><!-- /bi --><span><h3>Fleets and dispatch</h3><p>Put a mile marker beside each vehicle&rsquo;s location.</p></span><span class="go">&rarr;</span></a>
-          <a class="linkrow" href="partners/corridor-boards.html"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8M12 16v5"/></svg><!-- /bi --><span><h3>Truck stops, travel centers and diners</h3><p>A TV board with live conditions for the highway outside. <!-- offer:home -->Free for 30 days, then $9.99 a month with a 12-month commitment, or $99 up front.<!-- /offer --></p></span><span class="go">&rarr;</span></a>
+          <a class="linkrow" href="partners/corridor-boards.html"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8M12 16v5"/></svg><!-- /bi --><span><h3>Truck stops, travel centers and diners</h3><p>A TV board with live conditions for the highway outside. <!-- offer:home -->$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.<!-- /offer --></p></span><span class="go">&rarr;</span></a>
           <a class="linkrow" href="sponsor/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l9 5V5l-9 5zM19.5 9a4 4 0 010 6"/></svg><!-- /bi --><span><h3>Businesses that serve drivers</h3><p>Be the monthly sponsor for $1,499 a month.</p></span><span class="go">&rarr;</span></a>
           </div>
       </div>
@@ -847,8 +836,7 @@
     });
   })();
   </script>
-  <script src="/assets/ask-roy.js?v=20261231-1-home" defer></script>
-  <script>(function(){var e=document.querySelectorAll('#ask-roy-home,#roy');if(!window.IntersectionObserver)return;var on=new Set();var o=new IntersectionObserver(function(l){l.forEach(function(x){x.isIntersecting?on.add(x.target):on.delete(x.target)});document.body.classList.toggle('roy-on',on.size>0)});e.forEach(function(x){o.observe(x)})})();</script>
+  <script>(function(){var e=document.querySelectorAll('#roy');if(!window.IntersectionObserver)return;var on=new Set();var o=new IntersectionObserver(function(l){l.forEach(function(x){x.isIntersecting?on.add(x.target):on.delete(x.target)});document.body.classList.toggle('roy-on',on.size>0)});e.forEach(function(x){o.observe(x)})})();</script>
   <!-- Download chooser modal -->
   <div id="dlModal">
     <div class="dl-box">

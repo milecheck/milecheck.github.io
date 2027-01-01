@@ -14,7 +14,7 @@
     var text = q.value.trim(); if (!text || go.disabled) return;
     var before = lastQ; lastQ = text; // so "what about Stevens?" makes sense; kept on this page only
     var done = false; go.disabled = true; out.hidden = false; out.textContent = 'Checking the DOT feeds…';
-    try { if (window.gtag) window.gtag('event', 'ask_roy_question', { where: f.getAttribute('data-where') || 'ask_roy_page' }); } catch (x) {}
+    try { if (window.gtag) window.gtag('event', 'ask_roy_question', { where: 'ask_roy_page' }); } catch (x) {}
     fetch('https://api.milecheckapp.com/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: text, previous: before }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {

@@ -3,23 +3,9 @@
    Homepage only. Loaded last, by scripts/home-calm.mjs. */
 main,#subscribe{--gap:60px;--card:0 1px 0 rgba(11,20,32,.12),0 12px 32px rgba(11,20,32,.1)}
 .hs-maps{padding:var(--gap) 0 0;background:none}.hs-maps h2{font-size:clamp(30px,3.8vw,44px)}.hs-maps .hs-sub{margin:8px 0 20px;font-size:18px}
-.hs-dock+.hs-ask{margin-top:22px}
 
 /* Ask Roy */
-.hs-ask{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 30px;align-items:end;background:#fff;border-radius:24px;box-shadow:var(--card);padding:0 32px 0 24px;box-sizing:border-box;color:var(--hi)}
-.hs-ask>img{display:block;width:auto;height:262px;max-width:none;justify-self:center}
-.hs-ask>div{min-width:0;align-self:center;padding:26px 0 22px}
-.hs-ask h2{font:600 clamp(26px,3vw,34px)/1.12 var(--serif);letter-spacing:-.01em;margin:0}
-.hs-ask p{margin:6px 0 0;font-size:17px;line-height:1.5;color:var(--hi2)}
-.hs-ask form{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
-.hs-ask textarea{flex:1 1 260px;min-width:0;height:54px;box-sizing:border-box;resize:none;border:1px solid #7b8994;border-radius:16px;padding:14px 16px;font:400 17px/1.4 var(--sans);color:var(--hi);background:#fff}
-.hs-ask textarea::placeholder{color:#55636f;opacity:1}
-.hs-ask form button{min-height:54px;padding:0 26px;border:0;border-radius:16px;background:var(--hi);color:#fff;font:600 17px var(--sans);cursor:pointer}.hs-ask form button:disabled{background:#5b6872;cursor:default}
-.hs-ask #roy-out{margin-top:12px;padding:14px 16px;border-radius:14px;background:#edf4f7;font-size:17px;line-height:1.5}
-.hs-ask #roy-out a{display:flex;align-items:center;min-height:44px;color:#0f5f8a;font-weight:600}
-.hs-ask p.hs-fine{font-size:14.5px;margin-top:10px}.hs-ask p.hs-who{font-size:16px;margin-top:4px}
 .hs-who a{display:inline-flex;align-items:center;min-height:44px;color:#0f5f8a;font-weight:600}
-.hs-ask :focus-visible{outline:3px solid #1769d1;outline-offset:2px}
 body.roy-on .mcs-fab{opacity:0;pointer-events:none;transform:translateY(calc(100% + 24px))}
 
 /* maps: one list of extra links, closed until asked for */
@@ -68,11 +54,6 @@ body .mc-hub{padding-top:60px}
 @media(max-width:760px){#dash-display .roy-grid{grid-template-columns:minmax(0,1fr)}#dash-display .roy-grid>img{height:150px!important;object-position:50% 45%}#dash-display .roy-grid>div{padding:16px 18px 10px}#dash-display h2{font-size:20px}}
 @media(max-width:640px){
   main,#subscribe{--gap:44px}
-  .hs-ask{width:calc(100% - 32px);grid-template-columns:minmax(0,1fr) 74px;gap:0 10px;padding:0 16px;align-items:start;margin-top:12px!important}
-  .hs-ask>img{grid-area:1/2;height:118px;margin-top:14px}.hs-ask>div{display:contents}
-  .hs-ask h2{grid-area:1/1;padding-top:20px;font-size:26px;align-self:start}.hs-ask .hs-lede{grid-area:1/1;margin-top:84px;font-size:16px}
-  .hs-ask form,.hs-ask #roy-out,.hs-ask .hs-fine,.hs-ask .hs-who{grid-column:1/-1}.hs-ask form{margin-top:10px}.hs-ask form button{flex:1 1 100%}
-  .hs-ask p.hs-who{margin-bottom:10px}
   .hs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hs-tile{flex-direction:column;gap:10px;padding:14px}.hs-tile p{display:none}.hs-tile h3{font-size:16.5px;line-height:1.2}
   .hs-mini ul{padding-inline:10px}#pricing .container{padding:22px 18px 20px!important;border-radius:0 0 24px 24px;background-image:none}
   #pricing .plan,#pricing .plan-main{padding:14px 12px 12px}#pricing .plan-name{font-size:14px;white-space:nowrap}

@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The store board offer, in one place. Price and terms set by Leah, 2026-12-31: 30 days free, then $9.99 a month for 12 months, or $99 up front.",
+    "The store board offer, in one place. Set by Leah, 2027-01-01: store sends a request, we email three designs, they sign a short agreement, we send a test link, then the invoice once it works on their TV. $9.99 a month, cancel any month, or $99 for the year. $30 setup fee, waived for sign-ups in January 2027. Nothing charged at sign-up. No payment deadline in any copy. No trial, no \"free\", no 12-month lock.",
     "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
     "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
   ],
@@ -14,18 +14,16 @@
     "index.html",
     "partners/dot-corridor-program.html"
   ],
-  "hero": "Free for 30 days, then a 12-month commitment at $9.99 a month or $99 up front.",
-  "panel": "<p class=\"cb-price\">Free for 30 days</p>\n          <p>Cancel in the first 30 days and owe nothing.</p>\n          <p class=\"cb-price\">Then $9.99 a month for 12 months</p>\n          <p>Or pay $99 up front for the same 12 months and save about $21.</p>\n          <p>The 12 months start on day 31. You can stop showing the board, but you still pay for the full 12 months.</p>\n          <p>After 12 months, you keep your original rate and can cancel any time.</p>",
-  "faq_cost": "Free for 30 days, then a 12-month commitment at $9.99 a month or $99 up front. The 12 months start on day 31. You provide the TV and Wi-Fi.",
-  "faq_end": "Yes. Cancel in the first 30 days and owe nothing. After that, you commit to 12 months of payment, even if you stop showing the board. After 12 months, you keep your rate and can cancel any time.",
-  "door": "Free for 30 days, then $9.99 a month with a 12-month commitment",
-  "article": "The board is free for 30 days, then a 12-month commitment at $9.99 a month or $99 up front. After 12 months, you keep your rate and can cancel any time.",
-  "pdf_head": "Free for 30 days. Then $9.99 a month for 12 months.",
+  "door": "$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.",
+  "article": "The board is $9.99 a month, and you can cancel any month. Or pay $99 for the year. The $30 setup fee is waived for sign-ups in January 2027. You don't pay until the board works on your TV.",
+  "pdf_head": "$9.99 a month. Cancel any month.",
   "pdf_lines": [
-    "Or pay $99 up front for the same 12 months and save about $21.",
-    "Cancel in the first 30 days and owe nothing. After that, you commit to 12 months of payment, even if you stop showing the board.",
-    "After 12 months, you keep your rate and can cancel any time."
+    "Or $99 for the year. The $30 setup fee is waived for sign-ups in January 2027.",
+    "You don't pay until your board works on your TV."
   ],
-  "home": "Free for 30 days, then $9.99 a month with a 12-month commitment, or $99 up front.",
-  "dot": "Stores get 30 days free, then a 12-month commitment at $9.99 a month or $99 up front."
+  "home": "$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.",
+  "dot": "Stores pay $9.99 a month or $99 for the year. The $30 setup fee is waived for sign-ups in January 2027.",
+  "price": "<p class=\"cb-price\"><b>$9.99 a month.</b> Cancel any month.<br>Or <b>$99 for the year.</b></p>\n          <p>$30 setup fee waived for sign-ups in January 2027.</p>",
+  "bill": "You don't pay until your board works on your TV.",
+  "invoice": "When it looks right on your TV, we send the invoice, $9.99 a month or $99 a year. Your live link is on within 24 hours of payment."
 }
