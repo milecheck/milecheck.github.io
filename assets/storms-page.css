@@ -1,0 +1,28 @@
+/* storms-page.css: /storms/ in the sky look (Leah, 2026-12-31). Loaded after sky-page.css, by scripts/build-storms-page.mjs. */
+.sky-band{height:600px}
+#main-content.st{padding:44px 20px 6px}
+#main-content.st h1{margin:0 0 10px;min-height:0;max-width:none}
+.st-intro{font-size:18px;line-height:1.5;color:var(--sky-ink);max-width:42em;margin:0 0 18px}
+.st-closures{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:560px;min-height:72px;box-sizing:border-box;padding:14px 20px;margin:0 0 18px;border-radius:20px;background:var(--sky-ink);color:#fff;font-size:16px;line-height:1.4;text-decoration:none;box-shadow:0 16px 40px rgba(11,20,32,.25)}
+.st-closures b{display:block;font-size:20px;line-height:1.25}.st-closures::after{content:"\203A";font-size:30px;line-height:1}
+.st-check{width:fit-content;max-width:100%;box-sizing:border-box;font-size:15px;line-height:1.45;color:var(--sky-ink);background:rgba(255,255,255,.85);border-radius:12px;padding:8px 14px;margin:0 0 16px}
+.st-stale{font-size:16px;line-height:1.45;color:var(--sky-ink);background:#fff8e6;border-left:4px solid #b45309;border-radius:14px;padding:12px 16px;margin:0 0 16px}.st-stale[hidden]{display:none}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin:0}
+.st-card{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--sky-shadow)}
+#main-content .st-card h2{font-size:26px;line-height:1.2;margin:0 0 6px;color:var(--sky-ink)}
+.st-why{font-size:16px;line-height:1.45;font-weight:600;color:var(--sky-ink);margin:0 0 4px}
+.st-up{font-size:14px;color:#55636f;margin:0 0 14px}
+.st-links{display:flex;flex-wrap:wrap;gap:8px}
+.st-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:14px;background:#e6f0f6;color:var(--sky-ink);font-weight:600;font-size:15px;text-decoration:none}
+.st-pass{font-size:15px;line-height:1.4;margin:12px 0 0;color:var(--sky-soft)}
+.st-pass strong{color:var(--sky-ink)}.st-pass a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px;color:#0f5f8a;font-weight:600}
+#main-content .st-h2{font-size:28px;margin:30px 0 12px;color:var(--sky-ink)}
+.st-calm{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:var(--sky-shadow);font-size:18px;font-weight:600;margin:0 0 14px}
+.st-all{list-style:none;padding:12px 20px;margin:0 0 16px;background:#fff;border-radius:20px;box-shadow:var(--sky-shadow);display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0 12px}
+.st-all a{display:flex;align-items:center;min-height:44px;color:#0f5f8a;font-weight:600;font-size:16px;text-decoration:none}
+.st-app{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:0 0 6px;padding:12px 20px;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:var(--sky-shadow)}
+.st-app a,.st-report a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:#0f5f8a}
+.st-app p{margin:0;font-size:15px;color:var(--sky-soft)}
+.st-report{margin:0 0 4px;padding:0 20px}.st-note{font-size:15px;line-height:1.55;color:#4c5a66;max-width:60em;margin:0 0 26px;padding:0 20px}
+.st a:focus-visible{outline:3px solid #1769d1;outline-offset:2px}
+@media(max-width:640px){#main-content.st{padding-top:28px}.st-intro{font-size:16px}.st-card{padding:16px}.st-report,.st-note{padding:0 4px}}
