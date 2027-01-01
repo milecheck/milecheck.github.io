@@ -27,7 +27,7 @@ Merged since Dec 31, 5 PM (mostly Desktop's own): #269 (car shipping article; op
 5. **#320** Car table follow-up: adds GMC, Ram and missing years for Chevrolet, Ford, Kia and Volvo, and fixes 16 more wrong tire sizes. **Ready, no pick.** Right after #318. It is stacked on #318: once #318 merges, its base must read `main` before merging. Real iPhone check after merging.
 6. **#317** Mockup and notes: does your carmaker allow chains, and socks (12 files, pictures included, nothing live changes). **Her picks inside** (eight). Build nothing until she picks. Nothing listed as unchecked in it goes live. Use "Squash and merge".
 7. **#326** Ski pages: reports on the road to the ski area are listed first, on all 283 ski pages; no report is removed (287 files). Clean, checks pass. **Needs her yes:** she has seen before and after pictures, not approved yet. Also her pick: move the long gray note below the closures in this PR (my suggestion). Not checked: a real phone, or the live order on the other 270 pages. Merges cleanly in order on today's main (checked Jan 1, 12:10 PM). Touches the same ski pages as #123 and #297, which already conflict and must be redone on main after it.
-8. **#365** Road boards: the older boards, their TV versions and Issaquah turn red when a report says the road is closed (for example "is closed in both directions"), even without the state's closed flag (19 files). Clean, checks pass. **Needs her yes**, with one pick in review: a one-direction closure also turns the board red. #349 and #350 edit 8 of the same TV board files: whichever merges second needs the small rebuild its notes describe. App #400 needs the same rule. Not seen on a real TV, a real iPhone or during a live closure.
+8. **#365** Road boards: the older boards, their TV versions and Issaquah turn red when a report says the road is closed (for example "is closed in both directions"), even without the state's closed flag (19 files). Clean, checks pass. **Needs her yes**, with one pick in review: a one-direction closure also turns the board red. #349 and #350 edit 8 of the same TV board files: whichever merges second needs the small rebuild its notes describe. **Merge together with app #400**, which now has the same rule (the old board builder in the app repo would undo #365). Not seen on a real TV, a real iPhone or during a live closure.
 9. **#313** Mockup only: "Tell me when this pass closes" signup. Not approved. **Her picks inside** (six). #282, #293 and #123 go before any closure alert is built.
 10. **#315** Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). **Needs her yes.**
 11. **Roy and the "Make" arrow** (no PR yet). Pick 2 inside #311: A (my suggestion), B or C, with a picture. **Her picks inside.** #311 has build steps for A only. #310 merged today, so after her pick it can be built in its own PR.
@@ -76,7 +76,7 @@ Merged since Dec 31, 5 PM (mostly Desktop's own): #269 (car shipping article; op
 
 ### App PRs for the website (private app repo)
 
-- **#400** Board and article builders for #276. Still open. #331 (merged Jan 1) says to merge it with #400 so the old builder doesn't bring the old offer back: Desktop checks #400 matches #331's offer first. It also needs #365's closed-road rule.
+- **#400** Board and article builders, now with #365's closed-road rule. Draft, checks pass, no conflicts with app main. **Merge together with site #365**, on her yes. Store offer checked Jan 1: its article builder types no price; it reads the offer from the site's `data/board-offer.json`, so it always matches what is live (the offer on main was changed again on Jan 1, after #331). It also carries the one-line bridge test fix from app #461, which is already merged, so that line is already on app main.
 - **#437** Website papers kept private: store paperwork lives here only.
 - **#454** Website sponsor notes. Notes only.
 - **#463** Board pictures for reference. Close without merging.
@@ -188,6 +188,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Jan 1, 12:55 PM Pacific: site #365 and app #400 merge together. #400's store wording reads the live offer file, so it matches the site.
 
 Jan 1, 12:30 PM Pacific: new draft #365 (older boards turn red on a "closed" report), after #326. Clean, checks pass, merges cleanly in order. #348 now needs four pages' views.
 
