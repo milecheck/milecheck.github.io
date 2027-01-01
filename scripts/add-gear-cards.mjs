@@ -19,7 +19,8 @@ const G = {
 const TAG = 'trailapps-20';
 const amz = (q) => `https://www.amazon.com/s?k=${encodeURIComponent(q).replace(/%20/g, '+')}&tag=${TAG}`;
 const P = {
-  sz143: ['Security Chain Company SZ143 Super Z6 cable tire chain', 'tight wheel-well clearance'],
+  // One size in its line, and some carmakers don't allow chains at all, so the card never promises a fit (2026-12-31)
+  sz143: ['Security Chain Company SZ143 Super Z6 cable tire chain', 'tight wheel wells, if your owner\'s manual allows chains and your tire size is on its chart'],
   konig: ['König XG-12 Pro', 'the easiest install'],
   vetoos: ['Vetoos roadside emergency car kit', 'a winter emergency kit'],
   viofo: ['Viofo A139 Pro 2CH', 'a front and rear dash cam'],
