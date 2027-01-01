@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The store board offer, in one place. Set by Leah, 2026-12-31 (\"go on the prices, cancel any month\"): $0 for 30 days, then $9.99 a month, cancel any month, or $99 for the year. No 12-month lock. Do not write \"free\".",
+    "The store board offer, in one place. Set by Leah, 2027-01-01: one-time setup $49.99 (normally $99.99), then $9.99 a month, cancel any month, or $99 for the year paid up front. No trial, no \"free\", no 12-month lock.",
     "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
     "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
   ],
@@ -14,17 +14,19 @@
     "index.html",
     "partners/dot-corridor-program.html"
   ],
-  "hero": "$0 for 30 days. Then $9.99 a month with the option to cancel any month, or $99 for the year.",
-  "panel": "<p>$0 for the first 30 days. Cancel in that time and owe nothing.</p>\n        <p>$9.99 a month after that. Cancel any month.</p>\n        <p>Or $99 for the year, paid once.</p>\n        <p>We email you a payment link before day 30. If you don't pay, the board turns off.</p>",
-  "faq_end": "Yes. Cancel in the first 30 days and owe nothing. On the monthly plan you can cancel any month. The $99 yearly plan is paid up front.",
-  "door": "$0 for 30 days, then $9.99 a month or $99 for the year",
-  "article": "The board is $0 for 30 days. After that it is $9.99 a month, and you can cancel any month. Or pay $99 for the year.",
-  "pdf_head": "$0 for 30 days. Then $9.99 a month.",
+  "door": "$49.99 setup, then $9.99 a month or $99 for the year",
+  "article": "One-time setup is $49.99. After that the board is $9.99 a month, and you can cancel any month. Or pay $99 up front for the year.",
+  "pdf_head": "$49.99 one-time setup. Then $9.99 a month.",
   "pdf_lines": [
-    "Cancel any month, or pay $99 for the year.",
-    "Cancel in the first 30 days and owe nothing."
+    "Cancel any month, or pay $99 up front for the year.",
+    "Your board link and code come by email within 7 days."
   ],
-  "home": "$0 for 30 days, then $9.99 a month or $99 for the year.",
-  "dot": "Stores pay $0 for 30 days, then $9.99 a month or $99 for the year.",
-  "bill": "No charge today. After day 30, you pay $9.99 a month or $99 for the year only if you choose to continue."
+  "home": "$49.99 setup, then $9.99 a month or $99 for the year.",
+  "dot": "Stores pay $49.99 for setup, then $9.99 a month or $99 for the year.",
+  "setup": "<p class=\"cb-setup\">One-time setup is <b>$49.99</b> right now (normally <s>$99.99</s>).</p>",
+  "monthly": "<b>$9.99 a month.</b> Cancel any month.",
+  "yearly": "<b>$99 for the year,</b> paid up front.",
+  "due_monthly": "$59.98 due today for setup and your first month.",
+  "due_yearly": "$148.99 due today for setup and the full year.",
+  "cancel": "To cancel the monthly plan, just reply to any of our emails."
 }

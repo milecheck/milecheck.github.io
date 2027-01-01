@@ -98,7 +98,7 @@ def page(slug, road, dot, pic, share):
     c.linkURL(PAGE, (M, y - 74, M + 380, y), relative=0)
     top = y
     y -= 8
-    text("Get a test board: scan the code", style(15, 19, bold=True), 2, x=M + 84)
+    text("Get a board: scan the code", style(15, 19, bold=True), 2, x=M + 84)
     text(PAGE.replace("https://", ""), style(11, 15, GREEN), 0, x=M + 84)
     text("sales@milecheckapp.com", style(11, 15), 0, x=M + 84)
     y = top - 82
