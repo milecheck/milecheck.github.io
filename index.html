@@ -273,8 +273,8 @@
     .hs-sky img,.hs-night img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
     .hs-hero h1,.hs-maps h2,.hs-maps h3,.hs-app h2,.hs-card strong{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
     .hs-top{position:relative;padding:0;flex:1;display:flex}
-    .hs-first{position:relative;min-height:556px;padding-bottom:64px}
-    .hs-copy{position:relative;z-index:1;padding-top:clamp(36px,7vh,84px);max-width:700px}
+    .hs-first{position:relative;min-height:500px;padding-bottom:64px}
+    .hs-copy{position:relative;z-index:1;padding-top:clamp(36px,7vh,84px);max-width:920px}
     .hs-hero h1{font-size:clamp(34px,4.7vw,58px)}
     .hs-copy p{font-size:19px;line-height:1.55;margin:18px 0 0;max-width:30em}
     .hs-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -282,7 +282,6 @@
     .hs-g{background:rgba(250,252,253,.72);color:var(--hi);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
     .hs-b:active,.hs-card:active,.hs-tile:active{transform:scale(.985)}
     .hs-hero a:focus-visible,.hs-hero button:focus-visible,.hs-dock a:focus-visible,.hs-maps a:focus-visible{outline:3px solid #1769d1;outline-offset:3px}
-    .hs-roy{position:absolute;right:3%;bottom:92px;height:270px;width:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25))}
     .hs-dock{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-56px;padding:0}
     .hs-card,.hs-tile{display:flex;border-radius:18px;color:var(--hi);text-decoration:none;border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(11,20,32,.12),0 12px 32px rgba(11,20,32,.12);transition:transform .2s ease-out,box-shadow .2s ease-out}
     @media(hover:hover){.hs-card:hover,.hs-tile:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(11,20,32,.18)}}
@@ -328,13 +327,12 @@
       .hs-hero .mc-site-header .mc-primary-nav .mc-nav-cta{padding:10px 16px}
     }
     @media(max-width:1000px){
-      .hs-first{min-height:446px}.hs-roy{height:215px;bottom:86px}.hs-copy{padding-top:36px}
+      .hs-first{min-height:446px}.hs-copy{padding-top:36px}
       .hs-dock,.hs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media(min-width:641px) and (max-width:1000px){.hs-ph{gap:14px}.hs-ph figcaption{padding:14px}.hs-ph b{font-size:17px}.hs-ph span{font-size:15px}}
     @media(max-width:640px){
       .hs-first{min-height:476px;padding-bottom:52px}.hs-copy{padding-top:34px}.hs-copy p{font-size:17px}
-      .hs-roy{height:138px;bottom:58px;right:-6px}
       .hs-dock{width:calc(100% - 32px);margin-top:-40px;gap:10px}
       .hs-card{flex-direction:column;align-items:flex-start;gap:8px}.hs-card img{width:72px;height:72px}.hs-card strong{font-size:clamp(12.5px,4vw,16px);white-space:nowrap}
       .hs-maps{padding:32px 0 46px}.hs-grid{grid-template-columns:minmax(0,1fr)}.hs-more{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}.hs-more a{margin:0}
@@ -423,7 +421,6 @@
           <p>Check DOT reports and highway cameras. Find your nearest mile or kilometer marker on the web or in the app.</p>
           <div class="hs-btns"><a href="/what-mile-marker-am-i-at/?go=1" class="hs-b">Find my mile marker</a><a href="/get/" data-dl class="hs-b hs-g">Get the app</a></div>
         </div>
-        <img class="hs-roy" src="/assets/home/roy.webp" width="360" height="630" alt="Roy, MileCheck's road-crew badger">
       </div>
     </section>
   </div>
@@ -453,7 +450,7 @@
           <a class="hs-tile" href="/mountains/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L9 7l4 6 3-4 6 11z"/></svg><span><h3>Mountain Visibility</h3><p>Is the mountain out right now? Rainier, Hood, Baker and more.</p></span></a>
           <a class="hs-tile" href="/seattle-drawbridges/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V9m18 10V9M3 14h6l3-6m9 6h-6l-1-2"/></svg><span><h3>Seattle Drawbridges</h3><p>Live status for Ballard, Fremont, Montlake and more.</p></span></a>
         </div>
-        <p class="hs-more">Also: <a href="/road-conditions/">Road conditions by state</a><a href="/passes/siskiyou/">Siskiyou Summit</a><a href="/chain-laws/">Chain laws</a><a href="/rest-areas/">Rest area rules</a><a href="/seasonal/">Seasonal closures</a></p>
+        <p class="hs-more">Also: <a href="/ask-roy/">Ask Roy a road question</a><a href="/road-conditions/">Road conditions by state</a><a href="/passes/siskiyou/">Siskiyou Summit</a><a href="/chain-laws/">Chain laws</a><a href="/rest-areas/">Rest area rules</a><a href="/seasonal/">Seasonal closures</a></p>
       </div>
     </section>
 

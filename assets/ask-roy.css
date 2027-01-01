@@ -1,0 +1,27 @@
+/* ask-roy.css: /ask-roy/ only. Loaded after sky-page.css. */
+.sky-band{height:560px}
+#main-content.ar{max-width:1000px;padding:40px 20px 6px}
+.ar-top{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0 40px;align-items:end}
+#main-content.ar h1{margin:0 0 10px;min-height:0;max-width:none}
+.ar-lede{font-size:19px;line-height:1.5;margin:0 0 22px;max-width:34em}
+.ar-top>img{width:auto;height:300px;justify-self:center;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25))}
+.ar-box{background:#fff;border-radius:22px;padding:18px;margin:0 0 26px;box-shadow:0 1px 0 rgba(11,20,32,.12),0 16px 40px rgba(11,20,32,.2)}
+.ar-box textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;border:1px solid #7b8994;border-radius:14px;padding:14px 16px;font:400 18px/1.45 'IBM Plex Sans',system-ui,sans-serif;color:var(--sky-ink);resize:vertical}
+.ar-box textarea::placeholder{color:#55636f;opacity:1}
+.ar-box textarea:focus-visible,.ar-box button:focus-visible{outline:3px solid #1769d1;outline-offset:2px}
+.ar-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:12px}
+.ar-row button{min-height:52px;min-width:120px;border:0;border-radius:14px;background:var(--sky-ink);color:#fff;font:600 16px 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}.ar-row button:disabled{background:#5b6872;cursor:default}
+#roy-count{margin:0;font-size:15px;color:var(--sky-soft)}
+.ar-try{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ar-try button{min-height:44px;padding:8px 14px;border:0;border-radius:14px;background:#e6f0f6;color:var(--sky-ink);font:500 15px/1.3 'IBM Plex Sans',system-ui,sans-serif;text-align:left;cursor:pointer}
+#roy-out{margin-top:16px;padding:16px;border-radius:14px;background:#edf4f7;font-size:17px;line-height:1.5}
+#roy-out a{display:flex;align-items:center;min-height:44px;color:#0f5f8a;font-weight:600}
+.ar-note{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--sky-soft)}
+.ar-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 26px}
+.ar-faq section{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:var(--sky-shadow)}
+#main-content.ar .ar-faq h2{font-size:22px;line-height:1.2;margin:0 0 8px}
+.ar-faq p{margin:0;font-size:16px;line-height:1.55;color:var(--sky-soft)}
+.ar-more{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.ar-more a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;background:#fff;box-shadow:var(--sky-shadow);color:var(--sky-ink);font-weight:600;text-decoration:none}
+.mcs-fab{display:none!important} /* the question box is already on this page */
+@media(max-width:760px){.ar-top{grid-template-columns:minmax(0,1fr) 84px;gap:0 12px}.ar-top>img{height:140px}.ar-lede{font-size:17px}.ar-faq{grid-template-columns:1fr}.ar-box{padding:14px}}
