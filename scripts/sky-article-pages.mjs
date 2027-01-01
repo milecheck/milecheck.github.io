@@ -8,7 +8,7 @@ const V = '20270101-4';
 const road = fs.readFileSync(new URL('./sky-road-pages.mjs', import.meta.url), 'utf8');
 const piece = (n) => (new RegExp(`const ${n} = '(.*)';`).exec(road) || (() => { throw new Error(`no ${n} in sky-road-pages.mjs`); })())[1];
 const HEAD = `<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=${piece('V')}"><link rel="stylesheet" href="/assets/sky-article.css?v=${V}"><!-- /sky:head -->\n`;
-export const PAGES = ['blog/ship-your-car-or-rent-turo-or-drive.html'];
+export const PAGES = ['blog/ship-your-car-or-rent-turo-or-drive.html', 'blog/pokemon-go-map-vs-mile-markers.html'];
 let n = 0;
 for (const f of PAGES) {
   const was = fs.readFileSync(f, 'utf8');

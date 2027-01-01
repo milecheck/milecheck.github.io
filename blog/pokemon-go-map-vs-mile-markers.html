@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="apple-itunes-app" content="app-id=6759212851">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Go’s photo map vs. a mile marker</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+  <meta name="description" content="Pokémon Go players scanned real places, and those scans helped build a map that finds you from a photo. A mile marker does it with a road and a number.">
+
+  <meta property="og:title" content="Pokémon Go’s photo map vs. a mile marker">
+  <meta property="og:description" content="Pokémon Go players scanned real places, and those scans helped build a map that finds you from a photo. A mile marker does it with a road and a number.">
+  <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
+  <meta property="og:url" content="https://milecheckapp.com/blog/pokemon-go-map-vs-mile-markers.html">
+  <meta property="og:type" content="article">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pokémon Go’s photo map vs. a mile marker">
+  <meta name="twitter:description" content="Pokémon Go players scanned real places, and those scans helped build a map that finds you from a photo. A mile marker does it with a road and a number.">
+  <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
+
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+  <style>
+    .article-body ol{margin:0 0 1.4rem 1.2rem;} .article-body ol li{margin:0.4rem 0;line-height:1.55;}
+    .article-body ul{margin:0 0 1.4rem 1.2rem;} .article-body ul li{margin:0.4rem 0;line-height:1.55;}
+    .article-answer{font-size:1.08rem;line-height:1.6;}
+    sup.cite{font-size:0.7em;line-height:0;vertical-align:super;margin-left:1px;}
+    sup.cite a{display:inline-block;padding:0 2px;color:#0f6b3f;text-decoration:none;font-weight:600;}
+    sup.cite a:hover{text-decoration:underline;}
+    .article-sources{font-size:0.86rem;color:#5b6670;overflow-wrap:anywhere;}
+    .article-sources a{color:#5b6670;text-decoration:underline;}
+    .article-sources li:target{background:#eef6f1;}
+    .pm-fig{margin:20px 0 22px;}
+    .pm-fig svg{display:block;width:100%;height:auto;border-radius:18px;}
+    .pm-fig figcaption{margin-top:8px;font-size:15px;line-height:1.45;color:#33424f;}
+    #main-content .article-body ul{margin:0 0 16px;padding-left:22px;}
+    .tbl{overflow-x:auto;margin:0 0 22px;} .tbl table{width:100%;border-collapse:collapse;font-size:16px;}
+    .tbl th,.tbl td{padding:12px 8px;text-align:left;vertical-align:top;border-bottom:1px solid #d5d2c5;line-height:1.35;} .tbl thead th{font-size:15px;}
+    .tbl tbody th{width:27%;font-weight:600;}
+    @media(max-width:480px){.tbl table{font-size:15px;}.tbl th,.tbl td{padding:10px 5px;}}
+        </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How did Pokémon Go help build a map?","acceptedAnswer":{"@type":"Answer","text":"Players could choose to scan real places with their phone’s camera. Niantic says it used those scans to help train a model that works out where a photo was taken."}},{"@type":"Question","name":"Did Pokémon Go track players to build it?","acceptedAnswer":{"@type":"Answer","text":"Not by walking around, according to Niantic. Scanning was optional, and players had to choose to scan a place."}},{"@type":"Question","name":"Can you still scan places in Pokémon Go?","acceptedAnswer":{"@type":"Answer","text":"No. Pokémon GO Hub reported in June 2026 that scanning has ended and the game no longer shares data with Niantic Spatial."}},{"@type":"Question","name":"How is a mile marker different?","acceptedAnswer":{"@type":"Answer","text":"A mile marker needs no camera and no photos. The road and the number tell you where you are along the highway, and you can read it out loud to 911."}}],"@id":"https://milecheckapp.com/blog/pokemon-go-map-vs-mile-markers.html#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
+  <link rel="canonical" href="https://milecheckapp.com/blog/pokemon-go-map-vs-mile-markers.html">
+<style data-seo-img>:where(img[width][height]){height:auto}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pokémon Go’s Photo Map vs. a Mile Marker","mainEntityOfPage":"https://milecheckapp.com/blog/pokemon-go-map-vs-mile-markers.html","datePublished":"2027-01-01","dateModified":"2027-01-01","@id":"https://milecheckapp.com/blog/pokemon-go-map-vs-mile-markers.html#article","isPartOf":{"@id":"https://milecheckapp.com/#website"},"author":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/","logo":{"@type":"ImageObject","url":"https://milecheckapp.com/apple-touch-icon.png","width":180,"height":180}},"image":"https://milecheckapp.com/images/og-banner-light.png"}</script>
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
+  <!-- site-nav:assets -->
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
+  <script src="/assets/site-nav.js?v=20261102-1" defer></script>
+  <!-- /site-nav:assets -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/sky-article.css?v=20270101-4"><!-- /sky:head -->
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<!-- sky:band --><picture class="sky-band" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture><!-- /sky:band --><!-- sky:sponsor --><div class="mc-sponsor-bar" role="region" aria-label="Sponsor">One business can sponsor this slot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div><!-- /sky:sponsor -->
+
+  <!-- site-nav:header -->
+  <header class="mc-site-header" data-site-nav="20261102-1">
+    <div class="mc-header-inner">
+      <a href="/" class="mc-brand"><img src="/assets/app-icon-60.png" width="28" height="28" alt="">MileCheck</a>
+      <button class="mc-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="mc-primary-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <nav class="mc-primary-nav" id="mc-primary-nav" aria-label="Main navigation">
+        <a href="/" data-nav-link="home">Home</a>
+        <a href="/maps/" data-nav-link="maps">Maps</a>
+        <a href="/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
+        <a href="/states/" data-nav-link="states">United States</a>
+        <a href="/canada/" data-nav-link="canada">Canada</a>
+        <a href="/#story" data-nav-link="story">Story</a>
+        <a href="/partners/" data-nav-link="b2b">B2B</a>
+        <a href="/pricing/" data-nav-link="pricing">Pricing</a>
+        <a href="/blog/" data-nav-link="blog" aria-current="page">Blog</a>
+        <a href="/search/" data-nav-link="search" class="mc-nav-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search</span></a>
+        <a href="/get/" data-nav-link="get" class="mc-nav-cta">Get the app</a>
+      </nav>
+    </div>
+  </header>
+<!-- /site-nav:header -->
+
+  <main id="main-content" class="article" tabindex="-1">
+    <div class="article-wrap">
+      <a href="./" class="article-back">All articles</a>
+
+      <p class="article-eyebrow">Mile markers</p>
+      <h1 class="article-title">Pokémon Go’s Photo Map vs. a Mile Marker</h1>
+      <div class="article-meta">
+        <span>January 1, 2027</span>
+        <span>4 min read</span>
+      </div>
+
+      <div class="article-body">
+        <p class="article-answer"><strong>Short answer: both tell you where you are.</strong> The photo map compares what your camera sees with billions of pictures. A mile marker gives you a number on a road. Nobody has to catch anything.</p>
+
+        <figure class="pm-fig">
+          <svg viewBox="0 0 600 300" role="img" aria-labelledby="pm-t"><title id="pm-t">On the left, 25 small photos with one circled as the match. On the right, a green mile marker sign that reads MILE 51 beside a highway.</title>
+            <rect width="300" height="300" fill="#dbe7ee"/><rect x="300" width="300" height="300" fill="#cfe3ee"/>
+            <g><rect x="22" y="24" width="46" height="37" rx="4" fill="#cfe3ee" stroke="#fff" stroke-width="2"/><path d="M30 60V40h12v20M46 60V32h14v28" fill="#7d93a3"/></g><g><rect x="75" y="24" width="46" height="37" rx="4" fill="#f1e2c4" stroke="#fff" stroke-width="2"/><path d="M97 60v-9" stroke="#7a5b3c" stroke-width="3"/><circle cx="97" cy="43" r="10" fill="#6c9a6b"/></g><g><rect x="128" y="24" width="46" height="37" rx="4" fill="#e9d8d0" stroke="#fff" stroke-width="2"/><path d="M136 60V44l14-10 14 10v16z" fill="#a98468"/><path d="M147 60v-9h6v9z" fill="#5d4535"/></g><g><rect x="181" y="24" width="46" height="37" rx="4" fill="#dfe8d8" stroke="#fff" stroke-width="2"/><path d="M191 60h24M195 60v-6h16v6M203 54V34" stroke="#6f7d86" stroke-width="3" fill="none"/><circle cx="203" cy="35" r="4" fill="#6f7d86"/></g><g><rect x="234" y="24" width="46" height="37" rx="4" fill="#d9dcec" stroke="#fff" stroke-width="2"/><path d="M242 60V40h12v20M258 60V32h14v28" fill="#7d93a3"/></g><g><rect x="22" y="68" width="46" height="37" rx="4" fill="#d9dcec" stroke="#fff" stroke-width="2"/><path d="M30 104V88l14-10 14 10v16z" fill="#a98468"/><path d="M41 104v-9h6v9z" fill="#5d4535"/></g><g><rect x="75" y="68" width="46" height="37" rx="4" fill="#cfe3ee" stroke="#fff" stroke-width="2"/><path d="M85 104h24M89 104v-6h16v6M97 98V78" stroke="#6f7d86" stroke-width="3" fill="none"/><circle cx="97" cy="79" r="4" fill="#6f7d86"/></g><g><rect x="128" y="68" width="46" height="37" rx="4" fill="#f1e2c4" stroke="#fff" stroke-width="2"/><path d="M136 104V84h12v20M152 104V76h14v28" fill="#7d93a3"/></g><g><rect x="181" y="68" width="46" height="37" rx="4" fill="#e9d8d0" stroke="#fff" stroke-width="2"/><path d="M203 104v-9" stroke="#7a5b3c" stroke-width="3"/><circle cx="203" cy="87" r="10" fill="#6c9a6b"/></g><g><rect x="234" y="68" width="46" height="37" rx="4" fill="#dfe8d8" stroke="#fff" stroke-width="2"/><path d="M242 104V88l14-10 14 10v16z" fill="#a98468"/><path d="M253 104v-9h6v9z" fill="#5d4535"/></g><g><rect x="22" y="112" width="46" height="37" rx="4" fill="#dfe8d8" stroke="#fff" stroke-width="2"/><path d="M30 148V128h12v20M46 148V120h14v28" fill="#7d93a3"/></g><g><rect x="75" y="112" width="46" height="37" rx="4" fill="#d9dcec" stroke="#fff" stroke-width="2"/><path d="M97 148v-9" stroke="#7a5b3c" stroke-width="3"/><circle cx="97" cy="131" r="10" fill="#6c9a6b"/></g><g><rect x="128" y="112" width="46" height="37" rx="4" fill="#cfe3ee" stroke="#fff" stroke-width="2"/><path d="M136 148V132l14-10 14 10v16z" fill="#a98468"/><path d="M147 148v-9h6v9z" fill="#5d4535"/></g><g><rect x="181" y="112" width="46" height="37" rx="4" fill="#f1e2c4" stroke="#e07b16" stroke-width="4"/><path d="M191 148h24M195 148v-6h16v6M203 142V122" stroke="#6f7d86" stroke-width="3" fill="none"/><circle cx="203" cy="123" r="4" fill="#6f7d86"/></g><g><rect x="234" y="112" width="46" height="37" rx="4" fill="#e9d8d0" stroke="#fff" stroke-width="2"/><path d="M242 148V128h12v20M258 148V120h14v28" fill="#7d93a3"/></g><g><rect x="22" y="156" width="46" height="37" rx="4" fill="#e9d8d0" stroke="#fff" stroke-width="2"/><path d="M30 192V176l14-10 14 10v16z" fill="#a98468"/><path d="M41 192v-9h6v9z" fill="#5d4535"/></g><g><rect x="75" y="156" width="46" height="37" rx="4" fill="#dfe8d8" stroke="#fff" stroke-width="2"/><path d="M85 192h24M89 192v-6h16v6M97 186V166" stroke="#6f7d86" stroke-width="3" fill="none"/><circle cx="97" cy="167" r="4" fill="#6f7d86"/></g><g><rect x="128" y="156" width="46" height="37" rx="4" fill="#d9dcec" stroke="#fff" stroke-width="2"/><path d="M136 192V172h12v20M152 192V164h14v28" fill="#7d93a3"/></g><g><rect x="181" y="156" width="46" height="37" rx="4" fill="#cfe3ee" stroke="#fff" stroke-width="2"/><path d="M203 192v-9" stroke="#7a5b3c" stroke-width="3"/><circle cx="203" cy="175" r="10" fill="#6c9a6b"/></g><g><rect x="234" y="156" width="46" height="37" rx="4" fill="#f1e2c4" stroke="#fff" stroke-width="2"/><path d="M242 192V176l14-10 14 10v16z" fill="#a98468"/><path d="M253 192v-9h6v9z" fill="#5d4535"/></g><g><rect x="22" y="200" width="46" height="37" rx="4" fill="#f1e2c4" stroke="#fff" stroke-width="2"/><path d="M30 236V216h12v20M46 236V208h14v28" fill="#7d93a3"/></g><g><rect x="75" y="200" width="46" height="37" rx="4" fill="#e9d8d0" stroke="#fff" stroke-width="2"/><path d="M97 236v-9" stroke="#7a5b3c" stroke-width="3"/><circle cx="97" cy="219" r="10" fill="#6c9a6b"/></g><g><rect x="128" y="200" width="46" height="37" rx="4" fill="#dfe8d8" stroke="#fff" stroke-width="2"/><path d="M136 236V220l14-10 14 10v16z" fill="#a98468"/><path d="M147 236v-9h6v9z" fill="#5d4535"/></g><g><rect x="181" y="200" width="46" height="37" rx="4" fill="#d9dcec" stroke="#fff" stroke-width="2"/><path d="M191 236h24M195 236v-6h16v6M203 230V210" stroke="#6f7d86" stroke-width="3" fill="none"/><circle cx="203" cy="211" r="4" fill="#6f7d86"/></g><g><rect x="234" y="200" width="46" height="37" rx="4" fill="#cfe3ee" stroke="#fff" stroke-width="2"/><path d="M242 236V216h12v20M258 236V208h14v28" fill="#7d93a3"/></g>
+            <text x="150" y="275" text-anchor="middle" font-family="IBM Plex Sans,Inter,sans-serif" font-size="22" font-weight="700" fill="#0B1420">Find the match</text>
+            <path d="M300 205l70-42 62 30 66-48 102 60v95H300z" fill="#8fb19a"/><path d="M300 232h300v68H300z" fill="#4b5560"/><path d="M312 266h40m28 0h40m28 0h40m28 0h40m28 0h20" stroke="#f3d36b" stroke-width="5"/>
+            <path d="M450 150v84" stroke="#8a949b" stroke-width="9"/>
+            <rect x="404" y="18" width="92" height="170" rx="10" fill="#0b6b3a"/><rect x="409" y="23" width="82" height="160" rx="7" fill="none" stroke="#fff" stroke-width="3"/>
+            <g fill="#fff" font-family="IBM Plex Sans,Inter,Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="450" y="54" font-size="24">MILE</text><text x="450" y="113" font-size="62">5</text><text x="450" y="171" font-size="62">1</text></g>
+          </svg>
+          <figcaption>Two ways to answer “where am I?” One of them needed 30 billion pictures.</figcaption>
+        </figure>
+
+        <h2>How did Pokémon Go help build a map?</h2>
+        <p>Players scanned real places for it. In October 2020, the game started giving players at level 20 and up a new task at some PokéStops, which are spots in the real world. The task was to open the scanning screen and explore the area.<sup class="cite"><a href="#src-1">1</a></sup></p>
+        <p>Niantic, the company behind the game, says it used scans that players sent in to help train a computer model.<sup class="cite"><a href="#src-3">3</a></sup> Show the model a photo, and it works out where you’re standing and which way you’re looking. Its spinoff, Niantic Spatial, says the model learned from 30 billion images and can place you within a few centimeters. That’s an inch or two.<sup class="cite"><a href="#src-2">2</a></sup></p>
+        <p>GPS can be weak downtown, because the signals bounce off buildings. So one early job for the map is helping delivery robots find their way with your pizza.<sup class="cite"><a href="#src-2">2</a></sup></p>
+
+        <h2>Did the game track players to build it?</h2>
+        <p>Not by walking around, according to Niantic. Scanning was optional, and players had to choose to scan a place.<sup class="cite"><a href="#src-3">3</a></sup><sup class="cite"><a href="#src-4">4</a></sup> Niantic Spatial doesn’t use only Pokémon Go scans,<sup class="cite"><a href="#src-5">5</a></sup> and we couldn’t find how many of the 30 billion images came from the game.</p>
+        <p>Some players still weren’t happy to learn where their scans went. The company says it’s been open about it since 2019.<sup class="cite"><a href="#src-4">4</a></sup> In June 2026, people also asked about its deal with an intelligence company. Niantic Spatial said Pokémon Go data isn’t training military <span style="white-space:nowrap">drones.<sup class="cite"><a href="#src-6">6</a></sup></span></p>
+        <p>You can’t scan for it anymore. Pokémon Go has a new owner, scanning is gone, and the game no longer shares data with Niantic Spatial.<sup class="cite"><a href="#src-7">7</a></sup></p>
+
+        <h2>Photo map or mile marker?</h2>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Question</span></th><th scope="col">Photo map</th><th scope="col">Mile marker</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">What you need</th><td>A camera, and a place that’s already in the map</td><td>Eyes</td></tr>
+            <tr><th scope="row">What you get</th><td>Your exact spot and which way you’re looking</td><td>Your spot along the road</td></tr>
+            <tr><th scope="row">How close</th><td>An inch or two, the company says<sup class="cite"><a href="#src-2">2</a></sup></td><td>A sign about every mile, or every tenth on some freeways</td></tr>
+            <tr><th scope="row">Works best</th><td>City blocks and landmarks</td><td>Highways</td></tr>
+            <tr><th scope="row">Can you read it to 911?</th><td>No</td><td>Yes. That’s one reason it’s there.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2>Why doesn’t a highway need 30 billion photos?</h2>
+        <p>Because a road is a line. In a city square you could be standing anywhere, facing any way, so a computer needs a lot of pictures to sort it out. On a highway you’re somewhere along one line, and one number says where.</p>
+        <p>Say “I-90 eastbound, mile 51” and a tow truck can find you. Nobody has to know what the trees look like. We wrote more about that in <a href="/blog/mile-markers-vs-gps.html">mile markers vs. GPS</a>.</p>
+
+        <h2>So are photos any use on a highway?</h2>
+        <p>Yes, for checking the signs. A state’s list says where each mile marker should be. The sign can be somewhere a little different.</p>
+        <ul>
+          <li><strong>A sign can be moved.</strong> Federal rules let a crew put one up to 50 feet from the exact spot if something’s in the way. If it won’t fit within 50 feet, they’re told to leave it out.<sup class="cite"><a href="#src-8">8</a></sup></li>
+          <li><strong>The number can be rounded.</strong> Some of Oregon’s signs that say 305 are really at mile 304.9. Here’s <a href="/blog/how-milecheck-finds-your-mile-marker-offline.html">how MileCheck handles that</a> with no signal.</li>
+          <li><strong>A sign can be gone.</strong> A list won’t tell you that a snowplow got to it first.</li>
+        </ul>
+        <p>A photo of the real sign, and where it was taken, would help with all three. That’s a job for a passenger, not the driver.</p>
+
+        <h2>How MileCheck helps</h2>
+        <p>MileCheck shows your nearest mile marker, the highway and your direction, in all 50 states. The list of markers is stored in the app, so it works with no signal. No camera needed.</p>
+
+        <h2>Keep reading</h2>
+        <p><a href="/blog/mile-markers-vs-gps.html">Mile markers vs. GPS</a> &nbsp;&#183;&nbsp; <a href="/blog/how-milecheck-finds-your-mile-marker-offline.html">How MileCheck finds your mile marker offline</a> &nbsp;&#183;&nbsp; <a href="/how-far-apart-are-mile-markers/">How far apart are mile markers?</a> &nbsp;&#183;&nbsp; <a href="/how-do-i-tell-911-where-i-am-on-the-highway/">How to tell 911 where you are</a></p>
+
+        <p style="font-size:15px">MileCheck isn’t connected to Pokémon Go, Niantic, Niantic Spatial or Scopely.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ol class="article-sources">
+          <li id="src-1"><a href="https://pokemongo.com/news/armapping-researchtask" target="_blank" rel="noopener">AR Mapping tasks are coming to Pokémon GO</a>, Pokémon GO, October 2020. Scanning tasks at PokéStops.</li>
+          <li id="src-2"><a href="https://www.technologyreview.com/2026/03/10/1134099/how-pokemon-go-is-helping-robots-deliver-pizza-on-time/" target="_blank" rel="noopener">How Pokémon Go is giving delivery robots an inch-perfect view of the world</a>, MIT Technology Review, March 10, 2026. The 30 billion images and the centimeters are the company’s own numbers.</li>
+          <li id="src-3"><a href="https://www.nianticspatial.com/blog/largegeospatialmodel" target="_blank" rel="noopener">Large Geospatial Model</a>, Niantic, November 12, 2024. Says scanning is “completely optional” and that walking around playing doesn’t train the model.</li>
+          <li id="src-4"><a href="https://www.fastcompany.com/91510452/pokemon-go-data-maps-pizza-delivery-robots-gamers-react" target="_blank" rel="noopener">‘You were the product the whole time’: Pokémon Go fans react</a>, Fast Company, March 17, 2026. A company spokesperson on what players had to choose to do.</li>
+          <li id="src-5"><a href="https://www.euronews.com/2026/03/20/fact-check-are-pokemon-go-players-unwittingly-helping-to-train-ai" target="_blank" rel="noopener">Fact check: Are Pokémon GO players unwittingly helping to train AI?</a>, Euronews, March 20, 2026. Says the company doesn’t rely only on Pokémon Go scans.</li>
+          <li id="src-6"><a href="https://www.pocketgamer.biz/report-niantic-says-pokmon-go-data-isnt-training-military-drones-but-player-scans-helped-build-ai-models/" target="_blank" rel="noopener">Niantic Spatial says Pokémon Go data isn’t training military drones</a>, PocketGamer.biz, June 16, 2026.</li>
+          <li id="src-7"><a href="https://pokemongohub.net/post/news/did-pokemon-go-scans-help-build-drone-tech/" target="_blank" rel="noopener">Did Pokémon GO Scans Help Build Drone Tech?</a>, Pokémon GO Hub, June 12, 2026. A fan news site, with a statement from Niantic Spatial.</li>
+          <li id="src-8"><a href="https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/Chapter2hthu2n.pdf" target="_blank" rel="noopener">Manual on Uniform Traffic Control Devices, 11th edition</a>, Federal Highway Administration. Section 2H.11, reference location signs (the official name for mile markers).</li>
+        </ol>
+      </div>
+      <div class="article-cta">
+        <h3>Gotta know your mile marker?</h3>
+        <p>Your mile marker in all 50 US states, even with no signal. On iPhone and Android.</p>
+        <a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=blog-pokemon-go-map-vs-mile-markers&mt=8" class="btn btn-primary" target="_blank" rel="noopener">App Store</a>
+        <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dblog-pokemon-go-map-vs-mile-markers" class="btn btn-primary" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
+  </main>
+
+<!-- footer-hub:start -->
+<nav class="mc-hub" aria-label="Browse road conditions, cameras, chain laws and passes">
+  <style>
+    .mc-hub{background:#F4F8F6;border-top:1px solid #E4EAE6;padding:28px 0 22px;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#1b2420;}
+    .mc-hub-in{max-width:1160px;margin:0 auto;padding:0 20px;}
+    .mc-hub-t{font-size:15px;font-weight:800;margin:0 0 12px;}
+    .mc-hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 28px;}
+    .mc-hub-g summary{cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5560;padding:10px 0;min-height:44px;display:flex;align-items:center;list-style:none;}
+    .mc-hub-g summary::-webkit-details-marker{display:none;}
+    .mc-hub-g ul{list-style:none;margin:0 0 14px;padding:0;}
+    .mc-hub-g li{margin:0;}
+    .mc-hub-g a{display:flex;align-items:center;min-height:44px;font-size:14.5px;line-height:1.35;padding:0;color:#0f6b3f;text-decoration:none;}
+    .mc-hub-g a:hover{text-decoration:underline;}
+    @media(max-width:900px){.mc-hub-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:560px){.mc-hub-grid{grid-template-columns:1fr;gap:0;}.mc-hub-g{border-bottom:1px solid #E4EAE6;}.mc-hub-g summary::after{content:"+";margin-left:auto;font-size:18px;}.mc-hub-g[open] summary::after{content:"\2212";}.mc-hub-g a{padding:11px 0;}}
+  </style>
+  <div class="mc-hub-in">
+    <p class="mc-hub-t">Find your road</p>
+    <div class="mc-hub-grid">
+      <details class="mc-hub-g" open>
+        <summary>Road conditions</summary>
+        <ul>
+          <li><a href="/road-conditions/">Road conditions in all 50 states</a></li>
+          <li><a href="/road-conditions/washington/">Washington road conditions</a></li>
+          <li><a href="/road-conditions/oregon/">Oregon road conditions</a></li>
+          <li><a href="/road-conditions/california/">California road conditions</a></li>
+          <li><a href="/road-conditions/colorado/">Colorado road conditions</a></li>
+          <li><a href="/road-conditions/montana/">Montana road conditions</a></li>
+          <li><a href="/road-conditions/idaho/">Idaho road conditions</a></li>
+          <li><a href="/road-conditions/utah/">Utah road conditions</a></li>
+          <li><a href="/road-conditions/nevada/">Nevada road conditions</a></li>
+          <li><a href="/road-conditions/new-york/">New York road conditions</a></li>
+          <li><a href="/road-conditions/minnesota/">Minnesota road conditions</a></li>
+          <li><a href="/road-conditions/pennsylvania/">Pennsylvania road conditions</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Highway cameras</summary>
+        <ul>
+          <li><a href="/cameras/">Highway cameras by state and city</a></li>
+          <li><a href="/cameras/washington/">Washington cameras</a></li>
+          <li><a href="/cameras/oregon/">Oregon cameras</a></li>
+          <li><a href="/cameras/california/">California cameras</a></li>
+          <li><a href="/cameras/colorado/">Colorado cameras</a></li>
+          <li><a href="/cameras/utah/">Utah cameras</a></li>
+          <li><a href="/cameras/idaho/">Idaho cameras</a></li>
+          <li><a href="/cameras/montana/">Montana cameras</a></li>
+          <li><a href="/cameras/nevada/">Nevada cameras</a></li>
+          <li><a href="/cameras/arizona/">Arizona cameras</a></li>
+          <li><a href="/cameras/new-york/">New York cameras</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Chain laws</summary>
+        <ul>
+          <li><a href="/chain-laws/">Chain and traction laws by state</a></li>
+          <li><a href="/chain-laws/washington/">Washington chain law</a></li>
+          <li><a href="/chain-laws/oregon/">Oregon chain law</a></li>
+          <li><a href="/chain-laws/california/">California chain law</a></li>
+          <li><a href="/chain-laws/colorado/">Colorado chain law</a></li>
+          <li><a href="/chain-laws/idaho/">Idaho chain law</a></li>
+          <li><a href="/chain-laws/montana/">Montana chain law</a></li>
+          <li><a href="/chain-laws/nevada/">Nevada chain law</a></li>
+          <li><a href="/chain-laws/utah/">Utah chain law</a></li>
+          <li><a href="/chain-laws/wyoming/">Wyoming chain law</a></li>
+          <li><a href="/chain-laws/british-columbia/">British Columbia chain law</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Mountain passes</summary>
+        <ul>
+          <li><a href="/passes/">Mountain passes</a></li>
+          <li><a href="/passes/snoqualmie/">Snoqualmie Pass</a></li>
+          <li><a href="/passes/stevens/">Stevens Pass</a></li>
+          <li><a href="/passes/donner/">Donner Pass</a></li>
+          <li><a href="/passes/grapevine/">The Grapevine</a></li>
+          <li><a href="/passes/cajon/">Cajon Pass</a></li>
+          <li><a href="/passes/eisenhower/">Eisenhower Tunnel</a></li>
+          <li><a href="/passes/vail/">Vail Pass</a></li>
+          <li><a href="/passes/siskiyou/">Siskiyou Summit</a></li>
+          <li><a href="/passes/parleys/">Parleys Summit</a></li>
+          <li><a href="/passes/little-cottonwood/">Little Cottonwood Canyon</a></li>
+          <li><a href="/passes/loveland/">Loveland Pass</a></li>
+          <li><a href="/passes/berthoud/">Berthoud Pass</a></li>
+          <li><a href="/passes/teton/">Teton Pass</a></li>
+          <li><a href="/passes/togwotee/">Togwotee Pass</a></li>
+          <li><a href="/passes/echo-summit/">Echo Summit</a></li>
+          <li><a href="/passes/blewett/">Blewett Pass</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Interstate corridors</summary>
+        <ul>
+          <li><a href="/corridors/">Interstate corridors</a></li>
+          <li><a href="/corridors/i-5/">I-5 conditions</a></li>
+          <li><a href="/corridors/i-90/">I-90 conditions</a></li>
+          <li><a href="/corridors/i-80/">I-80 conditions</a></li>
+          <li><a href="/corridors/i-70/">I-70 conditions</a></li>
+          <li><a href="/corridors/i-15/">I-15 conditions</a></li>
+          <li><a href="/corridors/i-95/">I-95 conditions</a></li>
+          <li><a href="/corridors/i-75/">I-75 conditions</a></li>
+          <li><a href="/corridors/i-10/">I-10 conditions</a></li>
+          <li><a href="/corridors/i-40/">I-40 conditions</a></li>
+          <li><a href="/corridors/i-94/">I-94 conditions</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Closures, rest areas and help</summary>
+        <ul>
+          <li><a href="/closures/">US closures map</a></li>
+          <li><a href="/storms/">Storm conditions by state</a></li>
+          <li><a href="/seasonal/">Roads that close for winter</a></li>
+          <li><a href="/chains/">Chain control map</a></li>
+          <li><a href="/snowplows/">Snowplow map</a></li>
+          <li><a href="/ski/">Ski resort roads</a></li>
+          <li><a href="/rest-areas/">Rest area rules by state</a></li>
+          <li><a href="/how-long-do-crashes-take-to-clear/">How long crashes take to clear</a></li>
+          <li><a href="/border-wait-times/">Border wait times</a></li>
+          <li><a href="/report-location/">How to report your location</a></li>
+          <li><a href="/how-do-i-tell-911-where-i-am-on-the-highway/">How to tell 911 where you are</a></li>
+          <li><a href="/what-should-i-do-if-i-break-down-on-the-interstate/">What to do if you break down</a></li>
+          <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
+</nav>
+<!-- footer-hub:end -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="../assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
+          <p class="footer-tagline">Mile markers in all 50 US states.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Get the app</p>
+          <ul class="footer-list">
+            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=blog-pokemon-go-map-vs-mile-markers&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dblog-pokemon-go-map-vs-mile-markers" target="_blank" rel="noopener">Google Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Help &amp; legal</p>
+          <ul class="footer-list">
+            <li><a href="/data-sources/">Data sources</a></li>
+            <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">B2B Opportunities</p>
+          <ul class="footer-list">
+            <li><a href="../index.html#b2b">Partner info</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Follow</p>
+          <ul class="footer-list">
+            <li><a href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/share/1FT9JtkH5D/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/company/milecheck" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.reddit.com/user/MileCheckApp/" target="_blank" rel="noopener">Reddit</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations. Built for highway travelers &mdash; use responsibly.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
+      <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+  </footer>
+
+  <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");});}})();</script>
+<script src="/assets/text-size.js" defer></script>
+</body>
+</html>
