@@ -4,6 +4,7 @@
   if(!button||!root.NearbyMileMarker)return;
   var core=root.NearbyMileMarker,states=JSON.parse(doc.getElementById('marker-states').textContent);
   var result=doc.getElementById('marker-result'),next=doc.getElementById('marker-next'),choices=doc.getElementById('marker-choices');
+  var street=root.StreetLine?doc.getElementById('street-result'):null,appBox=root.StreetLine?doc.getElementById('marker-app-box'):null,afterStreet=null;
   var routes=root.MCRoutes,revision=0,timer=null;
   function event(action){if(typeof root.gtag==='function')root.gtag('event','mile_marker_tool',{action:action});}
   function finish(message,quiet){status.className=quiet?'sr-only':'';button.disabled=false;button.textContent='Try my location again';status.textContent=message;clearTimeout(timer);}
@@ -12,7 +13,7 @@
   function name(p){return p.route+' · '+states.find(function(s){return s.code===p.code;}).name;}
   function away(n){return n<.1?'About '+Math.max(10,Math.round(n*5280/10)*10)+' feet away.':'About '+n.toFixed(1)+' miles away.';}
   function fail(error){finish(error);event('unavailable');var fa=doc.getElementById('marker-fail-app');if(fa)fa.hidden=false;}
-  function clear(){var fa=doc.getElementById('marker-fail-app');if(fa)fa.hidden=true;status.className='';result.hidden=true;next.hidden=true;choices.replaceChildren();choices.hidden=true;}
+  function clear(){var fa=doc.getElementById('marker-fail-app');if(fa)fa.hidden=true;status.className='';result.hidden=true;next.hidden=true;choices.replaceChildren();choices.hidden=true;if(street)street.hidden=true;if(appBox)appBox.hidden=false;if(doc.body&&doc.body.classList)doc.body.classList.remove('found');}
   // One-decimal estimate like the app: place the reader between the nearest recorded post and the next
   // post on the same road, by projecting onto the line between them. Falls back to the post's own number.
   var lastAll=[],lastCoords=null;
@@ -45,6 +46,26 @@
       out.dir=up?pos:neg;
     }
     return out;
+  }
+  // Metres from the reader to the closest recorded post, or to the straight line between two posts a mile or so apart.
+  function roadMetres(){
+    var c=lastCoords,k=Math.cos(c.latitude*Math.PI/180)*111195,near=[],best=null;
+    lastAll.forEach(function(p){var x=(p.lon-c.longitude)*k,y=(p.lat-c.latitude)*111195,d=Math.hypot(x,y);if(best===null||d<best)best=d;if(d<2400)near.push({p:p,x:x,y:y});});
+    near.forEach(function(a,i){for(var j=i+1;j<near.length;j++){var b=near[j],dm=Math.abs(a.p.mile-b.p.mile);if(a.p.code!==b.p.code||a.p.route!==b.p.route||!sameNumbering(a.p,b.p)||!dm||dm>1.2)continue;
+      var dx=b.x-a.x,dy=b.y-a.y,L=dx*dx+dy*dy,t=L?-(a.x*dx+a.y*dy)/L:-1;if(t<0||t>1||Math.sqrt(L)>2400)continue;best=Math.min(best,Math.hypot(a.x+t*dx,a.y+t*dy));}});
+    return best;
+  }
+  // Off the highway: the street, its block and the cross streets, like the app's Mile tab.
+  function showStreet(r,outcome,again){
+    var w=root.StreetLine.words(r),near=outcome.kind==='found'?outcome.nearest:outcome.kind==='ambiguous'?outcome.choices[0]:null;
+    doc.getElementById('street-road').textContent=w.road;
+    doc.getElementById('street-cross').textContent=w.cross;doc.getElementById('street-cross').hidden=!w.cross;
+    doc.getElementById('street-near').textContent=near?'The nearest highway with a recorded mile marker is '+near.post.route+', '+away(near.distance).replace(/^About/,'about'):'';
+    doc.getElementById('street-near').hidden=!near;
+    afterStreet=near?again:null;doc.getElementById('street-marker').hidden=!near;
+    copyText=w.road+(w.cross?', '+w.cross:'');
+    if(doc.body&&doc.body.classList)doc.body.classList.add('found');
+    street.hidden=false;if(root.scrollTo)root.scrollTo(0,0);finish('You are not on a highway. '+w.road+(w.cross?', '+w.cross:'')+'.',true);event('street');
   }
   // One renderer for a found marker and for a road the reader picked from the close-roads list.
   function show(q,picked){
@@ -92,6 +113,15 @@
         if(!current())return;
         lastAll=[].concat.apply([],lists);lastCoords=p;
         var outcome=core.locate(p,lastAll);
+        // Moving at road speed, or right by a recorded post: a highway, no street lookup.
+        var metres=lastAll.length?roadMetres():null;
+        if(!street||Number(p.speed)>20||(metres!==null&&metres<=45+p.accuracy)){answer(outcome);return;}
+        status.textContent='Checking for a street name\u2026';
+        var done=false,give=function(r){if(done)return;done=true;if(!current())return;if(r)showStreet(r,outcome,function(){answer(outcome);});else answer(outcome);};
+        setTimeout(function(){give(null);},5000);
+        root.StreetLine.lookup(function(u,o){return root.fetch(u,o);},p,metres).then(give,function(){give(null);});
+      }).catch(function(){if(current())fail('Some mile marker data did not load. Try again or choose a highway on the map.');});
+      function answer(outcome){
         if(outcome.kind==='empty'||outcome.kind==='distant'){fail('It looks like you\u2019re off the highway.');status.className='err';status.innerHTML='It looks like you\u2019re off the highway. You can <a href="/maps/mile-markers/" data-marker-action="manual_map" style="text-decoration:underline">choose a highway on the map</a>.';return;}
         if(outcome.kind==='ambiguous'){
           finish('Which highway are you on?');
@@ -101,7 +131,7 @@
         }
         if(outcome.kind!=='found'){fail('Could not find a mile marker. Try again.');return;}
         show(outcome.nearest,false);
-      }).catch(function(){if(current())fail('Some mile marker data did not load. Try again or choose a highway on the map.');});
+      }
     }
     function onError(error){
       if(!current())return;
@@ -110,10 +140,15 @@
     try{if(!root.sessionStorage.getItem('mcLocOk')){if(!root.confirm('Use your location to center this? It stays in your browser. MileCheck does not store it and ad partners never get it.')){fail('Location not shared. You can choose a highway on the map.');return;}root.sessionStorage.setItem('mcLocOk','1');}}catch(e){}
     try{root.navigator.geolocation.getCurrentPosition(onPosition,onError,{enableHighAccuracy:true,timeout:15000,maximumAge:0});}catch(error){onError(error);}
   });
-  var copyText='',copyBtn=doc.getElementById('marker-copy'),copied=doc.getElementById('marker-copied');
+  var copyText='';
+  if(street)doc.getElementById('street-marker').addEventListener('click',function(){if(!afterStreet)return;street.hidden=true;if(doc.body&&doc.body.classList)doc.body.classList.remove('found');event('street_to_marker');afterStreet();});
+  [['marker-copy','marker-copied'],['street-copy','street-copied']].forEach(function(ids){
+  if(ids[0]==='street-copy'&&!street)return;
+  var copyBtn=doc.getElementById(ids[0]),copied=doc.getElementById(ids[1]);
   // Clear feedback (Dec 7 UX pass): the button itself says Copied for a moment, then goes back.
   var copyTimer=0;
   if(copyBtn)copyBtn.addEventListener('click',function(){var ok=function(){copied.textContent='Copied: '+copyText;var label=copyBtn.getAttribute('data-label')||copyBtn.textContent;copyBtn.setAttribute('data-label',label);copyBtn.textContent='Copied \u2713';clearTimeout(copyTimer);copyTimer=setTimeout(function(){if(copyBtn.textContent==='Copied \u2713')copyBtn.textContent=label;copyBtn.removeAttribute('data-label');},1600);},no=function(){copied.textContent=copyText;};try{root.navigator.clipboard.writeText(copyText).then(ok,no);}catch(e){no();}});
+  });
   // Arrived from a 'Find my mile marker' button (?go=1): the reader already tapped once, start now.
   if(root.location&&/[?&]go=1\b/.test(root.location.search||""))button.click();
   doc.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-marker-action]');if(a)event(a.getAttribute('data-marker-action'));});
