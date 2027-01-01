@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const html = fs.readFileSync('partners/corridor-boards.html', 'utf8');
 const main = html.match(/<main[\s\S]*<\/main>/)[0];
-const text = main.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
+const text = main.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace('Get your free mockup', ''); // her button, the only "free" allowed
+test('one mockup, not a choice of designs', () => { assert.match(main, /Get your free mockup/); assert.doesNotMatch(main, /three|designs|favorite/i); });
 const offer = JSON.parse(fs.readFileSync('data/board-offer.json', 'utf8'));
 test('no old terms in the offer or on the page', () => {
   for (const t of [text, ...Object.entries(offer).filter(([k]) => k !== '_readme').map(([, v]) => JSON.stringify(v))]) assert.doesNotMatch(t, /\bfree\b|12[- ]month|commitment|revenue share|sponsor|trial|\$0\b/i);
