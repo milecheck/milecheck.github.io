@@ -2,10 +2,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import '../../assets/ship-car-data.js';
 import '../../assets/ship-car-decider.js';
 
-const { calc, DEFAULTS } = globalThis.McShipCar;
+const { calc, route, DEFAULTS } = globalThis.McShipCar;
 const page = fs.readFileSync(new URL('../../blog/ship-your-car-or-rent-turo-or-drive.html', import.meta.url), 'utf8');
+const DATA = globalThis.McShipCarData, CITY = n => DATA.cities.findIndex(c => c[0].startsWith(n));
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 
 test('each tipping point is the first stay where the order flips for good', () => {
@@ -43,12 +45,41 @@ test('the page starts on the same defaults the script uses', () => {
 });
 
 test('the table in the article matches the calculator', () => {
-  for (const days of [14, 30, 60, 90, 120]) {
-    const o = calc({ days }).options;
-    const row = ['ship', 'rent', 'turo', 'drive'].map(k => `<td(?: class="lo")?>\\${usd(o[k].cost)}</td>`).join('');
+  const w = route(CITY('Chicago'), CITY('Phoenix'));
+  for (const days of [14, 30, 60, 90, 180]) {
+    const o = calc({ ...w, days }).options;
+    const row = ['drive', 'turo', 'rent', 'buy', 'ship'].map(k => `<td(?: class="lo")?>\\${usd(o[k].cost)}</td>`).join('');
     assert.match(page, new RegExp(row), `${days} days`);
   }
 });
+
+test('every pair of cities gives sane miles, and every bill adds up', () => {
+  const n = DATA.cities.length;
+  assert.equal(n, 60);
+  for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
+    const w = route(a, b);
+    if (a === b) { assert.equal(w, null); continue; }
+    assert.ok(w.miles > 30 && w.miles < 3600, `${w.from} ${w.to} ${w.miles}`);
+    assert.equal(w.miles, route(b, a).miles);
+    assert.ok(w.fly === 0 || (w.fly > 50 && w.fly < 700), `${w.from} ${w.to} ${w.fly}`);
+    for (const trip of ['round', 'one']) {
+      const r = calc({ miles: w.miles, fly: w.fly || DEFAULTS.fly, rent: w.rent || DEFAULTS.rent, turo: w.turo || DEFAULTS.turo, trip, pay: 400 });
+      for (const o of Object.values(r.options)) {
+        const sum = Object.entries(o).reduce((t, [k, v]) => t + (k === 'cost' ? 0 : v), 0);
+        assert.ok(Math.abs(sum - o.cost) < 0.01);
+      }
+    }
+  }
+});
+
+test('a car payment goes in every round-trip total and never changes the order', () => {
+  const a = calc({ days: 60 }), b = calc({ days: 60, pay: 450 });
+  assert.deepEqual(a.order, b.order);
+  for (const k of a.order) assert.equal(Math.round(b.options[k].cost - a.options[k].cost), 900);
+  assert.equal(calc({ trip: 'one', pay: 450 }).options.drive.cost, calc({ trip: 'one' }).options.drive.cost);
+});
+
+test('the article credits no group or person for advice', () => assert.doesNotMatch(page, /trucker (Facebook )?group/i));
 
 test('every little number has a source, and every source is used', () => {
   const cited = new Set([...page.matchAll(/href="#src-(\d+)"/g)].map(m => m[1]));

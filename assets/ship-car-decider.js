@@ -8,9 +8,10 @@
   var TRANSIT = [[500, 1, 2], [1000, 2, 4], [1500, 4, 6], [2000, 5, 7], [Infinity, 7, 10]];
   var PICKUP = [1, 5], SUV = 150, ENCLOSED = 1.5, MONTH = 30, MAX_DAYS = 365;
   var DEFAULTS = {
-    miles: 2500, days: 30, trip: 'round', people: 1, size: 'sedan', trailer: 'open', quote: 0, gap: true,
-    rent: 65, turo: 50, protect: 10, turoFee: 15, turoOff: 45,
-    mpg: 27.2, gas: 3.32, wear: 11, hotel: 113, mph: 60, hours: 9, local: 30, flyRound: 549, flyOne: 312
+    miles: 2500, days: 30, trip: 'round', people: 1, size: 'sedan', trailer: 'open', quote: 0, gap: true, pay: 0,
+    buy: 10000, buyFees: 8, buyLoss: 10, buyIns: 100,
+    rent: 68, turo: 50, protect: 10, turoFee: 15, turoOff: 45,
+    mpg: 27.2, gas: 3.32, wear: 11, hotel: 113, mph: 60, hours: 9, local: 30, fly: 312
   };
 
   var LOW = { miles: 1, days: 1, people: 1, mpg: 1, mph: 1, hours: 1 }; // everything else can be 0
@@ -30,6 +31,14 @@
     var car = o.turo * n * (long ? 1 - o.turoOff / 100 : 1);
     return car + (long ? 0 : car * o.turoFee / 100) + o.protect * n * (long ? 0.5 : 1);
   }
+  // Buy a used car there and sell it after: what you lose on the sale, plus tax and title, plus insurance.
+  function buyCost(o, n) { return o.buy * (o.buyFees + o.buyLoss) / 100 + o.buyIns * n / MONTH; }
+  // The two cities decide the miles, the fare and the local prices. 0 means we have no number for that one.
+  function route(from, to) {
+    var d = root.McShipCarData, a = Math.max(from, to), b = Math.min(from, to);
+    if (!d || !(b >= 0) || a === b || !d.cities[a]) return null;
+    return { from: d.cities[from][0], to: d.cities[to][0], miles: d.miles[a][b], fly: d.fares[a][b], rent: d.cities[to][1], turo: d.cities[to][2] };
+  }
   // First stay length from which `fixed` stays at or below the daily option, or 0 if that never happens in a year.
   function tip(fixed, daily) {
     var n = 0;
@@ -46,8 +55,9 @@
     }
     var ways = o.trip === 'round' ? 2 : 1, t = transit(o.miles);
     var each = o.quote > 0 ? o.quote : shipOne(o, 1);
-    var fly = (ways === 2 ? o.flyRound : o.flyOne) * o.people;
-    var perMile = o.gas / o.mpg, localGas = o.local * o.days * perMile;
+    var fly = o.fly * ways * o.people; // the fare is one way, per person
+    var perMile = o.gas / o.mpg, localGas = ways === 2 ? o.local * o.days * perMile : 0;
+    var pay = ways === 2 ? o.pay * o.days / MONTH : 0; // owed whichever you pick, so it is in every total
     var gapDays = (t[1] + t[2]) / 2;
     function gap(n) { return o.gap ? Math.min(gapDays, ways === 2 ? n : gapDays) * o.rent : 0; }
     var hoursOne = o.miles / o.mph, daysOne = Math.max(1, Math.ceil(hoursOne / o.hours - 0.001));
@@ -56,12 +66,13 @@
     var driveFixed = roadGas + wear + hotel;
     function shipFixed(n) { return each * ways + gap(n) + fly; }
     var opt = {
-      ship: { cost: shipFixed(o.days) + localGas, truck: each * ways, gap: gap(o.days), fly: fly, gas: localGas },
-      drive: { cost: driveFixed + localGas, gas: roadGas + localGas, wear: wear, hotel: hotel }
+      ship: { cost: shipFixed(o.days) + localGas + pay, pay: pay, truck: each * ways, gap: gap(o.days), fly: fly, gas: localGas },
+      drive: { cost: driveFixed + localGas + pay, pay: pay, gas: roadGas + localGas, wear: wear, hotel: hotel }
     };
     if (ways === 2) {
-      opt.rent = { cost: rentCost(o, o.days) + fly + localGas, car: rentCost(o, o.days), fly: fly, gas: localGas };
-      opt.turo = { cost: turoCost(o, o.days) + fly + localGas, car: turoCost(o, o.days), fly: fly, gas: localGas };
+      opt.rent = { cost: rentCost(o, o.days) + fly + localGas + pay, pay: pay, car: rentCost(o, o.days), fly: fly, gas: localGas };
+      opt.turo = { cost: turoCost(o, o.days) + fly + localGas + pay, pay: pay, car: turoCost(o, o.days), fly: fly, gas: localGas };
+      opt.buy = { cost: buyCost(o, o.days) + fly + localGas + pay, pay: pay, lose: o.buy * o.buyLoss / 100, fees: o.buy * o.buyFees / 100, ins: o.buyIns * o.days / MONTH, fly: fly, gas: localGas };
     }
     var order = Object.keys(opt).sort(function (a, b) { return opt[a].cost - opt[b].cost; });
     var extra = opt.ship.cost - opt.drive.cost, hours = hoursOne * ways;
@@ -79,17 +90,22 @@
       } : null
     };
   }
-  root.McShipCar = { calc: calc, DEFAULTS: DEFAULTS };
+  root.McShipCar = { calc: calc, route: route, DEFAULTS: DEFAULTS };
 
   var doc = root.document, box = doc && doc.getElementById('decider');
   if (!box) return;
   var $ = function (id) { return doc.getElementById(id); };
   var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-  var NAMES = { ship: 'Ship your car', rent: 'Fly and rent', turo: 'Fly and use Turo', drive: 'Drive it yourself' };
-  var NUM = ['miles', 'days', 'people', 'quote', 'rent', 'turo', 'protect', 'turoFee', 'turoOff', 'mpg', 'gas', 'wear', 'hotel', 'mph', 'hours', 'local', 'flyRound', 'flyOne'];
+  var NAMES = { ship: 'Ship your car', rent: 'Fly and rent a car', turo: 'Fly and use Turo', drive: 'Drive your car', buy: 'Fly and buy a used car' };
+  var NUM = ['days', 'people', 'pay', 'quote', 'rent', 'turo', 'protect', 'turoFee', 'turoOff', 'buy', 'buyFees', 'buyLoss', 'buyIns', 'mpg', 'gas', 'wear', 'hotel', 'mph', 'hours', 'local', 'fly'];
+  var typed = {}; // prices the reader changed stay put when the cities change
 
-  function read() {
-    var o = {};
+  (root.McShipCarData ? root.McShipCarData.cities : []).forEach(function (c, i) {
+    ['d-from', 'd-to'].forEach(function (id) { var o = doc.createElement('option'); o.value = i; o.textContent = c[0]; $(id).appendChild(o); });
+  });
+
+  function read(w) {
+    var o = { miles: w.miles };
     NUM.forEach(function (k) {
       var el = $('d-' + k), v = parseFloat(el.value), bad = el.value !== '' && !(v >= (LOW[k] || 0));
       if (el.max && v > +el.max) v = +el.max;
@@ -101,63 +117,68 @@
     o.gap = $('d-gap').checked;
     return o;
   }
-  function parts(list) {
-    return list.filter(function (p) { return p[1] >= 0.5; }).map(function (p) { return p[0] + ' ' + usd(p[1]); }).join(', ');
+  function plural(n, w) { return n.toLocaleString('en-US') + ' ' + w + (n === 1 ? '' : 's'); }
+  function bill(list) {
+    return '<ul class="dc-bill">' + list.filter(function (p) { return p[1] >= 0.5; }).map(function (p) { return '<li><span>' + p[0] + '</span><span>' + usd(p[1]) + '</span></li>'; }).join('') + '</ul>';
   }
-  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
-  function after(n, yes, never) { return n ? yes.replace('{n}', plural(n, 'day')) : never; }
-
   function row(r, k) {
-    var x = r.options[k], made, time, both = r.ways === 2 ? ' both ways' : '';
+    var x = r.options[k], two = r.ways === 2, list, time;
     if (k === 'ship') {
-      made = parts([['truck' + both, x.truck], ['flights', x.fly], ['rental while you wait', x.gap], ['gas there', x.gas]]);
-      time = 'Your car shows up ' + r.arriveDays[0] + ' to ' + r.arriveDays[1] + ' days after your pickup window opens. ' + plural(0, 'hour') + ' at the wheel.';
+      list = [[two ? 'Truck there and back' : 'Truck', x.truck], ['Flights', x.fly], ['Rental until your car arrives', x.gap]];
+      time = 'Your car arrives ' + r.arriveDays[0] + ' to ' + r.arriveDays[1] + ' days after the pickup window opens.';
     } else if (k === 'drive') {
-      made = parts([['gas', x.gas], ['hotels', x.hotel], ['tires and upkeep', x.wear]]);
-      time = 'About ' + plural(Math.round(r.drive.hoursOne), 'hour') + ' at the wheel, or ' + plural(r.drive.daysOne, 'day') + ' on the road' + (r.ways === 2 ? ', each way.' : '.');
+      list = [['Gas', x.gas], ['Hotels on the way', x.hotel], ['Tires and upkeep', x.wear]];
+      time = 'About ' + plural(Math.round(r.drive.hoursOne), 'hour') + ' of driving' + (two ? ' each way' : '') + ', over ' + plural(r.drive.daysOne, 'day') + '.';
+    } else if (k === 'buy') {
+      list = [['Lost when you sell it', x.lose], ['Tax, title and registration', x.fees], ['Insurance', x.ins], ['Flights', x.fly]];
+      time = 'You need ' + usd(r.in.buy) + ' up front. You get most of it back if the car sells for what we guessed.';
     } else {
-      made = parts([[k === 'rent' ? 'rental' : 'Turo', x.car], ['flights', x.fly], ['gas there', x.gas]]);
-      time = 'You have a car the day you land.';
+      list = [[k === 'rent' ? 'Rental car' : 'Turo car', x.car], ['Flights', x.fly]];
+      time = k === 'rent' && r.in.days >= MONTH ? 'Ask about a monthly price. It can be lower than this.' : '';
     }
-    var top = r.options[r.order[r.order.length - 1]].cost;
-    return '<li class="' + (k === r.best ? 'is-best' : '') + '"><div class="dc-line"><strong>' + NAMES[k] + '</strong><b>' + usd(x.cost) + '</b></div>' +
-      '<div class="dc-bar" aria-hidden="true"><i style="width:' + Math.max(3, Math.round(x.cost / top * 100)) + '%"></i></div>' +
-      '<p>' + made + '.</p><p class="dc-time">' + time + '</p></li>';
+    if (k !== 'drive') list.push(['Gas while you’re there', x.gas]);
+    list.push(['Your car payment', x.pay]);
+    return '<li class="' + (k === r.best ? 'is-best' : '') + '"><details' + (k === r.best ? ' open' : '') + '><summary><strong>' + NAMES[k] + '</strong><b>' + usd(x.cost) + '</b></summary>' + bill(list) + (time ? '<p>' + time + '</p>' : '') + '</details></li>';
   }
-
+  function fill(w) { // local prices for the two cities go in the boxes, where they can be changed
+    [['fly', w.fly], ['rent', w.rent], ['turo', w.turo]].forEach(function (p) { if (!typed[p[0]]) $('d-' + p[0]).value = p[1] || DEFAULTS[p[0]]; });
+  }
   function show() {
-    var r = calc(read()), second = r.options[r.order[1]].cost - r.options[r.best].cost, t = r.tips, li = [];
-    $('dc-best').textContent = NAMES[r.best] + ' is cheapest here, by about ' + usd(second) + '.';
+    var w = route(parseInt($('d-from').value, 10), parseInt($('d-to').value, 10)), two = $('d-trip').value === 'round';
+    ['d-days', 'd-pay'].forEach(function (id) { $(id).parentNode.hidden = !two; });
+    $('dc-out').hidden = !w;
+    var same = $('d-from').value !== '' && $('d-from').value === $('d-to').value;
+    $('dc-miles').textContent = same ? 'Pick two different cities.' : !w ? 'Pick both cities to see the costs.' : 'About ' + w.miles.toLocaleString('en-US') + ' miles ' + (two ? 'each way, ' + (w.miles * 2).toLocaleString('en-US') + ' round trip.' : 'one way.');
+    if (!w) return;
+    fill(w);
+    var r = calc(read(w)), best = r.options[r.best].cost, li = [], t = r.tips, to = w.to.split(/[,/]/)[0];
+    $('dc-best').textContent = NAMES[r.best] + ' is the lowest at about ' + usd(best) + '.';
     $('dc-rows').innerHTML = r.order.map(function (k) { return row(r, k); }).join('');
-    if (t) {
-      li.push('<strong>Shipping vs. a rental:</strong> ' + after(t.shipRent, 'shipping costs less once you stay {n} or more.', 'the rental stays cheaper for a whole year.'));
-      li.push('<strong>Shipping vs. Turo:</strong> ' + after(t.shipTuro, 'shipping costs less once you stay {n} or more.', 'Turo stays cheaper for a whole year.'));
-      li.push('<strong>Driving vs. a rental:</strong> ' + after(t.driveRent, 'driving costs less once you stay {n} or more.', 'the rental stays cheaper for a whole year.'));
-      li.push('<strong>Driving vs. Turo:</strong> ' + after(t.driveTuro, 'driving costs less once you stay {n} or more.', 'Turo stays cheaper for a whole year.'));
-    } else {
-      li.push('<strong>Moving for good:</strong> a rental or Turo only fills in until your own car arrives, so this is shipping against driving.');
-    }
-    li.push('<strong>Shipping vs. driving:</strong> ' + (r.extra > 0
-      ? 'shipping costs about ' + usd(r.extra) + ' more and saves about ' + plural(Math.round(r.drive.hours), 'hour') + ' at the wheel. That works out to ' + usd(r.perHour) + ' an hour not to drive.'
-      : 'shipping costs about ' + usd(-r.extra) + ' less, and you skip the drive.'));
-    $('dc-tips').innerHTML = li.map(function (s) { return '<li>' + s + '</li>'; }).join('');
-    $('dc-ship').textContent = r.in.quote > 0
-      ? 'Using your quote of ' + usd(r.in.quote) + ' each way.'
-      : 'Shipping is estimated at ' + usd(r.each) + ' each way. Published quotes for this kind of trip run about ' + usd(r.shipRange[0]) + ' to ' + usd(r.shipRange[1]) + '. Put in your own quote for a real answer.';
+    if (t && t.shipRent > 1) li.push('Shipping costs less than renting once you stay ' + plural(t.shipRent, 'day') + '.');
+    if (t && t.driveRent > 1) li.push('Driving costs less than renting once you stay ' + plural(t.driveRent, 'day') + '.');
+    li.push(r.extra > 0 ? 'Shipping costs about ' + usd(r.extra) + ' more than driving, and saves you about ' + plural(Math.round(r.drive.hours), 'hour') + ' of driving.' : 'Shipping costs about ' + usd(-r.extra) + ' less than driving.');
+    $('dc-tips').innerHTML = li.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    var yours = function (k, local, us) { return typed[k] ? 'your number' : local || us; };
+    $('dc-from').innerHTML = '<li>Flight, ' + usd(r.in.fly) + ' one way, ' + yours('fly', w.fly && 'the average for these two cities', 'the US average, since none is listed for these two cities') + '.</li>' + (two
+      ? '<li>Rental, ' + usd(r.in.rent) + ' a day, ' + yours('rent', w.rent && 'the average for ' + to, 'the US average, since we have none for ' + to) + '.</li>' +
+        '<li>Turo, ' + usd(r.in.turo) + ' a day, ' + yours('turo', w.turo && 'the middle price in ' + to, 'a US middle price, since we have none for ' + to) + '.</li>' : '') +
+      '<li>Shipping, ' + usd(r.each) + ' each way, ' + (r.in.quote > 0 ? 'your quote' : 'our estimate for this distance') + '.</li>';
   }
   var told = false;
-  function changed() {
+  function changed(e) {
+    var k = e && e.target && e.target.id ? e.target.id.slice(2) : '';
+    if (k === 'fly' || k === 'rent' || k === 'turo') typed[k] = e.target.value !== '';
     show();
-    if (!told && root.gtag) { told = true; root.gtag('event', 'ship_car_decider', { page_path: root.location.pathname }); }
+    if (!told && root.gtag && !$('dc-out').hidden) { told = true; root.gtag('event', 'ship_car_decider', { page_path: root.location.pathname }); }
   }
   box.addEventListener('input', changed);
-  box.addEventListener('change', changed);
   $('d-reset').addEventListener('click', function () {
+    typed = {};
     box.querySelectorAll('input,select').forEach(function (el) {
       if (el.type === 'checkbox') el.checked = el.defaultChecked;
       else if (el.tagName === 'SELECT') { el.selectedIndex = 0; } else el.value = el.defaultValue;
     });
-    changed();
+    show();
   });
   show();
 })(typeof window !== 'undefined' ? window : globalThis);
