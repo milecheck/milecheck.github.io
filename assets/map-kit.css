@@ -378,3 +378,6 @@ html .co-card .cc-meta ~ a > .cc-img,html .sk-card .cc-meta ~ a > .cc-img{backgr
 .leaflet-container .leaflet-mcWarn-pane svg{max-width:none!important;max-height:none!important;width:auto;}
 /* + and - on every map, phones too (Leah, 2026-12-30). Older pages hid them on phones. */
 html .leaflet-container .leaflet-control-zoom{display:block!important;}
+
+/* The app row under a ski or pass map keeps the same edges as the map (Leah, 2026-12-31: "the app store banner is too wide vs other sections"). */
+body>.co-app{width:calc(100% - 40px)!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;}
