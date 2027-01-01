@@ -79,7 +79,7 @@ Merged since Dec 31, 5 PM (mostly Desktop's own): #269 (car shipping article; op
 
 ### App PRs for the website (private app repo)
 
-- **#400** Board and article builders, now with #365's closed-road rule. Draft, checks pass, no conflicts with app main. **Merge together with site #365**, on her yes. Store offer checked Jan 1: its article builder types no price; it reads the offer from the site's `data/board-offer.json`, so it always matches what is live (the offer on main was changed again on Jan 1, after #331). It also carries the one-line bridge test fix from app #461, which is already merged, so that line is already on app main.
+- **#400** Board and article builders, now with #365's closed-road rule. Draft, checks pass, no conflicts with app main. **Merge together with site #365**, on her yes. Store offer checked Jan 1: its article builder types no price; it reads the offer from the site's `data/board-offer.json`, so it always matches what is live (the offer on main was changed again on Jan 1, after #331). It also carries the one-line fix for the bridge test that started failing on Jan 1 (the test reads a fixed month). That fix is not on app main yet: it is in #400 and in notes PR #462, so the test fails on every other app PR until one of them merges, and whichever merges second will already have it.
 - **#437** Website papers kept private: store paperwork lives here only.
 - **#454** Website sponsor notes. Notes only.
 - **#463** Board pictures for reference. Close without merging.
@@ -191,6 +191,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Jan 1, 1:20 PM Pacific: correction. The bridge test fix is not on app main; it is in app #400 and #462. App #461 was a different change.
 
 Jan 1, 1:00 PM Pacific: #364 (photo page mockup) is parked, on her word; #363 (the article) stays in the list.
 
