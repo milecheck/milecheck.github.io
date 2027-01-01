@@ -79,7 +79,7 @@
   // the report's own words, without the winter-closure or roadwork label repeated
   function away(m) { var d = Math.round(Math.abs(m - P.mile)); return d < 1 ? "This board" : d + " mile" + (d > 1 ? "s" : "") + " " + (m < P.mile ? P.dec : P.inc).name.toLowerCase(); }
   var words = function (a) { return a.details.join(" ").replace(/ \u2026 \u2026 /g, " "); }, tell = function (a) { return words(a).replace(/^(?:No to minimum delay|Estimated delay[^.]*)\.?\s*/i, ""); };
-  function banner(id, t, s, c) { var e = $(id); e.className = "bl " + (c || "") + (t.length > 27 ? " xlong" : t.length > 21 ? " long" : ""); e.innerHTML = "<b>" + esc(t.toUpperCase()) + "</b><span>" + esc(s) + "</span>"; }
+  function banner(id, t, s, c) { var e = $(id); e.className = "bl " + (c || "") + (t.length > 25 ? " xlong" : t.length > 21 ? " long" : ""); e.innerHTML = "<b>" + esc(t.toUpperCase()) + "</b><span>" + esc(s) + "</span>"; }
 
   function view(d) {
     var main = find(d.cond, G.main), near = G.near.map(function (g) { return find(d.cond, g); }).filter(Boolean), A = d.alerts.slice().sort(function (x, y) { return rankOf(x) - rankOf(y) || Math.abs(x.mp - P.mile) - Math.abs(y.mp - P.mile); });
