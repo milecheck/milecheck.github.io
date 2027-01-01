@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The store board offer, in one place. Price and terms set by Leah, 2026-12-31: 30 days free, then $9.99 a month for 12 months, or $99 up front.",
+    "The store board offer, in one place. Set by Leah, 2026-12-31 (\"go on the prices, cancel any month\"): $0 for 30 days, then $9.99 a month, cancel any month, or $99 for the year. No 12-month lock. Do not write \"free\".",
     "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
     "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
   ],
@@ -14,18 +14,17 @@
     "index.html",
     "partners/dot-corridor-program.html"
   ],
-  "hero": "Free for 30 days, then a 12-month commitment at $9.99 a month or $99 up front.",
-  "panel": "<p class=\"cb-price\">Free for 30 days</p>\n          <p>Cancel in the first 30 days and owe nothing.</p>\n          <p class=\"cb-price\">Then $9.99 a month for 12 months</p>\n          <p>Or pay $99 up front for the same 12 months and save about $21.</p>\n          <p>The 12 months start on day 31. You can stop showing the board, but you still pay for the full 12 months.</p>\n          <p>After 12 months, you keep your original rate and can cancel any time.</p>",
-  "faq_cost": "Free for 30 days, then a 12-month commitment at $9.99 a month or $99 up front. The 12 months start on day 31. You provide the TV and Wi-Fi.",
-  "faq_end": "Yes. Cancel in the first 30 days and owe nothing. After that, you commit to 12 months of payment, even if you stop showing the board. After 12 months, you keep your rate and can cancel any time.",
-  "door": "Free for 30 days, then $9.99 a month with a 12-month commitment",
-  "article": "The board is free for 30 days, then a 12-month commitment at $9.99 a month or $99 up front. After 12 months, you keep your rate and can cancel any time.",
-  "pdf_head": "Free for 30 days. Then $9.99 a month for 12 months.",
+  "hero": "$0 for 30 days. Then $9.99 a month with the option to cancel any month, or $99 for the year.",
+  "panel": "<p>$0 for the first 30 days. Cancel in that time and owe nothing.</p>\n        <p>$9.99 a month after that. Cancel any month.</p>\n        <p>Or $99 for the year, paid once.</p>\n        <p>We email you a payment link before day 30. If you don't pay, the board turns off.</p>",
+  "faq_end": "Yes. Cancel in the first 30 days and owe nothing. On the monthly plan you can cancel any month. The $99 yearly plan is paid up front.",
+  "door": "$0 for 30 days, then $9.99 a month or $99 for the year",
+  "article": "The board is $0 for 30 days. After that it is $9.99 a month, and you can cancel any month. Or pay $99 for the year.",
+  "pdf_head": "$0 for 30 days. Then $9.99 a month.",
   "pdf_lines": [
-    "Or pay $99 up front for the same 12 months and save about $21.",
-    "Cancel in the first 30 days and owe nothing. After that, you commit to 12 months of payment, even if you stop showing the board.",
-    "After 12 months, you keep your rate and can cancel any time."
+    "Cancel any month, or pay $99 for the year.",
+    "Cancel in the first 30 days and owe nothing."
   ],
-  "home": "Free for 30 days, then $9.99 a month with a 12-month commitment, or $99 up front.",
-  "dot": "Stores get 30 days free, then a 12-month commitment at $9.99 a month or $99 up front."
+  "home": "$0 for 30 days, then $9.99 a month or $99 for the year.",
+  "dot": "Stores pay $0 for 30 days, then $9.99 a month or $99 for the year.",
+  "bill": "No charge today. After day 30, you pay $9.99 a month or $99 for the year only if you choose to continue."
 }
