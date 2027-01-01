@@ -24,6 +24,12 @@ test('New York ramp work filed as "all lanes closed" is a ramp', () => {
   const m = A.model('I-81', ['NY'], { NY: live(row('I-81', 'CL', 'ramp to I-690 East, Permanent Ramp Closure, All lanes closed.', { t0: '2026-12-30T10:00:00Z' })) }, NOW);
   assert.equal(m.state, 'none'); assert.equal(m.other, 1);
 });
+test('a half-loaded feed is never counted as no closures', () => {
+  const part = { source_status: 'partial', 'incident-reports': [row('I-70', 'AC', 'Crash')] };
+  const m = A.model('I-70', ['CO', 'MO'], { CO: live(), MO: part }, NOW), w = A.words(m);
+  assert.equal(m.state, 'partial'); assert.equal(w.head, 'No road closure is listed on I-70 in Colorado.'); assert.match(w.sub, /Missouri loaded only in part, so closures there may be missing/);
+  assert.equal(A.model('I-70', ['MO'], { MO: part }, NOW).state, 'unknown');
+});
 test('a feed that fails is unknown, never an all-clear', () => {
   const one = A.model('I-5', S, { CA: live(), OR: live(), WA: null }, NOW), w = A.words(one);
   assert.equal(one.state, 'partial'); assert.match(w.head, /in California and Oregon\.$/); assert.match(w.sub, /Washington, so closures there are unknown/);

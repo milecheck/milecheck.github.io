@@ -20,10 +20,10 @@
   }
   function usable(j) { var a = j && j['incident-reports']; if (!Array.isArray(a)) return false; var s = j.source_status; return !s || s === 'live' || (s === 'partial' && a.length > 0); }
   function model(route, states, feeds, now) {
-    var m = { route: route, states: states, closures: [], old: 0, other: 0, down: [], read: [], at: now };
+    var m = { route: route, states: states, closures: [], old: 0, other: 0, down: [], part: [], full: [], read: [], at: now };
     states.forEach(function (st) {
       if (!usable(feeds[st])) { m.down.push(st); return; }
-      m.read.push(st);
+      m.read.push(st); (feeds[st].source_status === 'partial' ? m.part : m.full).push(st); // a partial read can be missing closures, so it never counts as none listed
       feeds[st]['incident-reports'].forEach(function (a) {
         var L = a.location || {}; if (!onRoute(route, st, L['route-id'])) return;
         var t0 = Date.parse(a['start-time'] || ''), t1 = Date.parse(a['end-time'] || '');
@@ -36,7 +36,7 @@
       });
     });
     m.closures.sort(function (a, b) { return b.t0 - a.t0; });
-    m.state = m.closures.length ? 'closed' : !m.read.length ? 'unknown' : m.down.length ? 'partial' : 'none';
+    m.state = m.closures.length ? 'closed' : !m.full.length ? 'unknown' : m.down.length || m.part.length ? 'partial' : 'none';
     return m;
   }
   function who(states) { return states.length <= 3 && states.every(function (s) { return DOTS[s]; }) ? list(states.map(function (s) { return DOTS[s]; })) : states.length === 1 ? NAMES[states[0]] + '’s DOT' : 'The ' + states.length + ' state DOTs on this route'; }
@@ -46,13 +46,14 @@
     var others = m.other ? ' ' + who(m.read) + ' list' + (m.read.length === 1 ? 's ' : ' ') + m.other + ' other alert' + (m.other > 1 ? 's' : '') + ' on ' + m.route + ', such as crashes, roadwork and lane or ramp closures.' : '';
     var old = m.old ? ' ' + m.old + ' closure notice' + (m.old > 1 ? 's' : '') + ' on ' + m.route + (m.old > 1 ? ' are' : ' is') + ' more than two weeks old. See the map for where.' : '', fresh = m.old ? 'No new road closure' : 'No road closure';
     var gap = m.down.length ? ' MileCheck could not read the road feed for ' + names(m.down) + ', so closures there are unknown.' : '';
+    if (m.part.length) gap += ' The road feed for ' + names(m.part) + ' loaded only in part, so closures there may be missing.';
     if (m.state === 'closed') {
       var c = m.closures[0], mm = parseFloat(c.mile), more = m.closures.length - 1;
       var at = [c.dir, isFinite(mm) && mm > 0 ? (c.dir ? 'near mile ' : 'Near mile ') + Math.round(mm) : ''].filter(Boolean).join(' ');
       head = 'A closure is reported on ' + m.route + ' in ' + (NAMES[c.st] || c.st) + '.';
       sub = (at ? at + '. ' : '') + c.text.replace(/[.\s]*$/, '.') + (more ? ' ' + more + ' more closure' + (more > 1 ? 's are' : ' is') + ' listed on ' + m.route + '.' : '') + old + gap;
-    } else if (m.state === 'unknown') { head = 'Closures on ' + m.route + ' are unknown right now.'; sub = 'MileCheck could not read the state road feeds.'; }
-    else if (m.state === 'partial') { head = fresh + ' is listed on ' + m.route + ' in ' + names(m.read) + '.'; sub = (gap + old + others).trim(); }
+    } else if (m.state === 'unknown') { head = 'Closures on ' + m.route + ' are unknown right now.'; sub = m.part.length ? gap.trim() : 'MileCheck could not read the state road feeds.'; }
+    else if (m.state === 'partial') { head = fresh + ' is listed on ' + m.route + ' in ' + (m.full.length > 4 ? m.full.length + ' of ' + m.states.length + ' states' : names(m.full)) + '.'; sub = (gap + old + others).trim(); }
     else { head = fresh + ' is listed on ' + m.route + '.'; sub = (old + others).trim(); }
     return { head: head, sub: sub };
   }
