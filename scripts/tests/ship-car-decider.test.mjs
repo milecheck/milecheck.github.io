@@ -147,3 +147,20 @@ test('the town files hold every listed city and only clean rows', () => {
   assert.ok(n > 30000, n);
   assert.equal(DATA.at.length, DATA.cities.length);
 });
+
+test('stay, then on to a third place: driving covers both legs, flying still has to move the car', () => {
+  const far = { trip: 'on', miles: 2500, miles2: 1900, miles3: 1000, days: 60, fly: 300, fly2: 250, turoQ: 1300 }, r = calc(far), o = r.options;
+  const one = m => { const d = calc({ trip: 'one', miles: m }).options.drive; return d.cost; };
+  const local = 60 * 30 * DEFAULTS.gas / DEFAULTS.mpg;
+  assert.ok(Math.abs(o.drive.cost - one(2500) - one(1900) - local) < 0.01);
+  assert.ok(Math.abs(o.turo.cost - 1300 - 600 - one(1000) - local) < 0.01);
+  assert.ok(Math.abs(o.ship.fly - 550) < 0.01);
+  for (const v of Object.values(o)) assert.ok(Math.abs(Object.entries(v).reduce((t, [k, n]) => t + (k === 'cost' ? 0 : n), 0) - v.cost) < 0.01);
+});
+
+test('service, parking and premium gas land only where they belong', () => {
+  const a = calc({ days: 60 }).options, b = calc({ days: 60, service: 300, park: 100, gas: 4.25, hireGas: 3.33 }).options;
+  assert.ok(b.drive.cost - a.drive.cost > 300);
+  for (const k of ['rent', 'turo', 'buy']) assert.ok(Math.abs(b[k].cost - a[k].cost - 200) < 0.01, k);
+  assert.equal(b.drive.park, undefined);
+});
