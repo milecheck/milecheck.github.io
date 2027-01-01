@@ -13,8 +13,8 @@ test('no old terms in the offer or on the page', () => {
 test('nothing is charged at sign-up, and no deadline to pay', () => {
   assert.doesNotMatch(main, /stripe/i); assert.doesNotMatch(text, /within 3 days|turn(ed)? off|deadline/i);
   assert.match(main, /offer:bill -->[^<]*<!-- \/offer --><\/p>\s*<button type="submit"/);
-  assert.match(offer.price, /\$9\.99 a month[\s\S]*\$99 for the year[\s\S]*\$30[\s\S]*waived right now/);
-  assert.match(offer.invoice, /right away, or within 24 hours/);
+  assert.match(offer.price, /\$9\.99 a month[\s\S]*\$99 for the year[\s\S]*\$30[\s\S]*waived for sign-ups in January 2027/);
+  assert.match(offer.invoice, /within 24 hours of payment/);
 });
 test('the form posts to the venue list', () => { assert.match(html, /api\.milecheckapp\.com\/preorder/); assert.match(html, /list: 'venue'/); });
 test('every demo in the list exists', () => { for (const m of html.matchAll(/\['([a-z0-9-]+)', '[^']+'\]/g)) assert.ok(fs.existsSync(`boards/${m[1]}.html`), m[1]); });
