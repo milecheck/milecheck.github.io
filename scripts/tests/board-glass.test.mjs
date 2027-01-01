@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { build, BOARDS } from '../glass-boards.mjs';
+import { build, BOARDS, V7 } from '../glass-boards.mjs';
 const ui = fs.readFileSync('assets/board-glass.js', 'utf8');
 const ago = (h) => new Date(Date.now() - h * 36e5).toISOString();
 const rep = (x = {}) => ({ 'location-name': 'Crystal to Greenwater SR 410', 'road-surface-condition': 'Bare and wet', 'restriction-one': 'No restrictions', 'restriction-two': 'No restrictions', 'air-temperature': 33, 'date-updated': ago(1), ...x });
@@ -17,7 +17,7 @@ async function board(cond, inc, extra = {}, name = 'sr410-enumclaw') {
   for (let i = 0; i < 30; i++) await new Promise((r) => setImmediate(r));
   return els;
 }
-test('the built pages match their boards', () => { for (const n of Object.keys(BOARDS)) assert.equal(fs.readFileSync(`boards/${n}-glass.html`, 'utf8'), build(n)); });
+test('the built pages match their boards', () => { for (const n of Object.keys(BOARDS)) assert.equal(fs.readFileSync(`boards/${n}-glass.html`, 'utf8'), build(n));  for (const n of V7) assert.equal(fs.readFileSync(`boards/${n}-v7.html`, 'utf8'), build(n, true)); });
 test('quiet feed', async () => { const b = await board([rep()], []); assert.match(b.b1.innerHTML, /NO CLOSURES REPORTED/); assert.match(b.b2.innerHTML, /NO CHAIN RULES POSTED/); assert.match(b.stT.innerHTML, /33/); });
 test('a closure on the road is red, a winter closure past the turn is grey', async () => {
   const w = close(74.5, 57, 'SR 410 Chinook Pass is closed for the season. Eastbound closure is at milepost 57.');
