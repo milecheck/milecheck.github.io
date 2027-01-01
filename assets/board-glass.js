@@ -7,11 +7,17 @@
   var time = function (s) { return new Date(s * 1000).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: TZ }); };
   // today: the time. Older: the date, so an old report never looks new.
   var when = function (s) { return !s ? "" : fmtDay(s) === fmtDay(Date.now() / 1000) ? time(s) : fmtDay(s); };
-  var pill = function (t, c) { return '<span class="blk ' + (c || "") + '">' + esc(t) + "</span>"; };
+  var pill = function (t, c) { return '<span class="blk ' + (c || "") + (t.length > 36 ? " sm" : "") + '">' + esc(t) + "</span>"; };
   var none = /^\s*(?:no restrictions?|none)\.?\s*$/i;
 
-  // one WSDOT pass report, in board words
+  // Oregon writes its chain rule as a letter plus a comment: 0 none, A carry, B and C chains required.
+  function oregon(r) {
+    var k = String(r["driving-restriction"] || ""), c = cleanTxt(r.comments), say = c.split(/\.\s*/).filter(function (x) { return /chain|traction/i.test(x); }).join(". ");
+    return Object.assign({}, r, { "restriction-one": k === "0" ? "No restrictions" : say || (/^[BCD]$/.test(k) ? "Chains required" : k === "A" ? "Carry chains or traction tires" : ""), "restriction-two": "", "date-updated": r["entry-time"] });
+  }
+  // one pass or road report, in board words
   function report(r, g) {
+    if (P.condState === "OR") r = oregon(r);
     var two = [r["restriction-one"], r["restriction-two"]].map(function (x) { return cleanTxt(x); }).filter(function (x) { return x && !none.test(x); });
     var all = two.join(" ") + " " + cleanTxt(r["road-surface-condition"]), out = { name: g.name, mm: g.mm, mp: g.mp, at: toSec(r["date-updated"]), temp: r["air-temperature"], sky: cleanTxt(r["weather-condition"]).replace(/\.$/, ""), elev: r.elevation };
     var surf = cleanTxt(r["road-report"] || r["road-surface-condition"]).replace(/\.$/, "");
@@ -21,9 +27,10 @@
     else if (two.some(function (x) { return /chains?\b[^.]*\brequired/i.test(x); })) { out.pill = "Chains required"; out.c = "a"; out.chains = true; }
     else if (two.some(function (x) { return /traction[^.]*required/i.test(x); })) { out.pill = "Traction tires required"; out.c = "a"; out.chains = true; }
     else if (two.some(function (x) { return /traction[^.]*advised/i.test(x); })) { out.pill = "Traction tires advised"; out.c = "a"; out.chains = true; }
+    else if (two.some(function (x) { return /^carry chains or traction/i.test(x); })) { out.pill = "Carry chains or traction tires"; out.c = "a"; out.chains = true; }
     else if (two.length) { out.pill = "Restrictions posted"; out.c = "a"; out.chains = true; }
     else out.pill = cleanTxt(r["restriction-one"]) ? "None posted" : "Not reported";
-    out.surf = surf && surf.length <= 46 ? surf.replace(/^roadway is /i, "").replace(/^./, function (c) { return c.toUpperCase(); }) : surf ? "See WSDOT report" : "Not reported";
+    out.surf = surf && surf.length <= 50 ? surf.replace(/^roadway is /i, "").replace(/^./, function (c) { return c.toUpperCase(); }) : surf ? "See " + P.dot + " report" : "Not reported";
     out.age = out.at ? (Date.now() / 1000 - out.at) / 3600 : 999;
     out.old = out.age > 24 && !out.closed && !out.winter;
     if (out.age > 12) { out.temp = null; out.sky = ""; }
@@ -31,14 +38,18 @@
     out.wet = !out.old && /snow|ice|icy|slush|frost|pack/i.test(surf);
     return out;
   }
-  var find = function (list, g) { var r = list.filter(function (x) { return x["location-name"] && x["location-name"].trim().replace(/\s+/g, " ") === g.feed; })[0]; return r ? report(r, g) : null; };
+  var bad = function (r) { return r.closed ? 4 : /required/i.test(r.pill) ? 3 : r.chains ? 2 : r.wet ? 1 : 0; };
+  var find = function (list, g) {
+    var got = [].concat(g.feed || []).map(function (f) { var r = list.filter(function (x) { return x["location-name"] && x["location-name"].trim().replace(/\s+/g, " ") === f; })[0]; return r && report(r, g); }).filter(Boolean);
+    return got.sort(function (a, b) { return a.old - b.old || bad(b) - bad(a); })[0] || null;
+  };
   var mm = function (a) { var lo = Math.round(a.lo), hi = Math.round(a.hi); return "MM " + lo + (hi > lo ? " to " + hi : ""); };
   function label(a) { return a.stop ? ["Closed", "r"] : a.past ? ["Winter closure", ""] : a.future ? ["Scheduled", ""] : a.type === "Crash" ? ["Crash", "r"] : [a.type, "a"]; }
   function badge(d) { var m = /^([NSEW]B)/.exec(d || ""); return d === "both directions" ? '<span class="dir">BOTH WAYS</span>' : m ? '<span class="dir">' + m[1] + "</span>" : ""; }
   // the report's own words, without the winter-closure or roadwork label repeated
   function away(m) { var d = Math.round(Math.abs(m - P.mile)); return d < 1 ? "This board is here" : d + " mile" + (d > 1 ? "s" : "") + " " + (m < P.mile ? P.dec : P.inc).name.toLowerCase(); }
   var words = function (a) { return a.details.join(" ").replace(/ \u2026 \u2026 /g, " "); };
-  function banner(id, t, s, c) { var e = $(id); e.className = "bl " + (c || "") + (t.length > 21 ? " long" : ""); e.innerHTML = "<b>" + esc(t.toUpperCase()) + "</b><span>" + esc(s) + "</span>"; }
+  function banner(id, t, s, c) { var e = $(id); e.className = "bl " + (c || "") + (t.length > 27 ? " xlong" : t.length > 21 ? " long" : ""); e.innerHTML = "<b>" + esc(t.toUpperCase()) + "</b><span>" + esc(s) + "</span>"; }
 
   function view(d) {
     var main = find(d.cond, G.main), near = G.near.map(function (g) { return find(d.cond, g); }).filter(Boolean), A = d.alerts.slice().sort(function (x, y) { return rankOf(x) - rankOf(y) || Math.abs(x.mp - P.mile) - Math.abs(y.mp - P.mile); });
@@ -47,7 +58,9 @@
     else if (main && main.closed) banner("b1", "Closed", P.route + " " + main.name + ", reported " + when(main.at), "r");
     else if (past) banner("b1", "Closed for winter", P.route + " past " + P.pastTurn.place + ", " + mm(past));
     else banner("b1", "No closures reported", P.dot + " feed, " + P.route + " within " + NEAR_MI + " miles");
-    if (main && main.old && !main.chains) banner("b2", "No recent chain report", P.route + " " + main.name + ", last report " + when(main.at));
+    var hit = A.filter(function (a) { return !a.future && !a.stop && a.type === "Crash"; })[0];
+    if (G.nosurf) { if (hit) banner("b2", "Crash reported", P.route + ", " + mm(hit) + (hit.dir ? ", " + hit.dir : ""), "r"); else banner("b2", "No crashes reported", P.dot + " feed, " + P.route + " within " + NEAR_MI + " miles"); }
+    else if (main && main.old && !main.chains) banner("b2", "No recent chain report", P.route + " " + main.name + ", last report " + when(main.at));
     else if (main && main.chains) banner("b2", main.pill, P.route + " " + main.name + ", reported " + when(main.at), "a");
     else if (main) banner("b2", main.winter ? "Closed for winter" : main.pill === "Not reported" ? "Chain rules not reported" : "No chain rules posted", P.route + " " + main.name + ", reported " + when(main.at));
     else banner("b2", "Chain rules unavailable", "No " + P.dot + " pass report right now", "a");
@@ -58,7 +71,7 @@
     var towns = P.towns.filter(function (t) { return Math.abs(t.mp - P.mile) <= 30 && !rows.some(function (r) { return t.mp >= r.at - 3 && t.mp <= r.hi + 3; }); }).sort(function (x, y) { return Math.abs(x.mp - P.mile) - Math.abs(y.mp - P.mile); });
     while (rows.length < 5 && towns.length) { var t = towns.shift(); rows.push({ at: t.mp, hi: t.mp, mm: "MM " + t.mp, name: t.n, sub: away(t.mp), l: ["No report", ""] }); }
     rows.sort(function (x, y) { return x.at - y.at; });
-    $("rows").innerHTML = rows.map(function (r) { return '<div class="tr"><div class="mm">' + esc(r.mm) + '</div><div class="nm"><b>' + esc(r.name) + badge(r.dir) + "</b><i>" + esc(r.sub) + "</i></div>" + pill(r.l[0], r.l[1]) + "</div>"; }).join("");
+    $("rows").innerHTML = rows.map(function (r) { return '<div class="tr"><div class="mm' + (r.mm.length > 11 ? " sm" : "") + '">' + esc(r.mm) + '</div><div class="nm"><b>' + esc(r.name) + badge(r.dir) + "</b><i>" + esc(r.sub) + "</i></div>" + pill(r.l[0], r.l[1]) + "</div>"; }).join("");
     var air = main && main.temp != null ? { t: main.temp, s: main.sky, by: "reported " + when(main.at) } : wx ? { t: wx.temp, s: wx.sky, by: "forecast" } : null;
     $("stT").innerHTML = air ? "<div><h2>" + esc(G.main.name) + "</h2><p>" + esc([air.s, air.by].filter(Boolean).join(", ")) + "</p></div><b>" + Math.round(air.t) + "<small>\u00b0F</small></b>" : "<div><h2>" + esc(G.main.name) + "</h2><p>No temperature right now</p></div>";
 
@@ -69,21 +82,23 @@
     $("chain").innerHTML = (main ? [main] : []).concat(near).slice(0, 4).map(function (r) { return '<div class="tr"><div class="nm w"><b>' + esc(r.name) + "</b><i>" + esc(r.last || r.surf + ", " + when(r.at)) + "</i></div>" + pill(r.pill, r.c) + "</div>"; }).join("") || '<div class="tr"><div class="nm"><b>No pass reports right now</b></div></div>';
 
     // screen 3
-    $("wx").innerHTML = [[main && main.temp != null ? "Air, " + G.main.name : "Air forecast", air ? Math.round(air.t) + "\u00b0F" : "Not available"], ["Road surface", main ? main.surf : "Not reported"], [main && main.sky ? "Sky" : "Sky forecast", air && air.s || "Not available"], ["Wind forecast", wind || "Not available"]].map(function (x) { return "<div><span>" + esc(x[0]) + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("");
+    $("wx").innerHTML = [[main && main.temp != null ? "Air, " + G.main.name : "Air forecast", air ? Math.round(air.t) + "\u00b0F" : "Not available"], G.nosurf ? null : ["Road surface", main ? main.surf : "Not reported"], [main && main.sky ? "Sky" : "Sky forecast", air && air.s || "Not available"], ["Wind forecast", wind || "Not available"]].filter(Boolean).map(function (x) { return "<div><span>" + esc(x[0]) + "</span><b" + (x[1].length > 24 ? ' class="sm"' : "") + ">" + esc(x[1]) + "</b></div>"; }).join("");
     $("upd").textContent = "Board updated " + time(Date.now() / 1000);
     $("src").textContent = "Source: " + P.dot + (main ? ". Pass report " + when(main.at) : "");
   }
   function down() {
     banner("b1", "Reports unavailable", "Can't reach " + P.dot + " right now. Retrying every minute.", "a");
-    banner("b2", "Chain rules unavailable", "Check posted signs", "a");
+    banner("b2", G.nosurf ? "Crash reports unavailable" : "Chain rules unavailable", "Check posted signs", "a");
     var e = '<div class="tr"><div class="nm"><b>' + P.dot + " reports unavailable</b><i>Retrying every minute</i></div></div>";
     $("rows").innerHTML = $("inc").innerHTML = $("chain").innerHTML = e; $("stT").innerHTML = "<div><h2>" + esc(G.main.name) + "</h2><p>No temperature right now</p></div>"; $("wx").innerHTML = "";
     $("src").textContent = "Source: " + P.dot;
   }
+  // "stale" is the last good copy, sent while a new one loads. Under 30 minutes old it still counts.
+  function fresh(f) { var a = Date.now() - Date.parse(f.fetched_at); return a >= -3e5 && a < 18e5; }
   function poll() {
     return Promise.all([getFeed("/conditions?state=" + P.condState, "road-weather-reports"), getFeed("/incidents?state=" + P.condState, "incident-reports")]).then(function (x) { 
       // a feed that says it is down, or sends only part of itself with nothing in it, is not a quiet road
-      if (!x.every(function (f, i) { var t = f.source_status; return !t || t === "live" || t === "partial" && f[i ? "incident-reports" : "road-weather-reports"].length; })) throw new Error("feed down");
+      if (!x.every(function (f, i) { var t = f.source_status; return !t || t === "live" || t === "stale" && fresh(f) || t === "partial" && f[i ? "incident-reports" : "road-weather-reports"].length; })) throw new Error("feed down");
       last = { cond: x[0]["road-weather-reports"], alerts: alertsFrom(x[1]) }; view(last); })["catch"](function () { last = null; down(); });
   }
 
@@ -112,7 +127,7 @@
   }
 
   var n = hold || 1, lines = P.services.filter(function (s) { return s.house; }), li = 0;
-  function show() { for (var i = 1; i < 4; i++) $("s" + i).className = "scr" + (i === n ? " on" : ""); $("ttl").textContent = [G.title, "Closures and chain rules", "Cameras and weather"][n - 1]; $("sub").textContent = [G.sub, G.title + " and nearby passes", "Live views along " + P.route][n - 1]; }
+  function show() { for (var i = 1; i < 4; i++) $("s" + i).className = "scr" + (i === n ? " on" : ""); $("ttl").textContent = [G.title, G.nosurf ? "Closures and crashes" : "Closures and chain rules", "Cameras and weather"][n - 1]; $("sub").textContent = [G.sub, G.title + (G.nosurf ? "" : " and " + (G.around || "nearby passes")), "Live views along " + P.route][n - 1]; }
   function host() { $("line").textContent = lines.length ? lines[li++ % lines.length].name : ""; }
   function fit() { var k = Math.min(innerWidth / 1920, innerHeight / 1080), t = $("tv"), h = +new Date().toLocaleString("en-US", { hour: "numeric", hourCycle: "h23", timeZone: TZ }); t.style.transform = "translate(" + (innerWidth - 1920 * k) / 2 + "px," + (innerHeight - 1080 * k) / 2 + "px) scale(" + k + ")"; t.className = look === "bright" || look !== "dark" && h >= 7 && h < 17 ? "bright" : ""; }
   document.title = "MileCheck board, " + G.title;

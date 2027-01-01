@@ -3,14 +3,30 @@
 // board's place, cameras and alert rules word for word and puts the new screens around them. Run it again after a board changes.
 //   node scripts/glass-boards.mjs          write      node scripts/glass-boards.mjs --check   fail if one is out of date
 import fs from 'node:fs';
-const V = '20261231-3';
-const BOARDS = {
+const V = '20270101-1';
+export const BOARDS = {
   'sr410-enumclaw': { title: 'SR 410 Enumclaw', sub: 'Enumclaw to Crystal Mountain', qr: '/passes/crystal-mountain/',
     main: { feed: 'Crystal to Greenwater SR 410', name: 'Greenwater to Crystal', mm: 'MM 46 to 57', mp: [46, 57], at: [47.0731, -121.5779] },
     near: [{ feed: 'Snoqualmie Pass I-90', name: 'I-90 Snoqualmie' }, { feed: 'White Pass US 12', name: 'US 12 White Pass' }, { feed: 'Stevens Pass US 2', name: 'US 2 Stevens' }] },
   'i90-snoqualmie': { title: 'I-90 Snoqualmie Pass', sub: 'North Bend to Easton', qr: '/passes/snoqualmie/',
     main: { feed: 'Snoqualmie Pass I-90', name: 'Snoqualmie Pass', mm: 'MM 52', mp: [52, 52], at: [47.41, -121.4058] },
     near: [{ feed: 'Stevens Pass US 2', name: 'US 2 Stevens' }, { feed: 'Blewett Pass US 97', name: 'US 97 Blewett' }, { feed: 'White Pass US 12', name: 'US 12 White Pass' }] },
+  'us2-stevens-pass': { title: 'US 2 Stevens Pass', sub: 'Gold Bar to Leavenworth', qr: '/passes/stevens/',
+    main: { feed: 'Stevens Pass US 2', name: 'Stevens Pass', mm: 'MM 64', mp: [64, 64], at: [47.7452, -121.0903] },
+    near: [{ feed: 'Snoqualmie Pass I-90', name: 'I-90 Snoqualmie' }, { feed: 'Blewett Pass US 97', name: 'US 97 Blewett' }, { feed: 'White Pass US 12', name: 'US 12 White Pass' }] },
+  // Oregon reports stretches of road, some of them once per direction. With two names, the board shows the worse report.
+  'i84-gorge': { title: 'I-84 Columbia Gorge', sub: 'Troutdale to Rufus', qr: '/road-conditions/oregon/i-84/', around: 'nearby stretches',
+    main: { feed: 'CASCADE LOCKS - HOOD RIVER', name: 'West of Hood River', mm: 'MM 44 to 64', mp: [44, 64], at: [45.6879, -121.7019] },
+    near: [{ feed: 'TROUTDALE - CASCADE LOCKS', name: 'West of Cascade Locks' }, { feed: 'HOOD RIVER - THE DALLES', name: 'Hood River to The Dalles' }, { feed: 'THE DALLES - RUFUS', name: 'The Dalles to Rufus' }] },
+  'i84-pendleton': { title: 'I-84 Pendleton', sub: 'Hermiston to La Grande', qr: '/passes/cabbage-hill/', around: 'nearby stretches',
+    main: { feed: ['CABBAGE HILL EB', 'CABBAGE HILL WB'], name: 'Cabbage Hill', mm: 'MM 216 to 226', mp: [216, 226], at: [45.5857, -118.5993] },
+    near: [{ feed: 'PENDLETON', name: 'Pendleton' }, { feed: ['MEACHAM EB', 'MEACHAM WB'], name: 'Meacham' }, { feed: ['LADD CANYON EB', 'LADD CANYON WB'], name: 'Ladd Canyon' }] },
+  'i84-baker-city': { title: 'I-84 Eastern Oregon', sub: 'La Grande to Ontario', qr: '/road-conditions/oregon/i-84/', around: 'nearby stretches',
+    main: { feed: ['LADD CANYON EB', 'LADD CANYON WB'], name: 'Ladd Canyon', mm: 'MM 266 to 280', mp: [266, 280], at: [45.1892, -117.9939] },
+    near: [{ feed: 'BAKER VALLEY', name: 'Baker Valley' }, { feed: ['PLEASANT VALLEY EB', 'PLEASANT VALLEY WB'], name: 'Pleasant Valley' }, { feed: 'BURNT RIVER CANYON', name: 'Burnt River' }] },
+  // Arizona's feed has no road surface or chain reports, so this board leaves those out.
+  'i17-black-canyon': { title: 'I-17 Black Canyon City', sub: 'Phoenix to Camp Verde', qr: '/corridors/i-17/', nosurf: true,
+    main: { name: 'Sunset Point', mm: 'MM 252', mp: [252, 252], at: [34.185, -112.1332] }, near: [] },
 };
 const one = (s, re, what, f) => { const m = s.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')); if (!m || m.length !== 1) throw new Error(`${f}: ${m ? m.length : 0} of ${what}`); return re.exec(s); };
 export function build(name) {
@@ -37,7 +53,7 @@ ${ga}
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/board-glass.css?v=${V}">
 </head>
-<body>
+<body${g.nosurf ? ' class="nosurf"' : ''}>
 <!-- Made by scripts/glass-boards.mjs from ${f}. Do not edit here. -->
 <div id="tv">
   <div class="hd"><div><h1 id="ttl">${g.title}</h1><p id="sub">${g.sub}</p></div><div class="meta"><b id="upd">Checking</b><span id="src"></span></div></div>

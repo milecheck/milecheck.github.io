@@ -33,7 +33,7 @@
   <p id="lead">Type your 4-digit store code, then press Go.</p>
   <form id="f"><input id="code" aria-label="4-digit store code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autofocus><br><button type="submit">Go</button></form>
   <div class="err" id="err"></div>
-  <p class="small">No code? Email sales@milecheckapp.com</p>
+  <p class="small">No code? Email stores@milecheckapp.com</p>
 </div>
 <script src="codes.js"></script>
 <script>document.write('<script src="access.js?v='+Date.now()+'"><\/script>');</script>
@@ -49,7 +49,7 @@
     var a = (window.TV_ACCESS || {})[code], extra = '';
     if (a && a.signed) extra = '';
     else if (a && a.until > new Date().getTime()) extra = '&until=' + a.until;
-    else { document.getElementById('err').innerHTML = 'This code isn’t active. Email sales@milecheckapp.com to turn it on.'; return false; }
+    else { document.getElementById('err').innerHTML = 'This code isn’t active. Email stores@milecheckapp.com to turn it on.'; return false; }
     store(code);
     location.href = '/boards/' + c.board + '?' + c.q + extra;
     return true;
@@ -57,7 +57,7 @@
   var q = location.search.match(/[?&]c=(\d{4})/);
   var change = /[?&]change=1/.test(location.search);
   if (change) store(null);
-  if (/[?&]expired=1/.test(location.search)) document.getElementById('err').innerHTML = 'The 24-hour test has ended. Email sales@milecheckapp.com to keep the board.';
+  if (/[?&]expired=1/.test(location.search)) document.getElementById('err').innerHTML = 'The 24-hour test has ended. Email stores@milecheckapp.com to keep the board.';
   var s = q ? q[1] : ((change || /[?&]expired=1/.test(location.search)) ? null : saved());
   if (s && window.TV_CODES && window.TV_CODES[s]) {
     // Remembered store: say where we're going, give 4 seconds to change it with the remote.
