@@ -36,6 +36,12 @@ test('reports a tag above the title and a doubled tag', () => {
   assert.equal(ga4TagProblem(page(`<title>A</title>\n${TAG}`)), null);
 });
 
+test('reports a second Google loader without the marker as doubled', () => {
+  const loader = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script>';
+  assert.equal(ga4TagProblem(page(`<title>A</title>\n<!-- ga4 -->${loader}<!-- /ga4 -->\n${loader}`)), 'double');
+  assert.equal(ga4TagProblem(page(`<title>A</title>\n<!-- ga4 -->${loader}<!-- /ga4 -->`)), null);
+});
+
 test('every public page has one tag, after its title', () => {
   const { misplaced } = checkGa4();
   assert.deepEqual(misplaced.slice(0, 5), []);
