@@ -100,7 +100,7 @@ def page(slug, road, dot, pic, share):
     y -= 8
     text("Get a board: scan the code", style(15, 19, bold=True), 2, x=M + 84)
     text(PAGE.replace("https://", ""), style(11, 15, GREEN), 0, x=M + 84)
-    text("sales@milecheckapp.com", style(11, 15), 0, x=M + 84)
+    text("stores@milecheckapp.com", style(11, 15), 0, x=M + 84)
     y = top - 82
     text(f"You pay for the screen service and the space for your own ads. The road reports are public DOT information. This is not an official {dot} product and does not replace 511 or posted signs. Cameras courtesy of {dot}. MileCheck LLC, Sheridan, WY.", style(8.2, 10.5, "#6b665a"))
     c.showPage()
