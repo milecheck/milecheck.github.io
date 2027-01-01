@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 --><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oregon and Idaho storm page mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f6f4ec,#1b1d18);--card:light-dark(#fff,#24271f);--ink:light-dark(#23261f,#ecebe3);--soft:light-dark(#5c6156,#b4b8ac);--line:light-dark(#c9c6b8,#3c4036);--green:light-dark(#31623f,#7fbf8f);--amber:#e8a013;--warn:light-dark(#b3261e,#ff8a80);--adv:light-dark(#8a5a00,#f2c063);--note:light-dark(#fff6dc,#2f2a17);--head:#23261f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+a{color:var(--green)}
+.top{background:var(--head);color:#ecebe3;padding:28px 16px 24px}
+.top h1{font-size:clamp(28px,4vw,42px);max-width:1000px;margin:0 auto .3em}
+.top p{max-width:1000px;margin:0 auto;color:#c9c6b8}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.phone{background:var(--card);border:10px solid #23261f;border-radius:34px;overflow:hidden;max-width:410px;width:100%;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+@media(min-width:881px){.phone{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}}
+.bar{background:#23261f;color:#ecebe3;font-size:13px;padding:10px 14px;display:flex;justify-content:space-between}
+.pg{padding:16px 16px 24px;font-size:15px}
+.pg h1{font-size:27px}.pg h2{font-size:20px;margin-top:26px}
+.upd{color:#c06e00;font-weight:600;font-size:14px;margin:0 0 10px}
+.ans{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--paper)}
+.ans p{margin:0 0 8px}.ans p:last-child{margin:0}
+.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.tag{font-size:12px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;align-self:start;margin-top:2px}
+.w{background:var(--warn);color:#fff}.a{background:var(--adv);color:#fff}
+.hw{list-style:none;margin:0;padding:0}
+.hw li{border-top:1px solid var(--line);padding:10px 0}
+.hw b{display:block}.hw small{color:var(--soft);display:block}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:6px}
+.ice{background:#1f5fa8;color:#fff}.wet{background:#7a8a8e;color:#fff}.none{background:transparent;border:1px dashed var(--soft);color:var(--soft)}
+.two{display:grid;gap:10px}
+.cl{border:1px solid var(--line);border-radius:6px;padding:12px}
+.cl h3{font-size:17px}.cl ul{margin:0;padding-left:18px}.cl li{margin:4px 0}
+sup a{text-decoration:none;font-size:11px}
+.app{background:#23261f;color:#ecebe3;border-radius:6px;padding:14px;margin-top:22px}
+.app h2{margin-top:0;color:#ecebe3}.app a{color:var(--amber)}
+.tc{background:var(--amber);color:#23261f;font-size:11px;font-weight:700;padding:1px 5px;border-radius:3px;white-space:nowrap}
+.btn{display:inline-block;background:var(--amber);color:#23261f;font-weight:700;padding:10px 14px;border-radius:2px;text-decoration:none;margin-top:8px;min-height:44px}
+.src{font-size:13px;color:var(--soft);padding-left:20px}.src li{margin:3px 0;overflow-wrap:anywhere}
+.sug{outline:2px dashed var(--amber);outline-offset:3px;position:relative}
+.sug::before{content:"My suggestion";position:absolute;top:-11px;right:6px;background:var(--amber);color:#23261f;font:700 11px 'IBM Plex Sans',sans-serif;padding:1px 6px;border-radius:3px}
+.side h2{font-size:26px;margin-top:8px}
+.side h3{font-size:19px;margin-top:24px}
+.side ol,.side ul{padding-left:22px}.side li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:0 0 18px}
+.ms{background:var(--note);border-left:4px solid var(--amber)}
+.ms b.k{background:var(--amber);color:#23261f;font-size:12px;padding:1px 6px;border-radius:3px;margin-right:6px}
+.q li{margin:10px 0}
+.fine{font-size:13px;color:var(--soft)}
+</style></head><body>
+<header class="top">
+<h1>Oregon and Idaho winter storm page: mockup for your review</h1>
+<p>Phone view on the left, outline and my suggestions on the right. Nothing is built yet. Weather lines are the real National Weather Service alerts as of Dec 13, about 3:40 PM PT; road reports are sample values from MileCheck's last saved ODOT read.</p>
+</header>
+<main class="wrap">
+
+<div class="phone" aria-label="Phone mockup">
+<div class="bar"><span>milecheckapp.com/storms/oregon-idaho/</span><span>9:41</span></div>
+<div class="pg">
+<h1>Oregon and Idaho winter storm: roads and chains right now</h1>
+<p class="upd">Last updated Dec 13, 3:40 PM PT</p>
+
+<div class="ans sug">
+<p><b>Snow is falling on I-84 over the Blue Mountains and on north Idaho's mountain highways tonight.</b> The worst is a Winter Storm Warning for the northern Blue Mountains of Oregon until 4 AM PT Monday.<sup><a href="#s1">1</a></sup></p>
+<ul class="al">
+<li><span class="tag w">Warning</span><span>Northern Blue Mountains, OR (Meacham, Tollgate): up to 5 more inches above 4,500 ft, up to 3 inches lower, especially along I-84. Until 4 AM PT Mon.<sup><a href="#s1">1</a></sup></span></li>
+<li><span class="tag a">Advisory</span><span>US-12, Lowell to Lolo Pass, ID: 5 to 9 inches, 10+ above the highway. Until 7 AM PT Mon.<sup><a href="#s3">3</a></sup></span></li>
+<li><span class="tag a">Advisory</span><span>US-95, White Bird Grade and Camas Prairie, ID: 2 to 5 inches, up to 8 above the highway. Until 7 AM PT Mon.<sup><a href="#s3">3</a></sup></span></li>
+<li><span class="tag a">Advisory</span><span>I-90, Lookout Pass east into Montana: 2 to 5 inches, up to 8 at the pass. Until 8 AM MT Mon.<sup><a href="#s3">3</a></sup></span></li>
+<li><span class="tag a">Advisory</span><span>Baker County, OR and McCall area, ID: 1 to 3 inches. Until 10 PM PT tonight.<sup><a href="#s2">2</a></sup></span></li>
+</ul>
+</div>
+
+<h2>Highways to watch</h2>
+<ul class="hw sug">
+<li><b><a href="#">I-84, Cabbage Hill and Meacham</a></b><span class="st wet">Wet</span>Cabbage Hill 30°F, Meacham 22°F<small>ODOT road report · cameras and mile markers on the pass page</small></li>
+<li><b><a href="#">OR-204, Tollgate</a></b><span class="st ice">Ice</span>Tollgate reports ice<small>ODOT road report</small></li>
+<li><b><a href="#">I-84, Ladd Canyon to Baker City</a></b><span class="st wet">Wet</span>Ladd Canyon 22°F<small>ODOT road report</small></li>
+<li><b><a href="#">I-90, Fourth of July and Lookout Pass</a></b><span class="st none">See 511</span>Pass pages with cameras<small>Idaho road reports: to confirm</small></li>
+<li><b>US-12, Lolo Pass</b><span class="st none">See 511</span>No MileCheck page yet<small>Link to 511 Idaho for now</small></li>
+<li><b>US-95, White Bird Grade</b><span class="st none">See 511</span>No MileCheck page yet<small>Link to 511 Idaho for now</small></li>
+</ul>
+<p class="fine">A report of "wet" can turn to ice after dark. No report is not the same as dry. Confirm on TripCheck or 511 Idaho before you leave.</p>
+
+<h2>Do I need chains?</h2>
+<div class="two">
+<div class="cl"><h3>Oregon</h3><ul>
+<li>Chain rules are posted on signs and message boards. There are no chain codes; read the sign.<sup><a href="#s4">4</a></sup></li>
+<li>Cars and light trucks (10,000 lb GVW or less, not towing): chains or traction tires when the sign says so.<sup><a href="#s4">4</a></sup></li>
+<li>Towing, or over 10,000 lb: chains.<sup><a href="#s4">4</a></sup></li>
+<li>In very bad conditions ODOT can require chains on every vehicle, called a conditional closure. Traction tires don't count then.<sup><a href="#s4">4</a></sup><sup><a href="#s6">6</a></sup></li>
+<li>Studded tires are legal Nov 1 to Mar 31.<sup><a href="#s6">6</a></sup></li>
+</ul><a href="#">Full Oregon chain law and live reports</a></div>
+<div class="cl"><h3>Idaho</h3><ul>
+<li>Idaho's chain-up law covers commercial vehicles over 26,000 lb on mountain passes, mostly I-90 east of Coeur d'Alene and US-12 at the Montana line.<sup><a href="#s7">7</a></sup></li>
+<li>It does not cover most drivers. Drivers should still be ready for snow when it's on.<sup><a href="#s7">7</a></sup></li>
+<li>ITD turns on roadside signs when trucks must chain up. There are no chain codes.<sup><a href="#s7">7</a></sup></li>
+<li>Studded tires are legal Oct 1 to Apr 30.<sup><a href="#s8">8</a></sup></li>
+</ul><a href="#">Full Idaho chain law and live reports</a></div>
+</div>
+
+<h2>Where to check closures</h2>
+<ul class="cl" style="padding-left:30px">
+<li>Oregon: TripCheck.com, the list of record for chain rules and closures.<sup><a href="#s4">4</a></sup></li>
+<li>Idaho: 511.idaho.gov or the Idaho 511 app.<sup><a href="#s7">7</a></sup></li>
+<li>On one map: <a href="#">Oregon road conditions</a> · <a href="#">Idaho road conditions</a> · <a href="#">chain control map</a> · <a href="#">winter storms in every state</a></li>
+</ul>
+
+<div class="app">
+<h2>How MileCheck helps on these roads</h2>
+<p>Shows your mile marker as you drive, even without a signal. <span class="tc">to confirm</span></p>
+<p>TripCheck and 511 Idaho alerts on your route, and the nearest camera. <span class="tc">to confirm</span></p>
+<p>Works on CarPlay and Android Auto. <span class="tc">to confirm</span></p>
+<a class="btn" href="#">Get the app</a>
+</div>
+
+<h2>Sources</h2>
+<ol class="src">
+<li id="s1">National Weather Service Pendleton, Winter Storm Warning, issued 1:56 PM PST Dec 13, 2026.</li>
+<li id="s2">National Weather Service Boise, Winter Weather Advisory, issued 2:43 PM MST Dec 13, 2026.</li>
+<li id="s3">National Weather Service Missoula, Winter Weather Advisories, issued 12:50 PM MST Dec 12, 2026.</li>
+<li id="s4">ODOT TripCheck, Oregon Chain Law. tripcheck.com/Pages/Chain-Law</li>
+<li id="s5">ODOT TripCheck, Minimum Chain Requirements. tripcheck.com/Pages/Minimum-Chain-Requirements</li>
+<li id="s6">ODOT, Winter Snow Zone. oregon.gov/odot/pages/winter-snow-zone.aspx</li>
+<li id="s7">Idaho Transportation Department, "Idaho Ready: What you need to know about the chain up law." itd.idaho.gov/?p=31952</li>
+<li id="s8">Idaho Transportation Department, Idaho Driver's Handbook, July 2026, p. 42.</li>
+</ol>
+</div></div>
+
+<div class="side">
+<h2>Outline</h2>
+<div class="box"><ol>
+<li><b>Answer first:</b> what the weather service says right now, in plain words, with each alert's area, snow amount and end time.</li>
+<li><b>Highways to watch:</b> one line per highway with the latest road report and a link to the page that already has the map, cameras and mile markers.</li>
+<li><b>Do I need chains?</b> Oregon and Idaho side by side, five lines each, linking to the full chain law pages.</li>
+<li><b>Where to check closures:</b> TripCheck, 511 Idaho, and MileCheck's existing maps.</li>
+<li><b>How MileCheck helps:</b> three lines, all marked "to confirm" until the app check is done.</li>
+<li><b>Sources:</b> numbered at the bottom, only ODOT, Idaho Transportation Department and the National Weather Service.</li>
+</ol></div>
+
+<h2>My suggestions</h2>
+<div class="box ms"><b class="k">1</b><b>Make it one lasting storm page, not a dated article.</b> The weather service alerts for this storm end between 10 PM tonight and 8 AM Monday. A dated article would be out of date before you could approve it. A page at /storms/oregon-idaho/, under the site's existing "Where are the winter storms right now?" page, can refresh its top block for every storm this winter and keep building search history.</div>
+<div class="box ms"><b class="k">2</b><b>Pull the alerts in automatically.</b> The site's ski resort pages already read the weather service in the visitor's browser, and the /storms/ builder already reads its alerts. This page can do the same for Oregon and Idaho zones. Between storms the top block would say "No winter storm alerts for Oregon or Idaho highways right now."</div>
+<div class="box ms"><b class="k">3</b><b>No new map on this page.</b> The site already has Oregon and Idaho road conditions maps, the I-84 and Tollgate today pages, and pass pages for Cabbage Hill, Lookout and Fourth of July. A fourth map of the same data would slow phones and split visitors. This page sends people to those instead.</div>
+<div class="box ms"><b class="k">4</b><b>Say "warning" and "advisory," not "severe."</b> Right now there is one Winter Storm Warning in these two states, for the northern Blue Mountains; the rest are advisories. Using the weather service's own words keeps the page trusted and matches what people see on their phone alerts.</div>
+<div class="box ms"><b class="k">5</b><b>Fill the Idaho gap next.</b> Oregon has "road conditions today" pages by highway; Idaho has none, and this storm hits US-12, US-95 and SH-55, which have no MileCheck page. Adding Idaho to the today pages would let this page show Idaho road reports instead of "See 511."</div>
+<div class="box ms"><b class="k">6</b><b>A small storm banner on existing pages, only while alerts are active.</b> Show a one-line link to this page at the top of the Oregon and Idaho chain law, road conditions, I-84 today, Tollgate and pass pages during an alert, and hide it otherwise. That's where storm traffic already lands.</div>
+<div class="box ms"><b class="k">7</b><b>For tonight's storm, post the pages you already have.</b> The Cabbage Hill page, the Oregon chain law page and the Lookout Pass page already answer what people are searching tonight. A social post linking them can go out today, while this page waits for your approval.</div>
+<div class="box ms"><b class="k">8</b><b>Chain codes: say plainly there are none.</b> People search for them because California uses R1 to R3. Neither ODOT nor ITD uses codes; Oregon uses the sign wording, which the page shows.</div>
+
+<div class="box ms"><b class="k">9</b><b>Get /storms/ refreshing again.</b> The site's "Where are the winter storms right now?" page was last refreshed Nov 9 and shows "This page has not refreshed recently." Its builder runs only on your Mac. Moving it to the scheduled site job would make it current during storms like this one, and this page would sit under it.</div>
+
+<h3>Things I noticed while checking</h3>
+<ul>
+<li>ODOT's Winter Snow Zone page says ignoring carry rules can cost up to $800. The current Oregon chain law page says $880 for commercial trucks, from state law. Both may be right for different cases; worth checking before either page quotes a dollar amount.</li>
+<li>ITD's chain article names "I-90 east of Coeur d'Alene and US-12 at the Montana border." The existing Idaho chain law page cites state law, which names Lookout Pass, Fourth of July Pass and Lolo Pass. They agree, but the law isn't an ODOT, ITD or weather service source, so I left it off this page's list.</li>
+<li>No weather service alerts touch the Oregon Cascades (Santiam, Willamette, Mt Hood) right now, so the page leaves them out for this storm.</li>
+</ul>
+
+<h3>Questions for you</h3>
+<ol class="q">
+<li>Should this be one lasting storm page (my suggestion 1), or a dated article about this storm?</li>
+<li>Should the storm banner go on the existing chain law, road conditions and pass pages while alerts are active (my suggestion 6)?</li>
+<li>Should I add Idaho highways to the "road conditions today" pages next (my suggestion 5)?</li>
+<li>Should the "Where are the winter storms right now?" page move to the scheduled site job so it refreshes on its own (my suggestion 9)?</li>
+<li>Should the social post linking Cabbage Hill, the Oregon chain law page and Lookout Pass go out for this storm (my suggestion 7)?</li>
+</ol>
+<p class="fine">Mockup only. Road report values are sample values from MileCheck's last saved ODOT read (Dec 12, 11:36 PM PT). App lines stay "to confirm" until the app check is done.</p>
+</div>
+</main>
+</body></html>
