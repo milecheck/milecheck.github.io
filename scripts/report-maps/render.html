@@ -24,6 +24,22 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   log('map made');
   await new Promise((r) => { if (map.loaded()) r(); else map.once('idle', r); setTimeout(r, 20000); });
   log('map ready');
+  const scaleW = (w, f) => {
+    if (typeof w === 'number') return w * f;
+    if (!Array.isArray(w)) return null;
+    const c = JSON.parse(JSON.stringify(w)), t = c[0];
+    const start = t === 'interpolate' ? 4 : t === 'step' ? 2 : -1;
+    if (start < 0) return null;
+    for (let i = start; i < c.length; i += (t === 'interpolate' ? 2 : 2)) { if (typeof c[i] === 'number') c[i] *= f; else return null; }
+    return c;
+  };
+  // Tone the roads so the dots lead: thinner, lower contrast lines, and route shields and labels only for interstates and US routes.
+  for (const L of map.getStyle().layers) {
+    if (L.type === 'line' && /road|^r-|-(i|ic|u|uc|s|sc|m)$|interstate|motorway|trunk|highway/i.test(L.id) && !/boundary|admin|border|state|country/i.test(L.id)) {
+      try { const w = map.getPaintProperty(L.id, 'line-width'); if (w != null) { const nw = scaleW(w, 0.62); if (nw != null) map.setPaintProperty(L.id, 'line-width', nw); } map.setPaintProperty(L.id, 'line-opacity', 0.55); } catch (e) {}
+    }
+    if (L.type === 'symbol' && /-ref$/.test(L.id)) { try { const f = map.getFilter(L.id); const only = ['in', ['get', 'c'], ['literal', ['interstate', 'us']]]; map.setFilter(L.id, f ? ['all', f, only] : only); } catch (e) {} }
+  }
   const set = (pts, color, r) => {
     const fc = { type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [p[1], p[0]] } })) };
     for (const id of ['pts', 'pts-halo']) if (map.getLayer(id)) map.removeLayer(id);
@@ -49,6 +65,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   for (const st of Object.keys(by).sort()) {
     const pts = by[st], bx = MCOwnStyle.BOX[st];
     let b = bx ? [[bx[0], bx[1]], [bx[2], bx[3]]] : null;
+    // zoom to where the crash alerts are: the middle 90 percent of the points, padded, never wider than the state box
+    if (b && pts.length >= 8 && st !== 'AK' && st !== 'HI') {
+      const q = (a, f) => { const s2 = a.slice().sort((x, y) => x - y); return s2[Math.min(s2.length - 1, Math.max(0, Math.round(f * (s2.length - 1))))]; };
+      const la = pts.map((p) => p[0]), lo = pts.map((p) => p[1]);
+      let x0 = q(lo, .05), x1 = q(lo, .95), y0 = q(la, .05), y1 = q(la, .95);
+      const px = Math.max(0.35, (x1 - x0) * .12), py = Math.max(0.3, (y1 - y0) * .12);
+      x0 -= px; x1 += px; y0 -= py; y1 += py;
+      const box = [[Math.max(b[0][0], x0), Math.max(b[0][1], y0)], [Math.min(b[1][0], x1), Math.min(b[1][1], y1)]];
+      if (box[1][0] > box[0][0] && box[1][1] > box[0][1]) b = box;
+    }
     if (!b || st === 'AK') { const la = pts.map((p) => p[0]), lo = pts.map((p) => p[1]); const pa = .3; b = [[Math.min(...lo) - pa, Math.min(...la) - pa], [Math.max(...lo) + pa, Math.max(...la) + pa]]; }
     jobs.push({ f: `${base}/states/${st}-crash.webp`, pts, color: COLORS.crash, r: 3.4, box: b, pad: 30 });
   }

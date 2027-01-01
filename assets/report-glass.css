@@ -83,3 +83,36 @@ body.hr-glass .spon,body.hr-glass aside#spon{display:none!important}
 body.hr-glass #main-content h1.article-title{text-shadow:0 0 22px rgba(244,248,250,.95),0 0 6px rgba(244,248,250,.8)}
 body.hr-glass .article-byline{display:table;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sky-shadow)}
 body.hr-glass .gl-grid a{text-decoration:none!important;font-weight:600!important;color:var(--sky-ink)!important}body.hr-glass .gl-grid a:hover{color:var(--g-acc)!important}
+/* ---- December redo: stories, ranking, map chips, glass closing blocks ---- */
+body.hr-glass .gl-lede{font-family:Fraunces,Georgia,serif;font-size:clamp(19px,2.2vw,23px);line-height:1.45;color:var(--sky-ink);margin:0 0 18px;max-width:46em}
+.gl-stories{display:grid;gap:14px}
+.gl-story{padding:20px 22px;background:rgba(255,255,255,.7)}
+.gl-sec .gl-story h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(20px,2.2vw,25px);line-height:1.2;margin:2px 0 10px;color:var(--sky-ink);letter-spacing:-.005em}
+.gl-date{margin:0 0 2px!important;font-size:13px!important;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--g-acc)!important}
+.gl-date span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--sky-soft);margin-left:8px}
+.gl-story .gl-m{color:var(--sky-soft)}
+.gl-src{font-size:14.5px!important;line-height:1.55!important;color:var(--sky-soft)!important;margin:8px 0 0!important;padding-top:8px;border-top:1px solid var(--g-line)}
+.gl-src b{color:var(--sky-ink)}
+.gl-ours{background:rgba(15,90,59,.07);border:1px solid rgba(15,90,59,.14);border-radius:12px;padding:10px 12px;margin-top:10px!important}
+.gl-rank{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;counter-reset:r}
+.gl-r{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,.7)}
+.gl-r .no{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:600;color:var(--g-acc);text-align:center}
+.gl-r .nm{font-size:18px;font-weight:700;color:var(--sky-ink);display:flex;flex-direction:column;min-width:0}
+.gl-r .nm a{color:var(--sky-ink);text-decoration:none}
+.gl-r small{font-size:13.5px;font-weight:500;color:var(--sky-soft)}
+.gl-r .ct{font-size:26px;font-weight:700;text-align:right;color:var(--sky-ink);display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.gl-mapwrap{position:relative}
+.gl-mapwrap img{display:block;width:100%;height:auto;border-radius:16px}
+.gl-chips{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 24px)}
+.gl-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(11,20,32,.14);font-size:13px;font-weight:600;color:var(--sky-ink)}
+.gl-chip .dot{width:10px;height:10px;border-radius:50%;background:#d9482b;display:inline-block;box-shadow:0 0 0 3px rgba(217,72,43,.2)}
+.gl-chip .dot.snow{background:#1769d1;box-shadow:0 0 0 3px rgba(23,105,209,.2)}
+/* closing blocks: the app card and the report sign-up are glass cards like the rest */
+html body.hr-glass .article-cta,html body.hr-glass .mc-signup-inner{background:rgba(255,255,255,.62)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.9)!important;border-radius:24px!important;box-shadow:0 14px 40px rgba(11,20,32,.12),inset 0 1px 0 rgba(255,255,255,.95)!important;color:var(--sky-ink)!important;padding:26px 28px!important}
+html body.hr-glass .article-cta h3,html body.hr-glass .mc-signup h2{font-family:Fraunces,Georgia,serif!important;color:var(--sky-ink)!important;font-weight:600!important}
+html body.hr-glass .article-cta p,html body.hr-glass .mc-signup .mc-sub{color:var(--sky-soft)!important}
+html body.hr-glass .mc-signup{background:transparent!important;padding:8px 20px 28px!important}
+html body.hr-glass .mc-signup-inner{max-width:860px;margin:0 auto}
+html body.hr-glass .mc-signup .mc-eyebrow{color:var(--g-acc)!important}
+html body.hr-glass .article-cta .btn-primary{background:var(--sky-ink)!important;color:#fff!important;border-radius:999px!important;border:0!important;box-shadow:0 6px 18px rgba(11,20,32,.22)}
+@media(max-width:640px){.gl-r{grid-template-columns:34px 1fr auto;padding:10px 12px}.gl-r .no{font-size:22px}.gl-r .ct{font-size:22px}.gl-story{padding:16px}html body.hr-glass .article-cta,html body.hr-glass .mc-signup-inner{padding:20px!important}.gl-chip{font-size:12px;padding:6px 10px}}

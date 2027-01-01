@@ -86,7 +86,14 @@ const arrow = (o) => (o.delta === 0 ? '' : o.delta > 0 ? '\u25B2 ' : '\u25BC ');
 const fmtD = (iso) => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }); };
 const fmtDY = (iso) => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' }); };
 const WA_I = new Set(['5', '82', '90', '182', '205', '405', '705']), WA_US = new Set(['2', '12', '97', '101', '195', '395', '730']);
-function route(st, r) {
+const KIND = { BUS: 'Business Loop', BUSINESS: 'Business Loop', ALT: 'Alternate', ALTERNATE: 'Alternate', SPUR: 'Spur', CONN: 'Connector', CONNECTOR: 'Connector', LOOP: 'Loop', TRK: 'Truck Route', TRUCK: 'Truck Route', BYP: 'Bypass', BYPASS: 'Bypass' };
+// "I-90 BUS" is the business loop: it runs through a town, off the main interstate. Readers should never see the raw label.
+function labelRoad(r) {
+  const m = String(r).match(/^((?:I|US|SR|[A-Z]{2})-\d+[A-Z]?)\s+(BUS|BUSINESS|ALT|ALTERNATE|SPUR|CONN|CONNECTOR|LOOP|TRK|TRUCK|BYP|BYPASS)\.?$/i);
+  return m ? `${KIND[m[2].toUpperCase()]} ${m[1]}` : r;
+}
+function route(st, r) { return labelRoad(route0(st, r)); }
+function route0(st, r) {
   r = String(r || ''); const m = r.match(/^SR\s*-?\s*(\d+[A-Z]?)$/i);
   if (m && st === 'WA') return WA_I.has(m[1]) ? `I-${m[1]}` : WA_US.has(m[1]) ? `US-${m[1]}` : `SR-${m[1]}`;
   if (m) return `SR-${m[1]}`;
@@ -106,7 +113,7 @@ const newTab = (h) => h.replace(/<a (?![^>]*\btarget=)([^>]*\bhref="(?!#|mailto:
 const MAPDIR = `/blog/highway-report-maps/${KEY}`;
 const mapFile = (f) => existsSync(resolve(ROOT, 'blog/highway-report-maps', KEY, f));
 const CREDIT = 'Map data: US Census, USGS, FHWA, state DOTs, Natural Earth. Canada: Statistics Canada and Natural Resources Canada, Open Government Licence - Canada.';
-const mapFig = (f, cap, note, alt) => (mapFile(f) ? `<figure class="gl gl-map"><img src="${MAPDIR}/${f}" alt="${esc(alt)}" width="1200" height="760" loading="lazy" decoding="async"><figcaption>${esc(cap)}<small>${esc(note)} ${esc(CREDIT)}</small></figcaption></figure>` : '');
+const mapFig = (f, cap, note, alt, chips = [], kind = 'crash') => (mapFile(f) ? `<figure class="gl gl-map"><div class="gl-mapwrap"><img src="${MAPDIR}/${f}" alt="${esc(alt)}" width="1200" height="760" loading="lazy" decoding="async"><div class="gl-chips"><span class="gl-chip"><i class="dot ${kind}"></i>${kind === 'snow' ? 'Snow and ice alert' : 'Crash alert'}</span>${chips.map((c) => `<span class="gl-chip">${esc(c)}</span>`).join('')}</div></div><figcaption>${esc(cap)}<small>${esc(note)} ${esc(CREDIT)}</small></figcaption></figure>` : '');
 
 // ---------- page shell (the bare shell gen-highway-report-pages.mjs uses, plus the sky and glass head) ----------
 const SPONSOR = '<div class="mc-sponsor-bar" role="region" aria-label="Sponsor">One business can sponsor this slot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div>';
@@ -181,7 +188,7 @@ ${body}
   <section class="mc-signup" id="subscribe">
     <div class="mc-signup-inner">
       <p class="mc-eyebrow">The Monthly Highway Report</p>
-      <h2>Get your state's monthly road alert report</h2>
+      <h2>Get the monthly Highway Report</h2>
       <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox.${canonical.endsWith(`/blog/road-report-${KEY}.html`) ? '' : ` <a href="/blog/road-report-${KEY}.html">See the ${MONTH_NAME} report</a>.`} No spam.</p>
       <div class="ml-embedded" data-form="LjADY8"></div>
     </div>
@@ -237,48 +244,88 @@ const winterLine = (e, st) => `<li><b>${esc(route(st, e.route))}${e.rest ? ' (re
 const METHOD_SCOPE = 'each state department of transportation (DOT) road feed, DriveBC, 511 Alberta and Manitoba 511';
 const methodNational = `Counts are unique alerts published by ${METHOD_SCOPE}, from a daily copy taken ${WINDOW}. Each alert is counted once, and alerts posted and removed between two daily copies are not counted, so these figures show what each feed published, not every event on the road. Feeds publish different kinds of records and in very different volumes, so a state is compared only with its own ${PREV_NAME}, never with another state. Against ${PREV_NAME} means the same counting rule on the same feeds (${LAST_DAY} days this month, ${PREV_DAYS} last month). Alaska, Arizona, Montana and Utah post roadwork as road conditions, so each roadwork condition is counted once per route, milepost and description. Border waits are from U.S. Customs and Border Protection, saved every hour, and readings over five hours were treated as feed errors.${Object.values(FEED_GAPS).length ? ' ' + Object.values(FEED_GAPS).join(' ') : ''}`;
 
-// ---------- national page ----------
-const bc = NAT; // short
-const wxB = movers('weather');
-const border = (D.borderWaits.byMax || [])[0];
-const borderAvg = (D.borderWaits.byAvg || [])[0];
-const roadsClosed = STATES.flatMap((s) => seasonalOf(s).filter((e) => !e.rest).map((e) => ({ s, ...e })));
-const newWinter = roadsClosed.filter((e) => e.start.slice(0, 7) === MONTH);
-const crashRows = STATES.filter((s) => (D.crashHotspots[s] || { routes: [] }).routes.length);
-MATH.national.highlights = { border: border && { state: border.state, port: border.port, maxMin: border.maxMin, maxAt: border.maxAt }, borderAvg: borderAvg && { state: borderAvg.state, port: borderAvg.port, avgMin: borderAvg.avgMin }, winterClosedRoads: roadsClosed.length, winterClosedNewThisMonth: newWinter.map((e) => `${e.s} ${e.route} ${e.start.slice(0, 10)}`) };
-const stood = [];
-const ties = (D.borderWaits.byMax || []).filter((x) => border && x.maxMin === border.maxMin);
-if (border) stood.push(`<li><b>Longest posted border wait: ${hm(border.maxMin)}.</b><span>${listAnd(ties.map((x) => `${esc(x.port)}${x.crossing ? ' / ' + esc(x.crossing) : ''}, ${NAMES[x.state]}, on ${localDay(x.maxAt, x.state)}`))}. ${borderAvg ? `Over the month, ${esc(borderAvg.port)}, ${NAMES[borderAvg.state]}, had the longest typical wait, ${hm(borderAvg.avgMin)} per hourly reading.` : ''} <a href="/borders/" target="_blank" rel="noopener">Border waits now</a></span></li>`);
-stood.push(`<li><b>${n(roadsClosed.length)} ${plural(roadsClosed.length, 'highway', 'highways')} closed for the winter on the feeds at the end of ${MONTH_NAME}.</b><span>${newWinter.length ? `${listAnd(newWinter.map((e) => `${esc(route(e.s, e.route))} in ${NAMES[e.s]} (${fmtD(e.start)})`))} ${plural(newWinter.length, 'was', 'were')} added in ${MONTH_NAME}. ` : ''}The full list is below.</span></li>`);
-if (NAT.weather.delta !== 0) stood.push(`<li><b>Weather alerts ${NAT.weather.delta > 0 ? 'rose' : 'fell'} ${Math.abs(Math.round(NAT.weather.pct))}% from ${PREV_NAME}.</b><span>${n(NAT.weather.was)} in ${PREV_NAME}, ${n(NAT.weather.now)} in ${MONTH_NAME}. ${moversLine('weather')} These are alerts the feeds labeled as weather. Alerts whose text names snow, ice or chain rules on the road went from ${n(P.snowRoadCount)} to ${n(D.snowRoadCount)}.</span></li>`);
-MATH.national.snowRoad = { now: D.snowRoadCount, was: P.snowRoadCount, pct: pct(D.snowRoadCount, P.snowRoadCount), definition: 'alert text names snow, ice or chain rules on the road (SNOW_ROAD in the app repo gen-road-report.mjs), same rule both months' };
-const whyTotal = `${LAST_DAY} days this month against ${PREV_DAYS}. ${moversLine('total')}`;
-const cardsNat = [
-  numCard('Alerts MileCheck archived', NAT.total, whyTotal),
-  numCard('Crash alerts', NAT.crash, moversLine('crash')),
-  numCard('Closure alerts', NAT.closure, moversLine('closure')),
-  numCard('Roadwork alerts', NAT.construction, moversLine('construction')),
-  numCard('Weather alerts', NAT.weather, moversLine('weather')),
-  card('States and provinces', n(STATES.length), `${STATES.filter((s) => !CANADA.has(s)).length} states and ${STATES.filter((s) => CANADA.has(s)).length} provinces`, `Each has its own page below. ${Object.keys(FEED_GAPS).length ? listAnd(Object.keys(FEED_GAPS).map((s) => NAMES[s])) + ' has ' + (Object.keys(FEED_GAPS).length === 1 ? 'a gap' : 'gaps') + ' in its daily copy.' : ''}`, true),
-].join('');
-MATH.national.cards = Object.fromEntries(['total', ...TYPES].map((t) => [t, { now: NAT[t].now, was: NAT[t].was, delta: NAT[t].delta, pct: NAT[t].pct, perDayNow: NAT[t].perDayNow, perDayWas: NAT[t].perDayWas }]));
-
-const winterRows = STATES.filter((s) => seasonalOf(s).length).map((s) => `<tr><td>${NAMES[s]}</td><td>${seasonalOf(s).filter((e) => !e.rest).map((e) => `${esc(route(s, e.route))}${since(e) ? ` <small>(${since(e)})</small>` : ''}`).join(', ') || '<span class="muted">Rest areas only</span>'}</td></tr>`).join('');
-const crashTable = `<div class="gl-scroll"><table class="gl-tbl"><thead><tr><th>State</th><th>Roads with the most crash alerts</th><th>Where they bunched</th></tr></thead><tbody>${crashRows.map((s) => { const h = D.crashHotspots[s]; const pl = [...new Set((h.places || []).map((p) => p.place).filter((p) => p && p.length <= 30 && !/\d|loop|highway|hwy/i.test(p)))].slice(0, 2); return `<tr><td><a href="/blog/${STATE_DIR}/${slug(s)}.html">${NAMES[s]}</a></td><td>${h.routes.slice(0, 3).map((r) => esc(route(s, r[0]))).join(', ')}</td><td>${pl.map(esc).join(', ') || ''}</td></tr>`; }).join('')}</tbody></table></div>`;
+// ---------- national page: the month as road news, with MileCheck's own numbers beside it ----------
+// Each story is from a named source (news reports or the agency). The "data" line is from MileCheck's archive of the
+// state feeds and is kept apart from the reporting. Nothing here is a percent change or a total of alerts.
+const SRC = {
+  fox5: ['Fox 5 Vegas, Dec. 15', 'https://www.fox5vegas.com/2026/12/15/i-80-traffic-moves-through-carlin-area-hours-of-service-waiver-ends/'],
+  rtn: ['Rus Tourism News, Dec. 12 (citing KOLO)', 'https://www.rustourismnews.com/2026/12/12/nevada-i-80-closed-in-both-directions-after-carlin-tunnel-fire/'],
+  gnAb: ['Global News, Dec. 21', 'https://globalnews.ca/news/12201808/alberta-snowfall-qeii-tow-ban-december-21/'],
+  wowt: ['WOWT, Dec. 23', 'https://wowt.com/2026/12/23/i-80-i-35-closed-iowa-winter-storm-makes-travel-dangerous/'],
+  ap: ['Associated Press via KUOW, Dec. 24', 'https://www.kuow.org/npr-news/2026-12-23/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel'],
+  ak: ["Alaska's News Source, Dec. 23", 'https://www.alaskasnewssource.com/2026/12/23/part-seward-highway-closed-due-heavy-snow/'],
+  ctv: ['CTV News Vancouver, Dec. 24', 'https://www.ctvnews.ca/vancouver/article/heavy-snowfall-hampers-travel-on-major-bc-highways-on-christmas-eve/'],
+  nye: ['MileCheck New Year\u2019s Eve page, Dec. 30 (Caltrans, National Weather Service)', '/blog/new-years-eve-2026.html'],
+};
+const rankOf = (st, t) => 1 + STATES.filter((s) => (J[s][t] || 0) > (J[st][t] || 0)).length;
+const ord = (k) => { const v = k % 100; return k + (['th', 'st', 'nd', 'rd'][(v - 20) % 10] || ['th', 'st', 'nd', 'rd'][v] || 'th'); };
+// Carlin: crash about 10:47 a.m. Fri. Dec. 11, traffic moving both ways again by 5:40 p.m. Sat. Dec. 12 (Fox 5 Vegas). Both Pacific time.
+const carlinMin = (24 * 60 + 17 * 60 + 40) - (10 * 60 + 47);
+check('Carlin Tunnel: crash to traffic moving is 30 hours 53 minutes', carlinMin === 30 * 60 + 53, carlinMin);
+const carlinHrs = `about ${Math.round(carlinMin / 60)} hours`;
+const STORIES = [
+  { id: 'carlin', st: ['NV'], date: 'Dec. 11 to 12', place: 'I-80, Carlin Tunnels, Nevada', head: 'A crash and fire closed I-80 in the Carlin Tunnels for about 31 hours',
+    what: `At about 10:47 a.m. on Friday, Dec. 11, a crash and fire in the Carlin Tunnels involved at least 15 cars and trucks, according to early Nevada Highway Patrol information. I-80 closed in both directions between Elko and Battle Mountain, and drivers were sent on long detours. Traffic was moving both ways again by 5:40 p.m. Saturday, Dec. 12, which is ${carlinHrs} after the crash. Eastbound traffic uses its tunnel. Westbound traffic uses the three-mile Carlin Canyon bypass while the damaged westbound tunnel is checked and repaired. The governor ended a trucker hours waiver for the detour routes on Dec. 14.`,
+    meaning: 'Nevada State Police have not given a cause in the reports we found.', src: ['fox5', 'rtn'], howLong: `${carlinHrs} (crash to traffic moving)`, why: 'Multi-vehicle crash and fire', when: 'Dec. 11, about 10:47 a.m., to Dec. 12, 5:40 p.m.',
+    table: ['I-80, Carlin Tunnels, NV', 'Dec. 11, about 10:47 a.m.', `${carlinHrs}`, 'Multi-vehicle crash and fire', ['fox5']] },
+  { id: 'border', st: ['TX', 'CA'], date: 'Dec. 13 and 20', place: 'Eagle Pass, Texas, and Tecate, California', head: 'Two border crossings posted five-hour waits',
+    what: `The longest waits MileCheck recorded at a US border crossing in December were 5 hours, at Eagle Pass Bridge II in Texas on Dec. 13 and at Tecate in California on Dec. 20. Over the month, San Ysidro, California, had the longest typical wait, 1 hour 32 minutes per hourly reading.`, meaning: '', src: [], data: 'This one is MileCheck data only. It comes from hourly border wait readings, no news source.' },
+  { id: 'ab', st: ['AB'], date: 'Dec. 21', place: 'Highway 2, Leduc to Calgary, Alberta', head: 'A snowstorm shut Alberta\u2019s busiest highway near Airdrie',
+    what: 'Heavy snow started Sunday evening and was worst by Monday morning, Dec. 21. At 2 p.m. Alberta RCMP put a tow ban on Highway 2 from Leduc to Calgary, after several collisions around Blackfalds, and said the road was not passable. A provincial legislator posted that Highway 2 was closed in both directions between Highways 72 and 567 near Airdrie. Environment Canada expected 20 to 30 cm around Red Deer and Calgary and 40 to 60 cm west of Lethbridge.', meaning: 'Reopening times were not in the report.', src: ['gnAb'], howLong: 'Not reported', why: 'Snow, blowing snow and collisions', when: 'Dec. 21',
+    table: ['Highway 2, near Airdrie, AB', 'Dec. 21', 'Not reported', 'Snow, blowing snow and collisions', ['gnAb']] },
+  { id: 'iowa', st: ['IA', 'MN'], date: 'Dec. 22 to 24', place: 'I-80 and I-35, Iowa', head: 'Iowa closed I-80 across the state and I-35 north of Ames for a Christmas blizzard',
+    what: 'Iowa shut I-80 from Council Bluffs (mile 8) to West Des Moines (mile 121) on Tuesday night, Dec. 22. It reopened at 8 p.m. Wednesday. I-35 from Ames (mile 111) to the Minnesota line closed too. The Iowa DOT and State Patrol decide closures together, and the DOT said it does not reopen roads too soon. Blowing snow stranded drivers in central Iowa and southern Minnesota. The Associated Press reported hundreds of crashes on Wednesday and nearly 500 calls to the Iowa State Patrol. I-35 was closed again early Thursday, Dec. 24, for wind and drifting snow and later reopened.', meaning: 'The reports give the I-80 reopening but not the hour it closed.', src: ['wowt', 'ap'], howLong: 'I-80: closed Tuesday night to 8 p.m. Wednesday (start hour not reported)', why: 'Blizzard, blowing and drifting snow', when: 'Dec. 22 to 24',
+    table: ['I-80, Council Bluffs to West Des Moines, IA', 'Dec. 22, night', 'To 8 p.m. Dec. 23 (start hour not reported)', 'Blizzard', ['wowt']] },
+  { id: 'alaska', st: ['AK'], date: 'Dec. 23', place: 'Seward, Hope and Richardson Highways, Alaska', head: 'Heavy snow closed three Alaska highways on Dec. 23',
+    what: 'Alaska DOT&PF closed the Seward Highway from mile 37 to mile 75, near Tern Lake Junction. It reopened about five hours later, around 4 p.m. The Hope Highway was closed from mile 1 to 16 with no reopening time given. The Richardson Highway over Thompson Pass was closed between miles 12 and 46, which stopped all traffic into Valdez, and the state said it would stay closed overnight into Thursday.', meaning: '', src: ['ak'], howLong: 'Seward Highway about 5 hours', why: 'Heavy snow and low visibility', when: 'Dec. 23',
+    table: ['Seward Highway, AK, mile 37 to 75', 'Dec. 23', 'About 5 hours', 'Heavy snow', ['ak']] },
+  { id: 'ne', st: ['NY', 'NJ'], date: 'Dec. 24', place: 'New York and the Northeast', head: 'Wind closed the Verrazano Bridge upper level on Christmas Eve',
+    what: 'The upper level of the Verrazano-Narrows Bridge closed because of wind on Thursday, Dec. 24, and a roadway through Central Park flooded. The Associated Press said more than 260,000 customers had no power that morning, led by New Jersey, New York, Michigan, Connecticut and Washington. Rain of up to 4 inches and gusts to 50 mph were forecast for New York City, with a travel advisory through Friday.', meaning: '', src: ['ap'], howLong: 'Not reported', why: 'Wind', when: 'Dec. 24',
+    table: ['Verrazano-Narrows Bridge, upper level, NY', 'Dec. 24', 'Not reported', 'High wind', ['ap']] },
+  { id: 'bc', st: ['BC'], date: 'Dec. 24', place: 'British Columbia coast', head: 'A storm surge put coastal British Columbia under a flooding statement',
+    what: 'CTV News Vancouver reported a coastal flooding statement for all of B.C.\u2019s coast on Dec. 24 because of a storm surge, with flooding concerns and dangerous road conditions in Squamish. The short report did not name closed highways.', meaning: '', src: ['ctv'] },
+  { id: 'sierra', st: ['CA', 'NV'], date: 'Dec. 30 to Jan. 2', place: 'I-80 and US-50, Sierra Nevada, California', head: 'A blizzard warning covered I-80 and US-50 over the Sierra for New Year\u2019s Eve',
+    what: 'At 11:33 a.m. Pacific on Wednesday, Dec. 30, Caltrans listed US-50 closed from Pollock Pines to Meyers because of snow, and I-80 open over Donner Summit with chains required. The National Weather Service warned of 2 to 5 feet of snow between 5,000 and 7,000 feet and gusts of 70 to 80 mph. The warning ran until 4 a.m. Saturday, Jan. 2.', meaning: 'Our New Year\u2019s Eve page has the full road-by-road forecast.', src: ['nye'], howLong: 'Warning through Jan. 2', why: 'Blizzard', when: 'Dec. 30 to Jan. 2',
+    table: ['US-50, Pollock Pines to Meyers, CA', 'Dec. 30 (listed closed at 11:33 a.m.)', 'Reopening not reported', 'Snow', ['nye']] },
+];
+// our data, tied to each story's state (state-level counts from the archive of each feed, Dec. 1 to 31)
+const dataLine = (s) => `${NAMES[s]}\u2019s feed posted ${n(J[s].closure)} closure alerts (${ord(rankOf(s, 'closure'))} most of ${STATES.length}) and ${n(J[s].crash)} crash alerts in ${MONTH_NAME}.`;
+const STORY_DATA = {
+  carlin: dataLine('NV') + ' MileCheck keeps one copy of each state feed a day, so it cannot time this closure to the hour. The closing and reopening times above are from the reports.',
+  ab: `${NAMES.AB}\u2019s feed posted ${n(J.AB.closure)} closure alerts and ${n(J.AB.crash)} crash alerts in ${MONTH_NAME}. 511 Alberta publishes few crash alerts, so that count runs low.`,
+  iowa: dataLine('IA') + ' Iowa\u2019s feed posts almost no crash alerts, so its crash count runs low.',
+  alaska: `${NAMES.AK}\u2019s feed posted ${n(J.AK.closure)} closure alerts in ${MONTH_NAME}. The feed is thin, so most of these closures are not in our archive.`,
+  ne: dataLine('NY'),
+  bc: `${NAMES.BC}\u2019s feed posted ${n(J.BC.weather)} weather alerts in ${MONTH_NAME}, ${n(((D.corridorDetail || []).find((c) => c.route === 'BC-16') || { types: [] }).types.find((t) => t[0] === 'weather')[1])} of them on Highway 16.`,
+  sierra: dataLine('CA') + ` That is the most closure alerts of any state.`,
+};
+check('California has the most closure alerts of any state', rankOf('CA', 'closure') === 1);
+MATH.stories = STORIES.map((s) => ({ id: s.id, date: s.date, place: s.place, sources: s.src.map((k) => SRC[k][1]), data: STORY_DATA[s.id] || null }));
+const srcLinks = (keys) => keys.map((k) => `<a href="${SRC[k][1]}">${esc(SRC[k][0])}</a>`).join(', ');
+const storyCard = (s) => `<article class="gl gl-story" id="${s.id}"><p class="gl-date">${esc(s.date)} <span>${esc(s.place)}</span></p><h3>${esc(s.head)}</h3><p>${esc(s.what)}</p>${s.meaning ? `<p class="gl-m">${esc(s.meaning)}</p>` : ''}${s.src.length ? `<p class="gl-src"><b>From news reports.</b> ${srcLinks(s.src)}.</p>` : ''}${STORY_DATA[s.id] ? `<p class="gl-src gl-ours"><b>From MileCheck\u2019s archive.</b> ${esc(STORY_DATA[s.id])}</p>` : (s.data ? `<p class="gl-src gl-ours"><b>From MileCheck\u2019s archive.</b> ${esc(s.data)}</p>` : '')}</article>`;
+// ---- top crash states: what each feed published, with the road that had the most ----
+const crashRank = STATES.slice().sort((a, b) => (J[b].crash - J[a].crash) || a.localeCompare(b)).slice(0, 7);
+const rankRows = crashRank.map((s, i) => { const h = D.crashHotspots[s] || { routes: [] }; const r0 = h.routes[0]; check(`${s}: the top crash road count is at most the state's crash count`, !r0 || r0[1] <= J[s].crash); return { s, i: i + 1, crash: J[s].crash, road: r0 ? route(s, r0[0]) : null, roadN: r0 ? r0[1] : 0, h }; });
+MATH.national.topCrashStates = rankRows.map((r) => ({ state: r.s, crashAlerts: r.crash, topRoad: r.road, topRoadAlerts: r.roadN }));
+const rankHtml = `<ol class="gl-rank">${rankRows.map((r) => `<li class="gl gl-r"><span class="no">${r.i}</span><span class="nm"><a href="/blog/${STATE_DIR}/${slug(r.s)}.html">${NAMES[r.s]}</a>${r.road ? `<small>Most on ${esc(r.road)}, ${n(r.roadN)} alerts</small>` : ''}</span><span class="ct">${n(r.crash)}<small>crash alerts</small></span></li>`).join('')}</ol>`;
+const closeRows = STORIES.filter((s) => s.table).map((s) => `<tr><td>${esc(s.table[0])}</td><td>${esc(s.table[1])}</td><td>${esc(s.table[2])}</td><td>${esc(s.table[3])}</td><td>${srcLinks(s.table[4])}</td></tr>`).join('');
+const closeTable = `<div class="gl-scroll"><table class="gl-tbl"><thead><tr><th>Road</th><th>When it closed</th><th>How long</th><th>Why</th><th>Source</th></tr></thead><tbody>${closeRows}</tbody></table></div><p class="gl-note" style="margin:10px 0 0">Closing and reopening times are from the agencies and news reports. MileCheck keeps one copy of each state feed a day, so it cannot time a closure to the hour. Where a report did not give a time, the table says so.</p>`;
 const MONTHS_BACK = [['november', 2026], ['october', 2026], ['september', 2026], ['august', 2026]].filter(([m, y]) => `${m}-${y}` !== KEY && existsSync(resolve(ROOT, `blog/road-report-${m}-${y}.html`)));
 const earlier = `<ul class="gl-grid">${MONTHS_BACK.map(([m, y]) => `<li><a href="/blog/road-report-${m}-${y}.html">${m[0].toUpperCase() + m.slice(1)} ${y}</a></li>`).join('')}</ul>`;
+const lede = `<p class="gl-lede">A blizzard closed I-80 across Iowa on Christmas week. A crash and fire shut I-80 in the Carlin Tunnels in Nevada for about 31 hours. Snow closed three highways in Alaska, and a storm hit the Sierra as the year ended. These are the road stories of ${MONTH_NAME}, with what MileCheck\u2019s archive of the state road feeds shows next to them.</p>`;
 const natBody = [
-  `<ul class="gl-cards">${cardsNat}</ul>`,
+  lede,
   `<details class="method-fold"><summary>About this report and where the numbers come from</summary><div class="method-box">${methodNational}</div></details>`,
-  section(`What stood out on the roads in ${MONTH_NAME}?`, '', `<ul class="gl-list">${stood.join('')}</ul>`),
-  `<div class="gl-maps2">${mapFig('crash.webp', `Crash alerts, ${MONTH_NAME} ${YEAR}`, 'One dot per crash alert with a location, lower 48 and southern Canada. Dots show alerts the feeds published, not every crash, and dot density is not a crash rate.', `Map of crash alerts in the lower 48 states and southern Canada, ${MONTH_NAME} ${YEAR}`)}${mapFig('snow.webp', `Snow, ice and winter road conditions, ${MONTH_NAME} ${YEAR}`, 'One dot per alert whose text names snow, ice or chain rules on the road, lower 48 and southern Canada.', `Map of snow and ice road condition reports, ${MONTH_NAME} ${YEAR}`)}</div>`,
-  section('Which highways are closed for the winter?', `Confirmed on the state feeds as of ${MONTH_NAME} ${LAST_DAY}. Rest areas closed for the season are on each state page.`, `<div class="gl-scroll"><table class="gl-tbl"><thead><tr><th>State</th><th>Closed for the season</th></tr></thead><tbody>${winterRows}</tbody></table></div><p class="gl-note" style="margin:12px 0 0">Live closures and chain rules are on the <a href="/closures/">road closure map</a> and the <a href="/chain-laws/">chain law pages</a>.</p>`),
-  section('Which roads had the most crash alerts in each state?', 'This ranks roads inside each state, not states against each other.', more(`Show all ${crashRows.length} states and provinces`, crashTable)),
-  section('Read your state\u2019s report', `A page for every state and province, with its own ${PREV_NAME} comparison, crash roads, winter closures and major roadwork.`, `<ul class="gl-grid">${STATES.map((s) => `<li><a href="/blog/${STATE_DIR}/${slug(s)}.html">${NAMES[s]}</a></li>`).join('')}</ul>`),
+  section(`What were the biggest road stories of ${MONTH_NAME}?`, 'In order by date. Each one says what came from news reports and what came from MileCheck\u2019s archive.', `<div class="gl-stories">${STORIES.map(storyCard).join('')}</div>`),
+  section(`Which roads closed in ${MONTH_NAME}, for how long, and why?`, 'The major closures from the stories above.', closeTable),
+  section(`Which seven states had the most crash alerts in ${MONTH_NAME}?`, 'Crash alerts each state\u2019s feed published. States report crashes differently, so this is not a ranking of which roads are safest.', rankHtml + mapFig('crash.webp', `Crash alerts, ${MONTH_NAME} ${YEAR}`, 'One dot per crash alert with a location, lower 48 and southern Canada. Dot density is not a crash rate.', `Map of crash alerts across the lower 48 states and southern Canada in ${MONTH_NAME} ${YEAR}`, [`${n(D.mapPoints.crash.filter((p) => !['AK', 'HI'].includes(p[2])).length)} crash alerts with a location`])),
+  section('Where did snow and ice show up on the roads?', 'Alerts whose text names snow, ice or chain rules on the road.', mapFig('snow.webp', `Snow, ice and winter road conditions, ${MONTH_NAME} ${YEAR}`, 'One dot per alert whose text names snow, ice or chain rules on the road, lower 48 and southern Canada.', `Map of snow and ice road alerts in ${MONTH_NAME} ${YEAR}`, [`${n(D.snowRoadCount)} snow and ice alerts`], 'snow')),
+  section('Read your state\u2019s December', `A page for every state and province with its crash roads, its closures and any big story from above.`, `<ul class="gl-grid">${STATES.map((s) => `<li><a href="/blog/${STATE_DIR}/${slug(s)}.html">${NAMES[s]}</a></li>`).join('')}</ul>`),
   section('Earlier reports', '', earlier),
 ].join('\n');
-const natTitle = `MileCheck Highway Report, ${MONTH_NAME} ${YEAR}: road closures, crashes and roadwork in every state`;
-const natDesc = `MileCheck Highway Report, ${MONTH_NAME} ${YEAR}: crash, closure, roadwork and weather alerts against ${PREV_NAME}, winter closures, border waits, and a report for every state and province.`;
+MATH.national.snowRoad = { now: D.snowRoadCount, definition: 'alert text names snow, ice or chain rules on the road (SNOW_ROAD in the app repo gen-road-report.mjs)' };
+const natTitle = `MileCheck Highway Report, ${MONTH_NAME} ${YEAR}: the road stories of the month`;
+const natDesc = `The biggest road stories of ${MONTH_NAME} ${YEAR}: the Carlin Tunnel fire on I-80, the Iowa blizzard, Alaska closures, the seven states with the most crash alerts, and a page for every state and province.`;
 const natUrl = `https://milecheckapp.com/blog/road-report-${KEY}.html`;
 writeFileSync(resolve(ROOT, `blog/road-report-${KEY}.html`), newTab(shell({ canonical: natUrl, title: natTitle, description: natDesc, h1: `What happened on the roads in ${MONTH_NAME} ${YEAR}?`, byline: BYLINE, body: natBody, jsonld: ld(natUrl, natTitle, natDesc) })));
 
@@ -288,32 +335,28 @@ const ROADCOND = (st) => `/road-conditions/${slug(st)}/`;
 const dateSpan = (p) => `${fmtDY(p.start)}${p.end ? ' to ' + fmtDY(p.end) : ''}`;
 const projLine = (st, p, tag) => `<li><b>${esc(route(st, p.route))}${p.place ? ', ' + esc(p.place) : ''}${p.closure ? ' (closed)' : ''}</b><span>${esc(cut(p.headline, 200))} <em>${tag}${p.start ? `, ${dateSpan(p)}` : ''}.</em></span></li>`;
 function statePage(st) {
-  const name = NAMES[st], j = J[st], jp = JP[st], h = D.crashHotspots[st] || { routes: [], places: [] };
-  const sc = seasonalOf(st), roads = sc.filter((e) => !e.rest), mw = (D.majorWork || {})[st] || { ongoing: [], started: [], finished: [] };
-  const rows = [['Crash alerts', 'crash'], ['Closure alerts', 'closure'], ['Roadwork alerts', 'construction'], ['Weather alerts', 'weather'], ['Hazard alerts', 'hazard'], ['Other alerts', 'other'], ['All alerts', 'total']].map(([l, t]) => ({ l, t, now: j[t] || 0, was: jp[t] || 0 }));
-  const st_ = { st, rows: rows.map((r) => ({ ...r, delta: r.now - r.was, pct: pct(r.now, r.was) })), coverageDays: COV[st].files, coverageDaysPrev: PCOV[st].files };
-  MATH.states[st] = st_;
-  const parts = rows.filter((r) => r.t !== 'total').map((r) => ({ ...r, d: r.now - r.was })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-  const tot = rows.find((r) => r.t === 'total'), big = parts[0];
-  const why = tot.now === tot.was ? `${name} posted the same number of alerts as in ${PREV_NAME}.` : `${name}'s feed posted ${n(Math.abs(tot.now - tot.was))} ${tot.now > tot.was ? 'more' : 'fewer'} alerts than in ${PREV_NAME}, ${Math.abs(Math.round(pct(tot.now, tot.was)))}% ${tot.now > tot.was ? 'up' : 'down'}. ${big.d ? `${big.l.replace(' alerts', '')} alerts moved the most, ${sn(big.d)}.` : ''}`;
-  st_.why = why;
-  const crashTop = h.routes.length ? listAnd(h.routes.slice(0, 2).map((r) => esc(route(st, r[0])))) : 'No crash alerts in this feed';
-  const wintTop = roads.length ? listAnd(roads.slice(0, 2).map((e) => esc(route(st, e.route)))) : 'None on the feed at month end';
-  const work = [...mw.started, ...mw.ongoing].sort((a, b) => (b.closure ? 1 : 0) - (a.closure ? 1 : 0));
-  const workTop = work.length ? esc(route(st, work[0].route)) : 'None listed';
-  const strip = `<ul class="gl-cards">${card('Most crash alerts on', crashTop, '', '', true).replace('class="v"', 'class="v" style="font-size:22px;font-family:Fraunces,Georgia,serif"')}${card('Closed for the winter', wintTop, '', '', true).replace('class="v"', 'class="v" style="font-size:22px;font-family:Fraunces,Georgia,serif"')}${card('Roadwork to know about', workTop, '', '', true).replace('class="v"', 'class="v" style="font-size:22px;font-family:Fraunces,Georgia,serif"')}</ul>`;
-  const tbl = `<div class="gl-scroll"><table class="gl-tbl"><thead><tr><th></th><th class="n">${MONTH_NAME}</th><th class="n">${PREV_NAME}</th><th class="n">Change</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.l}</td><td class="n">${n(r.now)}</td><td class="n">${n(r.was)}</td><td class="n">${r.now === r.was ? 'same' : sn(r.now - r.was)}</td></tr>`).join('')}</tbody></table></div><p class="gl-note" style="margin:12px 0 0">${esc(why)} ${FEED_GAPS[st] ? esc(FEED_GAPS[st]) : ''}</p>`;
-  const crashMap = mapFig(`states/${st}-crash.webp`.replace('/', '/'), `Crash alerts in ${name}, ${MONTH_NAME}`, 'One dot per alert with a location.', `Map of crash alerts in ${name}, ${MONTH_NAME} ${YEAR}`).replace(`${MAPDIR}/states/`, `${MAPDIR}/states/`);
-  const crashSec = h.routes.length ? section(`Where were the crash alerts in ${name}?`, 'Roads inside this state, not a ranking against other states.', `${crashMap}<ul class="gl-list">${h.routes.slice(0, 3).map((r, i) => `<li><b>${esc(route(st, r[0]))}</b><span>${['Most', 'Second most', 'Third most'][i]} crash alerts in ${name}'s feed in ${MONTH_NAME}.</span></li>`).join('')}${(h.places || []).filter((p) => p.place && p.place.length <= 30 && !/\d|loop/i.test(p.place)).slice(0, 3).map((p) => `<li><b>${esc(p.place)} (${esc(route(st, p.route))})</b><span>named in ${p.crashes} crash alerts.</span></li>`).join('')}</ul><p class="gl-note" style="margin:10px 0 0">Live crash alerts: ${lnk(ROADCOND(st), `${name} road conditions`)}.</p>`) : section(`Were there crash alerts in ${name}?`, '', `<p>${name}'s feed did not carry crash alerts in ${MONTH_NAME}. Some feeds do not publish crashes at all. Live alerts: ${lnk(ROADCOND(st), `${name} road conditions`)}.</p>`);
-  const wintSec = sc.length ? section(`Which roads in ${name} are closed for the winter?`, `On ${poss(name)} feed as of ${MONTH_NAME} ${LAST_DAY}.`, `<ul class="gl-list">${sc.map((e) => winterLine(e, st)).join('')}</ul><p class="gl-note" style="margin:10px 0 0">Live chain and winter road map: ${lnk('/road-conditions/', 'road conditions')}.</p>`) : '';
-  const wk = (list, tag, k) => list.slice(0, k).map((p) => projLine(st, p, tag)).join('');
-  const workHtml = [wk(mw.started, 'Started', 4), wk(mw.finished.slice().sort((a, b) => (b.end || '').localeCompare(a.end || '')), 'Ended', 4), wk(mw.ongoing.slice().sort((a, b) => (b.closure ? 1 : 0) - (a.closure ? 1 : 0) || b.projectDays - a.projectDays), 'Still posted', 4)].join('');
-  const workSec = workHtml ? section(`What major roadwork is going on in ${name}?`, `Projects of a month or longer on ${poss(name)} feed, with the dates the agency posted. Short lane closures are left out.`, `<ul class="gl-list">${workHtml}</ul>`) : '';
-  const method = `<details class="method-fold"><summary>Where these numbers come from</summary><div class="method-box">These are unique alerts published by ${esc(dotOf(st))}${CANADA.has(st) ? '' : ' (DOT)'} road feed, from a daily copy taken ${WINDOW}. Each alert is counted once. An alert posted and removed between two daily copies is not counted. Feeds publish different kinds of records, so these figures describe what this feed showed, not every event on the road, and ${name} is compared only with itself in ${PREV_NAME}. Border waits are from U.S. Customs and Border Protection.</div></details>`;
-  const nav = `<p class="gl-note">Part of the ${lnk(`/blog/road-report-${KEY}.html`, `national ${MONTH_NAME} report`)}. ${PREV_NAME} for ${name}: ${lnk(`/blog/highway-report-${PKEY}-states/${slug(st)}.html`, `${PREV_NAME} report`)}.</p>`;
-  const body = [strip, nav, section(`How did ${MONTH_NAME} compare with ${PREV_NAME} in ${name}?`, 'Counts are alerts the feed published. They are not a count of incidents on the road.', tbl), crashSec, wintSec, workSec, method].join('\n');
+  const name = NAMES[st], j = J[st], h = D.crashHotspots[st] || { routes: [], places: [] };
+  const sc = seasonalOf(st), roads = sc.filter((e) => !e.rest);
+  const crashRk = rankOf(st, 'crash'), closeRk = rankOf(st, 'closure');
+  const ownStories = STORIES.filter((s) => s.st.includes(st));
+  MATH.states[st] = { st, crash: j.crash, crashRank: crashRk, closure: j.closure, closureRank: closeRk, stories: ownStories.map((s) => s.id), coverageDays: COV[st].files };
+  const ofN = STATES.length;
+  const items = [];
+  items.push(`<li><b>${n(j.crash)} crash alerts, ${ord(crashRk)} most of ${ofN} states and provinces.</b><span>${h.routes.length ? `${listAnd(h.routes.slice(0, 3).map((r) => `${esc(route(st, r[0]))} (${n(r[1])})`))} had the most.` : `${esc(name)}'s feed published no crash alerts with a road name.`} These are crash alerts the feed published, not every crash.</span></li>`);
+  items.push(`<li><b>${n(j.closure)} closure alerts, ${ord(closeRk)} most of ${ofN}.</b><span>Closure alerts on ${poss(name)} feed in ${MONTH_NAME}, for any reason. ${roads.length ? `${listAnd(roads.slice(0, 3).map((e) => esc(route(st, e.route))))} ${plural(roads.length, 'was', 'were')} closed for the season at month end.` : 'No highway was closed for the season at month end.'}</span></li>`);
+  const story = ownStories.length ? section(`What was the big road story in ${name} in ${MONTH_NAME}?`, 'From news reports, with the source. MileCheck\u2019s own numbers for the state are above and below.', `<div class="gl-stories">${ownStories.map((s) => `<article class="gl gl-story"><p class="gl-date">${esc(s.date)} <span>${esc(s.place)}</span></p><h3>${esc(s.head)}</h3><p>${esc(s.what)}</p>${s.src.length ? `<p class="gl-src"><b>From news reports.</b> ${srcLinks(s.src)}.</p>` : ''}</article>`).join('')}</div><p class="gl-note" style="margin:12px 0 0"><a href="/blog/road-report-${KEY}.html#${ownStories[0].id}">All the ${MONTH_NAME} stories are on the national report.</a></p>`) : '';
+  const nPts = (D.mapPoints.crash || []).filter((p) => p[2] === st).length;
+  const crashMap = mapFig(`states/${st}-crash.webp`, `Crash alerts in ${name}, ${MONTH_NAME}`, 'One dot per crash alert with a location, zoomed to where they are.', `Map of crash alerts in ${name}, ${MONTH_NAME} ${YEAR}`, [`${n(nPts)} crash ${plural(nPts, 'alert', 'alerts')} with a location`]);
+  const crashSec = h.routes.length ? section(`Where were the crash alerts in ${name}?`, 'Roads inside this state, not a ranking against other states.', `${crashMap}<ul class="gl-list">${h.routes.slice(0, 3).map((r, i) => `<li><b>${esc(route(st, r[0]))}</b><span>${['Most', 'Second most', 'Third most'][i]} crash alerts in ${poss(name)} feed in ${MONTH_NAME}, ${n(r[1])}.</span></li>`).join('')}</ul>${h.places.length ? `<p class="gl-note" style="margin:10px 0 0">Most in one spot: ${listAnd(h.places.slice(0, 3).map((p) => `${esc(route(st, p.route))}${p.place ? ` at ${esc(cut(p.place, 60))}` : ''} (${n(p.crashes)})`))}.</p>` : ''}`) : '';
+  const wintSec = sc.length ? section(`Which roads in ${name} are closed for the season?`, `On ${poss(name)} feed as of ${MONTH_NAME} ${LAST_DAY}.`, `<ul class="gl-list">${sc.map((e) => winterLine(e, st)).join('')}</ul><p class="gl-note" style="margin:10px 0 0">Live closures and chain rules are on the ${lnk(ROADCOND(st), `${esc(name)} road conditions page`)}.</p>`) : '';
+  const feedNote = FEED_GAPS[st] ? ` ${esc(FEED_GAPS[st])}` : '';
+  const provNote = CANADA.has(st) ? ` ${esc(name)} is a Canadian province. Its alerts come from ${esc(DOT_NAME[st])} and use kilometre markers.${st === 'AB' || st === 'MB' ? ` ${esc(DOT_NAME[st])} publishes few crash alerts, so its crash count runs low.` : ''}` : '';
+  const method = `<details class="method-fold"><summary>Where these numbers come from</summary><div class="method-box">These are unique alerts published by ${esc(dotOf(st))}${CANADA.has(st) ? '' : ' (DOT)'} road feed, from a daily copy taken ${WINDOW}. Each alert is counted once, and alerts posted and removed between two daily copies are not counted. Counts show what the feed published, not every event on the road. Rankings compare the ${ofN} feeds MileCheck archives, which report crashes and closures in different ways.${feedNote}${provNote}</div></details>`;
+  const nav = `<p class="gl-note">Part of the ${lnk(`/blog/road-report-${KEY}.html`, `national ${MONTH_NAME} report`)}.</p>`;
+  const lede = `<p class="gl-lede">${esc(name)} had the ${ord(crashRk)} most crash alerts and the ${ord(closeRk)} most closure alerts of the ${ofN} states and provinces MileCheck archives.${ownStories.length ? ' One of the month\u2019s big road stories happened here.' : ''}</p>`;
+  const body = [lede, nav, section(`What stood out in ${name} in ${MONTH_NAME}?`, '', `<ul class="gl-list">${items.join('')}</ul>`), story, crashSec, wintSec, method].join('\n');
   const title = `MileCheck Highway Report: ${name}, ${MONTH_NAME} ${YEAR}`;
-  const desc = `${name} in ${MONTH_NAME} ${YEAR}: roads with the most crash alerts, highways closed for the winter, major roadwork and how alerts compare with ${PREV_NAME}.`;
+  const desc = `${name} in ${MONTH_NAME} ${YEAR}: where crash alerts bunched, which roads closed for the season and the big road story of the month.`;
   const url = `https://milecheckapp.com/blog/${STATE_DIR}/${slug(st)}.html`;
   writeFileSync(resolve(OUT, `${slug(st)}.html`), newTab(shell({ canonical: url, title, description: desc, h1: `What happened on ${poss(name)} roads in ${MONTH_NAME} ${YEAR}?`, byline: BYLINE, body, jsonld: ld(url, title, desc) })));
 }
