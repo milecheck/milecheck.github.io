@@ -38,7 +38,7 @@ html body :is(.passcard,.mapcard,.stcard,.sc-road,.sc-state,.sc-card,.rc-card) :
 /* camera map: its side column stays beside it */
 .cl-wrap{display:grid!important;margin-top:0!important}
 .state-sel,.type-chips,.cl-list{border:0!important;border-radius:16px!important;box-shadow:var(--sky-shadow)}
-.type-chips{flex-wrap:wrap}.tchip{flex:1 0 auto;min-height:44px;padding:0 10px;font-size:14px}.state-sel select{min-height:44px;font-size:16px}
+.type-chips{flex-wrap:nowrap}.tchip{flex:1 1 auto;min-height:44px;padding:0 10px;font-size:14px;white-space:nowrap}.type-chips{padding:6px!important;gap:4px!important}.type-chips .tlab{display:none}.tchip{padding:0 4px;min-width:0}@media(min-width:601px){.tchip{font-size:13.5px;padding:0 2px}}.state-sel select{min-height:44px;font-size:16px}
 .cl-side .cl-cta{margin:0!important}.cl-side .cl-cta h3{font-size:20px!important}
 .cl-hubs a,.st-chip{min-height:44px}
 /* one app prompt, low on the page */
