@@ -112,7 +112,7 @@ test('the article keeps the sky look and has one app prompt', () => {
 });
 
 test('a small town: airport miles cost gas on every choice but driving, and the bills still add up', () => {
-  const far = { miles: 2500, fly: 208, rent: 67, turo: 57, days: 14 }, a = calc(far), b = calc({ ...far, air: 223 });
+  const far = { miles: 2513, fly: 208, rent: 67, turo: 57, days: 14 }, a = calc(far), b = calc({ ...far, air: 223 });
   const gas = 223 * 2 * DEFAULTS.gas / DEFAULTS.mpg;
   assert.equal(b.options.drive.cost, a.options.drive.cost);
   for (const k of ['ship', 'rent', 'turo', 'buy']) {
@@ -128,7 +128,7 @@ test('any town: miles land near the real road miles', () => {
   const { place, between } = globalThis.McShipCar;
   const baker = place('Baker City, OR', -117.83, 44.77), island = place('St. George Island, FL', -84.89, 29.65), w = between(baker, island);
   assert.equal(w.fromHub, 'Boise, ID');
-  assert.ok(Math.abs(w.miles / 2500 - 1) < 0.06, w.miles); // OpenStreetMap roads, 2,513
+  assert.ok(Math.abs(w.miles / 2513 - 1) < 0.06, w.miles); // OpenStreetMap roads, 2,513
   assert.ok(Math.abs(baker.off / 128 - 1) < 0.2, baker.off);
   const a = place('Chicago, IL'), b = place('Phoenix, AZ');
   assert.equal(between(a, b).miles, route(CITY('Chicago'), CITY('Phoenix')).miles);
