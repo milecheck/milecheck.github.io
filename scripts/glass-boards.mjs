@@ -3,11 +3,11 @@
 // board's place, cameras and alert rules word for word and puts the new screens around them. Run it again after a board changes.
 //   node scripts/glass-boards.mjs          write      node scripts/glass-boards.mjs --check   fail if one is out of date
 import fs from 'node:fs';
-const V = '20270101-2';
+const V = '20270101-6';
 export const BOARDS = {
   'sr410-enumclaw': { title: 'SR 410 Enumclaw', sub: 'Enumclaw to Crystal Mountain', qr: '/passes/crystal-mountain/',
     main: { feed: 'Crystal to Greenwater SR 410', name: 'Greenwater to Crystal', mm: 'MM 46 to 57', mp: [46, 57], at: [47.0731, -121.5779] },
-    near: [{ feed: 'Snoqualmie Pass I-90', name: 'I-90 Snoqualmie' }, { feed: 'White Pass US 12', name: 'US 12 White Pass' }, { feed: 'Stevens Pass US 2', name: 'US 2 Stevens' }] },
+    near: [{ feed: 'Snoqualmie Pass I-90', name: 'I-90 Snoqualmie' }, { feed: 'Chinook Pass SR 410', name: 'SR 410 Chinook Pass' }, { feed: 'White Pass US 12', name: 'US 12 White Pass' }] },
   'i90-snoqualmie': { title: 'I-90 Snoqualmie Pass', sub: 'North Bend to Easton', qr: '/passes/snoqualmie/',
     main: { feed: 'Snoqualmie Pass I-90', name: 'Snoqualmie Pass', mm: 'MM 52', mp: [52, 52], at: [47.41, -121.4058] },
     near: [{ feed: 'Stevens Pass US 2', name: 'US 2 Stevens' }, { feed: 'Blewett Pass US 97', name: 'US 97 Blewett' }, { feed: 'White Pass US 12', name: 'US 12 White Pass' }] },
@@ -59,7 +59,7 @@ ${ga}
 <!-- Made by scripts/glass-boards.mjs from ${f}. Do not edit here. -->
 <div id="tv">
   <div class="hd"><div><h1 id="ttl">${g.title}</h1><p id="sub">${g.sub}</p></div><div class="meta"><b id="upd">Checking</b><span id="src"></span></div></div>
-  <div class="ban"><div class="bl" id="b1"><b>CHECKING</b></div><div class="bl" id="b2"><b>CHECKING</b></div></div>
+  <div class="ban"><div class="bl" id="b1"><b>CHECKING</b></div><div class="bl" id="b2"><b>CHECKING</b></div>${v7 ? '<div class="bl" id="b3"><b>CHECKING</b></div>' : ''}</div>
   <div class="scr on" id="s1"><div class="card g main"><h2>Road reports by mile marker</h2><div id="rows"></div></div><div class="side"><div class="stat g" id="stT"></div><div class="stat g" id="stW"></div><div class="truck">${TRUCK}</div></div></div>
   <div class="scr" id="s2"><div class="card g main"><h2>Closures, crashes and roadwork</h2><div id="inc"></div></div><div class="side"><div class="card g"><h2>Chain rules and road surface</h2><div id="chain"></div></div></div></div>
   <div class="scr" id="s3"><div class="cams" id="cams"></div><div class="wx g" id="wx"></div></div>

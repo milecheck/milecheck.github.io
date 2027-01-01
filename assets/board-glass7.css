@@ -19,3 +19,6 @@
 .ft{top:960px;height:96px}.ft>div{padding:0 32px}.ft .l{width:580px}.ft .l img{width:56px;height:56px;border-radius:13px;margin-right:18px}.ft .l b{font-size:28px}.ft .l br,.ft .q br{display:none}.ft .h{justify-content:center;text-align:center}.ft .h b{font-size:28px}.ft .h span{font-size:25px;margin-top:2px}.ft .q{width:580px}.ft .q b{font-size:26px;white-space:nowrap}.ft .q span{display:none}.ft .q img{width:80px;height:80px;margin-left:20px}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.bright .g,.bright .cam,.bright .hd{-webkit-backdrop-filter:blur(18px) saturate(1.7) brightness(1.5);backdrop-filter:blur(18px) saturate(1.7) brightness(1.5)}}
 .bright .cam div{background:rgba(12,40,80,.10)}
+/* three banners: road, chains, delay */
+.ban .bl{padding:0 30px}.ban .bl b{font-size:42px}.ban .bl.long b{font-size:35px}.ban .bl.xlong b{font-size:29px}.ban .bl span{font-size:25px}.bl+.bl{margin-left:24px}
+#s2 .side .blk{font-size:25px;max-width:310px;min-width:190px}#rows .nm i{font-size:25px}
