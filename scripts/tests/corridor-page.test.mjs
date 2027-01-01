@@ -19,8 +19,11 @@ test('nothing is charged at sign-up, and no deadline to pay', () => {
 });
 test('the form posts to the venue list', () => { assert.match(html, /api\.milecheckapp\.com\/preorder/); assert.match(html, /list: 'venue'/); });
 test('every demo in the list exists', () => { for (const m of html.matchAll(/\['([a-z0-9]+-[a-z0-9-]+)', '[^']+'\]/g)) assert.ok(fs.existsSync(`boards/${m[1]}.html`), m[1]); });
-test('state and TV brand are required, and more stores can be added', () => {
+test('store count first, then the primary store; phone and the other stores stay optional', () => {
+  assert.match(main, /<form id="cb-form">\s*<div class="w"><label for="cb-count">How many stores\?/);
   assert.match(main, /<select id="cb-state" required>/); assert.match(main, /<select id="cb-tv" required>/); assert.match(main, /id="cb-add"/);
+  assert.match(main, /<input id="cb-email"[^>]* required/); assert.match(main, /Phone \(optional\)/); assert.doesNotMatch(main, /id="cb-phone"[^>]* required/);
+  assert.match(main, /Email us directly at <a href="mailto:stores@milecheckapp\.com">/);
   assert.equal((main.match(/<select id="cb-state"[\s\S]*?<\/select>/)[0].match(/<option value="[A-Z]{2}"/g) || []).length, 60);
-  assert.match(html, /state: v\('cb-state'\), extra_stores: more/);
+  assert.match(html, /state: v\('cb-state'\), extra_stores: more/); assert.match(html, /el\.required = false/);
 });
