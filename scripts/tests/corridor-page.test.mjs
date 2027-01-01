@@ -12,8 +12,8 @@ test('no old terms in the offer or on the page', () => {
 });
 test('what is due today sits right above the buy button, and adds up', () => {
   assert.match(main, /offer:due_monthly[\s\S]{0,260}<a class="cb-go"/);
-  assert.match(offer.due_monthly, /\$59\.98/); assert.equal((49.99 + 9.99).toFixed(2), '59.98');
-  assert.match(offer.due_yearly, /\$148\.99/); assert.equal((49.99 + 99).toFixed(2), '148.99');
+  assert.match(offer.due_monthly, /^\$9\.99 due today/); assert.match(offer.due_yearly, /^\$99 due today/);
+  assert.match(offer.setup, /\$30.*waived right now/); assert.doesNotMatch(JSON.stringify(offer), /49\.99|99\.99|launch price/);
 });
 test('both plans go to their own Stripe link', () => {
   const l = ['monthly', 'yearly'].map((k) => main.match(new RegExp(`data-${k}="([^"]*)"`))[1]);

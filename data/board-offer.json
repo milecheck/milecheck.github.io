@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The store board offer, in one place. Set by Leah, 2027-01-01: one-time setup $49.99 (launch price), then $9.99 a month, cancel any month, or $99 for the year paid up front. No trial, no \"free\", no 12-month lock.",
+    "The store board offer, in one place. Set by Leah, 2027-01-01: $30 setup fee, waived right now. $9.99 a month, cancel any month, or $99 for the year paid up front. No trial, no \"free\", no 12-month lock.",
     "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
     "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
   ],
@@ -14,19 +14,19 @@
     "index.html",
     "partners/dot-corridor-program.html"
   ],
-  "door": "$49.99 setup, then $9.99 a month or $99 for the year",
-  "article": "One-time setup is $49.99. After that the board is $9.99 a month, and you can cancel any month. Or pay $99 up front for the year.",
-  "pdf_head": "$49.99 one-time setup. Then $9.99 a month.",
+  "door": "$9.99 a month or $99 for the year. $30 setup fee waived right now.",
+  "article": "The board is $9.99 a month, and you can cancel any month. Or pay $99 up front for the year. There is a $30 setup fee, and we are waiving it right now.",
+  "pdf_head": "$9.99 a month. Cancel any month.",
   "pdf_lines": [
-    "Cancel any month, or pay $99 up front for the year.",
+    "Or pay $99 up front for the year. The $30 setup fee is waived right now.",
     "Your board link and code come by email within 7 days."
   ],
-  "home": "$49.99 setup, then $9.99 a month or $99 for the year.",
-  "dot": "Stores pay $49.99 for setup, then $9.99 a month or $99 for the year.",
-  "setup": "<p class=\"cb-setup\">One-time setup, launch price <b>$49.99</b>.</p>",
+  "home": "$9.99 a month or $99 for the year. Setup fee waived right now.",
+  "dot": "Stores pay $9.99 a month or $99 for the year. The $30 setup fee is waived right now.",
+  "setup": "<p class=\"cb-setup\"><s>$30</s> setup fee, waived right now.</p>",
   "monthly": "<b>$9.99 a month.</b> Cancel any month.",
   "yearly": "<b>$99 for the year,</b> paid up front. Renews each year until you cancel.",
-  "due_monthly": "$59.98 due today for setup and your first month.",
-  "due_yearly": "$148.99 due today for setup and the full year.",
+  "due_monthly": "$9.99 due today for your first month.",
+  "due_yearly": "$99 due today for the full year.",
   "cancel": "To cancel, just reply to any of our emails."
 }
