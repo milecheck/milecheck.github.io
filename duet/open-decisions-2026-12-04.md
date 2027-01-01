@@ -2,13 +2,13 @@
 published: false
 ---
 
-# Website: everything open from Duet (updated Dec 31, 2026, 2:35 PM)
+# Website: everything open from Duet (updated Dec 31, 2026, 4:35 PM)
 
 For Leah's desktop Claude. This file holds every open website PR, question, pick, comment and check from the Duet chat, so nothing lives only in Duet. Nothing here is built unless it says so. Leah merges; Duet never merges or deploys.
 
 ## Website: start here
 
-Checked on GitHub Dec 31, 2:20 PM Pacific (#299 and #465 added 2:35 PM), main at `3954a78896`. Every open website PR, in merge order, one line each. Hand Desktop this PR (#20); it is the one index. Leah, Dec 31, 1:39 PM, asked to push what's needed to PRs so she can pick up on her laptop. That is not a yes to any merge or pick.
+Checked on GitHub Dec 31, 2:20 PM Pacific (#299 added 2:35 PM; app #465 merged 4:32 PM), main at `3954a78896`. Every open website PR, in merge order, one line each. Hand Desktop this PR (#20); it is the one index. Leah, Dec 31, 1:39 PM, asked to push what's needed to PRs so she can pick up on her laptop. That is not a yes to any merge or pick.
 
 - Leah merges everything herself. Duet never merges, deploys, closes or deletes.
 - Visible changes are shown to Leah before they're built. A mockup is not a yes.
@@ -16,7 +16,7 @@ Checked on GitHub Dec 31, 2:20 PM Pacific (#299 and #465 added 2:35 PM), main at
 
 Labels: **ready, no pick** (finished, clean, checks pass: needs only her merge yes); **needs her yes** (a wording or content OK first); **her picks inside** (the PR lists her choices; build nothing until she picks); **unfinished** (work left before it can merge).
 
-Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in back, national camera links), #321 (app buttons under the title on interstate pages), #319 (where chain alerts are unavailable) and #323 (alerts on state maps and closures across the US and Canada).
+Merged since this morning: app #465 (Roy's ski answer: Crystal Mountain's road isn't in the winter closure; live, Roy's Crystal, Mt. Baker and Chinook answers checked on the live site), #310 (search icon, map zoom buttons, Roy and Chip in back, national camera links), #321 (app buttons under the title on interstate pages), #319 (where chain alerts are unavailable) and #323 (alerts on state maps and closures across the US and Canada).
 
 ### First
 
@@ -27,7 +27,7 @@ Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in 
 5. **#318** Car table: fills the empty makes, and fills trim and tire size from the VIN. **Her picks inside** (three). After #316. Real iPhone check after merging.
 6. **#320** Car table follow-up: adds GMC, Ram and missing years for Chevrolet, Ford, Kia and Volvo, and fixes 16 more wrong tire sizes. **Ready, no pick.** Right after #318. It is stacked on #318: once #318 merges, its base must read `main` before merging. Real iPhone check after merging.
 7. **#317** Mockup and notes: does your carmaker allow chains, and socks (12 files, pictures included, nothing live changes). **Her picks inside** (eight). Build nothing until she picks. Nothing listed as unchecked in it goes live. Use "Squash and merge".
-8. **#325** Ski pages: a winter closure past the turn to the ski area (Chinook and Cayuse past Crystal Mountain, and 12 more ski areas) no longer reads as the road to it being closed; each page gets one new sentence saying what was left out (18 files). Clean, checks pass. **Needs her yes:** a look at the one new sentence per page, then merge. Phone check of Crystal Mountain after merging. Shares files with #316 (merges cleanly either order, checked 2:20 PM), #123, #297 and #15; its notes say how to handle a conflict.
+8. **#325** Ski pages: a winter closure past the turn to the ski area (Chinook and Cayuse past Crystal Mountain, and 12 more ski areas) no longer reads as the road to it being closed; each page gets one new sentence saying what was left out (18 files). Clean, checks pass. **Needs her yes:** a look at the one new sentence per page, then merge. App #465 (Roy's half of this fix) is merged and live; #325 is the remaining piece. Phone check of Crystal Mountain after merging. Shares files with #316 (merges cleanly either order, checked 2:20 PM), #123, #297 and #15; its notes say how to handle a conflict.
 9. **#299** Road boards: the Enumclaw board no longer shows the SR 410 winter closure past Crystal Mountain as a red closure, and the giant camera labels at phone size are fixed (10 files). Clean, checks pass. **Ready, no pick.** Checked against live WSDOT reports, not yet on a real TV or iPhone. The Phoenix, Blaine, Ballard and Magnolia boards were not checked for the same mistake. #276 and app #400 carry the same fix; #276 still merges cleanly after #299.
 10. **#313** Mockup only: "Tell me when this pass closes" signup. Not approved. **Her picks inside** (six). #282, #293 and #123 go before any closure alert is built.
 11. **#315** Monthly sponsor page: the top strip mockups match the real strip (name as text, no logo box). **Needs her yes.**
@@ -65,7 +65,6 @@ Merged since this morning: #310 (search icon, map zoom buttons, Roy and Chip in 
 - **#437** Website papers kept private: store paperwork lives here only.
 - **#454** Website sponsor notes. Notes only.
 - **#463** Board pictures for reference. Close without merging.
-- **#465** Roy's answer: Crystal Mountain's road isn't in the winter closure (pairs with #325; server change, based on `worker-live`). **Needs her yes.** Desktop runs the full app test set first. Merging it may put the server change live by itself.
 
 ## Detail behind the start list (Dec 31)
 
@@ -174,6 +173,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Dec 31, 4:35 PM Pacific: app #465 (Roy's ski answer) merged at 4:32 PM and is live; taken off the open list. Website #325 is still open and is the remaining piece of that fix.
 
 Dec 31, 2:35 PM Pacific: #299 now also fixes the Enumclaw board's false red closure (moved up to item 9). App #465 (Roy's ski answer) listed with the app PRs.
 
