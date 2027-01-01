@@ -24,6 +24,7 @@ const path = require('path');
 const SPON = require('./lib/sponsor-slot');
 const RESORTS = require('./ski-resorts.cjs');
 const { PAST_JS, pastRules, pastHint, pastFaq } = require('./lib/ski-past-turn.cjs'); // winter closures that start past the turn (2026-12-31)
+const { wayJs } = require('./lib/ski-road-first.cjs'); // reports on the road to the ski area come first (2026-12-31)
 const FACTS_FOR = new Set(['copper-mountain', 'telluride', 'discovery', 'mt-bachelor']); // the four Google crawled and left out 2026-10-28: they get a text list of the DOT cameras near the base and the state's chain-law line
 const NEARBY = fs.existsSync(path.join(__dirname, '..', 'data', 'ski-nearby-cameras.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'ski-nearby-cameras.json'), 'utf8')) : {};
 const CHAIN_LEDE = (() => { try { return Object.fromEntries(require('./gen-chain-law-pages.js').PAGES.map((p) => [p.code, p.lede])); } catch (e) { return {}; } })();
@@ -348,7 +349,8 @@ const map=L.map('comap',{gestureHandling:('ontouchstart' in window),scrollWheelZ
 var RES=${JSON.stringify({ slug: r.slug, name: r.name, state: r.state, lat: r.lat, lon: r.lon, radius: r.radius, routes: r.routes, cams: r.cams || null, roundshot: r.roundshot || null, ...(pastRules(r.slug) ? { past: pastRules(r.slug) } : {}) })};
 var DOT=${JSON.stringify(reg.dot)},TRAFFIC=${JSON.stringify(reg.trafficName)},TRAFFICURL=${JSON.stringify(reg.traffic)},PLOWS=${plows},KM=${KM.has(r.state)};
 var WORKER='https://api.milecheckapp.com';
-${MATCH_JS}${pastRules(r.slug) ? '\n' + PAST_JS : ''}
+${MATCH_JS}
+${wayJs(r.routes, r.road + '. ' + (r.note || ''))}${pastRules(r.slug) ? '\n' + PAST_JS : ''}
 var KEYS=keysOf(RES);
 var TOUCH=('ontouchstart' in window),RS=function(v){return TOUCH?Math.round(v*1.6):v;};
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, USGS · '+(DOT===TRAFFIC?DOT:DOT+' and '+TRAFFIC)+' via MileCheck'+(${JSON.stringify((ACCESS[r.slug] || []).length > 0)}?' · access road © OpenStreetMap contributors':''),maxZoom:16}).addTo(map);
@@ -455,11 +457,11 @@ function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(fun
 ${pastRules(r.slug) ? "  d['incident-reports']=d['incident-reports'].filter(function(r){return !pastTurn(RES.past,r);});\n" : ''}  var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,end:ends(r),bl:bullets(r),future:future};})
     .filter(function(a){return LISTED[a.k]&&onRoad(RES,KEYS,a.lat,a.lon,a.route);});
   var order={closure:0,crash:1,weather:2,hazard:3,partial:4};
-  list.sort(function(a,b){return (a.future-b.future)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
+  list.sort(function(a,b){return (a.future-b.future)||offWay(a.route)-offWay(b.route)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
   ALERTS=list;
   var ul=document.getElementById('alertList');
   var SHOWN=3,MD=function(d){return d.toLocaleDateString([],{month:'short',day:'numeric'});};
-  if(ul){ul.innerHTML=list.length?list.slice(0,30).map(function(a,i){var dates=a.future&&a.start?' · '+MD(a.start)+' – '+(a.end&&a.end>a.start?MD(a.end):'to be announced'):'';return '<li class="sk-row'+(isFinite(a.lat)&&a.lat?' sk-go':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-expanded="false"><b>'+esc(a.route||LABEL[a.k])+(a.mp?' · '+MKR+' '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</b><span class="kd '+a.k+'">'+(a.future?'Scheduled'+dates:LABEL[a.k])+'</span>'+(a.k==='closure'?'<span class="kd delay">Expect delays</span>':'')+'<span class="m"><b class="sk-what">'+esc(what(a))+'</b>'+(a.at?' · updated '+ago(a.at):'')+' <span class="sk-more">Details &#9662;</span></span><div class="sk-det">'+bulletsHtml(a)+(isFinite(a.lat)&&a.lat?'<button type="button" class="sk-map">Show on the map</button>':'')+'</div></li>';}).join(''):'<li class="none">No ${pastRules(r.slug) ? 'other ' : ''}closure, crash, weather or lane report from '+esc(TRAFFIC)+' on these roads right now. A quiet feed is not an all-clear; '+esc(TRAFFIC)+' is the official list.</li>';
+  if(ul){ul.innerHTML=list.length?list.map(function(a,i){if(i>29&&(a.k!=='closure'||a.future))return '';var dates=a.future&&a.start?' · '+MD(a.start)+' – '+(a.end&&a.end>a.start?MD(a.end):'to be announced'):'';return '<li class="sk-row'+(isFinite(a.lat)&&a.lat?' sk-go':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-expanded="false"><b>'+esc(a.route||LABEL[a.k])+(a.mp?' · '+MKR+' '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</b><span class="kd '+a.k+'">'+(a.future?'Scheduled'+dates:LABEL[a.k])+'</span>'+(a.k==='closure'?'<span class="kd delay">Expect delays</span>':'')+'<span class="m"><b class="sk-what">'+esc(what(a))+'</b>'+(a.at?' · updated '+ago(a.at):'')+' <span class="sk-more">Details &#9662;</span></span><div class="sk-det">'+bulletsHtml(a)+(isFinite(a.lat)&&a.lat?'<button type="button" class="sk-map">Show on the map</button>':'')+'</div></li>';}).join(''):'<li class="none">No ${pastRules(r.slug) ? 'other ' : ''}closure, crash, weather or lane report from '+esc(TRAFFIC)+' on these roads right now. A quiet feed is not an all-clear; '+esc(TRAFFIC)+' is the official list.</li>';
     // Leah 2026-10-29: the box shows three alerts and scrolls inside itself for the rest, so the page never grows past the snow forecast.
     var rows=ul.querySelectorAll('li.sk-row'),cap=document.getElementById('alertCap');
     if(!cap){cap=document.createElement('p');cap.id='alertCap';cap.className='pnote';cap.style.margin='6px 0 0';ul.parentNode.insertBefore(cap,ul.nextSibling);}
