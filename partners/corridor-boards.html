@@ -8,17 +8,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How can my gas station show roads on a TV? | MileCheck</title>
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
-  <meta name="description" content="Show live DOT road reports on your store's TV, with closures, crashes, chain controls and cameras for the highway outside. No charge. You supply TV and Wi-Fi.">
+  <meta name="description" content="Show live DOT road reports on your store's TV, with your own specials beside them. Closures, crashes, chain controls and cameras for the highway outside.">
 
   <meta property="og:title" content="How can my gas station show roads on a TV? | MileCheck">
-  <meta property="og:description" content="Show live DOT road reports on your store's TV, with closures, crashes, chain controls and cameras for the highway outside. No charge. You supply TV and Wi-Fi.">
+  <meta property="og:description" content="Show live DOT road reports on your store's TV, with your own specials beside them. Closures, crashes, chain controls and cameras for the highway outside.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/partners/corridor-boards.html">
   <meta property="og:type" content="website">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How can my gas station show roads on a TV? | MileCheck">
-  <meta name="twitter:description" content="Show live DOT road reports on your store's TV, with closures, crashes, chain controls and cameras for the highway outside. No charge. You supply TV and Wi-Fi.">
+  <meta name="twitter:description" content="Show live DOT road reports on your store's TV, with your own specials beside them. Closures, crashes, chain controls and cameras for the highway outside.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
 
   <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -88,6 +88,10 @@
     .cb-done h3 { font-size:24px; margin:0 0 6px; color:#fff; }
     .cb-done p { margin:0 0 8px; color:#e6f4ec; font-size:16px; line-height:1.5; }
     .cb-done a { color:#fff; font-weight:700; }
+    .cb-offer { max-width:760px; border:2px solid #0f7a4f; border-radius:12px; padding:22px 24px; background:#F4FAF7; }
+    .cb-offer p { font-size:16px; line-height:1.6; color:#333; margin:0 0 10px; }
+    .cb-offer .cb-price { font-size:26px; font-weight:800; letter-spacing:-0.4px; line-height:1.25; color:#000; margin-bottom:10px; }
+    .cb-offer .cb-paysfor { font-size:14px; color:#525252; margin:14px 0 0; padding-top:12px; border-top:1px solid #CFE3DA; }
     .cb-form select { font:inherit; font-size:16px; padding:12px 14px; border-radius:8px; border:1px solid #2A323C; background:#161C22; color:#fff; }
   </style>
 
@@ -132,8 +136,8 @@
       <div class="container">
         <a href="/partners/" class="back-link">&larr; MileCheck for business</a>
         <p class="eyebrow">Corridor Board &middot; for stores on the highway</p>
-        <h1>Live DOT road reports on your store's TV.</h1>
-        <p class="ent-hero-sub">Free for your store. Earn a share of sponsor payments. Runs in your TV's browser.</p>
+        <h1>Your store's ads, next to live road reports.</h1>
+        <p class="ent-hero-sub">A TV in your store shows the DOT's closures, crashes and cameras for the highway outside. Your own specials run along the bottom. <!-- offer:hero -->See it on your own TV first. You see the price and the terms before you sign anything.<!-- /offer --></p>
         <a href="#ask" class="cb-cta">Get a board for your store</a>
         <p style="margin-top:18px;font-size:15px;color:#525252">Are you a state DOT? <a href="/partners/dot-corridor-program.html" style="font-weight:700;color:#0f7a4f">See how a DOT can use corridor boards</a>.</p>
       </div>
@@ -145,7 +149,7 @@
         <h2 id="cb-board-title">Demo using live DOT reports.</h2>
         <div class="cb-tabs" id="cb-tabs"></div>
         <div class="cb-frame"><iframe id="cb-board" title="Live MileCheck corridor board" loading="lazy"></iframe></div>
-        <p class="cb-note"><a id="cb-open" href="/boards/i84-pendleton.html" target="_blank" rel="noopener" style="font-weight:700;color:#0f7a4f">Open this demo full screen &rarr;</a><br>The sponsor space along the bottom is empty until a sponsor buys it.</p>
+        <p class="cb-note"><a id="cb-open" href="/boards/i84-pendleton.html" target="_blank" rel="noopener" style="font-weight:700;color:#0f7a4f">Open this demo full screen &rarr;</a><br>The strip along the bottom shows sample store ads. On your board, those lines are yours.</p>
       </div>
     </section>
 
@@ -159,12 +163,23 @@
           </div>
           <div class="infra-cell">
             <h3>2. We test it on your TV</h3>
-            <p>You provide the TV and Wi-Fi. We test the board in your TV or streaming device's browser before setup. Nothing to buy from us.</p>
+            <p>You provide the TV and Wi-Fi. We test the board in your TV or streaming device's browser before setup. It runs in the browser, so there is no player to buy.</p>
           </div>
           <div class="infra-cell">
-            <h3>3. It runs itself</h3>
-            <p>It updates itself. One sponsor slot per screen, sold by MileCheck. Your store gets a share of sponsor payments when the slot is sold. The share is written into your agreement before the board goes live, so you see the number before you say yes.</p>
+            <h3>3. Your ads run on it</h3>
+            <p>Send us up to three short lines, like "Hot coffee and breakfast till 10". They run along the bottom, one at a time. Email new ones whenever your specials change. The road reports update themselves.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ent-section" id="cost">
+      <div class="container">
+        <p class="ent-section-label">What it costs</p>
+        <div class="cb-offer">
+          <!-- offer:panel --><p class="cb-price">Try it on your own TV first.</p>
+          <p>The board is a paid service for stores. You see the price and the terms in writing before you sign anything.</p><!-- /offer -->
+          <p class="cb-paysfor">You pay for the screen service and the space for your own ads. The road reports are public DOT information, and we don't charge for them.</p>
         </div>
       </div>
     </section>
@@ -187,12 +202,11 @@
         <p class="ent-section-label">Questions</p>
         <h2>Before you try the board</h2>
           <details class="cb-faq"><summary>What TV do I need?</summary><p>You provide the TV and Wi-Fi. We test the board in your TV or streaming device's browser before setup.</p></details>
-          <details class="cb-faq"><summary>What does it cost?</summary><p>The board is free for your store. You provide the TV and Wi-Fi.</p></details>
-          <details class="cb-faq"><summary>Who sells the sponsor slot, and can I refuse a sponsor?</summary><p>MileCheck finds and handles the sponsor. If you object to a sponsor, for example a direct competitor, tell us in writing and we take it off your board within 5 business days.</p></details>
-          <details class="cb-faq"><summary>How do I get paid?</summary><p>Your store gets a share of sponsor payments when the slot is sold. The share is written into your agreement before the board goes live. Payment is monthly, for the money collected the month before.</p></details>
-          <details class="cb-faq"><summary>Can I put my own specials on it?</summary><p>Yes, the board can show your store's specials. Email the lines to sales@milecheckapp.com.</p></details>
+          <details class="cb-faq"><summary>What does it cost?</summary><p><!-- offer:faq_cost -->The board is a paid service. We send you the price and the terms before you sign anything. You provide the TV and Wi-Fi.<!-- /offer --></p></details>
+          <details class="cb-faq"><summary>Can I put my own specials on it?</summary><p>Yes. That's what the strip along the bottom is for. You get up to three lines of about 70 characters each. Email them to sales@milecheckapp.com, and email again when they change.</p></details>
+          <details class="cb-faq"><summary>Will other companies' ads show on my board?</summary><p>No. MileCheck sells no ads or sponsorships on store boards. The strip is for your own store's ads.</p></details>
           <details class="cb-faq"><summary>What if the internet drops?</summary><p>The board needs Wi-Fi to fetch new reports. If it says "Reports unavailable", check the connection and reopen the board.</p></details>
-          <details class="cb-faq"><summary>Can I end it?</summary><p>Yes. Either side can end it at any time with 14 days' written notice. Email is fine, to sales@milecheckapp.com.</p></details>
+          <details class="cb-faq"><summary>Can I end it?</summary><p><!-- offer:faq_end -->The agreement says how and when you can end it. You read it before you sign, and before the board goes live.<!-- /offer --></p></details>
           <details class="cb-faq"><summary>Who do I contact if something looks wrong?</summary><p>Email sales@milecheckapp.com with the store name and what looks wrong. The road reports come from the DOT.</p></details>
       </div>
     </section>
@@ -209,7 +223,7 @@
           <label for="cb-phone">Phone (optional)</label>
           <input id="cb-phone" type="tel" maxlength="40" autocomplete="tel">
           <label for="cb-store">What's the store called?</label>
-          <input id="cb-store" required maxlength="100" autocomplete="organization" placeholder="Example: Rock Springs Chevron">
+          <input id="cb-store" required maxlength="100" autocomplete="organization" placeholder="Example: Main Street Fuel">
           <label for="cb-brand">Brand</label>
           <select id="cb-brand" required>
             <option value="">Choose one</option>
@@ -437,7 +451,7 @@
   <script>
   (function(){
     // Per-store links (venue kit, 2026-10-13):
-    // ?board=i17-black-canyon&venue=Rock%20Springs%20Cafe&mp=242&utm_source=email&utm_campaign=store-rock-springs-cafe
+    // ?board=i17-black-canyon&venue=Main%20Street%20Fuel&mp=242&utm_source=email&utm_campaign=store-example
     var BOARDS = [
       ['issaquah', 'Snoqualmie Pass (I-90)'],
       ['i84-gorge', 'I-84 Columbia Gorge'],
@@ -445,7 +459,9 @@
       ['i84-baker-city', 'I-84 La Grande to Ontario'],
       ['i17-black-canyon', 'I-17 Black Canyon City'],
       ['blaine', 'Blaine border crossing'],
-      ['ballard', 'Ballard drawbridges']
+      ['ballard', 'Ballard drawbridges'],
+      ['us2-stevens-pass', 'Stevens Pass (US 2)'],
+      ['sr410-enumclaw', 'SR 410 Enumclaw']
     ];
     var q = new URLSearchParams(location.search);
     var ids = BOARDS.map(function(b){ return b[0]; });
