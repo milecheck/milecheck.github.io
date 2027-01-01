@@ -83,7 +83,7 @@ for (const f of readdirSync(BLOG).sort()) {
   if (!mf[1]) {
     if (!scope || !win) { bad.push(`${f}: cannot read source line from the method text`); continue; }
     const four = /Alaska, Arizona, Montana and Utah/.test(longText) ? ' Alaska, Arizona, Montana and Utah post roadwork as road conditions, so each roadwork condition is counted once per route, milepost and description.' : '';
-    body = `Counts are unique alerts published by ${scope[1]}, from a daily copy taken ${win[1]}. Each alert is counted once, and alerts posted and removed between two daily copies are not counted, so these figures show what each feed published, not every event on the road.${four}`;
+    body = `Counts are unique alerts published by ${scope[1]}, from a daily copy taken ${win[1]}. Each alert is counted once, and alerts posted and removed between two daily copies are not counted, so these figures show what MileCheck captured in its daily copies, not every event on the road.${four}`;
   }
   clean = clean.replace(mf[0], '');
   const by = /<p class="article-byline">[\s\S]*?<\/p>/.exec(clean);
