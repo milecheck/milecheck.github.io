@@ -295,18 +295,19 @@
   <script>
   (function(){
     // Links from store emails: ?store=<slug> or ?venue=Main%20Street%20Fuel, plus &board= &mp= &house= and utm tags.
+    var LOOK = '-glass'; // the board look in the demo. Change to '-v7' once every road has a v7 board.
     var BOARDS = [
-      ['i90-snoqualmie-glass', 'I-90 Snoqualmie Pass, Washington'],
-      ['sr410-enumclaw-glass', 'SR 410 Enumclaw, Washington'],
-      ['i84-gorge-glass', 'I-84 Columbia Gorge, Oregon'],
-      ['i84-pendleton-glass', 'I-84 Pendleton, Oregon'],
-      ['i84-baker-city-glass', 'I-84 La Grande to Ontario, Oregon'],
-      ['us2-stevens-pass-glass', 'US 2 Stevens Pass, Washington'],
-      ['i17-black-canyon-glass', 'I-17 Black Canyon City, Arizona'],
+      ['i90-snoqualmie' + LOOK, 'I-90 Snoqualmie Pass, Washington'],
+      ['sr410-enumclaw' + LOOK, 'SR 410 Enumclaw, Washington'],
+      ['i84-gorge' + LOOK, 'I-84 Columbia Gorge, Oregon'],
+      ['i84-pendleton' + LOOK, 'I-84 Pendleton, Oregon'],
+      ['i84-baker-city' + LOOK, 'I-84 La Grande to Ontario, Oregon'],
+      ['us2-stevens-pass' + LOOK, 'US 2 Stevens Pass, Washington'],
+      ['i17-black-canyon' + LOOK, 'I-17 Black Canyon City, Arizona'],
       ['blaine', 'Blaine border crossing, Washington']
     ];
-    var OLD = { 'i84-gorge': 'i84-gorge-glass', 'i84-pendleton': 'i84-pendleton-glass', 'i84-baker-city': 'i84-baker-city-glass', 'us2-stevens-pass': 'us2-stevens-pass-glass', 'i17-black-canyon': 'i17-black-canyon-glass',
-                issaquah: 'i90-snoqualmie-glass', 'i90-snoqualmie': 'i90-snoqualmie-glass', 'sr410-enumclaw': 'sr410-enumclaw-glass' };
+    var OLD = { 'i84-gorge': 'i84-gorge' + LOOK, 'i84-pendleton': 'i84-pendleton' + LOOK, 'i84-baker-city': 'i84-baker-city' + LOOK, 'us2-stevens-pass': 'us2-stevens-pass' + LOOK, 'i17-black-canyon': 'i17-black-canyon' + LOOK,
+                issaquah: 'i90-snoqualmie' + LOOK, 'i90-snoqualmie': 'i90-snoqualmie' + LOOK, 'sr410-enumclaw': 'sr410-enumclaw' + LOOK };
     var $ = function(id){ return document.getElementById(id); };
     var q = new URLSearchParams(location.search);
     var asked = OLD[q.get('board')] || q.get('board');
@@ -329,7 +330,8 @@
     function show(id){ board = id; frame.src = boardUrl(id); $('cb-open').href = boardUrl(id); pick.value = id; }
     BOARDS.forEach(function(b){ pick.add(new Option(b[1], b[0])); });
     pick.addEventListener('change', function(){ show(pick.value); if (window.gtag) gtag('event', 'board_tab', { board: board }); });
-    addEventListener('resize', fit); fit(); show(board);
+    addEventListener('resize', fit); addEventListener('load', fit); fit(); show(board);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(box); // the box can change size when the window does not
 
     if (venue) $('cb-store').value = venue;
 
