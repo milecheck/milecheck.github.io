@@ -1,0 +1,85 @@
+/* report-glass.css: the Highway Report in the homepage's sky and glass look (Leah, 2027-01-01).
+   Loaded after assets/sky-page.css on the December 2026 report and later. Tokens are sky-page.css's: ink #0B1420,
+   soft #33424f, one accent (green #0f5a3b for links, #1769d1 for focus), Fraunces headings, IBM Plex Sans text.
+   Cards are frosted white glass over the sky. No gradients on cards, no art. */
+:root{--g-glass:rgba(255,255,255,.62);--g-edge:rgba(255,255,255,.9);--g-line:rgba(11,20,32,.10);--g-acc:#0f5a3b}
+body.hr-glass{background:linear-gradient(#dcebf4,#eef5f8 760px,#edf4f7)}
+body.hr-glass #main-content{max-width:1080px;padding:4px 20px 24px}
+body.hr-glass #main-content .article-wrap{max-width:none;padding:0}
+body.hr-glass .article-back{display:inline-flex;align-items:center;min-height:44px;color:var(--sky-ink);font-weight:600;text-decoration:none}
+body.hr-glass .article-eyebrow{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--sky-ink);letter-spacing:0;text-transform:none}
+body.hr-glass #main-content h1.article-title{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-.01em;color:var(--sky-ink);max-width:17em;margin:0 0 10px!important;min-height:0!important;text-wrap:balance}
+body.hr-glass .article-byline{margin:0 0 40px;font-size:15px;color:var(--sky-soft);position:relative}
+/* glass surfaces */
+.gl{background:var(--g-glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--g-edge);border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 14px 38px rgba(11,20,32,.10)}
+.gl-sec{padding:24px 26px;margin:0 0 20px}
+.gl-sec h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(24px,2.8vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;color:var(--sky-ink)}
+.gl-sec .gl-sub{margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--sky-soft)}
+.gl-sec p{font-size:16px;line-height:1.6;color:var(--sky-ink);margin:0 0 12px}
+.gl-sec a,.gl-note a{color:var(--g-acc);font-weight:600}
+/* number cards */
+.gl-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 20px;padding:0;list-style:none}
+.gl-card{padding:20px 20px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.gl-card .k{font-size:14px;font-weight:600;color:var(--sky-soft)}
+.gl-card .v{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:600;font-size:clamp(28px,3.2vw,36px);line-height:1.1;color:var(--sky-ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.gl-card .d{font-size:14px;font-weight:600;color:var(--g-acc)}
+.gl-card .d.flat{color:var(--sky-soft)}
+.gl-card .w{font-size:14px;line-height:1.45;color:var(--sky-soft);margin:4px 0 0}
+/* tables and lists */
+.gl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.gl-tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4}
+.gl-tbl th{text-align:left;font-size:13px;font-weight:700;color:var(--sky-soft);padding:8px 12px 8px 0;border-bottom:1px solid var(--g-line);white-space:nowrap}
+.gl-tbl td{padding:11px 12px 11px 0;border-bottom:1px solid var(--g-line);vertical-align:top}
+.gl-tbl td.n,.gl-tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl-tbl td:first-child{font-weight:600}
+.gl-tbl tr:last-child td{border-bottom:0}
+.gl-list{list-style:none;margin:0;padding:0}
+.gl-list li{padding:12px 0;border-top:1px solid var(--g-line);font-size:16px;line-height:1.55}
+.gl-list li:first-child{border-top:0;padding-top:0}
+.gl-list b{display:block;font-size:16px}
+.gl-list span{display:block;color:var(--sky-soft);font-size:15px;margin-top:2px}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px 16px;list-style:none;margin:0;padding:0}
+.gl-grid a{display:flex;align-items:center;min-height:44px;color:var(--sky-ink);text-decoration:none;font-weight:600;font-size:15px;border-bottom:1px solid var(--g-line)}
+.gl-grid a:hover{color:var(--g-acc)}
+.gl details.gl-more{margin-top:12px}
+.gl details.gl-more>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:#fff;box-shadow:var(--sky-shadow);font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+.gl details.gl-more>summary::-webkit-details-marker{display:none}
+.gl details.gl-more>summary::after{content:"+";margin-left:10px;font-size:18px}
+.gl details.gl-more[open]>summary::after{content:"\2212"}
+.gl details.gl-more[open]>:not(summary){margin-top:14px}
+/* maps */
+.gl-map{margin:0 0 20px;padding:10px 10px 14px}
+.gl-map img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--g-line);background:#e9eef0}
+.gl-map figcaption{padding:12px 10px 0;font-size:15px;line-height:1.45;color:var(--sky-ink);font-weight:600}
+.gl-map figcaption small{display:block;font-weight:400;font-size:13px;color:var(--sky-soft);margin-top:4px}
+.gl-maps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.gl-maps2 .gl-map{margin:0}
+.gl-note{font-size:14px;line-height:1.5;color:var(--sky-soft);margin:0 0 20px;padding:0 4px}
+/* picker and about fold, put right under the byline by scripts/add-report-state-picker.mjs */
+body.hr-glass .rp-top{margin:0 0 14px;padding:18px 20px 20px;background:var(--g-glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--g-edge);border-radius:22px;box-shadow:0 14px 38px rgba(11,20,32,.10)}
+body.hr-glass .rp-top label{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;color:var(--sky-ink);margin:0 0 10px}
+body.hr-glass .rp-sel{border:0!important;border-radius:14px!important;box-shadow:var(--sky-shadow);min-height:48px;font-size:16px!important;background:#fff}
+body.hr-glass details.rp-about{margin:0 0 20px;padding:0 4px}
+body.hr-glass details.rp-about>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:14px;background:rgba(255,255,255,.8);box-shadow:var(--sky-shadow);font-weight:600;font-size:15px;color:var(--sky-ink);cursor:pointer}
+body.hr-glass details.rp-about .method-box{margin-top:10px;background:var(--g-glass);border:1px solid var(--g-edge);border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.6;color:var(--sky-ink)}
+body.hr-glass .article-cta{background:var(--g-glass);border:1px solid var(--g-edge);border-radius:22px;box-shadow:0 14px 38px rgba(11,20,32,.10);padding:22px 24px;margin:0 0 20px}
+body.hr-glass .article-note{background:transparent;padding:0 4px;color:var(--sky-soft)}
+@media(max-width:640px){body.hr-glass #main-content{padding:12px 14px 16px}.gl-sec{padding:20px 18px;border-radius:20px}body.hr-glass .article-byline{margin-bottom:28px}}
+@media(prefers-reduced-transparency:reduce){.gl,body.hr-glass .rp-top{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Menu and sponsor strip: the same rules as sky-page.css, one step more specific, because the shared menu stylesheet is added after this page's head links. */
+html body.hr-glass .mc-sponsor-bar{background:#0B1420!important;color:#fff;padding:4px 16px;font-size:14px;line-height:1.4;text-align:center}
+html body.hr-glass .mc-sponsor-bar a{color:#9fd0ff!important;font-weight:600;display:inline-flex!important;align-items:center;min-height:44px;padding:0 2px}
+html body.hr-glass>.mc-site-header{position:sticky!important;top:10px;z-index:1600!important;width:min(1160px,100% - 32px);margin:12px auto 0;border-radius:20px;background:rgba(250,252,253,.78);border:1px solid rgba(255,255,255,.65);box-shadow:0 6px 24px rgba(11,20,32,.14);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);color:var(--sky-ink)}
+html body.hr-glass .mc-site-header .mc-header-inner{min-height:58px;padding:0 10px 0 16px}
+html body.hr-glass .mc-site-header .mc-brand,html body.hr-glass .mc-site-header .mc-primary-nav a,html body.hr-glass .mc-site-header .mc-primary-nav a:hover{color:var(--sky-ink)}
+html body.hr-glass .mc-site-header .mc-primary-nav a[aria-current]{color:#0f5a3b}
+html body.hr-glass .mc-site-header .mc-primary-nav .mc-nav-cta,html body.hr-glass .mc-site-header .mc-primary-nav .mc-nav-cta:hover{background:var(--sky-ink);border:0;border-radius:14px;color:#fff;padding:0 16px;font-size:14px}
+html body.hr-glass .mc-site-header .mc-nav-toggle{border:0;color:var(--sky-ink)}
+html body.hr-glass .mc-site-header a:focus-visible,html body.hr-glass .mc-site-header button:focus-visible{outline-color:#1769d1}
+@media(max-width:1152px){html body.hr-glass .mc-site-header .mc-primary-nav{top:66px;background:#fff;color:var(--sky-ink);border:0;border-radius:18px;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}html body.hr-glass .mc-site-header .mc-primary-nav a{border-bottom-color:rgba(11,20,32,.1)}html body.hr-glass .mc-site-header .mc-primary-nav .mc-nav-cta{padding:10px 16px}}
+body.hr-glass .spon,body.hr-glass aside#spon{display:none!important}
+/* headline and byline sit partly over the trees in the sky picture, so both get a light halo */
+body.hr-glass #main-content h1.article-title{text-shadow:0 0 22px rgba(244,248,250,.95),0 0 6px rgba(244,248,250,.8)}
+body.hr-glass .article-byline{display:table;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sky-shadow)}
+body.hr-glass .gl-grid a{text-decoration:none!important;font-weight:600!important;color:var(--sky-ink)!important}body.hr-glass .gl-grid a:hover{color:var(--g-acc)!important}

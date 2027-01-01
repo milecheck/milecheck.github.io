@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Highway Report map pictures</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
+<style>body{margin:0;font:14px system-ui}#m{width:1200px;height:760px}#log{padding:8px;white-space:pre-wrap}</style></head>
+<body><div id="m"></div><div id="log"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@3.2.1/dist/pmtiles.js"></script>
+<script src="/assets/own-map-style.js"></script>
+<script>
+/* Draws the Highway Report's national and state maps from MileCheck's own base map and saves them as webp files.
+   Usage: open /scripts/report-maps/render.html?month=2026-12&save=http://127.0.0.1:8766 (save-server.mjs running).
+   Dots are the month's alert points (data/road-report-<month>-<year>.json, mapPoints). Nothing is drawn from a third-party map. */
+const q = new URLSearchParams(location.search), MONTH = q.get('month') || '2026-12', SAVE = q.get('save'), ONLY = q.get('only');
+const [Y, M] = MONTH.split('-').map(Number);
+const KEY = new Date(Date.UTC(Y, M - 1, 1)).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }).toLowerCase() + '-' + Y;
+const log = (s) => { document.getElementById('log').textContent += s + '\n'; window.__log = (window.__log || '') + s + '\n'; };
+const COLORS = { crash: '#d9482b', snow: '#1769d1' };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const D = await (await fetch(`/data/road-report-${KEY}.json`)).json();
+  maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
+  const map = new maplibregl.Map({ container: 'm', style: MCOwnStyle.style(false), bounds: [[-125, 24], [-66, 50]], fitBoundsOptions: { padding: 20 }, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, interactive: false });
+  map.on('error', (e) => log('map error ' + (e && e.error && e.error.message)));
+  log('map made');
+  await new Promise((r) => { if (map.loaded()) r(); else map.once('idle', r); setTimeout(r, 20000); });
+  log('map ready');
+  const set = (pts, color, r) => {
+    const fc = { type: 'FeatureCollection', features: pts.map((p) => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [p[1], p[0]] } })) };
+    for (const id of ['pts', 'pts-halo']) if (map.getLayer(id)) map.removeLayer(id);
+    if (map.getSource('pts')) map.removeSource('pts');
+    map.addSource('pts', { type: 'geojson', data: fc });
+    map.addLayer({ id: 'pts-halo', type: 'circle', source: 'pts', paint: { 'circle-radius': r + 3, 'circle-color': color, 'circle-opacity': .18 } });
+    map.addLayer({ id: 'pts', type: 'circle', source: 'pts', paint: { 'circle-radius': r, 'circle-color': color, 'circle-opacity': .8, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1 } });
+  };
+  const shoot = async (file, box, pad) => {
+    map.fitBounds(box, { padding: pad, animate: false, maxZoom: 9 });
+    await sleep(400); await new Promise((r) => { const t = setTimeout(r, 15000); const f = () => { if (map.loaded() && map.areTilesLoaded()) { clearTimeout(t); r(); } else setTimeout(f, 200); }; f(); });
+    await sleep(600);
+    const blob = await new Promise((r) => map.getCanvas().toBlob(r, 'image/webp', .86));
+    if (SAVE) { const res = await fetch(`${SAVE}/${file}`, { method: 'PUT', body: blob }); log(file + ' ' + blob.size + ' ' + (await res.text())); } else log(file + ' ' + blob.size);
+  };
+  const base = `blog/highway-report-maps/${KEY}`;
+  const P = D.mapPoints;
+  const jobs = [];
+  // national: lower 48 plus southern Canada; Alaska and Hawaii are on their own state maps
+  jobs.push({ f: `${base}/crash.webp`, pts: P.crash.filter((p) => !['AK', 'HI'].includes(p[2])), color: COLORS.crash, r: 2.4, box: [[-128, 24.5], [-66, 55]], pad: 10 });
+  jobs.push({ f: `${base}/snow.webp`, pts: P.snow.filter((p) => !['AK', 'HI'].includes(p[2])), color: COLORS.snow, r: 2.2, box: [[-128, 24.5], [-66, 55]], pad: 10 });
+  const by = {}; for (const p of P.crash) (by[p[2]] = by[p[2]] || []).push(p);
+  for (const st of Object.keys(by).sort()) {
+    const pts = by[st], bx = MCOwnStyle.BOX[st];
+    let b = bx ? [[bx[0], bx[1]], [bx[2], bx[3]]] : null;
+    if (!b || st === 'AK') { const la = pts.map((p) => p[0]), lo = pts.map((p) => p[1]); const pa = .3; b = [[Math.min(...lo) - pa, Math.min(...la) - pa], [Math.max(...lo) + pa, Math.max(...la) + pa]]; }
+    jobs.push({ f: `${base}/states/${st}-crash.webp`, pts, color: COLORS.crash, r: 3.4, box: b, pad: 30 });
+  }
+  for (const j of jobs) {
+    if (ONLY && !j.f.includes(ONLY)) continue;
+    set(j.pts, j.color, j.r);
+    map.resize();
+    await shoot(j.f, j.box, j.pad);
+  }
+  log('DONE ' + jobs.length);
+})().catch((e) => log('ERROR ' + e.message));
+</script></body></html>
