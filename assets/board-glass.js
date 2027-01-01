@@ -26,6 +26,11 @@
     var h = function (n, x) { return n % 12 + (/p/i.test(x) ? 12 : 0); }, now = new Date(), day = now.toLocaleDateString("en-US", { weekday: "long", timeZone: TZ }), at = +now.toLocaleString("en-US", { hour: "numeric", hourCycle: "h23", timeZone: TZ }), a = h(+g[2], g[3]), b = h(+g[4], g[5]);
     return !!d && a < b && new RegExp(day, "i").test(d[1] || "") || (a < b ? at < a || at >= b : at < a && at >= b);
   }
+  // The last day the DOT gives for the work, put first, because the board may cut a long report before it gets there.
+  function ends(t) {
+    var g = t.match(/\b(?:through|until|ending) (?:\w+day, )?(?:(?:early|mid|late)[- ])?(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?(?: \d{1,2}\b(?!\d))?(?:,? 20\d\d)?/gi);
+    return g ? "Through " + g[g.length - 1].replace(/^\w+ /, "") : "";
+  }
   // True when every date in the text is still ahead: "From 10 p.m. Friday, Jan. 8 to 6 a.m. Saturday, Jan. 9" read on January 1.
   function later(t) {
     var M = "janfebmaraprmayjunjulaugsepoctnovdec", now = Date.now(), got = (t.match(/\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? \d{1,2}\b/g) || []).map(function (x) { var d = new Date(), y = d.getFullYear(), m = M.indexOf(x.slice(0, 3).toLowerCase()) / 3, at = new Date(y, m, +/\d+/.exec(x)[0]); if (at - now > 183 * 864e5) at.setFullYear(y - 1); if (now - at > 183 * 864e5) at.setFullYear(y + 1); return +at; });
@@ -53,12 +58,12 @@
     else if (two.length) { out.pill = "Restrictions posted"; out.c = "a"; out.chains = true; }
     else out.pill = cleanTxt(r["restriction-one"]) ? "None posted" : "Not posted by " + P.dot;
     out.surf = surf && surf.length <= 50 ? surf.replace(/^roadway is /i, "").replace(/^(\w+)\/(\w+)$/, function (x, a, b) { return a + " and " + b.toLowerCase(); }).replace(/^./, function (c) { return c.toUpperCase(); }) : surf ? "See " + P.dot + " report" : "Not posted by " + P.dot;
-    if (out.winter) out.surf = "Closed for winter";
+    if (out.winter) out.surf = "Closed for winter"; else if (out.closed) out.surf = "Closed";
     out.age = out.at ? (Date.now() / 1000 - out.at) / 3600 : 999;
     out.old = out.age > OLD_H && !out.closed && !out.winter;
     if (out.age > OLD_H || out.winter) { out.temp = null; out.sky = ""; }
     // past the limit the reading is dropped and the board gives its date. A chain rule keeps its amber, so it never turns quiet.
-    if (out.old) { out.was = out.pill; out.last = out.chains ? out.pill + " then. Follow signs." : "No newer report from " + P.dot; out.surf = out.pill = out.at ? "Last report " + when(out.at) : "No date on report"; }
+    if (out.old) { out.was = out.pill; out.last = out.chains ? out.pill + " then. Follow signs." : "Not posted by " + P.dot + " since then"; out.surf = out.pill = out.at ? "Last report " + when(out.at) : "No date on report"; }
     out.wet = !out.old && /snow|ice|icy|slush|frost|pack/i.test(surf);
     return out;
   }
@@ -80,13 +85,15 @@
     var main = find(d.cond, G.main), near = G.near.map(function (g) { return find(d.cond, g); }).filter(Boolean), A = d.alerts.slice().sort(function (x, y) { return rankOf(x) - rankOf(y) || Math.abs(x.mp - P.mile) - Math.abs(y.mp - P.mile); });
     A.forEach(function (a) { if (!a.stop && !a.past && !a.future && later(words(a))) a.future = true; if (a.type === "Vehicle" && /disabled vehicle/i.test(words(a))) a.type = "Disabled vehicle"; });
     var stop = A.filter(function (a) { return a.stop; })[0], past = A.filter(function (a) { return a.past; })[0];
+    // a closure on the pass itself: its road surface reading is no use to anyone, so it goes
+    if (main && !main.closed && !main.winter && A.some(function (a) { return a.stop && a.lo <= main.mp[1] + 3 && a.hi >= main.mp[0] - 3; })) { main.surf = "Closure posted"; main.wet = false; }
     if (stop) banner("b1", "Closed", P.route + ", " + mm(stop) + (stop.dir ? ", " + stop.dir : ""), "r");
     else if (main && main.closed) banner("b1", "Closed", P.route + " " + main.name + ", reported " + when(main.at), "r");
     else if (past) banner("b1", "Closed for winter", P.route + " past " + P.pastTurn.place + ", " + mm(past));
     else banner("b1", "No closures reported", P.dot + " feed, " + P.route + " within " + NEAR_MI + " miles");
     var hit = A.filter(function (a) { return !a.future && !a.stop && a.type === "Crash"; })[0];
     if (G.nosurf) { if (hit) banner("b2", "Crash reported", P.route + ", " + mm(hit) + (hit.dir ? ", " + hit.dir : ""), "r"); else banner("b2", "No crashes reported", P.dot + " feed, " + P.route + " within " + NEAR_MI + " miles"); }
-    else if (main && main.old) banner("b2", "Chains: last report " + when(main.at), main.chains ? main.last : main.name + ", nothing newer", main.chains ? "a" : "");
+    else if (main && main.old) banner("b2", main.chains ? "Chains: last report " + when(main.at) : "Chains: not posted by " + P.dot, main.chains ? main.last : main.name + (main.at ? ", last posted " + when(main.at) : ""), main.chains ? "a" : "");
     else if (main && main.chains) banner("b2", main.pill, P.route + " " + main.name + ", reported " + when(main.at), "a");
     else if (main) banner("b2", main.winter ? "Closed for winter" : /^Not posted/.test(main.pill) ? "Chains: not posted by " + P.dot : "Chains: none posted", P.route + " " + main.name + ", reported " + when(main.at));
     else banner("b2", "Chain rules unavailable", "No " + P.dot + " pass report right now", "a");
@@ -111,7 +118,7 @@
     $("stT").innerHTML = air ? "<div><h2>" + esc(G.main.name) + "</h2><p>" + esc([air.s, air.by].filter(Boolean).join(", ")) + "</p></div><b>" + Math.round(air.t) + "<small>\u00b0F</small></b>" : "<div><h2>" + esc(G.main.name) + "</h2><p>No temperature right now</p></div>";
 
     // screen 2
-    var inc = A.slice(0, 4).map(function (a) { var l = label(a); return '<div class="tr"><div class="nm w"><b>' + esc(a.past ? P.route + " " + P.pastTurn.pass : P.route + ", " + mm(a)) + badge(a.past ? "" : a.dir) + "</b><i>" + esc([a.when, a.past || a.future || a.stop ? "" : late(a), tell(a)].filter(Boolean).join(". ")) + "</i></div>" + pill(l[0], l[1]) + "</div>"; });
+    var inc = A.slice(0, 4).map(function (a) { var l = label(a); return '<div class="tr"><div class="nm w"><b>' + esc(a.past ? P.route + " " + P.pastTurn.pass : P.route + ", " + mm(a)) + badge(a.past ? "" : a.dir) + "</b><i>" + esc([a.when, a.past || a.future || a.stop ? "" : late(a), a.past ? "" : ends(words(a)), tell(a)].filter(Boolean).join(". ")) + "</i></div>" + pill(l[0], l[1]) + "</div>"; });
     $("inc").className = inc.length < 3 ? "few" : "";
     $("inc").innerHTML = inc.join("") || '<div class="tr"><div class="nm w"><b>Nothing posted right now</b><i>' + esc(P.dot + " lists no closures, crashes or roadwork on " + P.route + " within " + NEAR_MI + " miles.") + "</i></div></div>";
     $("chain").innerHTML = (main ? [main] : []).concat(near).slice(0, 4).map(function (r) { return '<div class="tr"><div class="nm w"><b>' + esc(r.name) + "</b><i>" + esc(r.winter ? "Road, chains and weather. Posted " + when(r.at) : r.last || r.surf + ", " + when(r.at)) + "</i></div>" + pill(r.pill, r.c) + "</div>"; }).join("") || '<div class="tr"><div class="nm"><b>No pass reports right now</b></div></div>';
