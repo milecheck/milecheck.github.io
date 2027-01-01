@@ -1,0 +1,34 @@
+/* sky-search.css: /search/ and the not-found page in the homepage's sky look (Leah, 2026-12-31: "lets make this one the new ui ux").
+   Loaded after sky-page.css, only on those two pages, by scripts/sky-search-page.mjs. */
+.sky-band{height:470px}
+#main-content.srch{max-width:1000px;padding:44px 20px 6px}
+#main-content.srch>h1:first-child{margin:0 0 10px;min-height:0;max-width:none}
+.srch .lede{font-size:17px;line-height:1.5;color:var(--sky-ink);max-width:44em;margin:0 0 22px}
+.srch form{gap:0;margin:0 0 22px;padding:7px;background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(11,20,32,.12),0 16px 40px rgba(11,20,32,.2)}
+.srch form:focus-within{outline:3px solid #1769d1;outline-offset:2px}
+.srch input[type=search]{border:0;background:none;border-radius:14px;min-height:54px;padding:0 16px;font-size:18px;text-overflow:ellipsis}
+.srch input[type=search]:focus,.srch input[type=search]:focus-visible{border:0!important;box-shadow:none!important;outline:0!important}
+.srch input[type=search]::placeholder{color:#55636f;opacity:1}
+.srch form button{min-width:104px;min-height:54px;border-radius:14px;background:var(--sky-ink);font-weight:600;font-size:16px}
+/* The section filters narrow results, so they wait until there are some. The starting links step aside then. */
+.srch .chips{display:none;gap:8px;margin:0 0 14px}
+.srch:has(#results>*) .chips{display:flex}
+.srch:has(#results>*) .starts{display:none}
+.srch .chips button{min-height:44px;padding:0 16px;border:0;border-radius:14px;font-size:15px;font-weight:600;color:var(--sky-ink);box-shadow:var(--sky-shadow)}
+.srch .chips button[aria-pressed=true]{background:var(--sky-ink);color:#fff}
+.srch .count{width:fit-content;box-sizing:border-box;font-size:15px;line-height:1.4;color:var(--sky-ink);background:#f4f8fa;border-radius:12px;padding:6px 12px;margin:0 0 12px}.srch .count:empty{display:none}
+.srch .hit,.srch .card{border:0;border-radius:18px;background:#fff;padding:16px 20px;margin:0 0 12px;box-shadow:var(--sky-shadow)}
+.srch .card{border-left:4px solid #0f7a4f}
+.srch .hit .sec,.srch .card .sec{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:#0f5f8a}
+#main-content.srch .hit h2,#main-content.srch .card h2{font:600 19px/1.3 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:0;margin:2px 0 4px;color:var(--sky-ink)}
+.srch .hit p,.srch .card p{font-size:16px;color:var(--sky-soft)}
+.srch .hit .u,.srch .card .u{font-size:14px;color:#55636f}
+.srch .empty{background:#fff;border-radius:18px;padding:18px 20px;margin:0 0 12px;box-shadow:var(--sky-shadow);font-size:16px;color:var(--sky-ink)}
+/* starting links: tiles */
+.srch .starts{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#main-content.srch .starts h2{grid-column:1/-1;font-size:28px;margin:120px 0 2px;color:var(--sky-ink)}
+.srch .starts a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;box-sizing:border-box;margin:0;padding:12px 18px;border:0;border-radius:18px;background:#fff;box-shadow:var(--sky-shadow);font-size:16px;font-weight:600;color:var(--sky-ink)}
+.srch .starts a::after{content:"\203A";font-size:22px;line-height:1;color:#0f5f8a}
+@media(hover:hover){.srch .starts a:hover,.srch .hit:hover,.srch .card:hover{box-shadow:0 1px 0 rgba(11,20,32,.14),0 14px 32px rgba(11,20,32,.18)}}
+.srch a:focus-visible,.srch .chips button:focus-visible,.srch form button:focus-visible{outline:3px solid #1769d1;outline-offset:2px}
+@media(max-width:640px){#main-content.srch{padding-top:28px}.srch .lede{font-size:16px}.srch input[type=search]{padding:0 10px;font-size:17px}.srch form button{min-width:86px}.srch .starts{grid-template-columns:1fr 1fr;gap:10px}.srch .starts a{padding:10px 14px;font-size:15px;line-height:1.3}.srch .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 10px;padding:2px 20px 10px;scrollbar-width:none}.srch .chips button{flex:none}}
