@@ -103,6 +103,26 @@ test('Caltrans’ own road report: a closure counts, a ramp doesn’t', () => {
   assert.equal(S.roadReport(html('The eastbound off-ramp to Kingvale is closed'), S.ROADS.donner).closed.length, 0);
   assert.equal(S.roadReport(html('Chains are required on all vehicles except 4-wheel-drive'), S.ROADS.donner).chains.length, 1);
 });
+// Caltrans' road page on Dec 28 at 10:10 PM. The live page called this "Closed", in red, for everyone.
+const DEC28 = { i80: ['**For Eastbound Traffic: Eastbound traffic is being held 3.4 mi east of Gold Run (Placer Co) - Due to spinouts',
+  'Is closed to eastbound single drive axle tractor-semitrailers towing double trailers at Applegate (Placer Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route',
+  'Is closed to westbound single drive axle tractor-semitrailers towing double trailers at Mogul (Washoe Co) - Due to snow - Single drive axle tractor-semitrailers towing double trailers are advised to use an alternate route'],
+us50: ['Is closed to all tractor-semitrailer combinations from 1.5 mi west of Kyburz to Meyers (Eldorado Co) - Due to a disabled big rig - All tractor-semitrailer combinations are advised to use an alternate route'] };
+test('a closure for some trucks is not a closed road, and a hold in the road report is shown', () => {
+  const at = NOW - 60e3, go = (d, e, t = at) => run(null, { rr: { donner: { at: t, items: d, closed: d }, echo: { at: t, items: e, closed: e } } }); // closed: as saved by the first version
+  let r = go(DEC28.i80, DEC28.us50);
+  assert.equal(r.M.donner.road.v, 'Traffic is being held'); assert.match(r.donner, /"Eastbound traffic is being held 3\.4 mi east of Gold Run \(Placer Co\) - Due to spinouts"/);
+  assert.equal(r.M.echo.road.v, 'Closed to some trucks'); assert.equal(r.M.echo.road.s, 'warn'); assert.match(r.echo, /No closure is listed for cars\. Caltrans’ road report says: "Is closed to all tractor-semitrailer combinations from 1\.5 mi west of Kyburz to Meyers \(Eldorado Co\) - Due to a disabled big rig"\./);
+  assert.match(r.donner, /US-50 instead\? .*Closed to some trucks\. No closure is listed for cars/); assert.doesNotMatch(r.donner + r.echo, /Closed in Caltrans/);
+  r = go(DEC28.i80.slice(1), []); assert.equal(r.M.donner.road.v, 'Closed to some trucks'); assert.match(r.donner, /at Applegate .* and "Is closed to westbound .* at Mogul/);
+  assert.equal(go(DEC28.i80, [], NOW - 100 * 60e3).M.donner.road.v, 'Closed to some trucks'); // a hold that old may be over
+});
+test('a real closure is never softened to a truck one', () => {
+  const at = NOW - 60e3;
+  for (const t of ['Is closed from Colfax to the Nevada State Line - Due to a jackknifed big rig', 'Is closed at Applegate - Due to multiple spun out tractor-semitrailers', 'Is closed to all traffic from Colfax to Truckee - Due to snow - Trucks are advised to use an alternate route',
+    'Is closed to all vehicles except trucks with chains at Colfax', 'Is closed to through traffic at Colfax - Trucks must turn around', 'Is closed to all cars and trucks at Colfax', 'Is closed to tractor-semitrailers at Applegate - Is closed to all traffic at Colfax', 'Eastbound is closed at Colfax - Trucks are being turned around'])
+    assert.equal(run(null, { rr: { donner: { at, items: [t, DEC28.i80[0], DEC28.i80[1]] }, echo: null } }).M.donner.road.v, 'Closed in Caltrans’ road report', t);
+});
 test('each source that fails says so on its own row, and nothing old is shown', () => {
   const cc = run((fx) => { fx.cc = null; }); assert.match(cc.donner, /Chains Unknown right now/); assert.equal(cc.M.donner.road.s, 'unknown'); assert.match(cc.donner, /chain list, which also shows closures, isn’t answering/);
   assert.match(run((fx) => { fx.lcs = null; }).donner, /Road Unknown right now/);
