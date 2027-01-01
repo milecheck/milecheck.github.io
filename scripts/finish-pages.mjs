@@ -22,6 +22,7 @@ const STEPS = [
   'add-signup-ctas.mjs', 'add-report-state-picker.mjs', 'add-gear-cards.mjs', 'add-affiliate-tracking.mjs', 'add-nav-search.mjs', 'add-desktop-qr.mjs', 'add-data-sources-link.mjs', 'add-api-link-block.mjs', 'add-state-map-links.mjs', 'add-mile-finder-media.mjs', 'add-camera-route-filter.mjs', 'add-camera-source-links.mjs', 'add-camera-card-app.mjs', 'add-premium-line.mjs', 'add-city-cameras.mjs', 'add-state-corridor-links.mjs', 'add-browser-style-version.mjs', 'add-site-nav.mjs', 'add-new-tab.mjs', 'add-openmb-attribution.mjs', 'add-page-facts.mjs', 'add-page-guides.mjs', 'add-mediavine.mjs',
   'add-footer-hub.mjs', 'add-sponsor-bar.mjs', 'noindex-old-reports.mjs', 'fix-lang-hreflang.mjs', 'add-social-tags.mjs',
   'add-legal-footer.mjs', // road-safety line + Terms, Do Not Sell, Contact, Accessibility links in the footer (2026-12-01)
+  'add-footer-business.mjs', // one clear "For business" list in every footer (2027-01-01)
   ...(PAGES_ONLY ? [] : ['build-search-index.mjs', 'build-sitemap.mjs']),
   'add-chain-coverage.mjs', // where chain alerts are unavailable (2026-12-31)
   'sky-road-pages.mjs', // /closures/ and state road conditions: her order and the sky look (2026-12-30). After every add-* step.

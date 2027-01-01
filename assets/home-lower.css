@@ -120,3 +120,10 @@ body:has(#our-story:not([style*="none"])) .site-footer{margin-top:0}
   .site-footer .footer-list a{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){#for-business .linkrow{transition:none}#for-business .linkrow:hover{transform:none}}
+/* For business: one row across the footer (add-footer-business.mjs). The homepage does not load style.css, so the rules are here too. */
+.site-footer .footer-biz{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
+.site-footer .footer-biz .footer-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 20px}
+.site-footer .footer-biz .footer-list a{flex-direction:column;align-items:flex-start;justify-content:center;min-height:44px;padding:4px 0}
+.site-footer .footer-biz b{color:#fff;font-weight:600}.site-footer .footer-biz span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:960px){.site-footer .footer-biz .footer-list{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.site-footer .footer-biz .footer-list{grid-template-columns:1fr}}

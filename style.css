@@ -739,6 +739,15 @@ img, svg { display: block; max-width: 100%; }
 
 .footer-list a:hover { color: #FFFFFF; opacity: 1; }
 
+/* For business: one row across the footer, each link starts with who it is for (add-footer-business.mjs). */
+.footer-biz { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 18px; }
+.footer-biz .footer-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 20px; }
+.footer-biz .footer-list a { flex-direction: column; align-items: flex-start; justify-content: center; padding: 4px 0; text-decoration: none; line-height: 1.35; }
+.footer-biz b { color: #FFFFFF; font-weight: 600; }
+.footer-biz span { color: #C8CFC9; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 960px) { .footer-biz .footer-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .footer-biz .footer-list { grid-template-columns: 1fr; } }
+
 .footer-fineprint {
   font-size: 11px;
   font-weight: 500;
