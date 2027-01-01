@@ -27,3 +27,9 @@ test('store count first, then the primary store; phone and the other stores stay
   assert.equal((main.match(/<select id="cb-state"[\s\S]*?<\/select>/)[0].match(/<option value="[A-Z]{2}"/g) || []).length, 60);
   assert.match(html, /state: v\('cb-state'\), extra_stores: more/); assert.match(html, /el\.required = false/);
 });
+test('the demo shows v7 boards that exist, and every linked board still opens', () => {
+  const ids = [...html.matchAll(/\['([a-z0-9-]+)', '[^']+(?:Washington|Oregon|Arizona)'\]/g)].map((m) => m[1]);
+  assert.equal(ids.length, 8);
+  for (const id of ids) assert.ok(fs.existsSync(`boards/${id}.html`), id);
+  assert.match(ids[0], /-v7$/);
+});
