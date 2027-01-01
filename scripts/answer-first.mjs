@@ -72,7 +72,7 @@ for (const [p, [st, name, dot]] of Object.entries(CAMERAS)) edit(`cameras/${p}/i
 
 edit('cameras/index.html', (s) => {
   s = s.replace(/[ \t]*<p class="sub">See the actual road before you drive it\. Live highway cameras across [\s\S]*?More coverage coming\.<\/p>\n?/, '');
-  if (!s.includes('<!-- answer:start -->')) s = once(s, 'highway cameras</span></h1>', 'highway cameras</span></h1><!-- answer:start --><p class="sub">MileCheck shows highway cameras from <!--cov:cameras.us_states-->45<!--/cov--> US states and <!--cov:cameras.provinces-->5<!--/cov--> Canadian provinces on one map. Pick a state or zoom in. Tap a camera for its latest image. Images come from state and provincial DOTs. The map also has Washington State Ferries, FAA weather and National Park cameras.</p><!-- answer:end -->');
+  if (!s.includes('<!-- answer:start -->')) s = once(s, 'highway cameras</span></h1>', 'highway cameras</span></h1><!-- answer:start --><p class="sub">Highway cameras from <!--cov:cameras.us_states-->45<!--/cov--> US states and <!--cov:cameras.provinces-->5<!--/cov--> Canadian provinces. Pick a state, or zoom in and tap a camera for its latest image.</p><!-- answer:end -->');
   s = once(s, '.state-sel select{flex:1;', '.cl-side>*,.state-sel select{min-width:0}.state-sel select{flex:1;'); // 5px of sideways scroll at 375
   // The FAQ schema listed four questions that were not on the page, one with an old list of 27 states.
   const QA = [
