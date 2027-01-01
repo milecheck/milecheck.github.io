@@ -26,12 +26,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script src="/assets/plows.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Massachusetts road conditions","url":"https://milecheckapp.com/road-conditions/massachusetts/","description":"Live Massachusetts road conditions from Mass511: closures and crashes by route and mile marker, cameras, passes and corridors. Checked every five minutes.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"about":{"@type":"Place","name":"Massachusetts"},"@id":"https://milecheckapp.com/road-conditions/massachusetts/#webpage"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the highway closed in Massachusetts right now?","acceptedAnswer":{"@type":"Answer","text":"The map above shows full closures from the Mass511 feed as red markers, crashes in orange, and weather and hazard alerts in blue and purple. Closures the DOT has posted for a future date are listed as scheduled, and ramp and lane closures sit under the toggle so the list stays readable. The page checks MileCheck's feed every five minutes. If the feed cannot be reached the page says so instead of showing an empty map. For the official list, open Mass511."}},{"@type":"Question","name":"Where do I check Massachusetts road conditions?","acceptedAnswer":{"@type":"Answer","text":"Mass511 is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same Mass511 feed and adds the Massachusetts cameras, the corridor and pass pages, and your own mile marker if you carry the app."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"This page checks MileCheck's feed every five minutes. Mass511 updates individual reports on its own schedule. Source update times are shown when available."}},{"@type":"Question","name":"Does the MileCheck app show these alerts?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app shows the same Mass511 alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week trial."}}],"@id":"https://milecheckapp.com/road-conditions/massachusetts/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Massachusetts road conditions","url":"https://milecheckapp.com/road-conditions/massachusetts/","dateModified":"2026-12-30","description":"Live Massachusetts road conditions from Mass511: closures and crashes by route and mile marker, cameras, passes and corridors. Checked every five minutes.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"about":{"@type":"Place","name":"Massachusetts"},"@id":"https://milecheckapp.com/road-conditions/massachusetts/#webpage"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the highway closed in Massachusetts right now?","acceptedAnswer":{"@type":"Answer","text":"The map above shows full closures, crashes, weather and hazards from the Mass511 feed. Each has its own icon. The map key is below. Closures the DOT has posted for a future date show faded, and ramp and lane closures are under the layers button. The page checks MileCheck's feed every five minutes. If the feed cannot be reached the page says so instead of showing an empty map. For the official list, open Mass511."}},{"@type":"Question","name":"Where do I check Massachusetts road conditions?","acceptedAnswer":{"@type":"Answer","text":"Mass511 is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same Mass511 feed and adds the Massachusetts cameras, the corridor and pass pages, and your own mile marker if you carry the app."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"This page checks MileCheck's feed every five minutes. Mass511 updates individual reports on its own schedule. Source update times are shown when available."}},{"@type":"Question","name":"Does the MileCheck app show these alerts?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app shows the same Mass511 alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week trial."}}],"@id":"https://milecheckapp.com/road-conditions/massachusetts/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Road conditions","item":"https://milecheckapp.com/road-conditions/"},{"@type":"ListItem","position":3,"name":"Massachusetts","item":"https://milecheckapp.com/road-conditions/massachusetts/"}]}</script>
   <style>
     .rc-wrap{max-width:1160px;margin:0 auto;padding:30px 20px 10px;}
@@ -42,7 +42,7 @@
     .rc-lede{font-size:16.5px;line-height:1.6;color:#3a444d;max-width:78ch;margin:0 0 18px;}
     .rc-lede a{color:#0f7a4f;font-weight:700;text-decoration:none;}
     .rc-live{display:grid;grid-template-columns:1.45fr .55fr;gap:16px;}
-    @media(max-width:860px){.rc-live{grid-template-columns:1fr;}}
+    @media(max-width:860px){.rc-live{grid-template-columns:minmax(0,1fr);}}
     .rc-mapbox{position:relative;border:1px solid #E5E5E5;border-radius:14px;overflow:hidden;min-height:400px;height:58vh;background:#eef0e9;}
     #rcmap{position:absolute;inset:0;}
     .leaflet-container{font-family:Inter,sans-serif;}
@@ -110,8 +110,8 @@
     @media(max-width:760px){.rc-mapbox{height:52vh;} .leaflet-control-zoom{display:none;} .rc-status{left:56px;font-size:14px;padding:6px 10px;} .rc-list{max-height:none;} .rc-rows{max-height:48vh;}}
     </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261231b" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -119,9 +119,11 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
+<!-- sky:band --><picture class="sky-band" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture><!-- /sky:band --><!-- sky:sponsor --><div class="mc-sponsor-bar" role="region" aria-label="Sponsor">One business can sponsor this slot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div><!-- /sky:sponsor -->
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -147,31 +149,44 @@
 <!-- /site-nav:header -->
 
   <div id="main-content" class="rc-wrap" tabindex="-1">
-        <p class="rc-eyebrow">Road conditions</p>
+    <p class="rc-eyebrow">Road conditions</p>
     <h1>Massachusetts road conditions right now</h1>
-    <p class="rc-lede">Closures and crashes from Mass511, on one map with the route and mile marker. Below it: the <a href="/cameras/massachusetts/">live cameras</a>, the <a href="/corridors/i-90/">I-90</a> and <a href="/corridors/i-95/">I-95</a> corridor pages, and what the season does to Massachusetts's highways. For the whole country, see the <a href="/closures/">US closures map</a>. City traffic cameras: <a href="/cameras/boston/">Boston</a>, <a href="/cameras/worcester/">Worcester</a> and <a href="/cameras/springfield-ma/">Springfield, MA</a>.</p>
-
+    <!-- roadnow:start --><section class="rn" data-state="MA" data-dot="Mass511" data-url="https://www.mass511.com" aria-labelledby="rn-h">
+<h2 id="rn-h">Closed right now</h2>
+<p class="rn-sub">Emergency closures and chain requirements, interstates first.</p>
+<div class="rn-b" aria-live="polite"><div class="rn-none"><b>Loading the Mass511 feed.</b><span>If this stays here, check <a href="https://www.mass511.com" target="_blank" rel="noopener">Mass511</a>.</span></div></div>
+<p class="rn-foot"><span class="rn-s"></span></p>
+</section><!-- roadnow:end -->
     <div class="rc-live">
       <div class="rc-mapbox">
         <span class="rc-status" id="rcStatus">Loading Mass511 alerts&hellip;</span>
         <div id="rcmap" role="region" aria-label="Massachusetts road alerts map"></div>
       </div>
-      <div class="rc-side">
-        <div class="rc-legend" style="margin:0"><span class="rc-work">More on the map: tap the layers button at the top left of the map.</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#7C3AED"></i>Hazard</span><span><i style="background:#a16207"></i>Ramp or lane</span><span><i style="background:#F59E0B"></i>Work zone</span><span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
-        <div class="rc-list">
-          <div class="lh"><span>Closures and crashes <span id="rcCount" style="color:#8A939B;font-weight:600;font-size:14px;"></span></span></div>
-          <div class="rc-rows" id="rcRows"><div class="rc-empty">Loading the Mass511 feed&hellip;</div></div>
-        </div>
-        <!-- toplinks:start --><!-- toplinks:end --><div class="rc-official">Source: <a href="https://www.mass511.com" target="_blank" rel="noopener">Mass511</a>, through MileCheck's feed, checked every five minutes and converted to the same format MileCheck uses for all 50 states. Ramp, lane and shoulder closures are listed under the toggle, not as full closures. Closures with a future start date are marked scheduled. Positions are the DOT's; mile markers are approximate.</div>
+    </div>
+    <div class="rn-below">
+      <div class="rc-legend" style="margin:0"><span class="rc-work">Zoom out to see nearby states, or all of the US and Canada. For more, tap the layers button at the top left of the map.</span><span><i class="mi mi-closure"></i>Full closure</span><span><i class="mi mi-crash"></i>Crash</span><span><i class="mi mi-weather"></i>Weather</span><span><i class="mi mi-hazard"></i>Hazard</span><span><i class="mi mi-partial"></i>Ramp or lane</span><span><i class="mi mi-work"></i>Work zone</span><span style="color:#8A939B">Faded markers are scheduled, not active</span></div>
+      <!-- roadlong:start --><div class="rn-two" hidden><section class="rn-box rn-winter-box" hidden><h2>Closed for winter</h2><div class="rn-r"></div></section><section class="rn-box rn-long-box" hidden><h2>Long-term closures</h2><div class="rn-r"></div></section></div><!-- roadlong:end -->
+      <div class="cta">
+      <h3>See your mile marker in the app</h3>
+      <p>Your mile marker shows even offline. Mass511 alerts on your route and the nearest camera are part of MileCheck Premium and need a connection to update. Runs on CarPlay and Android Auto.</p>
+      <div class="btns">
+        <a class="primary" href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-conditions-massachusetts&mt=8" target="_blank" rel="noopener">iOS App Store</a>
+        <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-conditions-massachusetts" target="_blank" rel="noopener">Google Play</a>
       </div>
+    </div>
+      <p class="rc-lede">Closures and crashes from Mass511, on one map with the route and mile marker. Below it: the <a href="/cameras/massachusetts/">live cameras</a>, the <a href="/corridors/i-90/">I-90</a> and <a href="/corridors/i-95/">I-95</a> corridor pages, and what the season does to Massachusetts's highways. For the whole country, see the <a href="/closures/">US closures map</a>. City traffic cameras: <a href="/cameras/boston/">Boston</a>, <a href="/cameras/worcester/">Worcester</a> and <a href="/cameras/springfield-ma/">Springfield, MA</a>.</p>
+      <!-- toplinks:start --><!-- toplinks:end -->
+      <div class="rc-official">Source: <a href="https://www.mass511.com" target="_blank" rel="noopener">Mass511</a>, through MileCheck's feed, checked every five minutes and converted to the same format MileCheck uses for all 50 states. Ramp, lane and shoulder closures are under the layers button, not shown as full closures. Closures with a future start date are marked scheduled. Positions are the DOT's; mile markers are approximate.</div>
     </div>
   </div>
 
+  <p class="rn-date">Page reviewed <time datetime="2026-12-30">December 30, 2026</time>. The map and closure listings above update automatically.</p>
   <div class="rc-body">
     <h2>Where to look next</h2>
     <div class="rc-cards">
       <div class="rc-card rc-src"><a class="rc-src-link" href="https://www.mass511.com" target="_blank" rel="noopener"><span class="k">Official source</span><h3>Mass511</h3><p>Massachusetts's DOT traveler site. The list of record for closures, restrictions and detours.</p></a><p class="rc-app">Massachusetts's official road conditions app is Mass511.</p></div>
       <a class="rc-card" href="/cameras/massachusetts/"><span class="k">Cameras</span><h3>Massachusetts highway cameras</h3><p>Every Mass511 camera on one map, with the route and mile marker where the DOT gives one.</p></a>
+      <a class="rc-card" href="/cameras/"><span class="k">All cameras</span><h3>US and Canada camera map</h3><p>Live highway cameras from state and provincial DOTs on one map.</p></a>
       <a class="rc-card" href="/corridors/i-90/"><span class="k">Corridor</span><h3>I-90 conditions</h3><p>The whole I-90 corridor, every state it crosses, alerts by mile marker.</p></a>
       <a class="rc-card" href="/corridors/i-95/"><span class="k">Corridor</span><h3>I-95 conditions</h3><p>The whole I-95 corridor, every state it crosses, alerts by mile marker.</p></a>
       <a class="rc-card" href="/bridges/massachusetts/"><span class="k">Drawbridges</span><h3>Massachusetts drawbridges</h3><p>Where the movable spans are and the federal opening rule for each.</p></a>
@@ -195,34 +210,27 @@
       <li>Look at the road. The <a href="/cameras/massachusetts/">Massachusetts cameras</a> show the pavement itself, and most carry the mile marker.</li>
       
       <li>For the long haul, the <a href="/corridors/i-90/">I-90</a> and <a href="/corridors/i-95/">I-95</a> corridor pages carry alerts for every state the route crosses, not only Massachusetts.</li>
-      <li>Know how to say where you are. Dispatch, 911 and tow companies ask for the route, the direction and the mile marker. <a href="/report-location/">How to report your location on the highway</a>.</li>
+      <li>Know how to say where you are. 911 dispatchers ask for your route, direction of travel and mile marker. <a href="/report-location/">How to report your location on the highway</a>.</li>
       <li>Carry the app. The mile marker works offline in all 50 states, and the same Mass511 alerts show on your route as you drive.</li>
     </ol>
 
-    <h2>What October looked like</h2>
-    <p class="rc-sept">In October 2026, MileCheck's archive of the Mass511 feed held 284 unique reports, including 17 closure reports, 48 crash reports, 202 work-zone reports and 1 weather report. The routes with the most reports were I-95, I-90 and US-1. Counts reflect what the feed publishes, so a state whose DOT posts only closures shows only closures. <a href="/blog/road-report-october-2026.html">Read the latest Highway Report</a>.</p>
+    <h2>What November looked like</h2>
+    <p class="rc-sept">In November 2026, MileCheck's archive of the Mass511 feed held 170 unique reports, including 7 closure reports, 30 crash reports and 124 work-zone reports. The routes with the most reports were I-93, I-95 and I-90. Counts reflect what the feed publishes, so a state whose DOT posts only closures shows only closures. <a href="/blog/road-report-november-2026.html">Read the latest Highway Report</a>.</p>
     <h2>Questions, answered</h2>
     <div class="faq">
-      <details><summary>Is the highway closed in Massachusetts right now?</summary><p>The map above shows full closures from the Mass511 feed as red markers, crashes in orange, and weather and hazard alerts in blue and purple. Closures the DOT has posted for a future date are listed as scheduled, and ramp and lane closures sit under the toggle so the list stays readable. The page checks MileCheck's feed every five minutes. If the feed cannot be reached the page says so instead of showing an empty map. For the official list, open <a href="https://www.mass511.com" target="_blank" rel="noopener">Mass511</a>.</p></details>
+      <details><summary>Is the highway closed in Massachusetts right now?</summary><p>The map above shows full closures, crashes, weather and hazards from the Mass511 feed. Each has its own icon. The map key is below. Closures the DOT has posted for a future date show faded, and ramp and lane closures are under the layers button. The page checks MileCheck's feed every five minutes. If the feed cannot be reached the page says so instead of showing an empty map. For the official list, open <a href="https://www.mass511.com" target="_blank" rel="noopener">Mass511</a>.</p></details>
       <details><summary>Where do I check Massachusetts road conditions?</summary><p><a href="https://www.mass511.com" target="_blank" rel="noopener">Mass511</a> is the official source, and dialing 511 in most states reaches the same information by phone. This page reads the same Mass511 feed and adds the <a href="/cameras/massachusetts/">Massachusetts cameras</a>, the corridor and pass pages, and your own mile marker if you carry the app.</p></details>
       <details><summary>How often does this page update?</summary><p>This page checks MileCheck's feed every five minutes. Mass511 updates individual reports on its own schedule. Source update times are shown when available.</p></details>
       <details><summary>Does the MileCheck app show these alerts?</summary><p>Yes. The app shows the same Mass511 alerts on your route, ahead of your position, with the mile marker you are passing. The mile marker works offline in all 50 states. Live alerts are part of MileCheck Premium, $19.99 a year or $4.99 a month after a 2-week trial.</p></details>
     </div>
 
-    <div class="cta">
-      <h3>Know exactly where you are &mdash; live</h3>
-      <p>Your mile marker shows even offline. Mass511 alerts on your route and the nearest camera are part of MileCheck Premium and need a connection to update. Runs on CarPlay and Android Auto.</p>
-      <div class="btns">
-        <a class="primary" href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-conditions-massachusetts&mt=8" target="_blank" rel="noopener">iOS App Store</a>
-        <a class="ghost" href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-conditions-massachusetts" target="_blank" rel="noopener">Google Play</a>
-      </div>
-    </div>
+    
 
     <p class="rc-related">Other states: <a href="/road-conditions/">road conditions by state</a> · <a href="/closures/">US closures map</a> · <a href="/passes/">Mountain passes</a> · <a href="/corridors/">Interstate corridors</a> · <a href="/cameras/">Cameras</a></p>
   </div>
 
                           <!-- qlinks:start -->
-<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/why-is-the-highway-closed/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why is the highway closed?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a> &middot; <a href="/how-do-i-tell-911-where-i-am-on-the-highway/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I tell 911 where I am on the highway?</a></p>
+<p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/why-is-the-highway-closed/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why is the highway closed?</a> &middot; <a href="/is-there-one-app-with-511-alerts-for-every-state/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there one app with 511 alerts for every state?</a> &middot; <a href="/how-do-i-tell-911-where-i-am-on-the-highway/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I tell 911 where I am on the highway?</a> &middot; <a href="/what-is-511/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What is 511?</a></p>
 <!-- qlinks:end -->
 <!-- related:start -->
   <section class="mc-related" aria-label="Keep exploring">
@@ -466,10 +474,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Road data: state DOTs via MileCheck. Always follow posted signs and official detours.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -480,19 +493,21 @@
   ml('account', '2507175');
   </script>
   <!-- End MailerLite Universal -->
+<!-- near-states --><script src="/assets/near-states.js?v=20261231"></script>
+<!-- sky:js --><script src="/assets/road-now.js?v=20261231-1"></script><!-- /sky:js -->
 <script>
 (function(){
 var ST="MA",DOT="Mass511",DOTURL="https://www.mass511.com",B=[[41.18,-73.51],[42.89,-69.93]];
 var WORKER="https://api.milecheckapp.com";
 /* window.map: assets/map-kit.js reads the page-level map for its shared controls (full screen, 2026-10-16). */
-var map=window.map=L.map('rcmap',{gestureHandling:('ontouchstart' in window),scrollWheelZoom:true,attributionControl:true});
+var map=window.map=L.map('rcmap',{zoomSnap:.25,gestureHandling:('ontouchstart' in window),scrollWheelZoom:true,attributionControl:true});
 var ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 L.tileLayer(ESRI+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, USGS · alerts: '+DOT+' via MileCheck',maxZoom:14}).addTo(map);
-map.fitBounds(B);
-var layer=L.layerGroup().addTo(map),workLayer=L.layerGroup(),plowLayer=L.layerGroup().addTo(map);
+map.fitBounds(B,{padding:[14,14]});
+var mainAll=L.layerGroup().addTo(map),workAll=L.layerGroup(),layer=L.layerGroup().addTo(mainAll),workLayer=L.layerGroup().addTo(workAll),plowLayer=L.layerGroup().addTo(map);
 // Snowplows (2026-10-15): only for states whose DOT publishes truck positions. assets/plows.js owns the pin and card.
 var PLOWS=!!(window.MCPlows&&MCPlows.AGENCY&&MCPlows.AGENCY[ST]),plowToggle=document.getElementById('rcPlows'),plowNote='';
-var status=document.getElementById('rcStatus'),rows=document.getElementById('rcRows'),count=document.getElementById('rcCount'),workToggle=document.getElementById('rcWork');
+var status=document.getElementById('rcStatus'),workToggle=document.getElementById('rcWork');
 var COLOR={closure:'#cf3320',crash:'#f97316',weather:'#3B82F6',hazard:'#7C3AED',partial:'#a16207',work:'#F59E0B',other:'#6B7280'};
 var LABEL={closure:'Closed',crash:'Crash',weather:'Weather',hazard:'Hazard',partial:'Ramp / lane',work:'Work zone',other:'Alert'};
 var ON_TOGGLE={partial:1,work:1,other:1};
@@ -515,52 +530,53 @@ function kind(r){var t=String(r['event-type-id']||'').toUpperCase(),txt=(clean(r
 function when(r){var v=r['last-updated']||r['update-time']||r['date-updated'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
 function dirN(d){d=String(d||'').trim().toLowerCase();if(!d||/^(both|all|unknown|n\/a)/.test(d))return '';var m=d.match(/^(north|south|east|west)/);if(m)return m[1][0].toUpperCase()+'B';return /^(nb|sb|eb|wb)$/.test(d)?d.toUpperCase():'';}
 function starts(r){var v=r['start-time'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
-function ago(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';return Math.round(h/24)+' d ago';}
-function icon(k){return L.divIcon({className:'',html:'<span class="rc-dot'+(k==='closure'?' big':'')+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
+function ago(d){var m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<48)return h+' h ago';if(h<336)return Math.round(h/24)+' d ago';return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+function icon(k){return L.divIcon({className:'',html:'<span class="rc-dot mi mi-'+k+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
+function report(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,future:future,end:ends(r)};}
+function ends(r){var v=r['end-time'];if(!v)return null;var d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);return isNaN(d)?null:d;}
+function popup(a){return '<div class="fpop"><div class="fp-nm">'+esc(a.route?a.route+(a.mp?' · MP '+a.mp:''):LABEL[a.k])+'</div><div class="fp-st">'+LABEL[a.k]+(a.dir?' · '+esc(a.dir):'')+(a.at?' · updated '+ago(a.at):'')+'</div><div class="fp-row">'+esc(a.fd&&a.fd.indexOf(a.fh)>=0?a.fd:a.fh)+'</div>'+(a.fd&&a.fh.indexOf(a.fd)<0&&a.fd.indexOf(a.fh)<0?'<div class="fp-row">'+esc(a.fd)+'</div>':'')+'</div>';}
 var markers={};
 function render(list){
   layer.clearLayers();workLayer.clearLayers();markers={};
   var shown=0;
   list.forEach(function(a,i){if(!isFinite(a.lat)||!isFinite(a.lon)||!a.lat)return;if(ON_TOGGLE[a.k]&&shown>500)return;var m=L.marker([a.lat,a.lon],{icon:icon(a.k),zIndexOffset:a.k==='closure'?900:a.k==='crash'?800:100,opacity:a.future?0.55:1});
-    m.bindPopup('<div class="fpop"><div class="fp-nm">'+esc(a.route?a.route+(a.mp?' · MP '+a.mp:''):LABEL[a.k])+'</div><div class="fp-st">'+LABEL[a.k]+(a.dir?' · '+esc(a.dir):'')+(a.at?' · updated '+ago(a.at):'')+'</div><div class="fp-row">'+esc(a.fd&&a.fd.indexOf(a.fh)>=0?a.fd:a.fh)+'</div>'+(a.fd&&a.fh.indexOf(a.fd)<0&&a.fd.indexOf(a.fh)<0?'<div class="fp-row">'+esc(a.fd)+'</div>':'')+'</div>',{maxHeight:260,maxWidth:320});
+    m.bindPopup(popup(a),{maxHeight:260,maxWidth:320});
     (ON_TOGGLE[a.k]?workLayer:layer).addLayer(m);markers[i]=m;shown++;});
-  var listed=list.filter(function(a){return !ON_TOGGLE[a.k];}).slice(0,80);
-  if(!listed.length){rows.innerHTML='<div class="rc-empty"><b>No closures or crashes in the '+esc(DOT)+' feed right now.</b>Restrictions, roadwork and other reports are on the map when the box above is checked. '+esc(DOT)+' is the official source.</div>';}
-  else rows.innerHTML=listed.map(function(a){var i=list.indexOf(a);return '<div class="rc-row" data-i="'+i+'"><div class="t"><span class="rt">'+esc(a.route||LABEL[a.k])+(a.mp?' · MP '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</span><span class="kd '+a.k+'">'+(a.future?'Scheduled':LABEL[a.k])+'</span></div><div class="sub">'+(a.future?'<b>Starts '+a.start.toLocaleDateString([], {month:'short',day:'numeric'})+'.</b> ':'')+esc(a.head)+(a.at?' <span style="white-space:nowrap">· '+ago(a.at)+'</span>':'')+'</div></div>';}).join('');
   // Counts left the map 2026-10-16 (Leah: they repeat the list below and clutter the map, as on /fire/).
   // The pill now shows only while loading or when the feed fails; the feed time moved to the list header,
   // source first ("TripCheck as of 2:55 PM") so the time reads as the DOT feed's, not MileCheck's (Leah, 2026-10-16).
   status.className='rc-status ok';
-  count.textContent=(listed.length?listed.length+' listed · ':'')+DOT+' as of '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-rows.addEventListener('click',function(e){var r=e.target.closest('.rc-row');if(!r)return;var m=markers[r.getAttribute('data-i')];if(!m)return;if(!map.hasLayer(workLayer)&&workLayer.hasLayer(m))return;map.setView(m.getLatLng(),Math.max(map.getZoom(),9));m.openPopup();});
-if(workToggle)workToggle.addEventListener('change',function(){if(workToggle.checked)workLayer.addTo(map);else map.removeLayer(workLayer);});
-// Wildfires (10-25): the Worker's /fires list (NIFC + BC), this state only, prescribed burns left out. Off by default.
+if(workToggle)workToggle.addEventListener('change',function(){if(workToggle.checked)workAll.addTo(map);else map.removeLayer(workAll);});
+// Wildfires (10-25): the Worker's /fires list (NIFC + BC), prescribed burns left out. Off by default.
 var fireLayer=L.layerGroup();
-fetch(WORKER+'/fires',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){((d&&d.fires)||[]).forEach(function(x){if(x.state!=='US-'+ST||x.isRx||!isFinite(x.lat))return;L.circleMarker([x.lat,x.lon],{radius:Math.min(14,5+Math.log10((x.acres||1)+1)*2),color:'#7f1d1d',weight:1,fillColor:'#B91C1C',fillOpacity:.8}).bindPopup('<b>'+esc(x.name||'Fire')+'</b><br>'+(x.acres!=null?Math.round(x.acres).toLocaleString()+' acres':'Size not reported')+(x.containedPct!=null?' · '+x.containedPct+'% contained':'')+'<br><span style="color:#8A939B">Source: NIFC via MileCheck</span>').addTo(fireLayer);});}).catch(function(){});
+fetch(WORKER+'/fires',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){((d&&d.fires)||[]).forEach(function(x){if(x.isRx||!isFinite(x.lat))return;L.circleMarker([x.lat,x.lon],{radius:Math.min(14,5+Math.log10((x.acres||1)+1)*2),color:'#7f1d1d',weight:1,fillColor:'#B91C1C',fillOpacity:.8}).bindPopup('<b>'+esc(x.name||'Fire')+'</b><br>'+(x.acres!=null?Math.round(x.acres).toLocaleString()+' acres':'Size not reported')+(x.containedPct!=null?' · '+x.containedPct+'% contained':'')+'<br><span style="color:#8A939B">Source: NIFC via MileCheck</span>').addTo(fireLayer);});}).catch(function(){});
 // Seattle drawbridges (10-25): the five bridges SDOT reports live, from /bridge-status. WA only.
 var bridgeLayer=L.layerGroup();
 if(ST==='WA'){var BR=[['fremont','Fremont Bridge',47.6476,-122.3499],['ballard','Ballard Bridge',47.6596,-122.3765],['montlake','Montlake Bridge',47.6473,-122.3045],['south-park','South Park Bridge',47.5290,-122.3140],['first-ave-s','1st Ave S Bridge',47.5420,-122.3343]];
 fetch(WORKER+'/bridge-status',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(d){var up=(d&&d.raised)||[];BR.forEach(function(b){var isUp=up.indexOf('WA-bridge-'+b[0])>=0;L.circleMarker([b[2],b[3]],{radius:7,color:'#4c1d95',weight:1,fillColor:isUp?'#DC2626':'#7C3AED',fillOpacity:.9}).bindPopup('<b>'+b[1]+'</b><br>'+(isUp?'Raised now':'Down, open to traffic')+'<br><a href="/seattle-drawbridges/" target="_blank" rel="noopener">Seattle drawbridges live</a>').addTo(bridgeLayer);});});}
-window.mcMapOptions={layers:[{label:'Closures and crashes',color:'#cf3320',layer:layer},{label:'Restrictions and roadwork',color:'#F59E0B',layer:workLayer},(typeof PLOWS!=='undefined'&&PLOWS)?{label:'Snowplows',color:'#0369A1',layer:plowLayer}:null,{label:'Wildfires',color:'#B91C1C',layer:fireLayer},(ST==='WA')?{label:'Seattle drawbridges',color:'#7C3AED',layer:bridgeLayer}:null].filter(Boolean)};
-window.mcExtraLayers={state:ST,on:['mileposts']};
+window.mcMapOptions={layers:[{label:'Closures and crashes',color:'#cf3320',layer:mainAll},{label:'Restrictions and roadwork',color:'#F59E0B',layer:workAll},(typeof PLOWS!=='undefined'&&PLOWS)?{label:'Snowplows',color:'#0369A1',layer:plowLayer}:null,{label:'Wildfires',color:'#B91C1C',layer:fireLayer},(ST==='WA')?{label:'Seattle drawbridges',color:'#7C3AED',layer:bridgeLayer}:null].filter(Boolean)};
+window.mcExtraLayers={near:ST,on:['mileposts'],search:false};
 var last=null;
 function load(){
   fetch(WORKER+'/incidents?state='+ST,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
     if(!Array.isArray(d['incident-reports']))throw new Error('unexpected payload');
-    var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,future:future};});
+    if(window.MCRoadNow&&MCRoadNow.feed)MCRoadNow.feed(d);
+    var list=d['incident-reports'].map(report);
     var order={closure:0,crash:1,weather:2,hazard:3,partial:4,other:5,work:6};
     list.sort(function(a,b){return (a.future-b.future)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
     last=list;render(list);
   }).catch(function(e){
     status.className='rc-status err';status.textContent='Live data from '+DOT+' is unavailable right now. Check '+DOT+' directly.';
-    if(!last)rows.innerHTML='<div class="rc-empty err"><b>Could not load the '+esc(DOT)+' feed.</b>That is an outage, not an all-clear. <a href="'+esc(DOTURL)+'" target="_blank" rel="noopener">Open '+esc(DOT)+'</a> for the official list.</div>';
+    if(window.MCRoadNow&&MCRoadNow.fail)MCRoadNow.fail();
   });
 }
 function loadPlows(){if(!PLOWS)return;fetch(WORKER+'/plows?state='+ST,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){plowLayer.clearLayers();var list=MCPlows.sort(((d&&d.plows)||[]).filter(function(t){return isFinite(+t.lat)&&isFinite(+t.lon);}).map(function(t){return MCPlows.normalize(t);}));list.forEach(function(t){var m=L.marker([t.lat,t.lon],{icon:MCPlows.icon(t,L),zIndexOffset:t.stale?400:700});m.bindPopup('<div class="fpop">'+MCPlows.card(t)+'</div>');plowLayer.addLayer(m);});var el=document.getElementById('rcPlowCount');if(el)el.textContent=MCPlows.summary(list);var cn=document.getElementById('rcPlowNote');if(cn){var txt=MCPlows.cameraNote(list);cn.textContent=txt;cn.style.display=txt?'block':'none';}}).catch(function(){var el=document.getElementById('rcPlowCount');if(el)el.textContent='plow feed unavailable';});}
 if(plowToggle)plowToggle.addEventListener('change',function(){if(plowToggle.checked)plowLayer.addTo(map);else map.removeLayer(plowLayer);});
-load();loadPlows();setInterval(load,300000);setInterval(loadPlows,60000);
+load();loadPlows();setInterval(load,300000);
+if(window.MCNearStates)MCNearStates({map:map,home:ST,worker:WORKER,parse:report,popup:popup,main:mainAll,work:workAll});
+setInterval(loadPlows,60000);
 })();</script>
   <script src="/assets/state-pick.js" defer></script>
 <script src="/assets/support-card.js" defer></script>

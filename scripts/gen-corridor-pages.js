@@ -624,10 +624,10 @@ function page(c){
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">${faqJsonLd(c)}</script>
   <script type="application/ld+json">${crumbJsonLd(c)}</script>
   <style>
@@ -702,8 +702,8 @@ function page(c){
 ${sp.css}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 </head>
 <body>
 
@@ -837,12 +837,12 @@ function poiCard(p){return '<div class="cc-title">▲ '+esc(p.name)+'</div><div 
 // those cameras land on the corridor they sit on (2026-09-17, Leah's TN/KY report).
 function routeFromTitle(t){const m=String(t||'').match(/^\\s*(?:I|US|SR)[\\s-]?(\\d{1,3})\\b/i);return m?(String(t).trim().toUpperCase().startsWith('I')?'I-':'X-')+m[1]:'';}
 async function camsFor(st){const d=await fetchJSON(WORKER+'/cameras?state='+st,3);return ((d&&d.cameras)||[]).map(c=>Object.assign({},c,{route:c.route||routeFromTitle(c.title)})).filter(c=>c.isActive!==false&&+c.lat&&(c.imageUrl||c.streamUrl)&&isRoute(c.route)).map(c=>({lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:c.route,mp:c.mile,img:c.imageUrl||'',stream:c.streamUrl||'',st}));}
-async function alertsFor(st){const d=await fetchJSON(WORKER+'/incidents?state='+st,3);return ((d&&d['incident-reports'])||[]).filter(a=>{const rid=a.location&&a.location['route-id'];const sl=a.location&&a.location['start-location'];return isRoute(rid)&&sl&&+sl['start-lat']&&!(Date.parse(a['end-time'])<Date.now());}).map(a=>{const sl=a.location['start-location'];return {lat:+sl['start-lat'],lon:+sl['start-long'],type:a['event-type-id']||'OT',mp:sl['start-mile-marker'],title:(a.headline||a.description||a['impact-desc']||'Incident').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim().slice(0,140),desc:(a.description||a['impact-desc']||'').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim().slice(0,240),st,t0:Date.parse(a['start-time']||''),t1:Date.parse(a['end-time']||'')};});}
+async function alertsFor(st){const d=await fetchJSON(WORKER+'/incidents?state='+st,3);return ((d&&d['incident-reports'])||[]).filter(a=>{const rid=a.location&&a.location['route-id'];const sl=a.location&&a.location['start-location'];return (isRoute(rid)||(st==='WA'&&isRoute(String(rid||'').replace(/^SR[ -]?/i,''))))&&sl&&+sl['start-lat']&&!(Date.parse(a['end-time'])<Date.now());}).map(a=>{const sl=a.location['start-location'];return {lat:+sl['start-lat'],lon:+sl['start-long'],type:a['event-type-id']||'OT',mp:sl['start-mile-marker'],title:(a.headline||a.description||a['impact-desc']||'Incident').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim().slice(0,140),desc:(a.description||a['impact-desc']||'').replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim().slice(0,240),st,t0:Date.parse(a['start-time']||''),t1:Date.parse(a['end-time']||'')};});}
 function thin(items,cellPx){const z=map.getZoom();if(z>=11||items.length<80)return items;const cell=cellPx*360/(256*Math.pow(2,z));const seen=new Set(),out=[];for(const it of items){const k=Math.round(it.lat/cell)+'|'+Math.round(it.lon/cell);if(seen.has(k))continue;seen.add(k);out.push(it);}return out;}
 function draw(){
   camLayer.clearLayers();alrLayer.clearLayers();const b=map.getBounds();
   if(showCam)thin(CAMS.filter(c=>b.contains([c.lat,c.lon])),16).forEach(c=>L.circleMarker([c.lat,c.lon],{radius:RS(5),color:'#fff',weight:1.5,fillColor:'#0f7a4f',fillOpacity:.95}).on('click',()=>showCard(camCard(c),false)).addTo(camLayer));
-  if(showAlr)thin(ALERTS.filter(a=>b.contains([a.lat,a.lon])),18).forEach(a=>{const cl=a.type==='CL'&&liveNow(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?9:6),color:'#fff',weight:cl?2.5:1.5,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});
+  if(showAlr)thin(ALERTS.filter(a=>b.contains([a.lat,a.lon])),18).forEach(a=>{const cl=a.type==='CL'&&liveNow(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?9:6),color:'#fff',weight:cl?2.5:1.5,mi:a.type,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});
   const bits=[];if(showCam)bits.push('📷 '+CAMS.length+' cameras');if(showAlr)bits.push('⚠ '+ALERTS.length+' alerts');document.getElementById('coStatus').textContent=bits.length?bits.join(' · ')+' on '+NAME:'Toggle a layer to view '+NAME+' data';
 }
 // pass / high-point POI markers (always shown, not thinned)
@@ -863,7 +863,7 @@ function refresh(){
   CAMS=camsBy.flat();ALERTS=alertsBy.flat();
   document.getElementById('statCams').textContent=CAMS.length;document.getElementById('statAlerts').textContent=ALERTS.filter(liveNow).length;
   draw();
-  const fc=ALERTS.filter(isFullClosure);
+  const fc=ALERTS.filter(isFullClosure).filter(a=>!(Date.now()-a.t0>14*864e5));
   if(fc.length){const f=fc[0];const loc=NAME+(f.mp>0?' · MP '+Math.round(f.mp):'')+' · '+f.st;const bn=document.getElementById('critBanner');bn.innerHTML='⚠ CRITICAL: '+NAME+' has '+fc.length+' active full-closure alert'+(fc.length>1?'s':'')+' — nearest at '+loc+(fc.length>1?' (and '+(fc.length-1)+' more)':'')+'. Tap a red marker on the map for details.';bn.style.display='block';}
 }
 Promise.all(STATES.flatMap((st,i)=>[

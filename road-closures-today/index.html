@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Which roads are closed today, tonight or this weekend?","url":"https://milecheckapp.com/road-closures-today/","description":"The same closures by state, filtered by when they happen. Start and end times come from the state DOT.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"@id":"https://milecheckapp.com/road-closures-today/#webpage"}</script>
   <style>
     .wk-wrap{max-width:1160px;margin:0 auto;padding:26px 16px 10px;}
@@ -69,8 +69,8 @@
     .leaflet-container{font-family:Inter,sans-serif;}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261118ca">
-  <script src="/assets/map-kit.js?v=20261118ca" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -315,10 +315,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Road data: state DOTs via MileCheck. Always follow posted signs and official detours.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

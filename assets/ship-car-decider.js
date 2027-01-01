@@ -1,6 +1,6 @@
 // Ship, rent, Turo or drive: the decider on /blog/ship-your-car-or-rent-turo-or-drive.html
 // calc() is plain maths with no page access, so scripts/tests/ship-car-decider.test.mjs can check it.
-// Every default below is explained, with its source, in the article's "What the decider assumes" list.
+// Every default below is explained, with its source, in the article's "What the calculator assumes" list.
 (function (root) {
   // Average open-trailer quote for a sedan by miles (KBB, 2026), with the lowest and highest quote.
   var SHIP = [[500, 751, 650, 890], [1000, 1020, 800, 1350], [2500, 1406, 1050, 1800]];

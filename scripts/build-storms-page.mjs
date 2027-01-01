@@ -8,6 +8,7 @@
 //   node scripts/build-storms-page.mjs            # fetch live data, write the page
 //   node scripts/build-storms-page.mjs --dry      # print flagged states only
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +16,11 @@ const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HIST = path.resolve(SITE, '..', 'marketing', 'social-media', 'storm', 'storm-history.json');
 const W = 'https://milepost-proxy.leahgerber93.workers.dev';
 const UA = 'MileCheck/1.10 CFNetwork storm-check';
+// The feed checker's own daily allowance (2026-12-30), for runs on the laptop. GitHub's runner has no such
+// file and reads the feeds without it. Sent to the Worker only, never to weather.gov.
+const CHECK_FILE = path.join(os.homedir(), 'Developer', 'tools', 'feed-check.header');
+const check = fs.existsSync(CHECK_FILE) ? /^\s*x-mc-check\s*:\s*(\S+)\s*$/im.exec(fs.readFileSync(CHECK_FILE, 'utf8')) : null;
+const CHECK = check ? { 'x-mc-check': check[1] } : {};
 const NAMES = { WA:'Washington',OR:'Oregon',ID:'Idaho',MT:'Montana',WY:'Wyoming',UT:'Utah',CO:'Colorado',NV:'Nevada',CA:'California',AZ:'Arizona',NM:'New Mexico',AK:'Alaska',SD:'South Dakota',ND:'North Dakota',NE:'Nebraska',MN:'Minnesota',WI:'Wisconsin',MI:'Michigan',IA:'Iowa',NY:'New York',PA:'Pennsylvania',VT:'Vermont',NH:'New Hampshire',ME:'Maine' };
 const PASS_STATES = ['WA','OR','ID','CA','CO','UT','WY'];
 const PASS_AREA = /cascade|pass|mountain|sierra|siskiyou|wasatch|uinta|crest|summit|higher elevation|western chelan|western okanogan/i;
@@ -34,7 +40,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const median = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 
 async function j(url, headers = {}) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA, ...headers } });
+  const r = await fetch(url, { headers: { 'User-Agent': UA, ...(url.startsWith(W + '/') ? CHECK : {}), ...headers } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 }
@@ -83,12 +89,14 @@ if (process.argv.includes('--dry')) { console.log(flagged.map(f => `${f.st}: ${f
 const now = new Date();
 const stamp = now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' PT';
 const iso = now.toISOString();
+// The live I-80 / US-50 answer page (scripts/add-sierra-pages.mjs), on the California and Nevada cards.
+const SIERRA = '<p class="st-pass"><strong>I-80 and US-50 over the Sierra:</strong> <a href="/is-i-80-open-donner-pass/">Closures, chains and when the snow is worst, live</a></p>';
 const card = ({ st, why }) => {
   const s = slug(st), N = NAMES[st];
   const links = [[`/road-conditions/${s}/`, 'Alerts and conditions', has(`road-conditions/${s}/index.html`)], [`/cameras/${s}/`, 'Cameras', has(`cameras/${s}/index.html`)], [`/blog/mile-markers-${s}.html`, 'Mile marker map', has(`blog/mile-markers-${s}.html`)]]
     .filter(l => l[2]).map(l => `<a class="st-btn" href="${l[0]}">${l[1]}</a>`).join('');
   const passes = (PASSES[st] || []).filter(p => has(`passes/${p[0]}/index.html`)).map(p => `<a href="/passes/${p[0]}/">${esc(p[1])}</a>`).join('');
-  return `<article class="st-card" id="${s}"><h2>${N}</h2><p class="st-why">${esc(why)}</p><p class="st-up">Last updated ${stamp}</p><div class="st-links">${links}</div>${passes ? `<p class="st-pass"><strong>By pass:</strong> ${passes}</p>` : ''}</article>`;
+  return `<article class="st-card" id="${s}"><h2>${N}</h2><p class="st-why">${esc(why)}</p><p class="st-up">Last updated ${stamp}</p><div class="st-links">${links}</div>${passes ? `<p class="st-pass"><strong>By pass:</strong> ${passes}</p>` : ''}${st === 'CA' || st === 'NV' ? SIERRA : ''}</article>`;
 };
 const listAll = Object.keys(NAMES).sort((a, b) => NAMES[a].localeCompare(NAMES[b])).filter(st => has(`road-conditions/${slug(st)}/index.html`))
   .map(st => `<li><a href="/road-conditions/${slug(st)}/">${NAMES[st]}</a></li>`).join('');

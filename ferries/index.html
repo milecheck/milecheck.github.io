@@ -30,7 +30,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How full is the next Washington State Ferry?","acceptedAnswer":{"@type":"Answer","text":"This page shows live drive-up vehicle space for upcoming Washington State Ferries sailings at each terminal, straight from WSDOT's terminal feed, refreshed every minute. Space counts change fast near departure time."}},{"@type":"Question","name":"Which ferry terminals does this page cover?","acceptedAnswer":{"@type":"Answer","text":"Every WSF terminal reporting sailing space — including Seattle, Bainbridge Island, Edmonds, Kingston, Mukilteo, Clinton, Fauntleroy, Vashon, Southworth, Point Defiance, Tahlequah, and Anacortes for the San Juan Islands."}},{"@type":"Question","name":"Does drive-up space guarantee I will make the sailing?","acceptedAnswer":{"@type":"Answer","text":"No — space counts are live but change quickly, and vehicle loading closes before departure. Use the counts as a planning signal, leave buffer time, and consider a reservation on routes that offer them."}}],"@id":"https://milecheckapp.com/ferries/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css"/>
   <style>
     .fy-hero{max-width:1160px;margin:0 auto;padding:30px 20px 6px;}
     .fy-hero h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-0.02em;}
@@ -107,8 +107,8 @@
     @media(max-width:720px){ #fyMap{height:52vh;} .fy-card{top:auto;bottom:10px;right:10px;left:10px;width:auto;max-height:55%;} .fy-ctl select{min-width:0;flex:1 1 100%;} .fy-status{margin-left:0;flex-basis:100%;} }
     </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -170,7 +170,7 @@
     <p>Every Washington State Ferries route. Sailing space comes from the terminals that report it (Anacortes, Bainbridge Island, Bremerton, Clinton, Seattle, Edmonds, Friday Harbor, Coupeville, Kingston, Mukilteo, Orcas Island, Point Defiance, Port Townsend). Fauntleroy, Vashon, Southworth, Tahlequah, Lopez and Shaw show their cameras and boats but do not report space. Route lines are drawn approximately, not from the vessels' tracks. Cameras are WSDOT's, refreshed on their schedule.</p>
   </div>
 </main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
 <script>
 (function(){
 var W='https://api.milecheckapp.com';
@@ -507,10 +507,15 @@ fitRoute();load();tick();setInterval(load,60000);setInterval(tick,15000);
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Sailing space and vessel data from WSDOT Ferries; counts change rapidly and are not a guarantee of boarding.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "updated": "2026-12-30",
+  "killSwitch": false,
+  "defaultEngine": "esri",
+  "timeoutMs": 8000,
+  "radarOff": ["/ski/", "/passes/", "/cameras/"],
+  "remote": { "url": null, "note": "No map-flags Worker exists yet. When one does, put its URL here. A failed or slow remote read keeps the engine this file says." },
+  "groups": {
+    "road-conditions": { "paths": ["/road-conditions/"], "engine": "own", "percent": 100, "states": null, "pageOff": ["/road-conditions/", "/road-conditions/canada/", "/road-conditions/alberta/", "/road-conditions/british-columbia/", "/road-conditions/manitoba/"], "neverEsri": false },
+    "closures":        { "paths": ["/closures/"],        "engine": "own", "percent": 100, "states": null, "wide": true, "pageOff": [], "neverEsri": false },
+    "cameras":         { "paths": ["/cameras/"],         "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
+    "passes":          { "paths": ["/passes/"],          "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
+    "corridors":       { "paths": ["/corridors/"],       "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
+    "ski":             { "paths": ["/ski/"],             "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
+    "bridges-ferries": { "paths": ["/bridges/", "/ferries/"], "engine": "esri", "percent": 100, "states": null, "pageOff": [], "neverEsri": true },
+    "group1":          { "paths": ["/ski/mt-bachelor/", "/ski/bridger-bowl/", "/ski/mission-ridge/", "/ski/loup-loup/", "/passes/anthony-lakes/", "/passes/willamette/", "/passes/santiam/", "/road-conditions/hawaii/", "/bridges/texas/", "/cameras/colorado-springs/"], "engine": "own", "percent": 100, "states": null, "stateMap": { "/passes/anthony-lakes/": "or", "/passes/willamette/": "or", "/passes/santiam/": "or", "/cameras/colorado-springs/": "co" }, "pageOff": [], "neverEsri": false }
+  }
+}

@@ -96,15 +96,15 @@ const PASSES = [
   },
   {
     slug: 'donner', name: 'Donner Pass', route: 'I-80', state: 'CA', stateName: 'California',
-    dot: 'Caltrans', lat: 39.3126, lon: -120.3269, r: 30, elev: '7,056 ft', dist: 'near Truckee,', distNote: 'in the Sierra Nevada on I-80',
+    dot: 'Caltrans', lat: 39.3126, lon: -120.3269, r: 30, elev: 'about 7,240 ft', dist: 'near Truckee,', distNote: 'in the Sierra Nevada on I-80',
     range: 'Sierra Nevada',
     hero: `See the summit before you drive it. Live Caltrans cameras and real-time conditions on I-80 over Donner Pass, one of the snowiest stretches of interstate in America and the main Sierra Nevada crossing between Sacramento and Reno.`,
     closes: `Donner is in a league of its own for snow. Sierra storms can drop feet in a day, and Caltrans runs chain controls and full closures on I-80 over the summit throughout the winter. When a big system lines up on the Sierra crest, this pass can close for a day or more. Check the cameras and chain status before you head up.`,
-    extra: { h: 'Chain controls are the norm', p: `At 7,056 feet, Donner sees chain requirements far more often than the lower coastal passes. In a wet winter, R2 (chains required) is a regular weekend condition, not a rare event. The name comes from the Donner Party of 1846, stranded here by exactly the kind of snow the cameras now let you check from your couch.` },
+    extra: { h: 'Chain controls are the norm', p: `At about 7,240 feet, Donner Summit sees chain requirements far more often than the lower coastal passes. In a wet winter, R2 (chains on everything except AWD and 4WD with snow tires) is a regular weekend condition, not a rare event. The name comes from the Donner Party of 1846, stranded here by exactly the kind of snow the cameras now let you check from your couch.` },
     faq: [
-      ['Is Donner Pass open right now?', `The <a href="#comap">live map above</a> shows active closures and incidents on I-80 over the summit, straight from Caltrans. See the whole route on the <a href="../../corridors/i-80/">I-80 corridor page</a> or the <a href="../../closures/">US closures map</a>.`],
-      ['Are chains required on Donner Pass?', `Very often in winter. Caltrans sets chain controls (R1/R2/R3) on I-80 that change with each storm. Watch the <a href="#comap">live cameras above</a> for snow on the roadway and always follow the posted control level.`],
-      ['How high is Donner Pass?', `The I-80 summit is 7,056 feet in the Sierra Nevada, far higher and snowier than the coastal passes. That is why chain controls here are routine, not rare.`],
+      ['Is Donner Pass open right now?', `The box at the top of this page reads Caltrans’ closure list when you open it. If Caltrans doesn’t answer, it says so. For the storm answers in one place, see <a href="/is-i-80-open-donner-pass/">Is I-80 open over Donner Pass?</a> See the whole route on the <a href="../../corridors/i-80/">I-80 corridor page</a> or the <a href="../../closures/">US closures map</a>.`],
+      ['Are chains required on Donner Pass?', `Very often in winter. The box at the top of this page shows the level Caltrans has posted right now (R1, R2 or R3), where it starts and ends, and what it means for two-wheel drive, AWD and 4WD. The signs on the road have the final word.`],
+      ['How high is Donner Pass?', `The I-80 summit is about 7,240 feet in the Sierra Nevada. The old Donner Pass, on Donner Pass Road just south of it, is 7,056 feet. Both are far higher and snowier than the coastal passes. That is why chain controls here are routine, not rare.`],
       ['Where is Donner Pass?', `On I-80 in the Sierra Nevada near Truckee, between Sacramento and Reno. Track your exact mile marker over the summit with the <a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener">MileCheck app</a>.`],
     ],
   },
@@ -420,11 +420,11 @@ const PASSES = [
     range: 'Sierra Nevada', markerLabel: 'Echo Summit · 7,380 ft',
     hero: `Live Caltrans road alerts and snow on US 50 over Echo Summit, the Sierra Nevada crossing between Placerville and South Lake Tahoe.`,
     closes: `Caltrans closes US 50 over Echo Summit for snow slides and rock slides, and runs chain controls through the winter. A snowslide closed it for hours in January 2023, and a boulder blocked both directions in March 2022. Slides can close the road with little warning.`,
-    extra: { h: 'Chain controls', p: `Caltrans sets chain controls on US 50 by segment as storms arrive, and under R2 a four-wheel-drive vehicle that meets Caltrans’ conditions, including snow-tread tires on all four wheels, may proceed without installing chains but must carry them, and under R3 every vehicle installs chains. See <a href="../../chain-laws/california/">California chain laws</a> for R1, R2 and R3. MileCheck does not yet read Caltrans chain-control status, so confirm the level on QuickMap or the signs.` },
+    extra: { h: 'Chain controls', p: `Caltrans sets chain controls on US 50 by segment as storms arrive, and under R2 a four-wheel-drive vehicle that meets Caltrans’ conditions, including snow-tread tires on all four wheels, may proceed without installing chains but must carry them, and under R3 every vehicle installs chains. See <a href="../../chain-laws/california/">California chain laws</a> for R1, R2 and R3. The box at the top of this page shows the level Caltrans has posted right now. The signs on the road have the final word.` },
     snow: { station: '463:CA:SNTL', stationName: 'Echo Peak', stationElev: '7,650 ft', stationNote: 'about 3.5 miles from the summit and 270 feet above it', avyCenter: 'SAC', title: 'Snow at Echo Summit' },
     faq: [
-      ['Is Echo Summit open right now?', `The <a href="#comap">live map above</a> shows closures and incidents on US 50 near the summit, from Caltrans, and the box above it says what the Caltrans feed listed at the last update. See the <a href="../../road-conditions/california/">California road conditions map</a>.`],
-      ['Are chains required on Echo Summit?', `Caltrans posts chain controls on US 50 by segment, and they change with the storm. Check <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener">QuickMap</a> or the signs. See <a href="../../chain-laws/california/">California chain laws</a> for what R1, R2 and R3 mean.`],
+      ['Is Echo Summit open right now?', `The box at the top of this page reads Caltrans’ closure list when you open it. If Caltrans doesn’t answer, it says so. For I-80 and US 50 side by side, see <a href="/is-i-80-open-donner-pass/">Is I-80 open over Donner Pass?</a> See the <a href="../../road-conditions/california/">California road conditions map</a>.`],
+      ['Are chains required on Echo Summit?', `Caltrans posts chain controls on US 50 by segment, and they change with the storm. The box at the top of this page shows the level posted right now and where. The signs on the road have the final word. See <a href="../../chain-laws/california/">California chain laws</a> for what R1, R2 and R3 mean.`],
       ['How high is Echo Summit?', `About 7,380 feet on US 50 in El Dorado County.`],
       ['Why does Echo Summit close?', `Snow slides, rock slides and storms. A snowslide closed it for hours in January 2023.`],
     ],
@@ -1416,10 +1416,10 @@ function page(p){
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${up}style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">${faqJsonLd(p)}</script>
   <script type="application/ld+json">${breadcrumbJsonLd(p)}</script>
   <style>
@@ -1531,8 +1531,8 @@ function page(p){
 ${sp.css}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 </head>
 <body>
 
@@ -1766,7 +1766,7 @@ function plowIcon(b){return L.divIcon({className:'',html:'<div class="plow-icon"
 function plowCard(t){return '<div class="cc-title">'+esc(t.name)+'</div><div class="cc-meta">'+(t.status?esc(t.status)+' · ':'')+(t.age!=null?'seen '+Math.round(t.age)+' min ago':'no timestamp')+'</div>';}
 function renderPlows(){setList('lstPlows',PLOWLIST.map(t=>'<li>'+esc(t.name)+'<span class="m">'+(t.status?esc(t.status)+' · ':'')+(t.age!=null?'seen '+Math.round(t.age)+' min ago':'no timestamp')+'</span></li>'),'No plows within the map radius right now.');}
 function feedCount(label,n){return failedFeeds.has(label)?'?':n;}
-function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();fireLayer.clearLayers();plowLayer.clearLayers();selectedMarker=null;camMarkers=[];if(PLOWS&&showPlow)PLOWLIST.forEach(t=>L.marker([t.lat,t.lon],{icon:plowIcon(t.bearing)}).on('click',()=>showCard(plowCard(t),false)).addTo(plowLayer));if(showCam)CAMS.forEach((c,i)=>{const m=L.circleMarker([c.lat,c.lon],{radius:RS(c.src?7:6),color:'#fff',weight:1.5,fillColor:c.src?'#7C3AED':'#0f7a4f',fillOpacity:.95}).on('click',()=>{showCard(camCard(c,i),false,i);selectCamMarker(m);}).addTo(camLayer);camMarkers[i]=m;});if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);if(a.end)spanLine(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});if(PASS.area&&showFire)FIRES.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:RS(f.rx?6:9),color:'#fff',weight:1.5,fillColor:f.rx?'#9CA3AF':'#EA580C',fillOpacity:.95}).on('click',()=>showCard(fireCard(f),false)).addTo(fireLayer));const bits=[];if(showCam)bits.push('📷 '+plu(feedCount('cameras',CAMS.length),'camera'));if(showAlr)bits.push('⚠ '+plu(feedCount('alerts',alertCount()),'alert'));if(PASS.area&&showFire)bits.push('🔥 '+plu(feedCount('fires',FIRES.length),'fire'));if(PLOWS&&showPlow)bits.push('🚜 '+plu(PLOWLIST.length,'plow'));(document.getElementById('statCams')||{}).textContent=feedCount('cameras',CAMS.length);document.getElementById('statAlerts').textContent=feedCount('alerts',alertCount());document.getElementById('coStatus').textContent=(bits.length?bits.join(' · ')+' ${p.nearWord || 'near the pass'}':'Toggle a layer to view ${isArea ? 'the area' : 'pass'} data')+(failedFeeds.size?' · Unavailable or incomplete: '+[...failedFeeds].join(', '):'');}
+function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();fireLayer.clearLayers();plowLayer.clearLayers();selectedMarker=null;camMarkers=[];if(PLOWS&&showPlow)PLOWLIST.forEach(t=>L.marker([t.lat,t.lon],{icon:plowIcon(t.bearing)}).on('click',()=>showCard(plowCard(t),false)).addTo(plowLayer));if(showCam)CAMS.forEach((c,i)=>{const m=L.circleMarker([c.lat,c.lon],{radius:RS(c.src?7:6),color:'#fff',weight:1.5,fillColor:c.src?'#7C3AED':'#0f7a4f',fillOpacity:.95}).on('click',()=>{showCard(camCard(c,i),false,i);selectCamMarker(m);}).addTo(camLayer);camMarkers[i]=m;});if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);if(a.end)spanLine(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,mi:a.type,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});if(PASS.area&&showFire)FIRES.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:RS(f.rx?6:9),color:'#fff',weight:1.5,fillColor:f.rx?'#9CA3AF':'#EA580C',fillOpacity:.95}).on('click',()=>showCard(fireCard(f),false)).addTo(fireLayer));const bits=[];if(showCam)bits.push('📷 '+plu(feedCount('cameras',CAMS.length),'camera'));if(showAlr)bits.push('⚠ '+plu(feedCount('alerts',alertCount()),'alert'));if(PASS.area&&showFire)bits.push('🔥 '+plu(feedCount('fires',FIRES.length),'fire'));if(PLOWS&&showPlow)bits.push('🚜 '+plu(PLOWLIST.length,'plow'));(document.getElementById('statCams')||{}).textContent=feedCount('cameras',CAMS.length);document.getElementById('statAlerts').textContent=feedCount('alerts',alertCount());document.getElementById('coStatus').textContent=(bits.length?bits.join(' · ')+' ${p.nearWord || 'near the pass'}':'Toggle a layer to view ${isArea ? 'the area' : 'pass'} data')+(failedFeeds.size?' · Unavailable or incomplete: '+[...failedFeeds].join(', '):'');}
 const TAGS={CL:['cl','Closed'],AC:['ac','Crash'],RW:['rw','Work'],WE:['we','Weather'],HZ:['hz','Hazard'],IN:['ac','Incident'],OT:['ot','Alert']};
 function tag(k,label){return '<span class="tag '+k+'">'+label+'</span>';}
 function whenTxt(ms){return new Date(ms).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}

@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css?v=20261015-2">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I see Knoxville traffic cameras?","acceptedAnswer":{"@type":"Answer","text":"On the map above. The dots are TDOT SmartWay highway cameras, with the route and mile marker where the agency provides one. For cameras across the state, see Tennessee traffic cameras."}},{"@type":"Question","name":"Do I need an account to view the cameras?","acceptedAnswer":{"@type":"Answer","text":"No. You can view the cameras on this website without an account. The MileCheck app is a paid subscription with a 2-week trial. It shows highway cameras and your mile marker as you drive."}},{"@type":"Question","name":"Which highways have cameras in Knoxville?","acceptedAnswer":{"@type":"Answer","text":"Watch I-40, I-140, I-640, I-75 and I-275."}},{"@type":"Question","name":"How do I check Knoxville traffic before I leave?","acceptedAnswer":{"@type":"Answer","text":"Open the map above and tap a camera near your route to see its latest image. Images refresh every few minutes, so check the time on the picture. The app updates your mile marker as you drive."}}],"@id":"https://milecheckapp.com/cameras/knoxville/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Cameras","item":"https://milecheckapp.com/cameras/"},{"@type":"ListItem","position":3,"name":"Knoxville Cameras","item":"https://milecheckapp.com/cameras/knoxville/"}]}</script>
   <style>
@@ -74,8 +74,8 @@
 
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -122,6 +122,7 @@
     </div>
   </div>
 
+  <!-- national-cams:start --><p class="co-wrap" style="margin-bottom:6px;font-size:15px"><a href="/cameras/" target="_blank" rel="noopener" style="color:#00704A;font-weight:600;display:inline-flex;align-items:center;min-height:44px">US and Canada camera map</a></p><!-- national-cams:end -->
   <div class="co-wrap">
     <div style="position:relative;">
       <div id="comap"></div>
@@ -359,10 +360,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera data: TDOT SmartWay via MileCheck. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

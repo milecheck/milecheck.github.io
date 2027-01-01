@@ -126,6 +126,13 @@ const STATES = [
   { slug:'texas', code:'TX', name:'Texas', dot:'TxDOT', bounds:'[[25.84,-106.65],[36.5,-93.51]]',
     blurb:`TxDOT's cameras cover Houston, Dallas-Fort Worth, San Antonio, Austin and El Paso, plus the interstates between them.`,
     notable:`Watch I-35 through Austin and San Antonio, <a href="../../corridors/i-10/">I-10</a> from El Paso to Houston, and I-45 between Dallas and Houston.` },
+  { slug:'colorado', code:'CO', name:'Colorado', dot:'CDOT (COtrip)', bounds:'[[36.99,-109.06],[41.0,-102.04]]',
+    blurb:`CDOT's COtrip cameras follow I-70 through the mountains and across the eastern plains, I-25 from Raton Pass to the Wyoming line, and the US and state routes over the passes. Most carry the mile marker in the camera name, with the direction it faces.`,
+    notable:`Watch <a href="../../corridors/i-70/">I-70</a> at the <a href="../../passes/eisenhower/">Eisenhower Tunnel</a>, <a href="../../passes/vail/">Vail Pass</a> and <a href="../../passes/loveland/">Loveland Pass</a>, <a href="../../corridors/i-76/">I-76</a> northeast of Denver, I-25 through the Front Range, and US-550 and <a href="../../passes/wolf-creek/">Wolf Creek Pass</a> in the southwest.` },
+  { slug:'oklahoma', code:'OK', name:'Oklahoma', dot:'ODOT (Oklahoma DOT)', bounds:'[[33.62,-103.0],[37.0,-94.43]]', blankRoute:true,
+    sub:'Live Oklahoma DOT cameras on one map. The feed gives a location for each camera but no route or mile marker, so cameras are listed by where they sit on the map. Tap any camera for the latest image.',
+    blurb:`Oklahoma DOT shares about 200 camera images. The feed has no route or mile marker for them, so they show as dots on the map and in the list as Oklahoma DOT cameras.`,
+    notable:`Zoom to the metro you are driving through. <a href="../tulsa/">Tulsa</a> and <a href="../oklahoma-city/">Oklahoma City</a> have their own camera pages.` },
   { slug:'missouri', code:'MO', name:'Missouri', dot:'MoDOT', bounds:'[[35.99,-95.77],[40.61,-89.1]]',
     blurb:`MoDOT's cameras are mostly live video, concentrated around St. Louis and Kansas City, with more along the interstates between them.`,
     notable:`Watch <a href="../../corridors/i-70/">I-70</a> across the state between Kansas City and St. Louis, I-44 toward Springfield and Joplin, and I-55 south of St. Louis.` },
@@ -227,8 +234,8 @@ const CITIES_BY_STATE = {
   LA: [{slug:'new-orleans', name:'New Orleans'}, {slug:'baton-rouge', name:'Baton Rouge'}, {slug:'lafayette', name:'Lafayette, LA'}, {slug:'shreveport', name:'Shreveport'}],
   AL: [{slug:'birmingham', name:'Birmingham'}, {slug:'mobile', name:'Mobile'}, {slug:'montgomery', name:'Montgomery'}],
   VA: [{slug:'washington-dc', name:'Washington DC'}, {slug:'roanoke', name:'Roanoke'}, {slug:'fredericksburg', name:'Fredericksburg'}],
-  CO: [{slug:'colorado-springs', name:'Colorado Springs'}],
-  OK: [{slug:'tulsa', name:'Tulsa'}],
+  CO: [{slug:'denver', name:'Denver'}, {slug:'colorado-springs', name:'Colorado Springs'}],
+  OK: [{slug:'oklahoma-city', name:'Oklahoma City'}, {slug:'tulsa', name:'Tulsa'}],
   AR: [{slug:'little-rock', name:'Little Rock'}],
   MS: [{slug:'jackson-ms', name:'Jackson, MS'}],
   SC: [{slug:'charleston', name:'Charleston, SC'}, {slug:'columbia-sc', name:'Columbia, SC'}, {slug:'greenville-sc', name:'Greenville, SC'}],
@@ -336,10 +343,10 @@ ${ES_PAGES.has(s.slug) ? `  <link rel="alternate" hreflang="en" href="https://mi
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script type="application/ld+json">${faqJsonLd(s)}</script>
   <script type="application/ld+json">${crumbJsonLd(s)}</script>
   <style>
@@ -395,8 +402,8 @@ ${ES_PAGES.has(s.slug) ? `  <link rel="alternate" hreflang="en" href="https://mi
 ${sp.css}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
   <script src="/assets/plows.js"></script>
 </head>
 <body>
@@ -547,7 +554,7 @@ let _t=null;map.on('moveend',()=>{clearTimeout(_t);_t=setTimeout(draw,200);});
 async function fetchJSON(url,tries){for(let i=0;i<tries;i++){try{const r=await fetch(url);if(r.ok)return await r.json();}catch(e){}if(i<tries-1)await new Promise(res=>setTimeout(res,1200));}return null;}
 fetchJSON(WORKER+'/cameras?state='+CODE,4).then(d=>{
   if(!d){document.getElementById('coStatus').textContent='Live cameras are busy right now — please refresh in a moment.';return;}
-  CAMS=(d.cameras||[]).filter(c=>c.isActive!==false&&isFinite(+c.lat)&&+c.lat&&(c.imageUrl||c.streamUrl)&&(ROAD_RE.test((c.route||'').trim())||FERRY_RE.test(c.route||'')||(CODE==='AK'&&AK_HWY_RE.test(c.route||'')))).map(c=>({lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:(c.route||'').trim(),mp:c.mile,county:(c.county||'').trim(),img:c.imageUrl||'',stream:(c.streamUrl||'')}));
+  CAMS=(d.cameras||[]).filter(c=>c.isActive!==false&&isFinite(+c.lat)&&+c.lat&&(c.imageUrl||c.streamUrl)&&(ROAD_RE.test((c.route||'').trim())||(${s.blankRoute?'true':'false'}&&!(c.route||'').trim())||FERRY_RE.test(c.route||'')||(CODE==='AK'&&AK_HWY_RE.test(c.route||'')))).map(c=>({lat:+c.lat,lon:+c.lon,title:c.title||'Traffic camera',route:(c.route||'').trim(),mp:c.mile,county:(c.county||'').trim(),img:c.imageUrl||'',stream:(c.streamUrl||'')}));
   document.getElementById('statCams').textContent=CAMS.length;
   draw();
 });

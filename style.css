@@ -933,3 +933,6 @@ main[tabindex="-1"]:focus, article[tabindex="-1"]:focus, h1[tabindex="-1"]:focus
 body .mc-related h2, body .mc-signup .mc-eyebrow { color: #0F7A4F; }
 body .mc-related a:hover { color: #0F7A4F; border-color: #0F7A4F; }
 body .rc-state span, body .sc-state span, body .sc-road .k, body .br-updated { color: #5B6670; }
+
+/* Bridge pages: a long bridge name must not push the page wider than the phone (Oregon, Dec 28). */
+.br-wrap > * { min-width: 0; }

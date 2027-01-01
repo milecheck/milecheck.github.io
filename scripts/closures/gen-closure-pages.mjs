@@ -101,7 +101,7 @@ for (const c of items) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
   ${ld.map(o => `<script type="application/ld+json">${safeJson(o)}</script>`).join('\n  ')}
   <style>
     .cp{max-width:760px;margin:0 auto;padding:22px 20px 40px;line-height:1.6}
@@ -137,8 +137,8 @@ ${HEADER}
   <p>This page comes from the same state DOT feed the MileCheck app uses. The app shows your mile marker as you drive, so you know how far you are from a closure like this one.</p>
 </main>
 ${FOOTER}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>(function(){if(!window.L)return;var m=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([${c.lat},${c.lon}],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);L.circleMarker([${c.lat},${c.lon}],{radius:9,color:'#fff',weight:3,fillColor:'${s.color}',fillOpacity:1}).addTo(m);})();</script>
+<script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+<script>(function(){if(!window.L)return;var m=L.map('map',{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false}).setView([${c.lat},${c.lon}],11);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(m);window.addEventListener('load',function(){L.circleMarker([${c.lat},${c.lon}],{mi:'${s.color==='#8a5a00'?'partial':'closure'}',radius:9,color:'#fff',weight:3,fillColor:'${s.color}',fillOpacity:1}).addTo(m);});})();</script>
 </body>
 </html>
 `;
@@ -153,16 +153,15 @@ ${FOOTER}
   const idx = 'closures/index.html';
   let s = fs.readFileSync(idx, 'utf8');
   const data = current.map(c => ({ slug: c.slug, t: statusOf(c).prefix + c.title, w: c.when, lat: c.lat, lon: c.lon, col: statusOf(c).color, e: endMs(c) }));
-  // One list per state, states in alphabetical order (Leah, 2026-10-01: "divide by
-  // state?"). data-k is the index into `current` (the D array), which the map script uses.
-  const states = [...new Set(current.map(c => c.state))].sort();
-  const links = states.map(st => `<p class="lc-st" style="font-weight:600;margin:10px 0 2px">${esc(st)}</p><ul style="margin:0;padding-left:18px;font-size:15px;line-height:1.7">${current.map((c, k) => c.state === st ? `<li data-end="${endMs(c) || ''}"><button type="button" class="lc-go" data-k="${k}">${esc(statusOf(c).prefix + c.title)}</button> · ${esc(c.when)} · <a href="/closures/${c.slug}/">details</a></li>` : '').join('')}</ul>`).join('');
+  // Under the map since 2026-12-30 (Leah: emergency closures go on top). State order, state named on each line.
+  // data-k is the index into `current` (the D array), which the map script uses. Styles: assets/sky-page.css.
+  const order = current.map((c, k) => [c, k]).sort((a, b) => a[0].state.localeCompare(b[0].state));
+  const links = order.length ? `<ul>${order.map(([c, k]) => `<li data-end="${endMs(c) || ''}"><b>${esc(statusOf(c).prefix + c.title)}</b><span>${esc(c.state)}. ${esc(c.when)}.</span><button type="button" class="lc-go" data-k="${k}">Show on the map</button> <a href="/closures/${c.slug}/" target="_blank" rel="noopener">Details</a></li>`).join('')}</ul>` : '';
   const none = '<p id="lcNone" style="margin:0;font-size:15px;color:#5b6670">No long closures on our list right now.</p>';
-  const block = `<!-- big:start --><div style="max-width:1160px;margin:6px auto 0;padding:0 20px"><p style="font-weight:700;margin:0 0 4px">Long closures</p>${links || none}</div>
-<style>.lc-go{background:none;border:0;padding:0;font:inherit;color:#1a5fb4;text-decoration:underline;cursor:pointer;text-align:left}</style>
-<script>window.addEventListener('load',function(){if(typeof map==='undefined'||!window.L)return;var D=${safeJson(data)};var now=Date.now();document.querySelectorAll('li[data-end]').forEach(function(li){var e=+li.dataset.end;if(e&&now>e)li.hidden=true;});document.querySelectorAll('.lc-st').forEach(function(h){var u=h.nextElementSibling;if(u&&!u.querySelector('li:not([hidden])')){h.hidden=true;u.hidden=true;}});var mk=D.map(function(c){if(c.e&&now>c.e)return null;return L.circleMarker([c.lat,c.lon],{radius:8,color:'#fff',weight:3,fillColor:c.col,fillOpacity:1}).bindPopup('<strong>'+c.t.replace(/</g,'&lt;')+'</strong><br>'+c.w.replace(/</g,'&lt;')+'<br><a href="/closures/'+c.slug+'/">Details →</a>').addTo(map);});document.querySelectorAll('.lc-go').forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.k,c=D[k];var el=document.getElementById('clmap');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});map.flyTo([c.lat,c.lon],10,{duration:.9});setTimeout(function(){if(mk[k])mk[k].openPopup();},950);});});});</script><!-- big:end -->`;
+  const block = `<!-- big:start --><section class="rn-box"><h2>Long-term closures</h2>${links || none}</section>
+<script>window.addEventListener('load',function(){if(typeof map==='undefined'||!window.L)return;var D=${safeJson(data)};var now=Date.now();document.querySelectorAll('li[data-end]').forEach(function(li){var e=+li.dataset.end;if(e&&now>e)li.hidden=true;});var mk=D.map(function(c){if(c.e&&now>c.e)return null;return L.circleMarker([c.lat,c.lon],{mi:c.col==='#8a5a00'?'partial':'closure',radius:8,color:'#fff',weight:3,fillColor:c.col,fillOpacity:1}).bindPopup('<strong>'+c.t.replace(/</g,'&lt;')+'</strong><br>'+c.w.replace(/</g,'&lt;')+'<br><a href="/closures/'+c.slug+'/">Details →</a>').addTo(map);});document.querySelectorAll('.lc-go').forEach(function(b){b.addEventListener('click',function(){var k=+b.dataset.k,c=D[k];var el=document.getElementById('clmap');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});map.flyTo([c.lat,c.lon],10,{duration:.9});setTimeout(function(){if(mk[k])mk[k].openPopup();},950);});});});</script><!-- big:end -->`;
   if (s.includes('<!-- big:start -->')) s = s.replace(/<!-- big:start -->[\s\S]*?<!-- big:end -->/, () => block);
-  else s = s.replace('\n  <div class="cl-wrap">', `\n  ${block}\n\n  <div class="cl-wrap">`);
+  else throw new Error('closures/index.html lost its big:start marker');
   fs.writeFileSync(idx, s);
   console.log('linked', current.length, 'current of', items.length, 'from', idx);
 }

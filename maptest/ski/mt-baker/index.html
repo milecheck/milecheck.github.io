@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
@@ -35,8 +35,8 @@
 <style>.leaflet-bar a,.leaflet-bar a:hover{background-color:#fff!important;opacity:1!important}</style>
 <style id="one-width">body>:not(header):not(footer):not(script):not(style):not(.mc-signup){max-width:1040px!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important;box-sizing:border-box}</style>
 
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script src="/assets/plows.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"The road to Mt. Baker right now","url":"https://milecheckapp.com/ski/mt-baker/","description":"WSDOT cameras, closures and crashes on SR 542, the road to Mt. Baker. Washington publishes no plow positions; this page shows what WSDOT does publish.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"about":{"@type":"SkiResort","name":"Mt. Baker","geo":{"@type":"GeoCoordinates","latitude":48.8617,"longitude":-121.6538}},"@id":"https://milecheckapp.com/ski/mt-baker/#webpage"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the road to Mt. Baker open right now?","acceptedAnswer":{"@type":"Answer","text":"The map shows every closure and crash WSDOT is publishing on SR 542 as a red or orange marker, and the list under it says when the DOT last updated each one. No marker means WSDOT has not posted a closure, not that the road is open. It reloads every five minutes. For the official word, open WSDOT."}},{"@type":"Question","name":"Why are there no plows on this map?","acceptedAnswer":{"@type":"Answer","text":"WSDOT does not publish its trucks' positions. Seventeen states and provinces do, and the snowplow map shows them. For Washington, the cameras and the WSDOT reports on this page are what exists."}},{"@type":"Question","name":"Are chains required on the road to Mt. Baker?","acceptedAnswer":{"@type":"Answer","text":"Chain and traction requirements are set by WSDOT per road and per storm, and they show up in the WSDOT feed as restrictions, which this page lists when they are on SR 542. Washington's chain law explains the levels and who they apply to. Always follow the posted signs."}},{"@type":"Question","name":"How often does this page update?","acceptedAnswer":{"@type":"Answer","text":"Plow positions every minute, closures and crashes every five minutes, the camera list every ten. MileCheck's server reads the WSDOT and WSDOT feeds and converts them to one format. Each truck and each alert carries its own time stamp from the DOT, shown next to it."}}],"@id":"https://milecheckapp.com/ski/mt-baker/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
@@ -63,7 +63,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;} .co-layer input:checked+.co-sw.plow{background:#0369A1;} .co-layer input:checked+.co-sw.alert{background:#cf3320;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;} .co-layer input:checked+.co-sw.plow{background:#0369A1;} .co-layer input:checked+.co-sw.alert{background:#cf3320;}
     .co-layer input:checked+.co-sw::after{left:16px;}
     .sk-dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
     .sk-base{width:30px;height:30px;border-radius:50%;background:#0E1116;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800;line-height:1;}
@@ -168,8 +168,8 @@
     @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:62px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/maptest/assets/map-kit.css?v=20261111a">
-  <script src="/maptest/assets/map-kit.js?v=20261114b" defer></script>
+  <link rel="stylesheet" href="/maptest/assets/map-kit.css?v=20261230a">
+  <script src="/maptest/assets/map-kit.js?v=20261230a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -472,10 +472,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Plow, camera and alert data: WSDOT via MileCheck. A plow pin is a reported position, not a statement about the road surface. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

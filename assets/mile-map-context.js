@@ -15,6 +15,29 @@
     if(best.delta>1)return {kind:'missing',min:min,max:max};
     return {kind:best.delta===0?'exact':'nearby',post:best.post,delta:best.delta,min:min,max:max};
   }
+  function apart(a,b){var r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2),y=Math.sin((b.lon-a.lon)*r/2);return 2*3958.8*Math.asin(Math.sqrt(x*x+Math.cos(a.lat*r)*Math.cos(b.lat*r)*y*y));}
+  // Every separate spot where this road has this number, best post at each. Many states restart their numbers by county or
+  // road section, so one road can have several "mile 52"s. Posts belong to one spot when they sit about as far apart as
+  // their numbers say. When some spot is within half a mile of the number asked for, spots farther off are left out.
+  function places(posts,route,mile,format){
+    if(!Number.isFinite(mile)||mile<0)return [];
+    var near=filter(posts,route,format).filter(function(p){return Number.isFinite(p.mile)&&p.mile>=0&&Math.abs(p.mile-mile)<=1;}).map(function(p){return {post:p,delta:Math.abs(p.mile-mile)};}).sort(function(a,b){return a.delta-b.delta;}),out=[];
+    near.forEach(function(x){if(!out.some(function(o){return apart(o.post,x.post)<=1+2*Math.abs(o.post.mile-x.post.mile);}))out.push(x);});
+    return closest(out);
+  }
+  function closest(list){return list.some(function(x){return x.delta<=.5;})?list.filter(function(x){return x.delta<=.5;}):list;}
+  // The posts to draw. A file can list one post twice, or once per side of the road. Those share a pin when road, number
+  // and direction match and they are within 500 feet. The same number anywhere else is another post and keeps its own pin.
+  function distinct(posts,format){
+    var at={};
+    return posts.filter(function(p){
+      var key=(format(p.route,p.code)||p.route)+'|'+p.mile+'|'+(p.dir||''),list=at[key]||(at[key]=[]);
+      if(list.some(function(q){return apart(p,q)<.095;}))return false;
+      list.push(p);return true;
+    });
+  }
+  // The number on a pin. 52.1 stays 52.1. A sign measured at 165.99 or 52.02 is the 166 or the 52.
+  function pinNumber(mile){var whole=Math.round(mile);return Math.abs(mile-whole)<.05?String(whole):String(Number(mile.toFixed(1)));}
   function parse(search,states){var q=new URLSearchParams(search),state=(q.get('state')||'').trim().toUpperCase(),route=(q.get('route')||'').trim(),raw=q.get('mp'),mile=null;
     if(state&&!states.includes(state))return {error:'That state is not supported. Choose a state below.'};
     if(raw!==null){mile=parseMile(raw);if(mile===null)return {error:'That link needs a valid, nonnegative mile marker.'};if(!route)return {error:'That link needs a highway as well as a mile marker.'};}
@@ -23,5 +46,5 @@
     return {state:state,route:route,mile:mile};
   }
   function query(state,route,mile){var q=new URLSearchParams();if(state)q.set('state',state);if(route)q.set('route',route);if(mile!==null&&mile!==undefined)q.set('mp',mile);return q.toString();}
-  return {routeKey:routeKey,matches:matches,routes:routes,filter:filter,parseMile:parseMile,lookup:lookup,parse:parse,query:query};
+  return {routeKey:routeKey,matches:matches,routes:routes,filter:filter,parseMile:parseMile,lookup:lookup,places:places,closest:closest,distinct:distinct,pinNumber:pinNumber,parse:parse,query:query};
 });

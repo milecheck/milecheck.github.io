@@ -41,7 +41,8 @@ test('nearby parallel highways, conflicting mile systems and state borders stay 
 });
 function page(options={}){
   const nodes={},events=[],requests=[],timers=new Map();let nextTimer=0,geolocationCall;
-  function element(){return {hidden:true,textContent:'',disabled:false,children:[],handlers:{},setAttribute(){},addEventListener(name,fn){this.handlers[name]=fn;},appendChild(c){this.children.push(c);},replaceChildren(){this.children=[];}};}
+  function classes(){const set=new Set();return {add:(...c)=>c.forEach(x=>set.add(x)),remove:(...c)=>c.forEach(x=>set.delete(x)),toggle:(c,on)=>{const v=on===undefined?!set.has(c):!!on;v?set.add(c):set.delete(c);return v;},contains:c=>set.has(c)};}
+  function element(){return {hidden:true,textContent:'',disabled:false,children:[],handlers:{},setAttribute(){},addEventListener(name,fn){this.handlers[name]=fn;},appendChild(c){this.children.push(c);},replaceChildren(){this.children=[];},classList:classes()};}
   const states=[{code:'OR',name:'Oregon',slug:'oregon',cameras:true},{code:'WA',name:'Washington',slug:'washington',cameras:true}];
   const document={getElementById(id){return nodes[id]||(nodes[id]=element());},createElement:element,addEventListener(){}};
   document.getElementById('marker-states').textContent=JSON.stringify(states);

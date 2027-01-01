@@ -27,7 +27,7 @@ const W = 'https://milepost-proxy.leahgerber93.workers.dev';
 const UA = 'MileCheck/1.10 CFNetwork road-today';
 const BASE = 'https://milecheckapp.com';
 const esc = RT.esc;
-const V = '20261223';
+const V = '20261231';
 
 // ---- Reading the feeds (bake only) --------------------------------------------------------------------------
 async function getJson(url) {
