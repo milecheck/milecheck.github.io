@@ -26,6 +26,7 @@ const STEPS = [
   'add-chain-coverage.mjs', // where chain alerts are unavailable (2026-12-31)
   'sky-road-pages.mjs', // /closures/ and state road conditions: her order and the sky look (2026-12-30). After every add-* step.
   'sky-search-page.mjs', // /search/ and 404.html: the sky look (2026-12-31).
+  'sky-hub-pages.mjs', // the eight main list pages: the sky look, redesign batch 1 (2026-12-31).
   'gen-ask-roy-page.mjs', // /ask-roy/, built on the finished /search/ shell, and the links to it (2026-12-31).
   'sky-mile-pages.mjs', // the two "where is my phone" pages: sky look and street answer, on the finished /search/ shell (2026-12-31).
   'add-near-states.mjs', // state maps show alerts in every place in view (2026-12-31). After sky-road-pages.
