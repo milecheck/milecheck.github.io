@@ -1,0 +1,39 @@
+/* board-glass.css: the corridor TV board in the glass look (Leah's mockup v3, 2026-12-31). Drawn at 1920 by 1080 and scaled to fit.
+   No blur and no new CSS features: store TVs run old browsers. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#080b10;overflow:hidden}
+#tv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:radial-gradient(1400px 800px at 70% 40%,var(--bg2),var(--bg1) 75%);
+--bg1:#080b10;--bg2:#182231;--glass:#141b26;--edge:rgba(255,255,255,.16);--line:rgba(255,255,255,.13);--ink:#f4f7fb;--soft:#c9d0da;--acc:#9cc2f2;--tr1:#475366;--tr2:#232c38;--trl:rgba(255,255,255,.22);--red:#d63a3a;--amb:#f2b632;--gry:#4f5a68}
+#tv.bright{--bg1:#cfd6de;--bg2:#eef1f5;--glass:#fbfcfd;--edge:rgba(20,30,45,.18);--line:rgba(20,30,45,.16);--ink:#0e1622;--soft:#414b59;--acc:#1f5593;--tr1:#56626f;--tr2:#323c48;--trl:rgba(255,255,255,.35);--red:#c62828;--amb:#f0a800;--gry:#56616e}
+.g{background:var(--glass);border:1px solid var(--edge);border-radius:14px}
+.hd{position:absolute;left:60px;right:60px;top:36px;height:98px;display:flex;align-items:center;justify-content:space-between}
+.hd h1{font-size:56px;font-weight:700;letter-spacing:-.5px;line-height:1;margin:0}.hd p{font-size:30px;color:var(--soft);margin:8px 0 0;line-height:1.1}
+.meta{text-align:right;font-size:28px;line-height:1.3;color:var(--soft)}.meta b{display:block;font-size:34px;color:var(--ink)}
+.ban{position:absolute;left:60px;right:60px;top:146px;height:128px;display:flex}
+.bl{flex:1 1 0;min-width:0;border-radius:12px;padding:0 36px;display:flex;flex-direction:column;justify-content:center;background:var(--gry);color:#fff}.bl+.bl{margin-left:14px}
+.bl b{font-size:56px;font-weight:800;line-height:1;white-space:nowrap}.bl.long b{font-size:44px}.bl span{font-size:30px;font-weight:600;margin-top:9px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r{background:var(--red)!important;color:#fff!important}.a{background:var(--amb)!important;color:#1a1300!important}
+.scr{position:absolute;left:60px;right:60px;top:290px;height:536px;display:none}.scr.on{display:flex}
+.card{padding:18px 32px 12px;display:flex;flex-direction:column;min-width:0}
+h2{margin:0 0 6px;font-size:28px;font-weight:700;line-height:1.2;color:var(--soft)}
+.main{flex:1 1 0}.side{flex:none;width:540px;margin-left:20px;display:flex;flex-direction:column}
+.tr{flex:1 1 0;min-height:0;display:flex;align-items:center;border-top:1px solid var(--line);overflow:hidden}
+.mm{flex:none;width:264px;font-size:42px;font-weight:800;color:var(--acc);white-space:nowrap}
+.nm{flex:1 1 0;min-width:0;padding-right:20px}.nm b{display:block;font-size:38px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm i{display:block;font-style:normal;font-size:27px;line-height:1.2;color:var(--soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm.w i{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.few .nm.w i{-webkit-line-clamp:5}
+.dir{display:inline-block;font-size:24px;font-weight:700;border:2px solid var(--soft);border-radius:5px;padding:0 8px;margin-left:12px;vertical-align:middle;color:var(--soft)}
+.blk{flex:none;width:330px;padding:10px 12px;border-radius:8px;font-weight:800;font-size:30px;text-transform:uppercase;text-align:center;line-height:1.1;background:var(--gry);color:#fff}
+.stat{padding:16px 32px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}.stat div{min-width:0;padding-right:16px}.stat h2{margin:0}.stat p{margin:2px 0 0;font-size:27px;line-height:1.2;color:var(--soft)}
+.stat>b{flex:none;font-size:60px;font-weight:700;line-height:1;white-space:nowrap}.stat small{font-size:30px;font-weight:500;color:var(--soft)}
+.truck{flex:1 1 0;min-height:0;position:relative}.truck svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+#s2 .main{flex:1.12 1 0;min-width:0}#s2 .side{width:auto;min-width:0;flex:1 1 0}#s2 .blk{width:290px;font-size:28px}#s2 .side .card{flex:1 1 0}
+#s3{flex-direction:column}.cams{display:flex;height:400px}.cam{flex:1 1 0;min-width:0;border-radius:12px;overflow:hidden;border:1px solid var(--edge);background:#10161f;display:flex;flex-direction:column}.cam+.cam{margin-left:16px}
+.cam div{flex:1 1 0;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;color:#c9d0da;font-size:27px;text-align:center;padding:0}.cam img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+.cam p{flex:none;margin:0;padding:10px 18px 12px;font-size:30px;font-weight:700;color:#fff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cam p span{display:block;font-size:26px;font-weight:500;color:#c9d0da}
+.wx{flex:1 1 0;margin-top:16px;display:flex;align-items:center;padding:0 32px}.wx div{flex:1 1 0;min-width:0;padding-right:20px}.wx span{display:block;font-size:26px;color:var(--soft);line-height:1.2}.wx b{display:block;font-size:36px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft{position:absolute;left:60px;right:60px;top:842px;height:206px;display:flex;align-items:center}.ft>div{height:100%;display:flex;align-items:center;padding:0 36px}.ft>div+div{border-left:1px solid var(--line)}
+.ft .l{flex:none;width:560px}.ft .l img{width:104px;height:104px;border-radius:22px;margin-right:24px}.ft .l b{font-size:40px;line-height:1.1}
+.ft .h{flex:1 1 0;min-width:0}.ft .h b{display:block;font-size:36px;line-height:1.2}.ft .h span{display:block;font-size:30px;color:var(--soft);line-height:1.25;margin-top:4px}
+.ft .q{flex:none;justify-content:flex-end}.ft .q b{display:block;font-size:34px;line-height:1.2}.ft .q span{display:block;font-size:28px;color:var(--soft);margin-top:4px}.ft .q img{width:178px;height:178px;border-radius:8px;background:#fff;margin-left:28px}
+#rows,#inc,#chain{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.tr:first-child{border-top:0}
