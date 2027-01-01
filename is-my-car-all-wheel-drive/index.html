@@ -409,7 +409,7 @@ f.addEventListener('submit',function(e){
  fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+encodeURIComponent(v)+'?format=json').then(function(r){return r.json()}).then(function(j){
   var r=(j.Results||[])[0]||{};var name=[r.ModelYear,r.Make,r.Model,r.Trim].filter(Boolean).join(' ');
   if(!r.Make){o.innerHTML='<p class="none">NHTSA could not decode that VIN. Check each character and try again.</p>';return;}
-  document.dispatchEvent(new CustomEvent('mc:vehicle',{detail:{year:r.ModelYear,make:r.Make,model:r.Model}}));
+  document.dispatchEvent(new CustomEvent('mc:vehicle',{detail:{year:r.ModelYear,make:r.Make,model:r.Model,trim:r.Trim,series:r.Series}}));
   var dt=drive(r.DriveType);var ax=parseInt(r.Axles,10);
   last={drivetrain:dt,axles:ax>=3?'3plus':(ax===2?'2':'')};
   if(dt==='NOT_SURE'){o.innerHTML='<div class="none"><strong>'+esc(name)+'</strong><br>NHTSA has no drivetrain on file for this VIN. That does not mean the car is not AWD. Check your owner\'s manual or the window sticker.</div>';}
