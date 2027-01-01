@@ -116,3 +116,4 @@ html body.hr-glass .mc-signup-inner{max-width:860px;margin:0 auto}
 html body.hr-glass .mc-signup .mc-eyebrow{color:var(--g-acc)!important}
 html body.hr-glass .article-cta .btn-primary{background:var(--sky-ink)!important;color:#fff!important;border-radius:999px!important;border:0!important;box-shadow:0 6px 18px rgba(11,20,32,.22)}
 @media(max-width:640px){.gl-r{grid-template-columns:34px 1fr auto;padding:10px 12px}.gl-r .no{font-size:22px}.gl-r .ct{font-size:22px}.gl-story{padding:16px}html body.hr-glass .article-cta,html body.hr-glass .mc-signup-inner{padding:20px!important}.gl-chip{font-size:12px;padding:6px 10px}}
+@media(max-width:640px){.gl-chips{position:static;margin-top:10px;max-width:none}.gl-mapwrap img{border-radius:14px}}

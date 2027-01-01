@@ -21,11 +21,12 @@ const LINK = (k) => `/blog/road-report-${k}.html`;
 // 1. latest links
 swap('index.html', [[`<a href="${LINK(OK)}">Read the latest Highway Report`, `<a href="${LINK(NK)}">Read the latest Highway Report`], [`<a href="${LINK(OK)}">See the ${ON} report</a>`, `<a href="${LINK(NK)}">See the ${NN} report</a>`]]);
 for (const f of ['fleets/index.html', 'blog/index.html']) swap(f, [[`<a href="${LINK(OK)}">See the ${ON} report</a>`, `<a href="${LINK(NK)}">See the ${NN} report</a>`]]);
+const haveLi = rd('report/index.html').includes(`<li><a href="${LINK(NK)}" target="_blank" rel="noopener">${NN} ${NEW.slice(0, 4)}<span>`);
 swap('report/index.html', [
   [`<a href="${LINK(OK)}" target="_blank" rel="noopener">Read the ${ON} 2026 report</a>`, `<a href="${LINK(NK)}" target="_blank" rel="noopener">Read the ${NN} ${NEW.slice(0, 4)} report</a>`],
   [`<a href="${LINK(OK)}">See the ${ON} report</a>`, `<a href="${LINK(NK)}">See the ${NN} report</a>`],
   [`        <li><a href="${LINK(OK)}" target="_blank" rel="noopener">${ON} 2026<span>`, `        <li><a href="${LINK(NK)}" target="_blank" rel="noopener">${NN} ${NEW.slice(0, 4)}<span>A page and a report for every state and province</span></a></li>\n        <li><a href="${LINK(OK)}" target="_blank" rel="noopener">${ON} 2026<span>`],
-]);
+].filter((pair, i) => !(i === 2 && haveLi)));
 
 // 2. sitemap and search index: the new report's pages
 const dir = `blog/highway-report-${NK}-states`;

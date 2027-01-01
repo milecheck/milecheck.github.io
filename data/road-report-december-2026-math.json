@@ -329,3480 +329,554 @@
     }
    ]
   },
-  "highlights": {
-   "border": {
-    "state": "TX",
-    "port": "Eagle Pass",
-    "maxMin": 300,
-    "maxAt": "2026-12-14T01:00Z"
+  "topCrashStates": [
+   {
+    "state": "AL",
+    "crashAlerts": 447,
+    "topRoad": "US-231",
+    "topRoadAlerts": 57
    },
-   "borderAvg": {
+   {
+    "state": "FL",
+    "crashAlerts": 427,
+    "topRoad": "I-95",
+    "topRoadAlerts": 77
+   },
+   {
+    "state": "VA",
+    "crashAlerts": 321,
+    "topRoad": "I-95",
+    "topRoadAlerts": 74
+   },
+   {
     "state": "CA",
-    "port": "San Ysidro",
-    "avgMin": 92
+    "crashAlerts": 313,
+    "topRoad": "I-5",
+    "topRoadAlerts": 19
    },
-   "winterClosedRoads": 8,
-   "winterClosedNewThisMonth": [
-    "SD SD-87 2026-12-04"
-   ]
-  },
+   {
+    "state": "KY",
+    "crashAlerts": 205,
+    "topRoad": "I-64",
+    "topRoadAlerts": 37
+   },
+   {
+    "state": "WI",
+    "crashAlerts": 178,
+    "topRoad": "I-41",
+    "topRoadAlerts": 58
+   },
+   {
+    "state": "OR",
+    "crashAlerts": 172,
+    "topRoad": "I-84",
+    "topRoadAlerts": 22
+   }
+  ],
   "snowRoad": {
    "now": 3882,
-   "was": 804,
-   "pct": 382.8,
-   "definition": "alert text names snow, ice or chain rules on the road (SNOW_ROAD in the app repo gen-road-report.mjs), same rule both months"
-  },
-  "cards": {
-   "total": {
-    "now": 34901,
-    "was": 35764,
-    "delta": -863,
-    "pct": -2.4,
-    "perDayNow": 1126,
-    "perDayWas": 1192
-   },
-   "crash": {
-    "now": 3458,
-    "was": 3367,
-    "delta": 91,
-    "pct": 2.7,
-    "perDayNow": 112,
-    "perDayWas": 112
-   },
-   "closure": {
-    "now": 3484,
-    "was": 4351,
-    "delta": -867,
-    "pct": -19.9,
-    "perDayNow": 112,
-    "perDayWas": 145
-   },
-   "construction": {
-    "now": 15962,
-    "was": 19066,
-    "delta": -3104,
-    "pct": -16.3,
-    "perDayNow": 515,
-    "perDayWas": 636
-   },
-   "weather": {
-    "now": 6255,
-    "was": 3126,
-    "delta": 3129,
-    "pct": 100.1,
-    "perDayNow": 202,
-    "perDayWas": 104
-   },
-   "hazard": {
-    "now": 1208,
-    "was": 1207,
-    "delta": 1,
-    "pct": 0.1,
-    "perDayNow": 39,
-    "perDayWas": 40
-   },
-   "other": {
-    "now": 4534,
-    "was": 4647,
-    "delta": -113,
-    "pct": -2.4,
-    "perDayNow": 146,
-    "perDayWas": 155
-   }
+   "definition": "alert text names snow, ice or chain rules on the road (SNOW_ROAD in the app repo gen-road-report.mjs)"
   }
  },
  "states": {
   "AL": {
    "st": "AL",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 447,
-     "was": 376,
-     "delta": 71,
-     "pct": 18.9
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 15,
-     "was": 14,
-     "delta": 1,
-     "pct": 7.1
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 190,
-     "was": 236,
-     "delta": -46,
-     "pct": -19.5
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 602,
-     "was": 640,
-     "delta": -38,
-     "pct": -5.9
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 1254,
-     "was": 1266,
-     "delta": -12,
-     "pct": -0.9
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Alabama's feed posted 12 fewer alerts than in November, 1% down. Crash alerts moved the most, +71."
+   "crash": 447,
+   "crashRank": 1,
+   "closure": 15,
+   "closureRank": 29,
+   "stories": [],
+   "coverageDays": 31
   },
   "AK": {
    "st": "AK",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 5,
-     "was": 2,
-     "delta": 3,
-     "pct": 150
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 139,
-     "was": 149,
-     "delta": -10,
-     "pct": -6.7
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 4,
-     "was": 2,
-     "delta": 2,
-     "pct": 100
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 148,
-     "was": 153,
-     "delta": -5,
-     "pct": -3.3
-    }
+   "crash": 0,
+   "crashRank": 48,
+   "closure": 5,
+   "closureRank": 41,
+   "stories": [
+    "alaska"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Alaska's feed posted 5 fewer alerts than in November, 3% down. Roadwork alerts moved the most, −10."
+   "coverageDays": 31
   },
   "AB": {
    "st": "AB",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 10,
-     "was": 14,
-     "delta": -4,
-     "pct": -28.6
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 27,
-     "was": 30,
-     "delta": -3,
-     "pct": -10
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 120,
-     "was": 188,
-     "delta": -68,
-     "pct": -36.2
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 35,
-     "was": 36,
-     "delta": -1,
-     "pct": -2.8
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 269,
-     "was": 404,
-     "delta": -135,
-     "pct": -33.4
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 461,
-     "was": 672,
-     "delta": -211,
-     "pct": -31.4
-    }
+   "crash": 10,
+   "crashRank": 33,
+   "closure": 27,
+   "closureRank": 23,
+   "stories": [
+    "ab"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Alberta's feed posted 211 fewer alerts than in November, 31% down. Other alerts moved the most, −135."
+   "coverageDays": 31
   },
   "AZ": {
    "st": "AZ",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 163,
-     "was": 169,
-     "delta": -6,
-     "pct": -3.6
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 95,
-     "was": 115,
-     "delta": -20,
-     "pct": -17.4
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 421,
-     "was": 585,
-     "delta": -164,
-     "pct": -28
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 219,
-     "was": 213,
-     "delta": 6,
-     "pct": 2.8
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 898,
-     "was": 1082,
-     "delta": -184,
-     "pct": -17
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Arizona's feed posted 184 fewer alerts than in November, 17% down. Roadwork alerts moved the most, −164."
+   "crash": 163,
+   "crashRank": 8,
+   "closure": 95,
+   "closureRank": 11,
+   "stories": [],
+   "coverageDays": 31
   },
   "AR": {
    "st": "AR",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 8,
-     "was": 12,
-     "delta": -4,
-     "pct": -33.3
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 0,
-     "was": 1,
-     "delta": -1,
-     "pct": -100
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 8,
-     "was": 13,
-     "delta": -5,
-     "pct": -38.5
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Arkansas's feed posted 5 fewer alerts than in November, 38% down. Closure alerts moved the most, −4."
+   "crash": 0,
+   "crashRank": 48,
+   "closure": 8,
+   "closureRank": 36,
+   "stories": [],
+   "coverageDays": 31
   },
   "BC": {
    "st": "BC",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 39,
-     "was": 37,
-     "delta": 2,
-     "pct": 5.4
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 32,
-     "was": 27,
-     "delta": 5,
-     "pct": 18.5
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 388,
-     "was": 545,
-     "delta": -157,
-     "pct": -28.8
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 5059,
-     "was": 2174,
-     "delta": 2885,
-     "pct": 132.7
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 73,
-     "was": 73,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 5591,
-     "was": 2856,
-     "delta": 2735,
-     "pct": 95.8
-    }
+   "crash": 39,
+   "crashRank": 20,
+   "closure": 32,
+   "closureRank": 22,
+   "stories": [
+    "bc"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "British Columbia's feed posted 2,735 more alerts than in November, 96% up. Weather alerts moved the most, +2,885."
+   "coverageDays": 31
   },
   "CA": {
    "st": "CA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 313,
-     "was": 394,
-     "delta": -81,
-     "pct": -20.6
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 881,
-     "was": 854,
-     "delta": 27,
-     "pct": 3.2
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 1762,
-     "was": 1730,
-     "delta": 32,
-     "pct": 1.8
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 447,
-     "was": 312,
-     "delta": 135,
-     "pct": 43.3
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 353,
-     "was": 310,
-     "delta": 43,
-     "pct": 13.9
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 537,
-     "was": 432,
-     "delta": 105,
-     "pct": 24.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 4293,
-     "was": 4032,
-     "delta": 261,
-     "pct": 6.5
-    }
+   "crash": 313,
+   "crashRank": 4,
+   "closure": 881,
+   "closureRank": 1,
+   "stories": [
+    "border",
+    "sierra"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "California's feed posted 261 more alerts than in November, 7% up. Weather alerts moved the most, +135."
+   "coverageDays": 31
   },
   "CO": {
    "st": "CO",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 59,
-     "was": 63,
-     "delta": -4,
-     "pct": -6.3
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 6,
-     "was": 16,
-     "delta": -10,
-     "pct": -62.5
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 1786,
-     "was": 2023,
-     "delta": -237,
-     "pct": -11.7
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 10,
-     "delta": -10,
-     "pct": -100
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 5,
-     "was": 6,
-     "delta": -1,
-     "pct": -16.7
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 178,
-     "was": 113,
-     "delta": 65,
-     "pct": 57.5
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 2034,
-     "was": 2231,
-     "delta": -197,
-     "pct": -8.8
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Colorado's feed posted 197 fewer alerts than in November, 9% down. Roadwork alerts moved the most, −237."
+   "crash": 59,
+   "crashRank": 14,
+   "closure": 6,
+   "closureRank": 39,
+   "stories": [],
+   "coverageDays": 31
   },
   "CT": {
    "st": "CT",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 26,
-     "was": 17,
-     "delta": 9,
-     "pct": 52.9
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 8,
-     "was": 55,
-     "delta": -47,
-     "pct": -85.5
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 31,
-     "was": 115,
-     "delta": -84,
-     "pct": -73
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 128,
-     "was": 114,
-     "delta": 14,
-     "pct": 12.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 193,
-     "was": 301,
-     "delta": -108,
-     "pct": -35.9
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Connecticut's feed posted 108 fewer alerts than in November, 36% down. Roadwork alerts moved the most, −84."
+   "crash": 26,
+   "crashRank": 24,
+   "closure": 8,
+   "closureRank": 36,
+   "stories": [],
+   "coverageDays": 31
   },
   "DE": {
    "st": "DE",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 12,
-     "was": 8,
-     "delta": 4,
-     "pct": 50
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 55,
-     "was": 27,
-     "delta": 28,
-     "pct": 103.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 55,
-     "was": 51,
-     "delta": 4,
-     "pct": 7.8
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 49,
-     "was": 15,
-     "delta": 34,
-     "pct": 226.7
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 13,
-     "was": 150,
-     "delta": -137,
-     "pct": -91.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 184,
-     "was": 251,
-     "delta": -67,
-     "pct": -26.7
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Delaware's feed posted 67 fewer alerts than in November, 27% down. Other alerts moved the most, −137."
+   "crash": 12,
+   "crashRank": 30,
+   "closure": 55,
+   "closureRank": 18,
+   "stories": [],
+   "coverageDays": 31
   },
   "FL": {
    "st": "FL",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 427,
-     "was": 439,
-     "delta": -12,
-     "pct": -2.7
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 58,
-     "was": 132,
-     "delta": -74,
-     "pct": -56.1
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 155,
-     "was": 208,
-     "delta": -53,
-     "pct": -25.5
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 2,
-     "delta": -2,
-     "pct": -100
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 5,
-     "was": 12,
-     "delta": -7,
-     "pct": -58.3
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 448,
-     "was": 440,
-     "delta": 8,
-     "pct": 1.8
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 1093,
-     "was": 1233,
-     "delta": -140,
-     "pct": -11.4
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Florida's feed posted 140 fewer alerts than in November, 11% down. Closure alerts moved the most, −74."
+   "crash": 427,
+   "crashRank": 2,
+   "closure": 58,
+   "closureRank": 16,
+   "stories": [],
+   "coverageDays": 31
   },
   "GA": {
    "st": "GA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 0,
-     "was": 1,
-     "delta": -1,
-     "pct": -100
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 114,
-     "was": 116,
-     "delta": -2,
-     "pct": -1.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 188,
-     "was": 182,
-     "delta": 6,
-     "pct": 3.3
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 107,
-     "was": 128,
-     "delta": -21,
-     "pct": -16.4
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 58,
-     "was": 50,
-     "delta": 8,
-     "pct": 16
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 467,
-     "was": 477,
-     "delta": -10,
-     "pct": -2.1
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Georgia's feed posted 10 fewer alerts than in November, 2% down. Hazard alerts moved the most, −21."
+   "crash": 0,
+   "crashRank": 48,
+   "closure": 114,
+   "closureRank": 9,
+   "stories": [],
+   "coverageDays": 31
   },
   "HI": {
    "st": "HI",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 2,
-     "was": 2,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 77,
-     "was": 76,
-     "delta": 1,
-     "pct": 1.3
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 79,
-     "was": 78,
-     "delta": 1,
-     "pct": 1.3
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Hawaii's feed posted 1 more alerts than in November, 1% up. Roadwork alerts moved the most, +1."
+   "crash": 0,
+   "crashRank": 48,
+   "closure": 2,
+   "closureRank": 45,
+   "stories": [],
+   "coverageDays": 31
   },
   "ID": {
    "st": "ID",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 12,
-     "was": 9,
-     "delta": 3,
-     "pct": 33.3
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 5,
-     "was": 12,
-     "delta": -7,
-     "pct": -58.3
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 149,
-     "was": 213,
-     "delta": -64,
-     "pct": -30
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 5,
-     "was": 1,
-     "delta": 4,
-     "pct": 400
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 171,
-     "was": 235,
-     "delta": -64,
-     "pct": -27.2
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Idaho's feed posted 64 fewer alerts than in November, 27% down. Roadwork alerts moved the most, −64."
+   "crash": 12,
+   "crashRank": 30,
+   "closure": 5,
+   "closureRank": 41,
+   "stories": [],
+   "coverageDays": 31
   },
   "IL": {
    "st": "IL",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 24,
-     "was": 19,
-     "delta": 5,
-     "pct": 26.3
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 84,
-     "was": 121,
-     "delta": -37,
-     "pct": -30.6
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 223,
-     "was": 304,
-     "delta": -81,
-     "pct": -26.6
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 173,
-     "was": 396,
-     "delta": -223,
-     "pct": -56.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 504,
-     "was": 840,
-     "delta": -336,
-     "pct": -40
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Illinois's feed posted 336 fewer alerts than in November, 40% down. Other alerts moved the most, −223."
+   "crash": 24,
+   "crashRank": 26,
+   "closure": 84,
+   "closureRank": 12,
+   "stories": [],
+   "coverageDays": 31
   },
   "IN": {
    "st": "IN",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 8,
-     "was": 9,
-     "delta": -1,
-     "pct": -11.1
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 154,
-     "was": 203,
-     "delta": -49,
-     "pct": -24.1
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 316,
-     "was": 370,
-     "delta": -54,
-     "pct": -14.6
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 1,
-     "was": 1,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 6,
-     "was": 6,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 485,
-     "was": 589,
-     "delta": -104,
-     "pct": -17.7
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Indiana's feed posted 104 fewer alerts than in November, 18% down. Roadwork alerts moved the most, −54."
+   "crash": 8,
+   "crashRank": 35,
+   "closure": 154,
+   "closureRank": 6,
+   "stories": [],
+   "coverageDays": 31
   },
   "IA": {
    "st": "IA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 3,
-     "was": 6,
-     "delta": -3,
-     "pct": -50
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 109,
-     "was": 130,
-     "delta": -21,
-     "pct": -16.2
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 63,
-     "was": 77,
-     "delta": -14,
-     "pct": -18.2
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 2,
-     "was": 3,
-     "delta": -1,
-     "pct": -33.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 177,
-     "was": 216,
-     "delta": -39,
-     "pct": -18.1
-    }
+   "crash": 3,
+   "crashRank": 45,
+   "closure": 109,
+   "closureRank": 10,
+   "stories": [
+    "iowa"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Iowa's feed posted 39 fewer alerts than in November, 18% down. Closure alerts moved the most, −21."
+   "coverageDays": 31
   },
   "KS": {
    "st": "KS",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 8,
-     "was": 9,
-     "delta": -1,
-     "pct": -11.1
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 69,
-     "was": 75,
-     "delta": -6,
-     "pct": -8
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 68,
-     "was": 79,
-     "delta": -11,
-     "pct": -13.9
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 12,
-     "was": 18,
-     "delta": -6,
-     "pct": -33.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 157,
-     "was": 181,
-     "delta": -24,
-     "pct": -13.3
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Kansas's feed posted 24 fewer alerts than in November, 13% down. Roadwork alerts moved the most, −11."
+   "crash": 8,
+   "crashRank": 35,
+   "closure": 69,
+   "closureRank": 13,
+   "stories": [],
+   "coverageDays": 31
   },
   "KY": {
    "st": "KY",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 205,
-     "was": 189,
-     "delta": 16,
-     "pct": 8.5
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 2,
-     "was": 21,
-     "delta": -19,
-     "pct": -90.5
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 194,
-     "was": 269,
-     "delta": -75,
-     "pct": -27.9
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 400,
-     "was": 407,
-     "delta": -7,
-     "pct": -1.7
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 45,
-     "was": 23,
-     "delta": 22,
-     "pct": 95.7
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 846,
-     "was": 909,
-     "delta": -63,
-     "pct": -6.9
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Kentucky's feed posted 63 fewer alerts than in November, 7% down. Roadwork alerts moved the most, −75."
+   "crash": 205,
+   "crashRank": 5,
+   "closure": 2,
+   "closureRank": 45,
+   "stories": [],
+   "coverageDays": 31
   },
   "LA": {
    "st": "LA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 30,
-     "was": 16,
-     "delta": 14,
-     "pct": 87.5
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 161,
-     "was": 203,
-     "delta": -42,
-     "pct": -20.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 358,
-     "was": 370,
-     "delta": -12,
-     "pct": -3.2
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 16,
-     "was": 17,
-     "delta": -1,
-     "pct": -5.9
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 4,
-     "was": 2,
-     "delta": 2,
-     "pct": 100
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 569,
-     "was": 608,
-     "delta": -39,
-     "pct": -6.4
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Louisiana's feed posted 39 fewer alerts than in November, 6% down. Closure alerts moved the most, −42."
+   "crash": 30,
+   "crashRank": 22,
+   "closure": 161,
+   "closureRank": 4,
+   "stories": [],
+   "coverageDays": 31
   },
   "ME": {
    "st": "ME",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 6,
-     "was": 6,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 2,
-     "was": 0,
-     "delta": 2,
-     "pct": null
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 50,
-     "was": 73,
-     "delta": -23,
-     "pct": -31.5
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 3,
-     "was": 0,
-     "delta": 3,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 29,
-     "was": 42,
-     "delta": -13,
-     "pct": -31
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 90,
-     "was": 121,
-     "delta": -31,
-     "pct": -25.6
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Maine's feed posted 31 fewer alerts than in November, 26% down. Roadwork alerts moved the most, −23."
+   "crash": 6,
+   "crashRank": 38,
+   "closure": 2,
+   "closureRank": 45,
+   "stories": [],
+   "coverageDays": 31
   },
   "MB": {
    "st": "MB",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 1,
-     "was": 0,
-     "delta": 1,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 16,
-     "was": 23,
-     "delta": -7,
-     "pct": -30.4
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 45,
-     "was": 50,
-     "delta": -5,
-     "pct": -10
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 45,
-     "was": 55,
-     "delta": -10,
-     "pct": -18.2
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 7,
-     "was": 16,
-     "delta": -9,
-     "pct": -56.2
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 114,
-     "was": 144,
-     "delta": -30,
-     "pct": -20.8
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Manitoba's feed posted 30 fewer alerts than in November, 21% down. Hazard alerts moved the most, −10."
+   "crash": 1,
+   "crashRank": 47,
+   "closure": 16,
+   "closureRank": 28,
+   "stories": [],
+   "coverageDays": 31
   },
   "MD": {
    "st": "MD",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 25,
-     "was": 18,
-     "delta": 7,
-     "pct": 38.9
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 54,
-     "was": 52,
-     "delta": 2,
-     "pct": 3.8
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 1,
-     "was": 0,
-     "delta": 1,
-     "pct": null
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 47,
-     "was": 81,
-     "delta": -34,
-     "pct": -42
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 66,
-     "was": 93,
-     "delta": -27,
-     "pct": -29
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 193,
-     "was": 244,
-     "delta": -51,
-     "pct": -20.9
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Maryland's feed posted 51 fewer alerts than in November, 21% down. Hazard alerts moved the most, −34."
+   "crash": 25,
+   "crashRank": 25,
+   "closure": 54,
+   "closureRank": 19,
+   "stories": [],
+   "coverageDays": 31
   },
   "MA": {
    "st": "MA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 54,
-     "was": 30,
-     "delta": 24,
-     "pct": 80
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 13,
-     "was": 7,
-     "delta": 6,
-     "pct": 85.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 114,
-     "was": 124,
-     "delta": -10,
-     "pct": -8.1
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 4,
-     "was": 0,
-     "delta": 4,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 7,
-     "was": 2,
-     "delta": 5,
-     "pct": 250
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 10,
-     "was": 7,
-     "delta": 3,
-     "pct": 42.9
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 202,
-     "was": 170,
-     "delta": 32,
-     "pct": 18.8
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Massachusetts's feed posted 32 more alerts than in November, 19% up. Crash alerts moved the most, +24."
+   "crash": 54,
+   "crashRank": 16,
+   "closure": 13,
+   "closureRank": 30,
+   "stories": [],
+   "coverageDays": 31
   },
   "MI": {
    "st": "MI",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 56,
-     "was": 53,
-     "delta": 3,
-     "pct": 5.7
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 161,
-     "was": 271,
-     "delta": -110,
-     "pct": -40.6
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 208,
-     "was": 339,
-     "delta": -131,
-     "pct": -38.6
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 18,
-     "was": 24,
-     "delta": -6,
-     "pct": -25
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 443,
-     "was": 687,
-     "delta": -244,
-     "pct": -35.5
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Michigan's feed posted 244 fewer alerts than in November, 35% down. Roadwork alerts moved the most, −131."
+   "crash": 56,
+   "crashRank": 15,
+   "closure": 161,
+   "closureRank": 4,
+   "stories": [],
+   "coverageDays": 31
   },
   "MN": {
    "st": "MN",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 74,
-     "was": 81,
-     "delta": -7,
-     "pct": -8.6
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 20,
-     "was": 40,
-     "delta": -20,
-     "pct": -50
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 128,
-     "was": 149,
-     "delta": -21,
-     "pct": -14.1
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 21,
-     "was": 26,
-     "delta": -5,
-     "pct": -19.2
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 243,
-     "was": 296,
-     "delta": -53,
-     "pct": -17.9
-    }
+   "crash": 74,
+   "crashRank": 12,
+   "closure": 20,
+   "closureRank": 26,
+   "stories": [
+    "iowa"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Minnesota's feed posted 53 fewer alerts than in November, 18% down. Roadwork alerts moved the most, −21."
+   "coverageDays": 31
   },
   "MS": {
    "st": "MS",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 22,
-     "was": 38,
-     "delta": -16,
-     "pct": -42.1
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 23,
-     "was": 24,
-     "delta": -1,
-     "pct": -4.2
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 86,
-     "was": 99,
-     "delta": -13,
-     "pct": -13.1
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 2,
-     "was": 2,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 133,
-     "was": 163,
-     "delta": -30,
-     "pct": -18.4
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Mississippi's feed posted 30 fewer alerts than in November, 18% down. Crash alerts moved the most, −16."
+   "crash": 22,
+   "crashRank": 27,
+   "closure": 23,
+   "closureRank": 24,
+   "stories": [],
+   "coverageDays": 31
   },
   "MO": {
    "st": "MO",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 18,
-     "was": 16,
-     "delta": 2,
-     "pct": 12.5
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 65,
-     "was": 68,
-     "delta": -3,
-     "pct": -4.4
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 375,
-     "was": 416,
-     "delta": -41,
-     "pct": -9.9
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 14,
-     "was": 20,
-     "delta": -6,
-     "pct": -30
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 472,
-     "was": 520,
-     "delta": -48,
-     "pct": -9.2
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Missouri's feed posted 48 fewer alerts than in November, 9% down. Roadwork alerts moved the most, −41."
+   "crash": 18,
+   "crashRank": 28,
+   "closure": 65,
+   "closureRank": 14,
+   "stories": [],
+   "coverageDays": 31
   },
   "MT": {
    "st": "MT",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 45,
-     "was": 19,
-     "delta": 26,
-     "pct": 136.8
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 2,
-     "was": 2,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 33,
-     "was": 91,
-     "delta": -58,
-     "pct": -63.7
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 121,
-     "was": 38,
-     "delta": 83,
-     "pct": 218.4
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 7,
-     "was": 7,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 208,
-     "was": 157,
-     "delta": 51,
-     "pct": 32.5
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Montana's feed posted 51 more alerts than in November, 33% up. Weather alerts moved the most, +83."
+   "crash": 45,
+   "crashRank": 19,
+   "closure": 2,
+   "closureRank": 45,
+   "stories": [],
+   "coverageDays": 31
   },
   "NE": {
    "st": "NE",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 5,
-     "was": 8,
-     "delta": -3,
-     "pct": -37.5
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 21,
-     "was": 31,
-     "delta": -10,
-     "pct": -32.3
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 78,
-     "was": 99,
-     "delta": -21,
-     "pct": -21.2
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 3,
-     "was": 4,
-     "delta": -1,
-     "pct": -25
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 107,
-     "was": 142,
-     "delta": -35,
-     "pct": -24.6
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Nebraska's feed posted 35 fewer alerts than in November, 25% down. Roadwork alerts moved the most, −21."
+   "crash": 5,
+   "crashRank": 40,
+   "closure": 21,
+   "closureRank": 25,
+   "stories": [],
+   "coverageDays": 31
   },
   "NV": {
    "st": "NV",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 17,
-     "was": 21,
-     "delta": -4,
-     "pct": -19
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 48,
-     "was": 42,
-     "delta": 6,
-     "pct": 14.3
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 102,
-     "was": 132,
-     "delta": -30,
-     "pct": -22.7
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 19,
-     "was": 14,
-     "delta": 5,
-     "pct": 35.7
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 37,
-     "was": 91,
-     "delta": -54,
-     "pct": -59.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 223,
-     "was": 300,
-     "delta": -77,
-     "pct": -25.7
-    }
+   "crash": 17,
+   "crashRank": 29,
+   "closure": 48,
+   "closureRank": 20,
+   "stories": [
+    "carlin",
+    "sierra"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Nevada's feed posted 77 fewer alerts than in November, 26% down. Other alerts moved the most, −54."
+   "coverageDays": 31
   },
   "NH": {
    "st": "NH",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 6,
-     "was": 7,
-     "delta": -1,
-     "pct": -14.3
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 1,
-     "was": 1,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 30,
-     "was": 47,
-     "delta": -17,
-     "pct": -36.2
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 36,
-     "was": 2,
-     "delta": 34,
-     "pct": 1700
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 23,
-     "was": 11,
-     "delta": 12,
-     "pct": 109.1
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 96,
-     "was": 68,
-     "delta": 28,
-     "pct": 41.2
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "New Hampshire's feed posted 28 more alerts than in November, 41% up. Hazard alerts moved the most, +34."
+   "crash": 6,
+   "crashRank": 38,
+   "closure": 1,
+   "closureRank": 50,
+   "stories": [],
+   "coverageDays": 31
   },
   "NJ": {
    "st": "NJ",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 51,
-     "was": 57,
-     "delta": -6,
-     "pct": -10.5
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 125,
-     "was": 176,
-     "delta": -51,
-     "pct": -29
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 3142,
-     "was": 3535,
-     "delta": -393,
-     "pct": -11.1
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 47,
-     "was": 54,
-     "delta": -7,
-     "pct": -13
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 503,
-     "was": 488,
-     "delta": 15,
-     "pct": 3.1
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 3868,
-     "was": 4310,
-     "delta": -442,
-     "pct": -10.3
-    }
+   "crash": 51,
+   "crashRank": 18,
+   "closure": 125,
+   "closureRank": 8,
+   "stories": [
+    "ne"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "New Jersey's feed posted 442 fewer alerts than in November, 10% down. Roadwork alerts moved the most, −393."
+   "coverageDays": 31
   },
   "NM": {
    "st": "NM",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 11,
-     "was": 11,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 13,
-     "was": 31,
-     "delta": -18,
-     "pct": -58.1
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 83,
-     "was": 111,
-     "delta": -28,
-     "pct": -25.2
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 100,
-     "was": 24,
-     "delta": 76,
-     "pct": 316.7
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 31,
-     "was": 29,
-     "delta": 2,
-     "pct": 6.9
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 3,
-     "was": 7,
-     "delta": -4,
-     "pct": -57.1
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 241,
-     "was": 213,
-     "delta": 28,
-     "pct": 13.1
-    }
-   ],
-   "coverageDays": 28,
-   "coverageDaysPrev": 30,
-   "why": "New Mexico's feed posted 28 more alerts than in November, 13% up. Weather alerts moved the most, +76."
+   "crash": 11,
+   "crashRank": 32,
+   "closure": 13,
+   "closureRank": 30,
+   "stories": [],
+   "coverageDays": 28
   },
   "NY": {
    "st": "NY",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 39,
-     "was": 50,
-     "delta": -11,
-     "pct": -22
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 56,
-     "was": 74,
-     "delta": -18,
-     "pct": -24.3
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 376,
-     "was": 545,
-     "delta": -169,
-     "pct": -31
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 427,
-     "was": 544,
-     "delta": -117,
-     "pct": -21.5
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 41,
-     "was": 23,
-     "delta": 18,
-     "pct": 78.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 939,
-     "was": 1236,
-     "delta": -297,
-     "pct": -24
-    }
+   "crash": 39,
+   "crashRank": 20,
+   "closure": 56,
+   "closureRank": 17,
+   "stories": [
+    "ne"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "New York's feed posted 297 fewer alerts than in November, 24% down. Roadwork alerts moved the most, −169."
+   "coverageDays": 31
   },
   "NC": {
    "st": "NC",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 144,
-     "was": 144,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 222,
-     "was": 208,
-     "delta": 14,
-     "pct": 6.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 805,
-     "was": 857,
-     "delta": -52,
-     "pct": -6.1
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 4,
-     "was": 8,
-     "delta": -4,
-     "pct": -50
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 1175,
-     "was": 1217,
-     "delta": -42,
-     "pct": -3.5
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "North Carolina's feed posted 42 fewer alerts than in November, 3% down. Roadwork alerts moved the most, −52."
+   "crash": 144,
+   "crashRank": 9,
+   "closure": 222,
+   "closureRank": 3,
+   "stories": [],
+   "coverageDays": 31
   },
   "ND": {
    "st": "ND",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 5,
-     "was": 0,
-     "delta": 5,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 5,
-     "was": 1,
-     "delta": 4,
-     "pct": 400
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 8,
-     "was": 25,
-     "delta": -17,
-     "pct": -68
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 3,
-     "was": 3,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 3,
-     "was": 2,
-     "delta": 1,
-     "pct": 50
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 24,
-     "was": 31,
-     "delta": -7,
-     "pct": -22.6
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "North Dakota's feed posted 7 fewer alerts than in November, 23% down. Roadwork alerts moved the most, −17."
+   "crash": 5,
+   "crashRank": 40,
+   "closure": 5,
+   "closureRank": 41,
+   "stories": [],
+   "coverageDays": 31
   },
   "OH": {
    "st": "OH",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 129,
-     "was": 153,
-     "delta": -24,
-     "pct": -15.7
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 64,
-     "was": 115,
-     "delta": -51,
-     "pct": -44.3
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 137,
-     "was": 209,
-     "delta": -72,
-     "pct": -34.4
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 11,
-     "was": 24,
-     "delta": -13,
-     "pct": -54.2
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 4,
-     "was": 10,
-     "delta": -6,
-     "pct": -60
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 345,
-     "was": 511,
-     "delta": -166,
-     "pct": -32.5
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Ohio's feed posted 166 fewer alerts than in November, 32% down. Roadwork alerts moved the most, −72."
+   "crash": 129,
+   "crashRank": 10,
+   "closure": 64,
+   "closureRank": 15,
+   "stories": [],
+   "coverageDays": 31
   },
   "OK": {
    "st": "OK",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 6,
-     "was": 5,
-     "delta": 1,
-     "pct": 20
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 56,
-     "was": 62,
-     "delta": -6,
-     "pct": -9.7
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 4,
-     "was": 0,
-     "delta": 4,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 39,
-     "was": 0,
-     "delta": 39,
-     "pct": null
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 105,
-     "was": 67,
-     "delta": 38,
-     "pct": 56.7
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Oklahoma's feed posted 38 more alerts than in November, 57% up. Other alerts moved the most, +39."
+   "crash": 0,
+   "crashRank": 48,
+   "closure": 6,
+   "closureRank": 39,
+   "stories": [],
+   "coverageDays": 31
   },
   "OR": {
    "st": "OR",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 172,
-     "was": 135,
-     "delta": 37,
-     "pct": 27.4
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 35,
-     "was": 17,
-     "delta": 18,
-     "pct": 105.9
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 223,
-     "was": 280,
-     "delta": -57,
-     "pct": -20.4
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 271,
-     "was": 141,
-     "delta": 130,
-     "pct": 92.2
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 701,
-     "was": 573,
-     "delta": 128,
-     "pct": 22.3
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Oregon's feed posted 128 more alerts than in November, 22% up. Other alerts moved the most, +130."
+   "crash": 172,
+   "crashRank": 7,
+   "closure": 35,
+   "closureRank": 21,
+   "stories": [],
+   "coverageDays": 31
   },
   "PA": {
    "st": "PA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 62,
-     "was": 49,
-     "delta": 13,
-     "pct": 26.5
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 9,
-     "was": 22,
-     "delta": -13,
-     "pct": -59.1
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 145,
-     "was": 246,
-     "delta": -101,
-     "pct": -41.1
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 6,
-     "was": 2,
-     "delta": 4,
-     "pct": 200
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 5,
-     "was": 1,
-     "delta": 4,
-     "pct": 400
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 28,
-     "was": 32,
-     "delta": -4,
-     "pct": -12.5
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 255,
-     "was": 352,
-     "delta": -97,
-     "pct": -27.6
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Pennsylvania's feed posted 97 fewer alerts than in November, 28% down. Roadwork alerts moved the most, −101."
+   "crash": 62,
+   "crashRank": 13,
+   "closure": 9,
+   "closureRank": 34,
+   "stories": [],
+   "coverageDays": 31
   },
   "RI": {
    "st": "RI",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 5,
-     "was": 4,
-     "delta": 1,
-     "pct": 25
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 1,
-     "was": 0,
-     "delta": 1,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 6,
-     "was": 4,
-     "delta": 2,
-     "pct": 50
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Rhode Island's feed posted 2 more alerts than in November, 50% up. Crash alerts moved the most, +1."
+   "crash": 5,
+   "crashRank": 40,
+   "closure": 0,
+   "closureRank": 51,
+   "stories": [],
+   "coverageDays": 31
   },
   "SC": {
    "st": "SC",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 9,
-     "was": 7,
-     "delta": 2,
-     "pct": 28.6
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 6,
-     "was": 5,
-     "delta": 1,
-     "pct": 20
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 7,
-     "was": 7,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 22,
-     "was": 19,
-     "delta": 3,
-     "pct": 15.8
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "South Carolina's feed posted 3 more alerts than in November, 16% up. Crash alerts moved the most, +2."
+   "crash": 9,
+   "crashRank": 34,
+   "closure": 0,
+   "closureRank": 51,
+   "stories": [],
+   "coverageDays": 31
   },
   "SD": {
    "st": "SD",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 2,
-     "was": 0,
-     "delta": 2,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 5,
-     "was": 3,
-     "delta": 2,
-     "pct": 66.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 46,
-     "was": 88,
-     "delta": -42,
-     "pct": -47.7
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 2,
-     "was": 1,
-     "delta": 1,
-     "pct": 100
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 55,
-     "was": 92,
-     "delta": -37,
-     "pct": -40.2
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "South Dakota's feed posted 37 fewer alerts than in November, 40% down. Roadwork alerts moved the most, −42."
+   "crash": 2,
+   "crashRank": 46,
+   "closure": 5,
+   "closureRank": 41,
+   "stories": [],
+   "coverageDays": 31
   },
   "TN": {
    "st": "TN",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 28,
-     "was": 23,
-     "delta": 5,
-     "pct": 21.7
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 17,
-     "was": 12,
-     "delta": 5,
-     "pct": 41.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 102,
-     "was": 143,
-     "delta": -41,
-     "pct": -28.7
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 32,
-     "was": 5,
-     "delta": 27,
-     "pct": 540
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 16,
-     "was": 16,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 7,
-     "was": 9,
-     "delta": -2,
-     "pct": -22.2
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 202,
-     "was": 208,
-     "delta": -6,
-     "pct": -2.9
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Tennessee's feed posted 6 fewer alerts than in November, 3% down. Roadwork alerts moved the most, −41."
+   "crash": 28,
+   "crashRank": 23,
+   "closure": 17,
+   "closureRank": 27,
+   "stories": [],
+   "coverageDays": 31
   },
   "TX": {
    "st": "TX",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 4,
-     "was": 10,
-     "delta": -6,
-     "pct": -60
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 13,
-     "was": 16,
-     "delta": -3,
-     "pct": -18.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 757,
-     "was": 950,
-     "delta": -193,
-     "pct": -20.3
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 7,
-     "was": 3,
-     "delta": 4,
-     "pct": 133.3
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 8,
-     "was": 12,
-     "delta": -4,
-     "pct": -33.3
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 789,
-     "was": 991,
-     "delta": -202,
-     "pct": -20.4
-    }
+   "crash": 4,
+   "crashRank": 43,
+   "closure": 13,
+   "closureRank": 30,
+   "stories": [
+    "border"
    ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Texas's feed posted 202 fewer alerts than in November, 20% down. Roadwork alerts moved the most, −193."
+   "coverageDays": 31
   },
   "UT": {
    "st": "UT",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 118,
-     "was": 89,
-     "delta": 29,
-     "pct": 32.6
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 9,
-     "was": 8,
-     "delta": 1,
-     "pct": 12.5
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 76,
-     "was": 53,
-     "delta": 23,
-     "pct": 43.4
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 57,
-     "was": 24,
-     "delta": 33,
-     "pct": 137.5
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 260,
-     "was": 174,
-     "delta": 86,
-     "pct": 49.4
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Utah's feed posted 86 more alerts than in November, 49% up. Other alerts moved the most, +33."
+   "crash": 118,
+   "crashRank": 11,
+   "closure": 9,
+   "closureRank": 34,
+   "stories": [],
+   "coverageDays": 31
   },
   "VT": {
    "st": "VT",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 4,
-     "was": 0,
-     "delta": 4,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 2,
-     "was": 0,
-     "delta": 2,
-     "pct": null
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 22,
-     "was": 41,
-     "delta": -19,
-     "pct": -46.3
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 38,
-     "was": 31,
-     "delta": 7,
-     "pct": 22.6
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 66,
-     "was": 72,
-     "delta": -6,
-     "pct": -8.3
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Vermont's feed posted 6 fewer alerts than in November, 8% down. Roadwork alerts moved the most, −19."
+   "crash": 4,
+   "crashRank": 43,
+   "closure": 2,
+   "closureRank": 45,
+   "stories": [],
+   "coverageDays": 31
   },
   "VA": {
    "st": "VA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 321,
-     "was": 338,
-     "delta": -17,
-     "pct": -5
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 136,
-     "was": 173,
-     "delta": -37,
-     "pct": -21.4
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 304,
-     "was": 460,
-     "delta": -156,
-     "pct": -33.9
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 401,
-     "was": 352,
-     "delta": 49,
-     "pct": 13.9
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 1162,
-     "was": 1323,
-     "delta": -161,
-     "pct": -12.2
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Virginia's feed posted 161 fewer alerts than in November, 12% down. Roadwork alerts moved the most, −156."
+   "crash": 321,
+   "crashRank": 3,
+   "closure": 136,
+   "closureRank": 7,
+   "stories": [],
+   "coverageDays": 31
   },
   "WA": {
    "st": "WA",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 53,
-     "was": 34,
-     "delta": 19,
-     "pct": 55.9
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 8,
-     "was": 20,
-     "delta": -12,
-     "pct": -60
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 661,
-     "was": 734,
-     "delta": -73,
-     "pct": -9.9
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 2,
-     "was": 0,
-     "delta": 2,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 97,
-     "was": 69,
-     "delta": 28,
-     "pct": 40.6
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 821,
-     "was": 857,
-     "delta": -36,
-     "pct": -4.2
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Washington's feed posted 36 fewer alerts than in November, 4% down. Roadwork alerts moved the most, −73."
+   "crash": 53,
+   "crashRank": 17,
+   "closure": 8,
+   "closureRank": 36,
+   "stories": [],
+   "coverageDays": 31
   },
   "WV": {
    "st": "WV",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 92,
-     "was": 89,
-     "delta": 3,
-     "pct": 3.4
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 92,
-     "was": 89,
-     "delta": 3,
-     "pct": 3.4
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "West Virginia's feed posted 3 more alerts than in November, 3% up. Roadwork alerts moved the most, +3."
+   "crash": 0,
+   "crashRank": 48,
+   "closure": 0,
+   "closureRank": 51,
+   "stories": [],
+   "coverageDays": 31
   },
   "WI": {
    "st": "WI",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 178,
-     "was": 183,
-     "delta": -5,
-     "pct": -2.7
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 433,
-     "was": 736,
-     "delta": -303,
-     "pct": -41.2
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 988,
-     "was": 1244,
-     "delta": -256,
-     "pct": -20.6
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 1,
-     "was": 1,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 2,
-     "was": 0,
-     "delta": 2,
-     "pct": null
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 1602,
-     "was": 2164,
-     "delta": -562,
-     "pct": -26
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Wisconsin's feed posted 562 fewer alerts than in November, 26% down. Closure alerts moved the most, −303."
+   "crash": 178,
+   "crashRank": 6,
+   "closure": 433,
+   "closureRank": 2,
+   "stories": [],
+   "coverageDays": 31
   },
   "WY": {
    "st": "WY",
-   "rows": [
-    {
-     "l": "Crash alerts",
-     "t": "crash",
-     "now": 8,
-     "was": 8,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "Closure alerts",
-     "t": "closure",
-     "now": 10,
-     "was": 6,
-     "delta": 4,
-     "pct": 66.7
-    },
-    {
-     "l": "Roadwork alerts",
-     "t": "construction",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Weather alerts",
-     "t": "weather",
-     "now": 0,
-     "was": 0,
-     "delta": 0,
-     "pct": null
-    },
-    {
-     "l": "Hazard alerts",
-     "t": "hazard",
-     "now": 9,
-     "was": 4,
-     "delta": 5,
-     "pct": 125
-    },
-    {
-     "l": "Other alerts",
-     "t": "other",
-     "now": 8,
-     "was": 8,
-     "delta": 0,
-     "pct": 0
-    },
-    {
-     "l": "All alerts",
-     "t": "total",
-     "now": 35,
-     "was": 26,
-     "delta": 9,
-     "pct": 34.6
-    }
-   ],
-   "coverageDays": 31,
-   "coverageDaysPrev": 30,
-   "why": "Wyoming's feed posted 9 more alerts than in November, 35% up. Hazard alerts moved the most, +5."
+   "crash": 8,
+   "crashRank": 35,
+   "closure": 10,
+   "closureRank": 33,
+   "stories": [],
+   "coverageDays": 31
   }
  },
  "checks": [
@@ -4681,9 +1755,120 @@
   {
    "name": "national other: movers add up to the change",
    "ok": true
+  },
+  {
+   "name": "Carlin Tunnel: crash to traffic moving is 30 hours 53 minutes",
+   "ok": true,
+   "detail": 1853
+  },
+  {
+   "name": "California has the most closure alerts of any state",
+   "ok": true
+  },
+  {
+   "name": "AL: the top crash road count is at most the state's crash count",
+   "ok": true
+  },
+  {
+   "name": "FL: the top crash road count is at most the state's crash count",
+   "ok": true
+  },
+  {
+   "name": "VA: the top crash road count is at most the state's crash count",
+   "ok": true
+  },
+  {
+   "name": "CA: the top crash road count is at most the state's crash count",
+   "ok": true
+  },
+  {
+   "name": "KY: the top crash road count is at most the state's crash count",
+   "ok": true
+  },
+  {
+   "name": "WI: the top crash road count is at most the state's crash count",
+   "ok": true
+  },
+  {
+   "name": "OR: the top crash road count is at most the state's crash count",
+   "ok": true
   }
  ],
  "feedGaps": {
   "NM": "MileCheck's daily copy for New Mexico covers 28 of the 31 days in December, so its counts can run low."
- }
+ },
+ "stories": [
+  {
+   "id": "carlin",
+   "date": "Dec. 11 to 12",
+   "place": "I-80, Carlin Tunnels, Nevada",
+   "sources": [
+    "https://www.fox5vegas.com/2026/12/15/i-80-traffic-moves-through-carlin-area-hours-of-service-waiver-ends/",
+    "https://www.rustourismnews.com/2026/12/12/nevada-i-80-closed-in-both-directions-after-carlin-tunnel-fire/"
+   ],
+   "data": "Nevada’s feed posted 48 closure alerts (20th most of 53) and 17 crash alerts in December. MileCheck keeps one copy of each state feed a day, so it cannot time this closure to the hour. The closing and reopening times above are from the reports."
+  },
+  {
+   "id": "border",
+   "date": "Dec. 13 and 20",
+   "place": "Eagle Pass, Texas, and Tecate, California",
+   "sources": [],
+   "data": null
+  },
+  {
+   "id": "ab",
+   "date": "Dec. 21",
+   "place": "Highway 2, Leduc to Calgary, Alberta",
+   "sources": [
+    "https://globalnews.ca/news/12201808/alberta-snowfall-qeii-tow-ban-december-21/"
+   ],
+   "data": "Alberta’s feed posted 27 closure alerts and 10 crash alerts in December. 511 Alberta publishes few crash alerts, so that count runs low."
+  },
+  {
+   "id": "iowa",
+   "date": "Dec. 22 to 24",
+   "place": "I-80 and I-35, Iowa",
+   "sources": [
+    "https://wowt.com/2026/12/23/i-80-i-35-closed-iowa-winter-storm-makes-travel-dangerous/",
+    "https://www.kuow.org/npr-news/2026-12-23/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel"
+   ],
+   "data": "Iowa’s feed posted 109 closure alerts (10th most of 53) and 3 crash alerts in December. Iowa’s feed posts almost no crash alerts, so its crash count runs low."
+  },
+  {
+   "id": "alaska",
+   "date": "Dec. 23",
+   "place": "Seward, Hope and Richardson Highways, Alaska",
+   "sources": [
+    "https://www.alaskasnewssource.com/2026/12/23/part-seward-highway-closed-due-heavy-snow/"
+   ],
+   "data": "Alaska’s feed posted 5 closure alerts in December. The feed is thin, so most of these closures are not in our archive."
+  },
+  {
+   "id": "ne",
+   "date": "Dec. 24",
+   "place": "New York and the Northeast",
+   "sources": [
+    "https://www.kuow.org/npr-news/2026-12-23/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel"
+   ],
+   "data": "New York’s feed posted 56 closure alerts (17th most of 53) and 39 crash alerts in December."
+  },
+  {
+   "id": "bc",
+   "date": "Dec. 24",
+   "place": "British Columbia coast",
+   "sources": [
+    "https://www.ctvnews.ca/vancouver/article/heavy-snowfall-hampers-travel-on-major-bc-highways-on-christmas-eve/"
+   ],
+   "data": "British Columbia’s feed posted 5,059 weather alerts in December, 652 of them on Highway 16."
+  },
+  {
+   "id": "sierra",
+   "date": "Dec. 30 to Jan. 2",
+   "place": "I-80 and US-50, Sierra Nevada, California",
+   "sources": [
+    "/blog/new-years-eve-2026.html"
+   ],
+   "data": "California’s feed posted 881 closure alerts (1st most of 53) and 313 crash alerts in December. That is the most closure alerts of any state."
+  }
+ ]
 }
