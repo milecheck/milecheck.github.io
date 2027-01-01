@@ -75,7 +75,7 @@
           <h2>How it works</h2>
           <ol class="cb-list">
             <li>Tell us about your store.</li>
-            <li>We email you three board designs. Pick the one you like and sign a short agreement.</li>
+            <li>Within 2 business days, we email you three board designs. Pick the one you like and sign a short agreement.</li>
             <li>We set up your board and send you a test link with directions for your TV.</li>
             <li><!-- offer:invoice -->When it looks right on your TV, we send the invoice, $9.99 a month or $99 a year. Once you pay, your live link is turned on right away, or within 24 hours.<!-- /offer --></li>
           </ol>
@@ -91,21 +91,22 @@
         <div class="cb-ask" id="ask">
           <h2>Get a board for your store</h2>
           <form id="cb-form">
-            <div class="w"><label for="cb-store">Store name</label><input id="cb-store" required maxlength="100" autocomplete="organization"></div>
+            <div><label for="cb-store">Store name</label><input id="cb-store" required maxlength="100" autocomplete="organization"></div>
+            <div><label for="cb-more-q">How many stores</label><select id="cb-more-q"><option value="1">Just one</option><option value="2-5">2 to 5</option><option value="6-20">6 to 20</option><option value="21+">More than 20</option></select></div>
             <div><label for="cb-name">Your name</label><input id="cb-name" required maxlength="80" autocomplete="name"></div>
             <div><label for="cb-phone">Phone</label><input id="cb-phone" type="tel" required maxlength="40" autocomplete="tel"></div>
             <div class="w"><label for="cb-email">Email</label><input id="cb-email" type="email" required maxlength="254" autocomplete="email"></div>
-            <div><label for="cb-addr">Highway and exit</label><input id="cb-addr" required maxlength="120" placeholder="I-84 exit 182"></div>
+            <div><label for="cb-hwy">Highway</label><input id="cb-hwy" required maxlength="40" placeholder="I-84"></div>
+            <div><label for="cb-exit">Exit or mile marker</label><input id="cb-exit" required maxlength="40" placeholder="182 or MP 182"></div>
             <div><label for="cb-town">Town and state</label><input id="cb-town" required maxlength="80" placeholder="Hermiston, OR"></div>
             <div><label for="cb-tv">TV brand</label><select id="cb-tv" required><option value="">Choose one</option><option>Samsung</option><option>LG</option><option>Sony</option><option>Vizio</option><option>TCL</option><option>Hisense</option><option>Fire TV</option><option>Roku TV</option><option>Other</option><option>Not sure</option><option>No TV yet</option></select></div>
-            <div><label for="cb-more-q">How many stores</label><select id="cb-more-q"><option value="1">Just one</option><option value="2-5">2 to 5</option><option value="6-20">6 to 20</option><option value="21+">More than 20</option></select></div>
             <p class="w cb-bill"><!-- offer:bill -->You don't pay until your board works on your TV.<!-- /offer --></p>
             <button type="submit" id="cb-submit" class="cb-go w">Send me three designs</button>
             <p class="w cb-msg" id="cb-msg" role="status"></p>
           </form>
           <div id="cb-done" role="status" tabindex="-1" hidden>
             <h3>Got it, <span id="cb-done-name"></span>.</h3>
-            <p>We'll email three designs for your <b id="cb-done-store"></b> board to <b id="cb-done-email"></b>. Reply with your favorite.</p>
+            <p>Within 2 business days, we'll email three designs for your <b id="cb-done-store"></b> board to <b id="cb-done-email"></b>. Reply with your favorite.</p>
           </div>
         </div>
       </div>
@@ -330,7 +331,7 @@
 
     if (venue) $('cb-store').value = venue;
 
-    // Requests land in the Worker's `venue` list. Highway and exit go in the street field, which the list already has.
+    // Requests land in the Worker's `venue` list. Field names match branch store-request-alert-2027-01-01.
     function v(id){ return $(id).value.trim(); }
     var form = $('cb-form'), msg = $('cb-msg'), btn = $('cb-submit'), label = btn.textContent;
     var src = q.get('utm_source') || q.get('src'), camp = q.get('utm_campaign');
@@ -351,11 +352,11 @@
           list: 'venue',
           email: v('cb-email'),
           name: v('cb-store'),
-          comments: ['board request', 'tv: ' + v('cb-tv'), 'road: ' + v('cb-addr'), 'town: ' + v('cb-town'),
+          comments: ['board request', 'tv: ' + v('cb-tv'), 'road: ' + v('cb-hwy') + ' exit ' + v('cb-exit'), 'town: ' + v('cb-town'),
                      'contact: ' + v('cb-name'), 'phone: ' + v('cb-phone'), 'stores: ' + v('cb-more-q'),
                      slug ? 'store link: ' + slug : '', 'board: ' + board].filter(Boolean).join(' · ').slice(0, 500),
-          venue: { contact: v('cb-name'), store: v('cb-store'), brand: '', street: v('cb-addr'), city: town[0].trim(),
-                   state: (town[1] || '').trim().slice(0, 20), zip: '', stores: v('cb-more-q'), phone: v('cb-phone'), board: board },
+          venue: { contact: v('cb-name'), store: v('cb-store'), highway: v('cb-hwy'), exit: v('cb-exit'), tv: v('cb-tv'), city: town[0].trim(),
+                   state: (town[1] || '').trim().slice(0, 20), stores: v('cb-more-q'), phone: v('cb-phone'), board: board },
           source: source
         })
       }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
