@@ -8,7 +8,7 @@ on:
   # Also when the rules change on main, so the saved answers match them without waiting for the next scheduled run (2026-12-23).
   push:
     branches: [main]
-    paths: ['scripts/bake-pass-status.mjs', 'assets/pass-answer.js']
+    paths: ['scripts/bake-pass-status.mjs', 'assets/pass-answer.js', 'scripts/bake-answers.mjs', 'assets/corridor-answer.js', 'assets/grapevine-now.js']
 permissions:
   contents: write
 concurrency: pass-status
@@ -20,7 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node --test scripts/pass-answer.test.mjs scripts/road-today.test.mjs
+      - run: node --test assets/corridor-answer.test.cjs scripts/answer-first.test.mjs
       - run: node scripts/bake-pass-status.mjs
+      # The answer under the title on the busiest interstate and camera pages (2026-12-31).
+      - run: node scripts/bake-answers.mjs || echo "::warning::answers bake failed, pages keep the last reading"
       # Road conditions today pages (2026-12-11; add a state to the git add line below when data/road-today.json gets one): save a fresh reading for readers whose browser can't reach the live feed.
       # The pages re-read the feed live in the browser; this saved copy only shows (with an orange "Last updated") when that fails.
       - run: node scripts/gen-road-today-pages.mjs --bake || echo "::warning::road-today bake failed, pages keep the last saved reading"
@@ -30,7 +33,7 @@ jobs:
         run: |
           git config user.name "milecheck-bot"
           git config user.email "info@milecheckapp.com"
-          git add passes chains-required-* data/road-today-saved.json "road-conditions/oregon/*/index.html" "road-conditions/washington/*/index.html"
+          git add passes corridors cameras chains-required-* data/road-today-saved.json "road-conditions/oregon/*/index.html" "road-conditions/washington/*/index.html"
           git diff --cached --quiet && exit 0
           git commit -m "Pass status refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase --autostash origin main && git push origin HEAD:main

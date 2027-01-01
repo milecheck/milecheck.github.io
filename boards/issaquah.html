@@ -140,7 +140,7 @@
 <meta name="robots" content="noindex,follow">
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&!h.includes(location.hostname)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
     <span class="dot"></span>
-    <div><div class="host" id="host">Demo venue</div><div class="pow">powered by MileCheck</div></div>
+    <div><div class="host" id="host">Demo venue</div><div class="pow">powered by MileCheck &middot; Cameras courtesy of WSDOT</div></div>
     <div class="hspace">
       <div class="live"><i></i>LIVE</div>
       <div class="clock"><span id="clock">--:--</span><small id="dateline">&nbsp;</small></div>
@@ -186,7 +186,7 @@
 
   <footer>
     <div class="ad">
-      <span class="adtag" id="adtag">SPONSOR</span>
+      <span class="adtag" id="adtag">SAMPLE STORE AD</span>
       <span class="adtxt" id="adtxt">&nbsp;</span>
     </div>
     <div class="qr">
@@ -214,12 +214,10 @@ const CAMS = [
   {n:60.5, mp:'MP 60.5', nm:'Lake Keechelus Dam',      u:'https://images.wsdot.wa.gov/sc/090VC06050.jpg'},
 ];
 
-// One advertiser per month is the real model; rotating here so the demo shows
-// what the slot looks like sold.
-const ADS = [
-  'Demo sponsor — chains, wipers and tire checks',
-  'Demo sponsor — a chain fitter near the pass',
-  'Demo sponsor — a diner two blocks away',
+const ADS = [ // sample store ads: the strip is for the store's own specials
+  'Tire chains and washer fluid in stock',
+  'Hot coffee and breakfast sandwiches till 10',
+  "Your store's own specials go here",
 ];
 
 const $ = id => document.getElementById(id);
@@ -344,14 +342,15 @@ else { nextCam(); setInterval(nextCam, DWELL); }
 /* ---------- house card ---------- */
 // ?house=Hot breakfast until 10:30|Showers available
 // The store's own lines, set from the board link. Up to 3, 70 chars each, rendered as
-// text only. They alternate with the sponsor line under an "IN THE STORE" tag.
+// text only. They alternate with the sample ads under an "IN THE STORE" tag.
 const HOUSE = (new URLSearchParams(location.search).get('house') || '')
   .split('|').map(s => s.trim().slice(0, 70)).filter(Boolean).slice(0, 3);
 const ROTATION = [];
-ADS.forEach((t, i) => { ROTATION.push({t, house:false}); if (HOUSE.length) ROTATION.push({t: HOUSE[i % HOUSE.length], house:true}); });
+if (HOUSE.length) HOUSE.forEach(t => ROTATION.push({t, house:true}));
+else ADS.forEach(t => ROTATION.push({t, house:false}));
 let ai=-1;
 function nextAd(){ai=(ai+1)%ROTATION.length;const r=ROTATION[ai];const e=$('adtxt');e.textContent=r.t;
-  const tg=$('adtag');tg.textContent=r.house?'IN THE STORE':'SPONSOR';tg.classList.toggle('house',r.house);
+  const tg=$('adtag');tg.textContent=r.house?'IN THE STORE':'SAMPLE STORE AD';tg.classList.toggle('house',r.house);
   e.style.animation='none';void e.offsetWidth;e.style.animation='';}
 nextAd();setInterval(nextAd,20000);
 
