@@ -224,13 +224,16 @@
           else qc.textContent = 'Question ' + n + ' of 5 today. Ask a follow-up any time.';
         }
       }
+      var lastQ = '';
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var q = ta.value.trim();
         if (!q || go.disabled) return;
+        // The question before this one goes along, so "what about Stevens?" makes sense. Kept on this page only.
+        var before = lastQ; lastQ = q;
         go.disabled = true; out.hidden = false; out.innerHTML = 'Checking the DOT feeds<span class="mcs-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>';
         track('ask_roy_question', { variant: variant });
-        fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q }) })
+        fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q, previous: before }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
             // 12/29: the Worker sends a list of links and may send no sentence (j.text === ''). Older Workers send page only.
