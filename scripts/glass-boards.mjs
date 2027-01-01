@@ -37,10 +37,7 @@ export function build(name) {
   let map = one(s, /const now = Date\.now\(\) \/ 1e3;\n\s*const alerts = ([\s\S]*?)\.filter\(Boolean\);/, 'alert list', f)[1];
   if (map.split('kind: "alert",').length !== 2) throw new Error(`${f}: alert shape changed`);
   map = map.replace('kind: "alert",', 'kind: "alert", lo, hi, type,');
-  // the old boards miss "SR 410 is closed" when the report does not also say road, highway or avalanche
-  const was = 'const full = r["is-full-closure"] === true || isFullClose(t);';
-  if (map.split(was).length !== 2) throw new Error(`${f}: closure rule changed`);
-  map = map.replace(was, 'const full = r["is-full-closure"] === true || isFullClose(t) || r["event-type-id"] === "CL" && /\\b(?:is|are|remains?|still) closed\\b/i.test(t) && !PARTIAL_RE.test(t);');
+  if (map.split('const full = isFullClose(t, r["is-full-closure"] === true);').length !== 2) throw new Error(`${f}: closure rule changed`);
   const ga = one(fs.readFileSync('boards/sr410-enumclaw.html', 'utf8'), /<!-- ga4 -->[\s\S]*?<\/script><script>[\s\S]*?<\/script>/, 'GA4 tag', 'boards/sr410-enumclaw.html')[0];
   return `<!DOCTYPE html>
 <html lang="en">
