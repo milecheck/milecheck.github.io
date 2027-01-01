@@ -28,7 +28,7 @@ test('chain rules', async () => {
   let b = await board([rep({ 'restriction-one': 'Chains required on all vehicles except all-wheel drive.' })], []); assert.match(b.b2.innerHTML, /CHAINS REQUIRED/); assert.match(b.b2.className, /\ba\b/);
   b = await board([rep({ 'restriction-one': 'Traction Tires Advised, Oversize Vehicles Prohibited.' })], []); assert.match(b.b2.innerHTML, /TRACTION TIRES ADVISED/);
 });
-test('an old pass report is not shown as now', async () => { const b = await board([rep({ 'date-updated': ago(13) })], []); assert.match(b.b2.innerHTML, /CHAINS: LAST REPORT/); assert.doesNotMatch(b.rows.innerHTML + b.chain.innerHTML + b.wx.innerHTML + b.b2.innerHTML, /bare and wet|none posted|no recent/i); assert.doesNotMatch(b.stT.innerHTML, /33/); assert.match(b.rows.innerHTML, /Last report/); const c = await board([rep({ 'date-updated': ago(13), 'restriction-one': 'Chains required on all vehicles.' })], []); assert.match(c.b2.className, /\ba\b/); assert.match(c.b2.innerHTML, /Chains required then/); });
+test('an old pass report is not shown as now', async () => { const b = await board([rep({ 'date-updated': ago(13) })], []); assert.match(b.b2.innerHTML, /CHAINS: NOT POSTED BY WSDOT<\/b><span>[^<]*last posted/); assert.doesNotMatch(b.rows.innerHTML + b.chain.innerHTML + b.wx.innerHTML + b.b2.innerHTML, /bare and wet|none posted|no recent/i); assert.doesNotMatch(b.stT.innerHTML, /33/); assert.match(b.rows.innerHTML, /Last report/); const c = await board([rep({ 'date-updated': ago(13), 'restriction-one': 'Chains required on all vehicles.' })], []); assert.match(c.b2.className, /\ba\b/); assert.match(c.b2.innerHTML, /Chains required then/); });
 test('a feed that is down never reads as calm', async () => { for (const x of [{ fail: true }, { source_status: 'unavailable' }, { source_status: 'partial' }]) { const b = await board([rep()], [], x); assert.match(b.b1.innerHTML, /REPORTS UNAVAILABLE/, JSON.stringify(x)); assert.doesNotMatch(b.inc.innerHTML + b.b2.innerHTML, /Nothing posted|NONE POSTED|NO DELAYS/); } });
 
 const ore = (x) => ({ 'location-name': 'CABBAGE HILL EB', 'road-surface-condition': 'Spots of ice', 'driving-restriction': 'A', comments: 'Carry chains or traction tires.', 'air-temperature': 32, 'entry-time': ago(1), ...x });
@@ -57,7 +57,7 @@ test('roadwork outside its posted hours', async () => {
 });
 test('a road closed for winter says so for road, chains and weather, and the open stretch does not', async () => {
   const b = await board([rep({ 'date-updated': ago(60) }), rep({ 'location-name': 'Chinook Pass SR 410', 'restriction-one': 'Closed for the season', 'road-surface-condition': 'SR 410 Chinook Pass is closed for the season.', 'date-updated': ago(500) })], []);
-  assert.match(b.chain.innerHTML, /Chinook Pass<\/b><i>Road, chains and weather[^]*Closed for winter/); assert.match(b.chain.innerHTML, /Greenwater to Crystal<\/b><i>No newer report from WSDOT/);
+  assert.match(b.chain.innerHTML, /Chinook Pass<\/b><i>Road, chains and weather[^]*Closed for winter/); assert.match(b.chain.innerHTML, /Greenwater to Crystal<\/b><i>Not posted by WSDOT since then/);
 });
 test('no town shows a bare "No report"', async () => { const b = await board([rep()], []); assert.doesNotMatch(b.rows.innerHTML, />No report</); assert.match(b.rows.innerHTML, /No WSDOT surface report here/); });
 test('work that starts later is scheduled, not a delay now', async () => {
@@ -66,3 +66,12 @@ test('work that starts later is scheduled, not a delay now', async () => {
   b = await board([rep()], [work(`Lanes close beginning Sunday, ${was}, and again ${d}.`)]); assert.match(b.b3.innerHTML, /DELAY TIME NOT POSTED/);
 });
 test('an Oregon town shows its own road report', async () => { const b = await board([ore(), ore({ 'location-name': 'PENDLETON', 'road-surface-condition': 'Bare/Dry', 'driving-restriction': '0', comments: '' })], [], {}, 'i84-pendleton'); assert.match(b.rows.innerHTML, /Pendleton[^]*?Bare and dry/); });
+test('a closure on the pass drops its surface reading, and only then', async () => {
+  let b = await board([rep()], [close(46, 57, 'The road is closed in both directions.')]); assert.doesNotMatch(b.rows.innerHTML + b.chain.innerHTML, /Bare and wet/); assert.match(b.rows.innerHTML, /Closure posted/);
+  b = await board([rep()], []); assert.match(b.rows.innerHTML, /Bare and wet/);
+  b = await board([rep({ 'restriction-one': 'Pass is closed.' })], []); assert.doesNotMatch(b.rows.innerHTML + b.chain.innerHTML, /Bare and wet/);
+});
+test('the day work ends comes first', async () => {
+  const b = await board([rep()], [work('Lanes will close nightly beginning Sunday, Dec. 13. These closures will continue nightly Sunday through Thursday through early Jan. 2027. Follow signs.')]);
+  assert.match(b.inc.innerHTML, /Through early Jan\. 2027\. Lanes will close/);
+});
