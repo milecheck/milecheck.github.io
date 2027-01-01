@@ -4,7 +4,7 @@
 // Runs in finish-pages.mjs after sky-search-page.mjs. A second run changes nothing.
 //   node scripts/gen-ask-roy-page.mjs
 import fs from 'node:fs';
-const V = '20261231-1', F = 'ask-roy/index.html', URL_ = 'https://milecheckapp.com/ask-roy/';
+const V = '20261231-2', F = 'ask-roy/index.html', URL_ = 'https://milecheckapp.com/ask-roy/';
 const TITLE = 'Ask Roy about road conditions | MileCheck';
 const DESC = 'Ask Roy about closures or chain controls. He also answers questions about pass conditions. Answers use live state DOT feeds and show the source and time.';
 const FAQ = [
@@ -24,7 +24,7 @@ swap(/<link rel="stylesheet" href="\/assets\/sky-search\.css\?v=[^"]*">/, `<link
 swap(/<style>\s*\.srch\{[\s\S]*?<\/style>\n?/, '');
 const org = { '@type': 'Organization', '@id': 'https://milecheckapp.com/#org', name: 'MileCheck', url: 'https://milecheckapp.com/' };
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': URL_ + '#webpage', url: URL_, name: 'Ask Roy about road conditions', alternateName: 'Ask Roy', description: DESC, publisher: org },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': URL_ + '#webpage', url: URL_, name: 'Ask Roy about road conditions', alternateName: 'Ask Roy', description: DESC, publisher: org, dateModified: '2026-12-31' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 if (!s.includes('application/ld+json')) throw new Error('no JSON-LD in /search/');

@@ -1,0 +1,52 @@
+/* mile-page.css: /what-mile-marker-am-i-at/ and /what-highway-am-i-on/ in the sky look (Leah, 2026-12-31). Loaded after sky-page.css. */
+.sky-band{height:560px}
+#main-content.mk{max-width:820px;padding:44px 20px 6px}
+#main-content.mk h1{margin:0 0 10px;min-height:0;max-width:none}
+.mk [hidden]{display:none!important}
+.mk .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.mk-lede{font-size:19px;line-height:1.5;margin:0 0 22px;max-width:34em;color:var(--sky-ink)}
+.mk-box{background:#fff;border-radius:22px;padding:22px;margin:0 0 16px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(11,20,32,.12),0 16px 40px rgba(11,20,32,.2)}
+.mk button,.mk-acts a{font:600 16px/1.25 'IBM Plex Sans',system-ui,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:14px;cursor:pointer;box-sizing:border-box}
+#locate{min-height:60px;width:100%;font-size:18px;background:var(--sky-ink);color:#fff}
+#locate:disabled{background:#4c5a66;cursor:wait}
+.mk a:focus-visible,.mk button:focus-visible,.mk summary:focus-visible{outline:3px solid #1769d1;outline-offset:2px}
+#location-status{margin:14px 0 0;font-size:17px;line-height:1.45;color:var(--sky-ink)}#location-status:empty{display:none}
+#location-status a{display:inline-block;padding:6px 0;color:#0f5f8a;font-weight:600}
+.marker-note{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--sky-soft)}
+#marker-choices{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+#marker-choices a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:8px 16px;border-radius:14px;background:#e6f0f6;color:var(--sky-ink);font-size:17px;font-weight:600;text-decoration:none!important}
+#marker-choices a::after{content:"\203A";font-size:22px;color:#0f5f8a}
+/* the answer */
+.mk-ans{color:var(--sky-ink)}.mk-ans p{margin:0}
+#main-content .mk-ans .eyebrow{font:600 16px/1.4 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--sky-soft)}
+#marker-road{font-size:22px;line-height:1.25;font-weight:700}
+.marker-sign{display:flex;align-items:baseline;gap:12px;margin:4px 0 2px}
+.marker-sign small{font-size:clamp(20px,5vw,26px);font-weight:700;color:var(--sky-soft)}
+.marker-sign strong{font-size:clamp(68px,19vw,104px);line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mk-hwy #marker-road{font-size:clamp(28px,7vw,40px)}.mk-hwy .marker-sign strong{font-size:clamp(52px,14vw,76px)}
+#marker-distance,#street-near{font-size:16px;line-height:1.45;color:var(--sky-soft)}
+#street-road{font-size:clamp(30px,7.4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:4px 0 6px;overflow-wrap:anywhere}
+#street-cross{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 12px}
+.mk-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mk-acts>*{display:inline-flex;align-items:center;background:#e6f0f6;color:var(--sky-ink);text-decoration:none!important}
+#marker-copied,#street-copied{font-size:15px;color:var(--sky-soft);margin-top:8px}#marker-copied:empty,#street-copied:empty{display:none}
+body.found .mk-lede,body.found .marker-note{display:none}
+body.found #main-content.mk h1{font-size:clamp(26px,3.4vw,36px);margin-bottom:16px}
+body.found #locate{order:2;min-height:48px;margin-top:16px;font-size:16px;background:none;color:#0f5f8a;box-shadow:inset 0 0 0 1px #b9c9d3}
+/* next links and the one app line */
+#marker-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}
+#marker-next a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;box-sizing:border-box;padding:10px 18px;border-radius:18px;background:#fff;box-shadow:var(--sky-shadow);color:var(--sky-ink);font-size:16px;line-height:1.3;font-weight:600;text-decoration:none}
+#marker-next a::after{content:"\203A";font-size:22px;line-height:1;color:#0f5f8a}
+#marker-app-box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 16px;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.9);box-shadow:var(--sky-shadow)}
+#marker-app-box a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:#0f5f8a}
+#marker-app-box p{margin:0;font-size:15px;line-height:1.4;color:var(--sky-soft)}
+/* reading */
+.marker-details,.mk-links,.mk .mc-guide{background:#fff;border-radius:18px;box-shadow:var(--sky-shadow);box-sizing:border-box;margin:0 0 16px!important;max-width:none!important;font-family:inherit!important;color:var(--sky-soft)!important}
+.marker-details{padding:4px 20px}.marker-details summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:17px;font-weight:600;color:var(--sky-ink);cursor:pointer;list-style:none}
+.marker-details summary::-webkit-details-marker{display:none}.marker-details summary::after{content:"+";font-size:22px;color:#0f5f8a}.marker-details[open] summary::after{content:"\2212"}
+.marker-details p{margin:0 0 12px;font-size:16px;line-height:1.55}.marker-details a{display:inline-block;padding:10px 0;color:#0f5f8a;font-weight:600}
+.mk-links{padding:14px 20px}.mk-links p{margin:0!important;padding:0!important;max-width:none!important;font:400 16px/1.5 'IBM Plex Sans',system-ui,sans-serif!important;color:var(--sky-soft)!important}
+.mk-links p+p{margin-top:6px!important}.mk-links a{display:inline-block;padding:10px 0;color:#0f5f8a!important;font-weight:600!important}
+.mk .mc-guide{padding:24px 26px 12px!important;font-size:17px!important}.mk .mc-guide h2{font-family:Fraunces,Georgia,serif!important;font-size:26px!important;line-height:1.2!important;color:var(--sky-ink)!important;margin:26px 0 8px!important}.mk .mc-guide h2:first-of-type{margin-top:0!important}
+.mk .mc-guide a{color:#0f5f8a!important}.mk .mc-guide strong{color:var(--sky-ink)}
+@media(max-width:640px){#main-content.mk{padding-top:28px}.mk-lede{font-size:17px}.mk-box{padding:16px}.mk .mc-guide{padding:20px 18px 8px!important}.mk-acts>*{flex:1 1 auto;justify-content:center}}
