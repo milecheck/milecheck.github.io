@@ -104,3 +104,9 @@ test('the shipping range holds the published average and both real quotes', () =
   const [lo, hi] = calc({ miles: 2500 }).shipRange;
   for (const q of [1406, 1735, 2150]) assert.ok(q >= lo && q <= hi, q);
 });
+
+test('the article keeps the sky look and has one app prompt', () => {
+  assert.equal(page.split('sky-article.css').length, 2);
+  assert.equal(page.split('class="sky-band"').length, 2);
+  assert.equal(page.split('class="article-cta"').length, 2);
+});
