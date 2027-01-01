@@ -4,7 +4,7 @@
 // Runs in finish-pages.mjs after sky-search-page.mjs. A second run changes nothing.
 //   node scripts/gen-ask-roy-page.mjs
 import fs from 'node:fs';
-const V = '20261231-1', F = 'ask-roy/index.html', URL_ = 'https://milecheckapp.com/ask-roy/';
+const V = '20261231-2', F = 'ask-roy/index.html', URL_ = 'https://milecheckapp.com/ask-roy/';
 const TITLE = 'Ask Roy about road conditions | MileCheck';
 const DESC = 'Ask Roy about closures or chain controls. He also answers questions about pass conditions. Answers use live state DOT feeds and show the source and time.';
 const FAQ = [
