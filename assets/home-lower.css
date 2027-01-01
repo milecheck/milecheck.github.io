@@ -49,8 +49,7 @@ body>main>section.home-report{position:relative;padding:44px 0 0;background:#edf
 #for-business{padding:72px 0 0}
 #for-business .mp-sub{font-size:18px;line-height:1.55;color:var(--hi2);max-width:46em}
 #for-business .linklist{border:0;margin-top:26px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-#for-business .linkrow{position:relative;grid-column:span 2;display:flex;flex-direction:column;gap:0;align-items:flex-start;border:0;border-radius:22px;background:#fff;padding:22px 22px 24px;box-shadow:var(--card);transition:transform .2s ease-out,box-shadow .2s ease-out}
-#for-business .linkrow:nth-child(-n+2){grid-column:span 3}
+#for-business .linkrow{position:relative;grid-column:span 3;display:flex;flex-direction:column;gap:0;align-items:flex-start;border:0;border-radius:22px;background:#fff;padding:22px 22px 24px;box-shadow:var(--card);transition:transform .2s ease-out,box-shadow .2s ease-out}
 #for-business .linkrow>svg{width:44px;height:44px;box-sizing:border-box;border-radius:13px;padding:10px;background:linear-gradient(#d5e9f4,#b3d3e4);color:#133c52;margin-bottom:14px}
 #for-business .tag{font:600 15px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:#0f5f8a}
 #for-business .linkrow h3{font-size:23px;font-weight:600;line-height:1.2;margin-top:2px;color:var(--hi)}#for-business .linkrow:hover h3{text-decoration:none}
@@ -104,7 +103,7 @@ body:has(#our-story:not([style*="none"])) .site-footer{margin-top:0}
 
 @media(max-width:1000px){
   #pricing .container{display:block;padding:40px 36px 130px!important}#pricing .plan-grid.plan-compact{margin-top:26px}
-  #for-business .linkrow,#for-business .linkrow:nth-child(-n+2){grid-column:span 3}#for-business .linkrow:last-child{grid-column:1/-1}
+  
   #dash-display .roy-grid>div{padding:30px 30px 34px}
 }
 @media(max-width:760px){#dash-display .roy-grid{grid-template-columns:minmax(0,1fr)}#dash-display .roy-grid>img{min-height:0;height:auto!important}}
@@ -114,7 +113,7 @@ body:has(#our-story:not([style*="none"])) .site-footer{margin-top:0}
   #faq .faq-list{padding:4px 20px;border-radius:22px}.faq-item summary{font-size:17px}
   #pricing .container{border-radius:26px;padding:32px 20px 110px!important;background-image:url(/assets/home/night-sm.webp)}
   #pricing .plan{padding:18px 14px 14px}#pricing .plan-main{padding:17px 13px 13px}#pricing .plan-name{font-size:15px}#pricing .num small{font-size:15px}#pricing .plan .btn{padding:0 6px;font-size:15px}
-  #for-business .linklist{grid-template-columns:minmax(0,1fr);gap:10px}#for-business .linkrow,#for-business .linkrow:nth-child(-n+2),#for-business .linkrow:last-child{grid-column:1;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:18px 44px 18px 16px}
+  #for-business .linklist{grid-template-columns:minmax(0,1fr);gap:10px}#for-business .linkrow{grid-column:1;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:18px 44px 18px 16px}
   #for-business .linkrow>svg{grid-row:1/3;margin:0}#for-business .linkrow>.tag{grid-column:2}#for-business .linkrow>span:not(.tag):not(.go){grid-column:2}#for-business .linkrow h3{font-size:20px}#for-business .go{right:16px;top:20px}
   #dash-display .roy-grid{border-radius:24px}#dash-display .roy-grid>div{padding:24px 20px 26px}
   #subscribe .mc-signup-inner{border-radius:26px;padding:34px 18px 110px;background-image:url(/assets/home/sky-sm.webp)}#subscribe .mc-sub{font-size:17px}

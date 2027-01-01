@@ -1,0 +1,66 @@
+/* home-calm.css: fewer, evenly spaced homepage sections, Roy near the top, and a shorter Story page
+   (Leah, 2026-12-31: "i want roy higher and the page to be a bit redesigned, its clunky as you scroll down further").
+   Homepage only. Loaded last, by scripts/home-calm.mjs. */
+main,#subscribe{--gap:60px;--card:0 1px 0 rgba(11,20,32,.12),0 12px 32px rgba(11,20,32,.1)}
+.hs-maps{padding:var(--gap) 0 0;background:none}.hs-maps h2{font-size:clamp(30px,3.8vw,44px)}.hs-maps .hs-sub{margin:8px 0 20px;font-size:18px}
+
+/* Ask Roy */
+.hs-who a{display:inline-flex;align-items:center;min-height:44px;color:#0f5f8a;font-weight:600}
+body.roy-on .mcs-fab{opacity:0;pointer-events:none;transform:translateY(calc(100% + 24px))}
+
+/* maps: one list of extra links, closed until asked for */
+.hs-maps .more-guides{margin:12px 0 0}.hs-maps .more-guides summary{min-height:48px;display:inline-flex;align-items:center;gap:8px;font:600 17px var(--sans);letter-spacing:0;text-transform:none;color:#0f5f8a;cursor:pointer}
+.hs-maps .basics{margin:0;font-size:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 24px;background:#fff;border-radius:18px;padding:8px 24px;box-shadow:var(--card)}
+.hs-maps .basics a{display:block;padding:12px 0;font-size:16px;line-height:1.3;color:#0f5f8a;font-weight:600;text-decoration:none}.hs-maps .basics a::first-letter{text-transform:uppercase}
+
+/* the app and its price are one card */
+.hs-mini{padding:var(--gap) 0 0;background:none}.hs-mh h2{font-size:clamp(28px,3.4vw,40px)}.hs-mh{margin-bottom:16px}
+.hs-mini ul{border-radius:24px 24px 0 0;box-shadow:none;padding-inline:28px}
+#pricing{padding:0!important}
+#pricing .container{border-radius:0 0 24px 24px;padding:26px 28px 28px!important;background:#0a1d30;box-shadow:0 12px 32px rgba(11,20,32,.16);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+#pricing h2{font-size:clamp(22px,2.3vw,28px)!important}#pricing .price-lede{font-size:16px;line-height:1.5;margin-top:8px!important}
+#pricing .plan-grid.plan-compact{align-self:center}
+#pricing .plan,#pricing .plan-main{padding:16px;gap:4px;border-radius:18px}#pricing .num{font-size:30px}#pricing .plan .btn{margin-top:8px;box-shadow:none}
+
+/* business, with the dash display as its last card */
+#for-business,#faq,#subscribe{padding-top:var(--gap)!important}
+#for-business .linklist{margin-top:20px}
+#dash-display{padding:14px 0 0!important}
+#dash-display .roy-grid{grid-template-columns:300px minmax(0,1fr);border-radius:22px}
+#dash-display .roy-grid>img{min-height:0}
+#dash-display .roy-grid>div{padding:20px 26px 22px}
+#dash-display .section-label{font-size:15px;margin:0}#dash-display h2{font-size:23px;line-height:1.2}#dash-display .prose{font-size:16px;line-height:1.5;margin:6px 0 4px!important;max-width:56em}
+#dash-display .roy-grid .btn{min-height:44px;padding:0;background:none;box-shadow:none;color:#0f5f8a;font-size:16px;font-weight:600}
+#subscribe .mc-signup-inner{padding:40px 20px 100px}
+body .mc-hub{padding-top:60px}
+
+/* Story page */
+.hs-paper{display:flow-root;padding:40px clamp(22px,4.5vw,56px)}
+.hs-paper>p{max-width:none}
+.hs-meet{float:right;width:330px;margin:0 0 20px 40px;padding:22px 22px 20px;box-sizing:border-box;border-radius:20px;background:#edf4f7}
+.hs-meet img{display:block;width:auto;height:280px;margin:0 auto 12px}
+.hs-meet h2{font:600 30px/1.1 var(--serif);margin:0;color:var(--hi)}
+.hs-meet p{font-size:16px;line-height:1.55;margin:8px 0 0;color:var(--hi2)}
+.hs-meet a{display:inline-flex;align-items:center;min-height:44px;color:#0f5f8a;font-weight:600}
+.hs-one{margin-top:14px;background:#fff;border-radius:24px;box-shadow:var(--card);padding:32px clamp(22px,4.5vw,56px) 20px}
+.hs-one .hs-two{gap:10px 48px;margin:0;padding-bottom:26px;border-bottom:1px solid #dbe3e8}.hs-one .hs-box{padding:0;border-radius:0;box-shadow:none}
+.hs-one .hs-vh{font-size:clamp(26px,3vw,34px)!important;margin:26px 0 16px!important}
+.hs-one .hs-vals{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;padding:0;border-radius:0;box-shadow:none}
+.hs-one .hs-vals>div{grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:0;border:0;align-content:start}
+.hs-one .hs-vals p{grid-column:2;padding:0;font-size:16px}
+.hs-story{padding-bottom:8px}.hs-end{background:none;padding:36px 20px 0}
+
+@media(max-width:1000px){#pricing .container{display:block}#pricing .plan-grid.plan-compact{margin-top:18px}}
+@media(max-width:760px){#dash-display .roy-grid{grid-template-columns:minmax(0,1fr)}#dash-display .roy-grid>img{height:150px!important;object-position:50% 45%}#dash-display .roy-grid>div{padding:16px 18px 10px}#dash-display h2{font-size:20px}}
+@media(max-width:640px){
+  main,#subscribe{--gap:44px}
+  .hs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hs-tile{flex-direction:column;gap:10px;padding:14px}.hs-tile p{display:none}.hs-tile h3{font-size:16.5px;line-height:1.2}
+  .hs-mini ul{padding-inline:10px}#pricing .container{padding:22px 18px 20px!important;border-radius:0 0 24px 24px;background-image:none}
+  #pricing .plan,#pricing .plan-main{padding:14px 12px 12px}#pricing .plan-name{font-size:14px;white-space:nowrap}
+  #for-business .linklist{margin-top:18px}#dash-display{padding-top:10px!important}
+  body .mc-hub{padding-top:44px}
+  .hs-meet{float:none;width:auto;margin:0 0 22px;padding:16px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 14px;align-items:start}
+  .hs-meet img{height:138px;margin:0;grid-row:1/3}.hs-meet h2{font-size:25px;padding-top:4px}.hs-meet p{font-size:16px}.hs-meet p+p,.hs-meet a{grid-column:1/-1}
+  .hs-one{padding:24px 20px 14px}.hs-one .hs-vals{grid-template-columns:minmax(0,1fr);gap:22px}.hs-box h3{font-size:22px}.hs-one .hs-two{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){body.roy-on .mcs-fab{transition:none}}
