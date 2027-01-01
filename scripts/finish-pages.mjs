@@ -25,6 +25,7 @@ const STEPS = [
   ...(PAGES_ONLY ? [] : ['build-search-index.mjs', 'build-sitemap.mjs']),
   'add-chain-coverage.mjs', // where chain alerts are unavailable (2026-12-31)
   'sky-road-pages.mjs', // /closures/ and state road conditions: her order and the sky look (2026-12-30). After every add-* step.
+  'sky-search-page.mjs', // /search/ and 404.html: the sky look (2026-12-31).
   'add-near-states.mjs', // state maps show alerts in every place in view (2026-12-31). After sky-road-pages.
   'add-skip-link.mjs', // "Skip to content" link after <body> (2026-12-01)
   'add-analytics.mjs',
