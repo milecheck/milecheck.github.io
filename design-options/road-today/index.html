@@ -1,0 +1,1187 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Road conditions today: phone mockup</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+<meta name="claude:search" content="MileCheck road conditions today pages, I-84 Oregon and Oregon by highway, phone mockup with sample data">
+<style>9..144,650&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+/* ============================================================
+   MileCheck — "Night Shift" design system (2026-08-27, applied
+   site-wide after Leah approved the homepage port). Dusk-and-
+   logbook language: paper ground, ink header/footer, Fraunces
+   serif display, IBM Plex Sans body, Plex Mono stamps/labels,
+   safety-yellow CTAs, squared corners, ruled hairlines.
+   Previously: the signage design system (2026-08-20 redesign)
+   Direction: the app's green milepost sign IS the brand. Type,
+   chips, buttons and dividers all borrow from US highway signage
+   (Barlow Condensed's letterforms descend from road-sign type),
+   on warm paper with asphalt-dark grounding — not a flat template.
+   Class names are a stable contract shared with android.html and
+   the inline sections of index.html; redefine, never rename.
+   ============================================================ */
+
+:root {
+  --paper: #f6f4ec;        /* logbook paper ground */
+  --surface: #FFFFFF;
+  --ink: #23261f;          /* logbook ink */
+  --ink-soft: #5c6156;
+  --ink-faint: #8a928c;
+  --line: #c9c6b8;         /* ruled hairline */
+  --sign: #31623f;         /* night-shift green */
+  --sign-deep: #264f32;
+  --live: #00C880;         /* the app's live-green, kept as accent */
+  --asphalt: #23261f;      /* dark sections = the ink */
+  --asphalt-2: #2b2e27;
+  --safety: #e8a013;       /* safety amber — CTAs */
+  --radius-sign: 6px;       /* Night Shift squares things off */
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono-stack: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  /* Single soft elevation shadow — replaces the "reflective sign border"
+     double-inset trick everywhere below. That trick read as a physical
+     road sign (a poster); this reads as a normal, friendly raised button. */
+  --shadow-sign: 0 1px 2px rgba(35,38,31,0.08);
+  --radius-soft: 2px;       /* buttons, chips, small controls — squared */
+}
+
+/* ===== Reset ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+/* Links inside body text must look like links (Leah 11/17, recurring). Zero-specificity
+   :where() so any page's own link styling still wins; only plain, class-less links in
+   running text change. Buttons, nav, footer and hub lists carry classes or sit outside. */
+:where(main, article) :where(p, li, td, dd, blockquote, figcaption) a:where(:not([class]):not([role="button"])) {
+  color: var(--sign);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+:where(main, article) :where(nav, footer, .mc-hub-g, .btns, .ds-btns) a:where(:not([class])) { text-decoration: none; color: inherit; }
+a:hover { opacity: 0.75; transition: opacity 0.15s; }
+
+ul { list-style: none; }
+
+img, svg { display: block; max-width: 100%; }
+
+.mono {
+  font-family: var(--mono-stack);
+  font-feature-settings: "tnum";
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Dashed centerline — the signature divider. Use sparingly. */
+.centerline,
+.hero::after {
+  height: 4px;
+  background: repeating-linear-gradient(90deg,
+    var(--safety) 0 26px, transparent 26px 58px);
+  border: none;
+  opacity: 0.9;
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1500; /* must beat page overlays (cam viewer 1100, A2HS 1200) so the open nav menu always wins */
+  background: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+/* hamburger base (some pages relied on their own copy of this; make it global) */
+.nav-toggle { display: none; background: none; border: 0; padding: 6px; cursor: pointer; line-height: 0; }
+/* 960px, not 760: the nine-item nav row needs ~950px at its desktop gap, so between 760 and 960
+   it wrapped onto two lines (verified at 770px). The homepage's own inline rule already uses 960. */
+@media (max-width: 960px) { .nav-toggle { display: inline-flex; align-items: center; } }
+
+/* dark header: force light chrome with enough specificity to beat per-page inline styles */
+.site-header .brand { color: var(--paper); }
+.site-header .primary-nav { color: rgba(246,244,236,0.82); }
+.site-header .primary-nav a:hover { color: #fff; }
+.site-header .nav-toggle svg { stroke: var(--paper); }
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.brand {
+  font-family: var(--body);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--paper);
+  text-transform: none;
+}
+
+.primary-nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.primary-nav a:hover { color: var(--ink); opacity: 1; }
+
+.primary-nav .nav-cta {
+  font-family: var(--mono-stack);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #23261f;
+  background: var(--safety);
+  border: 2px solid #fff;
+  border-radius: 0;
+  padding: 8px 16px;
+}
+
+.primary-nav .nav-cta:hover { background: #f0b336; opacity: 1; }
+
+/* ===== Hero ===== */
+.hero {
+  padding: 72px 0 48px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--mono-stack);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sign);
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 18px;
+}
+
+.hero-h1 {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.8vw, 56px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 20px;
+  max-width: 920px;
+  text-wrap: balance;
+}
+
+.hero-sub {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 600px;
+  margin-bottom: 24px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.hero-fineprint {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  letter-spacing: 0.2px;
+}
+
+.hero-fineprint .mono {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+/* — The hero sign device: the app's milepost sign, in CSS — */
+.hero-sign-scene {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  min-height: 380px;
+  padding-bottom: 0;
+}
+
+/* z:1 — the road paints OVER the post so the post reads as planted into
+   the asphalt, not lying on top of it (the post keeps z:0 below). */
+.hero-road {
+  z-index: 1;
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  bottom: 0;
+  height: 118px;
+  background: linear-gradient(180deg, var(--asphalt-2), var(--asphalt));
+  border-radius: 20px 20px 0 0;
+}
+.hero-road::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 52px;
+  height: 5px;
+  background: repeating-linear-gradient(90deg,
+    var(--safety) 0 34px, transparent 34px 78px);
+  opacity: 0.95;
+  border-radius: 3px;
+}
+
+.hero-sign {
+  position: relative;
+  z-index: 2;
+  background: var(--sign);
+  border-radius: var(--radius-sign);
+  box-shadow: var(--shadow-sign);
+  padding: 26px 44px 22px;
+  text-align: center;
+  color: #fff;
+  transform: rotate(-1.6deg);
+}
+
+.hero-sign-route {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  opacity: 0.92;
+  margin-bottom: 2px;
+}
+
+.hero-sign-mile {
+  font-family: var(--display);
+  font-size: 108px;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  font-feature-settings: "tnum";
+}
+
+.hero-sign-cap {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  opacity: 0.85;
+  margin-top: 8px;
+}
+
+.hero-sign-post {
+  position: relative;
+  z-index: 0;
+  width: 14px;
+  height: 132px;
+  margin-top: -6px;
+  background: linear-gradient(90deg, #99A19A, #C9CFC9 45%, #7E867F);
+  border-radius: 3px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  font-family: var(--mono-stack);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  transition: background 0.15s, color 0.15s, opacity 0.15s, transform 0.15s;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--sign);
+  border-color: var(--sign);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sign);
+}
+.btn-primary:hover {
+  background: var(--sign-deep);
+  border-color: var(--sign-deep);
+  opacity: 1;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  background: var(--ink);
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+/* ===== Stats block ===== */
+.stats {
+  padding-bottom: 4px;
+}
+
+.block-grid {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.block-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.block {
+  padding: 36px 28px;
+  border-right: 1px solid var(--line);
+}
+.block:last-child { border-right: none; }
+
+.block-label {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.block-value {
+  font-family: var(--mono-stack);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--sign);
+  margin-bottom: 10px;
+}
+.block-value.mono { font-family: var(--mono-stack); }
+.block-unit {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  margin-left: 4px;
+  letter-spacing: 0;
+}
+
+.block-secondary {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.block-tertiary {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.block-tertiary a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.block-tertiary a:hover { color: var(--ink); text-decoration-color: var(--ink); opacity: 1; }
+
+.ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+.ig-link:hover { opacity: 0.75; }
+.ig-icon {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Live indicator dot */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--live);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(0, 200, 128, 0.18);
+  animation: live-pulse 2s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(0, 200, 128, 0.18); }
+  50% { box-shadow: 0 0 0 6px rgba(0, 200, 128, 0.04); }
+}
+
+/* ===== Section labels & headings ===== */
+.section-label {
+  display: inline-block;
+  font-family: var(--mono-stack);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sign);
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 14px;
+}
+
+.section-h2 {
+  font-family: var(--display);
+  font-size: clamp(27px, 3.6vw, 40px);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 48px;
+  max-width: 820px;
+  text-wrap: balance;
+}
+
+/* ===== Audiences + Features (shared row pattern) ===== */
+.audiences,
+.features,
+.positioning,
+.story {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+}
+.positioning { padding-top: 12px; }
+.stats .block { padding-bottom: 20px; }
+
+.rows {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: none; }
+
+.row-num {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+  padding-top: 2px;
+}
+
+.row-body h3 {
+  font-family: var(--body);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-bottom: 10px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row-tag {
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--sign);
+  border: 1.5px solid var(--sign);
+  border-radius: 8px;
+  padding: 3px 8px 2px;
+}
+
+.row-text,
+.row-problem,
+.row-solution {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 640px;
+}
+
+.row-problem { margin-bottom: 6px; }
+.row-solution { color: var(--ink); }
+
+.trip-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-top: 16px;
+}
+
+/* ===== Positioning ===== */
+.positioning-body {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 760px;
+}
+
+/* ===== Pricing ===== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.tier {
+  padding: 36px 28px 40px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+}
+.tier:last-child { border-right: none; }
+
+.tier-name {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+}
+
+.tier-featured { background: #F2F7F1; box-shadow: inset 0 3px 0 var(--sign); }
+.tier-featured .tier-name { color: var(--sign); }
+
+.tier-price {
+  font-family: var(--display);
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tier-soon .tier-price {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  letter-spacing: 0;
+}
+
+.price-green { color: var(--sign); }
+
+.tier-period {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  letter-spacing: 0;
+  font-family: var(--body);
+}
+.tier-soon .tier-period { display: none; }
+
+.tier-meta {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.tier-features {
+  margin: 28px 0 0;
+  padding: 0;
+}
+
+.tier-features li {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tier-cta {
+  display: block;
+  margin-top: 28px;
+}
+
+.tier-fineprint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  margin-top: 14px;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+
+.tier-soon { opacity: 0.62; }
+
+/* ===== Story ===== */
+.story-body {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 760px;
+  margin-bottom: 16px;
+}
+.story-body:last-child { margin-bottom: 0; }
+
+/* ===== Download (final CTA) ===== */
+.download {
+  padding: 64px 0;
+}
+
+/* ===== Footer — asphalt ===== */
+.site-footer {
+  border-top: 4px solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--safety) 0 26px, transparent 26px 58px) 1;
+  padding: 44px 0 28px;
+  background: var(--asphalt);
+  color: #C8CFC9;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 20px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 18px;
+}
+
+.footer-col-brand { padding-right: 32px; }
+
+.footer-brand {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.footer-tagline {
+  font-size: 13px;
+  font-weight: 400;
+  color: #9AA59D;
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.footer-label {
+  font-family: var(--mono-stack);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7C877F;
+  margin-bottom: 10px;
+}
+
+.footer-list li {
+  font-size: 14px;
+  font-weight: 500;
+  color: #C8CFC9;
+  padding: 0;
+}
+
+/* Tap target: each footer link row is at least 44px tall (audit 2026-11-11). */
+.footer-list a { display: flex; align-items: center; min-height: 44px; }
+
+.footer-list a:hover { color: #FFFFFF; opacity: 1; }
+
+.footer-fineprint {
+  font-size: 11px;
+  font-weight: 500;
+  color: #7C877F;
+  letter-spacing: 0.2px;
+  line-height: 1.5;
+  max-width: 720px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  /* dark mobile dropdown — specificity beats the per-page inline .primary-nav blocks */
+  .site-header .primary-nav { background: var(--asphalt-2) !important; border-color: rgba(255,255,255,0.1) !important; box-shadow: 0 16px 36px rgba(0,0,0,0.4) !important; }
+  .site-header .primary-nav a { color: var(--paper) !important; border-bottom-color: rgba(255,255,255,0.08) !important; }
+  .site-header .primary-nav a.nav-cta { color: #23261f !important; }
+
+  /* Collapse the nav into the hamburger. The Night Shift pass assumed every page carried its
+     own "hide .primary-nav on mobile" block — the generated SEO pages (corridors, passes,
+     state/city cameras, guides) never did, so on phones the nav row spilled off the right edge
+     of the header and the whole page scrolled sideways (Leah, 2026-09-02, I-5 page). Making the
+     collapse global here fixes all ~140 pages at once. Guarded with :has(.nav-toggle) so a page
+     with no hamburger button is never left with a hidden, unopenable menu (it keeps today's
+     behavior instead). Specificity (0,3,0) beats the per-page inline blocks; the .open rule
+     below is higher still so those pages' menus still open. */
+  .site-header .header-inner { position: relative; }
+  .site-header:has(.nav-toggle) .primary-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 6px 0; z-index: 50;
+  }
+  .site-header:has(.nav-toggle) .primary-nav.open { display: flex; }
+  .site-header:has(.nav-toggle) .primary-nav a { display: block; padding: 14px 24px; width: 100%; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .site-header:has(.nav-toggle) .primary-nav .nav-cta { margin: 10px 24px 6px; text-align: center; width: auto; }
+}
+
+@media (max-width: 880px) {
+  .container { padding: 0 24px; }
+  .hero { padding: 56px 0 44px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-sign-scene { min-height: 300px; }
+  .hero-sign-mile { font-size: 84px; }
+  .hero-sign-post { height: 96px; }
+  .hero-sub { font-size: 17px; }
+  .section-h2 { margin-bottom: 40px; }
+  .audiences, .features, .positioning, .story, .download { padding: 56px 0; }
+
+  .block-grid-3 { grid-template-columns: 1fr; }
+  .block { border-right: none; border-bottom: 1px solid var(--line); }
+  .block:last-child { border-bottom: none; }
+  .block-value { font-size: 56px; }
+
+  .pricing-grid { grid-template-columns: 1fr; }
+  .tier { border-right: none; border-bottom: 1px solid var(--line); }
+  .tier:last-child { border-bottom: none; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-col-brand { grid-column: 1 / -1; padding-right: 0; }
+
+  .row { grid-template-columns: 50px 1fr; gap: 16px; padding: 24px 0; }
+  .row-num { font-size: 14px; }
+  .row-body h3 { font-size: 22px; }
+
+  .primary-nav { gap: 18px; font-size: 13px; }
+  .primary-nav .nav-cta { padding: 7px 12px; font-size: 13px; }
+}
+
+@media (max-width: 520px) {
+  .hero-h1 { font-size: 32px; }
+  .hero-ctas { flex-direction: column; align-items: stretch; }
+  .btn { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* --- Coverage section --- */
+.coverage {
+  padding: 56px 0 12px;
+}
+
+.coverage-intro {
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 640px;
+  margin: 0 0 48px 0;
+}
+
+.coverage-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+}
+
+.coverage-card {
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.coverage-card-live {
+  border: 2px solid var(--sign);
+  background: #F2F7F1;
+}
+
+.coverage-label {
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 8px 0;
+}
+
+.coverage-card-live .coverage-label {
+  color: var(--sign);
+}
+
+.coverage-count {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 20px 0;
+  color: var(--ink);
+}
+
+.coverage-list {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .coverage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Seal every Leaflet map into its own layer box: nothing inside a map
+   (controls z:1000, panes, popups) can ever stack above page chrome —
+   the open nav menu always wins. (Leah 2026-07-12: map overlaying the menu) */
+.cl-mapbox, .fire-mapbox, .wx-mapbox, .bw-mapbox, .mm-mapbox, [class$="-mapbox"] {
+  isolation: isolate;
+  z-index: 0;
+}
+
+/* Site search link in the nav (2026-09-28, scripts/add-nav-search.mjs). Icon only on
+   desktop, icon + word in the mobile dropdown. */
+.primary-nav .nav-search { display: inline-flex; align-items: center; gap: 7px; }
+.primary-nav .nav-search svg { width: 16px; height: 16px; flex: none; }
+/* Touch controls stay readable without iPhone focus zoom. Keep browser pinch zoom enabled. */
+@media (max-width:960px), (any-pointer:coarse) {
+  .site-header .nav-toggle { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+  .site-header:has(.nav-toggle) .primary-nav { max-height:calc(100vh - 80px); max-height:calc(100dvh - 80px); overflow-y:auto; overscroll-behavior:contain; }
+  #mile-map-state, #mile-map-route, #mile-map-mile, #mile-map-copy-url, #camera-route {
+    font-size:16px !important; min-height:44px; box-sizing:border-box;
+  }
+  #mile-map-state, #mile-map-route, #camera-route { height:44px; }
+  .mm-find, .sc-more, .srch button { min-height:44px; }
+  .sc-tools a { min-height:44px; box-sizing:border-box; }
+  .mile-map-sec .leaflet-control-zoom.leaflet-bar a, .state-corridor .leaflet-control-zoom.leaflet-bar a, .co-wrap .leaflet-control-zoom.leaflet-bar a {
+    width:44px; height:44px; line-height:44px;
+  }
+  .mile-map-sec .leaflet-control-layers-toggle, .state-corridor .leaflet-control-layers-toggle { min-width:44px; min-height:44px; }
+  .co-card button.cx { width:44px; height:44px; line-height:44px; top:4px; right:4px; }
+  .co-card div.cc-title { padding-right:44px; }
+}
+@media (max-width:600px) {
+  .co-wrap .co-card { width:calc(100% - 24px); max-width:360px; box-sizing:border-box; }
+}
+@media (max-width:960px) {
+  .site-header .nav-toggle { display:inline-flex; }
+}
+@media (min-width: 761px) {
+  .primary-nav .nav-search span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+
+.rt{max-width:760px;margin:0 auto;padding:22px 16px 8px;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#1b2228}
+.rt-eye{font-size:14px;font-weight:800;color:#0f7a4f;margin:0 0 6px}
+.rt h1{font-size:clamp(26px,6vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.rt-stamp{font-size:14px;font-weight:600;color:#5b6670;margin:0 0 8px}
+.rt-stamp.rt-old{font-size:20px;font-weight:800;color:#e8780c;line-height:1.3}
+.rt-note{font-size:14px;color:#8a4b0c;margin:0 0 8px}.rt-note:empty{display:none}
+.rt-ans{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 6px;color:#0e1116}
+.rt-ans sup a,.rt sup a{color:#0f7a4f;text-decoration:none;font-weight:700;font-size:12px}
+.rt-cav{font-size:14px;color:#5b6670;margin:0 0 14px;line-height:1.5}
+.rt-key{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.rt-b{display:inline-flex;align-items:center;justify-content:center;min-width:86px;padding:4px 8px;border-radius:6px;font-size:13px;font-weight:800;line-height:1.2;text-align:center;flex:none}
+.rt-closed{background:#1b1b1b;color:#fff}.rt-ice{background:#c62828;color:#fff}.rt-snow{background:#7b3fb3;color:#fff}.rt-wet{background:#1e6bb8;color:#fff}.rt-dry{background:#e3f1ea;color:#0b5c3a}.rt-other{background:#f2e6c9;color:#5a4300}.rt-none{background:#eceff1;color:#4a545e}
+.rt-segs{list-style:none;margin:0;padding:0}
+.rt-seg{border:1px solid #e2e6ea;border-radius:12px;padding:12px;margin:0 0 12px;background:#fff}
+.rt-sh{display:flex;gap:10px;align-items:flex-start}
+.rt-sh h3{font-size:17px;margin:2px 0 0;line-height:1.25}.rt-via{margin:2px 0 0;font-size:14px;color:#5b6670}
+.rt-spots{list-style:none;margin:10px 0 0;padding:0}
+.rt-spots li,.rt-rows li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #f0f2f4;font-size:15px;line-height:1.45}
+.rt-spots b,.rt-rows b{font-weight:700}
+.rt-mp{font-size:13px;font-weight:700;color:#0f7a4f;white-space:nowrap}
+.rt-d{display:block;color:#3a444d;overflow-wrap:anywhere}
+.rt-when{color:#6b757e;font-size:13px;white-space:nowrap}
+.rt-chain{color:#8a1c1c}
+.rt-alc{color:#8a4b0c;font-weight:600}
+p.rt-none{background:none;color:#4a545e;font-size:14px;margin:10px 0 0}
+.rt-al{font-size:14px;line-height:1.5;color:#3a444d;margin:8px 0 0;padding:8px 10px;background:#fff6ec;border-radius:8px}.rt-al span{display:block}
+.rt-cams{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px 0 0;padding-bottom:4px}
+.rt-cams figure{flex:0 0 72%;max-width:260px;margin:0;scroll-snap-align:start}
+.rt-cams img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#e9edf0}
+.rt-cams figcaption{font-size:12.5px;color:#5b6670;margin-top:3px;line-height:1.3}
+.rt-hw{margin:0 0 18px}.rt-hw h3{font-size:19px;margin:0 0 4px}.rt-hw h3 a{color:#0e1116}.rt-hw h3 span{font-size:14px;font-weight:600;color:#5b6670}
+.rt-rows{list-style:none;margin:0;padding:0}
+.rt h2{font-size:22px;line-height:1.25;margin:30px 0 10px}
+.rt-qa h3{font-size:16px;margin:14px 0 4px}.rt-qa p{margin:0;font-size:15.5px;line-height:1.55;color:#3a444d}
+.rt-roy{border:2px solid #0f7a4f;border-radius:14px;padding:14px;margin:18px 0 0;background:#f4faf7}
+.rt-roy-h{display:flex;gap:12px;align-items:center;margin:0 0 8px}.rt-roy-h img{width:44px;height:66px;object-fit:contain}
+.rt-roy-h p{margin:0;font-weight:800;font-size:17px}.rt-roy-h span{font-size:11px;font-weight:700;color:#0f7a4f;border:1px solid #0f7a4f;border-radius:4px;padding:0 4px;margin-left:4px}
+.rt-roy small{display:block;color:#5b6670;font-size:13px;margin:0 0 8px;line-height:1.4}
+.rt-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.rt-chips button{min-height:44px;padding:0 12px;border:1px solid #bcd9cb;border-radius:22px;background:#fff;font:600 14px Inter,sans-serif;color:#0f5c3c;cursor:pointer}
+.rt-roy textarea{width:100%;min-height:76px;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #c9ced6;border-radius:10px;box-sizing:border-box}
+.rt-roy button[type=submit]{margin-top:8px;width:100%;min-height:46px;border:0;border-radius:10px;background:#0f7a4f;color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.rt-roy-out{margin-top:10px;padding:10px 12px;background:#fff;border-radius:10px;font-size:15px;line-height:1.5}.rt-roy-out a{color:#0f7a4f;font-weight:700}
+.rt-body p,.rt-body li{font-size:16px;line-height:1.6;color:#3a444d}.rt-body a{color:#0f7a4f;font-weight:600}
+.rt-app{display:flex;flex-direction:column;gap:10px;border:1px solid #e2e6ea;border-radius:14px;padding:14px;margin:26px 0 0}
+.rt-app p{margin:0;font-size:16px;line-height:1.5}.rt-store{display:flex;gap:8px;flex-wrap:nowrap}
+.rt-store a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 10px;border-radius:10px;background:#0e1116;color:#fff;font:700 15px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.rt-more{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
+.rt-more a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px;border:1px solid #e2e6ea;border-radius:10px;color:#0e1116;text-decoration:none;font-weight:700;font-size:15px}
+.rt-more a span{font-size:12.5px;font-weight:600;color:#0f7a4f}
+@media(min-width:620px){.rt-more{grid-template-columns:1fr 1fr}}
+.rt-src{font-size:14px;line-height:1.5;color:#4a545e;padding-left:22px}.rt-src a{color:#0f7a4f}
+
+html,body{background:#d9dde1;margin:0}
+.wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:20px 10px 40px;font-family:-apple-system,"Segoe UI",Inter,sans-serif}
+.col{width:390px;max-width:100%}
+.cap{font:700 15px -apple-system,sans-serif;color:#1b2228;margin:0 0 8px}.cap span{display:block;font-weight:500;color:#4a545e;font-size:13px;margin-top:2px}
+.phone{width:390px;max-width:100%;height:844px;overflow-y:auto;background:#fff;border-radius:38px;border:10px solid #111;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+.phone .site-header{position:sticky;top:0;z-index:5}
+.banner{max-width:820px;margin:0 auto;padding:16px 14px 0;font:15px/1.5 -apple-system,sans-serif;color:#1b2228}
+.banner b{color:#b3261e}
+.demo{border:1px dashed #e8780c;border-radius:10px;padding:10px;background:#fff}
+</style></head><body>
+<div class="banner"><p><b>Mockup with made-up sample data.</b> The ice, snow and crash below are invented to show every label. The real pages read the live ODOT and WSDOT feeds in your browser. Camera pictures are gray stand-ins here.</p></div>
+<div class="wrap">
+<div class="col"><p class="cap">1. One highway: I-84 in Oregon<span>/road-conditions/oregon/i-84/</span></p><div class="phone">
+  <!-- site-nav:header -->
+  <header class="mc-site-header" data-site-nav="20261102-1">
+    <div class="mc-header-inner">
+      <a href="https://milecheckapp.com/" class="mc-brand">MileCheck</a>
+      <button class="mc-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="mc-primary-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <nav class="mc-primary-nav" id="mc-primary-nav" aria-label="Main navigation">
+        <a href="https://milecheckapp.com/" data-nav-link="home">Home</a>
+        <a href="https://milecheckapp.com/maps/" data-nav-link="maps">Maps</a>
+        <a href="https://milecheckapp.com/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="https://milecheckapp.com/states/" data-nav-link="states">United States</a>
+        <a href="https://milecheckapp.com/canada/" data-nav-link="canada">Canada</a>
+        <a href="https://milecheckapp.com/#story" data-nav-link="story">Story</a>
+        <a href="https://milecheckapp.com/partners/" data-nav-link="b2b">B2B</a>
+        <a href="https://milecheckapp.com/pricing/" data-nav-link="pricing">Pricing</a>
+        <a href="https://milecheckapp.com/blog/" data-nav-link="blog">Blog</a>
+        <a href="https://milecheckapp.com/search/" data-nav-link="search" class="mc-nav-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search</span></a>
+        <a href="https://milecheckapp.com/get/" data-nav-link="get" class="mc-nav-cta">Get the app</a>
+      </nav>
+    </div>
+  </header>
+<!-- /site-nav:header -->
+  <main class="rt">
+    <p class="rt-eye">Road conditions today</p>
+    <h1>I-84 road conditions today in Oregon</h1>
+    <p class="rt-stamp" id="rt-stamp">Last updated Dec 11, 7:40 AM PST, live from ODOT</p>
+    <p class="rt-note" id="rt-note"></p>
+    <p class="rt-ans"><span id="rt-answer">ODOT reports ice at 3 spots of 10 on I-84 in Oregon: Cabbage Hill WB (MP 220), Meacham EB (MP 234) and Ladd Canyon (MP 270). Snow or slush at 1 spot: Deadman Pass (MP 228). Chain or traction requirements are posted at 1 spot.</span><sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></p>
+    <p class="rt-cav">I-84 from Portland to Ontario, in 6 stretches. Each spot is a road report from ODOT, as of the time shown. No report is not the same as dry. Confirm on <a href="https://tripcheck.com/" target="_blank" rel="noopener">ODOT TripCheck</a> and posted signs before you leave.</p>
+    <div class="rt-key" aria-label="What the labels mean"><span class="rt-b rt-ice">Ice</span><span class="rt-b rt-snow">Snow</span><span class="rt-b rt-wet">Wet</span><span class="rt-b rt-dry">Bare and dry</span><span class="rt-b rt-closed">Closed</span><span class="rt-b rt-none">No report</span></div>
+    <div id="rt-live"><ol class="rt-segs"><li class="rt-seg"><div class="rt-sh"><span class="rt-b rt-wet">Wet</span><div><h3>Troutdale to Hood River</h3><p class="rt-via">Columbia River Gorge</p></div></div><ul class="rt-spots"><li><span class="rt-b rt-wet">Wet</span><div><b>Corbett</b> <span class="rt-mp">MP 22</span><span class="rt-d">Wet, Rain, 39°F <span class="rt-when">reported 7:18 AM PST</span></span></div></li><li><span class="rt-b rt-wet">Wet</span><div><b>Cascade Locks</b> <span class="rt-mp">MP 44</span><span class="rt-d">Wet, Rain, 37°F <span class="rt-when">reported 7:22 AM PST</span></span></div></li></ul><div class="rt-cams"><figure><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%239aa7b1%22%2F%3E%3Cpath%20d%3D%22M0%20180%20L140%2095%20L180%2095%20L320%20180Z%22%20fill%3D%22%235f6b74%22%2F%3E%3Cpath%20d%3D%22M158%20100%20L162%20100%20L170%20180%20L150%20180Z%22%20fill%3D%22%23e8e3c8%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3Ecamera%20picture%3C%2Ftext%3E%3C%2Fsvg%3E" alt="I-84 at Corbett camera" width="320" height="180"><figcaption>I-84 at Corbett</figcaption></figure><figure><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%239aa7b1%22%2F%3E%3Cpath%20d%3D%22M0%20180%20L140%2095%20L180%2095%20L320%20180Z%22%20fill%3D%22%235f6b74%22%2F%3E%3Cpath%20d%3D%22M158%20100%20L162%20100%20L170%20180%20L150%20180Z%22%20fill%3D%22%23e8e3c8%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3Ecamera%20picture%3C%2Ftext%3E%3C%2Fsvg%3E" alt="I-84 at Multnomah Falls camera" width="320" height="180"><figcaption>I-84 at Multnomah Falls</figcaption></figure><figure><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%239aa7b1%22%2F%3E%3Cpath%20d%3D%22M0%20180%20L140%2095%20L180%2095%20L320%20180Z%22%20fill%3D%22%235f6b74%22%2F%3E%3Cpath%20d%3D%22M158%20100%20L162%20100%20L170%20180%20L150%20180Z%22%20fill%3D%22%23e8e3c8%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3Ecamera%20picture%3C%2Ftext%3E%3C%2Fsvg%3E" alt="I-84 at Cascade Locks camera" width="320" height="180"><figcaption>I-84 at Cascade Locks</figcaption></figure></div></li><li class="rt-seg"><div class="rt-sh"><span class="rt-b rt-dry">Bare and dry</span><div><h3>Hood River to Biggs Junction</h3><p class="rt-via">The Dalles</p></div></div><ul class="rt-spots"><li><span class="rt-b rt-dry">Bare and dry</span><div><b>The Dalles</b> <span class="rt-mp">MP 85</span><span class="rt-d">Bare/Dry, Cloudy, 35°F <span class="rt-when">reported 7:15 AM PST</span></span></div></li></ul><p class="rt-al"><b>Alerts:</b> 1 roadwork alert.</p></li><li class="rt-seg"><div class="rt-sh"><span class="rt-b rt-dry">Bare and dry</span><div><h3>Biggs Junction to Pendleton</h3><p class="rt-via">Arlington, Boardman, Stanfield</p></div></div><ul class="rt-spots"><li><span class="rt-b rt-dry">Bare and dry</span><div><b>Arlington</b> <span class="rt-mp">MP 137</span><span class="rt-d">Bare/Dry, Cloudy, 33°F <span class="rt-when">reported 7:09 AM PST</span></span></div></li></ul></li><li class="rt-seg"><div class="rt-sh"><span class="rt-b rt-ice">Ice</span><div><h3>Pendleton to La Grande</h3><p class="rt-via">Cabbage Hill, Deadman Pass, Meacham</p></div></div><ul class="rt-spots"><li><span class="rt-b rt-ice">Spots of ice</span><div><b>Cabbage Hill WB</b> <span class="rt-mp">MP 220</span><span class="rt-d">Spots of ice, Light snow, 27°F <span class="rt-when">reported 7:26 AM PST</span></span></div></li><li><span class="rt-b rt-snow">Snow</span><div><b>Deadman Pass</b> <span class="rt-mp">MP 228</span><span class="rt-d">Snow, Snow, 25°F <strong class="rt-chain">Chains or traction tires required on vehicles over 10,000 GVW</strong> <span class="rt-when">reported 7:28 AM PST</span></span></div></li><li><span class="rt-b rt-ice">Black ice</span><div><b>Meacham EB</b> <span class="rt-mp">MP 234</span><span class="rt-d">Black ice, Fog, 24°F <span class="rt-when">reported 7:31 AM PST</span></span></div></li></ul><p class="rt-al"><b>Alerts:</b> 1 crash.</p><div class="rt-cams"><figure><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%239aa7b1%22%2F%3E%3Cpath%20d%3D%22M0%20180%20L140%2095%20L180%2095%20L320%20180Z%22%20fill%3D%22%235f6b74%22%2F%3E%3Cpath%20d%3D%22M158%20100%20L162%20100%20L170%20180%20L150%20180Z%22%20fill%3D%22%23e8e3c8%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3Ecamera%20picture%3C%2Ftext%3E%3C%2Fsvg%3E" alt="I-84 at Emigrant Hill camera" width="320" height="180"><figcaption>I-84 at Emigrant Hill</figcaption></figure><figure><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%239aa7b1%22%2F%3E%3Cpath%20d%3D%22M0%20180%20L140%2095%20L180%2095%20L320%20180Z%22%20fill%3D%22%235f6b74%22%2F%3E%3Cpath%20d%3D%22M158%20100%20L162%20100%20L170%20180%20L150%20180Z%22%20fill%3D%22%23e8e3c8%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3Ecamera%20picture%3C%2Ftext%3E%3C%2Fsvg%3E" alt="I-84 at Deadman Pass camera" width="320" height="180"><figcaption>I-84 at Deadman Pass</figcaption></figure><figure><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%239aa7b1%22%2F%3E%3Cpath%20d%3D%22M0%20180%20L140%2095%20L180%2095%20L320%20180Z%22%20fill%3D%22%235f6b74%22%2F%3E%3Cpath%20d%3D%22M158%20100%20L162%20100%20L170%20180%20L150%20180Z%22%20fill%3D%22%23e8e3c8%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3Ecamera%20picture%3C%2Ftext%3E%3C%2Fsvg%3E" alt="I-84 at Meacham camera" width="320" height="180"><figcaption>I-84 at Meacham</figcaption></figure></div></li><li class="rt-seg"><div class="rt-sh"><span class="rt-b rt-ice">Ice</span><div><h3>La Grande to Baker City</h3><p class="rt-via">Ladd Canyon, North Powder</p></div></div><ul class="rt-spots"><li><span class="rt-b rt-ice">Spots of ice</span><div><b>Ladd Canyon</b> <span class="rt-mp">MP 270</span><span class="rt-d">Spots of ice, Cloudy, 26°F <span class="rt-when">reported 7:20 AM PST</span></span></div></li><li><span class="rt-b rt-dry">Bare and dry</span><div><b>Baker City</b> <span class="rt-mp">MP 304</span><span class="rt-d">Bare/Dry, Clear, 22°F <span class="rt-when">reported 7:00 AM PST</span></span></div></li></ul><div class="rt-cams"><figure><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20180%22%3E%3Crect%20width%3D%22320%22%20height%3D%22180%22%20fill%3D%22%239aa7b1%22%2F%3E%3Cpath%20d%3D%22M0%20180%20L140%2095%20L180%2095%20L320%20180Z%22%20fill%3D%22%235f6b74%22%2F%3E%3Cpath%20d%3D%22M158%20100%20L162%20100%20L170%20180%20L150%20180Z%22%20fill%3D%22%23e8e3c8%22%2F%3E%3Ctext%20x%3D%2210%22%20y%3D%2222%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3Ecamera%20picture%3C%2Ftext%3E%3C%2Fsvg%3E" alt="I-84 at Ladd Canyon camera" width="320" height="180"><figcaption>I-84 at Ladd Canyon</figcaption></figure></div></li><li class="rt-seg"><div class="rt-sh"><span class="rt-b rt-wet">Wet</span><div><h3>Baker City to Ontario</h3><p class="rt-via">Durkee, Huntington, Farewell Bend</p></div></div><ul class="rt-spots"><li><span class="rt-b rt-wet">Wet</span><div><b>Farewell Bend</b> <span class="rt-mp">MP 353</span><span class="rt-d">Wet, Cloudy, 31°F <span class="rt-when">reported 7:05 AM PST</span></span></div></li></ul></li></ol></div>
+    <h2>Roy answers: I-84 questions</h2>
+    <div id="rt-qa"><div class="rt-qa"><h3>Is there ice on I-84 today?</h3><p>Yes. ODOT reports ice at Cabbage Hill WB (MP 220), Meacham EB (MP 234) and Ladd Canyon (MP 270). Snow or slush at Deadman Pass (MP 228).</p></div><div class="rt-qa"><h3>Are chains required on I-84 right now?</h3><p>Yes, at 1 spot. Deadman Pass: Chains or traction tires required on vehicles over 10,000 GVW.</p></div><div class="rt-qa"><h3>Is I-84 closed today?</h3><p>No closure is listed on I-84 in Oregon in the ODOT feed right now. That is not a promise the road is open.</p></div></div>
+    <form class="rt-roy" id="rt-roy"><div class="rt-roy-h"><p>Ask Roy<span>BETA</span></p></div>
+<small>Roy reads the same live DOT feeds as this page. Answers can be wrong or out of date, so check the list above and posted signs before you drive. 5 questions a day.</small>
+<div class="rt-chips"><button type="button" data-roy-q="Is there ice on I-84 today?">Is there ice on I-84 today?</button><button type="button" data-roy-q="Are chains required on I-84?">Are chains required on I-84?</button><button type="button" data-roy-q="What mile marker is Pendleton on I-84?">What mile marker is Pendleton on I-84?</button></div>
+<textarea maxlength="300" rows="3" aria-label="Your road question" placeholder="Is there ice on I-84 today?"></textarea><button type="submit">Ask Roy</button><div class="rt-roy-out" id="rt-roy-out" aria-live="polite" hidden></div></form>
+    <section class="rt-body">
+      <h2>How often does this update?</h2>
+      <p>The list re-reads the ODOT feed when you open the page and every 10 minutes while it is open. Each spot shows when ODOT reported it. If the live feed does not answer, the page shows its last saved reading, and the time at the top turns orange.</p>
+      <h2>What does No report mean?</h2>
+      <p>ODOT has no road surface report for that stretch right now. It does not mean the road is dry. Look at the cameras on that stretch.</p>
+      <h2>Where do the mile markers come from?</h2>
+      <p>Each MP is the recorded ODOT milepost nearest the reporting station<sup><a href="#src-4">4</a></sup>. To find your own mile marker from your location, use <a href="https://milecheckapp.com/what-mile-marker-am-i-at/">What mile marker am I at?</a></p>
+    </section>
+    <div class="rt-app"><p>Get spoken alerts for ice, closures and chain requirements on I-84 as you drive, by mile marker.</p><div class="rt-store"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-today-oregon-i-84&mt=8" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-today-oregon-i-84" target="_blank" rel="noopener">Google Play</a></div></div>
+    <!-- supportline:start --><div class="mc-supportline" style="max-width:760px;margin:18px auto;padding:12px 16px;border-top:1px solid #e6e8ec;border-bottom:1px solid #e6e8ec;font:15px/1.5 Inter,-apple-system,system-ui,sans-serif;color:#3b414c"><p style="margin:0">Checked the road before you left? MileCheck has no banner ads and runs on reader support. <a href="https://buy.stripe.com/aFabJ39gobe40DAe18aAw08" data-mc-support="road-today" rel="noopener" style="color:#0f7a4f;font-weight:600">Support MileCheck &rarr;</a></p></div><!-- supportline:end -->
+    <h2>Keep exploring</h2><ul class="rt-more"><li><a href="https://milecheckapp.com/corridors/i-84/"><span>Live map and cameras</span>I-84 corridor map</a></li><li><a href="https://milecheckapp.com/passes/cabbage-hill/"><span>Mountain pass</span>Cabbage Hill</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/today/"><span>Road conditions today</span>Every Oregon highway on one list</a></li><li><a href="https://milecheckapp.com/chain-laws/oregon/"><span>Chain law</span>Oregon chain and traction rules</a></li><li><a href="https://milecheckapp.com/cameras/oregon/"><span>Live cameras</span>Oregon highway cameras</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/us-20/"><span>Road conditions today</span>US 20, Albany to Ontario</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/us-26/"><span>Road conditions today</span>US 26, Portland to Vale</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/us-395/"><span>Road conditions today</span>US 395, Umatilla to Lakeview</a></li></ul>
+    <h2 id="sources">Sources</h2><ol class="rt-src">
+<li id="src-1">ODOT road and weather station reports (TripCheck), read through MileCheck’s DOT feed. <a href="https://tripcheck.com/" target="_blank" rel="noopener">ODOT TripCheck</a></li>
+<li id="src-2">ODOT traffic alerts (closures, crashes, roadwork, chain requirements), read through MileCheck’s DOT feed.</li>
+<li id="src-3">ODOT highway cameras. Pictures are the camera’s latest frame.</li>
+<li id="src-4">Mile markers: ODOT milepost data. A spot’s MP is the recorded milepost nearest the reporting station on I-84.</li>
+</ol>
+  </main>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
+          <p class="footer-tagline">Mile markers in all 50 US states.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Get the app</p>
+          <ul class="footer-list">
+            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-today-oregon-i-84&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-today-oregon-i-84" target="_blank" rel="noopener">Google Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Live maps</p>
+          <ul class="footer-list">
+            <li><a href="https://milecheckapp.com/closures/">US closures map</a></li>
+            <li><a href="https://milecheckapp.com/road-conditions/">Road conditions by state</a></li>
+            <li><a href="https://milecheckapp.com/cameras/">Live cameras</a></li>
+            <li><a href="https://milecheckapp.com/maps/">All maps</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Help &amp; legal</p>
+          <ul class="footer-list">
+            <li><a href="https://milecheckapp.com/data-sources/">Data sources</a></li>
+            <li><a href="#">Send feedback</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Road data: state DOTs via MileCheck. Always follow posted signs and official detours.</p>
+      <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+  </footer>
+
+  
+
+
+
+
+</div></div>
+<div class="col"><p class="cap">2. The whole state, by highway<span>/road-conditions/oregon/today/</span></p><div class="phone">
+  <!-- site-nav:header -->
+  <div class="mc-site-header" data-site-nav="20261102-1">
+    <div class="mc-header-inner">
+      <a href="https://milecheckapp.com/" class="mc-brand">MileCheck</a>
+      <button class="mc-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="mc-primary-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <nav class="mc-primary-nav" id="mc-primary-nav" aria-label="Main navigation">
+        <a href="https://milecheckapp.com/" data-nav-link="home">Home</a>
+        <a href="https://milecheckapp.com/maps/" data-nav-link="maps">Maps</a>
+        <a href="https://milecheckapp.com/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="https://milecheckapp.com/states/" data-nav-link="states">United States</a>
+        <a href="https://milecheckapp.com/canada/" data-nav-link="canada">Canada</a>
+        <a href="https://milecheckapp.com/#story" data-nav-link="story">Story</a>
+        <a href="https://milecheckapp.com/partners/" data-nav-link="b2b">B2B</a>
+        <a href="https://milecheckapp.com/pricing/" data-nav-link="pricing">Pricing</a>
+        <a href="https://milecheckapp.com/blog/" data-nav-link="blog">Blog</a>
+        <a href="https://milecheckapp.com/search/" data-nav-link="search" class="mc-nav-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search</span></a>
+        <a href="https://milecheckapp.com/get/" data-nav-link="get" class="mc-nav-cta">Get the app</a>
+      </nav>
+    </div>
+  </div>
+<!-- /site-nav:header -->
+  <main class="rt">
+    <p class="rt-eye">Road conditions today</p>
+    <h1>Oregon road conditions today, by highway</h1>
+    <p class="rt-stamp" id="rt-stamp">Last updated Dec 11, 7:40 AM PST, live from ODOT</p>
+    <p class="rt-note" id="rt-note"></p>
+    <p class="rt-ans"><span id="rt-answer">ODOT reports ice on I-84 at Cabbage Hill WB (MP 220), Meacham EB (MP 234) and Ladd Canyon (MP 270). Snow or slush on I-84 at Deadman Pass (MP 228). 23 of 29 stretches have no road report.</span><sup><a href="#src-1">1</a></sup><sup><a href="#src-2">2</a></sup></p>
+    <p class="rt-cav">Each row is one stretch of highway, with the worst ODOT road report on it. Tap a highway for every spot, mile markers and cameras. No report is not the same as dry. Confirm on <a href="https://tripcheck.com/" target="_blank" rel="noopener">ODOT TripCheck</a> before you leave.</p>
+    <div class="rt-key" aria-label="What the labels mean"><span class="rt-b rt-ice">Ice</span><span class="rt-b rt-snow">Snow</span><span class="rt-b rt-wet">Wet</span><span class="rt-b rt-dry">Bare and dry</span><span class="rt-b rt-closed">Closed</span><span class="rt-b rt-none">No report</span></div>
+    <div id="rt-live"><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/i-84/">I-84</a> <span>Portland to Ontario</span></h3><ul class="rt-rows"><li><span class="rt-b rt-wet">Wet</span><div><b>Troutdale to Hood River</b><span class="rt-d">Corbett: Wet, Rain, 39°F (2 spots)</span></div></li><li><span class="rt-b rt-dry">Bare and dry</span><div><b>Hood River to Biggs Junction</b><span class="rt-d">The Dalles: Bare/Dry, Cloudy, 35°F <span class="rt-alc">1 roadwork alert</span></span></div></li><li><span class="rt-b rt-dry">Bare and dry</span><div><b>Biggs Junction to Pendleton</b><span class="rt-d">Arlington: Bare/Dry, Cloudy, 33°F</span></div></li><li><span class="rt-b rt-ice">Black ice</span><div><b>Pendleton to La Grande</b><span class="rt-d">Meacham EB: Black ice, Fog, 24°F (3 spots) <span class="rt-alc">1 crash</span></span></div></li><li><span class="rt-b rt-ice">Spots of ice</span><div><b>La Grande to Baker City</b><span class="rt-d">Ladd Canyon: Spots of ice, Cloudy, 26°F (2 spots)</span></div></li><li><span class="rt-b rt-wet">Wet</span><div><b>Baker City to Ontario</b><span class="rt-d">Farewell Bend: Wet, Cloudy, 31°F</span></div></li></ul></section><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/us-20/">US 20</a> <span>Albany to Ontario</span></h3><ul class="rt-rows"><li><span class="rt-b rt-none">No report</span><div><b>Albany to Santiam Junction</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Santiam Pass</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Sisters to Bend</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Bend to Burns</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Burns to Ontario</b><span class="rt-d">No road surface report from ODOT.</span></div></li></ul></section><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/us-26/">US 26</a> <span>Portland to Vale</span></h3><ul class="rt-rows"><li><span class="rt-b rt-none">No report</span><div><b>Gresham to Sandy</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Mount Hood</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Warm Springs to Prineville</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Ochoco Pass</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Mitchell to Prairie City</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Prairie City to Vale</b><span class="rt-d">No road surface report from ODOT.</span></div></li></ul></section><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/us-395/">US 395</a> <span>Umatilla to Lakeview</span></h3><ul class="rt-rows"><li><span class="rt-b rt-none">No report</span><div><b>Umatilla to Pendleton</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Pendleton to John Day</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>John Day to Burns</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Burns to Lakeview</b><span class="rt-d">No road surface report from ODOT.</span></div></li></ul></section><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/us-97/">US 97</a> <span>Biggs Junction to the California line</span></h3><ul class="rt-rows"><li><span class="rt-b rt-none">No report</span><div><b>Biggs Junction to Madras</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Madras to Bend</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Bend to Chemult</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Chemult to the California line</b><span class="rt-d">No road surface report from ODOT.</span></div></li></ul></section><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/or-82/">OR 82</a> <span>La Grande to Joseph</span></h3><ul class="rt-rows"><li><span class="rt-b rt-none">No report</span><div><b>La Grande to Elgin</b><span class="rt-d">No road surface report from ODOT.</span></div></li><li><span class="rt-b rt-none">No report</span><div><b>Elgin to Joseph</b><span class="rt-d">No road surface report from ODOT.</span></div></li></ul></section><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/or-204/">OR 204</a> <span>Elgin to Weston</span></h3><ul class="rt-rows"><li><span class="rt-b rt-none">No report</span><div><b>Elgin to Weston</b><span class="rt-d">No road surface report from ODOT.</span></div></li></ul></section><section class="rt-hw"><h3><a href="https://milecheckapp.com/road-conditions/oregon/or-7/">OR 7</a> <span>Baker City to Austin Junction</span></h3><ul class="rt-rows"><li><span class="rt-b rt-none">No report</span><div><b>Baker City to Austin Junction</b><span class="rt-d">No road surface report from ODOT.</span></div></li></ul></section></div>
+    <h2>One page per highway</h2>
+    <ul class="rt-more"><li><a href="https://milecheckapp.com/road-conditions/oregon/i-84/"><span>Portland to Ontario</span>I-84 road conditions today</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/us-20/"><span>Albany to Ontario</span>US 20 road conditions today</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/us-26/"><span>Portland to Vale</span>US 26 road conditions today</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/us-395/"><span>Umatilla to Lakeview</span>US 395 road conditions today</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/us-97/"><span>Biggs Junction to the California line</span>US 97 road conditions today</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/or-82/"><span>La Grande to Joseph</span>OR 82 road conditions today</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/or-204/"><span>Elgin to Weston</span>OR 204 road conditions today</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/or-7/"><span>Baker City to Austin Junction</span>OR 7 road conditions today</a></li></ul>
+    <form class="rt-roy" id="rt-roy"><div class="rt-roy-h"><p>Ask Roy<span>BETA</span></p></div>
+<small>Roy reads the same live DOT feeds as this page. Answers can be wrong or out of date, so check the list above and posted signs before you drive. 5 questions a day.</small>
+<div class="rt-chips"><button type="button" data-roy-q="Is there ice on I-84 today?">Is there ice on I-84 today?</button><button type="button" data-roy-q="Is US 20 open?">Is US 20 open?</button><button type="button" data-roy-q="Are chains required on I-84?">Are chains required on I-84?</button></div>
+<textarea maxlength="300" rows="3" aria-label="Your road question" placeholder="Is there ice on I-84 today?"></textarea><button type="submit">Ask Roy</button><div class="rt-roy-out" id="rt-roy-out" aria-live="polite" hidden></div></form>
+    <section class="rt-body">
+      <h2>How often does this update?</h2>
+      <p>The list re-reads the ODOT feed when you open the page and every 10 minutes while it is open. If the live feed does not answer, the page shows its last saved reading, and the time at the top turns orange.</p>
+      <h2>What does No report mean?</h2>
+      <p>ODOT has no road surface report for that stretch right now. It does not mean the road is dry.</p>
+    </section>
+    <div class="rt-app"><p>Get spoken alerts for ice, closures and chain requirements on your route as you drive, by mile marker.</p><div class="rt-store"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-today-oregon&mt=8" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-today-oregon" target="_blank" rel="noopener">Google Play</a></div></div>
+    <!-- supportline:start --><div class="mc-supportline" style="max-width:760px;margin:18px auto;padding:12px 16px;border-top:1px solid #e6e8ec;border-bottom:1px solid #e6e8ec;font:15px/1.5 Inter,-apple-system,system-ui,sans-serif;color:#3b414c"><p style="margin:0">Checked the road before you left? MileCheck has no banner ads and runs on reader support. <a href="https://buy.stripe.com/aFabJ39gobe40DAe18aAw08" data-mc-support="road-today" rel="noopener" style="color:#0f7a4f;font-weight:600">Support MileCheck &rarr;</a></p></div><!-- supportline:end -->
+    <h2>Keep exploring</h2><ul class="rt-more"><li><a href="https://milecheckapp.com/corridors/i-84/"><span>Live map and cameras</span>I-84 corridor map</a></li><li><a href="https://milecheckapp.com/road-conditions/oregon/"><span>Live map</span>Oregon road conditions map</a></li><li><a href="https://milecheckapp.com/chain-laws/oregon/"><span>Chain law</span>Oregon chain and traction rules</a></li><li><a href="https://milecheckapp.com/cameras/oregon/"><span>Live cameras</span>Oregon highway cameras</a></li><li><a href="https://milecheckapp.com/passes/"><span>Mountain passes</span>Is the pass open today?</a></li><li><a href="https://milecheckapp.com/road-conditions/washington/today/"><span>Road conditions today</span>Washington highways today</a></li></ul>
+    <h2 id="sources">Sources</h2><ol class="rt-src">
+<li id="src-1">ODOT road and weather station reports (TripCheck), read through MileCheck’s DOT feed. <a href="https://tripcheck.com/" target="_blank" rel="noopener">ODOT TripCheck</a></li>
+<li id="src-2">ODOT traffic alerts (closures, crashes, roadwork, chain requirements), read through MileCheck’s DOT feed.</li>
+<li id="src-3">ODOT highway cameras. Pictures are the camera’s latest frame.</li>
+<li id="src-4">Mile markers: ODOT milepost data. A spot’s MP is the recorded milepost nearest the reporting station.</li>
+</ol>
+  </main>
+
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
+          <p class="footer-tagline">Mile markers in all 50 US states.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Get the app</p>
+          <ul class="footer-list">
+            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-today-oregon&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-today-oregon" target="_blank" rel="noopener">Google Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Live maps</p>
+          <ul class="footer-list">
+            <li><a href="https://milecheckapp.com/closures/">US closures map</a></li>
+            <li><a href="https://milecheckapp.com/road-conditions/">Road conditions by state</a></li>
+            <li><a href="https://milecheckapp.com/cameras/">Live cameras</a></li>
+            <li><a href="https://milecheckapp.com/maps/">All maps</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Help &amp; legal</p>
+          <ul class="footer-list">
+            <li><a href="https://milecheckapp.com/data-sources/">Data sources</a></li>
+            <li><a href="#">Send feedback</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Road data: state DOTs via MileCheck. Always follow posted signs and official detours.</p>
+      <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+  </footer>
+
+  
+
+
+
+
+</div></div>
+<div class="col"><p class="cap">3. When the live feed doesn't answer<span>Top of either page, large orange time</span></p><div class="demo rt"><p class="rt-stamp rt-old">Last updated Thu, Dec 11, 1:40 AM PST</p><p class="rt-note">The live ODOT feed did not answer. This is the last saved reading. Check ODOT TripCheck before you leave.</p></div></div>
+</div></body></html>
