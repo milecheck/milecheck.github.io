@@ -8,6 +8,9 @@
    The browser reads Caltrans and the National Weather Service directly (both allow it), because GitHub runs our scheduled
    jobs hours late. scripts/bake-sierra.mjs runs the same code in Node to save a dated copy for Google and for readers
    without JavaScript. All storm wording comes from the alerts and the forecast, so it goes away when they do.
+   Caltrans' road report is the one source a browser can't read. The job saves it in assets/sierra-report.json, this file fetches that
+   again every 5 minutes, and the road row says when its copy is over an hour old. With no copy it can use, the row's headline is
+   "Road report missing", never "No closure listed" (2026-12-29). A closure from any other source still comes first.
    Tested in scripts/sierra-live.test.mjs. */
 (function (root) {
   var CT = 'https://cwwp2.dot.ca.gov/data/d3/', NWS = 'https://api.weather.gov/', MIN = 60e3, HOUR = 3600e3;
@@ -106,7 +109,7 @@
   }
   function sec(x) { var n = parseInt(x, 10); return isFinite(n) && n > 0 ? n * 1e3 : NaN; }
   function closures(j, R, now) {
-    var rows = ((j && j.data) || []), o = { ok: false, at: stampOf(rows, 'lcs'), now: [], unsure: [], next: [] };
+    var rows = ((j && j.data) || []), o = { ok: false, at: stampOf(rows, 'lcs'), now: [], unsure: [], next: [], lanes: [] };
     if (!rows.length || !isFinite(o.at) || now - o.at > MAX.lcs) return o;
     o.ok = true;
     rows.forEach(function (r) {
@@ -116,8 +119,11 @@
       var a = +b.beginMilepost, z = +e.endMilepost || a; if (Math.max(a, z) < R.lo || Math.min(a, z) > R.hi) return;
       if (yes((c.code1098 || {}).isCode1098) || yes((c.code1022 || {}).isCode1022)) return;
       var s = sec(ts.closureStartEpoch), t = yes(ts.isClosureEndIndefinite) ? NaN : sec(ts.closureEndEpoch); if (t < now) return;
+      // A "Lane" record that names every lane is a work permit until Caltrans confirms it. On Dec 29 US-50 had one for both westbound lanes over
+      // four miles. Seven hours after its start it was still unconfirmed, and Caltrans' road report had no closure. So it's lane work, not a closed road.
+      var work = closedBy(c) === 'lanes' && !yes((c.code1097 || {}).isCode1097);
       var row = { dir: dir(l.location.travelFlowDirection), where: sq(b.beginLocationName || b.beginNearbyPlace), why: sq(c.typeOfWork), start: s, end: t };
-      if (s > now) { if (s - now < 48 * HOUR) o.next.push(row); } else if (yes((c.code1097 || {}).isCode1097)) o.now.push(row); else o.unsure.push(row);
+      if (work) { if (s <= now) o.lanes.push(row); } else if (s > now) { if (s - now < 48 * HOUR) o.next.push(row); } else if (yes((c.code1097 || {}).isCode1097)) o.now.push(row); else o.unsure.push(row);
     });
     return o;
   }
@@ -223,6 +229,8 @@
       var q = rr && rr[k]; p.rr = q && now - q.at <= MAX.rr && now >= q.at - 10 * MIN ? q : null;
       p.road = road(p);
       p.storm = p.alerts.all.some(function (a) { return a.snow; }) || p.fc.spells.some(function (s) { return s.start - now < 72 * HOUR && s.mm >= 152; });
+      p.rrAt = rr && rr[k] ? rr[k].at : NaN;
+      if (!p.rr && p.road.v === 'No closure listed') p.road = missing(p);
     });
     return M;
   }
@@ -238,6 +246,23 @@
     if (!p.lcs.ok) return { s: 'unknown', v: 'Unknown right now', sub: 'Caltrans\u2019 closure list isn\u2019t answering, so we can\u2019t tell you.', at: p.lcs.at, last: true, src: 'Caltrans' };
     if (p.lcs.unsure.length) return { s: 'warn', v: 'A closure is scheduled now', sub: 'At ' + p.lcs.unsure[0].where + '. Caltrans hasn\u2019t confirmed that it\u2019s in place.', at: p.lcs.at, src: 'Caltrans' };
     return { s: p.chain.ok ? 'ok' : 'unknown', v: 'No closure listed', sub: 'Between ' + R.from + ' and ' + R.to + '.' + (p.chain.ok ? '' : ' But the chain list, which also shows closures, isn\u2019t answering.') + (p.lcs.next.length ? ' One is planned at ' + p.lcs.next[0].where + ' from ' + hr(p.lcs.next[0].start) + '.' : ''), at: p.lcs.at, src: 'Caltrans' };
+  }
+  // Without the road report, "No closure listed" would read as open. The other lists can miss what the report has (on Dec 28 they missed a hold on I-80).
+  function missing(p) {
+    var R = p.R, n = p.lcs.next[0], where = ' between ' + R.from + ' and ' + R.to;
+    return { s: 'warn', missing: true, v: 'Road report missing', at: p.lcs.at, src: 'Caltrans\u2019 ' + (p.chain.ok ? 'other lists' : 'closure list'),
+      sub: (p.chain.ok ? 'Caltrans\u2019 other lists show no closure' + where + ', but they can miss one.' : 'Caltrans\u2019 closure list shows none' + where + ', but the chain list, which also shows closures, isn\u2019t answering.') +
+        (n ? ' One is planned at ' + n.where + ' from ' + hr(n.start) + '.' : '') };
+  }
+  // The road row as shown: the answer, any lane work, and a plain line when Caltrans' road report is old or missing.
+  function ago(ms) { var h = Math.round(ms / HOUR); return h < 2 ? 'over an hour' : h + ' hours'; }
+  function roadRow(p, now) {
+    var r = p.road, o = {}, w = p.lcs.lanes && p.lcs.lanes[0]; Object.keys(r).forEach(function (k) { o[k] = r[k]; });
+    if (w && (r.s === 'ok' || r.missing)) o.sub += ' Lane work is scheduled ' + (w.dir ? w.dir.toLowerCase() + ' ' : '') + 'at ' + w.where + (isFinite(w.end) ? ' until ' + at(w.end) : '') + '. Caltrans hasn\u2019t confirmed that it\u2019s started.';
+    if (!p.rr) o.see = { href: 'https://roads.dot.ca.gov/?roadnumber=' + p.R.num, name: 'Read Caltrans\u2019 own report for ' + p.R.route };
+    if (!p.rr) o.old = 'We\u2019re missing Caltrans\u2019 road report. ' + (p.rrAt <= now ? 'Our last copy is from ' + at(p.rrAt) + ', too old to use.' : 'It didn\u2019t answer us.');
+    else if (now - p.rr.at > HOUR) o.old = r.at === p.rr.at ? 'This report is ' + ago(now - p.rr.at) + ' old, so it may have changed.' : 'Our copy of Caltrans\u2019 road report is ' + ago(now - p.rr.at) + ' old.';
+    return o;
   }
   var MEANS = {
     'R-1': ['Two-wheel drive: chains on, unless you\u2019re under 6,000 pounds with snow tires on at least two drive wheels. Then carry them.', 'AWD and 4WD: carry chains, with snow tires on.', 'Towing: chains on one drive axle, whatever you drive.'],
@@ -280,7 +305,7 @@
   }
   function otherRow(p) { // p = the other road
     var c = chainRow(p), s = main(p.fc), bits = [];
-    bits.push(p.road.s === 'unknown' ? 'Closures: unknown right now.' : p.road.v + (p.road.s === 'ok' ? '. ' : '. ' + p.road.sub));
+    bits.push(p.road.s === 'unknown' ? 'Closures: unknown right now.' : p.road.v + (p.road.s === 'ok' ? '. ' : '. ' + p.road.sub + (p.rr && p.road.at === p.rr.at && p.now - p.rr.at > HOUR ? ' That report is ' + ago(p.now - p.rr.at) + ' old.' : '')));
     bits.push('Chains: ' + c.v.replace(/^N/, 'n').replace(/^U/, 'u') + '.');
     if (s) bits.push('About ' + inches(s.mm) + ' of snow forecast' + (s.open ? '.' : ' by ' + hr(s.end) + '.'));
     return { s: p.road.s === 'bad' || c.s === 'unknown' ? p.road.s === 'bad' ? 'bad' : 'unknown' : s || c.s === 'warn' ? 'warn' : p.road.s, v: s && p.storm ? 'Same storm, not a way around it' : p.R.route + ' over ' + p.R.pass, sub: bits.map(sq).join(' '), at: p.chain.at, src: 'Caltrans', href: p.R.page, name: p.R.pass };
@@ -291,7 +316,7 @@
     '.mc-si h2{font-size:18px;line-height:1.25;margin:0 0 4px;color:#0E1116}.mc-si dl{margin:0}.mc-si .r{display:grid;grid-template-columns:62px 1fr;gap:0 8px;padding:9px 0;border-top:1px solid #e8eeea}' +
     '.mc-si dt{font-size:13px;font-weight:600;color:#56616b;padding-top:2px}.mc-si dd{margin:0;min-width:0}.mc-si .v{display:block;font-size:18px;line-height:1.25;font-weight:800;color:#0E1116}' +
     '.mc-si .v:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#6b7280}.mc-si .ok .v:before{background:#475569}.mc-si .unknown .v:before{background:none;border:2px solid #6b7280;box-sizing:border-box}.mc-si .warn .v:before{background:#d97706}.mc-si .bad .v:before{background:#b91c1c}.mc-si .bad .v{color:#b91c1c}' +
-    '.mc-si .unknown .v{color:#4b5563}.mc-si .s{display:block;margin-top:2px}.mc-si .t{display:block;font-size:13px;color:#56616b;margin-top:2px}.mc-si ul{margin:6px 0 0;padding:0 0 0 18px}.mc-si li{margin:3px 0}' +
+    '.mc-si .unknown .v{color:#4b5563}.mc-si .s{display:block;margin-top:2px}.mc-si .t{display:block;font-size:13px;color:#56616b;margin-top:2px}.mc-si .old{display:block;font-size:14px;font-weight:600;color:#92400e;margin-top:4px}.mc-si ul{margin:6px 0 0;padding:0 0 0 18px}.mc-si li{margin:3px 0}' +
     '.mc-si .fin{margin:8px 0 0;padding-top:9px;border-top:1px solid #e8eeea;font-size:14px}.mc-si a{color:#0f7a4f;font-weight:600}.mc-si summary{cursor:pointer;font-weight:700;color:#0f7a4f;min-height:44px;line-height:44px}.mc-si details p{margin:0 0 8px;white-space:pre-line}' +
     '.mc-si .cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 2px}.mc-si figure{margin:0}.mc-si figure img{display:block;width:100%;aspect-ratio:16/13;object-fit:cover;border-radius:8px;background:#e8eeea}.mc-si figcaption{font-size:13px;line-height:1.35;margin-top:4px;color:#3b4650}' +
     '@media(min-width:760px){.mc-si{padding:18px 22px 14px}.mc-si .r{grid-template-columns:120px 1fr}.mc-si .v{font-size:20px}}';
@@ -300,14 +325,14 @@
     var t = !isFinite(o.at) ? (o.wait ? '' : 'No answer yet') : o.last ? 'Last answer ' + at(o.at) : o.src + ', last checked ' + at(o.at) + (o.made ? '. Forecast from ' + at(o.made) : '');
     return '<div class="r ' + o.s + '"><dt>' + label + '</dt><dd><span class="v">' + esc(o.v) + '</span>' + (o.sub ? '<span class="s">' + esc(o.sub) + '</span>' : '') +
       (o.means ? '<ul>' + o.means.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
-      '<span class="t">' + esc(t) + (o.href ? ' &middot; <a href="' + o.href + '">' + esc(o.name) + ' page</a>' : '') + '</span></dd></div>';
+      '<span class="t">' + esc(t) + (o.href ? ' &middot; <a href="' + o.href + '">' + esc(o.name) + ' page</a>' : '') + '</span>' + (o.old ? '<span class="old">' + esc(o.old) + (o.see ? ' <a href="' + o.see.href + '" target="_blank" rel="noopener">' + esc(o.see.name) + '</a>' : '') + '</span>' : '') + '</dd></div>';
   }
   function box(M, k, opt) {
     var p = M[k], R = p.R, o = M[k === 'donner' ? 'echo' : 'donner']; p.now = o.now = M.now; opt = opt || {};
     // While the first answers come in, a row that has none yet says so. "Unknown" is only for a source that failed.
     var W = opt.wait || {}, wt = function (ks, o2) { return ks.some(function (x) { return W[x]; }) ? WAIT : o2; };
-    var h = '<h2>' + esc(R.route + ' over ' + R.pass + ' right now') + '</h2><dl>' + row('Road', wt(['cc', 'lcs'], p.road)) + row('Chains', wt(['cc'], chainRow(p))) + row('Warning', wt(['al_' + k], alertRow(p))) + row('When to go', wt(['gr_' + k], whenRow(p))) +
-      (opt.both ? '' : row(esc(o.R.route) + ' instead?', wt(['cc', 'lcs', 'gr_' + (k === 'donner' ? 'echo' : 'donner')], otherRow(o)))) + '</dl>';
+    var h = '<h2>' + esc(R.route + ' over ' + R.pass + ' right now') + '</h2><dl>' + row('Road', wt(['cc', 'lcs'].concat(p.road.missing ? 'rr' : []), roadRow(p, M.now))) + row('Chains', wt(['cc'], chainRow(p))) + row('Warning', wt(['al_' + k], alertRow(p))) + row('When to go', wt(['gr_' + k], whenRow(p))) +
+      (opt.both ? '' : row(esc(o.R.route) + ' instead?', wt(['cc', 'lcs', 'gr_' + (k === 'donner' ? 'echo' : 'donner')].concat(o.road.missing ? 'rr' : []), otherRow(o)))) + '</dl>';
     h += '<p class="fin">' + (p.storm ? 'If your trip can move, move it off the worst hours. ' : '') + 'No closure listed doesn\u2019t mean the road is clear. Caltrans has the final word: check <a href="' + QM + '" target="_blank" rel="noopener">QuickMap</a> or call 800-427-7623 before you leave.</p>';
     h += '<div class="cams" data-cams="' + k + '"></div>';
     var sg = p.signs.ok ? p.signs.all : [], al = [];
@@ -326,17 +351,25 @@
     return n > 0 && w / n > 0.7 && b / n > 0.02;
   }
 
-  var api = { isCard: isCard, ROADS: ROADS, URLS: URLS, MAX: MAX, CSS: CSS, pt: pt, chains: chains, closures: closures, closedBy: closedBy, signs: signs, alerts: alerts, forecast: forecast, roadReport: roadReport, build: build, box: box, checking: checking, chainRow: chainRow, whenRow: whenRow, alertRow: alertRow, otherRow: otherRow, at: at, hr: hr };
+  var api = { isCard: isCard, ROADS: ROADS, URLS: URLS, MAX: MAX, CSS: CSS, pt: pt, chains: chains, closures: closures, closedBy: closedBy, signs: signs, alerts: alerts, forecast: forecast, roadReport: roadReport, build: build, box: box, checking: checking, chainRow: chainRow, whenRow: whenRow, alertRow: alertRow, otherRow: otherRow, roadRow: roadRow, at: at, hr: hr };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.MCSierra = api;
 
   // ---- browser ---------------------------------------------------------------------------------------
   var D = document, raw = {}, rr = null, pics = {}, wait = {};
-  Object.keys(URLS).forEach(function (k) { wait[k] = true; });
+  Object.keys(URLS).concat('rr').forEach(function (k) { wait[k] = true; });
   function get(k) {
     var ctl = 'AbortController' in root ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
     return fetch(URLS[k], ctl ? { signal: ctl.signal, cache: 'no-cache' } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) { raw[k] = { j: j, t: Date.now() }; }).catch(function () {}).then(function () { clearTimeout(to); var first = wait[k]; delete wait[k]; if (first && k !== 'cms' && k !== 'inc') draw(); });
+  }
+  // The newest copy of the road report that the job has saved. A tab left open would otherwise keep the one it was opened with.
+  // Until it answers, the page says "Checking now" instead of "missing". A closure from another source doesn't wait for it.
+  function report() {
+    var ctl = 'AbortController' in root ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
+    return fetch('/assets/sierra-report.json', ctl ? { signal: ctl.signal, cache: 'no-cache' } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+      Object.keys(ROADS).forEach(function (k) { var a = j && j[k], b = rr && rr[k]; if (a && Array.isArray(a.items) && isFinite(a.at) && !(b && b.at >= a.at)) { rr = rr || {}; rr[k] = a; } });
+    }).catch(function () {}).then(function () { clearTimeout(to); var first = wait.rr; delete wait.rr; if (first) draw(); });
   }
   function secs() { return Array.prototype.slice.call(D.querySelectorAll('section.mc-si[data-road]')); }
   function draw() {
@@ -372,7 +405,7 @@
   function tick() {
     if (D.hidden) return Promise.resolve();
     var ks = n++ % 3 === 0 ? road_.concat(sky) : road_;
-    return Promise.all([Promise.all(ks.map(get)).then(draw), shoot().then(draw)]);
+    return Promise.all([Promise.all(ks.map(get).concat(report())).then(draw), shoot().then(draw)]);
   }
   function start() {
     var ss = secs(); if (!ss.length) return;
@@ -382,7 +415,7 @@
       if (!(Date.now() - Date.parse(s.getAttribute('data-read') || '') < 15 * MIN)) s.innerHTML = checking(s.getAttribute('data-road'));
     });
     tick(); setInterval(tick, 5 * MIN);
-    D.addEventListener('visibilitychange', function () { if (!D.hidden) { draw(); n = 0; tick(); } });
+    D.addEventListener('visibilitychange', function () { if (!D.hidden) { wait.rr = true; draw(); n = 0; tick(); } });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })(typeof window !== 'undefined' ? window : globalThis);
