@@ -116,7 +116,8 @@
 
   // the four nearest cameras, whole pictures with the DOT's own time stamp showing
   var CAMS = P.cameras.slice().sort(function (a, b) { return Math.abs(a.mp - P.mile) - Math.abs(b.mp - P.mile); }).slice(0, 4).sort(function (a, b) { return a.mp - b.mp; });
-  $("cams").innerHTML = CAMS.map(function (c) { return '<div class="cam"><div>Loading camera</div><p>' + esc(c.name) + "<span>" + P.route + ", MM " + c.mp + "</span></p></div>"; }).join("");
+  var far = CAMS.length > 3 ? CAMS.slice().sort(function (a, b) { return Math.abs(b.mp - P.mile) - Math.abs(a.mp - P.mile); })[0] : null; // v7 shows three big ones and hides this
+  $("cams").innerHTML = CAMS.map(function (c) { return '<div class="cam' + (c === far ? " far" : "") + '"><div>Loading camera</div><p>' + esc(c.name) + "<span>" + P.route + ", MM " + c.mp + "</span></p></div>"; }).join("");
   function shoot() {
     CAMS.forEach(function (c, i) {
       var box = $("cams").children[i].firstChild, im = new Image();

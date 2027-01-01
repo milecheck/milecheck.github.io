@@ -3,7 +3,7 @@
 // board's place, cameras and alert rules word for word and puts the new screens around them. Run it again after a board changes.
 //   node scripts/glass-boards.mjs          write      node scripts/glass-boards.mjs --check   fail if one is out of date
 import fs from 'node:fs';
-const V = '20270101-1';
+const V = '20270101-2';
 export const BOARDS = {
   'sr410-enumclaw': { title: 'SR 410 Enumclaw', sub: 'Enumclaw to Crystal Mountain', qr: '/passes/crystal-mountain/',
     main: { feed: 'Crystal to Greenwater SR 410', name: 'Greenwater to Crystal', mm: 'MM 46 to 57', mp: [46, 57], at: [47.0731, -121.5779] },
