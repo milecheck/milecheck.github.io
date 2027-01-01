@@ -19,7 +19,7 @@
 #main-content .article-answer{padding:16px 20px;margin:0 0 4px;font-size:18px;line-height:1.5}
 #main-content .decider{padding:22px;margin:0 0 8px;font-family:'IBM Plex Sans',system-ui,sans-serif}
 .decider label,.decider .dc-miles,.decider .dc-best{color:var(--sky-ink)}
-.decider input[type=number],.decider select{border:1px solid #7b8994;border-radius:12px;background-color:#fff;color:var(--sky-ink);min-height:48px}
+.decider input[type=number],.decider input[type=text],.decider select{border:1px solid #7b8994;border-radius:12px;background-color:#fff;color:var(--sky-ink);min-height:48px}
 .decider :is(input,select,summary,button):focus-visible,#main-content a:focus-visible{outline:3px solid #1769d1;outline-offset:2px}
 .decider h3{font:700 17px/1.3 'IBM Plex Sans',system-ui,sans-serif!important;letter-spacing:0}
 #main-content .decider .dc-best{font-size:21px;line-height:1.3;border-top-color:var(--sky-line)}
