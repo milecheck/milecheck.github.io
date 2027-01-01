@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Mockup: send us a mile marker photo</title>
+<!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* MOCKUP ONLY. No form, no file picker and no upload. The only script from elsewhere is the site visitor count that every page needs. */
+    :root{--ink:#0B1420;--soft:#33424f;--line:rgba(11,20,32,.14);--green:#0f5a3b;--shadow:0 1px 0 rgba(11,20,32,.12),0 10px 26px rgba(11,20,32,.1)}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(#e3eff6,#f4f8fa 900px,#edf4f7);color:var(--ink);font:17px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+    .mock{background:#3b2a00;color:#fff;font-size:14px;line-height:1.4;padding:10px 16px}
+    .mock b{color:#ffd875}.mock nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px}
+    .mock a{color:#fff;display:inline-flex;align-items:center;min-height:36px}.mock a[aria-current]{color:#ffd875;font-weight:700}
+    .sky{position:relative}.sky img{position:absolute;inset:0 0 auto;width:100%;height:430px;object-fit:cover;object-position:50% 100%;z-index:-1;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+    .bar{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto;padding:16px 20px 0;font-weight:700;font-size:19px}.bar img{position:static;width:30px;height:30px;border-radius:8px;mask:none;-webkit-mask:none;z-index:auto}
+    main{max-width:720px;margin:0 auto;padding:22px 20px 60px}
+    h1{font:600 clamp(32px,7vw,46px)/1.08 Fraunces,Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+    h2{font:600 26px/1.2 Fraunces,Georgia,serif;margin:34px 0 10px}
+    p{margin:0 0 12px}
+    .answer{background:rgba(250,252,253,.86);border:1px solid #fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;font-size:18px}
+    .card{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:20px;margin:16px 0 0}
+    .tag{display:inline-block;background:#fff1c9;color:#5c4300;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600;margin:0 0 8px}
+    .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;border:2px dashed #7b8994;border-radius:16px;background:#f5f9fb;font-weight:700;font-size:18px;text-align:center;padding:14px}
+    .drop small{font-weight:400;font-size:15px;color:var(--soft)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .f{margin-top:14px}.f span{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+    .in{display:flex;align-items:center;min-height:50px;border:1px solid #7b8994;border-radius:12px;padding:8px 12px;background:#fff;font-size:17px}.in i{font-style:normal;color:#56646f}
+    .bad .in,.bad.drop{border-color:#b3261e;box-shadow:0 0 0 1px #b3261e}.err{display:block;color:#9c1c15;font-size:15px;font-weight:600;margin-top:5px}
+    .tick{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:16px;line-height:1.4}.tick b{flex:none;width:26px;height:26px;border:2px solid #56646f;border-radius:7px;background:#fff;display:grid;place-items:center;color:#fff;font-size:17px;line-height:1}.tick.on b{background:var(--green);border-color:var(--green)}
+    .btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:18px;border-radius:14px;background:var(--green);color:#fff;font-weight:700;font-size:18px;text-decoration:none}.btn.alt{background:#fff;color:var(--ink);border:1px solid #7b8994}
+    .small{font-size:15px;color:var(--soft)}
+    ul{margin:0;padding-left:20px}li{margin:7px 0}
+    .pic{display:block;width:100%;height:auto;border-radius:14px}
+    .wall{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wall figure{margin:0;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.wall .pic{border-radius:0}.wall figcaption{padding:10px 12px 12px;font-size:15px;line-height:1.35}.wall strong{display:block;font-size:16px}
+    section[data-s]{display:none}
+    a{color:#0f5f8a}a:focus-visible{outline:3px solid #1769d1;outline-offset:2px}
+    @media(max-width:480px){main{padding:20px 16px 50px}.bar{padding:14px 16px 0}.card{padding:18px 16px}}
+  </style>
+</head>
+<body>
+<div class="mock"><b>Mockup.</b> Not live, and nothing here sends anything.
+  <nav aria-label="Mockup screens"><a href="#start">1. Start</a><a href="#ready">2. Filled in</a><a href="#missing">3. Something missing</a><a href="#sent">4. Sent</a><a href="#wall">5. Photos on the site</a><a href="#check">6. What you check</a></nav>
+</div>
+<div class="sky"><img src="/assets/home/sky-md.webp" alt="">
+<div class="bar"><img src="/assets/app-icon-60.png" alt="">MileCheck</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="sign1" viewBox="0 0 320 220"><path fill="#bcd8ea" d="M0 0h320v220H0z"/><path fill="#7fa08c" d="M0 130l70-46 60 34 76-58 114 66v94H0z"/><path fill="#c9b98d" d="M0 168h320v52H0z"/><path fill="#565f67" d="M0 220l150-54h34l136 40v14z"/><path fill="#8a949b" d="M92 118h7v78h-7z"/><rect x="66" y="22" width="60" height="106" rx="6" fill="#0b6b3a"/><rect x="69" y="25" width="54" height="100" rx="4" fill="none" stroke="#fff" stroke-width="2"/><g fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="96" y="44" font-size="15">MILE</text><text x="96" y="81" font-size="38">5</text><text x="96" y="118" font-size="38">1</text></g></symbol>
+  <symbol id="sign2" viewBox="0 0 320 220"><path fill="#f3d9b5" d="M0 0h320v220H0z"/><path fill="#b98a68" d="M0 126h60l20-40h70l16 40h60l14-24h52l28 30v88H0z"/><path fill="#d9b88a" d="M0 160h320v60H0z"/><path fill="#8a949b" d="M206 120h7v84h-7z"/><rect x="174" y="14" width="72" height="116" rx="6" fill="#0b6b3a"/><rect x="177" y="17" width="66" height="110" rx="4" fill="none" stroke="#fff" stroke-width="2"/><g fill="#fff" font-family="IBM Plex Sans,Arial,sans-serif" font-weight="700" text-anchor="middle"><text x="210" y="36" font-size="15">MILE</text><text x="210" y="64" font-size="30">1</text><text x="210" y="92" font-size="30">0</text><text x="210" y="120" font-size="30">8</text></g></symbol>
+</defs></svg>
+
+<main>
+  <!-- the send page: screens 1, 2 and 3 -->
+  <section data-s="start ready missing">
+    <h1>Send us a mile marker photo</h1>
+    <p class="answer"><strong>Parked, or riding along? Take a photo of the sign and send it here.</strong> We use it to check our map. Driving? Leave it for your passenger, and please don’t stop on the shoulder for it.</p>
+    <div class="card">
+      <div data-s="start"><div class="drop">Add a photo<small>One clear photo of the green sign</small></div></div>
+      <div data-s="missing"><div class="drop bad">Add a photo<small>One clear photo of the green sign</small></div><span class="err">Please add a photo.</span></div>
+      <div data-s="ready"><svg class="pic" viewBox="0 0 320 220" role="img" aria-label="Sample drawing of a green mile 51 sign"><use href="#sign1"/></svg><p class="small" style="margin:8px 0 0">Sample drawing, not a real photo. <u>Change photo</u></p></div>
+      <div class="row">
+        <div class="f"><span>Highway</span><div class="in"><i data-s="start">I‑90</i><b data-s="ready missing" style="font-weight:500">I‑90</b></div></div>
+        <div class="f" data-s="start ready"><span>Number on the sign</span><div class="in"><i data-s="start">51</i><b data-s="ready" style="font-weight:500">51</b></div></div>
+        <div class="f bad" data-s="missing"><span>Number on the sign</span><div class="in"></div><em class="err" style="font-style:normal">What does the sign say?</em></div>
+      </div>
+      <div class="f"><span>State</span><div class="in"><i data-s="start">Pick a state</i><b data-s="ready missing" style="font-weight:500">Washington</b></div></div>
+      <div class="f"><span>First name, if you’d like credit</span><div class="in"><i data-s="start missing">Optional</i><b data-s="ready" style="font-weight:500">Sam</b></div></div>
+      <div data-s="start missing"><div class="tick"><b></b><span>Also use where I took the photo to check your map. We delete the location after that.</span></div></div>
+      <div data-s="ready"><div class="tick on"><b>✓</b><span>Also use where I took the photo to check your map. We delete the location after that.</span></div></div>
+      <span class="btn">Send photo</span>
+      <p class="small" style="margin:12px 0 0">By sending it, you’re saying it’s your photo and we can show it on our website. <u>How we use your photo</u></p>
+    </div>
+    <h2>What happens to your photo?</h2>
+    <ul>
+      <li>A person looks at every photo before it goes on the site.</li>
+      <li>We take the location out before it goes on the site.</li>
+      <li>If it shows a license plate or a face, we cover it or don’t use it.</li>
+      <li>If we don’t use it, we delete it within 30 days.</li>
+      <li>Changed your mind? Email us and we’ll take it down.</li>
+    </ul>
+    <p class="small" style="margin-top:14px">We don’t pay for photos. You get our thanks, and your first name under it if you want.</p>
+  </section>
+
+  <section data-s="sent">
+    <h1>Got it. Thanks, Sam.</h1>
+    <p class="answer"><strong>A person will look at your photo of I‑90, mile 51.</strong> If we use it, it goes on our mile marker photo page with your first name.</p>
+    <div class="card"><svg class="pic" viewBox="0 0 320 220" role="img" aria-label="Sample drawing of a green mile 51 sign"><use href="#sign1"/></svg><p class="small" style="margin:8px 0 0">Sample drawing, not a real photo.</p>
+      <span class="btn alt">Send another one</span></div>
+    <p style="margin-top:20px">While you’re here: <u>What mile marker am I at?</u></p>
+  </section>
+
+  <section data-s="wall">
+    <h1>Mile marker photos from drivers and passengers</h1>
+    <p class="answer"><strong>Real signs, sent in by people who passed them.</strong> Each one helps us check our map.</p>
+    <div class="wall" style="margin-top:18px">
+      <figure><svg class="pic" viewBox="0 0 320 220" role="img" aria-label="Sample drawing, mile 51"><use href="#sign1"/></svg><figcaption><strong>I‑90, mile 51</strong>Washington. Thanks, Sam.</figcaption></figure>
+      <figure><svg class="pic" viewBox="0 0 320 220" role="img" aria-label="Sample drawing, mile 108"><use href="#sign2"/></svg><figcaption><strong>I‑10, mile 108</strong>Arizona. Thanks, Alex.</figcaption></figure>
+    </div>
+    <p class="small" style="margin-top:12px">Sample drawings and made-up names, not real photos.</p>
+    <span class="btn">Send a photo</span>
+  </section>
+
+  <section data-s="check">
+    <h1>New photo to check</h1>
+    <p class="answer"><strong>I‑90, mile 51, Washington.</strong> Nothing goes on the site until you press Use it.</p>
+    <div class="card"><svg class="pic" viewBox="0 0 320 220" role="img" aria-label="Sample drawing of a green mile 51 sign"><use href="#sign1"/></svg>
+      <ul style="margin-top:14px"><li>Credit: Sam</li><li>Location: removed from the photo</li><li>Our map has mile 51 about 20 feet from where it was taken</li></ul>
+      <p class="small" style="margin-top:10px">Look for plates, faces and houses. Is the sign readable?</p>
+      <span class="btn">Use it</span><span class="btn alt">Don’t use it, delete it</span></div>
+    <p class="small" style="margin-top:12px">A made-up example. Only you would see this screen.</p>
+  </section>
+</main>
+</div>
+<script>
+// Shows one screen at a time. Nothing on this page is stored or sent.
+function show(){var s=(location.hash||'#start').slice(1);document.querySelectorAll('[data-s]').forEach(function(e){var on=e.dataset.s.split(' ').indexOf(s)>-1;e.style.display=on?(e.tagName==='I'||e.tagName==='B'?'inline':'block'):'none'});
+document.querySelectorAll('.mock a').forEach(function(a){if(a.hash==='#'+s)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
