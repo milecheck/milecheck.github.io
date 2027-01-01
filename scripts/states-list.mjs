@@ -9,7 +9,7 @@ function roads(file, ca) {
   const t = plain(h.slice(h.lastIndexOf('<', i), h.indexOf('</article>', i) > 0 ? h.indexOf('</article>', i) : undefined)), n = new Map();
   const re = ca ? /\b(Trans-Canada|QEII|Coquihalla|Highway \d{1,3}|Autoroute \d{1,3}|\d{3}-series)\b/g : /hawaii/.test(file) ? /\b(H-\d|Hana Highway)\b/g : /\b(I-\d{1,3}[EW]?|US[- ]\d{1,3}|(?:Seward|Glenn|Parks|Dalton|Richardson|Alaska|Hana) Highway)\b/g;
   // named in the guide only to compare; the road is not in that state
-  const notHere = /oklahoma/.test(file) ? ['I-5', 'I-90'] : /nebraska/.test(file) ? ['I-29'] : [];
+  const notHere = /oklahoma/.test(file) ? ['I-5', 'I-80', 'I-90', 'I-95'] : /nebraska/.test(file) ? ['I-29'] : /kentucky/.test(file) ? ['US-31'] : [];
   for (const m of t.matchAll(re)) { const k = m[1].replace(/^US /, 'US-'); if (notHere.includes(k)) continue; n.set(k, (n.get(k) || 0) + 1); }
   const top = [...n].sort((a, b) => b[1] - a[1]).slice(0, ca ? 2 : /alaska/.test(file) ? 3 : 4).map(([k]) => k.replace(/^(Seward|Glenn|Parks|Dalton|Richardson|Alaska) Highway$/, '$1'));
   const num = (k) => +(/\d+/.exec(k) || [0])[0], kind = (k) => (k[0] === 'I' ? 0 : k[0] === 'U' ? 1 : 2);
