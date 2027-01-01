@@ -24,7 +24,7 @@ swap(/<link rel="stylesheet" href="\/assets\/sky-search\.css\?v=[^"]*">/, `<link
 swap(/<style>\s*\.srch\{[\s\S]*?<\/style>\n?/, '');
 const org = { '@type': 'Organization', '@id': 'https://milecheckapp.com/#org', name: 'MileCheck', url: 'https://milecheckapp.com/' };
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': URL_ + '#webpage', url: URL_, name: 'Ask Roy about road conditions', alternateName: 'Ask Roy', description: DESC, publisher: org },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': URL_ + '#webpage', url: URL_, name: 'Ask Roy about road conditions', alternateName: 'Ask Roy', description: DESC, publisher: org, dateModified: '2026-12-31' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 if (!s.includes('application/ld+json')) throw new Error('no JSON-LD in /search/');
