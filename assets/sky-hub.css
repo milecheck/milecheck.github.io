@@ -55,3 +55,4 @@ html body .mc-app-block a{border-radius:14px!important}
 .rc-body a:not([class]),.sc-body a:not([class]),.mc-hub a,.mc-signup a,.cl-notes a{color:#0f5f8a!important}
 /* room for the pinned buttons goes inside the dark footer, not under it */
 @media(max-width:760px){html body{padding-bottom:0!important}body>footer{padding-bottom:96px!important}}
+@media(max-width:640px){.hero-top h1{font-size:28px!important}}
