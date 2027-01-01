@@ -36,7 +36,7 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-6"><!-- /sky:head -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-7"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -76,7 +76,7 @@
           <h2>How it works</h2>
           <ol class="cb-list">
             <li>Tell us about your store.</li>
-            <li>Within 2 business days, we email you three board designs. Pick the one you like and sign a short agreement.</li>
+            <li>We email you three board designs. Pick the one you like and sign a short agreement. Please give us 2 business days to process your request and get back to you.</li>
             <li>We set up your board and send you a test link with directions for your TV.</li>
             <li><!-- offer:invoice -->When it looks right on your TV, we send the invoice, $9.99 a month or $99 a year. Your live link is on within 24 hours of payment.<!-- /offer --></li>
           </ol>
@@ -91,22 +91,24 @@
         <div class="cb-ask" id="ask">
           <h2>Get a board for your store</h2>
           <form id="cb-form">
-            <div><label for="cb-store">Store name</label><input id="cb-store" required maxlength="100" autocomplete="organization"></div>
-            <div><label for="cb-more-q">How many stores</label><select id="cb-more-q"><option value="1">Just one</option><option value="2-5">2 to 5</option><option value="6-20">6 to 20</option><option value="21+">More than 20</option></select></div>
+            <div class="w"><label for="cb-store">Store name</label><input id="cb-store" required maxlength="100" autocomplete="organization"></div>
             <div><label for="cb-name">Your name</label><input id="cb-name" required maxlength="80" autocomplete="name"></div>
             <div><label for="cb-phone">Phone</label><input id="cb-phone" type="tel" required maxlength="40" autocomplete="tel"></div>
             <div class="w"><label for="cb-email">Email</label><input id="cb-email" type="email" required maxlength="254" autocomplete="email"></div>
             <div><label for="cb-hwy">Highway</label><input id="cb-hwy" required maxlength="40" placeholder="I-84"></div>
             <div><label for="cb-exit">Exit or mile marker</label><input id="cb-exit" required maxlength="40" placeholder="182 or MP 182"></div>
-            <div><label for="cb-town">Town and state</label><input id="cb-town" required maxlength="80" placeholder="Hermiston, OR"></div>
+            <div><label for="cb-state">State or province</label><select id="cb-state" required><option value="">Choose one</option><optgroup label="United States"><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></optgroup><optgroup label="Canada"><option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option></optgroup></select></div>
             <div><label for="cb-tv">TV brand</label><select id="cb-tv" required><option value="">Choose one</option><option>Samsung</option><option>LG</option><option>Sony</option><option>Vizio</option><option>TCL</option><option>Hisense</option><option>Fire TV</option><option>Roku TV</option><option>Other</option><option>Not sure</option><option>No TV yet</option></select></div>
+            <div class="w" id="cb-extra"></div>
+            <p class="w cb-addp"><button type="button" id="cb-add" class="cb-add">Add another store</button></p>
             <p class="w cb-bill"><!-- offer:bill -->You don't pay until your board works on your TV.<!-- /offer --></p>
             <button type="submit" id="cb-submit" class="cb-go w">Send me three designs</button>
             <p class="w cb-msg" id="cb-msg" role="status"></p>
           </form>
           <div id="cb-done" role="status" tabindex="-1" hidden>
-            <h3>Got it, <span id="cb-done-name"></span>.</h3>
-            <p>Within 2 business days, we'll email three designs for your <b id="cb-done-store"></b> board to <b id="cb-done-email"></b>. Reply with your favorite.</p>
+            <h3>Thanks, <span id="cb-done-name"></span>.</h3>
+            <p>We received your request for <b id="cb-done-store"></b>. Please give us 2 business days to process it and get back to you.</p>
+            <p>We'll write to <b id="cb-done-email"></b>. Look for an email from stores@milecheckapp.com, and check your junk folder.</p>
           </div>
         </div>
       </div>
@@ -332,18 +334,45 @@
 
     if (venue) $('cb-store').value = venue;
 
-    // Requests land in the Worker's `venue` list. Field names match branch store-request-alert-2027-01-01.
+    // Requests land in the Worker's `venue` list. extra_stores is a list of { store, highway, exit, state, tv }, up to 15.
     function v(id){ return $(id).value.trim(); }
     var form = $('cb-form'), msg = $('cb-msg'), btn = $('cb-submit'), label = btn.textContent;
     var src = q.get('utm_source') || q.get('src'), camp = q.get('utm_campaign');
     var source = (src ? src + (camp ? '/' + camp : '') : slug ? 'store/' + slug : 'partners-page').slice(0, 100);
+    // More than one store: each extra block repeats the store questions, with the same choices.
+    var FIELDS = [['store', 'Store name', 'w'], ['hwy', 'Highway'], ['exit', 'Exit or mile marker'], ['state', 'State or province'], ['tv', 'TV brand']];
+    var extra = $('cb-extra'), add = $('cb-add'), MAX = 16, made = 0;
+    function renumber(){
+      [].forEach.call(extra.children, function(f, i){ f.firstChild.textContent = 'Store ' + (i + 2); });
+      add.hidden = extra.children.length >= MAX - 1;
+    }
+    add.addEventListener('click', function(){
+      var f = document.createElement('fieldset'), n = ++made;
+      f.appendChild(document.createElement('legend'));
+      FIELDS.forEach(function(d){
+        var box = document.createElement('div'), lab = document.createElement('label'), el = $('cb-' + d[0]).cloneNode(true);
+        if (d[2]) box.className = d[2];
+        el.id = 'cb-' + d[0] + '-' + n; el.value = d[0] === 'hwy' || d[0] === 'state' || d[0] === 'tv' ? $('cb-' + d[0]).value : '';
+        el.setAttribute('data-f', d[0]); el.removeAttribute('autocomplete'); lab.htmlFor = el.id; lab.textContent = d[1];
+        box.appendChild(lab); box.appendChild(el); f.appendChild(box);
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'cb-add w'; del.textContent = 'Remove this store';
+      del.addEventListener('click', function(){ extra.removeChild(f); renumber(); add.focus(); });
+      f.appendChild(del); extra.appendChild(f); renumber(); f.querySelector('input').focus();
+    });
+    function extras(){
+      return [].map.call(extra.children, function(f){
+        var g = function(k){ return f.querySelector('[data-f=' + k + ']').value.trim(); };
+        return { store: g('store'), highway: g('hwy'), exit: g('exit'), state: g('state'), tv: g('tv') };
+      });
+    }
     function fail(){
       msg.className = 'w cb-msg err';
       msg.innerHTML = 'That didn\'t go through. Email <a href="mailto:stores@milecheckapp.com">stores@milecheckapp.com</a> instead.';
     }
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      var town = v('cb-town').split(',');
+      var more = extras(), count = String(extra.children.length + 1);
       btn.disabled = true; btn.textContent = 'Sending...'; msg.className = 'w cb-msg'; msg.textContent = '';
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var tmo = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
@@ -353,17 +382,17 @@
           list: 'venue',
           email: v('cb-email'),
           name: v('cb-store'),
-          comments: ['board request', 'tv: ' + v('cb-tv'), 'road: ' + v('cb-hwy') + ' exit ' + v('cb-exit'), 'town: ' + v('cb-town'),
-                     'contact: ' + v('cb-name'), 'phone: ' + v('cb-phone'), 'stores: ' + v('cb-more-q'),
+          comments: ['board request', 'tv: ' + v('cb-tv'), 'road: ' + v('cb-hwy') + ' exit ' + v('cb-exit'), 'state: ' + v('cb-state'),
+                     'contact: ' + v('cb-name'), 'phone: ' + v('cb-phone'), 'stores: ' + count,
                      slug ? 'store link: ' + slug : '', 'board: ' + board].filter(Boolean).join(' · ').slice(0, 500),
-          venue: { contact: v('cb-name'), store: v('cb-store'), highway: v('cb-hwy'), exit: v('cb-exit'), tv: v('cb-tv'), city: town[0].trim(),
-                   state: (town[1] || '').trim().slice(0, 20), stores: v('cb-more-q'), phone: v('cb-phone'), board: board },
+          venue: { contact: v('cb-name'), store: v('cb-store'), highway: v('cb-hwy'), exit: v('cb-exit'), tv: v('cb-tv'),
+                   state: v('cb-state'), extra_stores: more, stores: count, phone: v('cb-phone'), board: board },
           source: source
         })
       }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function(){
           $('cb-done-name').textContent = v('cb-name').split(' ')[0];
-          $('cb-done-store').textContent = v('cb-store');
+          $('cb-done-store').textContent = v('cb-store') + (more.length ? ' and ' + more.length + ' more' : '');
           $('cb-done-email').textContent = v('cb-email');
           form.hidden = true;
           var done = $('cb-done'); done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });

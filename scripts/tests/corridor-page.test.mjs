@@ -17,4 +17,9 @@ test('nothing is charged at sign-up, and no deadline to pay', () => {
   assert.match(offer.invoice, /within 24 hours of payment/);
 });
 test('the form posts to the venue list', () => { assert.match(html, /api\.milecheckapp\.com\/preorder/); assert.match(html, /list: 'venue'/); });
-test('every demo in the list exists', () => { for (const m of html.matchAll(/\['([a-z0-9-]+)', '[^']+'\]/g)) assert.ok(fs.existsSync(`boards/${m[1]}.html`), m[1]); });
+test('every demo in the list exists', () => { for (const m of html.matchAll(/\['([a-z0-9]+-[a-z0-9-]+)', '[^']+'\]/g)) assert.ok(fs.existsSync(`boards/${m[1]}.html`), m[1]); });
+test('state and TV brand are required, and more stores can be added', () => {
+  assert.match(main, /<select id="cb-state" required>/); assert.match(main, /<select id="cb-tv" required>/); assert.match(main, /id="cb-add"/);
+  assert.equal((main.match(/<select id="cb-state"[\s\S]*?<\/select>/)[0].match(/<option value="[A-Z]{2}"/g) || []).length, 60);
+  assert.match(html, /state: v\('cb-state'\), extra_stores: more/);
+});
