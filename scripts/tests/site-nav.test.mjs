@@ -11,8 +11,8 @@ const { activeSection, init } = require('../../assets/site-nav.js');
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
 test('every canonical header has the required absolute link order and one actual active section', () => {
-  const expected = [['Home', '/'], ['Maps', '/maps/'], ['Cameras', '/cameras/'], ['United States', '/states/'],
-    ['Canada', '/canada/'], ['Story', '/#story'], ['B2B', '/partners/'],
+  const expected = [['Home', '/'], ['Maps', '/maps/'], ['Cameras', '/cameras/'], ['Ski', '/ski/'], ['United States', '/states/'],
+    ['Canada', '/canada/'], ['Story', '/#story'], ['B2B', '/partners/'], ['Pricing', '/pricing/'],
     ['Blog', '/blog/'], ['Search', '/search/'], ['Get the app', '/get/']];
   assert.deepEqual(LINKS.map(([, label, url]) => [label, url]), expected);
   for (const [file, section] of [['index.html', 'home'], ['maps/index.html', 'maps'], ['maps/mile-markers/index.html', 'maps'],
@@ -33,7 +33,7 @@ test('home tabs and its download modal retain their existing delegated handlers'
   const transformed = transformPage(original, 'index.html');
   const header = transformed.match(/<!-- site-nav:header -->[\s\S]*?<!-- \/site-nav:header -->/)[0];
   assert.match(header, /href="\/#story" data-nav-link="story" data-tab="story"/);
-  assert.doesNotMatch(header, /data-nav-link="pricing"/);
+  assert.doesNotMatch(header, /data-nav-link="pricing"[^>]*aria-current/, 'Pricing is a menu link, never the active section on Home');
   assert.match(header, /href="\/get\/" data-nav-link="get"[^>]*data-dl/);
   const scripts = [...original.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(s => s.includes('function show(tab)') || s.includes('dlModal'));
   assert.equal(scripts.length, 2);
@@ -120,7 +120,7 @@ test('Home and Story active states follow the actual route/hash, including histo
   assert.equal(activeSection('/index.html', '#story'), 'story');
   assert.equal(activeSection('/canada/', ''), 'canada'); assert.equal(activeSection('/road-conditions/british-columbia/', ''), 'canada');
   const page = harness(); assert.deepEqual(page.active(), ['home']);
-  assert.equal(page.links.find(l => l.getAttribute('data-nav-link') === 'pricing'), undefined);
+  assert.equal(page.links.find(l => l.getAttribute('data-nav-link') === 'pricing')?.getAttribute('aria-current') ?? null, null);
   page.win.location.hash = '#story'; page.win.emit('hashchange'); assert.deepEqual(page.active(), ['story']);
   page.win.location.hash = ''; page.win.emit('popstate'); assert.deepEqual(page.active(), ['home']);
 });

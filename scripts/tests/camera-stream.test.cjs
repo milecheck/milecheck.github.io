@@ -33,7 +33,7 @@ function browser() {
   function video() {
     const v = Object.assign(eventTarget(), { isConnected: true, sources: [], plays: 0, pauses: 0, loads: 0,
       play() { this.plays++; return this.playResult === 'undefined' ? undefined : Promise.resolve(); },
-      pause() { this.pauses++; }, removeAttribute(name) { if (name === 'src') this.source = ''; },
+      pause() { this.pauses++; }, getAttribute() { return null; }, removeAttribute(name) { if (name === 'src') this.source = ''; },
       load() { this.loads++; }, replaceWith(node) {
         this.isConnected = false;
         if (card.video === this) card.video = null;
@@ -177,7 +177,7 @@ test('a failed CDN load can be retried after closing without attaching to the ol
   assert.deepEqual(old.sources, []); assert.deepEqual(current.sources, ['https://example.invalid/b.m3u8']);
 });
 
-test('all 47 existing state/province pages use the generator stream runtime and parse', () => {
+test('all 65 existing state/province pages use the generator stream runtime and parse', () => {
   const expected = generator.match(streamPattern)[0]; const slugs = [];
   for (const entry of fs.readdirSync(path.join(root, 'cameras'), { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
@@ -190,7 +190,7 @@ test('all 47 existing state/province pages use the generator stream runtime and 
     }
     slugs.push(entry.name);
   }
-  assert.equal(slugs.length, 47);
+  assert.equal(slugs.length, 65);
   for (const province of ['alberta', 'british-columbia', 'manitoba', 'ontario', 'quebec']) assert.ok(slugs.includes(province));
 });
 
