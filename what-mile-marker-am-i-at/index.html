@@ -1,105 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6759212851">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What mile marker am I at? | MileCheck</title>
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
   <meta name="description" content="Use your location to find a nearby recorded highway mile marker. Open its map and your state's road conditions.">
   <link rel="canonical" href="https://milecheckapp.com/what-mile-marker-am-i-at/">
   <meta property="og:title" content="What mile marker am I at?">
   <meta property="og:description" content="Use your location to find a nearby recorded highway mile marker.">
+  <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/what-mile-marker-am-i-at/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What mile marker am I at?">
   <meta name="twitter:description" content="Use your location to find a nearby recorded highway mile marker.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
-  <meta name="theme-color" content="#f6f4ec">
-  <link rel="icon" href="/assets/app-icon-60.png">
-  <style>
-    *{box-sizing:border-box}html{color:#23261f;background:#f6f4ec}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}a{color:#285b3b;text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a36c00;outline-offset:5px}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .marker-brand{display:flex;align-items:center;min-height:44px;gap:8px;width:max-content;margin:26px auto 0;text-decoration:none;font-size:16px;font-weight:700;color:#23261f}.marker-brand img{width:28px;height:28px}
-    main{max-width:640px;margin:0 auto;padding:70px 22px 40px;text-align:center}h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,52px);line-height:1.12;letter-spacing:-1px;margin:0 auto 30px;max-width:13ch}button{font-family:inherit;line-height:1.3;font-size:18px;font-weight:650;min-height:56px;padding:14px 30px;color:#fff;background:#285b3b;border:2px solid #285b3b;border-radius:5px;cursor:pointer}button:hover{background:#204a30}button:disabled{opacity:.75;cursor:wait}.marker-note{font-size:13px;line-height:1.5;color:#5c6156;margin:15px auto 0;max-width:38ch}#location-status{font-size:16px;max-width:42ch;margin:16px auto 0}#location-status.err{font-weight:600;line-height:1.45;padding:12px 14px;color:#b3261e;background:#fdecea;border:1px solid #f3b8b2;border-left:4px solid #b3261e;border-radius:10px;text-align:left;text-wrap:pretty}#location-status.sr-only{padding:0;border:0;background:none}.marker-app{text-wrap:balance}#location-status.err a{color:#b3261e;text-decoration:underline}#location-status:empty{display:none}
-    .marker-result{margin:30px auto 22px;padding:22px 18px 25px;background:#fff;border:1px solid #c9c6b8;border-top:4px solid #285b3b;border-radius:5px;max-width:450px}.marker-result .eyebrow{margin:0;font-size:13px;color:#5c6156}.marker-sign{display:table;margin:16px auto;padding:10px 24px 13px;background:#285b3b;color:#fff;border:3px solid #fff;outline:2px solid #285b3b;border-radius:5px;font-family:ui-monospace,Menlo,monospace}.marker-sign small{display:block;font-family:inherit;font-size:14px;letter-spacing:2px}.marker-sign strong{display:block;font-size:clamp(42px,10vw,68px);line-height:1.15;overflow-wrap:anywhere}#marker-road{font-size:19px;font-weight:650;margin:14px 0 4px}#marker-distance{font-size:13px;color:#5c6156;margin:0 0 14px}.marker-map{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-weight:600}#marker-next{border-top:1px solid #c9c6b8;margin:30px auto 0;padding-top:17px;max-width:450px}#marker-next a{display:block;min-height:44px;padding:10px 4px}#marker-next a.marker-app{background:#285b3b;color:#fff;border-radius:6px;padding:12px 14px;margin:0 0 10px;font-weight:650;text-decoration:none}#marker-next a.marker-app span{display:block;font-size:13px;font-weight:500;opacity:.85}#marker-choices{list-style:none;padding:0;margin:22px auto;max-width:450px}#marker-choices li{border-top:1px solid #c9c6b8}#marker-choices a{display:block;min-height:48px;padding:12px}
-    .marker-fallback{margin-top:30px;font-size:14px}.marker-fallback>a{display:inline-block;min-height:44px;padding:10px 0}.marker-details{font-size:13px;color:#5c6156;text-align:left;max-width:440px;margin:18px auto 0}.marker-details summary{cursor:pointer;min-height:44px;padding:12px 0}.marker-details p{margin:4px 0 12px}.marker-details a{display:inline-block;padding:5px 0}footer{text-align:center;font-size:12px;padding:0 20px 24px;color:#5c6156}footer a{display:inline-block;min-height:44px;padding:12px 7px}
-    @media(max-width:480px){main{padding-top:48px}h1{font-size:38px}button{width:100%;max-width:340px}}@media(max-height:520px) and (min-width:600px){main{padding-top:28px}.marker-brand{margin-top:14px}h1{font-size:36px;margin-bottom:20px;max-width:none}}
-#marker-road{font-size:20px}#marker-distance{font-size:15px!important;color:#2c2f29!important;font-weight:500}.marker-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.marker-actions .marker-map,#marker-copy{min-height:44px;padding:0 16px;border:1px solid #285b3b;border-radius:6px;background:#fff;color:#285b3b;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;width:auto;max-width:none}#marker-copied{font-size:13px;color:#5c6156;min-height:1em;margin:8px 0 0}.marker-app-note{font-size:13px;color:#5c6156;margin:-4px 0 12px}
-body.found h1,body.found .marker-note{display:none}body.found main{padding-top:18px}body.found #locate{font-size:15px;padding:10px 16px;min-height:44px;background:#fff;color:#285b3b;border:1px solid #285b3b;width:auto;order:2}
-/* Minimal result (10/15, Leah: "cleaner, less AI"): type only, no sign art, no boxes or shadows. */
-.marker-result{background:none!important;border:0!important;padding:0!important;margin:28px auto 0!important;max-width:420px;text-align:center}
-.marker-result .eyebrow{display:none}
-#marker-road{order:-1;font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"Inter",sans-serif!important;color:#5c6156;margin:0 0 6px!important;letter-spacing:.01em}
-.marker-sign{all:unset;display:flex!important;align-items:baseline;justify-content:center;gap:10px;margin:0 auto!important}
-.marker-sign small{font:700 clamp(20px,6vw,28px)/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif!important;letter-spacing:.08em!important;color:#5c6156;text-transform:uppercase}
-.marker-sign strong{font:800 clamp(64px,20vw,96px)/1 "Inter",-apple-system,BlinkMacSystemFont,sans-serif!important;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#16181a}
-.marker-post{display:none}
-.marker-result{display:flex;flex-direction:column}
-#marker-distance{font-size:14px!important;font-weight:400!important;color:#5c6156!important;margin:10px 0 14px!important}
-.marker-actions{gap:22px!important;justify-content:center}
-.marker-actions .marker-map,#marker-copy{all:unset;cursor:pointer;font:500 15px/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#1f5a33;padding:8px 0;border-bottom:1px solid currentColor}
-#marker-copied{font-size:13px}
-#marker-next{border-top:1px solid #e4e2da!important;margin-top:28px!important;padding-top:24px!important;max-width:420px}
-#marker-next a:not(.marker-app){all:unset;display:flex;justify-content:space-between;cursor:pointer;padding:14px 2px;border-top:1px solid #ebe9e2;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#16181a;text-align:left}
-#marker-next a:not(.marker-app)::after{content:"\203A";color:#9a9d94}
-body.found #locate{all:unset;cursor:pointer;font:500 14px/1 -apple-system,BlinkMacSystemFont,"Inter",sans-serif;color:#5c6156;padding:6px}#marker-fail-app[hidden]{display:none}
-#marker-app-box{max-width:420px;margin:22px auto 0}#marker-app-box a.marker-app{display:block;text-align:center;text-decoration:none;background:#16181a;color:#fff;border-radius:12px;padding:15px 16px;font:600 16px/1.2 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}#marker-app-box a.marker-app span{display:block;font-weight:400;font-size:13px;opacity:.7;margin-top:4px}#marker-app-box .marker-app-note{font-size:14px!important;color:#5c6156!important;margin:8px 0 14px!important}
-    </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What mile marker am I at?","url":"https://milecheckapp.com/what-mile-marker-am-i-at/","description":"Find a nearby recorded highway mile marker using your browser's location.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"@id":"https://milecheckapp.com/what-mile-marker-am-i-at/#webpage"}</script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">  <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
-<style id="mc-body-links">/* Body-text links look like links (Leah 11/17) */
-:where(main,article,body) :where(p,li,td,dd,blockquote,figcaption) a:where(:not([class]):not([role="button"])){color:#31623f}
-:where(main,article,body) :where(p,li,td,dd,blockquote,figcaption) a:not([class]):not([role="button"]){text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px}
-:where(nav,footer,header,.mc-hub-g,.btns,.ds-btns) a:not([class]){text-decoration:none!important}</style>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=20261015-2">
+        <style data-seo-img>:where(img[width][height]){height:auto}</style>
+  <!-- site-nav:assets -->
+  <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
+  <script src="/assets/site-nav.js?v=20261102-1" defer></script>
+  <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/mile-page.css?v=20261231-1"><!-- /sky:head -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"What mile marker am I at?","url":"https://milecheckapp.com/what-mile-marker-am-i-at/","description":"Find a nearby recorded highway mile marker using your browser's location.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"@id":"https://milecheckapp.com/what-mile-marker-am-i-at/#webpage","dateModified":"2026-12-31"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+<script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 </head>
 <body>
-  <a class="marker-brand" href="/"><img src="/assets/app-icon-60.png" width="28" height="28" alt="">MileCheck</a>
-  <main>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<!-- sky:band --><picture class="sky-band" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture><!-- /sky:band --><!-- sky:sponsor --><div class="mc-sponsor-bar" role="region" aria-label="Sponsor">One business can sponsor this slot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div><!-- /sky:sponsor -->
+
+  <!-- site-nav:header -->
+  <header class="mc-site-header" data-site-nav="20261102-1">
+    <div class="mc-header-inner">
+      <a href="/" class="mc-brand"><img src="/assets/app-icon-60.png" width="28" height="28" alt="">MileCheck</a>
+      <button class="mc-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="mc-primary-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <nav class="mc-primary-nav" id="mc-primary-nav" aria-label="Main navigation">
+        <a href="/" data-nav-link="home">Home</a>
+        <a href="/maps/" data-nav-link="maps">Maps</a>
+        <a href="/cameras/" data-nav-link="cameras">Cameras</a>
+        <a href="/ski/" data-nav-link="ski">Ski</a>
+        <a href="/states/" data-nav-link="states">United States</a>
+        <a href="/canada/" data-nav-link="canada">Canada</a>
+        <a href="/#story" data-nav-link="story">Story</a>
+        <a href="/partners/" data-nav-link="b2b">B2B</a>
+        <a href="/pricing/" data-nav-link="pricing">Pricing</a>
+        <a href="/blog/" data-nav-link="blog">Blog</a>
+        <a href="/search/" data-nav-link="search" class="mc-nav-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><span>Search</span></a>
+        <a href="/get/" data-nav-link="get" class="mc-nav-cta">Get the app</a>
+      </nav>
+    </div>
+  </header>
+<!-- /site-nav:header -->
+
+  <main id="main-content" class="mk" tabindex="-1">
     <h1>What mile marker am I at?</h1>
-    <button id="locate" type="button">Use my location</button>
-    <p id="location-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    <p class="marker-note">U.S. and Canadian highways.<br><small style="font-size:12px">Your coordinates stay in this browser.</small></p>
-    
-    <section id="marker-result" class="marker-result" aria-label="Nearby mile marker" aria-live="polite" aria-atomic="true" hidden>
-      <p class="eyebrow" id="marker-eyebrow">Nearest recorded milepost</p>
-      <div class="marker-sign"><small id="marker-unit">MILE</small><strong id="marker-number"></strong></div><div class="marker-post" aria-hidden="true"></div>
-      <p id="marker-road"></p>
-      <p id="marker-distance"></p>
-      <div class="marker-actions"><a id="marker-map" class="marker-map" data-marker-action="open_map" href="/maps/mile-markers/">Show on map</a><button id="marker-copy" type="button" data-marker-action="copy">Copy milepost</button></div><p id="marker-copied" role="status"></p>
-    </section>
-    <ul id="marker-choices" aria-label="Nearby mile markers" hidden></ul>
-    <div id="marker-app-box">
-      <a class="marker-app" href="/get/?utm_source=site&amp;utm_medium=finder&amp;utm_campaign=what-mile-marker-am-i-at" data-marker-action="app">See your mile marker update as you drive<span>Get the MileCheck app</span></a>
-      <p class="marker-app-note">Mile marker lookup works without a subscription. Alerts and cameras need one.</p>
+    <p class="mk-lede">Find the nearest highway mile marker. On a U.S. street, see the street name and cross streets.</p>
+    <div class="mk-box">
+      <button id="locate" type="button">Use my location</button>
+      <p id="location-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p class="marker-note">U.S. and Canadian highways. Your coordinates stay in this browser.</p>
+      <noscript><p>JavaScript is needed for location lookup. <a href="/blog/how-to-find-your-mile-marker.html">How to find a mile marker</a></p></noscript>
+      <ul id="marker-choices" aria-label="Nearby mile markers" hidden></ul>
+      <section id="marker-result" class="mk-ans" aria-label="Nearby mile marker" hidden>
+        <p id="marker-road"></p>
+        <div class="marker-sign"><small id="marker-unit">MILE</small><strong id="marker-number"></strong></div>
+        <p class="eyebrow" id="marker-eyebrow" hidden>Nearest recorded milepost</p>
+        <p id="marker-distance"></p>
+        <div class="mk-acts"><a id="marker-map" data-marker-action="open_map" href="/maps/mile-markers/">Show on map</a><button id="marker-copy" type="button" data-marker-action="copy">Copy milepost</button></div><p id="marker-copied" role="status"></p>
+      </section>
+      <section id="street-result" class="mk-ans" aria-label="Nearby street" hidden>
+        <p class="eyebrow">You’re not on a highway</p>
+        <p id="street-road"></p>
+        <p id="street-cross"></p>
+        <p id="street-near"></p>
+        <div class="mk-acts"><button id="street-copy" type="button" data-marker-action="copy">Copy street</button><button id="street-marker" type="button">On a highway? Show the mile marker</button></div><p id="street-copied" role="status"></p>
+      </section>
     </div>
     <nav id="marker-next" aria-label="Check this state" hidden>
       <a id="marker-conditions" data-marker-action="conditions" href="/road-conditions/">Road conditions</a>
       <a id="marker-cameras" data-marker-action="cameras" href="/cameras/">Highway cameras</a>
       <a href="/#subscribe" data-marker-action="report">Get your state's monthly road alert report</a>
     </nav>
-    <details class="marker-details"><summary>How does this work?</summary><p>Your browser finds your location after you allow access. MileCheck compares it with recorded DOT mileposts. It shows a nearby post, not an exact position between posts. Nearby roads, missing records and location accuracy can affect the result.</p><p>This lookup runs once. Tap the button again for a new location.</p><a href="/data-sources/">Data sources</a> · <a href="/what-is-my-mile-marker/">How do mile markers work?</a> · <a href="/what-highway-am-i-on/">What highway am I on?</a></details>
-    <noscript><p>JavaScript is needed for location lookup. <a href="/blog/how-to-find-your-mile-marker.html">How to find a mile marker</a></p></noscript>
-    <p style="max-width:760px;margin:22px auto 0;padding:0 20px;font-size:15px">Does your map app show it? <a href="/can-google-maps-show-mile-markers/">Google Maps</a> · <a href="/does-apple-maps-show-mile-markers/">Apple Maps</a></p>
+    <div id="marker-app-box"><a href="/get/?utm_source=site&amp;utm_medium=finder&amp;utm_campaign=what-mile-marker-am-i-at" data-marker-action="app">See your mile marker update as you drive</a><p>In the MileCheck app.</p></div>
+    <details class="marker-details"><summary>How does this work?</summary><p>Your browser finds your location after you allow access. MileCheck compares it with recorded DOT mileposts. It shows a nearby post, not an exact position between posts. Nearby roads, missing records and location accuracy can affect the result.</p><p>If you’re not on a highway, the page shows the street name and cross streets when available. Street names come from U.S. Census Bureau maps. Block numbers are currently available only around Seattle, Portland and Orlando.</p><p>This lookup runs once. Tap the button again for a new location.</p><a href="/data-sources/">Data sources</a> · <a href="/what-is-my-mile-marker/">How do mile markers work?</a> · <a href="/what-highway-am-i-on/">What highway am I on?</a></details>
+    <div class="mk-links"><p style="max-width:760px;margin:22px auto 0;padding:0 20px;font-size:15px">Does your map app show it? <a href="/can-google-maps-show-mile-markers/">Google Maps</a> · <a href="/does-apple-maps-show-mile-markers/">Apple Maps</a></p>
 <!-- qlinks:start -->
 <p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/how-do-i-tell-911-where-i-am-on-the-highway/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I tell 911 where I am on the highway?</a> &middot; <a href="/what-exit-am-i-near/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What exit am I near?</a> &middot; <a href="/does-carplay-show-what-mile-marker-im-at/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Does CarPlay show what mile marker I'm at?</a> &middot; <a href="/do-mile-markers-start-at-the-state-line/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Do mile markers start at the state line?</a> &middot; <a href="/why-do-mile-markers-go-up-in-one-direction/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Why do mile markers go up in one direction and down in the other?</a> &middot; <a href="/what-are-the-small-green-signs-every-tenth-of-a-mile/" style="color:#0f7a4f;font-weight:700;text-decoration:none">What do the small green signs every tenth of a mile mean?</a> &middot; <a href="/how-do-i-find-a-mile-marker-on-a-map/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How do I find a mile marker on a map?</a> &middot; <a href="/how-far-apart-are-mile-markers/" style="color:#0f7a4f;font-weight:700;text-decoration:none">How far apart are mile markers?</a></p>
-<!-- qlinks:end -->
-<!-- guide:start --><style>.mc-guide{text-align:left;font-weight:400;max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:#2a333b;font-size:16px;line-height:1.65}.mc-guide h2{font-size:22px;line-height:1.3;color:#0E1116;margin:28px 0 10px}.mc-guide h3{font-size:18px;color:#0E1116;margin:20px 0 8px}.mc-guide p{margin:0 0 14px}.mc-guide ul{margin:0 0 14px;padding-left:22px}.mc-guide li{margin:0 0 6px}.mc-guide a{color:#0B7A4B;text-decoration:underline}</style><section class="mc-guide"><h2>Finding the number without a phone</h2>
+<!-- qlinks:end --></div>
+    <!-- guide:start --><style>.mc-guide{text-align:left;font-weight:400;max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:#2a333b;font-size:16px;line-height:1.65}.mc-guide h2{font-size:22px;line-height:1.3;color:#0E1116;margin:28px 0 10px}.mc-guide h3{font-size:18px;color:#0E1116;margin:20px 0 8px}.mc-guide p{margin:0 0 14px}.mc-guide ul{margin:0 0 14px;padding-left:22px}.mc-guide li{margin:0 0 6px}.mc-guide a{color:#0B7A4B;text-decoration:underline}</style><section class="mc-guide"><h2>How do I find my mile marker without a phone?</h2>
+<p>To find your mile marker without a phone, look for a small green sign on the right shoulder.</p>
 <p>Mile markers are usually small green signs with white numbers. Nevada's dispatch guide notes that some around Las Vegas are white with black numbers. Look on the right shoulder first. Where there is no room on the right, some are in the median. They can sit up to 30 feet from the pavement, so scan past the guardrail.</p>
 <p>The count starts at the south or west state line, or where the route begins, and climbs as you head north or east. The sign for the other direction sits directly across the road and shows the same number. On major highways they come every mile. At 60 mph that is one a minute, so if you missed one, watch for the next.</p>
 <p>Two markers in a row also tell you your direction. If the numbers are going up, you are heading north or east on that route. If they are going down, you are heading south or west.</p>
 <p>Some states add markers every tenth, two tenths or half mile, so you may read 42.3 or 42.5. Others post enhanced markers with the direction on top and the route shield under it. One of those tells you the highway, the direction and the mile in a single glance.</p>
 
-<h2>Use the exit number</h2>
+<h2>Can I use an exit number instead?</h2>
+<p>Yes. Most exit numbers follow the same count as mile markers.</p>
 <p>Exit numbers come from the same count. Federal sign rules say a crossroad that meets the highway between mile 15 and mile 16 should be exit 15. If you can't see a marker, give dispatch the last exit you passed, your direction, and about how far you have gone since. A letter after the number, as in 15A and 15B, means more than one exit shares that mile number. They can be ramps at one interchange or separate interchanges close together. The letters run in alphabetical order in the direction the numbers climb, so heading the other way you reach 15B before 15A. On a beltway, the MUTCD says exits are numbered clockwise, starting near the south end of the loop.</p>
 <p>Directions written before a state switched to mile-based numbering use the old exit numbers. Georgia switched in 1999 and 2000. Florida switched most of its interstates in 2002. The signs on the road are current.</p>
 
-<h2>What to tell dispatch</h2>
+<h2>What do I tell dispatch?</h2>
 <p>The mile marker is the first thing dispatch asks for on a highway. Nevada's highway patrol dispatch guide asks callers for these.</p>
 <ul>
 <li><strong>The highway.</strong> The route number, such as I-15 or US-95.</li>
@@ -109,25 +120,205 @@ body.found #locate{all:unset;cursor:pointer;font:500 14px/1 -apple-system,BlinkM
 <p>The guide's own example is "I-15 northbound passing milemarker 17." For debris or a stalled car, it asks which lane, counting the far-left lane as lane one. It also notes that 911 will transfer you to the right agency. If you are driving, pull over before you call, or hand the phone to a passenger.</p>
 <p>In Florida, *FHP (*347) reaches the Florida Highway Patrol to report a crash or a stranded driver. For more on the call itself, read <a href="/blog/what-to-tell-911-highway-breakdown.html">what to tell 911 after a highway breakdown</a>.</p>
 
-<h2>If no marker is in sight</h2>
+<h2>What if I can’t see a mile marker?</h2>
 <p>On a two-lane road, the MUTCD lets a state post markers on one side only, sometimes back to back on one post. Your number may be on the far side of the road.</p>
 <p>In a city, use the cross street or exit name. Nevada's dispatch guide gives "US-95 southbound passing Rainbow" as a good report. A rest area or the last town you passed also helps. Say which way you are heading and whether the landmark is behind you or ahead.</p>
 
-<h2>Why the lookup can be off</h2>
+<h2>Why is the mile marker lookup off?</h2>
 <p>GPS.gov says GPS-enabled phones are typically accurate to about 16 feet under open sky. Buildings and tree cover make it worse. On a computer without GPS, the browser falls back on whatever the device offers, such as Wi-Fi location, which is less exact.</p>
 <p>This page shows the nearest recorded milepost, not a point between two posts. Near an interchange, the closest post can belong to the road crossing over you. If the route shown doesn't match the shield on the road, trust the sign. <a href="/what-highway-am-i-on/">What highway am I on?</a> can help confirm it.</p>
 
-<h2>Where the numbers reset</h2>
+<h2>Where do mile markers start over?</h2>
 <p>Interstate mile numbers generally restart at state lines, and some reference systems restart at county lines. Mile 5 in Kentucky and mile 5 in Ohio are about 190 miles apart on I-75, so name the state when you are near a border.</p>
 <p>A few places count differently. California posts postmiles that restart at each county line, so a postmile needs its county. In Nevada, green interstate markers count from the state line, while white and black mileposts count from the county line and carry a county code such as CL for Clark. Where two highways share a road, the count continues for only one of them, and an interstate keeps its numbers over a US or state route. On Texas state highways, the small green three-digit placards are TxDOT reference markers, posted every 2 miles, or every mile on interstates.</p>
 <p>The <a href="/maps/mile-markers/">mile marker map</a> shows recorded posts in every state. <a href="/mile-markers-vs-exit-numbers/">Mile markers vs exit numbers</a> explains the two systems side by side.</p></section><!-- guide:end -->
-</main>
-  <footer><a href="https://milecheckapp.com/milecheck-privacy/">Privacy</a></footer>
+  </main>
   <script type="application/json" id="marker-states">[{"code":"AL","name":"Alabama","slug":"alabama","cameras":true},{"code":"AK","name":"Alaska","slug":"alaska","cameras":true},{"code":"AZ","name":"Arizona","slug":"arizona","cameras":true},{"code":"AR","name":"Arkansas","slug":"arkansas","cameras":true},{"code":"CA","name":"California","slug":"california","cameras":true},{"code":"CO","name":"Colorado","slug":"colorado","cameras":false},{"code":"CT","name":"Connecticut","slug":"connecticut","cameras":true},{"code":"DE","name":"Delaware","slug":"delaware","cameras":true},{"code":"FL","name":"Florida","slug":"florida","cameras":true},{"code":"GA","name":"Georgia","slug":"georgia","cameras":true},{"code":"HI","name":"Hawaii","slug":"hawaii","cameras":false},{"code":"ID","name":"Idaho","slug":"idaho","cameras":true},{"code":"IL","name":"Illinois","slug":"illinois","cameras":true},{"code":"IN","name":"Indiana","slug":"indiana","cameras":true},{"code":"IA","name":"Iowa","slug":"iowa","cameras":true},{"code":"KS","name":"Kansas","slug":"kansas","cameras":true},{"code":"KY","name":"Kentucky","slug":"kentucky","cameras":true},{"code":"LA","name":"Louisiana","slug":"louisiana","cameras":true},{"code":"ME","name":"Maine","slug":"maine","cameras":true},{"code":"MD","name":"Maryland","slug":"maryland","cameras":true},{"code":"MA","name":"Massachusetts","slug":"massachusetts","cameras":true},{"code":"MI","name":"Michigan","slug":"michigan","cameras":true},{"code":"MN","name":"Minnesota","slug":"minnesota","cameras":true},{"code":"MS","name":"Mississippi","slug":"mississippi","cameras":false},{"code":"MO","name":"Missouri","slug":"missouri","cameras":true},{"code":"MT","name":"Montana","slug":"montana","cameras":true},{"code":"NE","name":"Nebraska","slug":"nebraska","cameras":true},{"code":"NV","name":"Nevada","slug":"nevada","cameras":true},{"code":"NH","name":"New Hampshire","slug":"new-hampshire","cameras":true},{"code":"NJ","name":"New Jersey","slug":"new-jersey","cameras":false},{"code":"NM","name":"New Mexico","slug":"new-mexico","cameras":true},{"code":"NY","name":"New York","slug":"new-york","cameras":true},{"code":"NC","name":"North Carolina","slug":"north-carolina","cameras":true},{"code":"ND","name":"North Dakota","slug":"north-dakota","cameras":false},{"code":"OH","name":"Ohio","slug":"ohio","cameras":true},{"code":"OK","name":"Oklahoma","slug":"oklahoma","cameras":false},{"code":"OR","name":"Oregon","slug":"oregon","cameras":true},{"code":"PA","name":"Pennsylvania","slug":"pennsylvania","cameras":true},{"code":"RI","name":"Rhode Island","slug":"rhode-island","cameras":false},{"code":"SC","name":"South Carolina","slug":"south-carolina","cameras":true},{"code":"SD","name":"South Dakota","slug":"south-dakota","cameras":true},{"code":"TN","name":"Tennessee","slug":"tennessee","cameras":true},{"code":"TX","name":"Texas","slug":"texas","cameras":true},{"code":"UT","name":"Utah","slug":"utah","cameras":true},{"code":"VT","name":"Vermont","slug":"vermont","cameras":true},{"code":"VA","name":"Virginia","slug":"virginia","cameras":true},{"code":"WA","name":"Washington","slug":"washington","cameras":true},{"code":"WV","name":"West Virginia","slug":"west-virginia","cameras":true},{"code":"WI","name":"Wisconsin","slug":"wisconsin","cameras":true},{"code":"WY","name":"Wyoming","slug":"wyoming","cameras":false},{"code":"BC","name":"British Columbia","slug":"british-columbia","cameras":true,"km":true},{"code":"AB","name":"Alberta","slug":"alberta","cameras":true,"conditions":true,"km":true},{"code":"MB","name":"Manitoba","slug":"manitoba","cameras":true,"conditions":true,"km":true},{"code":"SK","name":"Saskatchewan","slug":"saskatchewan","cameras":false,"conditions":false,"km":true},{"code":"ON","name":"Ontario","slug":"ontario","cameras":true,"conditions":false,"km":true},{"code":"QC","name":"Quebec","slug":"quebec","cameras":true,"conditions":false,"km":true},{"code":"NB","name":"New Brunswick","slug":"new-brunswick","cameras":false,"conditions":false,"km":true},{"code":"NS","name":"Nova Scotia","slug":"nova-scotia","cameras":false,"conditions":false,"km":true},{"code":"YT","name":"Yukon","slug":"yukon","cameras":false,"conditions":false,"km":true},{"code":"NT","name":"Northwest Territories","slug":"northwest-territories","cameras":false,"conditions":false,"km":true}]</script>
   <script src="/assets/mc-routes.js"></script>
   <script src="/assets/nearby-mile-marker.js"></script>
-  <script src="/assets/where-am-i.js?v=20261020"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});</script>
+  <script src="/assets/street-line.js?v=20261231-1"></script>
+  <script src="/assets/where-am-i.js?v=20261231-1"></script>
+<!-- footer-hub:start -->
+<nav class="mc-hub" aria-label="Browse road conditions, cameras, chain laws and passes">
+  <style>
+    .mc-hub{background:#F4F8F6;border-top:1px solid #E4EAE6;padding:28px 0 22px;font-family:Inter,-apple-system,"Segoe UI",sans-serif;color:#1b2420;}
+    .mc-hub-in{max-width:1160px;margin:0 auto;padding:0 20px;}
+    .mc-hub-t{font-size:15px;font-weight:800;margin:0 0 12px;}
+    .mc-hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 28px;}
+    .mc-hub-g summary{cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5560;padding:10px 0;min-height:44px;display:flex;align-items:center;list-style:none;}
+    .mc-hub-g summary::-webkit-details-marker{display:none;}
+    .mc-hub-g ul{list-style:none;margin:0 0 14px;padding:0;}
+    .mc-hub-g li{margin:0;}
+    .mc-hub-g a{display:flex;align-items:center;min-height:44px;font-size:14.5px;line-height:1.35;padding:0;color:#0f6b3f;text-decoration:none;}
+    .mc-hub-g a:hover{text-decoration:underline;}
+    @media(max-width:900px){.mc-hub-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:560px){.mc-hub-grid{grid-template-columns:1fr;gap:0;}.mc-hub-g{border-bottom:1px solid #E4EAE6;}.mc-hub-g summary::after{content:"+";margin-left:auto;font-size:18px;}.mc-hub-g[open] summary::after{content:"\2212";}.mc-hub-g a{padding:11px 0;}}
+  </style>
+  <div class="mc-hub-in">
+    <p class="mc-hub-t">Find your road</p>
+    <div class="mc-hub-grid">
+      <details class="mc-hub-g" open>
+        <summary>Road conditions</summary>
+        <ul>
+          <li><a href="/road-conditions/">Road conditions in all 50 states</a></li>
+          <li><a href="/road-conditions/washington/">Washington road conditions</a></li>
+          <li><a href="/road-conditions/oregon/">Oregon road conditions</a></li>
+          <li><a href="/road-conditions/california/">California road conditions</a></li>
+          <li><a href="/road-conditions/colorado/">Colorado road conditions</a></li>
+          <li><a href="/road-conditions/montana/">Montana road conditions</a></li>
+          <li><a href="/road-conditions/idaho/">Idaho road conditions</a></li>
+          <li><a href="/road-conditions/utah/">Utah road conditions</a></li>
+          <li><a href="/road-conditions/nevada/">Nevada road conditions</a></li>
+          <li><a href="/road-conditions/new-york/">New York road conditions</a></li>
+          <li><a href="/road-conditions/minnesota/">Minnesota road conditions</a></li>
+          <li><a href="/road-conditions/pennsylvania/">Pennsylvania road conditions</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Highway cameras</summary>
+        <ul>
+          <li><a href="/cameras/">Highway cameras by state and city</a></li>
+          <li><a href="/cameras/washington/">Washington cameras</a></li>
+          <li><a href="/cameras/oregon/">Oregon cameras</a></li>
+          <li><a href="/cameras/california/">California cameras</a></li>
+          <li><a href="/cameras/utah/">Utah cameras</a></li>
+          <li><a href="/cameras/idaho/">Idaho cameras</a></li>
+          <li><a href="/cameras/montana/">Montana cameras</a></li>
+          <li><a href="/cameras/nevada/">Nevada cameras</a></li>
+          <li><a href="/cameras/arizona/">Arizona cameras</a></li>
+          <li><a href="/cameras/new-york/">New York cameras</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Chain laws</summary>
+        <ul>
+          <li><a href="/chain-laws/">Chain and traction laws by state</a></li>
+          <li><a href="/chain-laws/washington/">Washington chain law</a></li>
+          <li><a href="/chain-laws/oregon/">Oregon chain law</a></li>
+          <li><a href="/chain-laws/california/">California chain law</a></li>
+          <li><a href="/chain-laws/colorado/">Colorado chain law</a></li>
+          <li><a href="/chain-laws/idaho/">Idaho chain law</a></li>
+          <li><a href="/chain-laws/montana/">Montana chain law</a></li>
+          <li><a href="/chain-laws/nevada/">Nevada chain law</a></li>
+          <li><a href="/chain-laws/utah/">Utah chain law</a></li>
+          <li><a href="/chain-laws/wyoming/">Wyoming chain law</a></li>
+          <li><a href="/chain-laws/british-columbia/">British Columbia chain law</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Mountain passes</summary>
+        <ul>
+          <li><a href="/passes/">Mountain passes</a></li>
+          <li><a href="/passes/snoqualmie/">Snoqualmie Pass</a></li>
+          <li><a href="/passes/stevens/">Stevens Pass</a></li>
+          <li><a href="/passes/donner/">Donner Pass</a></li>
+          <li><a href="/passes/grapevine/">The Grapevine</a></li>
+          <li><a href="/passes/cajon/">Cajon Pass</a></li>
+          <li><a href="/passes/eisenhower/">Eisenhower Tunnel</a></li>
+          <li><a href="/passes/vail/">Vail Pass</a></li>
+          <li><a href="/passes/siskiyou/">Siskiyou Summit</a></li>
+          <li><a href="/passes/parleys/">Parleys Summit</a></li>
+          <li><a href="/passes/little-cottonwood/">Little Cottonwood Canyon</a></li>
+          <li><a href="/passes/loveland/">Loveland Pass</a></li>
+          <li><a href="/passes/berthoud/">Berthoud Pass</a></li>
+          <li><a href="/passes/teton/">Teton Pass</a></li>
+          <li><a href="/passes/togwotee/">Togwotee Pass</a></li>
+          <li><a href="/passes/echo-summit/">Echo Summit</a></li>
+          <li><a href="/passes/blewett/">Blewett Pass</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Interstate corridors</summary>
+        <ul>
+          <li><a href="/corridors/">Interstate corridors</a></li>
+          <li><a href="/corridors/i-5/">I-5 conditions</a></li>
+          <li><a href="/corridors/i-90/">I-90 conditions</a></li>
+          <li><a href="/corridors/i-80/">I-80 conditions</a></li>
+          <li><a href="/corridors/i-70/">I-70 conditions</a></li>
+          <li><a href="/corridors/i-15/">I-15 conditions</a></li>
+          <li><a href="/corridors/i-95/">I-95 conditions</a></li>
+          <li><a href="/corridors/i-75/">I-75 conditions</a></li>
+          <li><a href="/corridors/i-10/">I-10 conditions</a></li>
+          <li><a href="/corridors/i-40/">I-40 conditions</a></li>
+          <li><a href="/corridors/i-94/">I-94 conditions</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>Closures, rest areas and help</summary>
+        <ul>
+          <li><a href="/closures/">US closures map</a></li>
+          <li><a href="/storms/">Storm conditions by state</a></li>
+          <li><a href="/seasonal/">Roads that close for winter</a></li>
+          <li><a href="/chains/">Chain control map</a></li>
+          <li><a href="/snowplows/">Snowplow map</a></li>
+          <li><a href="/ski/">Ski resort roads</a></li>
+          <li><a href="/rest-areas/">Rest area rules by state</a></li>
+          <li><a href="/how-long-do-crashes-take-to-clear/">How long crashes take to clear</a></li>
+          <li><a href="/border-wait-times/">Border wait times</a></li>
+          <li><a href="/report-location/">How to report your location</a></li>
+          <li><a href="/how-do-i-tell-911-where-i-am-on-the-highway/">How to tell 911 where you are</a></li>
+          <li><a href="/what-should-i-do-if-i-break-down-on-the-interstate/">What to do if you break down</a></li>
+          <li><a href="/why-is-the-highway-closed/">Why is the highway closed?</a></li>
+        </ul>
+      </details>
+      <details class="mc-hub-g" open>
+        <summary>About MileCheck</summary>
+        <ul>
+          <li><a href="/about/">About MileCheck</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/data-sources/">Data sources</a></li>
+          <li><a href="/milecheck-privacy/">Privacy policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <script>if(window.matchMedia&&matchMedia("(max-width:560px)").matches)document.querySelectorAll(".mc-hub-g").forEach(function(d){d.removeAttribute("open")});</script>
+</nav>
+<!-- footer-hub:end -->
+<footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-col-brand">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="/assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
+          <p class="footer-tagline">Mile markers in all 50 US states.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Get the app</p>
+          <ul class="footer-list">
+            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=what-mile-marker-am-i-at&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dwhat-mile-marker-am-i-at" target="_blank" rel="noopener">Google Play</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Start here</p>
+          <ul class="footer-list">
+            <li><a href="/maps/">All maps</a></li>
+            <li><a href="/cameras/">Cameras</a></li>
+            <li><a href="/road-conditions/">Road conditions by state</a></li>
+            <li><a href="/blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-label">Help &amp; legal</p>
+          <ul class="footer-list">
+            <li><a href="/data-sources/">Data sources</a></li>
+            <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
+      <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
+    </div>
+  </footer>
+
+<script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
 <script src="/assets/support-card.js" defer></script>
 <script src="/assets/text-size.js" defer></script>
 </body>
