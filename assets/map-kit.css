@@ -381,3 +381,25 @@ html .leaflet-container .leaflet-control-zoom{display:block!important;}
 
 /* The app row under a ski or pass map keeps the same edges as the map (Leah, 2026-12-31: "the app store banner is too wide vs other sections"). */
 body>.co-app{width:calc(100% - 40px)!important;max-width:1120px!important;margin-left:auto!important;margin-right:auto!important;}
+
+/* Map key: the "?" button and its list (Leah, 2026-12-31). Small symbols, glass panel. */
+.cm-key-btn a{display:flex!important;align-items:center;justify-content:center;font:700 17px/1 'IBM Plex Sans',system-ui,sans-serif!important;color:#0B1420!important;text-decoration:none;}
+/* The whole button column takes the glass look on these maps, so the new button matches its neighbors. */
+html .cm-glass .leaflet-top.leaflet-left .leaflet-bar{background:rgba(250,252,253,.8);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.75);border-radius:12px;background-clip:border-box;box-shadow:0 4px 16px rgba(11,20,32,.2);overflow:hidden;}
+html .cm-glass .leaflet-top.leaflet-left .leaflet-bar a{background-color:transparent;border-radius:0;color:#0B1420;}
+html .cm-glass .leaflet-top.leaflet-left .leaflet-bar a:hover{background-color:rgba(11,20,32,.07);}
+html .cm-glass .leaflet-top.leaflet-left .leaflet-bar a:focus-visible{outline:2px solid #0B1420;outline-offset:-3px;}
+html .cm-glass .leaflet-top.leaflet-left .cm-layers-btn a.cm-on{background:#0B1420;color:#fff;}
+html .cm-glass .leaflet-top.leaflet-left .cm-key-btn a.cm-on{background:#0B1420;color:#fff!important;}
+.cm-key{position:absolute;top:12px;z-index:1100;box-sizing:border-box;width:216px;max-width:calc(100% - 76px);overflow-y:auto;overscroll-behavior:contain;padding:12px 14px;border-radius:18px;background:rgba(250,252,253,.84);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(11,20,32,.22);color:#0B1420;font:500 13.5px/1.3 'IBM Plex Sans',system-ui,sans-serif;text-align:left;cursor:default;outline-offset:-2px;}
+.cm-key.cm-closed{display:none;}
+.cm-key b{display:block;font-size:15px;font-weight:600;padding-right:34px;}
+.cm-key p{margin:3px 0 6px;font-size:12.5px;line-height:1.35;color:#33424f;}
+.cm-key ul{list-style:none;margin:0;padding:0;}
+.cm-key li{display:flex;align-items:center;gap:9px;margin:0;padding:3px 0;}
+.cm-key i.mi.mi{width:16px;height:16px;}
+.cm-key .cm-key-dot{flex:none;box-sizing:border-box;width:10px;height:10px;margin:0 3px;border-radius:50%;}
+.cm-key .cm-x{position:absolute;top:0;right:0;}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cm-key,html .cm-glass .leaflet-top.leaflet-left .leaflet-bar{background:#fafcfd;}}
+@media (pointer:coarse){html .leaflet-container .cm-key-btn a{width:44px!important;height:44px!important;line-height:44px!important;}}
+@media (max-height:520px){html .leaflet-container .cm-key-btn a{width:28px!important;height:28px!important;}.cm-key{width:360px;}.cm-key ul{columns:2;}.cm-key li{break-inside:avoid;}}

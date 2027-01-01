@@ -399,12 +399,14 @@
       var ta = form.querySelector('textarea'), go = form.querySelector('button[type=submit]'), out = doc.getElementById('rt-roy-out');
       var chips = doc.querySelectorAll('[data-roy-q]');
       for (var i = 0; i < chips.length; i++) chips[i].addEventListener('click', function () { ta.value = this.getAttribute('data-roy-q'); ta.focus(); });
+      var lastQ = '';
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var q = ta.value.trim(); if (!q || go.disabled) return;
+        var before = lastQ; lastQ = q; // so "what about Stevens?" makes sense; kept on this page only
         go.disabled = true; out.hidden = false; out.textContent = 'Checking the DOT feeds…';
         try { if (win.gtag) win.gtag('event', 'ask_roy_question', { where: 'road_today' }); } catch (x) {}
-        win.fetch(WORKER + '/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q }) })
+        win.fetch(WORKER + '/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q, previous: before }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
             // 12/29: the Worker sends a list of links and may send no sentence (j.text === ''). Older Workers send page only.

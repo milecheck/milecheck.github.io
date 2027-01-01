@@ -1,7 +1,7 @@
 // "How we build MileCheck" block on the pages where businesses decide whether to trust us
-// (partners, advertise, data licensing). Same wording as the homepage Story tab. Idempotent: strips and re-adds.
+// (advertise, API). /partners/ left it out on 2027-01-01 to keep that page short. Same wording as the homepage Story tab. Idempotent: strips and re-adds.
 import { readFileSync, writeFileSync } from 'node:fs';
-const PAGES = ['partners/index.html', 'sponsor/index.html', 'api/index.html'];
+const PAGES = ['sponsor/index.html', 'api/index.html'];
 const BLOCK = `<!-- values:start -->
 <section class="mc-values" style="max-width:1120px;margin:34px auto 30px;padding:24px 32px 6px;border-top:1px solid #e3e0d6;box-sizing:border-box">
   <h2 style="font-size:24px;margin:0 0 8px">Our mission</h2>

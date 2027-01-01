@@ -289,7 +289,7 @@
     .hs-card img{width:92px;height:92px;flex:none;border-radius:12px;object-fit:cover}
     .hs-card>span{min-width:0}.hs-card strong{display:block;font-size:17px}
     .hs-card span span{display:block;color:var(--hi2);font-size:14px;line-height:1.45;margin-top:3px}
-    .hs-maps{padding:44px 0 54px;background:linear-gradient(#f4f8fa,#edf4f7);color:var(--hi);margin-top:-1px}
+    .hs-maps{padding:44px 0 26px;background:linear-gradient(#f4f8fa,#edf4f7);color:var(--hi);margin-top:-1px}
     .hs-maps h2,.hs-app h2{font-size:clamp(32px,4.4vw,50px);margin:0}
     .hs-sub{color:var(--hi2);font-size:19px;line-height:1.55;margin:12px 0 30px;max-width:36em}
     .hs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -301,14 +301,14 @@
     .hs-more a{display:inline-flex;align-items:center;min-height:44px;margin-left:16px;color:inherit;font-weight:600}
     .hs-app{position:relative;overflow:hidden;color:#fff;background:#0a1d30;border-radius:32px 32px 0 0;padding:36px 0 0;margin-top:-32px}
     .hs-app .hs-w{position:relative}.hs-app .hs-sub{color:#d3dce2;margin:8px 0 22px}.hs-app h2{color:#fff}
-    .hs-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-    .hs-ph figure{margin:0;display:flex;flex-direction:column;min-width:0}
-    .hs-ph figcaption{flex:1;padding:16px 20px;border-radius:20px;background:rgba(12,22,32,.62);border:1px solid rgba(255,255,255,.2)}
-    .hs-ph b{display:block;font-size:19px;line-height:1.3;margin-bottom:4px}
-    .hs-ph em{display:inline-block;font:600 13px/1.4 var(--sans);color:#ffd479;border:1px solid rgba(255,212,121,.6);border-radius:7px;padding:1px 7px;margin-left:4px;vertical-align:2px}
-    @media(max-width:1000px){.hs-ph em{display:block;width:fit-content;margin:5px 0 2px}}
-    .hs-ph span{display:block;color:#d3dce2;font-size:16px;line-height:1.45}
-    .hs-ph img{display:block;flex:none;width:min(270px,100%);height:auto;aspect-ratio:270/430;object-fit:cover;object-position:top;margin:18px auto 0;border-radius:34px 34px 0 0;border:7px solid #0a141c;border-bottom:0;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 -10px 60px rgba(90,180,210,.25)}
+    .hs-mini{padding:0 0 4px;background:#edf4f7;color:var(--hi)}
+    .hs-mh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:0 0 12px}
+    .hs-mh h2{font:600 24px/1.2 var(--serif);margin:0}.hs-mh p{margin:0;font-size:16px;color:var(--hi2)}
+    .hs-mini ul{list-style:none;margin:0;padding:12px 20px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(11,20,32,.12),0 12px 32px rgba(11,20,32,.1)}
+    .hs-mini li{display:flex;align-items:flex-start;gap:14px;min-width:0}
+    .hs-mini img{display:block;flex:none;align-self:flex-end;width:76px;height:98px;object-fit:cover;object-position:top;border:3px solid #0a141c;border-bottom:0;border-radius:13px 13px 0 0}
+    .hs-mini li>span{min-width:0;padding:6px 0 12px}.hs-mini b{display:block;font-size:17px;line-height:1.3}.hs-mini b+span{display:block;margin-top:3px;font-size:15px;line-height:1.4;color:var(--hi2)}
+    .hs-mini em{display:inline-block;font:600 13px/1.4 var(--sans);color:#6b4700;background:#ffefc9;border-radius:6px;padding:0 6px;vertical-align:1px}
     .home-report .more-guides{margin-top:14px}.home-report .more-guides summary{min-height:44px;display:flex;align-items:center;gap:6px}
     @media(min-width:641px){.hs-card>span{align-self:flex-start;padding-top:8px}}
     [data-panel="home"] .container{width:min(1200px,100% - 40px);max-width:none;padding-inline:0}
@@ -330,15 +330,14 @@
       .hs-first{min-height:446px}.hs-copy{padding-top:36px}
       .hs-dock,.hs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
-    @media(min-width:641px) and (max-width:1000px){.hs-ph{gap:14px}.hs-ph figcaption{padding:14px}.hs-ph b{font-size:17px}.hs-ph span{font-size:15px}}
     @media(max-width:640px){
       .hs-first{min-height:476px;padding-bottom:52px}.hs-copy{padding-top:34px}.hs-copy p{font-size:17px}
       .hs-dock{width:calc(100% - 32px);margin-top:-40px;gap:10px}
       .hs-card{flex-direction:column;align-items:flex-start;gap:8px}.hs-card img{width:72px;height:72px}.hs-card strong{font-size:clamp(12.5px,4vw,16px);white-space:nowrap}
-      .hs-maps{padding:32px 0 46px}.hs-grid{grid-template-columns:minmax(0,1fr)}.hs-more{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}.hs-more a{margin:0}
+      .hs-maps{padding:32px 0 20px}.hs-grid{grid-template-columns:minmax(0,1fr)}.hs-more{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}.hs-more a{margin:0}
       .hs-app{border-radius:24px 24px 0 0;padding-top:28px}
-      .hs-ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.hs-ph::-webkit-scrollbar{display:none}
-      .hs-ph figure{flex:0 0 78%;scroll-snap-align:center}
+      .hs-mini ul{gap:8px;padding:14px 10px 12px}.hs-mini li{flex-direction:column;align-items:center;gap:8px;text-align:center}
+      .hs-mini img{width:66px;height:84px;align-self:center;border-bottom:3px solid #0a141c;border-radius:12px}.hs-mini li>span{padding:0}.hs-mini b{font-size:15px}.hs-mini b+span{display:none}
     }
     /* ---- Story tab (2026-12-30) ---- */
     .hs-sfirst{min-height:232px;padding-top:clamp(36px,5vh,56px);padding-bottom:84px}
@@ -370,7 +369,7 @@
     }
     </style>
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does MileCheck do?","acceptedAnswer":{"@type":"Answer","text":"MileCheck shows road conditions from official state feeds across all 50 states (some publish work zones only). It also shows your nearest highway mile marker, live. New to mile markers? Mile markers vs. GPS — why both still matter →"}},{"@type":"Question","name":"Which states are covered?","acceptedAnswer":{"@type":"Answer","text":"Mile markers in all 50 states, plus kilometre markers on supported highways in 10 Canadian provinces and territories. State DOT and 511 feeds in all 50 states (some states publish work zones only). Road conditions for British Columbia, Alberta and Manitoba are on the website and in the app."}},{"@type":"Question","name":"Does it work without cell service?","acceptedAnswer":{"@type":"Answer","text":"Yes — mile markers are stored on your phone, so they work in dead zones. Live alerts need a connection."}},{"@type":"Question","name":"What’s included without a subscription, and what’s Premium?","acceptedAnswer":{"@type":"Answer","text":"Your current mile marker is included without a subscription. Premium costs $19.99/yr or $4.99/mo and includes a 2-week trial. It adds the live map, state DOT feeds and trip tools."}},{"@type":"Question","name":"Does it work with CarPlay and Android Auto?","acceptedAnswer":{"@type":"Answer","text":"Yes, both. The car screen shows your mile marker and route, weather, a crosswind warning, state DOT alerts ahead in a scrollable list, and trip start and stop. The phone app adds the map, alert filters and trip history."}},{"@type":"Question","name":"Do I need an account? What happens to my location data?","acceptedAnswer":{"@type":"Answer","text":"No sign-up, no email, no phone number — just open it and drive. Your mile marker is found on your device, not a server, so where you are never gets sent anywhere just to show you a mile marker. Trips you log stay on your device too — export or delete them any time from the Trips tab. Background tracking while your phone is locked is off by default and only turns on if you enable it. MileCheck doesn’t sell personal data. Read the full privacy policy →"}},{"@type":"Question","name":"Can my company license the data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mile marker file for all 50 states and 10 Canadian provinces and territories is available to license, and the API turns a GPS point into a highway and mile marker. Fleets on Geotab can add MileCheck today from the Geotab Marketplace. For API access, a data license or fleet licensing, email sales@milecheckapp.com. Every product and price is on MileCheck for business."}},{"@type":"Question","name":"Can I embed or republish MileCheck’s maps and data?","acceptedAnswer":{"@type":"Answer","text":"Contact us about embedding maps or republishing data: info@milecheckapp.com . Newsrooms and public-interest sites can ask to cite the data with credit and a link. Commercial use of the data or maps requires a license."}}],"@id":"https://milecheckapp.com/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does MileCheck do?","acceptedAnswer":{"@type":"Answer","text":"MileCheck shows road conditions from official state feeds across all 50 states (some publish work zones only). It also shows your nearest highway mile marker, live. New to mile markers? Mile markers vs. GPS — why both still matter →"}},{"@type":"Question","name":"Which states are covered?","acceptedAnswer":{"@type":"Answer","text":"Mile markers in all 50 states, plus kilometre markers on supported highways in 10 Canadian provinces and territories. State DOT and 511 feeds in all 50 states (some states publish work zones only). Road conditions for British Columbia, Alberta and Manitoba are on the website and in the app."}},{"@type":"Question","name":"Does it work without cell service?","acceptedAnswer":{"@type":"Answer","text":"Yes — mile markers are stored on your phone, so they work in dead zones. Live alerts need a connection."}},{"@type":"Question","name":"What’s included without a subscription, and what’s Premium?","acceptedAnswer":{"@type":"Answer","text":"Your current mile marker is included without a subscription. Premium costs $19.99/yr or $4.99/mo and includes a 2-week trial. It adds the live map, state DOT feeds and trip tools."}},{"@type":"Question","name":"Does it work with CarPlay and Android Auto?","acceptedAnswer":{"@type":"Answer","text":"Yes, both. The car screen shows your mile marker and route, weather, a crosswind warning, state DOT alerts ahead in a scrollable list, and trip start and stop. The phone app adds the map, alert filters and trip history."}},{"@type":"Question","name":"Do I need an account? What happens to my location data?","acceptedAnswer":{"@type":"Answer","text":"No sign-up, no email, no phone number — just open it and drive. Your mile marker is found on your device, not a server, so where you are never gets sent anywhere just to show you a mile marker. Trips you log stay on your device too — export or delete them any time from the Trips tab. Background tracking while your phone is locked is off by default and only turns on if you enable it. MileCheck doesn’t sell personal data. Read the full privacy policy →"}},{"@type":"Question","name":"Can my company license the data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The mile marker file for all 50 states and 10 Canadian provinces and territories is available to license. Fleets on Geotab can add MileCheck from the Geotab Marketplace. For a mile marker data license, email sales@milecheckapp.com. Every product and price is on MileCheck for business."}},{"@type":"Question","name":"Can I embed or republish MileCheck’s maps and data?","acceptedAnswer":{"@type":"Answer","text":"Contact us about embedding maps or republishing data: info@milecheckapp.com . Newsrooms and public-interest sites can ask to cite the data with credit and a link. Commercial use of the data or maps requires a license."}}],"@id":"https://milecheckapp.com/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MileCheck","alternateName":["Mile Check","Milecheck","MileCheck App"],"url":"https://milecheckapp.com/","logo":{"@type":"ImageObject","url":"https://milecheckapp.com/apple-touch-icon.png","width":180,"height":180},"description":"MileCheck provides road conditions from official state feeds across all 50 states (some publish work zones only) through web maps, an app and licensed data.","email":"info@milecheckapp.com","founder":{"@type":"Person","name":"Leah Gerber","jobTitle":"Founder","description":"Founder of MileCheck, the highway intelligence app. (Distinct from Dr. Leah Gerber, the ASU conservation-science professor — a different person.)"},"sameAs":["https://apps.apple.com/app/id6759212851","https://play.google.com/store/apps/details?id=app.milecheck.mobile","https://www.instagram.com/milecheck_app","https://www.facebook.com/share/1FT9JtkH5D/","https://www.linkedin.com/company/milecheck","https://x.com/milecheckapp","https://www.youtube.com/channel/UCBEZIoTz6LChUKZ8TymdJaw","https://www.reddit.com/user/MileCheckApp/"],"@id":"https://milecheckapp.com/#org","legalName":"MileCheck LLC","contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"sales@milecheckapp.com"},{"@type":"ContactPoint","contactType":"customer support","email":"info@milecheckapp.com"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MileCheck","alternateName":["Mile Check","Milecheck","MileCheck App"],"description":"Road conditions from official state feeds across all 50 states (some publish work zones only), plus your nearest highway mile marker. Open a milepost in your navigation app. Includes Seattle drawbridge status.","url":"https://milecheckapp.com","applicationCategory":"TravelApplication","operatingSystem":"iOS, Android","offers":[{"@type":"Offer","name":"Premium (yearly)","price":"19.99","priceCurrency":"USD"},{"@type":"Offer","name":"Premium (monthly)","price":"4.99","priceCurrency":"USD"}],"author":{"@id":"https://milecheckapp.com/#org"},"downloadUrl":["https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=home&mt=8","https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dhome"],"screenshot":"https://milecheckapp.com/images/og-banner-light.png","featureList":["Real-time highway mile markers in all 50 US states","State DOT and 511 feeds from all 50 states (some publish work zones only)","Open a milepost in your navigation app","Seattle drawbridge alerts with push notifications for the Fremont, Ballard, Montlake, South Park, and 1st Ave S bridges","Interactive map with milepost markers and alert overlays","Trip logging with route, milepost range, timestamps, and CSV export","Offline-ready with bundled milepost data for all 50 states","Apple CarPlay and Android Auto support"],"keywords":"highway mile marker, milepost, state DOT feeds, live road conditions, bridge alerts, Seattle bridges, GPS milepost, truck driver app, highway navigation, road conditions","@id":"https://milecheckapp.com/#app","publisher":{"@id":"https://milecheckapp.com/#org"}}</script>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
@@ -380,7 +379,7 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<!-- home-lower --><link rel="stylesheet" href="/assets/home-lower.css?v=20261231-1"><!-- /home-lower -->
+<!-- home-lower --><link rel="stylesheet" href="/assets/home-lower.css?v=20261231-2"><!-- /home-lower --><link rel="stylesheet" href="/assets/home-calm.css?v=20270101-1">
 </head>
 <body>
 
@@ -450,29 +449,15 @@
           <a class="hs-tile" href="/mountains/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L9 7l4 6 3-4 6 11z"/></svg><span><h3>Mountain Visibility</h3><p>Is the mountain out right now? Rainier, Hood, Baker and more.</p></span></a>
           <a class="hs-tile" href="/seattle-drawbridges/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V9m18 10V9M3 14h6l3-6m9 6h-6l-1-2"/></svg><span><h3>Seattle Drawbridges</h3><p>Live status for Ballard, Fremont, Montlake and more.</p></span></a>
         </div>
-        <p class="hs-more">Also: <a href="/ask-roy/">Ask Roy a road question</a><a href="/road-conditions/">Road conditions by state</a><a href="/passes/siskiyou/">Siskiyou Summit</a><a href="/chain-laws/">Chain laws</a><a href="/rest-areas/">Rest area rules</a><a href="/seasonal/">Seasonal closures</a></p>
-      </div>
-    </section>
-
-    <!-- ============== THE APP ============== -->
-    <section data-panel="home" class="hs-app" id="the-app">
-      <picture class="hs-night" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/night-sm.webp" width="860" height="1520"><source media="(max-width:1000px)" srcset="/assets/home/night-md.webp" width="1600" height="1024"><img src="/assets/home/night-xl.webp" width="2000" height="720" alt="" loading="lazy" decoding="async"></picture>
-      <div class="hs-w">
-        <h2>Mile markers and DOT alerts on your phone</h2>
-        <p class="hs-sub">Also on CarPlay &amp; Android Auto</p>
-        <div class="hs-ph" tabindex="0" role="group" aria-label="App screens">
-          <figure><figcaption><b>Your mile marker.</b><span>Shown to a tenth of a mile, with the next exit.</span></figcaption><img loading="lazy" decoding="async" src="/assets/home/app-mile.webp" width="640" height="1070" alt="Mile tab showing I-90 East, mile 54.7"></figure>
-          <figure><figcaption><b>Alerts ahead. <em>Premium</em></b><span>Live state DOT reports on chain requirements, crashes and closures.</span></figcaption><img loading="lazy" decoding="async" src="/assets/home/app-alerts.webp" width="640" height="1070" alt="Chains required alert on I-90"></figure>
-          <figure><figcaption><b>Wind on your highway. <em>Premium</em></b><span>Orange shows strong wind. The bar shows wind speed and mile markers.</span></figcaption><img loading="lazy" decoding="async" src="/assets/home/app-wind.webp" width="640" height="1070" alt="Map showing 32 mph wind on I-80 between mile 249 and 279"></figure>
-        </div>
-      </div>
-    </section>
-
-    <section data-panel="home" class="home-report" aria-label="Monthly Highway Report">
-      <div class="container"><p><a href="/blog/road-report-november-2026.html">Read the latest Highway Report &rarr;</a></p><p class="home-report-signup"><em><a href="#subscribe">Sign up to receive the monthly Highway Report</a></em></p></div>
-    <div class="container"><details class="more-guides">
+        <details class="more-guides">
           <summary>More maps and driving guides</summary>
           <p class="basics">
+          <a href="/ask-roy/">Ask Roy a road question</a> &middot;
+          <a href="/road-conditions/">road conditions by state</a> &middot;
+          <a href="/chain-laws/">chain laws</a> &middot;
+          <a href="/rest-areas/">rest area rules</a> &middot;
+          <a href="/seasonal/">seasonal closures</a> &middot;
+          <a href="/passes/siskiyou/">Siskiyou Summit</a> &middot;
           <a href="corridors/">interstate corridors</a> &middot;
           <a href="cameras/">cameras by state</a> &middot;
           <a href="fire/">US wildfire map</a> &middot;
@@ -488,25 +473,23 @@
           <a href="check-road-conditions-before-a-trip/">how to check road conditions</a> &middot;
           <a href="sand-vs-salt-vs-brine/">sand vs salt vs brine</a> &middot;
           <a href="guides/">all highway guides</a></p>
-        </details></div>
-    </section>
-
-    <section data-panel="home" id="faq">
-      <div class="container">
-        <span class="section-label">FAQ</span>
-        <h2 class="section-h2">Questions, answered.</h2>
-        <div class="faq-list">
-          <details class="faq-item"><summary>What does MileCheck do?</summary><p>MileCheck shows road conditions from official state feeds across all 50 states (some publish work zones only). It also shows your nearest highway mile marker, live.</p><p>New to mile markers? <a href="/blog/mile-markers-vs-gps.html">Mile markers vs. GPS &mdash; why both still matter &rarr;</a></p></details>
-          <details class="faq-item"><summary>Which states are covered?</summary><p>Mile markers in all 50 states, plus kilometre markers on supported highways in 10 Canadian provinces and territories. State DOT and 511 feeds in all 50 states (some states publish work zones only). Road conditions for <a href="/road-conditions/canada/">British Columbia, Alberta and Manitoba</a> are on the website.</p></details>
-          <details class="faq-item"><summary>Does it work without cell service?</summary><p>Yes &mdash; mile markers are stored on your phone, so they work in dead zones. Live alerts need a connection.</p></details>
-          <details class="faq-item"><summary>What&rsquo;s included without a subscription, and what&rsquo;s Premium?</summary><p>Your current mile marker is included without a subscription. Premium costs <span class="mono">$19.99/yr</span> or <span class="mono">$4.99/mo</span> and includes a 2-week trial. It adds the live map, state DOT feeds and trip tools.</p></details>
-          <details class="faq-item"><summary>Does it work with CarPlay and Android Auto?</summary><p>Yes, both. The car screen shows your mile marker and route, weather, a crosswind warning, state DOT alerts ahead in a scrollable list, and trip start and stop. The car screen does not need a subscription for the mile marker. The phone app adds the map, alert filters and trip history. See <a href="/carplay/">the CarPlay page</a>.</p></details>
-          <details class="faq-item"><summary>Do I need an account? What happens to my location data?</summary><p>No sign-up, no email, no phone number &mdash; just open it and drive. Your mile marker is found on your device, not a server, so where you are never gets sent anywhere just to show you a mile marker. Trips you log stay on your device too &mdash; export or delete them any time from the Trips tab. Background tracking while your phone is locked is off by default and only turns on if you enable it. MileCheck doesn&rsquo;t sell personal data. <a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener">Read the full privacy policy &rarr;</a></p></details>
-          <details class="faq-item"><summary>Can my company license the data?</summary><p>Yes. The mile marker file for all 50 states and 10 Canadian provinces and territories is available to license, and the API turns a GPS point into a highway and mile marker. Fleets on Geotab can add MileCheck today from the <a href="blog/geotab-marketplace.html">Geotab Marketplace</a>. For API access, a data license or fleet licensing, email <a href="mailto:sales@milecheckapp.com">sales@milecheckapp.com</a>. Every product and price is on <a href="/partners/">MileCheck for business</a>.</p></details>
-          <details class="faq-item"><summary>Can I embed or republish MileCheck&rsquo;s maps and data?</summary><p>Contact us about embedding maps or republishing data: <a href="mailto:info@milecheckapp.com">info@milecheckapp.com</a>. Newsrooms and public-interest sites can ask to cite the data with credit and a link. Commercial use of the data or maps requires a license.</p></details>
-        </div>
+        </details>
       </div>
     </section>
+
+    <!-- ============== THE APP ============== -->
+    <section data-panel="home" class="hs-mini" id="the-app">
+      <div class="hs-w">
+        <div class="hs-mh"><h2>In the MileCheck app</h2><p>Also on CarPlay &amp; Android Auto</p></div>
+        <ul>
+          <li><img loading="lazy" decoding="async" src="/assets/home/app-mile-sm.webp" width="234" height="340" alt="Mile tab showing I-90 East, mile 54.7"><span><b>Your mile marker</b><span>Shown to a tenth of a mile, with the next exit.</span></span></li>
+          <li><img loading="lazy" decoding="async" src="/assets/home/app-alerts-sm.webp" width="234" height="340" alt="Chains required alert on I-90"><span><b>Alerts ahead <em>Premium</em></b><span>Chain requirements, crashes and closures.</span></span></li>
+          <li><img loading="lazy" decoding="async" src="/assets/home/app-wind-sm.webp" width="234" height="340" alt="Map showing strong wind in orange on I-80"><span><b>Wind on your highway <em>Premium</em></b><span>Orange shows strong wind.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+
     <!-- ============== PRICING ============== -->
     <section data-panel="home" class="price" id="pricing" style="padding:40px 0;">
       <div class="container">
@@ -527,23 +510,18 @@
       </div>
     </section>
 
-    <!-- ============== FAQ ============== -->
-
     <!-- ============== FOR BUSINESS ============== -->
     <section data-panel="home" class="alt" id="for-business">
       <div class="container">
         <span class="section-label">For business</span>
         <h2 class="section-h2">Which MileCheck product fits your business?</h2>
-        <p class="mp-sub">Mile markers for all 50 states and 10 Canadian provinces and territories, as a lookup API or a file you license. There are five ways to work with MileCheck. <span class="aws-member">AWS Partner Network member</span>.</p>
+        <p class="mp-sub">Pick the product that matches your business.</p>
         <div class="linklist">
-          <a class="linkrow" href="api/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg><!-- /bi --><span class="tag">Software</span><span><h3>The API</h3><p>Mile marker lookups by the call. Send a GPS point, get back the highway and the nearest mile marker. Developer tier for testing, 100 calls a day for 14 days. Business by quote. Enterprise quoted.</p></span><span class="go">&rarr;</span></a>
-          <a class="linkrow" href="api/plan/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><!-- /bi --><span class="tag">Data</span><span><h3>Data license</h3><p>The mile marker file for all 50 states and Canada, with a monthly snapshot. Flat yearly fee from $600, no call limits.</p></span><span class="go">&rarr;</span></a>
-          <a class="linkrow" href="fleets/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20a2 2 0 100-4 2 2 0 000 4zM18 20a2 2 0 100-4 2 2 0 000 4z"/></svg><!-- /bi --><span class="tag">Fleets</span><span><h3>Fleets and dispatch</h3><p>Drivers report location by mile marker. Put it beside the vehicle. On Geotab today as an Add-In.</p></span><span class="go">&rarr;</span></a>
-          <a class="linkrow" href="partners/corridor-boards.html"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8M12 16v5"/></svg><!-- /bi --><span class="tag">Stores</span><span><h3>Truck stops, travel centers and diners</h3><p>A TV board showing live road conditions for your highway. MileCheck sells the one sponsor slot and pays you a share.</p></span><span class="go">&rarr;</span></a>
-          <a class="linkrow" href="sponsor/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l9 5V5l-9 5zM19.5 9a4 4 0 010 6"/></svg><!-- /bi --><span class="tag">Advertise</span><span><h3>Businesses that serve drivers</h3><p>Be the monthly sponsor for $1,499 a month. 200k views in the last 30 days.</p></span><span class="go">&rarr;</span></a>
+          <a class="linkrow" href="milepost-dataset/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><!-- /bi --><span><h3>Mile marker data license</h3><p>The mile marker file for all 50 states and Canada, with a monthly snapshot.</p></span><span class="go">&rarr;</span></a>
+          <a class="linkrow" href="fleets/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20a2 2 0 100-4 2 2 0 000 4zM18 20a2 2 0 100-4 2 2 0 000 4z"/></svg><!-- /bi --><span><h3>Fleets and dispatch</h3><p>Put a mile marker beside each vehicle&rsquo;s location.</p></span><span class="go">&rarr;</span></a>
+          <a class="linkrow" href="partners/corridor-boards.html"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 21h8M12 16v5"/></svg><!-- /bi --><span><h3>Truck stops, travel centers and diners</h3><p>A TV board with live conditions for the highway outside. <!-- offer:home -->$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.<!-- /offer --></p></span><span class="go">&rarr;</span></a>
+          <a class="linkrow" href="sponsor/"><!-- bi --><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l9 5V5l-9 5zM19.5 9a4 4 0 010 6"/></svg><!-- /bi --><span><h3>Businesses that serve drivers</h3><p>Be the monthly sponsor for $1,499 a month. 200k views in the last 30 days.</p></span><span class="go">&rarr;</span></a>
           </div>
-        <p class="mp-sub" style="margin-top:16px"><a href="partners/" class="btn btn-primary">All business products</a></p>
-        <p class="mp-sub" style="margin-top:12px;font-size:14px">Newsrooms: cite the data with credit and a link. To embed maps, write to <a href="mailto:info@milecheckapp.com?subject=Embedding%20MileCheck%20maps">info@milecheckapp.com</a>.</p>
       </div>
     </section>
 
@@ -559,6 +537,25 @@
             <a href="/dash-preorder.html?utm_source=site&amp;utm_campaign=dash-home" class="btn btn-primary">More information</a>
           </div>
         </div>
+        <p class="mp-sub" style="margin-top:16px"><a href="partners/" class="btn btn-primary">All business products</a></p>
+      </div>
+    </section>
+
+    <!-- ============== FAQ ============== -->
+    <section data-panel="home" id="faq">
+      <div class="container">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-h2">Questions, answered.</h2>
+        <div class="faq-list">
+          <details class="faq-item"><summary>What does MileCheck do?</summary><p>MileCheck shows road conditions from official state feeds across all 50 states (some publish work zones only). It also shows your nearest highway mile marker, live.</p><p>New to mile markers? <a href="/blog/mile-markers-vs-gps.html">Mile markers vs. GPS &mdash; why both still matter &rarr;</a></p></details>
+          <details class="faq-item"><summary>Which states are covered?</summary><p>Mile markers in all 50 states, plus kilometre markers on supported highways in 10 Canadian provinces and territories. State DOT and 511 feeds in all 50 states (some states publish work zones only). Road conditions for <a href="/road-conditions/canada/">British Columbia, Alberta and Manitoba</a> are on the website.</p></details>
+          <details class="faq-item"><summary>Does it work without cell service?</summary><p>Yes &mdash; mile markers are stored on your phone, so they work in dead zones. Live alerts need a connection.</p></details>
+          <details class="faq-item"><summary>What&rsquo;s included without a subscription, and what&rsquo;s Premium?</summary><p>Your current mile marker is included without a subscription. Premium costs <span class="mono">$19.99/yr</span> or <span class="mono">$4.99/mo</span> and includes a 2-week trial. It adds the live map, state DOT feeds and trip tools.</p></details>
+          <details class="faq-item"><summary>Does it work with CarPlay and Android Auto?</summary><p>Yes, both. The car screen shows your mile marker and route, weather, a crosswind warning, state DOT alerts ahead in a scrollable list, and trip start and stop. The car screen does not need a subscription for the mile marker. The phone app adds the map, alert filters and trip history. See <a href="/carplay/">the CarPlay page</a>.</p></details>
+          <details class="faq-item"><summary>Do I need an account? What happens to my location data?</summary><p>No sign-up, no email, no phone number &mdash; just open it and drive. Your mile marker is found on your device, not a server, so where you are never gets sent anywhere just to show you a mile marker. Trips you log stay on your device too &mdash; export or delete them any time from the Trips tab. Background tracking while your phone is locked is off by default and only turns on if you enable it. MileCheck doesn&rsquo;t sell personal data. <a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener">Read the full privacy policy &rarr;</a></p></details>
+          <details class="faq-item"><summary>Can my company license the data?</summary><p>Yes. The mile marker file for all 50 states and 10 Canadian provinces and territories is available to license. Fleets on Geotab can add MileCheck from the <a href="blog/geotab-marketplace.html">Geotab Marketplace</a>. For a mile marker data license, email <a href="mailto:sales@milecheckapp.com">sales@milecheckapp.com</a>. Every product and price is on <a href="/partners/">MileCheck for business</a>.</p></details>
+          <details class="faq-item"><summary>Can I embed or republish MileCheck&rsquo;s maps and data?</summary><p>Contact us about embedding maps or republishing data: <a href="mailto:info@milecheckapp.com">info@milecheckapp.com</a>. Newsrooms and public-interest sites can ask to cite the data with credit and a link. Commercial use of the data or maps requires a license.</p></details>
+        </div>
       </div>
     </section>
 
@@ -569,12 +566,14 @@
      collide with an element id. -->
     <section data-panel="story" id="our-story" class="hs-story hs-w" aria-labelledby="story-title">
       <div class="hs-paper">
+        <aside class="hs-meet" id="roy"><img decoding="async" src="/assets/home/roy-story.webp" width="480" height="720" alt="Roy, MileCheck's road-crew foreman, a badger in a hard hat and hi-vis vest holding a clipboard"><h2>This is Roy.</h2><p>Roy is MileCheck&rsquo;s road-crew foreman &mdash; named for the dad who first showed me that on a highway, everything comes back to the mile marker.</p><p>He works nights, distrusts unmarked detours, and takes road conditions personally. Every so often he drops by with a reminder: check the cameras before the pass, know your mile marker before you need it, turn on fire alerts for your area.</p><a href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Reminders from Roy on our Instagram</a></aside>
         <p>My dad took a seasonal job driving snowplows for ODOT. Before long I realized how much of that job revolves around mile markers &mdash; radio calls, crash reports, and closures. They&rsquo;re how crews track where sand, salt, and brine have been applied, and how dispatchers coordinate a response.</p>
         <p>If you call for help on a mountain highway, how do you tell anyone exactly where you are? That&rsquo;s what mile markers are for. Most drivers pass hundreds of them without a second thought. But the people who keep roads open, respond to emergencies, and help stranded motorists rely on them every day.</p>
         <p>There was one app for this, but it only worked on iPhone. My dad uses Android. So I built him a web app that showed his nearest Oregon mile marker from GPS. My mom, my sister, and I spent hours driving highways and back roads, checking numbers, making adjustments. I still remember the first time the number changed at exactly the right moment.</p>
         <p>My dad showed it to coworkers. They showed it to others. Feedback came from truck drivers, road crews, first responders, and everyday drivers. Nearly every feature in MileCheck exists because someone on a real road asked for it.</p>
         <p><strong>What started as a simple tool for my dad turned out to be useful for a lot of other people, too.</strong></p>
       </div>
+      <div class="hs-one">
       <div class="hs-two">
         <div class="hs-box"><h3>Our mission</h3><p>Become the trusted source for road information across North America, from today&rsquo;s closures to next season&rsquo;s roadwork.</p></div>
         <div class="hs-box"><h3>What we do</h3><p>We put every state&rsquo;s Department of Transportation data in one place, on your phone, in your car and in your browser.</p></div>
@@ -587,18 +586,6 @@
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21L11 3M15 21L13 3M12 6v2M12 11v2M12 16v2"/></svg><h3>Built for real roads.</h3><p>Nearly every feature exists because someone on a real road asked for it.</p></div>
       </div>
       <p class="hs-pp">You can read more in our <a href="https://milecheckapp.com/milecheck-privacy/">privacy policy</a>.</p>
-    </section>
-
-    <section data-panel="story" id="roy" class="hs-app hs-royband">
-      <picture class="hs-night" aria-hidden="true"><img src="/assets/home/night-xl.webp" width="2000" height="720" alt="" loading="lazy" decoding="async"></picture>
-      <div class="hs-w hs-rg">
-        <img loading="lazy" decoding="async" src="/assets/home/roy-story.webp" width="480" height="720" alt="Roy, MileCheck's road-crew foreman, a badger in a hard hat and hi-vis vest holding a clipboard">
-        <div>
-          <h2>This is Roy.</h2>
-          <p>Roy is MileCheck&rsquo;s road-crew foreman &mdash; named for the dad who first showed me that on a highway, everything comes back to the mile marker.</p>
-          <p>He works nights, distrusts unmarked detours, and takes road conditions personally. Every so often he drops by with a reminder: check the cameras before the pass, know your mile marker before you need it, turn on fire alerts for your area.</p>
-          <a class="hs-ig" href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Reminders from Roy on our Instagram</a>
-        </div>
       </div>
     </section>
 
@@ -616,7 +603,7 @@
       <h2>Get MileCheck's monthly Highway Report</h2>
       <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-november-2026.html">See the November report</a>. No spam.</p>
       <div class="ml-embedded" data-form="LjADY8"></div>
-      <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>
+      <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Unsubscribe any time.<br>We use your email only to send the newsletter and never sell it.<br><a href="/milecheck-privacy/" style="color:#0f6b3f;display:inline-block;padding:12px 8px">How we use your email</a></div>
     </div>
   </section>
 
@@ -849,6 +836,7 @@
     });
   })();
   </script>
+  <script>(function(){var e=document.querySelectorAll('#roy');if(!window.IntersectionObserver)return;var on=new Set();var o=new IntersectionObserver(function(l){l.forEach(function(x){x.isIntersecting?on.add(x.target):on.delete(x.target)});document.body.classList.toggle('roy-on',on.size>0)});e.forEach(function(x){o.observe(x)})})();</script>
   <!-- Download chooser modal -->
   <div id="dlModal">
     <div class="dl-box">

@@ -86,6 +86,9 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
   function pinR(l) {
     var k = kindOf(l), z;
     if (!k || !l._map) return 0;
+    // Tell the map key (end of this file) that this map draws app symbols.
+    z = l._map._container;
+    if (z && !z.__mcSym) { z.__mcSym = true; z.dispatchEvent(new Event('mcsym')); }
     z = l._map.getZoom();
     if (k === 'fire') return Math.max(9, Math.min(15, l._radius || 9));
     return ICONS[k].s / 2 * (z >= 10 ? 1 : z >= 7 ? 0.82 : 0.68) * (l._mcPicked ? 1.25 : 1);
@@ -1307,8 +1310,8 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       if (box.nextElementSibling && box.nextElementSibling.classList.contains('mc-fb')) return;
       var p = document.createElement('div');
       p.className = 'mc-fb';
-      p.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:4px 2px 0;font-size:14px;color:#6b7280';
-      var fb = '<span style="font-style:italic;margin-left:auto">See any issues? <a href="mailto:feedback@milecheckapp.com?subject=Map%20issue%3A%20' + encodeURIComponent(location.pathname) + '&body=' + encodeURIComponent('Page: ' + location.href + '\n\nWhat looks wrong:\n') + '" style="color:inherit;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;padding:0 4px">Tell us</a></span>';
+      p.style.cssText = 'display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:4px 2px 0;font-size:14px;color:#6b7280';
+      var fb = '<span style="font-style:italic;margin-left:auto"><a href="mailto:feedback@milecheckapp.com?subject=Map%20issue%3A%20' + encodeURIComponent(location.pathname) + '&body=' + encodeURIComponent('Page: ' + location.href + '\n\nWhat looks wrong:\n') + '" style="color:inherit;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;padding:0 4px">Report issue</a></span>';
       p.innerHTML = (gm && m === gm.getContainer() ? stylePicker() : '') + fb;
       box.insertAdjacentElement('afterend', p);
       wirePicker(p);
@@ -2244,4 +2247,79 @@ if (typeof L !== 'undefined' && L.Popup) L.Popup.prototype.options.autoPanPaddin
     window.addEventListener('resize', function () { requestAnimationFrame(sync); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
+
+/* ---- Map key (Leah, 2026-12-31) ---------------------------------------------------------
+   A "?" button under the layers button. It opens a plain list of what the symbols mean and has
+   no switches: the layers button turns things on and off, this one only explains. It appears on
+   a map once that map draws one of the shared symbols (an .mi pin or a circle painted in section 0a), so maps without them do not get it. */
+(function () {
+  if (typeof L === 'undefined' || !window.MutationObserver) return;
+  var lang = (document.documentElement.lang || 'en').slice(0, 2);
+  var ROWS = [['closure', 'Road closed', 'Carretera cerrada', 'Estrada fechada'], ['crash', 'Crash', 'Choque', 'Acidente'],
+    ['chains', 'Chain controls', 'Control de cadenas', 'Controle de correntes'], ['partial', 'Ramp or lane closed', 'Rampa o carril cerrado', 'Rampa ou faixa fechada'],
+    ['work', 'Road work', 'Obras', 'Obras'], ['weather', 'Road weather', 'Clima en la carretera', 'Clima na estrada'],
+    ['camera', 'Traffic camera', 'Cámara de tráfico', 'Câmera de trânsito'], ['hazard', 'Hazard', 'Peligro', 'Perigo'],
+    ['fire', 'Wildfire', 'Incendio forestal', 'Incêndio florestal'], ['bridge', 'Drawbridge', 'Puente levadizo', 'Ponte móvel'],
+    ['other', 'Other report', 'Otro reporte', 'Outro relato'], ['#0369A1', 'Snowplow', 'Quitanieves', 'Limpa-neve'], ['#fff', 'Mile marker', 'Marcador de milla', 'Marco de milha']];
+  var at = lang === 'es' ? 2 : lang === 'pt' ? 3 : 1;
+  var W = [null, ['Map key', 'Faded markers are scheduled, not active.', 'Close map key'], ['Qué significan los símbolos', 'Los marcadores tenues están programados, no activos.', 'Cerrar'],
+    ['O que os símbolos significam', 'Marcadores esmaecidos estão programados, não ativos.', 'Fechar']][at];
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var SYM = '.leaflet-marker-pane .mi, .leaflet-marker-pane .cl-ic';
+  var n = 0;
+
+  function add(box) {
+    var col = box.querySelector('.leaflet-top.leaflet-left');
+    if (!col || box.querySelector('.cm-key-btn')) return;
+    var id = 'cm-key-' + (++n);
+    var ctl = document.createElement('div');
+    ctl.className = 'leaflet-bar leaflet-control cm-key-btn';
+    ctl.innerHTML = '<a href="#" role="button" aria-expanded="false" aria-controls="' + id + '" title="' + W[0] + '" aria-label="' + W[0] + '">?</a>';
+    var lb = col.querySelector('.cm-layers-btn'), after = lb && lb.closest('.leaflet-control');
+    if (after && after.parentNode === col) col.insertBefore(ctl, after.nextSibling); else col.appendChild(ctl);
+    var p = document.createElement('div');
+    p.className = 'cm-key cm-closed'; p.id = id;
+    p.setAttribute('role', 'region'); p.setAttribute('aria-label', W[0]); p.tabIndex = -1;
+    p.innerHTML = '<button type="button" class="cm-x" aria-label="' + W[2] + '">' + X + '</button><b>' + W[0] + '</b><p>' + W[1] + '</p><ul>' + ROWS.map(function (r) {
+      return '<li>' + (r[0].charAt(0) === '#' ? '<i class="cm-key-dot" style="background:' + r[0] + (r[0] === '#fff' ? ';box-shadow:0 0 0 1.5px #1d1f1c' : '') + '"></i>' : '<i class="mi mi-' + r[0] + '"></i>') + '<span>' + r[at] + '</span></li>';
+    }).join('') + '</ul>';
+    box.appendChild(p);
+    box.classList.add('cm-glass');
+    var a = ctl.firstChild;
+    function open() { return !p.classList.contains('cm-closed'); }
+    function set(on) {
+      if (on) {
+        // One panel at a time: an open layers box closes first.
+        [].forEach.call(box.parentNode.querySelectorAll('.cm-opts-panel:not(.cm-closed) .cm-x,.co-layers:not(.cm-closed) .cm-x'), function (x) { x.click(); });
+        var b = box.getBoundingClientRect(), r = ctl.getBoundingClientRect();
+        p.style.left = Math.round(r.right - b.left + 10) + 'px';
+        p.style.maxHeight = Math.max(120, Math.round(b.height - 24)) + 'px';
+      }
+      p.classList.toggle('cm-closed', !on);
+      a.classList.toggle('cm-on', on);
+      a.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    L.DomEvent.disableClickPropagation(ctl); L.DomEvent.disableClickPropagation(p); L.DomEvent.disableScrollPropagation(p);
+    a.addEventListener('click', function (e) { e.preventDefault(); set(!open()); if (open() && e.detail === 0) p.focus(); });
+    a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.click(); } });
+    p.querySelector('.cm-x').addEventListener('click', function (e) { set(false); if (e.detail === 0) a.focus(); });
+    document.addEventListener('click', function (e) { if (open() && !p.contains(e.target) && !ctl.contains(e.target)) set(false); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open()) { set(false); a.focus(); } });
+    window.addEventListener('resize', function () { if (open()) set(true); });
+  }
+  function watch(box) {
+    if (box.__mcKey) return; box.__mcKey = true;
+    var ready = document.readyState === 'complete', done = false, ob;
+    function look() { if (ready && !done && (box.__mcSym || box.querySelector(SYM))) { done = true; ob.disconnect(); setTimeout(function () { add(box); }, 60); } }
+    ob = new MutationObserver(look);
+    ob.observe(box, { childList: true, subtree: true });
+    box.addEventListener('mcsym', look);
+    if (!ready) window.addEventListener('load', function () { ready = true; look(); });
+    look();
+  }
+  function all() { [].forEach.call(document.querySelectorAll('.leaflet-container'), watch); }
+  all();
+  window.addEventListener('load', all);
+  if (L.Map && L.Map.addInitHook) L.Map.addInitHook(function () { watch(this.getContainer()); });
 })();
