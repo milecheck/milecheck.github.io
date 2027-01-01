@@ -38,24 +38,25 @@ Merged since Dec 31, 5 PM (mostly Desktop's own): #269 (car shipping article; op
 13. **#282** Donner and Echo: a trucks-only closure no longer shows as "Closed". **Ready, no pick.**
 14. **#293** Storm pages keep the road report fresh and say when it's old. **Needs her yes** on three new wordings. #282 and #293 both set `JS_V` to '2': use '3' for the second.
 15. **#302** Ask Roy box drops the line about checking signs (3 files now). **Ready, no pick.** Draft, waiting for Leah to merge. Conflict cleared, clean with main, checks pass. The 14 Oregon and Washington road conditions pages were taken out of it: the Pass status refresh (every 3 hours) gives them the shorter line after merge.
-16. **#363** New article: Pokémon Go's photo map vs. a mile marker (10 files). Clean, checks pass. **Her picks inside** (three: title; the one sentence about military drones; a related link from two older articles). Its notes expect conflicts in the blog list, search index and sitemap if other articles merge first; clean today. Its thread is taking out any call for photos or drives.
-17. **#122** Now only the check that stops a double Analytics tag from coming back (2 files; both pages were already fixed by #336, merged Dec 31). Clean, checks pass. **Ready, no pick**, not urgent.
-18. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but **unfinished**: conflicts on 390 files. Redo its two changes on main and regenerate.
-19. **#274** Mockup: road boards that work on a phone. **Her picks inside** (five small ones). Build only on her yes.
-20. **#286** Camera map and Roy camera mockups. **Nothing left to merge: hers to close.** Checked 2:00 PM: no file differs from main; the fixes and nearly all nine picks went live through #290. Leftovers, so they aren't lost: the camera page still says "45 US states" (the feeds had cameras for 49 on Dec 29); the New Jersey road conditions title still says "cameras" though New Jersey has none (also in `data/seo-meta.json`); no camera pages yet for Hawaii, Mississippi, North Dakota, Rhode Island and Wyoming, if wanted; pick 3 (do camera questions use up one of Roy's 5) is unchecked, in the Worker; Roy's Oklahoma link could go to Oklahoma's own page; a look at the camera page on a real iPhone. Keep branch `claude/roy-camera-shots` while the pictures are needed.
-21. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
-22. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
-23. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
-24. **#292** Design ideas and mockups. **Her picks inside.**
-25. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
-26. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
-27. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
-28. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
-29. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
-30. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
-31. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
-32. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
-33. **#20** (this one) last.
+16. **#366** Deletes a one-time script from Dec 31 that still holds the old store offer (1 file, no page changes). Nothing on main runs it. Clean, checks pass. **Ready, no pick.** Separate from #365. The two store videos in `/video/` still end on the old offer; no page links to them, and new versions wait on her.
+17. **#363** New article: Pokémon Go's photo map vs. a mile marker (10 files). Clean, checks pass. **Her picks inside** (three: title; the one sentence about military drones; a related link from two older articles). Its notes expect conflicts in the blog list, search index and sitemap if other articles merge first; clean today. Its thread is taking out any call for photos or drives.
+18. **#122** Now only the check that stops a double Analytics tag from coming back (2 files; both pages were already fixed by #336, merged Dec 31). Clean, checks pass. **Ready, no pick**, not urgent.
+19. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but **unfinished**: conflicts on 390 files. Redo its two changes on main and regenerate.
+20. **#274** Mockup: road boards that work on a phone. **Her picks inside** (five small ones). Build only on her yes.
+21. **#286** Camera map and Roy camera mockups. **Nothing left to merge: hers to close.** Checked 2:00 PM: no file differs from main; the fixes and nearly all nine picks went live through #290. Leftovers, so they aren't lost: the camera page still says "45 US states" (the feeds had cameras for 49 on Dec 29); the New Jersey road conditions title still says "cameras" though New Jersey has none (also in `data/seo-meta.json`); no camera pages yet for Hawaii, Mississippi, North Dakota, Rhode Island and Wyoming, if wanted; pick 3 (do camera questions use up one of Roy's 5) is unchecked, in the Worker; Roy's Oklahoma link could go to Oklahoma's own page; a look at the camera page on a real iPhone. Keep branch `claude/roy-camera-shots` while the pictures are needed.
+22. **#245** Camera symbol on the map test page (Desktop's own). **Ready, no pick.**
+23. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
+24. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
+25. **#292** Design ideas and mockups. **Her picks inside.**
+26. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
+27. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
+28. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
+29. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
+30. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
+31. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
+32. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
+33. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
+34. **#20** (this one) last.
 
 ### Parked
 
@@ -191,6 +192,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Jan 1, 1:25 PM Pacific: new site draft #366 (deletes the old Dec 31 offer script) added to Then, ready, no pick.
 
 Jan 1, 1:20 PM Pacific: correction. The bridge test fix is not on app main; it is in app #400 and #462. App #461 was a different change.
 
