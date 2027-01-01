@@ -67,7 +67,7 @@
     @media(max-width:340px){.dc-grid{grid-template-columns:minmax(0,1fr);}}
         </style>
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it cheaper to ship a car or rent one?","acceptedAnswer":{"@type":"Answer","text":"It depends on how long you stay. From Chicago to Phoenix and back, shipping costs less than a rental once you stay 38 days. Driving your own car usually costs less than both."}},{"@type":"Question","name":"How much does it cost to ship a car across the country?","acceptedAnswer":{"@type":"Answer","text":"Kelley Blue Book got quotes of $1,050 to $1,800, averaging $1,406, to move a sedan 2,500 miles on an open trailer. SUVs and enclosed trailers cost more."}},{"@type":"Question","name":"How long does it take to ship a car cross-country?","acceptedAnswer":{"@type":"Answer","text":"About one to three weeks. The truck usually comes within 1 to 5 business days, then the trip takes about 7 to 10 days."}},{"@type":"Question","name":"Is it cheaper to buy a used car than ship mine?","acceptedAnswer":{"@type":"Answer","text":"It can be for a stay of a few months. It depends on what you lose when you sell it. You also pay tax, title and insurance, and you need the money up front."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it cheaper to ship a car or rent one?","acceptedAnswer":{"@type":"Answer","text":"It depends on how long you stay. From Chicago to Phoenix and back, shipping costs less than a rental once you stay 48 days. Driving your own car usually costs less than both."}},{"@type":"Question","name":"How much does it cost to ship a car across the country?","acceptedAnswer":{"@type":"Answer","text":"About $1,050 to $3,000 to move a sedan 1,500 miles or more on an open trailer, according to FreightWaves. SUVs and enclosed trailers cost more."}},{"@type":"Question","name":"How long does it take to ship a car cross-country?","acceptedAnswer":{"@type":"Answer","text":"About 10 to 20 days from booking to delivery for a 2,650-mile trip, according to FreightWaves. That includes 3 to 5 days of waiting for a truck."}},{"@type":"Question","name":"Is it cheaper to buy a used car than ship mine?","acceptedAnswer":{"@type":"Answer","text":"It can be for a stay of a few months. It depends on what you lose when you sell it. You also pay tax, title and insurance, and you need the money up front."}}]}</script>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/blog/ship-your-car-or-rent-turo-or-drive.html">
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
@@ -78,8 +78,8 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<script src="/assets/ship-car-data.js?v=20270101-1" defer></script>
-<script src="/assets/ship-car-decider.js?v=20270101-1" defer></script>
+<script src="/assets/ship-car-data.js?v=20270101-2" defer></script>
+<script src="/assets/ship-car-decider.js?v=20270101-2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -119,7 +119,7 @@
       </div>
 
       <div class="article-body">
-        <p class="article-answer"><strong>Short answer: driving your own car usually costs the least.</strong> If you’re going more than about 1,500 miles for a week or two, it can cost less to fly and rent a car or use Turo. Shipping costs more than driving, but it saves you days on the road.</p>
+        <p class="article-answer"><strong>Short answer: driving your own car usually costs the least.</strong> If you’re going more than about 1,500 miles each way for a month or less, it can cost less to fly and use Turo or rent a car. Shipping costs more than driving, but it saves you days on the road.</p>
 
         <h2>What will your trip cost?</h2>
         <p>Pick where you’re leaving from and where you’re going. If your city isn’t listed, pick the closest one.</p>
@@ -130,6 +130,9 @@
             <label for="d-trip">Trip<select id="d-trip"><option value="round">Round trip</option><option value="one">One way</option></select></label>
             <label for="d-people">People going<input id="d-people" type="number" inputmode="decimal" min="0" step="any" value="1" max="8"></label>
             <label for="d-days">Days you’ll be there<input id="d-days" type="number" inputmode="decimal" min="0" step="any" value="30" max="365"></label>
+            <label for="d-size">Your car<select id="d-size"><option value="sedan">Car</option><option value="suv">SUV, pickup or van</option></select></label>
+            <label for="d-mpg">Your car’s MPG<input id="d-mpg" type="number" inputmode="decimal" min="0" step="any" value="25.6" max="150"></label>
+            <label for="d-gas">Gas, $ a gallon<input id="d-gas" type="number" inputmode="decimal" min="0" step="any" value="3.33" max="15"></label>
             <label for="d-pay">Car payment, $ a month<input id="d-pay" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
           </div>
           <p class="dc-miles" id="dc-miles" aria-live="polite">Pick both cities to see the costs.</p>
@@ -145,7 +148,6 @@
             <div class="dc-grid">
               <label for="d-fly">Flight, $ one way, each<input id="d-fly" type="number" inputmode="decimal" min="0" step="any" value="312"></label>
               <label for="d-quote">Shipper’s quote, $ each way<input id="d-quote" type="number" inputmode="decimal" min="0" step="any" value="" placeholder="None yet"></label>
-              <label for="d-size">Your car<select id="d-size"><option value="sedan">Sedan</option><option value="suv">SUV or pickup</option></select></label>
               <label for="d-trailer">Trailer<select id="d-trailer"><option value="open">Open</option><option value="enclosed">Enclosed</option></select></label>
             </div>
             <label class="dc-check" for="d-gap"><input type="checkbox" id="d-gap" checked> Rent a car until mine arrives</label>
@@ -167,9 +169,9 @@
             </div>
             <h3>Driving</h3>
             <div class="dc-grid">
-              <label for="d-mpg">Your car’s MPG<input id="d-mpg" type="number" inputmode="decimal" min="0" step="any" value="27.2" max="150"></label>
-              <label for="d-gas">Gas, $ a gallon<input id="d-gas" type="number" inputmode="decimal" min="0" step="any" value="3.32" max="15"></label>
               <label for="d-hotel">Hotel, $ a night<input id="d-hotel" type="number" inputmode="decimal" min="0" step="any" value="113"></label>
+              <label for="d-food">Food on the road, $ a day each<input id="d-food" type="number" inputmode="decimal" min="0" step="any" value="34"></label>
+              <label for="d-tolls">Tolls, $ each way<input id="d-tolls" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
               <label for="d-hours">Hours of driving a day<input id="d-hours" type="number" inputmode="decimal" min="0" step="any" value="9" max="24"></label>
               <label for="d-mph">Average speed, with stops<input id="d-mph" type="number" inputmode="decimal" min="0" step="any" value="60" max="80"></label>
               <label for="d-wear">Tires and upkeep, cents a mile<input id="d-wear" type="number" inputmode="decimal" min="0" step="any" value="11"></label>
@@ -179,42 +181,40 @@
         </section>
 
         <h2>An example, Chicago to Phoenix</h2>
-        <p>This is one person going round trip, about 1,752 miles each way. Every choice except driving includes flights. The lowest cost in each row is in green.</p>
+        <p>This is one person in a regular car going round trip, about 1,752 miles each way. These are estimates. Every choice except driving includes flights, and every total includes gas for 30 miles a day while you’re there. Buy means what you’d spend to buy a used car there and sell it after. The lowest cost in each row is in green.</p>
         <div class="tbl"><table>
           <thead><tr><th scope="col">Stay</th><th scope="col">Drive</th><th scope="col">Turo</th><th scope="col">Rent</th><th scope="col">Buy</th><th scope="col">Ship</th></tr></thead>
           <tbody>
-            <tr><th scope="row">2 weeks</th><td>$1,542</td><td class="lo">$1,368</td><td>$1,627</td><td>$2,382</td><td>$3,430</td></tr>
-            <tr><th scope="row">1 month</th><td>$1,601</td><td class="lo">$1,453</td><td>$2,934</td><td>$2,494</td><td>$3,489</td></tr>
-            <tr><th scope="row">2 months</th><td class="lo">$1,711</td><td>$2,423</td><td>$5,384</td><td>$2,704</td><td>$3,599</td></tr>
-            <tr><th scope="row">3 months</th><td class="lo">$1,821</td><td>$3,392</td><td>$7,834</td><td>$2,914</td><td>$3,709</td></tr>
-            <tr><th scope="row">6 months</th><td class="lo">$2,150</td><td>$6,300</td><td>$15,183</td><td>$3,543</td><td>$4,038</td></tr>
+            <tr><th scope="row">2 weeks</th><td>$1,846</td><td class="lo">$1,371</td><td>$1,631</td><td>$2,385</td><td>$4,212</td></tr>
+            <tr><th scope="row">1 month</th><td>$1,908</td><td class="lo">$1,461</td><td>$2,941</td><td>$2,501</td><td>$4,275</td></tr>
+            <tr><th scope="row">2 months</th><td class="lo">$2,025</td><td>$2,437</td><td>$5,398</td><td>$2,718</td><td>$4,392</td></tr>
+            <tr><th scope="row">3 months</th><td class="lo">$2,142</td><td>$3,414</td><td>$7,855</td><td>$2,935</td><td>$4,509</td></tr>
+            <tr><th scope="row">6 months</th><td class="lo">$2,494</td><td>$6,343</td><td>$15,226</td><td>$3,586</td><td>$4,860</td></tr>
           </tbody>
         </table></div>
-        <p>On this trip, shipping costs less than a rental once you stay 38 days. If you’re moving one way, shipping is about $1,924 and driving is about $746. The shipping number includes your flight and a rental until your car arrives.</p>
-        <p>We ran 31,860 round trips between 60 cities with these prices. Driving cost the least on nearly every trip under 1,000 miles. Shipping was never the cheapest. If two choices are within a few hundred dollars, get real prices for both.</p>
+        <p>Turo goes up so little at a month because we count the discount Turo suggests for long trips. The owner decides, so check. Here, shipping costs less than a rental once you stay 48 days. For the same trip one way, shipping is about $2,352 and driving is about $896. That shipping number includes your flight and a rental until your car arrives.</p>
+        <p>We ran every round trip between our 60 cities for stays of 1 week to 3 months. Driving cost the least on nearly every trip under 1,000 miles. Shipping was never the cheapest for those stays. If two choices are within a few hundred dollars, get real prices for both.</p>
 
         <h2>Should you ship your car?</h2>
-        <p>Ship it if you want your own car there and don’t want to drive it. Kelley Blue Book got quotes from eight companies for a sedan on an open trailer.<sup class="cite"><a href="#src-1">1</a></sup></p>
+        <p>Ship it if you want your own car there and don’t want to drive it. These are prices for a regular car on an open trailer, picked up and dropped off at your door.<sup class="cite"><a href="#src-2">2</a></sup></p>
         <div class="tbl"><table>
-          <thead><tr><th scope="col">Miles</th><th scope="col">Average</th><th scope="col">Quotes</th><th scope="col">Days on the truck<sup class="cite"><a href="#src-2">2</a></sup></th></tr></thead>
+          <thead><tr><th scope="col">Miles</th><th scope="col">Quotes</th><th scope="col">We use</th><th scope="col">Booking to delivery<sup class="cite"><a href="#src-3">3</a></sup></th></tr></thead>
           <tbody>
-            <tr><th scope="row">500</th><td>$751</td><td>$650 to $890</td><td>1 to 2</td></tr>
-            <tr><th scope="row">1,000</th><td>$1,020</td><td>$800 to $1,350</td><td>2 to 4</td></tr>
-            <tr><th scope="row">2,500</th><td>$1,406</td><td>$1,050 to $1,800</td><td>7 to 10</td></tr>
+            <tr><th scope="row">500</th><td>$540 to $900</td><td>$720</td><td>2 to 7 days</td></tr>
+            <tr><th scope="row">1,000</th><td>$700 to $1,500</td><td>$1,100</td><td>3 to 10 days</td></tr>
+            <tr><th scope="row">2,500</th><td>$1,050 to $3,000</td><td>$2,025</td><td>10 to 20 days</td></tr>
           </tbody>
         </table></div>
+        <p>We use the middle of each range. Kelley Blue Book’s average for 2,500 miles is lower, at $1,406.<sup class="cite"><a href="#src-1">1</a></sup> <!-- Keep the company, the route and the car out unless the owner OKs them. -->We were given two real quotes for cross-country trips in December 2026, and both were higher than that. They were $1,735 and $2,150.</p>
         <ul>
-          <li>The truck usually comes within 1 to 5 business days, not at a set time.<sup class="cite"><a href="#src-2">2</a></sup> Allow one to three weeks for a cross-country trip, including the wait.<sup class="cite"><a href="#src-3">3</a></sup></li>
+          <li>The days include the wait for a truck. You get a pickup window, not a set time.<sup class="cite"><a href="#src-3">3</a></sup></li>
           <li>An SUV costs more.<sup class="cite"><a href="#src-2">2</a></sup> An enclosed trailer adds 50% or more.<sup class="cite"><a href="#src-1">1</a></sup></li>
           <li>Prices are highest in spring and summer. Book two to four weeks ahead.<sup class="cite"><a href="#src-2">2</a></sup></li>
         </ul>
-        <!-- real-quotes:start  Keep the company, the route and the car out unless the owner OKs them. -->
-        <p>We were given two real quotes for cross-country trips in December 2026. They were $2,150 and $1,735, both on an open trailer. Get your own before you count on an average.</p>
-        <!-- real-quotes:end -->
 
         <h2>Should you rent a car or use Turo?</h2>
-        <p>A rental averages about $68 a day across the 20 cities NerdWallet checked. Of the cities in our calculator, Miami is the lowest at about $51 and Boston is the highest at about $89.<sup class="cite"><a href="#src-4">4</a></sup> Airport fees can add more than 35% to a $50 day.<sup class="cite"><a href="#src-5">5</a></sup></p>
-        <p>Half the cars on Turo cost less than about $50 a day and half cost more. That number is $42 in Houston and $65 in Seattle.<sup class="cite"><a href="#src-6">6</a></sup> You also pay a trip fee, protection and taxes.<sup class="cite"><a href="#src-7">7</a></sup></p>
+        <p>An economy car averages about $68 a day by the week across the 20 cities NerdWallet checked. Of the cities in our calculator, Miami is the lowest at about $51 and Boston is the highest at about $89.<sup class="cite"><a href="#src-4">4</a></sup> Airport fees can add more than 35% to a $50 day, so look at the total before you book.<sup class="cite"><a href="#src-5">5</a></sup></p>
+        <p>On Turo, the middle price for a car is about $50 a day before fees. That number is $42 in Houston and $65 in Seattle.<sup class="cite"><a href="#src-6">6</a></sup> You also pay a trip fee and taxes.<sup class="cite"><a href="#src-7">7</a></sup> Protection is extra.</p>
         <p>Turo can cost much less by the month. On trips of a month or more there’s no trip fee in most places, protection is half price, and Turo suggests hosts take 45% off.<sup class="cite"><a href="#src-8">8</a></sup> The host decides, so check the total. Check the mileage limit too. Turo suggests 1,800 miles.</p>
         <p>Many credit cards that cover a rental don’t cover Turo.<sup class="cite"><a href="#src-9">9</a></sup> Here’s <a href="/rental-car-insurance-credit-card/">how credit card rental coverage works</a>.</p>
 
@@ -224,13 +224,18 @@
         <p>Before you buy, have a mechanic look at it. Ask the state’s motor vehicle office if you can title and register a car there without living there.</p>
 
         <h2>Should you drive your own car?</h2>
-        <p>It usually costs the least if you have the time. A 2,500-mile trip one way is about 42 hours of driving, or 5 days at 9 hours a day.</p>
-        <ul>
-          <li>Gas is about $305, at $3.32 a gallon<sup class="cite"><a href="#src-10">10</a></sup> and 27.2 miles a gallon.<sup class="cite"><a href="#src-11">11</a></sup></li>
-          <li>Four hotel nights are about $452.<sup class="cite"><a href="#src-12">12</a></sup></li>
-          <li>Tires and upkeep are about $275.<sup class="cite"><a href="#src-13">13</a></sup></li>
-        </ul>
-        <p>The extra miles also lower what your car is worth. We don’t count that. AAA suggests a break every two hours or 100 miles.<sup class="cite"><a href="#src-14">14</a></sup> In winter, <a href="/check-road-conditions-before-a-trip/">check the roads</a> before you pick a date.</p>
+        <p>It usually costs the least if you have the time. A 2,500-mile trip one way is about 42 hours on the road with stops, or 5 days at 9 hours a day. For one person in a regular car, that’s about $1,222 one way.</p>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col">2,500 miles, one way</th><th scope="col">The math</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gas</th><td>About 98 gallons at $3.33<sup class="cite"><a href="#src-10">10</a></sup></td><td>$325</td></tr>
+            <tr><th scope="row">Hotels</th><td>4 nights at $113<sup class="cite"><a href="#src-12">12</a></sup></td><td>$452</td></tr>
+            <tr><th scope="row">Tires and upkeep</th><td>11 cents a mile<sup class="cite"><a href="#src-13">13</a></sup></td><td>$275</td></tr>
+            <tr><th scope="row">Food</th><td>5 days at $34</td><td>$170</td></tr>
+          </tbody>
+        </table></div>
+        <p>The gas is for a car that gets 25.6 miles a gallon, the U.S. average. An SUV, pickup or van averages 18.5, so gas would be about $450.<sup class="cite"><a href="#src-11">11</a></sup> A round trip doubles it. Gas costs more out west. California averaged $4.99 a gallon the week of December 28, 2026.<sup class="cite"><a href="#src-28">28</a></sup></p>
+        <p>The extra miles also lower what your car is worth. We don’t count that, or tolls. AAA suggests a break every two hours or 100 miles.<sup class="cite"><a href="#src-14">14</a></sup> In winter, <a href="/check-road-conditions-before-a-trip/">check the roads</a> before you pick a date.</p>
         <p>If you’re going between Virginia and Florida, Amtrak’s Auto Train takes you and your car in about 17 hours. The car is $285 to $295 on top of your ticket.<sup class="cite"><a href="#src-1">1</a></sup></p>
 
         <h2>How do you choose a car shipper?</h2>
@@ -253,12 +258,13 @@
         <h2 id="assumes">How we got the numbers</h2>
         <ul>
           <li><strong>Miles:</strong> driving distance between the main airports of the two cities.</li>
-          <li><strong>Flights:</strong> the average fare people paid between those two cities, April to June 2026.<sup class="cite"><a href="#src-26">26</a></sup> If none is listed, we use the U.S. average.<sup class="cite"><a href="#src-27">27</a></sup> Bags aren’t counted.</li>
-          <li><strong>Rental and Turo:</strong> the price in the city you’re going to, if we have one. We have rentals for 18 cities and Turo for 10. For the rest we use $68 and $50 a day. The 15% Turo trip fee is our guess.</li>
-          <li><strong>Shipping:</strong> the Kelley Blue Book averages, adjusted for your miles. An SUV adds $150. A rental is counted until your car arrives.</li>
-          <li><strong>Driving:</strong> 60 mph with stops, and one hotel room for up to four people.</li>
+          <li><strong>Flights:</strong> the average fare people paid between those two cities, April to June 2026.<sup class="cite"><a href="#src-26">26</a></sup> If none is listed, we use the U.S. average, $312 one way or $275 each way on a round trip.<sup class="cite"><a href="#src-27">27</a></sup> Bags aren’t counted.</li>
+          <li><strong>Rental and Turo:</strong> the price in the city you’re going to, if we have one. We have rentals for 18 cities and Turo for 10. For the rest we use $68 and $50 a day. The 15% Turo trip fee and $10 a day for protection are our guesses. Turo shows the real ones when you pick a car.</li>
+          <li><strong>Shipping:</strong> the middle of the FreightWaves range, adjusted for your miles. An SUV, pickup or van adds $150. A rental is counted for the days your car is on the truck.</li>
+          <li><strong>Driving:</strong> 60 mph with stops, 9 hours a day, and one hotel room for up to four people.</li>
+          <li><strong>Food on the road:</strong> $34 a day each. That’s half the $68 federal allowance for meals and small costs,<sup class="cite"><a href="#src-12">12</a></sup> because you’d pay to eat at home too.</li>
           <li><strong>Your car payment:</strong> you owe it whichever you pick, so it’s in every total for a round trip.</li>
-          <li><strong>Not counted:</strong> what your car loses in value, rental and Turo taxes, tolls, food, parking, rides to the airport and young-driver fees.</li>
+          <li><strong>Not counted:</strong> what your car loses in value, rental and Turo taxes, tolls unless you add them, parking, rides to the airport and young-driver fees.</li>
         </ul>
 
         <h2>How MileCheck helps</h2>
@@ -270,17 +276,17 @@
         <h2 id="sources">Sources</h2>
         <ol class="article-sources">
           <li id="src-1"><a href="https://www.kbb.com/car-advice/costs-shipping-vehicle" target="_blank" rel="noopener">How much does it cost to ship a car?</a>, Kelley Blue Book, updated November 10, 2026. Quotes from eight companies for a 2025 Honda Accord on an open trailer.</li>
-          <li id="src-2"><a href="https://www.freightwaves.com/checkpoint/cost-to-ship-car/" target="_blank" rel="noopener">Cost to ship a car</a>, FreightWaves Checkpoint, updated December 22, 2026.</li>
-          <li id="src-3"><a href="https://www.freightwaves.com/checkpoint/how-long-ship-car/" target="_blank" rel="noopener">How long does it take to ship a car?</a>, FreightWaves Checkpoint, December 10, 2026.</li>
+          <li id="src-2"><a href="https://www.freightwaves.com/checkpoint/cost-to-ship-car/" target="_blank" rel="noopener">Cost to ship a car</a>, FreightWaves Checkpoint, updated December 22, 2026. Price ranges for a sedan by distance.</li>
+          <li id="src-3"><a href="https://www.freightwaves.com/checkpoint/how-long-ship-car/" target="_blank" rel="noopener">How long does it take to ship a car?</a>, FreightWaves Checkpoint, December 10, 2026. Our days come from its table of six routes.</li>
           <li id="src-4"><a href="https://www.nerdwallet.com/travel/learn/car-rental-pricing-statistics" target="_blank" rel="noopener">Car rental pricing statistics</a>, NerdWallet, updated October 22, 2026. Week-long rentals in 20 cities. We averaged its three booking dates for each city and divided by seven.</li>
           <li id="src-5"><a href="https://www.autorentalnews.com/articles/how-much-do-airport-fees-add-to-a-car-rental" target="_blank" rel="noopener">How much do airport fees add to a car rental?</a>, Auto Rental News, December 24, 2026.</li>
           <li id="src-6"><a href="https://carlyle.vin/rental-rates" target="_blank" rel="noopener">Rental rates by market</a>, Carlyle, read January 1, 2027. Middle advertised price for cars in 10 cities. Phoenix and San Diego are for SUVs, from July 2026. Not affiliated with Turo.</li>
           <li id="src-7"><a href="https://help.turo.com/en_us/trip-costs-guests-Syxm4NeNq.md" target="_blank" rel="noopener">Trip costs for guests</a>, Turo Help.</li>
           <li id="src-8"><a href="https://turo.com/us/en/car-rental/united-states/host-hub/updates/three-improvements-to-monthly-trips" target="_blank" rel="noopener">Three improvements to monthly trips</a>, Turo host hub, June 15, 2026.</li>
           <li id="src-9"><a href="https://www.nerdwallet.com/article/travel/pros-and-cons-turo" target="_blank" rel="noopener">Pros and cons of Turo</a>, NerdWallet, November 30, 2026.</li>
-          <li id="src-10"><a href="https://usgasgauge.com/gas-prices/this-week" target="_blank" rel="noopener">Gas prices this week</a>, U.S. Energy Information Administration survey for December 21, 2026, as republished by US Gas Gauge.</li>
-          <li id="src-11"><a href="https://www.epa.gov/automotive-trends/highlights-automotive-trends-report" target="_blank" rel="noopener">Highlights of the Automotive Trends Report</a>, U.S. Environmental Protection Agency. Average for new 2024 vehicles.</li>
-          <li id="src-12"><a href="https://marylandmatters.org/2026/09/04/federal-employee-per-diem-rates-will-tick-up-slightly-in-2027/" target="_blank" rel="noopener">Federal employee per diem rates will tick up slightly in 2027</a>, Maryland Matters, September 4, 2026. The standard federal lodging rate.</li>
+          <li id="src-10"><a href="https://gasprices.aaa.com/" target="_blank" rel="noopener">National average gas prices</a>, AAA, January 1, 2027.</li>
+          <li id="src-11"><a href="https://afdc.energy.gov/data/10310" target="_blank" rel="noopener">Average fuel economy by major vehicle category</a>, U.S. Department of Energy, updated May 2026, from Federal Highway Administration data for 2024.</li>
+          <li id="src-12"><a href="https://marylandmatters.org/2026/09/04/federal-employee-per-diem-rates-will-tick-up-slightly-in-2027/" target="_blank" rel="noopener">Federal employee per diem rates will tick up slightly in 2027</a>, Maryland Matters, September 4, 2026. The standard federal lodging and meal rates.</li>
           <li id="src-13"><a href="https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf" target="_blank" rel="noopener">Your Driving Costs fact sheet</a>, AAA, September 2025. Maintenance, repair and tires, 11.04 cents a mile.</li>
           <li id="src-14"><a href="https://northdakota.aaa.com/Safety/drowsydriving.aspx" target="_blank" rel="noopener">Tips to avoid driving drowsy</a>, AAA.</li>
           <li id="src-15"><a href="https://www.move.org/why-car-shipping-quote-increase" target="_blank" rel="noopener">Why did my car shipping quote increase?</a>, Move.org, February 27, 2026.</li>
@@ -296,6 +302,7 @@
           <li id="src-25"><a href="https://www.freightwaves.com/checkpoint/file-car-shipping-damage-claim/" target="_blank" rel="noopener">How to file a car shipping damage claim</a>, FreightWaves Checkpoint.</li>
           <li id="src-26"><a href="https://data.transportation.gov/Aviation/Consumer-Airfare-Report-Table-6-Contiguous-State-Ci/yj5y-b2ir" target="_blank" rel="noopener">Consumer Airfare Report, Table 6</a>, U.S. Department of Transportation. Average one-way fares between cities, April to June 2026.</li>
           <li id="src-27"><a href="https://www.bts.gov/newsroom/second-quarter-2026-average-air-fare-increased-20-first-quarter-2026" target="_blank" rel="noopener">Second quarter 2026 average air fare</a>, Bureau of Transportation Statistics, September 29, 2026.</li>
+          <li id="src-28"><a href="https://www.eia.gov/petroleum/gasdiesel/" target="_blank" rel="noopener">Gasoline and diesel fuel update</a>, U.S. Energy Information Administration, week of December 28, 2026.</li>
         </ol>
       </div>
       <div class="article-cta">

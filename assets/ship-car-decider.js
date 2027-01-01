@@ -2,17 +2,20 @@
 // calc() is plain maths with no page access, so scripts/tests/ship-car-decider.test.mjs can check it.
 // Every default below is explained, with its source, in the article's "What the calculator assumes" list.
 (function (root) {
-  // Average open-trailer quote for a sedan by miles (KBB, 2026), with the lowest and highest quote.
-  var SHIP = [[500, 751, 650, 890], [1000, 1020, 800, 1350], [2500, 1406, 1050, 1800]];
-  // Days on the truck by miles (FreightWaves, 2026). Pickup adds 1 to 5 business days.
-  var TRANSIT = [[500, 1, 2], [1000, 2, 4], [1500, 4, 6], [2000, 5, 7], [Infinity, 7, 10]];
-  var PICKUP = [1, 5], SUV = 150, ENCLOSED = 1.5, MONTH = 30, MAX_DAYS = 365;
+  // Open trailer, a sedan, door to door, by miles (FreightWaves, December 22, 2026): middle, low and high of its range.
+  var SHIP = [[500, 720, 540, 900], [1000, 1100, 700, 1500], [2500, 2025, 1050, 3000]];
+  // Miles, days on the truck, then days from booking to delivery (FreightWaves route table, December 10, 2026).
+  var TRANSIT = [[500, 1, 4, 2, 7], [1000, 2, 7, 3, 10], [1500, 2, 8, 5, 13], [2000, 3, 11, 6, 16], [Infinity, 7, 15, 10, 20]];
+  var SUV = 150, ENCLOSED = 1.5, MONTH = 30, MAX_DAYS = 365;
   var DEFAULTS = {
     miles: 2500, days: 30, trip: 'round', people: 1, size: 'sedan', trailer: 'open', quote: 0, gap: true, pay: 0,
     buy: 10000, buyFees: 8, buyLoss: 10, buyIns: 100,
     rent: 68, turo: 50, protect: 10, turoFee: 15, turoOff: 45,
-    mpg: 27.2, gas: 3.32, wear: 11, hotel: 113, mph: 60, hours: 9, local: 30, fly: 312
+    mpg: 25.6, gas: 3.33, wear: 11, hotel: 113, food: 34, tolls: 0, mph: 60, hours: 9, local: 30, fly: 312
   };
+  var MPG = { sedan: 25.6, suv: 18.5 }; // US averages on the road, not new cars (FHWA 2024, from the Energy Department)
+  // US average fare each way when none is listed for two cities: $312 one way, or half of a $549 round trip (BTS, April to June 2026).
+  function usFare(trip) { return trip === 'one' ? 312 : 275; }
 
   var LOW = { miles: 1, days: 1, people: 1, mpg: 1, mph: 1, hours: 1 }; // everything else can be 0
 
@@ -63,11 +66,12 @@
     var hoursOne = o.miles / o.mph, daysOne = Math.max(1, Math.ceil(hoursOne / o.hours - 0.001));
     var roadGas = o.miles * perMile * ways, wear = o.miles * o.wear / 100 * ways;
     var hotel = (daysOne - 1) * o.hotel * ways * Math.ceil(o.people / 4);
-    var driveFixed = roadGas + wear + hotel;
+    var food = daysOne * ways * o.food * o.people, tolls = o.tolls * ways;
+    var driveFixed = roadGas + wear + hotel + food + tolls;
     function shipFixed(n) { return each * ways + gap(n) + fly; }
     var opt = {
       ship: { cost: shipFixed(o.days) + localGas + pay, pay: pay, truck: each * ways, gap: gap(o.days), fly: fly, gas: localGas },
-      drive: { cost: driveFixed + localGas + pay, pay: pay, gas: roadGas + localGas, wear: wear, hotel: hotel }
+      drive: { cost: driveFixed + localGas + pay, pay: pay, gas: roadGas, local: localGas, wear: wear, hotel: hotel, food: food, tolls: tolls }
     };
     if (ways === 2) {
       opt.rent = { cost: rentCost(o, o.days) + fly + localGas + pay, pay: pay, car: rentCost(o, o.days), fly: fly, gas: localGas };
@@ -79,7 +83,7 @@
     return {
       in: o, ways: ways, each: each, options: opt, order: order, best: order[0],
       shipRange: [shipOne(o, 2), shipOne(o, 3)],
-      truckDays: [t[1], t[2]], arriveDays: [t[1] + PICKUP[0], t[2] + PICKUP[1]], gapDays: gapDays,
+      truckDays: [t[1], t[2]], arriveDays: [t[3], t[4]], nights: (daysOne - 1) * ways * Math.ceil(o.people / 4), gapDays: gapDays,
       drive: { hours: hours, hoursOne: hoursOne, daysOne: daysOne, days: daysOne * ways },
       extra: extra, perHour: extra > 0 ? extra / hours : 0,
       tips: ways === 2 ? {
@@ -90,14 +94,14 @@
       } : null
     };
   }
-  root.McShipCar = { calc: calc, route: route, DEFAULTS: DEFAULTS };
+  root.McShipCar = { calc: calc, route: route, usFare: usFare, MPG: MPG, DEFAULTS: DEFAULTS };
 
   var doc = root.document, box = doc && doc.getElementById('decider');
   if (!box) return;
   var $ = function (id) { return doc.getElementById(id); };
   var usd = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
   var NAMES = { ship: 'Ship your car', rent: 'Fly and rent a car', turo: 'Fly and use Turo', drive: 'Drive your car', buy: 'Fly and buy a used car' };
-  var NUM = ['days', 'people', 'pay', 'quote', 'rent', 'turo', 'protect', 'turoFee', 'turoOff', 'buy', 'buyFees', 'buyLoss', 'buyIns', 'mpg', 'gas', 'wear', 'hotel', 'mph', 'hours', 'local', 'fly'];
+  var NUM = ['days', 'people', 'pay', 'quote', 'rent', 'turo', 'protect', 'turoFee', 'turoOff', 'buy', 'buyFees', 'buyLoss', 'buyIns', 'mpg', 'gas', 'wear', 'hotel', 'food', 'tolls', 'mph', 'hours', 'local', 'fly'];
   var typed = {}; // prices the reader changed stay put when the cities change
 
   (root.McShipCarData ? root.McShipCarData.cities : []).forEach(function (c, i) {
@@ -122,26 +126,31 @@
     return '<ul class="dc-bill">' + list.filter(function (p) { return p[1] >= 0.5; }).map(function (p) { return '<li><span>' + p[0] + '</span><span>' + usd(p[1]) + '</span></li>'; }).join('') + '</ul>';
   }
   function row(r, k) {
-    var x = r.options[k], two = r.ways === 2, list, time;
+    var x = r.options[k], two = r.ways === 2, list, time, i = r.in, rides = r.ways * i.people;
+    var c2 = function (n) { return '$' + n.toFixed(2); }, n0 = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var flights = ['Flights, ' + plural(rides, 'ticket') + ' at ' + usd(i.fly), x.fly];
     if (k === 'ship') {
-      list = [[two ? 'Truck there and back' : 'Truck', x.truck], ['Flights', x.fly], ['Rental until your car arrives', x.gap]];
-      time = 'Your car arrives ' + r.arriveDays[0] + ' to ' + r.arriveDays[1] + ' days after the pickup window opens.';
+      list = [[two ? 'Truck, 2 trips at ' + usd(r.each) : 'Truck', x.truck], flights, ['Rental until your car arrives', x.gap]];
+      time = (i.quote > 0 ? '' : 'Quotes run about ' + usd(r.shipRange[0]) + ' to ' + usd(r.shipRange[1]) + ' each way at this distance. We used the middle. ') + 'Your car usually arrives ' + r.arriveDays[0] + ' to ' + r.arriveDays[1] + ' days after you book.';
     } else if (k === 'drive') {
-      list = [['Gas', x.gas], ['Hotels on the way', x.hotel], ['Tires and upkeep', x.wear]];
-      time = 'About ' + plural(Math.round(r.drive.hoursOne), 'hour') + ' of driving' + (two ? ' each way' : '') + ', over ' + plural(r.drive.daysOne, 'day') + '.';
+      list = [['Gas for the drive, ' + n0(i.miles * r.ways) + ' miles at ' + i.mpg + ' mpg and ' + c2(i.gas), x.gas], ['Hotels, ' + plural(r.nights, 'night') + ' at ' + usd(i.hotel), x.hotel],
+        ['Food, ' + plural(r.drive.days, 'day') + ' at ' + usd(i.food * i.people), x.food], ['Tires and upkeep, ' + i.wear + '¢ a mile', x.wear], ['Tolls', x.tolls], ['Gas while you’re there', x.local]];
+      time = 'About ' + plural(Math.round(r.drive.hoursOne), 'hour') + ' on the road' + (two ? ' each way' : '') + ' with stops, over ' + plural(r.drive.daysOne, 'day') + '.';
     } else if (k === 'buy') {
-      list = [['Lost when you sell it', x.lose], ['Tax, title and registration', x.fees], ['Insurance', x.ins], ['Flights', x.fly]];
+      list = [['Lost when you sell it', x.lose], ['Tax, title and registration', x.fees], ['Insurance', x.ins], flights];
       time = 'You need ' + usd(r.in.buy) + ' up front. You get most of it back if the car sells for what we guessed.';
     } else {
-      list = [[k === 'rent' ? 'Rental car' : 'Turo car', x.car], ['Flights', x.fly]];
+      list = [[k === 'rent' ? 'Rental car, ' + plural(i.days, 'day') + ' at ' + usd(i.rent) : 'Turo car, with fee and protection', x.car], flights];
       time = k === 'rent' && r.in.days >= MONTH ? 'Ask about a monthly price. It can be lower than this.' : '';
     }
+    if (k === 'turo' && i.days >= MONTH && i.turoOff > 0) time = 'This counts ' + i.turoOff + '% off for a month or more, which Turo suggests to owners. The owner decides.';
     if (k !== 'drive') list.push(['Gas while you’re there', x.gas]);
     list.push(['Your car payment', x.pay]);
     return '<li class="' + (k === r.best ? 'is-best' : '') + '"><details' + (k === r.best ? ' open' : '') + '><summary><strong>' + NAMES[k] + '</strong><b>' + usd(x.cost) + '</b></summary>' + bill(list) + (time ? '<p>' + time + '</p>' : '') + '</details></li>';
   }
   function fill(w) { // local prices for the two cities go in the boxes, where they can be changed
-    [['fly', w.fly], ['rent', w.rent], ['turo', w.turo]].forEach(function (p) { if (!typed[p[0]]) $('d-' + p[0]).value = p[1] || DEFAULTS[p[0]]; });
+    [['fly', w.fly], ['rent', w.rent], ['turo', w.turo]].forEach(function (p) { if (!typed[p[0]]) $('d-' + p[0]).value = p[1] || (p[0] === 'fly' ? usFare($('d-trip').value) : DEFAULTS[p[0]]); });
+    if (!typed.mpg) $('d-mpg').value = MPG[$('d-size').value];
   }
   function show() {
     var w = route(parseInt($('d-from').value, 10), parseInt($('d-to').value, 10)), two = $('d-trip').value === 'round';
@@ -167,7 +176,7 @@
   var told = false;
   function changed(e) {
     var k = e && e.target && e.target.id ? e.target.id.slice(2) : '';
-    if (k === 'fly' || k === 'rent' || k === 'turo') typed[k] = e.target.value !== '';
+    if (k === 'fly' || k === 'rent' || k === 'turo' || k === 'mpg') typed[k] = e.target.value !== '';
     show();
     if (!told && root.gtag && !$('dc-out').hidden) { told = true; root.gtag('event', 'ship_car_decider', { page_path: root.location.pathname }); }
   }
