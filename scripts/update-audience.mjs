@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // update-audience.mjs: one source for every audience/traffic number on the site (Leah 12/11: "MAKE SURE IT STAYS CURRENT").
 // Reads data/audience.json and rewrites the text of every <span data-aud="key">…</span> in every .html page.
-// Keys: views users us_pct us_users pages app_active app_new site_window site_source site_read app_window app_source app_read,
+// Keys: views users us_pct us_users pages app_active app_new site_window site_source site_read top_window top_read app_window app_source app_read,
 // plus top_N_name / top_N_views / top_N_path (N = 1..). Numbers get US commas. Idempotent: a second run changes nothing.
 //   node scripts/update-audience.mjs          rewrite pages, print the files changed
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
