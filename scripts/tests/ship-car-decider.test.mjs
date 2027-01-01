@@ -86,3 +86,21 @@ test('every little number has a source, and every source is used', () => {
   const listed = new Set([...page.matchAll(/id="src-(\d+)"/g)].map(m => m[1]));
   assert.deepEqual([...cited].sort(), [...listed].sort());
 });
+
+test('the 2,500-mile example, the shipping table and the Google answers match the calculator', () => {
+  const r = calc({ trip: 'one' }), d = r.options.drive;
+  for (const n of [d.gas, d.hotel, d.wear, d.food]) assert.ok(page.includes(`<td>${usd(n)}</td>`), usd(n));
+  assert.ok(page.includes(`about ${usd(d.cost)} one way`));
+  assert.ok(page.includes(`about ${Math.round(r.drive.hoursOne)} hours on the road`));
+  for (const miles of [500, 1000, 2500]) {
+    const q = calc({ miles });
+    assert.ok(page.includes(`<td>${usd(q.shipRange[0])} to ${usd(q.shipRange[1])}</td><td>${usd(q.each)}</td><td>${q.arriveDays.join(' to ')} days</td>`), miles);
+  }
+  const w = route(CITY('Chicago'), CITY('Phoenix'));
+  assert.equal(page.split(`once you stay ${calc({ ...w }).tips.shipRent} days`).length, 3); // text and Google answer
+});
+
+test('the shipping range holds the published average and both real quotes', () => {
+  const [lo, hi] = calc({ miles: 2500 }).shipRange;
+  for (const q of [1406, 1735, 2150]) assert.ok(q >= lo && q <= hi, q);
+});
