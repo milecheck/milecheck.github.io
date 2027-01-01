@@ -547,6 +547,17 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       if (d && typeof d === 'object') try { Object.defineProperty(d, '_mcNorm', { value: arr }); } catch (er) {}
       return arr;
     }
+    // wx:start
+    function known(t) { t = clean(t); return /^(unknown|none|other|null|n\/?a|no data|no report|not available|unavailable|no current information available)?\.?$/i.test(t) ? '' : t; }
+    function surfaceText(surface, sky) {
+      var t = known(surface).replace(/(^|, )forecast text included(, )?/i, '$1').replace(/, $/, '')
+        .replace(/(^|, )\d[\ds]*(?:-\d+)*\s+(?:- )?(?=[a-z])(?!(?:mph|inch|in\b|ft|feet|mi|percent|degree|hour|lane))/g, '$1'); // Colorado's own code numbers
+      if (/^road ?(work|maintenance)\b/i.test(t) || (!/\s/.test(t) && /work|maint|construct|lane|ramp|exit|shoulder|paving|crack|mil+ing|marking|traffic|detour|closed|control/i.test(t))) return '';
+      // No road report, but rain, snow or fog is reported there: say that.
+      if (!t) { t = known(sky); return /snow|sleet|ice|hail|rain|shower|drizzle|fog|smoke|dust|wind|storm|blizzard/i.test(t) ? t : ''; }
+      return /^(bare|dry|normal|no report)/i.test(t) && !/wet|ic[ey]|snow|slush|frost|freez/i.test(t) ? '' : t;
+    }
+    // wx:end
     function feed(path, st) { var k = path + st; if (!cache[k]) cache[k] = get('/' + path + '?state=' + st); return cache[k]; }
     var drawn = {}, held = { alerts: {}, closures: {} }, shown = {}, parsed = 0, nShown = 0, viewT = null;
     window.mcAlertStats = function () { return { parsed: parsed, drawn: nShown }; };
@@ -570,13 +581,16 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       closures: function (st) { return feed('incidents', st).then(function (d) { held.closures[st] = incidents(d, true, st); parsed += held.closures[st].length; drawView('closures'); }); },
       alerts: function (st) { return feed('incidents', st).then(function (d) { held.alerts[st] = incidents(d, false, st); parsed += held.alerts[st].length; drawView('alerts'); }); },
       // Road weather: reported road surface conditions. Bare, dry and normal are left out.
+      // So is a station with nothing to report ("Unknown"), and roadwork some states file here (Arizona sends
+      // "constructionWork", Montana "Road Work"). Roadwork has its own layer. (Leah, 2026-12-31: "unknown?")
       weather: function (st) {
         return feed('conditions', st).then(function (d) {
           ((d && d['road-weather-reports']) || []).forEach(function (r) {
             var loc = r.location || {}, sl = loc['start-location'] || {};
-            var la = +(r.latitude || sl['start-lat']), lo = +(r.longitude || sl['start-long']), cond = clean(r['road-surface-condition']);
-            if (!ok(la, lo) || !cond || /^(bare|dry|normal|bare\s*\/\s*dry|bare and dry|no report)/i.test(cond)) return;
-            var name = nice(clean(r['location-name'] || loc['location-name'])), rid = road(r['route-id']), air = parseFloat(r['air-temperature']), sky = clean(r['weather-condition']);
+            var la = +(r.latitude || sl['start-lat']), lo = +(r.longitude || sl['start-long']), cond = surfaceText(r['road-surface-condition'], r['weather-condition']);
+            if (!ok(la, lo) || !cond) return;
+            var name = nice(clean(r['location-name'] || loc['location-name'])), rid = road(r['route-id']), air = parseFloat(r['air-temperature']), sky = known(r['weather-condition']);
+            if (sky === cond) sky = '';
             var more = [isFinite(air) && air > -60 && air < 130 && !/^(BC|AB|SK|MB|ON|QC|NB|NS|PE|NL|YT|NT)$/.test(st) ? Math.round(air) + '\u00B0F' : '', sky].filter(Boolean).join(', ');
             dot(la, lo, '#3B82F6', 6, undefined, 'road').bindPopup('<b>Road weather' + (rid ? ' · ' + e(rid) : '') + '</b><br>' + (name ? e(name.slice(0, 140)) + '<br>' : '') + e(cond.slice(0, 200)) + (more ? '<br>' + e(more.slice(0, 120)) : '') + src(st)).addTo(G.weather);
           });
@@ -782,7 +796,8 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       var c = gm.getContainer(), wrap = c.parentElement, tr = c.querySelector('.leaflet-top.leaflet-right');
       var items = wrap ? [].slice.call(wrap.querySelectorAll(TOP_ITEMS)) : [];
       function place() {
-        var search = box.querySelector('input').getBoundingClientRect(), placed = [search];
+        // The search box is closed until someone taps its button, and then it lies over the map for a moment.
+        var search = box.querySelector('input').getBoundingClientRect(), placed = search.width ? [search] : [], top0 = search.width ? 54 : 0;
         function put(i) {
           i.style.removeProperty('top'); i.style.removeProperty('left');
           var r = i.getBoundingClientRect();
@@ -796,10 +811,10 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         function isHint(i) { return i.classList.contains('hint'); }
         items.filter(function (i) { return !isHint(i); }).forEach(put);
         if (tr) {
-          tr.style.top = '54px';
+          tr.style.top = top0 + 'px';
           var t = tr.getBoundingClientRect();
           if (t.width && t.height) {
-            tr.style.top = Math.round(54 + stackBelow(t, placed) - t.top) + 'px';
+            tr.style.top = Math.round(top0 + stackBelow(t, placed) - t.top) + 'px';
             placed.push(tr.getBoundingClientRect());
           }
         }
@@ -820,14 +835,34 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
       if (gm._mcSearch || X.search === false) return;
       gm._mcSearch = true;
       var box = L.DomUtil.create('div', 'mc-search');
-      box.style.cssText = 'position:absolute;left:58px;right:10px;top:10px;z-index:1001;max-width:360px;font:15px/1.3 system-ui,sans-serif';
+      box.style.cssText = 'position:absolute;left:58px;right:10px;top:10px;z-index:1001;max-width:360px;font:15px/1.3 system-ui,sans-serif;display:none';
       box.innerHTML = '<input type="search" aria-label="Jump to a highway, town or mile marker" placeholder="Highway, town or I-17 mile 252" style="width:100%;box-sizing:border-box;height:40px;border:1px solid #cfd6d1;border-radius:10px;padding:0 12px;font:16px system-ui,sans-serif;background:#fff;color:#0E1116;box-shadow:0 1px 4px rgba(0,0,0,.18)"><div class="mc-sr" style="display:none;margin-top:4px;background:#fff;color:#0E1116;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.2);overflow:hidden;max-height:260px;overflow-y:auto"></div>';
       gm.getContainer().appendChild(box);
       stackTop(box);
       L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
       var inp = box.querySelector('input'), list = box.querySelector('.mc-sr'), timer, townReq = 0;
+      // A button like the others, not a bar across the map (Leah, 2026-12-31: "i still dont like the huge search bar").
+      var btn, Find = L.Control.extend({ options: { position: 'topleft' }, onAdd: function () {
+        var w = L.DomUtil.create('div', 'leaflet-bar leaflet-control cm-find');
+        btn = L.DomUtil.create('a', '', w); btn.href = '#'; btn.title = 'Search this map';
+        btn.setAttribute('role', 'button'); btn.setAttribute('aria-label', 'Search this map'); btn.setAttribute('aria-expanded', 'false');
+        btn.style.cssText = 'display:flex;align-items:center;justify-content:center;color:#0E1116';
+        btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
+        L.DomEvent.disableClickPropagation(w);
+        L.DomEvent.on(btn, 'click', function (ev) { L.DomEvent.preventDefault(ev); openBox(box.style.display === 'none'); });
+        return w;
+      } });
+      gm.addControl(new Find());
+      function openBox(on) {
+        box.style.display = on ? '' : 'none'; box.style.visibility = '';
+        btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        if (on) inp.focus(); else { clearTimeout(timer); townReq++; inp.value = ''; show([]); }
+      }
+      gm.on('click', function () { if (box.style.display !== 'none') openBox(false); });
+      // WSDOT's file calls every road "SR". People type I-90 and US-2.
+      var waName = function (h) { var n = (/^SR\s*(\d+)$/.exec(h) || [])[1]; return !n ? h : /^(5|82|90|182|205|405|705)$/.test(n) ? 'I-' + n : /^(2|12|97|101|195|197|395|730)$/.test(n) ? 'US-' + n : h; };
       var norm = function (t) { return String(t || '').toUpperCase().replace(/[\s_-]+/g, ''); };
-      var loaded = function () { return Promise.all(inView().slice(0, 4).map(function (st) { return feed('mileposts', st).then(function (d) { return normPosts(d).map(function (p) { return { h: p.highway, m: +p.milepost, lat: +p.lat, lon: +p.lon, st: st }; }).filter(function (p) { return ok(p.lat, p.lon); }); }); })).then(function (a) { return [].concat.apply([], a); }); };
+      var loaded = function () { return Promise.all(inView().slice(0, 4).map(function (st) { return feed('mileposts', st).then(function (d) { return normPosts(d).map(function (p) { return { h: st === 'WA' ? waName(p.highway) : p.highway, m: +p.milepost, lat: +p.lat, lon: +p.lon, st: st }; }).filter(function (p) { return ok(p.lat, p.lon); }); }); })).then(function (a) { return [].concat.apply([], a); }); };
       function show(rows) {
         list.innerHTML = '';
         if (!rows.length) { list.style.display = 'none'; return; }
@@ -835,7 +870,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
           var b = document.createElement('button'); b.type = 'button';
           b.style.cssText = 'display:block;width:100%;text-align:left;border:0;border-top:1px solid #eef1ee;background:#fff;color:#0E1116;padding:10px 12px;min-height:44px;font:15px system-ui,sans-serif;cursor:pointer';
           b.innerHTML = '<b>' + e(r.title) + '</b>' + (r.sub ? '<br><span style="color:#5b6670;font-size:13px">' + e(r.sub) + '</span>' : '');
-          b.onclick = function () { list.style.display = 'none'; inp.blur(); r.go(); };
+          b.onclick = function () { inp.blur(); openBox(false); r.go(); };
           list.appendChild(b);
         });
         list.style.display = 'block';
@@ -876,7 +911,7 @@ var SNOWY = /^\/(es\/|pt\/)?(ski|passes)\/[^/]+\//.test(location.pathname);
         });
       }
       inp.addEventListener('input', function () { clearTimeout(timer); run(false); timer = setTimeout(function () { run(true); }, 700); });
-      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { clearTimeout(timer); run(true); } if (ev.key === 'Escape') show([]); });
+      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { clearTimeout(timer); run(true); } if (ev.key === 'Escape') { openBox(false); btn.focus(); } });
     })();
 
     // Warnings, Temperature and Wind, as in the app's Map Options. The file loads the first time one is turned on.
