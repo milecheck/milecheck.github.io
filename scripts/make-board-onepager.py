@@ -19,7 +19,7 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
 PAGE = "https://milecheckapp.com/partners/corridor-boards.html"
-BOARDS = [("i84", "I-84", "ODOT", "board-pendleton"), ("i17", "I-17", "ADOT", "board-black-canyon")]
+BOARDS = [("i84", "I-84", "ODOT", "board-pendleton-glass"), ("i17", "I-17", "ADOT", "board-black-canyon-glass")]
 INK, DIM, GREEN = "#17150f", "#4a463c", "#0f7a4f"
 
 ap = argparse.ArgumentParser()
@@ -59,7 +59,6 @@ def page(slug, road, dot, pic, share):
     text(f"A TV in your store shows {dot} closures, crashes and cameras for {road}. Your own specials run along the bottom.", style(12.5, 17, DIM), 12)
 
     im = Image.open(f"images/boards/{pic}.webp").convert("RGB")
-    im = im.crop((int(im.width * .03), int(im.height * .03), int(im.width * .97), int(im.height * .97)))
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=88)
     buf.seek(0)
@@ -70,7 +69,7 @@ def page(slug, road, dot, pic, share):
     c.setStrokeColor(HexColor("#d8d3c5"))
     c.rect(ix, y - ih, iw, ih, stroke=1, fill=0)
     y -= ih + 5
-    text(f"Demo board using live {dot} reports. The ad in the strip is a sample.", style(9, 12, "#6b665a"), 12)
+    text(f"Demo board using live {dot} reports. The store line is a sample.", style(9, 12, "#6b665a"), 12)
 
     # The offer box: head and lines from the offer file.
     ps = [Paragraph(offer["pdf_head"], style(17, 21, GREEN, True))] + [Paragraph(t, style(11.5, 15.5)) for t in offer["pdf_lines"]]
