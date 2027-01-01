@@ -1804,9 +1804,9 @@
    "place": "I-80, Carlin Tunnels, Nevada",
    "sources": [
     "https://www.fox5vegas.com/2026/12/15/i-80-traffic-moves-through-carlin-area-hours-of-service-waiver-ends/",
-    "https://www.rustourismnews.com/2026/12/12/nevada-i-80-closed-in-both-directions-after-carlin-tunnel-fire/"
+    "https://news3lv.com/news/local/police-confirm-carlin-tunnel-crash-involved-16-vehicles-sparking-multiple-explosions-i80-interstate-80-elko-county-eureka-county-nevada-state-police-highway-patrol-troopers-carlin-police-department-nevada-department-of-transportation-state-of-emergency"
    ],
-   "data": "Nevada’s feed posted 48 closure alerts (20th most of 53) and 17 crash alerts in December. MileCheck keeps one copy of each state feed a day, so it cannot time this closure to the hour. The closing and reopening times above are from the reports."
+   "data": "MileCheck keeps one copy of each state feed a day, so it cannot time this closure to the hour. The closing and reopening times above are from the reports."
   },
   {
    "id": "border",
@@ -1822,26 +1822,29 @@
    "sources": [
     "https://globalnews.ca/news/12201808/alberta-snowfall-qeii-tow-ban-december-21/"
    ],
-   "data": "Alberta’s feed posted 27 closure alerts and 10 crash alerts in December. 511 Alberta publishes few crash alerts, so that count runs low."
+   "data": "MileCheck keeps one copy of 511 Alberta’s feed a day, so it cannot time this closure. The times above are from the news report."
   },
   {
    "id": "iowa",
    "date": "Dec. 22 to 24",
    "place": "I-80 and I-35, Iowa",
    "sources": [
-    "https://wowt.com/2026/12/23/i-80-i-35-closed-iowa-winter-storm-makes-travel-dangerous/",
+    "https://iowadot.gov/news/2026-12-22/iowa-dot-closing-portions-i-35-and-i-80-advance-winter-storm",
+    "https://iowadot.gov/news/2026-12-23/iowa-dot-reopening-i-80-8pm-following-blizzard-i-35-remain-closed-overnight",
+    "https://iowadot.gov/news/2026-12-24/iowa-dot-reopening-i-35-following-blizzard",
     "https://www.kuow.org/npr-news/2026-12-23/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel"
    ],
-   "data": "Iowa’s feed posted 109 closure alerts (10th most of 53) and 3 crash alerts in December. Iowa’s feed posts almost no crash alerts, so its crash count runs low."
+   "data": "The closing and reopening times above are from Iowa DOT. MileCheck keeps one copy of the feed a day and cannot time closures to the hour."
   },
   {
    "id": "alaska",
-   "date": "Dec. 23",
+   "date": "Dec. 23 to 24",
    "place": "Seward, Hope and Richardson Highways, Alaska",
    "sources": [
-    "https://www.alaskasnewssource.com/2026/12/23/part-seward-highway-closed-due-heavy-snow/"
+    "https://www.alaskasnewssource.com/2026/12/23/part-seward-highway-closed-due-heavy-snow/",
+    "https://alaskapublic.org/news/environment/2026-12-23/seward-highway-reopens-after-storm-closure"
    ],
-   "data": "Alaska’s feed posted 5 closure alerts in December. The feed is thin, so most of these closures are not in our archive."
+   "data": "The closing and reopening times above are from the news reports. MileCheck keeps one copy of the feed a day and cannot time closures to the hour."
   },
   {
    "id": "ne",
@@ -1850,7 +1853,7 @@
    "sources": [
     "https://www.kuow.org/npr-news/2026-12-23/snow-and-heavy-rains-are-making-a-mess-of-christmas-holiday-travel"
    ],
-   "data": "New York’s feed posted 56 closure alerts (17th most of 53) and 39 crash alerts in December."
+   "data": "New York ranks 17th of 53 states and provinces for closure alerts in December."
   },
   {
    "id": "bc",
@@ -1859,7 +1862,7 @@
    "sources": [
     "https://www.ctvnews.ca/vancouver/article/heavy-snowfall-hampers-travel-on-major-bc-highways-on-christmas-eve/"
    ],
-   "data": "British Columbia’s feed posted 5,059 weather alerts in December, 652 of them on Highway 16."
+   "data": null
   },
   {
    "id": "sierra",
@@ -1868,7 +1871,7 @@
    "sources": [
     "/blog/new-years-eve-2026.html"
    ],
-   "data": "California’s feed posted 881 closure alerts (1st most of 53) and 313 crash alerts in December. That is the most closure alerts of any state."
+   "data": "California ranks 1st of 53 states and provinces for closure alerts in December. That is the highest of any state."
   }
  ]
 }
