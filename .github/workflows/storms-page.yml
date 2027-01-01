@@ -19,6 +19,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/build-storms-page.mjs
+      # The page builder above rewrites pages without the shared script tag that every page carries.
+      # Put it back before the commit, so these pages match the rest of the site. Idempotent: no change, no commit.
+      - run: node scripts/add-sponsor-bar.mjs
       - run: node scripts/add-mediavine.mjs && (node scripts/check-mediavine.mjs || echo "::warning::Mediavine check failed")
       - name: Commit if changed
         run: |
