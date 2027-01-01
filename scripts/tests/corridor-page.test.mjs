@@ -1,4 +1,4 @@
-// The store board page: price next to the button, no old terms, and no checkout buttons until real links exist.
+// The store board page: a request form, plain price, no old terms.
 // Run: node --test scripts/tests/corridor-page.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,13 +10,11 @@ const offer = JSON.parse(fs.readFileSync('data/board-offer.json', 'utf8'));
 test('no old terms in the offer or on the page', () => {
   for (const t of [text, ...Object.entries(offer).filter(([k]) => k !== '_readme').map(([, v]) => JSON.stringify(v))]) assert.doesNotMatch(t, /\bfree\b|12[- ]month|commitment|revenue share|sponsor|trial|\$0\b/i);
 });
-test('what is due today sits right above the buy button, and adds up', () => {
-  assert.match(main, /offer:due_monthly[\s\S]{0,260}<a class="cb-go"/);
-  assert.match(offer.due_monthly, /^\$9\.99 due today/); assert.match(offer.due_yearly, /^\$99 due today/);
-  assert.match(offer.setup, /\$30.*waived right now/); assert.doesNotMatch(JSON.stringify(offer), /49\.99|99\.99|launch price/);
+test('nothing is charged at sign-up, and no deadline to pay', () => {
+  assert.doesNotMatch(main, /stripe/i); assert.doesNotMatch(text, /within 3 days|turn(ed)? off|deadline/i);
+  assert.match(main, /offer:bill -->[^<]*<!-- \/offer --><\/p>\s*<button type="submit"/);
+  assert.match(offer.price, /\$9\.99 a month[\s\S]*\$99 for the year[\s\S]*\$30[\s\S]*waived right now/);
+  assert.match(offer.invoice, /right away, or within 24 hours/);
 });
-test('both plans go to their own Stripe link', () => {
-  const l = ['monthly', 'yearly'].map((k) => main.match(new RegExp(`data-${k}="([^"]*)"`))[1]);
-  assert.ok(l.length === 2 && l.every((u) => /^https:\/\/buy\.stripe\.com\/\w+$/.test(u)) && l[0] !== l[1], l.join());
-});
+test('the form posts to the venue list', () => { assert.match(html, /api\.milecheckapp\.com\/preorder/); assert.match(html, /list: 'venue'/); });
 test('every demo in the list exists', () => { for (const m of html.matchAll(/\['([a-z0-9-]+)', '[^']+'\]/g)) assert.ok(fs.existsSync(`boards/${m[1]}.html`), m[1]); });

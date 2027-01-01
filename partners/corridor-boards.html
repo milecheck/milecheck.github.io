@@ -36,7 +36,7 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-4"><!-- /sky:head -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-5"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -66,35 +66,51 @@
     <h1>Live road conditions on your store's TV</h1>
     <p class="cb-sub">Show customers road closures, chain rules and cameras on the TV you already have.</p>
     <div class="cb-cols">
-      <div class="cb-show" id="demo">
-        <div class="cb-frame" id="cb-frame"><iframe id="cb-board" title="Live demo of a MileCheck store board" width="1280" height="720" tabindex="-1" scrolling="no"></iframe></div>
-        <div class="cb-pick"><label for="cb-road">Pick your highway</label><select id="cb-road"></select><a id="cb-open" href="/boards/i90-snoqualmie-glass.html" target="_blank" rel="noopener">Full screen</a></div>
-        <h2>What's included</h2>
-        <ul class="cb-list">
-          <li>A road conditions board for your stretch of highway, with your store's name.</li>
-          <li>Up to three lines for store messages, like hot food hours. Email us for changes.</li>
-          <li>No ads from other businesses.</li>
-        </ul>
-        <p>All you need is a TV with a browser and Wi&#8209;Fi.</p>
+      <div class="cb-side">
+        <div class="cb-demo" id="demo">
+          <div class="cb-frame" id="cb-frame"><iframe id="cb-board" title="Live demo of a MileCheck store board" width="1280" height="720" tabindex="-1" scrolling="no"></iframe></div>
+          <div class="cb-pick"><label for="cb-road">Pick your highway</label><select id="cb-road"></select><a id="cb-open" href="/boards/i90-snoqualmie-glass.html" target="_blank" rel="noopener">Full screen</a></div>
+        </div>
+        <div class="cb-how">
+          <h2>How it works</h2>
+          <ol class="cb-list">
+            <li>Tell us about your store.</li>
+            <li>We email you three board designs. Pick the one you like and sign a short agreement.</li>
+            <li>We set up your board and send you a test link with directions for your TV.</li>
+            <li><!-- offer:invoice -->When it looks right on your TV, we send the invoice, $9.99 a month or $99 a year. Once you pay, your live link is turned on right away, or within 24 hours.<!-- /offer --></li>
+          </ol>
+        </div>
+        <p class="cb-inc">Your board shows your stretch of highway, your store's name and up to three lines of your own, like hot food hours. No ads from other businesses. You need a TV with a browser and Wi&#8209;Fi.</p>
       </div>
-      <div class="cb-buy" id="cost">
-        <h2>What it costs</h2>
-        <!-- offer:setup --><p class="cb-setup"><s>$30</s> setup fee, waived right now.</p><!-- /offer -->
-        <!-- Stripe payment links: monthly, yearly (setup fee waived). -->
-        <form id="cb-plan" data-monthly="https://buy.stripe.com/14A28t0JS95Waea1emaAw0f" data-yearly="https://buy.stripe.com/6oU3cx2S02Hy4TQf5caAw0g">
-          <label><input type="radio" name="plan" value="monthly" checked> <span><!-- offer:monthly --><b>$9.99 a month.</b> Cancel any month.<!-- /offer --></span></label>
-          <label><input type="radio" name="plan" value="yearly"> <span><!-- offer:yearly --><b>$99 for the year,</b> paid up front. Renews each year until you cancel.<!-- /offer --></span></label>
-        </form>
-        <p class="cb-due" aria-live="polite"><span id="cb-due-monthly"><!-- offer:due_monthly -->$9.99 due today for your first month.<!-- /offer --></span><span id="cb-due-yearly" hidden><!-- offer:due_yearly -->$99 due today for the full year.<!-- /offer --></span></p>
-        <a class="cb-go" id="cb-go" href="https://buy.stripe.com/14A28t0JS95Waea1emaAw0f" target="_blank" rel="noopener">Buy my store's board</a>
-        <ul class="cb-list">
-          <li>You'll get a receipt by email right away.</li>
-          <li>Within 7 days, we'll email your board link and code. Enter them in your TV's browser. We'll email sooner if we need anything.</li>
-          <li><!-- offer:cancel -->To cancel, just reply to any of our emails.<!-- /offer --></li>
-        </ul>
+      <div class="cb-side">
+        <div class="cb-cost" id="cost">
+          <h2>What it costs</h2>
+          <!-- offer:price --><p class="cb-price"><b>$9.99 a month.</b> Cancel any month.<br>Or <b>$99 for the year.</b></p>
+          <p><s>$30</s> setup fee, waived right now.</p><!-- /offer -->
+        </div>
+        <div class="cb-ask" id="ask">
+          <h2>Get a board for your store</h2>
+          <form id="cb-form">
+            <div class="w"><label for="cb-store">Store name</label><input id="cb-store" required maxlength="100" autocomplete="organization"></div>
+            <div><label for="cb-name">Your name</label><input id="cb-name" required maxlength="80" autocomplete="name"></div>
+            <div><label for="cb-phone">Phone</label><input id="cb-phone" type="tel" required maxlength="40" autocomplete="tel"></div>
+            <div class="w"><label for="cb-email">Email</label><input id="cb-email" type="email" required maxlength="254" autocomplete="email"></div>
+            <div><label for="cb-addr">Highway and exit</label><input id="cb-addr" required maxlength="120" placeholder="I-84 exit 182"></div>
+            <div><label for="cb-town">Town and state</label><input id="cb-town" required maxlength="80" placeholder="Hermiston, OR"></div>
+            <div><label for="cb-tv">TV brand</label><select id="cb-tv" required><option value="">Choose one</option><option>Samsung</option><option>LG</option><option>Sony</option><option>Vizio</option><option>TCL</option><option>Hisense</option><option>Fire TV</option><option>Roku TV</option><option>Other</option><option>Not sure</option><option>No TV yet</option></select></div>
+            <div><label for="cb-more-q">How many stores</label><select id="cb-more-q"><option value="1">Just one</option><option value="2-5">2 to 5</option><option value="6-20">6 to 20</option><option value="21+">More than 20</option></select></div>
+            <p class="w cb-bill"><!-- offer:bill -->You don't pay until your board works on your TV.<!-- /offer --></p>
+            <button type="submit" id="cb-submit" class="cb-go w">Send me three designs</button>
+            <p class="w cb-msg" id="cb-msg" role="status"></p>
+          </form>
+          <div id="cb-done" role="status" tabindex="-1" hidden>
+            <h3>Got it, <span id="cb-done-name"></span>.</h3>
+            <p>We'll email three designs for your <b id="cb-done-store"></b> board to <b id="cb-done-email"></b>. Reply with your favorite.</p>
+          </div>
+        </div>
       </div>
     </div>
-    <p class="cb-src">Road reports come from your state DOT and can be late or wrong. MileCheck is not a DOT, and the board doesn't tell anyone a road is safe to drive. Questions? Email <a href="mailto:sales@milecheckapp.com">sales@milecheckapp.com</a>.</p>
+    <p class="cb-src">Road reports come from your state DOT and can be late or wrong. MileCheck is not a DOT, and the board doesn't tell anyone a road is safe to drive. Questions? Email <a href="mailto:sales@milecheckapp.com">sales@milecheckapp.com</a>. <a href="/milecheck-privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
   </main>
 <!-- footer-hub:start -->
 <nav class="mc-hub" aria-label="Browse road conditions, cameras, chain laws and passes">
@@ -312,17 +328,48 @@
     pick.addEventListener('change', function(){ show(pick.value); if (window.gtag) gtag('event', 'board_tab', { board: board }); });
     addEventListener('resize', fit); fit(); show(board);
 
-    // One button, two Stripe payment links. Where the buyer came from goes along as the Stripe reference.
-    var plan = $('cb-plan'), go = $('cb-go');
-    var ref = [slug, q.get('utm_source'), q.get('utm_campaign'), board].filter(Boolean).join('_').replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 200);
-    function link(k){ var u = plan.getAttribute('data-' + k); return /^https:\/\/buy\.stripe\.com\/\w+$/.test(u) ? u : ''; }
-    function choose(){
-      var k = plan.elements.plan.value;
-      $('cb-due-monthly').hidden = k !== 'monthly'; $('cb-due-yearly').hidden = k !== 'yearly';
-      if (link(k)) go.href = link(k) + '?client_reference_id=' + encodeURIComponent(ref);
+    if (venue) $('cb-store').value = venue;
+
+    // Requests land in the Worker's `venue` list. Highway and exit go in the street field, which the list already has.
+    function v(id){ return $(id).value.trim(); }
+    var form = $('cb-form'), msg = $('cb-msg'), btn = $('cb-submit'), label = btn.textContent;
+    var src = q.get('utm_source') || q.get('src'), camp = q.get('utm_campaign');
+    var source = (src ? src + (camp ? '/' + camp : '') : slug ? 'store/' + slug : 'partners-page').slice(0, 100);
+    function fail(){
+      msg.className = 'w cb-msg err';
+      msg.innerHTML = 'That didn\'t go through. Email <a href="mailto:sales@milecheckapp.com">sales@milecheckapp.com</a> instead.';
     }
-    plan.addEventListener('change', choose); choose();
-    go.addEventListener('click', function(){ if (window.gtag) gtag('event', 'begin_checkout', { plan: plan.elements.plan.value, board: board }); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var town = v('cb-town').split(',');
+      btn.disabled = true; btn.textContent = 'Sending...'; msg.className = 'w cb-msg'; msg.textContent = '';
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var tmo = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
+      fetch('https://api.milecheckapp.com/preorder', { signal: ctl ? ctl.signal : undefined,
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          list: 'venue',
+          email: v('cb-email'),
+          name: v('cb-store'),
+          comments: ['board request', 'tv: ' + v('cb-tv'), 'road: ' + v('cb-addr'), 'town: ' + v('cb-town'),
+                     'contact: ' + v('cb-name'), 'phone: ' + v('cb-phone'), 'stores: ' + v('cb-more-q'),
+                     slug ? 'store link: ' + slug : '', 'board: ' + board].filter(Boolean).join(' · ').slice(0, 500),
+          venue: { contact: v('cb-name'), store: v('cb-store'), brand: '', street: v('cb-addr'), city: town[0].trim(),
+                   state: (town[1] || '').trim().slice(0, 20), zip: '', stores: v('cb-more-q'), phone: v('cb-phone'), board: board },
+          source: source
+        })
+      }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function(){
+          $('cb-done-name').textContent = v('cb-name').split(' ')[0];
+          $('cb-done-store').textContent = v('cb-store');
+          $('cb-done-email').textContent = v('cb-email');
+          form.hidden = true;
+          var done = $('cb-done'); done.hidden = false; done.focus(); done.scrollIntoView({ block: 'center' });
+          if (window.gtag) gtag('event', 'venue_lead', { source: source, board: board });
+        })
+        .catch(fail)
+        .then(function(){ clearTimeout(tmo); btn.disabled = false; btn.textContent = label; });
+    });
   })();
   </script>
   <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>

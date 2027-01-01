@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The store board offer, in one place. Set by Leah, 2027-01-01: $30 setup fee, waived right now. $9.99 a month, cancel any month, or $99 for the year paid up front. No trial, no \"free\", no 12-month lock.",
+    "The store board offer, in one place. Set by Leah, 2027-01-01: store sends a request, we email three designs, they sign a short agreement, we send a test link, then the invoice once it works on their TV. $9.99 a month, cancel any month, or $99 for the year. $30 setup fee, waived right now. Nothing charged at sign-up. No payment deadline in any copy. No trial, no \"free\", no 12-month lock.",
     "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
     "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
   ],
@@ -15,18 +15,15 @@
     "partners/dot-corridor-program.html"
   ],
   "door": "$9.99 a month or $99 for the year. $30 setup fee waived right now.",
-  "article": "The board is $9.99 a month, and you can cancel any month. Or pay $99 up front for the year. There is a $30 setup fee, and we are waiving it right now.",
+  "article": "The board is $9.99 a month, and you can cancel any month. Or pay $99 for the year. There is a $30 setup fee, and we are waiving it right now. You don't pay until the board works on your TV.",
   "pdf_head": "$9.99 a month. Cancel any month.",
   "pdf_lines": [
-    "Or pay $99 up front for the year. The $30 setup fee is waived right now.",
-    "Your board link and code come by email within 7 days."
+    "Or $99 for the year. The $30 setup fee is waived right now.",
+    "You don't pay until your board works on your TV."
   ],
   "home": "$9.99 a month or $99 for the year. Setup fee waived right now.",
   "dot": "Stores pay $9.99 a month or $99 for the year. The $30 setup fee is waived right now.",
-  "setup": "<p class=\"cb-setup\"><s>$30</s> setup fee, waived right now.</p>",
-  "monthly": "<b>$9.99 a month.</b> Cancel any month.",
-  "yearly": "<b>$99 for the year,</b> paid up front. Renews each year until you cancel.",
-  "due_monthly": "$9.99 due today for your first month.",
-  "due_yearly": "$99 due today for the full year.",
-  "cancel": "To cancel, just reply to any of our emails."
+  "price": "<p class=\"cb-price\"><b>$9.99 a month.</b> Cancel any month.<br>Or <b>$99 for the year.</b></p>\n          <p><s>$30</s> setup fee, waived right now.</p>",
+  "bill": "You don't pay until your board works on your TV.",
+  "invoice": "When it looks right on your TV, we send the invoice, $9.99 a month or $99 a year. Once you pay, your live link is turned on right away, or within 24 hours."
 }
