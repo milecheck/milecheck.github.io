@@ -63,9 +63,14 @@
       .primary-nav a { padding:14px 24px !important; width:100%; font-size:16px !important; border-bottom:1px solid #F4F4F4; }
       .primary-nav a.nav-cta { margin:10px 24px 6px; border:1px solid #0F1419; border-radius:9px; text-align:center; }
     }
+    .map-colors{max-width:1160px;margin:12px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 24px;list-style:none;}
+    .map-colors li{display:flex;align-items:center;gap:12px;font-size:14.5px;line-height:1.4;min-height:32px;}
+    .map-colors .mc-dot{flex:none;width:20px;height:20px;border-radius:50%;}
+    #map-colors{scroll-margin-top:90px;}
     </style>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/maps/">
+<link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -208,6 +213,26 @@
       <span class="go">Open border wait times →</span>
     </a>
   </div>
+
+  <div class="maps-section" id="map-colors">
+    <h2>What do the colors and symbols on the maps mean?</h2>
+    <p>Each color is a type of report. Tap a marker to read it. Faded markers are scheduled, not active.</p>
+  </div>
+  <ul class="map-colors">
+      <li><i class="mi mi-closure" aria-hidden="true"></i><span>Red: road closed</span></li>
+      <li><i class="mi mi-crash" aria-hidden="true"></i><span>Lighter red: crash</span></li>
+      <li><i class="mi mi-chains" aria-hidden="true"></i><span>Red with a chain icon: chain controls</span></li>
+      <li><i class="mi mi-partial" aria-hidden="true"></i><span>Amber: ramp or lane closed</span></li>
+      <li><i class="mi mi-work" aria-hidden="true"></i><span>Amber with a work icon: road work</span></li>
+      <li><i class="mi mi-weather" aria-hidden="true"></i><span>Blue with a weather icon: road weather</span></li>
+      <li><i class="mi mi-camera" aria-hidden="true"></i><span>Blue with a camera icon: traffic camera</span></li>
+      <li><i class="mi mi-hazard" aria-hidden="true"></i><span>Orange: hazard</span></li>
+      <li><i class="mi mi-fire" aria-hidden="true"></i><span>Orange with a flame: wildfire</span></li>
+      <li><i class="mi mi-bridge" aria-hidden="true"></i><span>Purple: drawbridge</span></li>
+      <li><i class="mi mi-other" aria-hidden="true"></i><span>Gray: other report</span></li>
+      <li><span class="mc-dot" style="background:#0369A1" aria-hidden="true"></span><span>Dark blue: snowplow</span></li>
+      <li><span class="mc-dot" style="background:#0f7a4f" aria-hidden="true"></span><span>Green: mile marker</span></li>
+  </ul>
 
   <div class="maps-section" id="drawbridges">
     <h2>Drawbridges</h2>
