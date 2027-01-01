@@ -40,7 +40,7 @@ test('odd entries never give NaN', () => {
 test('the page starts on the same defaults the script uses', () => {
   for (const [k, v] of Object.entries(DEFAULTS)) {
     const m = page.match(new RegExp(`id="d-${k}"[^>]*? value="([^"]*)"`));
-    if (m) assert.equal(m[1], k === 'quote' ? '' : String(v), k);
+    if (m) assert.equal(m[1], k === 'quote' || k === 'turoQ' ? '' : String(v), k);
   }
 });
 
@@ -122,4 +122,28 @@ test('a small town: airport miles cost gas on every choice but driving, and the 
   }
   assert.ok(b.tips.driveRent <= a.tips.driveRent);
   assert.match(page, /id="d-road"/);
+});
+
+test('any town: miles land near the real road miles', () => {
+  const { place, between } = globalThis.McShipCar;
+  const baker = place('Baker City, OR', -117.83, 44.77), island = place('St. George Island, FL', -84.89, 29.65), w = between(baker, island);
+  assert.equal(w.fromHub, 'Boise, ID');
+  assert.ok(Math.abs(w.miles / 2513 - 1) < 0.06, w.miles); // OpenStreetMap roads, 2,513
+  assert.ok(Math.abs(baker.off / 128 - 1) < 0.2, baker.off);
+  const a = place('Chicago, IL'), b = place('Phoenix, AZ');
+  assert.equal(between(a, b).miles, route(CITY('Chicago'), CITY('Phoenix')).miles);
+  assert.equal(between(a, b).air, 0);
+  assert.equal(between(a, a), null);
+});
+
+test('a Turo price the reader found replaces the daily price, the fee and the discount', () => {
+  assert.equal(calc({ days: 30, turoQ: 600 }).options.turo.car, 600);
+  assert.equal(calc({ days: 30, turoQ: 0 }).options.turo.cost, calc({ days: 30 }).options.turo.cost);
+});
+
+test('the town files hold every listed city and only clean rows', () => {
+  let n = 0;
+  for (const f of fs.readdirSync(new URL('../../assets/towns/', import.meta.url))) for (const l of fs.readFileSync(new URL('../../assets/towns/' + f, import.meta.url), 'utf8').trim().split('\n')) { n++; assert.match(l, /^[^|]+\|[A-Z]{2}\|-\d+\.\d\d\|\d\d\.\d\d$/); }
+  assert.ok(n > 30000, n);
+  assert.equal(DATA.at.length, DATA.cities.length);
 });
