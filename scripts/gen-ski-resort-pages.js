@@ -23,6 +23,7 @@ const fs = require('fs');
 const path = require('path');
 const SPON = require('./lib/sponsor-slot');
 const RESORTS = require('./ski-resorts.cjs');
+const { PAST_JS, pastRules, pastHint, pastFaq } = require('./lib/ski-past-turn.cjs'); // winter closures that start past the turn (2026-12-31)
 const FACTS_FOR = new Set(['copper-mountain', 'telluride', 'discovery', 'mt-bachelor']); // the four Google crawled and left out 2026-10-28: they get a text list of the DOT cameras near the base and the state's chain-law line
 const NEARBY = fs.existsSync(path.join(__dirname, '..', 'data', 'ski-nearby-cameras.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'ski-nearby-cameras.json'), 'utf8')) : {};
 const CHAIN_LEDE = (() => { try { return Object.fromEntries(require('./gen-chain-law-pages.js').PAGES.map((p) => [p.code, p.lede])); } catch (e) { return {}; } })();
@@ -221,13 +222,13 @@ const CSS = `    .sk-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
     .sk-grid>*{min-width:0;}
     @media(max-width:600px){ #comap{height:56vh;} .sk-bs{left:12px;font-size:12px;padding:6px 10px;} .co-layers{top:auto;bottom:12px;min-width:0;padding:8px 10px 4px;font-size:13px;} .sk-card{width:60%;} .leaflet-control-zoom{display:none;} }`;
 
-const LEAFLET = `  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+const LEAFLET = `  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script src="/assets/plows.js"></script>`;
 
-function head({ title, desc, url, ld, spCss, lanes = false }) {
+function head({ title, desc, url, ld, spCss }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -255,8 +256,8 @@ ${CSS}
 ${spCss}
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-${lanes ? '  <script src="/assets/caltrans-lanes.js?v=1"></script>\n' : ''}  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 </head>
 <body>
 
@@ -344,10 +345,10 @@ function liveJs(r, reg) {
 // Page-level \`map\`: assets/map-kit.js (deferred) reads it for the phone layers popout and the near-me button.
 const map=L.map('comap',{gestureHandling:('ontouchstart' in window),scrollWheelZoom:true,preferCanvas:true,renderer:L.canvas({tolerance:('ontouchstart' in window)?14:6})});
 (function(){
-var RES=${JSON.stringify({ slug: r.slug, name: r.name, state: r.state, lat: r.lat, lon: r.lon, radius: r.radius, routes: r.routes, cams: r.cams || null, roundshot: r.roundshot || null })};
+var RES=${JSON.stringify({ slug: r.slug, name: r.name, state: r.state, lat: r.lat, lon: r.lon, radius: r.radius, routes: r.routes, cams: r.cams || null, roundshot: r.roundshot || null, ...(pastRules(r.slug) ? { past: pastRules(r.slug) } : {}) })};
 var DOT=${JSON.stringify(reg.dot)},TRAFFIC=${JSON.stringify(reg.trafficName)},TRAFFICURL=${JSON.stringify(reg.traffic)},PLOWS=${plows},KM=${KM.has(r.state)};
 var WORKER='https://api.milecheckapp.com';
-${MATCH_JS}
+${MATCH_JS}${pastRules(r.slug) ? '\n' + PAST_JS : ''}
 var KEYS=keysOf(RES);
 var TOUCH=('ontouchstart' in window),RS=function(v){return TOUCH?Math.round(v*1.6):v;};
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri, USGS · '+(DOT===TRAFFIC?DOT:DOT+' and '+TRAFFIC)+' via MileCheck'+(${JSON.stringify((ACCESS[r.slug] || []).length > 0)}?' · access road © OpenStreetMap contributors':''),maxZoom:16}).addTo(map);
@@ -409,7 +410,7 @@ function what(a){var t=(a.fh+' '+(a.fd||'')).toLowerCase(),m;
 var COLOR={closure:'#cf3320',crash:'#f97316',weather:'#3B82F6',hazard:'#7C3AED',partial:'#a16207',work:'#F59E0B',other:'#6B7280'};
 var LABEL={closure:'Closed',crash:'Crash',weather:'Weather',hazard:'Hazard',partial:'Ramp / lane',work:'Work zone',other:'Alert'};
 var LISTED={closure:1,crash:1,weather:1,hazard:1,partial:1};
-function aIcon(k){return L.divIcon({className:'',html:'<span class="rc-dot'+(k==='closure'?' big':'')+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
+function aIcon(k){return L.divIcon({className:'',html:'<span class="rc-dot mi mi-'+k+'" style="background:'+COLOR[k]+'"></span>',iconSize:[k==='closure'?18:14,k==='closure'?18:14],iconAnchor:[k==='closure'?9:7,k==='closure'?9:7]});}
 var showCam=true,showPlow=true,showAlert=true;
 function draw(){
   camLayer.clearLayers();alertLayer.clearLayers();plowLayer.clearLayers();plowMarkers=[];alertMarkers=[];
@@ -420,7 +421,7 @@ function draw(){
   if(PLOWS)bits.push(plowErr?'plow feed unavailable':'\\uD83D\\uDE9A '+MCPlows.summary(PLOWLIST));
   bits.push(camErr===null?'loading cameras':camErr?'cameras unavailable':'\\uD83D\\uDCF7 '+CAMS.length+(CAMS.length===1?' camera':' cameras'));
   var cc=ALERTS.filter(function(a){return !a.future&&(a.k==='closure'||a.k==='crash');}).length;
-  bits.push(alertErr===null?'checking road alerts':alertErr?'alerts unavailable':(cc?cc+(cc===1?' closure or crash':' closures and crashes'):'no closures or crashes reported'));
+  bits.push(alertErr===null?'checking road alerts':alertErr?'alerts unavailable':(cc?cc+(cc===1?' closure or crash':' closures and crashes'):'no ${pastRules(r.slug) ? 'other ' : ''}closures or crashes reported'));
   status.className='co-bs sk-bs'+(plowErr&&alertErr?' err':'');status.textContent=bits.join(' · ');
 }
 window.skAlertGo=function(i,d){var ids=[];ALERTS.forEach(function(x,k){if(alertMarkers[k])ids.push(k);});var p=ids.indexOf(i);if(p<0)return;var j=ids[(p+d+ids.length)%ids.length],m=alertMarkers[j];map.panTo(m.getLatLng());m.openPopup();};
@@ -451,14 +452,14 @@ function feedUnavailable(type){
 }
 function loadAlerts(){fetchJSON(WORKER+'/incidents?state='+RES.state,3).then(function(d){
   if(!d||!Array.isArray(d['incident-reports'])){feedUnavailable('Alerts');return;}alertErr=false;
-  var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,end:ends(r),bl:bullets(r),future:future};})
+${pastRules(r.slug) ? "  d['incident-reports']=d['incident-reports'].filter(function(r){return !pastTurn(RES.past,r);});\n" : ''}  var list=d['incident-reports'].map(function(r){var loc=r.location||{},sl=loc['start-location']||{};var st=starts(r),future=!!(st&&st.getTime()>Date.now()+3600000);return {k:kind(r),lat:+sl['start-lat'],lon:+sl['start-long'],mp:+sl['start-mile-marker']>0?String(sl['start-mile-marker']).replace(/\\.0+$/,''):'',route:(loc['route-id']||'').trim(),dir:dirN(loc.direction),head:clean(r.headline||r.description||r['impact-desc']||'Alert',180),fh:clean(r.headline||r.description||r['impact-desc']||'Alert',1500),fd:clean(r.description||r['impact-desc']||'',1500),at:when(r),start:st,end:ends(r),bl:bullets(r),future:future};})
     .filter(function(a){return LISTED[a.k]&&onRoad(RES,KEYS,a.lat,a.lon,a.route);});
   var order={closure:0,crash:1,weather:2,hazard:3,partial:4};
   list.sort(function(a,b){return (a.future-b.future)||order[a.k]-order[b.k]||((b.at?b.at.getTime():0)-(a.at?a.at.getTime():0));});
   ALERTS=list;
   var ul=document.getElementById('alertList');
   var SHOWN=3,MD=function(d){return d.toLocaleDateString([],{month:'short',day:'numeric'});};
-  if(ul){ul.innerHTML=list.length?list.slice(0,30).map(function(a,i){var dates=a.future&&a.start?' · '+MD(a.start)+' – '+(a.end&&a.end>a.start?MD(a.end):'to be announced'):'';return '<li class="sk-row'+(isFinite(a.lat)&&a.lat?' sk-go':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-expanded="false"><b>'+esc(a.route||LABEL[a.k])+(a.mp?' · '+MKR+' '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</b><span class="kd '+a.k+'">'+(a.future?'Scheduled'+dates:LABEL[a.k])+'</span>'+(a.k==='closure'?'<span class="kd delay">Expect delays</span>':'')+'<span class="m"><b class="sk-what">'+esc(what(a))+'</b>'+(a.at?' · '+ago(a.at):'')+' <span class="sk-more">Details &#9662;</span></span><div class="sk-det">'+bulletsHtml(a)+(isFinite(a.lat)&&a.lat?'<button type="button" class="sk-map">Show on the map</button>':'')+'</div></li>';}).join(''):'<li class="none">No closure, crash, weather or lane report from '+esc(TRAFFIC)+' on these roads right now. A quiet feed is not an all-clear; '+esc(TRAFFIC)+' is the official list.</li>';
+  if(ul){ul.innerHTML=list.length?list.slice(0,30).map(function(a,i){var dates=a.future&&a.start?' · '+MD(a.start)+' – '+(a.end&&a.end>a.start?MD(a.end):'to be announced'):'';return '<li class="sk-row'+(isFinite(a.lat)&&a.lat?' sk-go':'')+'" data-i="'+i+'" tabindex="0" role="button" aria-expanded="false"><b>'+esc(a.route||LABEL[a.k])+(a.mp?' · '+MKR+' '+esc(a.mp):'')+(a.dir?' '+esc(a.dir):'')+'</b><span class="kd '+a.k+'">'+(a.future?'Scheduled'+dates:LABEL[a.k])+'</span>'+(a.k==='closure'?'<span class="kd delay">Expect delays</span>':'')+'<span class="m"><b class="sk-what">'+esc(what(a))+'</b>'+(a.at?' · updated '+ago(a.at):'')+' <span class="sk-more">Details &#9662;</span></span><div class="sk-det">'+bulletsHtml(a)+(isFinite(a.lat)&&a.lat?'<button type="button" class="sk-map">Show on the map</button>':'')+'</div></li>';}).join(''):'<li class="none">No ${pastRules(r.slug) ? 'other ' : ''}closure, crash, weather or lane report from '+esc(TRAFFIC)+' on these roads right now. A quiet feed is not an all-clear; '+esc(TRAFFIC)+' is the official list.</li>';
     // Leah 2026-10-29: the box shows three alerts and scrolls inside itself for the rest, so the page never grows past the snow forecast.
     var rows=ul.querySelectorAll('li.sk-row'),cap=document.getElementById('alertCap');
     if(!cap){cap=document.createElement('p');cap.id='alertCap';cap.className='pnote';cap.style.margin='6px 0 0';ul.parentNode.insertBefore(cap,ul.nextSibling);}
@@ -655,7 +656,7 @@ function resortPage(r) {
       </div>`;
 
   const faq = [
-    [`Is the road to ${r.name} open right now?`, `The map shows every closure and crash ${reg.trafficName} is publishing on ${routesTxt} as a red or orange marker, and the list under it says when the DOT last updated each one. No marker means ${reg.trafficName} has not posted a closure, not that the road is open. It reloads every five minutes. For the official word, open <a href="${esc(reg.traffic)}" target="_blank" rel="noopener">${reg.trafficName}</a>${r.note ? `. ${esc(r.note)}` : '.'}`],
+    [`Is the road to ${r.name} open right now?`, `The map shows every closure and crash ${reg.trafficName} is publishing on ${routesTxt} as a red or orange marker, and the list under it says when the DOT last updated each one. No marker means ${reg.trafficName} has not posted a closure, not that the road is open. ${pastFaq(r.slug)}It reloads every five minutes. For the official word, open <a href="${esc(reg.traffic)}" target="_blank" rel="noopener">${reg.trafficName}</a>${r.note ? `. ${esc(r.note)}` : '.'}`],
     plows
       ? [`Where are the plows on the road to ${r.name}?`, `On the map, as blue truck pins. Each is a ${reg.dot} truck's last reported GPS position, with the route and ${km ? 'kilometre' : 'mile'} the DOT snapped it to, how long ago it reported, and the material it is spreading where the DOT sends that. A pin tells you a truck was there at that moment. It does not tell you the lane behind it is bare. Trucks that have not reported in an hour are faded and say so.`]
       : [`Why are there no plows on this map?`, `${reg.dot} does not publish its trucks' positions. Seventeen states and provinces do, and the <a href="/snowplows/">snowplow map</a> shows them. For ${reg.name}, the cameras and the ${reg.trafficName} reports on this page are what exists.`],
@@ -671,7 +672,7 @@ function resortPage(r) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'MileCheck', item: 'https://milecheckapp.com/' }, { '@type': 'ListItem', position: 2, name: 'Ski resort roads', item: 'https://milecheckapp.com/ski/' }, { '@type': 'ListItem', position: 3, name: r.name, item: url }] },
   ];
 
-  return head({ title, desc, url, ld, spCss: sp.css, lanes: r.state === 'CA' }) + `
+  return head({ title, desc, url, ld, spCss: sp.css }) + `
   <link rel="stylesheet" href="/assets/ski-roads.css">
   <script defer src="/assets/ski-roads.js"></script>
   <div class="sk-hero">
@@ -696,7 +697,7 @@ ${sp.html}
       </div>
       <div class="co-card sk-card" id="skCard"></div><!-- co-* classes: assets/map-kit.css phone layout (bottom-sheet card, one-line status, 2-up stats) applies to this page too -->
     </div>
-    <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span>${plows ? `<span><i style="background:#0369A1"></i>Plow truck, last reported position</span>` : ''}<span><i style="background:#0f7a4f"></i>Camera</span><span><i style="background:#cf3320"></i>Full closure</span><span><i style="background:#f97316"></i>Crash</span><span><i style="background:#3B82F6"></i>Weather</span><span><i style="background:#a16207"></i>Ramp or lane</span></div>
+    <div class="sk-legend"><span><i style="background:#0E1116"></i>Resort base</span>${plows ? `<span><i style="background:#0369A1"></i>Plow truck, last reported position</span>` : ''}<span><i class="mi mi-camera"></i>Camera</span><span><i class="mi mi-closure"></i>Full closure</span><span><i class="mi mi-crash"></i>Crash</span><span><i class="mi mi-weather"></i>Weather</span><span><i class="mi mi-partial"></i>Ramp or lane</span></div>
   </div>
 
   <div class="co-app" id="ski-app" data-ski-app style="max-width:1000px;margin:16px auto 20px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:wrap;gap:8px"><a href="https://apps.apple.com/us/app/milecheck/id6759212851" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div>
@@ -707,7 +708,7 @@ ${extraBoxes(r, reg, 'snow')}
 ${plowBox}
       <div class="sk-box sk-alerts">
         <h2 id="road-alerts">Road alerts</h2>
-        <p class="hint">${reg.trafficName} reports on ${esc(routesTxt)} within ${farTxt} of the base, or on any road within ${radiusTxt} of the base: full closures, crashes, weather, hazards and lane or ramp closures. Scheduled closures are marked. Nothing listed means nothing posted, not an all-clear.</p>
+        <p class="hint">${reg.trafficName} reports on ${esc(routesTxt)} within ${farTxt} of the base, or on any road within ${radiusTxt} of the base: full closures, crashes, weather, hazards and lane or ramp closures. Scheduled closures are marked. Nothing listed means nothing posted, not an all-clear.${esc(pastHint(r.slug))}</p>
         <ul id="alertList"><li class="none">Loading the ${reg.trafficName} feed&hellip;</li></ul>
       </div>
 ${extraBoxes(r, reg)}

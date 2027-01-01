@@ -1,0 +1,29 @@
+{
+  "_readme": [
+    "The store board offer, in one place. Set by Leah, 2027-01-01: store sends a request, we email one mockup, they sign a short agreement, we send a test link, then the invoice once it works on their TV. $9.99 a month, cancel any month, or $99 for the year. $30 setup fee, waived for sign-ups in January 2027. Nothing charged at sign-up. No payment deadline in any copy. No trial, no \"free\" except \"Get your free mockup\" (Leah, 2027-01-01), no 12-month lock.",
+    "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
+    "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
+  ],
+  "status": "final",
+  "pages": [
+    "partners/corridor-boards.html",
+    "partners/index.html",
+    "tv-road-conditions-gas-station/index.html",
+    "show-pass-closures-on-store-tv/index.html",
+    "what-to-put-on-convenience-store-tv/index.html",
+    "index.html",
+    "partners/dot-corridor-program.html"
+  ],
+  "door": "$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.",
+  "article": "The board is $9.99 a month, and you can cancel any month. Or pay $99 for the year. The $30 setup fee is waived for sign-ups in January 2027. You don't pay until the board works on your TV.",
+  "pdf_head": "$9.99 a month. Cancel any month.",
+  "pdf_lines": [
+    "Or $99 for the year. The $30 setup fee is waived for sign-ups in January 2027.",
+    "You don't pay until your board works on your TV."
+  ],
+  "home": "$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.",
+  "dot": "Stores pay $9.99 a month or $99 for the year. The $30 setup fee is waived for sign-ups in January 2027.",
+  "price": "<p class=\"cb-price\"><b>$9.99 a month.</b> Cancel any month.<br>Or <b>$99 for the year.</b></p>\n          <p>$30 setup fee waived for sign-ups in January 2027.</p>",
+  "bill": "You don't pay until your board works on your TV.",
+  "invoice": "When it looks right on your TV, we send the invoice, $9.99 a month or $99 a year. Your live link is on within 24 hours of payment."
+}

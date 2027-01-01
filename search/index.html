@@ -93,8 +93,11 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/sky-search.css?v=20261231-1"><!-- /sky:head -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<!-- sky:band --><picture class="sky-band" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture><!-- /sky:band --><!-- sky:sponsor --><div class="mc-sponsor-bar" role="region" aria-label="Sponsor">One business can sponsor this slot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div><!-- /sky:sponsor -->
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -119,7 +122,7 @@
   </header>
 <!-- /site-nav:header -->
 
-  <main class="srch">
+  <main id="main-content" class="srch" tabindex="-1">
     <h1>Search the site</h1>
     <p class="lede">Every page on milecheckapp.com, searched as you type. Cameras, closures, passes, corridors, mile-marker guides, the blog.</p>
     <form id="sf" role="search"><input type="search" id="q" name="q" placeholder="Try: Snoqualmie, I-90, Arizona cameras, chains" autocomplete="off" aria-label="Search milecheckapp.com"><button type="submit">Search</button></form>
@@ -127,7 +130,7 @@
     <p class="count" id="count"></p>
     <div id="results" aria-live="polite"></div>
     <div class="starts"><h2>Or start from a hub</h2>
-      <a href="/maps/">All maps</a><a href="/cameras/">Cameras by state</a><a href="/road-conditions/">Road conditions by state</a><a href="/passes/">Mountain passes</a><a href="/corridors/">Interstate corridors</a><a href="/closures/">Closures map</a><a href="/borders/">Border waits</a><a href="/states/">Mile markers by state</a><a href="/canada/">Canada</a><a href="/gear/">Gear</a><a href="/blog/">Blog</a>
+      <a href="/ask-roy/">Ask Roy</a><a href="/maps/">All maps</a><a href="/cameras/">Cameras by state</a><a href="/road-conditions/">Road conditions by state</a><a href="/passes/">Mountain passes</a><a href="/corridors/">Interstate corridors</a><a href="/closures/">Closures map</a><a href="/borders/">Border waits</a><a href="/states/">Mile markers by state</a><a href="/canada/">Canada</a><a href="/gear/">Gear</a><a href="/blog/">Blog</a>
     </div>
   </main>
   <script>// search-client.js — the browser half of /search/ and 404.html. Inlined into both pages by
@@ -632,10 +635,15 @@ Q.focus();
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

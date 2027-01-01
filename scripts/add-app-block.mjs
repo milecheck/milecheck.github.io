@@ -2,7 +2,10 @@
 // One compact block right after the title row (first phone screen), tagged per page for App Store Connect (ct=) and Play (utm_campaign=).
 // Idempotent: strips its own block and re-adds. Held road-status pages are never in the list.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
-const pages = ['corridors/i-4/index.html', 'corridors/i-15/index.html', 'mountains/hood/roads/index.html', 'maps/index.html', 'closures/index.html', 'maps/mile-markers/index.html', 'rest-areas/index.html', 'gas-prices/index.html', 'road-workers/index.html', 'road-workers/dot-jobs/index.html', 'road-workers/truck-drivers/index.html', 'road-workers/emts/index.html', 'ev-chargers/index.html', 'ev-charging-cost/index.html', 'gas-vs-electric-car/index.html', 'how-long-do-crashes-take-to-clear/index.html', 'what-vehicles-do-state-dots-and-police-drive/index.html', 'border-wait-times/index.html', 'how-to-charge-an-electric-car/index.html', ...['es', 'fr', 'pt', 'pa', 'zh', 'vi'].map(l => `${l}/how-to-charge-an-electric-car/index.html`), 'when-is-gas-cheapest/index.html', 'which-states-pump-your-gas/index.html', 'how-to-pump-gas/index.html', ...['es', 'fr', 'pt', 'pa', 'zh', 'vi'].map(l => `${l}/how-to-pump-gas/index.html`), 'runaway-truck-ramp/index.html', 'what-is-my-mile-marker/index.html', 'corridors/i-75/index.html', 'corridors/i-95/index.html', 'passes/cajon/index.html', 'cameras/index.html',
+const pages = [
+  // Every corridor (12/31): I-5, I-81 and 15 others had no store button until about 3,000px down on a phone.
+  ...readdirSync('corridors').filter(d => existsSync(`corridors/${d}/index.html`)).map(d => `corridors/${d}/index.html`),
+  'mountains/hood/roads/index.html', 'maps/index.html', 'maps/mile-markers/index.html', 'rest-areas/index.html', 'gas-prices/index.html', 'road-workers/index.html', 'road-workers/dot-jobs/index.html', 'road-workers/truck-drivers/index.html', 'road-workers/emts/index.html', 'ev-chargers/index.html', 'ev-charging-cost/index.html', 'gas-vs-electric-car/index.html', 'how-long-do-crashes-take-to-clear/index.html', 'what-vehicles-do-state-dots-and-police-drive/index.html', 'border-wait-times/index.html', 'how-to-charge-an-electric-car/index.html', ...['es', 'fr', 'pt', 'pa', 'zh', 'vi'].map(l => `${l}/how-to-charge-an-electric-car/index.html`), 'when-is-gas-cheapest/index.html', 'which-states-pump-your-gas/index.html', 'how-to-pump-gas/index.html', ...['es', 'fr', 'pt', 'pa', 'zh', 'vi'].map(l => `${l}/how-to-pump-gas/index.html`), 'runaway-truck-ramp/index.html', 'what-is-my-mile-marker/index.html', 'passes/cajon/index.html', 'cameras/index.html',
   ...readdirSync('cameras').filter(d => existsSync(`cameras/${d}/index.html`)).map(d => `cameras/${d}/index.html`),
   ...(existsSync('rest-areas') ? readdirSync('rest-areas').filter(d => existsSync(`rest-areas/${d}/index.html`)).map(d => `rest-areas/${d}/index.html`) : [])];
 const STRIP = /<!-- app-block:start -->[\s\S]*?<!-- app-block:end -->/g;
@@ -27,7 +30,7 @@ for (const f of pages) {
   const sub = f === 'maps/index.html' ? s.indexOf('</p>', s.indexOf('<p class="sub">')) : -1;
   let at = top ? -1 : s.indexOf('<!-- toplinks:end -->');
   if (sub >= 0) at = sub + 4 - '<!-- toplinks:end -->'.length;
-  if (at >= 0) at += '<!-- toplinks:end -->'.length; else { at = s.indexOf('</h1>'); if (at < 0) continue; at += 5; }
+  if (at >= 0) at += '<!-- toplinks:end -->'.length; else { at = s.indexOf('</h1>'); if (at < 0) continue; at += 5; at += (s.slice(at).match(/^\s*<!-- (passnow|answer):start -->[\s\S]*?<!-- \1:end -->/)?.[0] || '').length; } // the answer stays first, the app card second (2026-12-31)
   s = s.slice(0, at) + block(slug) + s.slice(at);
   if (s !== o) { writeFileSync(f, s); changed++; }
 }

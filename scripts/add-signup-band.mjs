@@ -41,7 +41,7 @@ const SUB_SELF = "Closures, crashes and roadwork from the state road feeds, once
 const innerFor = (f) => f === `blog/road-report-${RPT}.html` ? inner.replace(SUB, SUB_SELF) : inner;
 // What the signup does with the email, right under the form (form consent, 2026-12-07).
 // A div, not a p: a third <p> in the band can pull the journey-content marker (ads) off the article.
-const CONSENT = `<div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>`;
+const CONSENT = `<div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Unsubscribe any time.<br>We use your email only to send the newsletter and never sell it.<br><a href="/milecheck-privacy/" style="color:#0f6b3f;display:inline-block;padding:12px 8px">How we use your email</a></div>`;
 const BAND = `<!-- signup:start -->
   <section class="mc-signup" id="subscribe">
     <style>

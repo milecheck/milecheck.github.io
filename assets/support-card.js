@@ -5,7 +5,7 @@
   if (!ENABLED) return;
   var ASK = 'https://api.milecheckapp.com/assistant';
   var D = document, W = window, DAY = 864e5, WAIT = 15, NOW = Date.now();
-  var IMG = NOW < Date.parse('2026-12-31T23:59:59-08:00') ? '/assets/roy-santa.webp' : '/assets/roy-support.webp';
+  var IMG = '/assets/roy-winter.webp';
   var storageOk = true;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { storageOk = false; } return null; }
@@ -65,7 +65,17 @@
     '.mcs-tab.map,.mcs-fab.map{bottom:calc(96px + env(safe-area-inset-bottom,0px))}.mcs-tab.mcs-away{transform:translateX(-110%);opacity:0;pointer-events:none}@media(prefers-reduced-motion:no-preference){.mcs-tab{transition:transform .2s ease-out,opacity .2s ease-out}}' +
     '.mcs-fab{overflow:visible}.mcs-fab img{border-radius:50%}.mcs-bub{position:absolute;top:-10px;left:-14px;min-width:26px;height:24px;padding:0 6px;border-radius:12px 12px 2px 12px;background:#0f7a4f;color:#fff;font:700 14px/24px system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}' +
     '.mcs-card.mcs-r{left:10px;right:10px}.mcs-fb textarea{min-height:64px}.mcs-fb .mcs-row2{display:flex;gap:8px}.mcs-fb .mcs-row2 button{flex:1}.mcs-skip{min-height:44px;border:1px solid #c9ced6;border-radius:10px;background:#fff;color:#4a505c;font:600 15px system-ui,sans-serif;cursor:pointer}' +
-    '@media(min-width:600px){.mcs-card{right:auto;left:16px;width:400px}.mcs-card.mcs-r{left:auto;right:84px}}';
+    '@media(min-width:600px){.mcs-card{right:auto;left:16px;width:400px}.mcs-card.mcs-r{left:auto;right:84px}}' +
+    // 12/27 (Leah picked option B): on phones the support note is a small vertical "Chip in" tab on the LEFT edge
+    // and Ask Roy is a 52px round bubble bottom-RIGHT. 12/27: the tab is 17px wide so it sits in the page margin (page text starts at 20px or more) and never hides letters. The tab never opens on its own. The ::after is an invisible 44px-wide hit area.
+    '@media(max-width:599px),(max-height:500px) and (max-width:950px){.mcs-tab{left:env(safe-area-inset-left,0px);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:17px;height:90px;min-height:0;padding:0;border:0;border-radius:0 8px 8px 0;background:#14502B;color:#fff;box-shadow:none;font:700 11px/1 system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center}' +
+    '.mcs-tab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.02em}.mcs-tab::after{content:"";position:absolute;top:0;bottom:0;left:0;width:29px}' +
+    '.mcs-tab.mcs-away,html.mc-sheet-open .mcs-tab,.mcs-tab.mcs-clear{transform:translateX(-110%)}' +
+    '.mcs-fab{width:52px;height:52px;right:calc(12px + env(safe-area-inset-right,0px))}.mcs-fab::after{content:"";position:absolute;inset:-4px}' +
+    '.mcs-card:not(.mcs-r){left:calc(44px + env(safe-area-inset-left,0px));right:auto;width:min(340px,calc(100vw - 56px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100vh - 24px);overflow:auto}}';
+  // 12/27 (Leah, iPhone): the keyboard covered the Ask Roy box. On phones the open panel follows the visual viewport:
+  // JS sets --mcs-kb (keyboard height) and --mcs-vh (visible height), the panel lifts above the keyboard and scrolls inside.
+  CSS += '@media(max-width:599px),(max-height:500px) and (max-width:950px){.mcs-card{bottom:calc(10px + var(--mcs-kb,0px) + env(safe-area-inset-bottom,0px));max-height:calc(var(--mcs-vh,100dvh) - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.mcs-card:not(.mcs-r){max-height:calc(var(--mcs-vh,100dvh) - 20px)}.mcs-card textarea{font-size:16px}.mcs-card.mcs-kb{bottom:calc(10px + var(--mcs-kb,0px))}}';
   function style() { if (D.getElementById('mcs-css')) return; var s = D.createElement('style'); s.id = 'mcs-css'; s.textContent = CSS; D.head.appendChild(s); }
 
   function banner() {
@@ -109,7 +119,7 @@
       if (card) return;
       var m = mapPage() ? ' map' : '';
       if (!tab) {
-        tab = el('<button type="button" class="mcs-tab' + m + '" aria-label="Support MileCheck">&#9829; Support</button>');
+        tab = el('<button type="button" class="mcs-tab' + m + '" aria-label="Chip in to support MileCheck"><span>Chip in</span></button>');
         tab.addEventListener('click', function () { track('support_tab_open', { variant: variant }); openSupport(true); });
         D.body.appendChild(tab);
       }
@@ -124,11 +134,17 @@
     var clearOn = false, clearSet = [];
     function watchClear() {
       if (clearOn || !W.IntersectionObserver) return; clearOn = true;
+      // 12/29: from 600px wide the tab is a 74px pill that sat on the map's left edge, so it also steps aside while a map is in the bottom strip.
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { var i = clearSet.indexOf(e.target); if (e.isIntersecting && i < 0) clearSet.push(e.target); if (!e.isIntersecting && i >= 0) clearSet.splice(i, 1); });
         [tab, fab].forEach(function (x) { if (x) x.classList.toggle('mcs-clear', clearSet.length > 0); });
       }, { rootMargin: '-' + Math.max(0, W.innerHeight - 170) + 'px 0px 0px 0px' });
-      Array.prototype.forEach.call(D.querySelectorAll('.sk-legend,.co-legend,.rc-legend,.co-app,.leaflet-control-attribution'), function (n) { io.observe(n); });
+      Array.prototype.forEach.call(D.querySelectorAll('.sk-legend,.co-legend,.rc-legend,.co-app,.leaflet-control-attribution' + (W.innerWidth >= 600 ? ',.leaflet-container' : '')), function (n) {
+        // A map narrower than the page leaves room beside it, so the corners stay.
+        var r = n.getBoundingClientRect();
+        if (W.innerWidth >= 600 && n.classList.contains('leaflet-container') && r.left >= 80 && W.innerWidth - r.right >= 80) return;
+        io.observe(n);
+      });
     }
     function hideCorners() { [tab, fab].forEach(function (x) { if (x && x.parentNode) x.parentNode.removeChild(x); }); tab = fab = null; }
     // Both step aside while the reader scrolls down, so they never sit on the text being read.
@@ -152,6 +168,7 @@
       hideCorners();
       card = el('<div class="mcs-card' + cls + '" role="dialog" aria-label="' + label + '"><button type="button" class="mcs-x" aria-label="Close">×</button><img src="' + IMG + '" alt="" width="56" height="84"><div class="mcs-b">' + body + '</div></div>');
       D.body.appendChild(card);
+      vvWatch(); vvFit();
       card.querySelector('.mcs-x').addEventListener('click', close);
       return card;
     }
@@ -176,7 +193,7 @@
       if (card && kind === 'ask') return;
       var c = shell(' mcs-r', 'Ask Roy a road question', '<div class="mcs-ask"><p class="mcs-h">Ask Roy a road question <span class="mcs-beta">BETA</span></p><p class="mcs-d">Answers come from live DOT feeds and can be wrong or out of date. Check the linked page and posted signs before you drive.</p>' +
         '<form><textarea rows="3" maxlength="300" placeholder="Is there ice on Snoqualmie Pass?" aria-label="Your question"></textarea><button class="mcs-go" type="submit">Ask</button></form>' +
-        '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day. Ask a follow-up any time.</p></div>');
+        '<div class="mcs-ans" hidden></div><p class="mcs-qc">5 questions a day.</p></div>');
       kind = 'ask';
       var pane = c.querySelector('.mcs-ask'), form = pane.querySelector('form'), ta = pane.querySelector('textarea'), go = pane.querySelector('.mcs-go'), out = pane.querySelector('.mcs-ans'), qc = pane.querySelector('.mcs-qc');
       try { ta.focus({ preventScroll: true }); } catch (e) {}
@@ -207,25 +224,56 @@
           else qc.textContent = 'Question ' + n + ' of 5 today. Ask a follow-up any time.';
         }
       }
+      var lastQ = '';
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var q = ta.value.trim();
         if (!q || go.disabled) return;
+        // The question before this one goes along, so "what about Stevens?" makes sense. Kept on this page only.
+        var before = lastQ; lastQ = q;
         go.disabled = true; out.hidden = false; out.innerHTML = 'Checking the DOT feeds<span class="mcs-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span>';
         track('ask_roy_question', { variant: variant });
-        fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q }) })
+        fetch(ASK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'web', question: q, previous: before }) })
           .then(function (r) { return r.json(); })
           .then(function (j) {
-            out.textContent = j.code === 'daily_limit' ? '' : (j.summary || j.error || 'Roy could not answer right now.');
+            // 12/29: the Worker sends a list of links and may send no sentence (j.text === ''). Older Workers send page only.
+            var list = Array.isArray(j.links) ? j.links : (j.page ? [j.page] : []);
+            var hasList = Array.isArray(j.links);
+            out.textContent = j.code === 'daily_limit' ? '' : (hasList ? (j.text || '') : (j.summary || j.error || 'Roy could not answer right now.'));
             if (j.code === 'daily_limit') out.hidden = true;
-            if (j.page && j.page.url) { var a = D.createElement('a'); a.href = j.page.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'See ' + j.page.title + ' \u2192'; out.appendChild(D.createElement('br')); out.appendChild(a); }
+            for (var li = 0; li < list.length; li++) {
+              var l = list[li];
+              if (!l || !l.url || !/^(https:\/\/milecheckapp\.com\/|\/(?!\/))/.test(l.url)) continue;
+              var a = D.createElement('a'); a.href = l.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (hasList ? '' : 'See ') + l.title + ' \u2192';
+              if (out.firstChild || li > 0) out.appendChild(D.createElement('br'));
+              out.appendChild(a);
+            }
             if (j.code === 'daily_limit') { ls('mc_roy_limit', new Date().toDateString()); limit(); } else count(j);
           })
           .catch(function () { out.textContent = 'Roy could not answer right now.'; })
           .then(function () { go.disabled = false; });
       });
     }
-    function closeQuiet() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; kind = ''; }
+    // Keep the open panel above the on-screen keyboard (iOS Safari does not resize the layout viewport).
+    var vv = W.visualViewport, vvOn = false;
+    function vvFit() {
+      var r = D.documentElement.style;
+      if (!card || !vv) { r.removeProperty('--mcs-kb'); r.removeProperty('--mcs-vh'); return; }
+      var kb = Math.max(0, Math.round(W.innerHeight - vv.height - vv.offsetTop));
+      r.setProperty('--mcs-kb', kb + 'px'); r.setProperty('--mcs-vh', Math.round(vv.height) + 'px');
+      card.classList.toggle('mcs-kb', kb > 80);
+      var f = D.activeElement;
+      if (kb > 80 && f && card.contains(f) && f.getBoundingClientRect) {
+        var q = f.getBoundingClientRect(), top = vv.offsetTop + 8, bot = vv.offsetTop + vv.height - 8;
+        if (q.top < top || q.bottom > bot) { try { f.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      }
+    }
+    function vvWatch() {
+      if (!vv || vvOn) return; vvOn = true;
+      vv.addEventListener('resize', vvFit); vv.addEventListener('scroll', vvFit);
+      D.addEventListener('focusin', function () { if (card) setTimeout(vvFit, 250); });
+    }
+    function closeQuiet() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; kind = ''; vvFit(); }
     function close() {
       if (!card) return;
       var k = kind; closeQuiet();

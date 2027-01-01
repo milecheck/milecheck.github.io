@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:," />
 <title>MileCheck</title>
+</head>
+<body>
 <style>
   /* ----------------------------------------------------------------
      2026-10-22 redesign: the milepost sign is the hero (same green sign,
@@ -118,6 +120,19 @@
   .mc-stale{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--warn);}
 
   @media (max-width:900px){ .mc-mid{grid-template-columns:1fr;} .mc-cams{grid-template-columns:repeat(2,1fr);} }
+  /* ---- Map view: the map is the screen, the mile marker is a badge on it ---- */
+  .mc-tabs{display:inline-flex;gap:0;margin:0 0 10px;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .mc-tabs button{border:0;background:#fff;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink);min-height:32px;}
+  .mc-tabs button.on{background:var(--sign);color:#fff;}
+  #milecheck.mapview .mc-top{display:block;position:relative;}
+  #milecheck.mapview .mc-map{min-height:430px;}
+  #milecheck.mapview:not(.badge) .mc-sign{display:none;}
+  #milecheck.mapview .mc-sign{position:absolute;z-index:2;top:12px;left:12px;width:210px;padding:8px 10px 8px;border-width:2px;}
+  #milecheck.mapview .mc-sign .spd,#milecheck.mapview .mc-sign .hdg{display:none;}
+  #milecheck.mapview .mc-sign .rt{font-size:12px;letter-spacing:1.5px;margin-top:0;}
+  #milecheck.mapview .mc-sign .mi{font-size:44px;letter-spacing:-2px;margin:2px 0 0;}
+  #milecheck.mapview .mc-sign .lbl{font-size:8.5px;}
+  .mc-sign .mc-line{display:none;}
   @media (max-width:640px){ .mc-top{grid-template-columns:1fr;} .mc-cols{grid-template-columns:1fr;} .mc-map{min-height:170px;} .mc-sign .mi{font-size:64px;} #milecheck{padding:10px 12px;} .mc-vname{white-space:normal;} }
   .mc-sw{display:none;border:1px solid #c4cad2;border-radius:4px;overflow:hidden;background:var(--surface);}
   .mc-sw.on{display:inline-flex;}
@@ -125,9 +140,8 @@
   .mc-sw button+button{border-left:1px solid #c4cad2;}
   .mc-sw button[aria-pressed="true"]{background:var(--accent);color:#fff;}
 </style>
-</head>
-<body>
-  <div id="milecheck">
+
+  <div id="milecheck" class="mapview">
     <div class="mc-header">
       <div class="mc-brand"><i aria-hidden="true"></i>MileCheck</div>
       <div class="mc-vehicle"><span class="mc-vname" id="mc-vname">&nbsp;</span>
@@ -137,6 +151,7 @@
       <select class="mc-veh" id="mc-veh" aria-label="Choose vehicle"></select>
     </div>
     <div class="mc-err" id="mc-err" role="status"></div>
+    <div class="mc-tabs" role="group" aria-label="View"><button type="button" id="mc-v-badge">Mile marker badge</button></div>
     <div id="mc-content"><div class="mc-skeleton">Locating vehicle&hellip;</div></div>
     <div class="mc-foot">
       <span id="mc-updated">&mdash;</span>
@@ -176,6 +191,9 @@
      production; each renders ONLY when it has real data for this
      vehicle's position, so a calm dry day correctly shows nothing
      rather than an invented all-clear. */
+  // Cameras only from sources whose own terms allow reuse (Caltrans CCTV, ODOT TripCheck, DriveBC,
+  // Manitoba 511, NPS). Every other state is left out of the Geotab add-in. See docs/camera-image-share-terms.
+  var CAM_OK = /^(CA-d|OR-|BC-|MB-|NPS-)/;
   var CAM_RADIUS_MI = 40, MAX_CAMS = 4;     // nearest cameras worth showing
   var COND_RADIUS_MI = 60;                  // road-surface report relevance
   var BRIDGE_RADIUS_MI = 25;                // drawbridges near the vehicle
@@ -291,15 +309,6 @@
     if(/flood|wind|fog|storm|weather|rock|slide|debris/.test(s)||eventType==="WE"||eventType==="HZ") return {cls:"weather",label:"Weather",sev:"med"};
     return {cls:"info",label:"Advisory",sev:"low"};
   }
-  // Caltrans "4, RShoulder" means lane 4, not 4 lanes. Same rule as /assets/caltrans-lanes.js (its test checks both).
-  function caLaneFix(inc){
-    var l=String(inc["impact-desc"]||"").trim(), p=l.split(",").map(function(x){return x.trim();});
-    if(inc["event-type-id"]!=="CL"||String(inc.id||"").indexOf("CA-LCS-")!==0||!/\d|Shoulder|Auxiliary/i.test(l)||/\ball\b/i.test(l)) return inc;
-    if(!/^Caltrans lane closure/i.test(inc.headline||"")&&p.indexOf("1")>=0) return inc;
-    var o={},k; for(k in inc) o[k]=inc[k];
-    o["event-type-id"]="RW"; o.headline=String(inc.headline||"").replace("full closure","lane closure");
-    o.description=String(inc.description||"").replace("Roadway is closed.","Lanes closed: "+l+"."); return o;
-  }
   function minsAgo(ts){ if(!ts) return null; var ms=(""+ts).length>=13?+ts:+ts*1000;
     if(!isFinite(ms)) { var d=Date.parse(ts); if(isNaN(d)) return null; ms=d; }
     var m=Math.round((Date.now()-ms)/60000); return (m>=0&&m<60*24*30)?m:null; }
@@ -406,6 +415,9 @@
   }
 
   var lastUpdated = null;
+  (function(){ var root=document.getElementById("milecheck"), b=document.getElementById("mc-v-badge");
+    if(!root||!b) return;
+    b.onclick=function(){ var on=root.classList.toggle("badge"); b.className=on?"on":""; }; })();
   function hhmm(d){ return d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}); }
   function showErr(msg){ var e=el("mc-err"); e.textContent=msg||""; e.classList.toggle("on", !!msg); }
   function render(data, isLive){
@@ -505,7 +517,7 @@
     var hasBr=!!bridgeBlock;
     var midHtml=(camBlock||hasBr)?'<div class="mc-mid'+(hasBr?'':' nobr')+'">'+(camBlock||'<div></div>')+bridgeBlock+'</div>':'';
     el("mc-content").innerHTML = '<div class="mc-top">'+heroHtml+'</div>' + midHtml + safetyBlock
-      + '<div class="mc-section-label">'+(data.km?'Provincial road alerts within '+Math.round(ALERT_RADIUS_MI*KM_PER_MI)+' km':'State DOT alerts within '+ALERT_RADIUS_MI+' mi')+'</div>' + alertsBlock;
+      ;  /* DOT alerts are not shown in the Geotab add-in: the offer is mile markers */
     lastUpdated = new Date();
     el("mc-updated").textContent = "Updated "+hhmm(lastUpdated);
     showErr(data.fetchErr ? "Could not reach MileCheck data. Showing what loaded; retrying in 60 seconds." : "");
@@ -524,7 +536,7 @@
     var state=detectState(lat,lon), meta=state?STATE_META[state]:null;
     if(!state){ render({state:"this area",milepost:null,alerts:[],alertsAvail:false}, isLive); return; }
     var out={state:meta.name,km:!!meta.km,route:"",direction:bearingToDir(bearing),speed:(speed!=null?speed:null),milepost:null,lat:lat,lon:lon,bearing:bearing,
-             alertsAvail:!!meta.alerts,alerts:[]};
+             alertsAvail:false,alerts:[]};
     var jobs=[
       getMileposts(state).then(function(mps){
         // Some states (e.g. AZ) return mileposts grouped by route:
@@ -571,7 +583,7 @@
     if(out.alertsAvail){
       jobs.push(fetch(MILECHECK_API+"/incidents?state="+state).then(okJson).then(function(j){
         var list=(j&&j["incident-reports"])||[];
-        list.map(caLaneFix).forEach(function(inc){
+        list.forEach(function(inc){
           var loc=inc.location||{}, sl=loc["start-location"]||{};
           var la=sl["start-lat"], lo=sl["start-long"];
           var dist=(la!=null&&lo!=null)?haversine(lat,lon,la,lo):null;
@@ -640,7 +652,7 @@
       .then(function(j){
         var cams=(j&&j.cameras)||[];
         var near=cams.filter(function(c){
-          return c && c.isActive!==false && c.imageUrl && c.lat!=null && c.lon!=null;
+          return c && c.isActive!==false && c.imageUrl && c.lat!=null && c.lon!=null && CAM_OK.test(c.id||"");
         }).map(function(c){
           c._d=haversine(lat,lon,c.lat,c.lon); return c;
         }).filter(function(c){ return c._d<=CAM_RADIUS_MI; })
@@ -664,7 +676,7 @@
       return { b:b, d:haversine(lat,lon,b.lat,b.lon) };
     }).filter(function(x){ return x.d<=BRIDGE_RADIUS_MI; })
       .sort(function(x,y){ return x.d-y.d; });
-    if(nearBridges.length){
+    if(false && nearBridges.length){
       jobs.push(fetch(MILECHECK_API+"/bridge-status")
         .then(function(r){ return r.json(); })
         .then(function(j){

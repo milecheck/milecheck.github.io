@@ -151,6 +151,7 @@
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -233,7 +234,7 @@
   .ds-src{font-size:14px!important;color:#5b6670!important;overflow-wrap:anywhere;}
   .ds-src a{color:#0f7a4f;}
 </style>
-<main class="ds-wrap">
+<main id="main-content" class="ds-wrap" tabindex="-1">
   <div class="eyebrow"><a href="/partners/">MileCheck for business</a> &rsaquo; <a href="/api/">API</a> &rsaquo; Mile marker database</div>
   <h1>Is there a database of every highway mile marker in the US?</h1>
     <p class="page-dates" style="font-size:.85em;opacity:.7;margin:.25em 0 1em">Published <time datetime="2026-11-03">November 3, 2026</time></p>
@@ -258,7 +259,7 @@
     <li>CSV and GeoJSON, one file per state and one national file.</li>
     <li>A full refresh every month with a list of markers added, moved and removed.</li>
   </ul>
-  <p>It is sold as a flat yearly license from $600 a year (fleets from $2,500, apps from $750), with a free Utah sample. <a href="/milepost-dataset/#pricing">See the prices</a>. <a href="/milepost-dataset/">See what is in it and ask for the sample</a>.</p>
+  <p>It is licensed by the year, priced by size, with a free Utah sample. <a href="/milepost-dataset/#pricing">See the prices</a>. <a href="/milepost-dataset/">See what is in it and ask for the sample</a>.</p>
   <h2>Questions people ask</h2>
   <h3>Where can I download mile marker data for one state?</h3>
   <p>Start with that state DOT's open data or GIS portal. Search for "mileposts" or "reference markers". Massachusetts, Virginia and Oregon, for example, publish theirs as open GIS layers.</p>
@@ -571,10 +572,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

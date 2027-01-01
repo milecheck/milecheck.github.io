@@ -1,0 +1,21 @@
+// The store board page: a request form, plain price, no old terms.
+// Run: node --test scripts/tests/corridor-page.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const html = fs.readFileSync('partners/corridor-boards.html', 'utf8');
+const main = html.match(/<main[\s\S]*<\/main>/)[0];
+const text = main.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace('Get your free mockup', ''); // her button, the only "free" allowed
+test('one mockup, not a choice of designs', () => { assert.match(main, /Get your free mockup/); assert.doesNotMatch(main, /three|designs|favorite/i); });
+const offer = JSON.parse(fs.readFileSync('data/board-offer.json', 'utf8'));
+test('no old terms in the offer or on the page', () => {
+  for (const t of [text, ...Object.entries(offer).filter(([k]) => k !== '_readme').map(([, v]) => JSON.stringify(v))]) assert.doesNotMatch(t, /\bfree\b|12[- ]month|commitment|revenue share|sponsor|trial|\$0\b/i);
+});
+test('nothing is charged at sign-up, and no deadline to pay', () => {
+  assert.doesNotMatch(main, /stripe/i); assert.doesNotMatch(text, /within 3 days|turn(ed)? off|deadline/i);
+  assert.match(main, /offer:bill -->[^<]*<!-- \/offer --><\/p>\s*<button type="submit"/);
+  assert.match(offer.price, /\$9\.99 a month[\s\S]*\$99 for the year[\s\S]*\$30[\s\S]*waived for sign-ups in January 2027/);
+  assert.match(offer.invoice, /within 24 hours of payment/);
+});
+test('the form posts to the venue list', () => { assert.match(html, /api\.milecheckapp\.com\/preorder/); assert.match(html, /list: 'venue'/); });
+test('every demo in the list exists', () => { for (const m of html.matchAll(/\['([a-z0-9-]+)', '[^']+'\]/g)) assert.ok(fs.existsSync(`boards/${m[1]}.html`), m[1]); });

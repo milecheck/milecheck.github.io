@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the busiest drawbridge in America?","acceptedAnswer":{"@type":"Answer","text":"Knapps Narrows Bridge on MD-33 at Tilghman Island, Maryland - roughly 10,800 openings a year. It opens on demand 24/7 for boat traffic on VHF 13."}},{"@type":"Question","name":"When does the Kent Narrows bridge open?","acceptedAnswer":{"@type":"Answer","text":"May through October it opens on signal on the hour and half-hour, 6 a.m. to 9 p.m.; November through April it opens on signal 6 a.m. to 6 p.m. A recorded info line runs at 1-800-543-2515."}},{"@type":"Question","name":"When is the Spa Creek bridge in Annapolis closed to boats?","acceptedAnswer":{"@type":"Answer","text":"Weekday rush hours - roughly 7:30-9 a.m. and 4:30-7:30 p.m. - the drawspan stays down for commuter traffic; otherwise it opens on signal."}}],"@id":"https://milecheckapp.com/bridges/maryland/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
@@ -97,8 +97,8 @@
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/bridges/maryland/">
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
@@ -107,6 +107,7 @@
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -131,7 +132,7 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="br-hero">
+  <div id="main-content" class="br-hero" tabindex="-1">
     <h1>Maryland <span class="accent">drawbridge map</span> — home of America’s busiest</h1><!-- toplinks:start --><!-- toplinks:end -->
     <p class="sub">Knapps Narrows at Tilghman Island opens about 10,800 times a year — the busiest drawbridge in the country, on demand, around the clock. Kent Narrows runs a seasonal hour/half-hour schedule; Annapolis’ Spa Creek bridge holds shut through rush hours. Every Maryland movable bridge — tap for its rule.</p>
   </div>
@@ -346,6 +347,13 @@
 <footer class="site-footer">
     <div class="container">
       <p class="footer-fineprint" style="text-align:center;">&copy; 2026 MileCheck LLC. Schedules: 33 CFR 117 (USCG) · <a href="../../index.html">milecheckapp.com</a></p>
+      <p class="footer-fineprint footer-safety" style="text-align:center;">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
+      <p class="footer-fineprint" style="text-align:center;">
+        <a href="https://milecheckapp.com/milecheck-privacy/terms.html" style="display:inline-block;padding:14px 8px;">Terms of service</a>
+        <a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell" style="display:inline-block;padding:14px 8px;">Do Not Sell or Share My Information</a>
+        <a href="/contact/" style="display:inline-block;padding:14px 8px;">Contact</a>
+        <a href="/accessibility/" style="display:inline-block;padding:14px 8px;">Accessibility</a>
+      </p>
     </div>
   
 <!-- mvp:start --><p style="text-align:center;font-size:14px;margin:16px 0"><a href="https://milecheckapp.com/milecheck-privacy/">Privacy Policy</a></p><!-- mvp:end --></footer>

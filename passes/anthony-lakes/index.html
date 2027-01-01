@@ -25,11 +25,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is I-84 near North Powder open right now?","acceptedAnswer":{"@type":"Answer","text":"Closures and incidents on I-84 and OR 237 near North Powder show on the map above as red and orange markers, from ODOT. See every ODOT camera on the Oregon cameras page, or the US closures map for everywhere else."}},{"@type":"Question","name":"Is the road to Anthony Lakes plowed in winter?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to the resort. It operates all winter and the access road (the Anthony Lake Highway and Forest Road 73) is maintained that far. The road continuing west past the lakes into the national forest is not maintained for winter travel."}},{"@type":"Question","name":"How high is Anthony Lakes?","acceptedAnswer":{"@type":"Answer","text":"The resort's base is 7,100 feet, with an 8,000-foot summit."}},{"@type":"Question","name":"How far is Anthony Lakes from Baker City?","acceptedAnswer":{"@type":"Answer","text":"About 35 miles: I-84 north 19 miles to the North Powder exit, then about 20 miles west on OR 237 and the Anthony Lake Highway. From La Grande it's about 45 miles, via I-84 south 24 miles to the same exit."}}],"@id":"https://milecheckapp.com/passes/anthony-lakes/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Anthony Lakes road conditions and cameras","url":"https://milecheckapp.com/passes/anthony-lakes/","description":"Getting to Anthony Lakes Mountain Resort with live ODOT cameras and alerts on I-84 and OR 237 near North Powder, Oregon, plus the last unpatrolled miles.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"publisher":{"@id":"https://milecheckapp.com/#org"},"@id":"https://milecheckapp.com/passes/anthony-lakes/#webpage","dateModified":"2027-01-01T17:26:19.236Z"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is I-84 near North Powder open right now?","acceptedAnswer":{"@type":"Answer","text":"Closures and incidents on I-84 and OR 237 near North Powder show on the map above as red and orange markers, from ODOT. See every ODOT camera on the Oregon cameras page, or the US closures map for everywhere else."}},{"@type":"Question","name":"Is the road to Anthony Lakes plowed in winter?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to the resort. It operates all winter and the access road (the Anthony Lake Highway and Forest Road 73) is maintained that far. The road continuing west past the lakes into the national forest is not maintained for winter travel."}},{"@type":"Question","name":"How high is Anthony Lakes?","acceptedAnswer":{"@type":"Answer","text":"The resort's base is 7,100 feet, with an 8,000-foot summit."}},{"@type":"Question","name":"How far is Anthony Lakes from Baker City?","acceptedAnswer":{"@type":"Answer","text":"About 35 miles: I-84 north 19 miles to the North Powder exit, then about 20 miles west on OR 237 and the Anthony Lake Highway. From La Grande it's about 45 miles, via I-84 south 24 miles to the same exit."}}],"@id":"https://milecheckapp.com/passes/anthony-lakes/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MileCheck","item":"https://milecheckapp.com/"},{"@type":"ListItem","position":2,"name":"Mountain Passes","item":"https://milecheckapp.com/passes/"},{"@type":"ListItem","position":3,"name":"Anthony Lakes","item":"https://milecheckapp.com/passes/anthony-lakes/"}]}</script>
   <style>
     .co-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
@@ -52,7 +53,7 @@
     .co-layer input{position:absolute;opacity:0;width:0;height:0;}
     .co-sw{flex:none;width:34px;height:20px;border-radius:10px;background:#cfd4da;position:relative;transition:background .15s;}
     .co-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s;}
-    .co-layer input:checked+.co-sw.cam{background:#0f7a4f;}
+    .co-layer input:checked+.co-sw.cam{background:#5b7083;}
     .co-layer input:checked+.co-sw.alr{background:#DC2626;}
     .co-layer input:checked+.co-sw.poi{background:#E0A100;}
     .co-layer input:checked+.co-sw.fire{background:#EA580C;}
@@ -156,14 +157,15 @@
     @media(max-width:600px){ .spon.spon-house{flex-wrap:nowrap;align-items:center;gap:10px;padding:10px 12px;min-height:0;} .spon-roy{height:62px;margin:0;align-self:center;} .spon.spon-house .spon-body{flex:1 1 auto;flex-basis:auto;flex-direction:column;align-items:flex-start;gap:3px;flex-wrap:nowrap;} .spon-house .spon-text{font-size:13.5px;} .spon-house .spon-cta{margin-left:0;} .spon{flex-wrap:wrap;gap:8px 12px;padding:12px 14px;min-height:56px;} .spon-body{flex-basis:100%;flex-wrap:wrap;} .spon-text{flex:1 1 60%;} .spon-cta{margin-left:auto;} }
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
   <script src="/assets/new-tab.js?v=20261102-1" defer></script><!-- new-tab -->
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -187,12 +189,12 @@
 
   <div class="crit-banner" id="critBanner" style="display:none"></div>
 
-  <div class="co-hero">
+  <div id="main-content" class="co-hero" tabindex="-1">
     <div class="eyebrow">I-84 · OR 237 · Elkhorn Mountains · Oregon</div>
     <h1>Getting to Anthony Lakes</h1>
     <!-- passnow:start -->
-<section class="mc-passnow" aria-label="Is the road to Anthony Lakes open" data-read="2026-12-25T20:53:56.791Z" data-kind="pass" data-q="the road to Anthony Lakes" data-dot="ODOT" data-pass="{&quot;states&quot;:[&quot;OR&quot;],&quot;lat&quot;:44.964,&quot;lon&quot;:-118.235,&quot;radiusKm&quot;:32.187,&quot;route&quot;:&quot;I-84 · OR 237&quot;,&quot;only&quot;:null}" data-url="https://tripcheck.com/" style="max-width:1000px;margin:10px auto 18px;padding:12px 18px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">
-<div class="mc-pa"><h2 style="font-size:17px;margin:0 0 4px;color:#5b6670;font-weight:600">Is the road to Anthony Lakes open today?</h2><p class="mc-pa-head" data-state="open" style="margin:0;font-size:22px;line-height:1.3;font-weight:800;color:#15803d"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#15803d;margin-right:8px;vertical-align:2px"></span>No closures listed.</p><p class="mc-pa-sub" style="margin:6px 0 0;font-size:15px">No closure alerts reported by ODOT. Updated <span class="mc-pa-ago" data-t="2026-12-25T20:53:56.791Z">just now</span>.</p><details class="mc-pa-more" style="margin:10px 0 0"><summary style="cursor:pointer;font-weight:700;color:#0f7a4f;min-height:44px;line-height:44px">More details</summary><ul style="margin:0 0 0 18px;padding:0;font-size:15px"><li style="margin:4px 0">No other road alerts nearby.</li><li style="margin:4px 0">Road surface last reported as wet, overcast.</li><li style="margin:4px 0">Check <a href="https://tripcheck.com/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">ODOT</a> for current chain requirements.</li><li style="margin:4px 0"><a href="#comap" style="color:#0f7a4f;font-weight:700">View road cameras</a> for a look at current conditions. Cameras do not confirm whether the pass is open.</li><li style="margin:4px 0">Source ODOT. Last checked Dec 25, 12:53 PM PT.</li></ul></details><p class="mc-pa-caveat" style="margin:10px 0 0;font-size:14px;color:#5b6670">No closure listed doesn't guarantee the pass is open. Check <a href="https://tripcheck.com/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">ODOT</a> before you leave.</p></div>
+<section class="mc-passnow" aria-label="Is the road to Anthony Lakes open" data-read="2027-01-01T17:26:19.236Z" data-kind="pass" data-q="the road to Anthony Lakes" data-dot="ODOT" data-pass="{&quot;states&quot;:[&quot;OR&quot;],&quot;lat&quot;:44.964,&quot;lon&quot;:-118.235,&quot;radiusKm&quot;:32.187,&quot;route&quot;:&quot;I-84 · OR 237&quot;,&quot;only&quot;:null}" data-url="https://tripcheck.com/" style="max-width:1000px;margin:10px auto 18px;padding:12px 18px;border:1px solid #dbe5df;border-radius:12px;background:#f7faf8;font:15px/1.55 Inter,-apple-system,'Segoe UI',sans-serif;color:#1b2420;box-sizing:border-box;overflow-wrap:anywhere">
+<div class="mc-pa"><h2 style="font-size:17px;margin:0 0 4px;color:#5b6670;font-weight:600">Is the road to Anthony Lakes open today?</h2><p class="mc-pa-head" data-state="open" style="margin:0;font-size:22px;line-height:1.3;font-weight:800;color:#15803d"><span aria-hidden="true" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#15803d;margin-right:8px;vertical-align:2px"></span>No closures listed.</p><p class="mc-pa-sub" style="margin:6px 0 0;font-size:15px">No closure alerts reported by ODOT. Updated <span class="mc-pa-ago" data-t="2027-01-01T17:26:19.236Z">Jan 1, 9:26 AM PT</span>.</p><details class="mc-pa-more" style="margin:10px 0 0"><summary style="cursor:pointer;font-weight:700;color:#0f7a4f;min-height:44px;line-height:44px">More details</summary><ul style="margin:0 0 0 18px;padding:0;font-size:15px"><li style="margin:4px 0">No other road alerts nearby.</li><li style="margin:4px 0">Road surface last reported as spots of ice, ground fog.</li><li style="margin:4px 0">Check <a href="https://tripcheck.com/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">ODOT</a> for current chain requirements.</li><li style="margin:4px 0"><a href="#comap" style="color:#0f7a4f;font-weight:700">View road cameras</a> for a look at current conditions. Cameras do not confirm whether the pass is open.</li><li style="margin:4px 0">Source ODOT. Last checked Jan 1, 9:26 AM PT.</li></ul></details><p class="mc-pa-caveat" style="margin:10px 0 0;font-size:14px;color:#5b6670">No closure listed doesn't guarantee the pass is open. Check <a href="https://tripcheck.com/" target="_blank" rel="noopener" style="color:#0f7a4f;font-weight:700">ODOT</a> before you leave.</p></div>
 </section>
 <script src="/assets/pass-answer.js?v=2" defer></script>
 <script src="/assets/passnow-live.js?v=3" defer></script>
@@ -212,7 +214,7 @@
       <div id="comap"></div>
       <div class="co-layers" role="group" aria-label="Map layers">
         <div class="lt">Map layers</div>
-        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#0f7a4f"></span>Cameras</label>
+        <label class="co-layer"><input type="checkbox" id="tgCam" checked><span class="co-sw cam"></span><span class="co-dot" style="background:#5b7083"></span>Cameras</label>
         <label class="co-layer"><input type="checkbox" id="tgAlr" checked><span class="co-sw alr"></span><span class="co-dot" style="background:#DC2626"></span>Alerts &amp; closures</label>
         <label class="co-layer"><input type="checkbox" id="tgFire" checked><span class="co-sw fire"></span><span class="co-dot" style="background:#EA580C"></span>Wildfires</label>
         <div class="co-key"><span class="co-star">★</span>Anthony Lakes</div>
@@ -302,7 +304,7 @@
       <h2>Get MileCheck's monthly Highway Report</h2>
       <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-november-2026.html">See the November report</a>. No spam.</p>
       <div class="ml-embedded" data-form="LjADY8"></div>
-      <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>
+      <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Unsubscribe any time.<br>We use your email only to send the newsletter and never sell it.<br><a href="/milecheck-privacy/" style="color:#0f6b3f;display:inline-block;padding:12px 8px">How we use your email</a></div>
     </div>
   </section>
 <!-- signup:end -->
@@ -358,10 +360,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera and condition data: ODOT via MileCheck. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
     </div>
   </footer>
 
@@ -462,7 +469,7 @@ function plowIcon(b){return L.divIcon({className:'',html:'<div class="plow-icon"
 function plowCard(t){return '<div class="cc-title">'+esc(t.name)+'</div><div class="cc-meta">'+(t.status?esc(t.status)+' · ':'')+(t.age!=null?'seen '+Math.round(t.age)+' min ago':'no timestamp')+'</div>';}
 function renderPlows(){setList('lstPlows',PLOWLIST.map(t=>'<li>'+esc(t.name)+'<span class="m">'+(t.status?esc(t.status)+' · ':'')+(t.age!=null?'seen '+Math.round(t.age)+' min ago':'no timestamp')+'</span></li>'),'No plows within the map radius right now.');}
 function feedCount(label,n){return failedFeeds.has(label)?'?':n;}
-function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();fireLayer.clearLayers();plowLayer.clearLayers();selectedMarker=null;camMarkers=[];if(PLOWS&&showPlow)PLOWLIST.forEach(t=>L.marker([t.lat,t.lon],{icon:plowIcon(t.bearing)}).on('click',()=>showCard(plowCard(t),false)).addTo(plowLayer));if(showCam)CAMS.forEach((c,i)=>{const m=L.circleMarker([c.lat,c.lon],{radius:RS(c.src?7:6),color:'#fff',weight:1.5,fillColor:c.src?'#7C3AED':'#0f7a4f',fillOpacity:.95}).on('click',()=>{showCard(camCard(c,i),false,i);selectCamMarker(m);}).addTo(camLayer);camMarkers[i]=m;});if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);if(a.end)spanLine(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});if(PASS.area&&showFire)FIRES.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:RS(f.rx?6:9),color:'#fff',weight:1.5,fillColor:f.rx?'#9CA3AF':'#EA580C',fillOpacity:.95}).on('click',()=>showCard(fireCard(f),false)).addTo(fireLayer));const bits=[];if(showCam)bits.push('📷 '+plu(feedCount('cameras',CAMS.length),'camera'));if(showAlr)bits.push('⚠ '+plu(feedCount('alerts',alertCount()),'alert'));if(PASS.area&&showFire)bits.push('🔥 '+plu(feedCount('fires',FIRES.length),'fire'));if(PLOWS&&showPlow)bits.push('🚜 '+plu(PLOWLIST.length,'plow'));(document.getElementById('statCams')||{}).textContent=feedCount('cameras',CAMS.length);document.getElementById('statAlerts').textContent=feedCount('alerts',alertCount());document.getElementById('coStatus').textContent=(bits.length?bits.join(' · ')+' within 20 miles of the resort':'Toggle a layer to view the area data')+(failedFeeds.size?' · Unavailable or incomplete: '+[...failedFeeds].join(', '):'');}
+function plu(c,w){return c+' '+(String(c)==='1'?w:w+'s');}function draw(){camLayer.clearLayers();alrLayer.clearLayers();fireLayer.clearLayers();plowLayer.clearLayers();selectedMarker=null;camMarkers=[];if(PLOWS&&showPlow)PLOWLIST.forEach(t=>L.marker([t.lat,t.lon],{icon:plowIcon(t.bearing)}).on('click',()=>showCard(plowCard(t),false)).addTo(plowLayer));if(showCam)CAMS.forEach((c,i)=>{const m=L.circleMarker([c.lat,c.lon],{radius:RS(c.src?7:6),color:'#fff',weight:1.5,fillColor:c.src?'#7C3AED':'#5b7083',fillOpacity:.95}).on('click',()=>{showCard(camCard(c,i),false,i);selectCamMarker(m);}).addTo(camLayer);camMarkers[i]=m;});if(showAlr)ALERTS.forEach(a=>{const cl=a.type==='CL'&&liveNow(a);if(a.end)spanLine(a);L.circleMarker([a.lat,a.lon],{radius:RS(cl?10:7),color:'#fff',weight:cl?2.5:1.5,mi:a.type,fillColor:ALERT_COLORS[a.type]||'#6B7280',fillOpacity:liveNow(a)?1:.35}).on('click',()=>showCard(alrCard(a),cl)).addTo(alrLayer);});if(PASS.area&&showFire)FIRES.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:RS(f.rx?6:9),color:'#fff',weight:1.5,fillColor:f.rx?'#9CA3AF':'#EA580C',fillOpacity:.95}).on('click',()=>showCard(fireCard(f),false)).addTo(fireLayer));const bits=[];if(showCam)bits.push('📷 '+plu(feedCount('cameras',CAMS.length),'camera'));if(showAlr)bits.push('⚠ '+plu(feedCount('alerts',alertCount()),'alert'));if(PASS.area&&showFire)bits.push('🔥 '+plu(feedCount('fires',FIRES.length),'fire'));if(PLOWS&&showPlow)bits.push('🚜 '+plu(PLOWLIST.length,'plow'));(document.getElementById('statCams')||{}).textContent=feedCount('cameras',CAMS.length);document.getElementById('statAlerts').textContent=feedCount('alerts',alertCount());document.getElementById('coStatus').textContent=(bits.length?bits.join(' · ')+' within 20 miles of the resort':'Toggle a layer to view the area data')+(failedFeeds.size?' · Unavailable or incomplete: '+[...failedFeeds].join(', '):'');}
 const TAGS={CL:['cl','Closed'],AC:['ac','Crash'],RW:['rw','Work'],WE:['we','Weather'],HZ:['hz','Hazard'],IN:['ac','Incident'],OT:['ot','Alert']};
 function tag(k,label){return '<span class="tag '+k+'">'+label+'</span>';}
 function whenTxt(ms){return new Date(ms).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}

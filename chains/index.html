@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are chains required right now?","acceptedAnswer":{"@type":"Answer","text":"This map shows chain controls and traction rules that state DOTs are posting right now, with the route and mile marker. If nothing shows in your area, no chain rule is posted in the feeds. Always follow the signs on the road."}},{"@type":"Question","name":"What do R-1, R-2 and R-3 mean in California?","acceptedAnswer":{"@type":"Answer","text":"They are Caltrans chain control levels. R-1 and R-2 require chains on most vehicles, with exceptions for some four-wheel or all-wheel drive vehicles with snow tires that still carry chains. R-3 requires chains on all vehicles. See the Caltrans chain controls page for the exact rules."}},{"@type":"Question","name":"Where does this data come from?","acceptedAnswer":{"@type":"Answer","text":"From state DOT road feeds, the same ones that power the MileCheck app, refreshed every 5 minutes. Not every state publishes chain rules in its feed."}}],"@id":"https://milecheckapp.com/chains/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
@@ -98,8 +98,8 @@
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/chains/">
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -109,6 +109,7 @@
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -133,13 +134,14 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="cl-hero">
+  <div id="main-content" class="cl-hero" tabindex="-1">
     <h1>Chain control <span class="accent">map</span></h1>
     <p class="sub">Chain controls and traction rules that state DOTs are posting right now, with route and mile marker. Most show up in the western mountain states from late fall to spring. Updates every 5 minutes. Always follow the signs on the road. How-to: <a href="../how-to-put-on-tire-chains/" style="color:#0f7a4f;font-weight:700">putting on chains</a> · <a href="../chains-required-explained/" style="color:#0f7a4f;font-weight:700">what chains required means</a></p>
   </div>
 
   
 
+<!-- chain-coverage:start --><p class="chain-cov" style="max-width:78ch;margin:12px 0 16px;padding:12px 14px;border-left:4px solid #b45309;background:#fff7ed;color:#3a2a12;font-size:15px;line-height:1.5;margin-left:auto;margin-right:auto;box-sizing:border-box;width:calc(100% - 40px);max-width:1080px">Chain alerts unavailable in: Pennsylvania, Washington DC, Ontario, Saskatchewan, New Brunswick, Nova Scotia, Prince Edward Island, Newfoundland and Labrador, Yukon, Northwest Territories and Nunavut. Check the official road site there.</p><!-- chain-coverage:end -->
   <div class="cl-wrap">
     <div class="cl-mapbox">
       <span class="bigstatus hint" id="bigStatus">Pick a state or zoom in. Chain rules load at state level</span>
@@ -156,7 +158,7 @@
       </div>
       <div class="cl-cta">
         <h3>Know where you are relative to what's closed.</h3>
-        <p>Chain rules are posted by route and mile marker, and MileCheck shows yours in real time, plus these alerts on your route. Works offline in all 50 states.</p>
+        <p>Chain rules are posted by route and mile marker, and MileCheck shows yours in real time, plus these alerts on your route. Mile markers work offline in all 50 states.</p>
         <a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=chains&mt=8" class="btn btn-primary" target="_blank" rel="noopener">App Store</a>
         <a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dchains" class="btn btn-primary" target="_blank" rel="noopener">Google Play</a>
       </div>
@@ -350,10 +352,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Chain rule data: state DOTs via MileCheck. Always follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

@@ -26,10 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When do the Chicago River bridges lift?","acceptedAnswer":{"@type":"Answer","text":"For recreational boats, scheduled lifts run in the spring and fall boat-run seasons (April–June and September–November, typically Wednesdays and Saturdays); commercial vessels need 12 hours’ advance notice under 33 CFR 117."}},{"@type":"Question","name":"Does Chicago publish live bridge status?","acceptedAnswer":{"@type":"Answer","text":"Not as a public feed — the scheduled lift calendar is the tool. The MileCheck app shows live IDOT road alerts statewide alongside mile markers."}}],"@id":"https://milecheckapp.com/bridges/illinois/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
@@ -84,8 +84,8 @@
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/bridges/illinois/">
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
@@ -94,6 +94,7 @@
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -118,7 +119,7 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="br-hero">
+  <div id="main-content" class="br-hero" tabindex="-1">
     <h1>Illinois <span class="accent">drawbridge map</span> — Chicago’s bridge-lift ballet</h1><!-- toplinks:start --><!-- toplinks:end -->
     <p class="sub">Chicago’s downtown river bridges lift in choreographed sequence every spring and fall for the sailboat runs to and from Lake Michigan — the city’s famous bridge-lift season. Downstream, the Illinois Waterway’s spans at Joliet work year-round for barge tows. Tap any bridge for its rule.</p>
   </div>
@@ -333,6 +334,13 @@
 <footer class="site-footer">
     <div class="container">
       <p class="footer-fineprint" style="text-align:center;">&copy; 2026 MileCheck LLC. Schedules: 33 CFR 117 (USCG) · <a href="../../index.html">milecheckapp.com</a></p>
+      <p class="footer-fineprint footer-safety" style="text-align:center;">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
+      <p class="footer-fineprint" style="text-align:center;">
+        <a href="https://milecheckapp.com/milecheck-privacy/terms.html" style="display:inline-block;padding:14px 8px;">Terms of service</a>
+        <a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell" style="display:inline-block;padding:14px 8px;">Do Not Sell or Share My Information</a>
+        <a href="/contact/" style="display:inline-block;padding:14px 8px;">Contact</a>
+        <a href="/accessibility/" style="display:inline-block;padding:14px 8px;">Accessibility</a>
+      </p>
     </div>
   
 <!-- mvp:start --><p style="text-align:center;font-size:14px;margin:16px 0"><a href="https://milecheckapp.com/milecheck-privacy/">Privacy Policy</a></p><!-- mvp:end --></footer>

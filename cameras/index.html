@@ -30,12 +30,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I see live highway cameras for my route?","acceptedAnswer":{"@type":"Answer","text":"Pick a state or zoom the map to your area — every DOT traffic camera shows as a dot. Tap one to see the live image, updated straight from the state DOT. Each camera is tagged with its highway and mile marker, so you can check the exact stretch you'll be driving."}},{"@type":"Question","name":"Which states and provinces have live cameras here?","acceptedAnswer":{"@type":"Answer","text":"45 US states — California, Washington, Oregon, Utah, Montana, Arizona, Nevada, Idaho, Ohio, Illinois, South Dakota, Wisconsin, New York, Pennsylvania, Louisiana, Georgia, South Carolina, Alabama, Alaska, Florida, Michigan, Maryland, West Virginia, Delaware, Maine, New Hampshire, and Vermont — plus 5 Canadian provinces with live cameras: British Columbia (DriveBC, including the Coquihalla), Alberta, Manitoba, Ontario, and Québec. That includes the mountain passes drivers check most, like I-90 Snoqualmie Pass and the Coquihalla. A few feeds (Delaware, Maryland, West Virginia, and Québec) are video-stream-only and don't show as snapshot dots on this map yet. More coverage is being added."}},{"@type":"Question","name":"Where do these camera images come from?","acceptedAnswer":{"@type":"Answer","text":"Directly from each state department of transportation — the same official cameras DOTs use to monitor their own roads, normalized into one map by MileCheck."}},{"@type":"Question","name":"Why are cameras listed by mile marker?","acceptedAnswer":{"@type":"Answer","text":"Mile markers are how the road system locates everything — closures, crashes, and cameras. Knowing a camera sits at I-90 MP 52 tells you exactly which stretch you're looking at. The MileCheck app shows your own mile marker in real time so you can match what you see to where you'll be."}}],"@id":"https://milecheckapp.com/cameras/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Live highway cameras by state","url":"https://milecheckapp.com/cameras/","description":"Live highway cameras on one map, each tagged with route and mile marker. Covers 45 US states and 5 Canadian provinces, including the Coquihalla.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"publisher":{"@id":"https://milecheckapp.com/#org"},"@id":"https://milecheckapp.com/cameras/#webpage","dateModified":"2026-12-31"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I see live highway cameras for my route?","acceptedAnswer":{"@type":"Answer","text":"Pick a state or zoom the map to your area. Each camera shows as a dot. Tap one for its latest image from the DOT."}},{"@type":"Question","name":"Which states and provinces have live cameras here?","acceptedAnswer":{"@type":"Answer","text":"45 US states and 5 Canadian provinces have cameras on this map. The provinces are British Columbia, Alberta, Manitoba, Ontario and Québec. Delaware, Maryland and West Virginia send video only."}},{"@type":"Question","name":"Where do these camera images come from?","acceptedAnswer":{"@type":"Answer","text":"The images come from state and provincial DOTs. MileCheck puts them on one map."}},{"@type":"Question","name":"Why are cameras listed by mile marker?","acceptedAnswer":{"@type":"Answer","text":"Mile markers show where on the highway a camera sits. A camera at mile 52 on I-90 shows the road near mile marker 52."}}],"@id":"https://milecheckapp.com/cameras/#faqpage","isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
   <style>
     .cl-hero{max-width:1160px;margin:0 auto;padding:34px 20px 6px;}
@@ -68,9 +69,11 @@
     .campop .fp-row{font-size:12.5px;margin-top:8px;line-height:1.4;}
 
     .cl-side{display:flex;flex-direction:column;gap:12px;min-height:0;}
+    /* Phones: the State menu sits above the map (Leah 12/29/2026), the rest of the side column stays below it. */
+    @media(max-width:600px){.cl-wrap{gap:12px;}.cl-side{display:contents;}.cl-side>.state-sel{order:-1;}.state-sel select{min-height:44px;}}
     .state-sel{display:flex;gap:8px;align-items:center;border:1px solid #E5E5E5;border-radius:14px;background:#fff;padding:10px 14px;}
     .state-sel label{font-weight:800;font-size:13px;}
-    .state-sel select{flex:1;font-family:inherit;font-size:14px;font-weight:600;padding:8px 10px;border:1px solid #E5E5E5;border-radius:9px;background:#FAFAF7;color:#0E1116;}
+    .cl-side>*,.state-sel select{min-width:0}.state-sel select{flex:1;font-family:inherit;font-size:14px;font-weight:600;padding:8px 10px;border:1px solid #E5E5E5;border-radius:9px;background:#FAFAF7;color:#0E1116;}
     .type-chips{display:flex;gap:8px;border:1px solid #E5E5E5;border-radius:14px;background:#fff;padding:10px 14px;align-items:center;}
     .type-chips .tlab{font-weight:800;font-size:13px;margin-right:2px;}
     .tchip{flex:1;text-align:center;font-family:inherit;font-size:13px;font-weight:700;padding:7px 4px;border:1px solid #E5E5E5;border-radius:9px;background:#FAFAF7;color:#5b6670;cursor:pointer;}
@@ -159,17 +162,20 @@
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="canonical" href="https://milecheckapp.com/cameras/">
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
-  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/sky-hub.css?v=20270101-2"><!-- /sky:head -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<!-- sky:band --><picture class="sky-band" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture><!-- /sky:band --><!-- sky:sponsor --><div class="mc-sponsor-bar" role="region" aria-label="Sponsor">One business can sponsor this slot. <a href="/sponsor/#audience" target="_blank" rel="noopener">See who uses MileCheck</a></div><!-- /sky:sponsor -->
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -194,10 +200,8 @@
   </header>
 <!-- /site-nav:header -->
 
-  <div class="cl-hero">
-    <h1>Live <span class="accent">highway cameras</span></h1><!-- toplinks:start --><!-- toplinks:end --><!-- app-block:start --><div class="mc-app-block" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 16px;padding:12px 14px;border:1px solid #E4EAE6;border-radius:12px;background:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif"><span style="flex:1 1 220px;font-size:14px;line-height:1.4;color:#2a333b"><b style="color:#0E1116">MileCheck app.</b> See your nearest mile marker and traffic camera, plus alerts along your route.</span><span style="display:flex;flex-wrap:nowrap;gap:8px;flex:0 0 auto"><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&amp;ct=cameras-block&amp;mt=8" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">App Store</a><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dcameras-block" target="_blank" rel="noopener" style="background:#0E1116;color:#fff;border-radius:10px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:700;text-decoration:none">Google Play</a></span></div><!-- app-block:end -->
-    <p class="sub">See the actual road before you drive it. Live highway cameras across <!--cov:cameras.us_states-->45<!--/cov--> US states and <!--cov:cameras.provinces-->5<!--/cov--> Canadian provinces — including the passes drivers check most, like I-90 Snoqualmie and BC's Coquihalla, plus Ontario's 401 — each tagged with its route and mile marker — plus Washington State Ferries terminal cams, FAA aviation weather cams, and National Park webcams. More coverage coming.</p>
-  </div>
+  <div id="main-content" class="cl-hero" tabindex="-1">
+    <h1>Live <span class="accent">highway cameras</span></h1><!-- answer:start --><p class="sub">Highway cameras from <!--cov:cameras.us_states-->45<!--/cov--> US states and <!--cov:cameras.provinces-->5<!--/cov--> Canadian provinces. Pick a state, or zoom in and tap a camera for its latest image.</p><!-- answer:end --><!-- toplinks:start --><!-- toplinks:end -->  </div>
 
   <div class="cl-wrap">
     <div class="cl-mapbox">
@@ -219,32 +223,56 @@
           <option value="AL">Alabama</option>
           <option value="AK">Alaska</option>
           <option value="AZ">Arizona</option>
+          <option value="AR">Arkansas</option>
           <option value="CA">California</option>
+          <option value="CO">Colorado</option>
+          <option value="CT">Connecticut</option>
+          <option value="DE" data-go="/cameras/delaware/">Delaware (video)</option>
           <option value="FL">Florida</option>
           <option value="GA">Georgia</option>
-            <option value="ID">Idaho</option>
-            <option value="IL">Illinois</option>
+          <option value="ID">Idaho</option>
+          <option value="IL">Illinois</option>
+          <option value="IN">Indiana</option>
+          <option value="IA">Iowa</option>
+          <option value="KS">Kansas</option>
+          <option value="KY">Kentucky</option>
           <option value="LA">Louisiana</option>
           <option value="ME">Maine</option>
+          <option value="MD" data-go="/cameras/maryland/">Maryland (video)</option>
+          <option value="MA">Massachusetts</option>
           <option value="MI">Michigan</option>
-          <option value="NH">New Hampshire</option>
+          <option value="MN">Minnesota</option>
+          <option value="MO">Missouri</option>
           <option value="MT">Montana</option>
+          <option value="NE">Nebraska</option>
           <option value="NV">Nevada</option>
+          <option value="NH">New Hampshire</option>
+          <option value="NJ" data-go="/road-conditions/new-jersey/" style="color:#8A939B">New Jersey (no cameras yet)</option>
+          <option value="NM">New Mexico</option>
           <option value="NY">New York</option>
+          <option value="NC">North Carolina</option>
+          <option value="ND">North Dakota</option>
           <option value="OH">Ohio</option>
+          <option value="OK">Oklahoma</option>
           <option value="OR">Oregon</option>
           <option value="PA">Pennsylvania</option>
+          <option value="RI">Rhode Island</option>
           <option value="SC">South Carolina</option>
           <option value="SD">South Dakota</option>
+          <option value="TN">Tennessee</option>
+          <option value="TX">Texas</option>
           <option value="UT">Utah</option>
           <option value="VT">Vermont</option>
+          <option value="VA">Virginia</option>
           <option value="WA">Washington</option>
+          <option value="WV" data-go="/cameras/west-virginia/">West Virginia (video)</option>
           <option value="WI">Wisconsin</option>
           <optgroup label="— Canada —">
             <option value="AB">Alberta</option>
             <option value="BC">British Columbia</option>
             <option value="MB">Manitoba</option>
             <option value="ON">Ontario</option>
+            <option value="QC" data-go="/cameras/quebec/">Quebec (video)</option>
           </optgroup>
         </select>
       </div>
@@ -282,13 +310,14 @@
 
   <div class="cams-by-state">
     <h2>Live cameras by state</h2>
-    <p class="hub-note" style="max-width:760px;margin:6px 0 14px;font-size:14px;color:#5b6670">Cameras are live in <!--cov:cameras.us_states-->45<!--/cov--> states and <!--cov:cameras.provinces-->5<!--/cov--> provinces. This list has 42 state pages. Colorado, North Dakota, Oklahoma and Rhode Island have live cameras in the app and the API but no page here yet.</p>
+    <p class="hub-note" style="max-width:760px;margin:6px 0 14px;font-size:14px;color:#5b6670">Cameras are live in <!--cov:cameras.us_states-->45<!--/cov--> states and <!--cov:cameras.provinces-->5<!--/cov--> provinces. This list has 44 state pages. North Dakota and Rhode Island have live cameras in the app and the API but no page here yet.</p>
     <div class="links">
       <a href="alabama/">Alabama</a>
       <a href="alaska/">Alaska</a>
       <a href="arizona/">Arizona</a>
       <a href="arkansas/">Arkansas</a>
       <a href="california/">California</a>
+      <a href="colorado/">Colorado</a>
       <a href="connecticut/">Connecticut</a>
       <a href="delaware/">Delaware</a>
       <a href="florida/">Florida</a>
@@ -314,6 +343,7 @@
       <a href="new-york/">New York</a>
       <a href="north-carolina/">North Carolina</a>
       <a href="ohio/">Ohio</a>
+      <a href="oklahoma/">Oklahoma</a>
       <a href="oregon/">Oregon</a>
       <a href="pennsylvania/">Pennsylvania</a>
       <a href="south-carolina/">South Carolina</a>
@@ -503,6 +533,7 @@
     </div>
   </div>
 
+<!-- cam-faq:start --><section style="max-width:1160px;margin:28px auto 0;padding:0 20px"><h2 style="font-size:20px;margin:18px 0 4px">How do I see live highway cameras for my route?</h2><p style="margin:0;font-size:16px;line-height:1.6;max-width:760px">Pick a state or zoom the map to your area. Each camera shows as a dot. Tap one for its latest image from the DOT.</p><h2 style="font-size:20px;margin:18px 0 4px">Which states and provinces have live cameras here?</h2><p style="margin:0;font-size:16px;line-height:1.6;max-width:760px">45 US states and 5 Canadian provinces have cameras on this map. The provinces are British Columbia, Alberta, Manitoba, Ontario and Québec. Delaware, Maryland and West Virginia send video only.</p><h2 style="font-size:20px;margin:18px 0 4px">Where do these camera images come from?</h2><p style="margin:0;font-size:16px;line-height:1.6;max-width:760px">The images come from state and provincial DOTs. MileCheck puts them on one map.</p><h2 style="font-size:20px;margin:18px 0 4px">Why are cameras listed by mile marker?</h2><p style="margin:0;font-size:16px;line-height:1.6;max-width:760px">Mile markers show where on the highway a camera sits. A camera at mile 52 on I-90 shows the road near mile marker 52.</p></section><!-- cam-faq:end -->
 <!-- guide:start --><style>.mc-guide{text-align:left;font-weight:400;max-width:760px;margin:32px auto;padding:0 16px;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:#2a333b;font-size:16px;line-height:1.65}.mc-guide h2{font-size:22px;line-height:1.3;color:#0E1116;margin:28px 0 10px}.mc-guide h3{font-size:18px;color:#0E1116;margin:20px 0 8px}.mc-guide p{margin:0 0 14px}.mc-guide ul{margin:0 0 14px;padding-left:22px}.mc-guide li{margin:0 0 6px}.mc-guide a{color:#0B7A4B;text-decoration:underline}</style><section class="mc-guide"><h2>How to read a DOT camera image</h2>
 <p>Start with the time stamp. Most of these are still frames, and each agency refreshes them on its own schedule. Caltrans District 2, in the far north of the state, says its still images could update more often than once an hour, but the extra communication would cost more. If a time stamp is old, the camera may have lost power or its connection. District 2 says some remote sites are hard to reach in deep snow and stay down longer.</p>
 <p>A camera aimed straight at the ground may be getting cleaned. District 2 has a preset that points the lens down so operators can clear snow and rain from it.</p>
@@ -552,7 +583,7 @@
       <h2>Get MileCheck's monthly Highway Report</h2>
       <p class="mc-sub">Closures, crashes and roadwork from the state road feeds, once a month in your inbox. <a href="/blog/road-report-november-2026.html">See the November report</a>. No spam.</p>
       <div class="ml-embedded" data-form="LjADY8"></div>
-      <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Every issue has an unsubscribe link. <a href="/milecheck-privacy/" style="color:#0f6b3f">How we use your email</a></div>
+      <div class="mc-sub mc-consent" style="font-size:13px;margin:12px auto 0">One email a month. Unsubscribe any time.<br>We use your email only to send the newsletter and never sell it.<br><a href="/milecheck-privacy/" style="color:#0f6b3f;display:inline-block;padding:12px 8px">How we use your email</a></div>
     </div>
   </section>
 <!-- signup:end -->
@@ -617,6 +648,7 @@
           <li><a href="/cameras/washington/">Washington cameras</a></li>
           <li><a href="/cameras/oregon/">Oregon cameras</a></li>
           <li><a href="/cameras/california/">California cameras</a></li>
+          <li><a href="/cameras/colorado/">Colorado cameras</a></li>
           <li><a href="/cameras/utah/">Utah cameras</a></li>
           <li><a href="/cameras/idaho/">Idaho cameras</a></li>
           <li><a href="/cameras/montana/">Montana cameras</a></li>
@@ -718,7 +750,7 @@
       <div class="footer-grid">
         <div class="footer-col footer-col-brand">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="../assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
-          <p class="footer-tagline">Mile markers in all 45 US states.</p>
+          <p class="footer-tagline">Mile markers in all 50 US states.</p>
         </div>
         <div class="footer-col">
           <p class="footer-label">Get the app</p>
@@ -742,10 +774,15 @@
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera images: state DOTs, DriveBC, Ontario 511, 511 Alberta, Manitoba 511, and Transports Qu&eacute;bec via MileCheck. Aviation cams: FAA Weather Camera Program. Park webcams: National Park Service. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
@@ -781,13 +818,23 @@ if(CAM_AT)map.setView(CAM_AT,12);
 // US states + Canadian provinces (AB/BC/ON added 2026-07-12 — same Worker
 // /cameras?state= param takes province codes; QC is stream-only, no snapshots
 // to render here). Format: [minLat, minLon, maxLat, maxLon].
-const SB={"WA":[45.54,-124.85,49,-116.91],"OR":[41.99,-124.57,46.29,-116.46],"UT":[37,-114.05,42,-109.04],"MT":[44.36,-116.05,49,-104.04],"AZ":[31.33,-114.82,37,-109.04],"AL":[30.22,-88.47,35.01,-84.89],"NV":[35,-120.01,42,-114.04],"WI":[42.49,-92.89,47.08,-86.80],"NY":[40.48,-79.77,45.02,-71.86],"LA":[28.93,-94.04,33.02,-88.82],"GA":[30.36,-85.61,35,-80.84],"SC":[32.03,-83.35,35.22,-78.54],"CA":[32.5,-124.5,42,-114.1],"AK":[54.5,-170,71.5,-129.5],"SD":[42.48,-104.06,45.94,-96.43],"OH":[38.40,-84.82,42.00,-80.52],"FL":[24.40,-87.63,31.00,-80.03],"MI":[41.70,-90.42,48.30,-82.12],"BC":[48.30,-139.06,60.00,-114.03],"ON":[41.66,-95.16,56.86,-74.34],"AB":[48.99,-120.00,60.00,-110.00],"MB":[49.00,-102.00,60.00,-89.00],"ME":[43.06,-71.08,47.46,-66.95],"NH":[42.70,-72.56,45.31,-70.70],"VT":[42.73,-73.43,45.02,-71.46],"PA":[39.72,-80.52,42.27,-74.69]};
-const NAMES={MB:"Manitoba",WA:"Washington",OR:"Oregon",UT:"Utah",MT:"Montana",AZ:"Arizona",NV:"Nevada",WI:"Wisconsin",NY:"New York",LA:"Louisiana",GA:"Georgia",SC:"South Carolina",CA:"California",AK:"Alaska",SD:"South Dakota",OH:"Ohio",FL:"Florida",MI:"Michigan",BC:"British Columbia",ON:"Ontario",AB:"Alberta"};
-const AGENCY={MB:"Manitoba 511",WA:"WSDOT",OR:"ODOT",UT:"UDOT",MT:"MDT",AZ:"ADOT",NV:"NDOT",WI:"WisDOT",NY:"NYSDOT",LA:"DOTD",GA:"GDOT",SC:"SCDOT",CA:"Caltrans",AK:"AKDOT",SD:"SDDOT",OH:"OHGO",FL:"FDOT",MI:"MDOT (MiDrive)",BC:"DriveBC",ON:"Ontario 511",AB:"511 Alberta"};
+const SB={"ID":[42,-117.24,49,-111.04],"IL":[36.97,-91.52,42.51,-87.02],"WA":[45.54,-124.85,49,-116.91],"OR":[41.99,-124.57,46.29,-116.46],"UT":[37,-114.05,42,-109.04],"MT":[44.36,-116.05,49,-104.04],"AZ":[31.33,-114.82,37,-109.04],"AL":[30.22,-88.47,35.01,-84.89],"NV":[35,-120.01,42,-114.04],"WI":[42.49,-92.89,47.08,-86.8],"NY":[40.48,-79.77,45.02,-71.86],"LA":[28.93,-94.04,33.02,-88.82],"GA":[30.36,-85.61,35,-80.84],"SC":[32.03,-83.35,35.22,-78.54],"CA":[32.5,-124.5,42,-114.1],"AK":[54.5,-170,71.5,-129.5],"SD":[42.48,-104.06,45.94,-96.43],"OH":[38.4,-84.82,42.0,-80.52],"FL":[24.4,-87.63,31.0,-80.03],"MI":[41.7,-90.42,48.3,-82.12],"BC":[48.3,-139.06,60.0,-114.03],"ON":[41.66,-95.16,56.86,-74.34],"AB":[48.99,-120.0,60.0,-110.0],"MB":[49.0,-102.0,60.0,-89.0],"ME":[43.06,-71.08,47.46,-66.95],"NH":[42.7,-72.56,45.31,-70.7],"VT":[42.73,-73.43,45.02,-71.46],"PA":[39.72,-80.52,42.27,-74.69],"CO":[36.99,-109.06,41.0,-102.04],"OK":[33.62,-103.0,37.0,-94.43],"ND":[45.94,-104.05,49.0,-96.55],"RI":[41.15,-71.9,42.02,-71.12],"AR":[33,-94.62,36.5,-89.64],"CT":[40.98,-73.73,42.05,-71.79],"IN":[37.77,-88.1,41.76,-84.78],"IA":[40.37,-96.64,43.5,-90.14],"KS":[37,-102.05,40,-94.59],"KY":[36.5,-89.57,39.15,-81.96],"MA":[41.18,-73.51,42.89,-69.93],"MN":[43.5,-97.21,49,-89.6],"MO":[35.99,-95.77,40.61,-89.1],"NE":[40,-104.05,43,-95.31],"NM":[31.33,-109.05,37,-103],"NC":[33.84,-84.32,36.59,-75.46],"TN":[34.98,-90.31,36.68,-81.65],"TX":[25.84,-106.65,36.5,-93.51],"VA":[36.54,-83.68,39.47,-75.24],"NJ":[38.93,-75.56,41.36,-73.89]};
+const NAMES={ID:"Idaho",IL:"Illinois",AL:"Alabama",ME:"Maine",NH:"New Hampshire",VT:"Vermont",PA:"Pennsylvania",MB:"Manitoba",WA:"Washington",OR:"Oregon",UT:"Utah",MT:"Montana",AZ:"Arizona",NV:"Nevada",WI:"Wisconsin",NY:"New York",LA:"Louisiana",GA:"Georgia",SC:"South Carolina",CA:"California",AK:"Alaska",SD:"South Dakota",OH:"Ohio",FL:"Florida",MI:"Michigan",BC:"British Columbia",ON:"Ontario",AB:"Alberta"};
+const AGENCY={ID:"ITD",IL:"IDOT",AL:"ALDOT",ME:"MaineDOT",NH:"NHDOT",VT:"VTrans",PA:"PennDOT",MB:"Manitoba 511",WA:"WSDOT",OR:"ODOT",UT:"UDOT",MT:"MDT",AZ:"ADOT",NV:"NDOT",WI:"WisDOT",NY:"NYSDOT",LA:"DOTD",GA:"GDOT",SC:"SCDOT",CA:"Caltrans",AK:"AKDOT",SD:"SDDOT",OH:"OHGO",FL:"FDOT",MI:"MDOT (MiDrive)",BC:"DriveBC",ON:"Ontario 511",AB:"511 Alberta"};
 const sel=document.getElementById('stateSel');
-sel.onchange=()=>{const c=sel.value;
-  if(!c){map.setView([41.5,-105],4.4);return;}
-  const b=SB[c];map.flyToBounds([[b[0],b[1]],[b[2],b[3]]],{duration:.9});};
+let PICK='';
+function pickState(c,fly){
+  const o=[...sel.options].find(x=>x.value===c);
+  if(!c||!SB[c]||!o||o.disabled||o.dataset.go){return false;}
+  PICK=c;sel.value=c;const b=SB[c];
+  if(fly===false)map.fitBounds([[b[0],b[1]],[b[2],b[3]]]);else map.flyToBounds([[b[0],b[1]],[b[2],b[3]]],{duration:.9});
+  return true;}
+sel.onchange=()=>{const c=sel.value,o=sel.selectedOptions[0];
+  if(o&&o.dataset.go){location.href=o.dataset.go;return;}
+  if(!c){PICK='';map.setView([41.5,-105],4.4);return;}
+  pickState(c);};
+// /cameras/?state=OR opens on that state. Anything not in the menu is ignored.
+(function(){const q=(CAM_QS.get('state')||'').toUpperCase();if(/^[A-Z]{2}$/.test(q)&&!CAM_AT)pickState(q,false);})();
 
 const WORKER="https://api.milecheckapp.com";
 let camLayer=L.layerGroup().addTo(map);
@@ -810,7 +857,13 @@ const ROAD_RE=/^(I|US|SR|SH|WA|OR|UT|MT|AZ|AL|NV|WI|NY|LA|GA|SC|CA|SD|FL|MI|VT|N
 // AK routes are highway NAMES (Glenn Highway, Tok Cutoff) — keep highways, drop city streets.
 const AK_HWY_RE=/highway|cutoff|expressway/i;
 const FERRY_RE=/ferr/i;
+// States added to the menu 2026-12-29: route labels vary (TX-1, RT 50, blank), so keep every camera with an image.
+const ANY_ROUTE=new Set(['AR','CO','CT','IN','IA','KS','KY','MA','MN','MO','NE','NM','NC','ND','OK','RI','TN','TX','VA']);
+// The state picked in the menu, while any of it is still on the map.
+function picked(){const v=SB[PICK],b=map.getBounds();
+  return v&&b.getWest()<v[3]&&b.getEast()>v[1]&&b.getSouth()<v[2]&&b.getNorth()>v[0]?PICK:'';}
 function statesInView(){
+  if(map.getZoom()<6)return picked()?[PICK]:[];
   const b=map.getBounds(),out=[];
   for(const[c,v]of Object.entries(SB)){
     if(b.getWest()<v[3]&&b.getEast()>v[1]&&b.getSouth()<v[2]&&b.getNorth()>v[0])out.push(c);}
@@ -823,7 +876,7 @@ async function camsFor(st){
     const d=await fetch(WORKER+"/cameras?state="+st,{cache:"no-store"}).then(r=>r.json());
     const list=(d.cameras||[]).filter(cm=>
       cm.isActive!==false&&isFinite(+cm.lat)&&isFinite(+cm.lon)&&+cm.lat&&
-      cm.imageUrl&&(ROAD_RE.test((cm.route||"").trim())||FERRY_RE.test(cm.route||"")||(st==="AK"&&AK_HWY_RE.test(cm.route||"")))
+      cm.imageUrl&&(ANY_ROUTE.has(st)||ROAD_RE.test((cm.route||"").trim())||FERRY_RE.test(cm.route||"")||(st==="AK"&&AK_HWY_RE.test(cm.route||"")))
     ).map(cm=>{const ferry=FERRY_RE.test(cm.route||"");return{
       lat:+cm.lat,lon:+cm.lon,title:(cm.title||"Traffic camera").slice(0,120),
       route:(cm.route||"").trim(),mp:cm.mile,img:cm.imageUrl,st,
@@ -959,7 +1012,7 @@ function render(){
   camLayer.clearLayers();
   const bs=document.getElementById("bigStatus");
   const z=map.getZoom();
-  if(z<6){bs.className="bigstatus hint";bs.textContent="Pick a state or zoom in — cameras load at state level";
+  if(z<6&&!picked()){bs.className="bigstatus hint";bs.textContent="Pick a state or zoom in — cameras load at state level";
     document.getElementById("camRows").innerHTML=`<div class="cl-empty">Pick a state to load cameras<small>Or zoom the map into your area. Images come straight from each state DOT.</small></div>`;
     return;}
   const b=map.getBounds();
@@ -1016,7 +1069,7 @@ let busy=false;
 async function loadCams(){
   if(busy)return; busy=true;
   const z=map.getZoom();
-  if(z>=6){
+  if(z>=6||picked()){
     const sts=statesInView();
     const lists=await Promise.all(sts.map(camsFor));
     CAMS=lists.flat();

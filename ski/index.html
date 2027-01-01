@@ -19,10 +19,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
-  <script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet@1.9.4/leaflet.css">
+  <script src="/assets/vendor/leaflet@1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.css">
+  <script src="/assets/vendor/leaflet-gesture-handling@1.2.2/leaflet-gesture-handling.min.js"></script>
   <script src="/assets/plows.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Ski resort roads, live","url":"https://milecheckapp.com/ski/","description":"Road conditions to 284 ski resorts in 40 states and provinces. DOT plow trucks on the access road, cameras near the base, and closures and crashes.","isPartOf":{"@type":"WebSite","name":"MileCheck","url":"https://milecheckapp.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the count next to each resort mean?","acceptedAnswer":{"@type":"Answer","text":"The number of DOT plow trucks whose last reported position is on that resort's access road within three search radii of the base, or inside the ring around the base, right now. It comes from each state's or province's own truck feed and refreshes when you load the page. A count of zero means no truck is reporting there at the moment, not that the road has been neglected."}},{"@type":"Question","name":"Why do the Washington and Oregon resorts say no truck positions?","acceptedAnswer":{"@type":"Answer","text":"WSDOT and ODOT do not put their plows on a public feed. Their resort pages show the cameras within reach of the base and the closure and crash reports instead, and say so plainly."}},{"@type":"Question","name":"Is a plow on the road the same as the road being open?","acceptedAnswer":{"@type":"Answer","text":"No. A pin is a position a truck reported. The closure list on each page is the DOT's own word on whether the road is open, and the resort's snow report covers the mountain and the parking. The three together are the picture; none of them alone is."}}]}</script>
@@ -136,11 +136,12 @@
 
   </style>
   <!-- Shared map behavior for every Leaflet map: assets/map-kit.css + .js. Change maps there, not per page. -->
-  <link rel="stylesheet" href="/assets/map-kit.css?v=20261121b107">
-  <script src="/assets/map-kit.js?v=20261121b107" defer></script>
+  <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
+  <script src="/assets/map-kit.js?v=20261230a" defer></script>
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -162,7 +163,7 @@
 
   <link rel="stylesheet" href="/assets/ski-roads.css">
   <script defer src="/assets/ski-roads.js"></script>
-  <div class="sk-hero">
+  <div id="main-content" class="sk-hero" tabindex="-1">
 
     <div class="eyebrow"><a href="/ski/">MileCheck Ski Roads</a> 284 resorts · 40 states and provinces</div>
     <h1>Ski area road conditions</h1>
@@ -662,12 +663,18 @@
         <div class="footer-col">
           <p class="footer-label">Help &amp; legal</p>
           <ul class="footer-list">
+            <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Plow positions: state and provincial DOTs via MileCheck. A plow pin is a reported position, not a statement about the road surface. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

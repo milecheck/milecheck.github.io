@@ -1,4 +1,8 @@
 {
+ "/blog/ship-your-car-or-rent-turo-or-drive.html": {
+  "title": "Should you ship your car, rent, use Turo or drive?",
+  "desc": "Pick your two cities and see what it costs to ship your car, rent, use Turo, buy a used car there or drive, with real fares and local prices."
+ },
  "/blog/how-to-tell-what-a-tanker-truck-is-carrying.html": {
   "title": "How to tell what a tanker truck is carrying",
   "desc": "Oval tank, fuel. Rounded white tank, propane. Small round tank with rings, acid. How to read a tanker by its shape and placard number, and what to do near one."
@@ -17,6 +21,10 @@
  },
  "/blog/": {
   "title": "MileCheck blog on highway data and state DOTs"
+ },
+ "/blog/are-snow-socks-legal-instead-of-chains.html": {
+  "title": "Are snow socks legal instead of chains? State by state",
+  "desc": "Snow socks count as chains in California, Colorado, Washington, Utah and Montana if approved. Oregon, Idaho and Wyoming don’t name them. What each state says, for cars and trucks."
  },
  "/blog/carplay-approved.html": {
   "title": "Why Driving Task approval on CarPlay is rare | MileCheck",
@@ -387,7 +395,8 @@
   "title": "North Carolina Traffic Cameras on a Live NCDOT Map | MileCheck"
  },
  "/cameras/ontario/": {
-  "title": "Ontario 511 cameras and road conditions | MileCheck"
+  "title": "Ontario 511 Cameras Live | MileCheck",
+  "desc": "See live traffic cameras from Ontario 511 on a map by route and mile marker. Check Highway 401, the QEW or your own road before you drive."
  },
  "/cameras/orlando/": {
   "desc": "Watch live Orlando traffic cameras on one map, with FDOT freeway cameras across the metro, each tagged with route and mile marker. See traffic before you leave."
@@ -874,9 +883,13 @@
  "/pa/what-is-my-mile-marker/": {
   "desc": "ਹਾਈਵੇ ਦਾ mile marker ਕੀ ਹੁੰਦਾ ਹੈ ਅਤੇ ਆਪਣਾ ਨੰਬਰ ਕਿਵੇਂ ਲੱਭਣਾ ਹੈ? ਸਾਈਨ, exit ਅਤੇ GPS ਨਾਲ ਆਪਣੀ ਥਾਂ ਦੱਸਣ ਦਾ ਤਰੀਕਾ ਇੱਥੇ ਦੇਖੋ."
  },
+ "/partners/dot-corridor-program.html": {
+  "title": "How can a state DOT put its road alerts on TVs in stores along its highways? | MileCheck",
+  "desc": "MileCheck shows a DOT's own closures, chain controls, crashes and cameras on TVs in truck stops and travel plazas on its highways. The agency controls its messages and pays nothing."
+ },
  "/partners/corridor-boards.html": {
-  "title": "How can my gas station show roads on a TV? | MileCheck",
-  "desc": "Show live DOT road reports on your store's TV, with closures, crashes, chain controls and cameras for the highway outside. No charge. You supply TV and Wi-Fi."
+  "title": "How can my gas station show road conditions on a TV?",
+  "desc": "Show closures, chain rules and highway cameras on your store's TV. $9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027."
  },
  "/passes/": {
   "title": "Mountain pass cameras and road conditions | MileCheck",
@@ -918,14 +931,15 @@
   "desc": "Driving to Crystal Mountain Resort with live cameras and DOT feeds on I-5, SR 18, SR 164 and SR 410, cell coverage, and the Chinook Pass winter closure."
  },
  "/passes/donner/": {
-  "title": "Donner Pass Road Conditions and Caltrans Cameras | MileCheck",
-  "desc": "Donner Pass road conditions on I-80 from live Caltrans cameras with the mile marker, chain and traction rules, closures and snow. Check the pass before you go."
+  "title": "Donner Pass road conditions: I-80 chains, closures, cameras",
+  "desc": "I-80 over Donner Pass right now: closures, the Caltrans chain level (R1, R2 or R3), storm alerts, when the snow is worst and live cameras, each with its time."
  },
  "/passes/donner/map/": {
   "title": "Printable map of Donner Pass roads and stops | MileCheck"
  },
  "/passes/echo-summit/": {
-  "title": "Echo Summit road conditions and chains | MileCheck"
+  "title": "Echo Summit road conditions: US-50 chains and closures",
+  "desc": "US-50 over Echo Summit right now: closures, the Caltrans chain level (R1, R2 or R3), storm alerts, when the snow is worst and live cameras, each with its time."
  },
  "/passes/eisenhower/": {
   "title": "Eisenhower Tunnel road conditions and cameras | MileCheck",
@@ -1080,18 +1094,19 @@
   "desc": "Yes, you can stay up to 24 hours. The official Texas rule for cars, trucks and camping at rest areas, with its source so you can check it yourself."
  },
  "/road-conditions/": {
-  "title": "Road conditions by state, with live closures | MileCheck",
-  "desc": "Current road conditions for all 50 states, one page per state, with live DOT closures and crashes, cameras, mountain passes and interstate corridors."
+  "title": "Road conditions today by state | MileCheck",
+  "desc": "Check road conditions by state, route and mile marker. See reported closures, crashes, roadwork and cameras from live state DOT feeds for all 50 states."
  },
  "/road-conditions/alabama/": {
   "title": "Alabama road conditions, closures and cameras | MileCheck"
  },
  "/road-conditions/alaska/": {
-  "title": "Alaska road conditions, chains and closures | MileCheck",
+  "title": "Alaska 511 road conditions and cameras | MileCheck",
   "desc": "Live Alaska road conditions from AK 511, with closures and crashes by route and mile marker, chain and traction rules, and cameras. Checked every five minutes."
  },
  "/road-conditions/alberta/": {
-  "title": "Alberta road conditions closures and cameras | MileCheck"
+  "title": "Alberta Road Conditions Today | MileCheck",
+  "desc": "Check Alberta road conditions today from 511 Alberta. Highway closures, incidents, roadwork and cameras, with updates checked every five minutes."
  },
  "/road-conditions/arizona/": {
   "title": "Arizona road conditions and closures now | MileCheck",
@@ -1141,7 +1156,7 @@
   "title": "Kentucky road conditions, closures and cameras | MileCheck"
  },
  "/road-conditions/louisiana/": {
-  "title": "Louisiana road conditions and cameras | MileCheck"
+  "title": "Louisiana 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/maryland/": {
   "title": "Maryland road conditions, closures and cameras | MileCheck"
@@ -1153,7 +1168,7 @@
   "title": "Michigan road conditions, closures and cameras | MileCheck"
  },
  "/road-conditions/minnesota/": {
-  "title": "Minnesota road conditions and cameras | MileCheck"
+  "title": "Minnesota 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/mississippi/": {
   "title": "Mississippi road conditions and cameras now | MileCheck"
@@ -1162,11 +1177,11 @@
   "title": "Missouri road conditions and cameras now | MileCheck"
  },
  "/road-conditions/montana/": {
-  "title": "Montana road conditions, snow and chains | MileCheck",
+  "title": "Montana 511 road conditions and cameras | MileCheck",
   "desc": "Live Montana road conditions from MDT 511, with snow and ice reports, chain rules, closures and crashes by mile marker, cameras and passes."
  },
  "/road-conditions/nebraska/": {
-  "title": "Nebraska road conditions and cameras | MileCheck"
+  "title": "Nebraska 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/nevada/": {
   "title": "Nevada road conditions, chains and closures | MileCheck",
@@ -1199,7 +1214,7 @@
   "desc": "Live Oregon road conditions from TripCheck, with snow and ice reports, chain rules, closures and crashes by mile marker, and cameras. Checked every 5 minutes."
  },
  "/road-conditions/pennsylvania/": {
-  "title": "Pennsylvania road conditions and cameras now | MileCheck"
+  "title": "Pennsylvania 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/rhode-island/": {
   "title": "Rhode Island road conditions and closures | MileCheck"
@@ -1208,7 +1223,7 @@
   "title": "South Carolina road conditions and cameras | MileCheck"
  },
  "/road-conditions/south-dakota/": {
-  "title": "South Dakota road conditions, closures, cameras | MileCheck"
+  "title": "South Dakota 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/tennessee/": {
   "title": "Tennessee road conditions and cameras now | MileCheck"
@@ -1220,14 +1235,14 @@
   "title": "Vermont road conditions and cameras | MileCheck"
  },
  "/road-conditions/virginia/": {
-  "title": "Virginia road conditions, closures and cameras | MileCheck"
+  "title": "Virginia 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/washington/": {
   "title": "Washington road conditions, snow and chains | MileCheck",
   "desc": "Washington road conditions from WSDOT, with snow and ice reports, chain rules, closures and crashes by route and mile marker, cameras. Checked every 5 minutes."
  },
  "/road-conditions/west-virginia/": {
-  "title": "West Virginia road conditions and closures | MileCheck"
+  "title": "West Virginia 511 road conditions and cameras | MileCheck"
  },
  "/road-conditions/wisconsin/": {
   "title": "Wisconsin road conditions and cameras | MileCheck"
@@ -1674,11 +1689,7 @@
   "desc": "Live snowplow positions from state DOT truck feeds in Colorado, Utah, Indiana, Iowa, Minnesota and more. Each shows its route, mile marker and last report."
  },
  "/sponsor/": {
-  "title": "Sponsor the MileCheck Highway Report or a TV | MileCheck"
- },
- "/sponsor/boards/": {
-  "title": "How much to advertise on a truck stop road TV? | MileCheck",
-  "desc": "A corridor board sponsor slot costs $99 a month per screen. Your business shows on a live road conditions TV in a truck stop or diner. One sponsor per screen."
+  "title": "Sponsor MileCheck"
  },
  "/stadiums/american-family-field/": {
   "title": "Traffic and cameras near American Family Field | MileCheck"
@@ -1793,5 +1804,25 @@
  },
  "/cameras/british-columbia/": {
   "title": "Drive BC Cameras: Live DriveBC Highway Cameras"
+ },
+ "/cameras/idaho/": {
+  "title": "Idaho 511 Cameras Live | MileCheck",
+  "desc": "See live Idaho road cameras from 511 Idaho on a map by route and mile marker. Check snow, traffic and closures before you drive."
+ },
+ "/cameras/oregon/": {
+  "title": "ODOT Traffic Cameras in Oregon | MileCheck",
+  "desc": "See live ODOT traffic cameras across Oregon on a map by route and mile marker. Check the road, snow and closures before you drive."
+ },
+ "/road-conditions/manitoba/": {
+  "title": "Manitoba Road Conditions Today | MileCheck",
+  "desc": "Check Manitoba road conditions today from Manitoba 511. Highway closures, incidents, roadwork and cameras, with updates checked every five minutes."
+ },
+ "/mountains/rainier/roads/": {
+  "title": "Mount Rainier Road Conditions and Cameras | MileCheck",
+  "desc": "Mount Rainier road conditions with live Park Service and WSDOT cameras, closures and construction on the roads to Paradise, Longmire and Sunrise."
+ },
+ "/what-is-511/": {
+  "title": "What is 511 and how do you check road conditions?",
+  "desc": "Learn what 511 is, how to find your state's 511 road conditions and cameras, and how MileCheck uses live state DOT feeds across all 50 states."
  }
 }

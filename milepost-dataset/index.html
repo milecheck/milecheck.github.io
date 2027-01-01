@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://milecheckapp.com/milepost-dataset/#dataset","name":"MileCheck Milepost Dataset","description":"Every US highway mile marker position as CSV and GeoJSON: about 390,000 markers on about 9,050 routes in all 50 states, a monthly snapshot with a change list, and a flat yearly license from $600 a year.","url":"https://milecheckapp.com/milepost-dataset/","creator":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isAccessibleForFree":false,"spatialCoverage":{"@type":"Place","name":"United States"},"temporalCoverage":"2026-11-02/..","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"},{"@type":"DataDownload","encodingFormat":"application/geo+json","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"}],"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://milecheckapp.com/milepost-dataset/#dataset","name":"MileCheck Milepost Dataset","description":"Every US highway mile marker position as CSV and GeoJSON: about 390,000 markers on about 9,050 routes in all 50 states, a monthly snapshot with a change list, licensed by the year.","url":"https://milecheckapp.com/milepost-dataset/","creator":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isAccessibleForFree":false,"spatialCoverage":{"@type":"Place","name":"United States"},"temporalCoverage":"2026-11-02/..","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"},{"@type":"DataDownload","encodingFormat":"application/geo+json","contentUrl":"https://milecheckapp.com/milepost-dataset/milecheck-mileposts-sample-UT.zip","name":"Utah sample (CSV and GeoJSON)"}],"publisher":{"@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"},"isPartOf":{"@id":"https://milecheckapp.com/#website"}}</script>
 
 
   <style>
@@ -151,6 +151,7 @@
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
@@ -225,10 +226,10 @@
   .in-msg a{color:inherit;font-weight:700;}
   .in-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 </style>
-<main class="ds-wrap">
+<main id="main-content" class="ds-wrap" tabindex="-1">
   <div class="eyebrow"><a href="/partners/">MileCheck for business</a> &rsaquo; <a href="/api/">API</a> &rsaquo; Milepost dataset</div>
   <h1>How do I license mile marker data for all 50 states?</h1>
-  <p class="lede">Every highway mile marker position we have in the United States, as CSV and GeoJSON files you run on your own systems. It is a flat yearly license from $600 a year. There are no API calls to count, and lookups work without a cell signal.</p>
+  <p class="lede">Every highway mile marker position we have in the United States, as CSV and GeoJSON files you run on your own systems. It is licensed by the year. There are no API calls to count, and lookups work without a cell signal.</p>
   <div class="ds-btns"><a class="primary" href="/milepost-dataset/milecheck-mileposts-sample-UT.zip" download>Download the Utah sample</a><a class="ghost" href="#pricing">Pricing</a></div>
 
   <h2 id="how">How it works</h2>
@@ -298,9 +299,11 @@ UT-I_15-1-SB,UT,US,I-15,,1,mi,37.013145,-113.614777,physical
   <p>We're based in Seattle and we know the roads. MileCheck started as a phone app, and drivers, including DOT crews, have sent us feedback on it for months. When someone reports a marker in the wrong place, we check it and correct it, and the fix goes into the next file. Every row says where it came from, so you can check it yourself.</p>
   <p class="ds-small">Related questions: <a href="/mile-marker-database/">Is there a database of every highway mile marker in the US?</a> &middot; <a href="/mile-marker-api/">Is there an API that gives the mile marker for a GPS location?</a> &middot; <a href="/mile-marker-lookup-for-dispatch/">How do dispatchers find the mile marker for a caller's location?</a></p>
 
-  <h2 id="pricing">Pricing</h2>
-  <p>It is a yearly license for the files. One flat price, set by size. There are no API calls to count. Which table you use depends on who sees the mile markers. If they drive for work, use the vehicle table. If they are the public, use the app table. If you have both, you pay the higher one, not both.</p>
-  <h3>Fleets and dispatch</h3>
+  <h2 id="pricing">Mile marker data license prices</h2>
+  <p>It is one yearly license for the files. The price is set by size. There are no API calls to count. Which table you use depends on who sees the mile markers. If they drive for work, use the vehicle table. If they are the public, use the app table. If you have both, you pay the higher one, not both.</p>
+  <h3>Starter, one small fleet or one app</h3>
+  <p><b>$600 a year.</b> Download plus email help only. There is no Supported option on Starter.</p>
+  <h3>Larger fleets and dispatch</h3>
   <p>Set by the number of vehicles on your platform. There is no per-vehicle charge.</p>
   <div class="ds-tbl-wrap"><table class="ds-tbl">
     <thead><tr><th>Tier</th><th>Vehicles</th><th>Per year</th><th>With Supported</th></tr></thead>
@@ -324,8 +327,6 @@ UT-I_15-1-SB,UT,US,I-15,,1,mi,37.013145,-113.614777,physical
       <tr><td>5</td><td>More than 1,000,000</td><td class="num">Quoted</td><td class="num">Quoted</td></tr>
     </tbody>
   </table></div>
-  <h3>Starter</h3>
-  <p><b>$600 a year</b> for one small fleet or one app. Download plus email help only. There is no Supported option on Starter.</p>
   <h3>Supported</h3>
   <p>Same files, plus help from a person. Supported adds 25% of your tier price. There is no minimum, and the most it adds is $4,000. For fleets it adds $625, $1,000, $1,375 or $1,750. For apps it adds $188, $438, $1,000 or $2,000.</p>
   <p>On plans priced under $4,000 (fleet tier 1, app tiers 1 and 2), Supported is email help only, with a reply within 2 business days. On plans of $4,000 and up, Supported also includes:</p>
@@ -727,10 +728,15 @@ UT-I_15-1-SB,UT,US,I-15,,1,mi,37.013145,-113.614777,physical
             <li><a href="/data-sources/">Data sources</a></li>
             <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
             <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
+            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/accessibility/">Accessibility</a></li>
           </ul>
         </div>
       </div>
       <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

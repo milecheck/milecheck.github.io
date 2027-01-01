@@ -10,7 +10,7 @@ function run(){if(!window.L)return;document.querySelectorAll('.xw').forEach(func
   var c=box.dataset.corridor,name=box.dataset.name,el=box.querySelector('.xw-map'),st=box.querySelector('.xw-st');
   var m=L.map(el,{scrollWheelZoom:false});L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri'}).addTo(m);
   fetch('/data/christmas-corridor-lines.json').then(function(r){return r.json()}).then(function(L5){
-    var pl=L.polyline(L5[c],{color:'#0f7a4f',weight:4,opacity:.9}).addTo(m);m.fitBounds(pl.getBounds(),{padding:[16,16]});
+    var pl=L.polyline(L5[c],{color:'#0f7a4f',weight:4,opacity:.9}).addTo(m);var v=(box.dataset.view||'').split(',').map(Number);m.fitBounds(v.length===4?[[v[0],v[1]],[v[2],v[3]]]:pl.getBounds(),{padding:[16,16]});
     return fetch('/data/holiday-winter-alerts.json',{cache:'no-cache'})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
     if(Date.now()-new Date(j.updated)>6*3600e3){st.innerHTML='<b>Winter alerts are not up to date right now.</b> Check '+SRC+' before you leave.<br><small>Last read '+stamp(j.updated)+'.</small>';return}
     var A=j.alerts.filter(function(a){return a.corridors.indexOf(c)>-1});
