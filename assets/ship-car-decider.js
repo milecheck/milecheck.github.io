@@ -140,7 +140,7 @@
       list = [['Lost when you sell it', x.lose], ['Tax, title and registration', x.fees], ['Insurance', x.ins], flights];
       time = 'You need ' + usd(r.in.buy) + ' up front. You get most of it back if the car sells for what we guessed.';
     } else {
-      list = [[k === 'rent' ? 'Rental car, ' + plural(i.days, 'day') + ' at ' + usd(i.rent) : 'Turo car, with fee and protection', x.car], flights];
+      list = [[k === 'rent' ? 'Rental car, ' + plural(i.days, 'day') + ' at ' + usd(i.rent) : 'Turo car, ' + plural(i.days, 'day') + ' at ' + usd(i.turo) + (i.days >= MONTH ? (i.turoOff > 0 ? ' less ' + i.turoOff + '%' : '') : ' plus a ' + i.turoFee + '% fee') + ', plus protection', x.car], flights];
       time = k === 'rent' && r.in.days >= MONTH ? 'Ask about a monthly price. It can be lower than this.' : '';
     }
     if (k === 'turo' && i.days >= MONTH && i.turoOff > 0) time = 'This counts ' + i.turoOff + '% off for a month or more, which Turo suggests to owners. The owner decides.';
