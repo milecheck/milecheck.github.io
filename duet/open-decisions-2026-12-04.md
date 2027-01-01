@@ -40,7 +40,7 @@ Merged since Dec 31, 5 PM (mostly Desktop's own): #269 (car shipping article; op
 15. **#302** Ask Roy box drops the line about checking signs (3 files now). **Ready, no pick.** Draft, waiting for Leah to merge. Conflict cleared, clean with main, checks pass. The 14 Oregon and Washington road conditions pages were taken out of it: the Pass status refresh (every 3 hours) gives them the shorter line after merge.
 16. **#363** New article: Pokémon Go's photo map vs. a mile marker (10 files). Clean, checks pass. **Her picks inside** (three: title; the one sentence about military drones; a related link from two older articles). Its notes expect conflicts in the blog list, search index and sitemap if other articles merge first; clean today.
 17. **#364** Mockup only: send us a mile marker photo. **Don't merge.** **Her picks inside** (eight). The privacy wording has to be live before any photo is taken. My suggestion, not approved: ask for photos by email for a month before building an upload page (asked in the Duet chat, unanswered). Waiting: whether "GSX data" meant GPX drive files (asked in her main chat). Nothing is built.
-18. **#122** Two pages count views once in Analytics. **Unfinished:** since Jan 1 it conflicts with main on its 2 pages (What highway am I on, What mile marker am I at). Redo on main, then **ready, no pick.**
+18. **#122** Two pages count views once in Analytics (2 files). Redone on main Jan 1: clean, checks pass. **Ready, no pick.**
 19. **#123** California message signs no longer mark their own spot "Closed". **Ready, no pick**, but **unfinished**: conflicts on 390 files. Redo its two changes on main and regenerate.
 20. **#274** Mockup: road boards that work on a phone. **Her picks inside** (five small ones). Build only on her yes.
 21. **#286** Camera map and Roy camera mockups. **Nothing left to merge: hers to close.** Checked 2:00 PM: no file differs from main; the fixes and nearly all nine picks went live through #290. Leftovers, so they aren't lost: the camera page still says "45 US states" (the feeds had cameras for 49 on Dec 29); the New Jersey road conditions title still says "cameras" though New Jersey has none (also in `data/seo-meta.json`); no camera pages yet for Hawaii, Mississippi, North Dakota, Rhode Island and Wyoming, if wanted; pick 3 (do camera questions use up one of Roy's 5) is unchecked, in the Worker; Roy's Oklahoma link could go to Oklahoma's own page; a look at the camera page on a real iPhone. Keep branch `claude/roy-camera-shots` while the pictures are needed.
@@ -187,6 +187,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Jan 1, 12:15 PM Pacific: #122 redone on main, clean, checks pass.
 
 Jan 1, 2027, 12:10 PM Pacific: main at `4a70bc6972`. 29 PRs merged since Dec 31, 5 PM, including #269 and Desktop's board work (#331 folds in #314 and #276, both now hers to close). New: #348, #363, #364, and Desktop's own #329, #334, #338, #349, #350, #358, #360. #299 and #122 now conflict with main and need redoing. The First and Then items not marked unfinished merge cleanly in order.
 
