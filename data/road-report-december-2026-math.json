@@ -585,7 +585,9 @@
    "crashRank": 47,
    "closure": 16,
    "closureRank": 28,
-   "stories": [],
+   "stories": [
+    "mb"
+   ],
    "coverageDays": 31
   },
   "MD": {
@@ -1766,6 +1768,10 @@
    "ok": true
   },
   {
+   "name": "Top three crash states are Alabama, Florida and Virginia",
+   "ok": true
+  },
+  {
    "name": "AL: the top crash road count is at most the state's crash count",
    "ok": true
   },
@@ -1813,6 +1819,16 @@
    "date": "Dec. 13 and 20",
    "place": "Eagle Pass, Texas, and Tecate, California",
    "sources": [],
+   "data": null
+  },
+  {
+   "id": "mb",
+   "date": "Dec. 18 and 19",
+   "place": "Highway 83, Shell River bridge near Inglis, Manitoba",
+   "sources": [
+    "https://www.ctvnews.ca/winnipeg/article/shell-river-bridge-reopened-following-summer-rainfall-closure/",
+    "https://www.cbc.ca/news/canada/manitoba/highway-83-bridge-reopens-heavy-rain-9.7468359"
+   ],
    "data": null
   },
   {
@@ -1869,7 +1885,8 @@
    "date": "Dec. 30 to Jan. 2",
    "place": "I-80 and US-50, Sierra Nevada, California",
    "sources": [
-    "/blog/new-years-eve-2026.html"
+    "/blog/new-years-eve-2026.html",
+    "https://southtahoenow.com/12/31/2026/us50-reopens-over-echo-summit"
    ],
    "data": "California ranks 1st of 53 states and provinces for closure alerts in December. That is the highest of any state."
   }
