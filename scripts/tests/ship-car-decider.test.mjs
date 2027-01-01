@@ -110,3 +110,16 @@ test('the article keeps the sky look and has one app prompt', () => {
   assert.equal(page.split('class="sky-band"').length, 2);
   assert.equal(page.split('class="article-cta"').length, 2);
 });
+
+test('a small town: airport miles cost gas on every choice but driving, and the bills still add up', () => {
+  const far = { miles: 2513, fly: 208, rent: 67, turo: 57, days: 14 }, a = calc(far), b = calc({ ...far, air: 223 });
+  const gas = 223 * 2 * DEFAULTS.gas / DEFAULTS.mpg;
+  assert.equal(b.options.drive.cost, a.options.drive.cost);
+  for (const k of ['ship', 'rent', 'turo', 'buy']) {
+    const o = b.options[k];
+    assert.ok(Math.abs(o.cost - a.options[k].cost - gas) < 0.01, k);
+    assert.ok(Math.abs(Object.entries(o).reduce((t, [n, v]) => t + (n === 'cost' ? 0 : v), 0) - o.cost) < 0.01, k);
+  }
+  assert.ok(b.tips.driveRent <= a.tips.driveRent);
+  assert.match(page, /id="d-road"/);
+});

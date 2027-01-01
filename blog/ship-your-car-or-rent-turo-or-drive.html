@@ -79,7 +79,7 @@
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 <script src="/assets/ship-car-data.js?v=20270101-2" defer></script>
-<script src="/assets/ship-car-decider.js?v=20270101-3" defer></script>
+<script src="/assets/ship-car-decider.js?v=20270101-4" defer></script>
 <!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/sky-article.css?v=20270101-4"><!-- /sky:head -->
 </head>
 <body>
@@ -124,7 +124,7 @@
         <p class="article-answer"><strong>Short answer: driving your own car usually costs the least.</strong> If you’re going more than about 1,500 miles each way for a month or less, it can cost less to fly and use Turo or rent a car. Shipping costs more than driving, but it saves you days on the road.</p>
 
         <h2>What will your trip cost?</h2>
-        <p>Pick where you’re leaving from and where you’re going. If your city isn’t listed, pick the closest one.</p>
+        <p>Pick where you’re leaving from and where you’re going. If your town isn’t listed, pick the closest city, then open “Not in a listed city?” to fix the miles.</p>
         <section class="decider" id="decider" aria-label="Ship, rent, Turo, buy or drive calculator">
           <div class="dc-grid">
             <div class="dc-wide"><label for="d-from">From<select id="d-from"><option value="">Pick a city</option></select></label></div>
@@ -137,6 +137,13 @@
             <label for="d-gas">Gas, $ a gallon<input id="d-gas" type="number" inputmode="decimal" min="0" step="any" value="3.33" max="15"></label>
             <label for="d-pay">Car payment, $ a month<input id="d-pay" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
           </div>
+          <details class="dc-more"><summary>Not in a listed city?</summary>
+            <div class="dc-grid">
+              <label for="d-road">Your driving miles, each way<input id="d-road" type="number" inputmode="decimal" min="0" step="any" value="" max="6000" placeholder="From the cities"></label>
+              <label for="d-air">Miles to and from airports, each way<input id="d-air" type="number" inputmode="decimal" min="0" step="any" value="0" max="1000"></label>
+            </div>
+            <p style="margin-top:10px">For the airport miles, add home to the airport and the airport to where you’re staying. Airport parking isn’t counted.</p>
+          </details>
           <p class="dc-miles" id="dc-miles" aria-live="polite">Pick both cities to see the costs.</p>
           <div id="dc-out" hidden>
             <p class="dc-best" id="dc-best" aria-live="polite"></p>
