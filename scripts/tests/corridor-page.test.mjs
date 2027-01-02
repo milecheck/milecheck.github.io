@@ -33,3 +33,8 @@ test('the demo shows v7 boards that exist, and every linked board still opens', 
   for (const id of ids) assert.ok(fs.existsSync(`boards/${id}.html`), id);
   assert.match(ids[0], /-v7$/);
 });
+test('the recording shows the cameras first, with the ODOT credit, and can be paused', () => {
+  assert.match(main, /<video id="cb-loop" poster="\/video\/store-board-screens\.webp"[^>]* muted loop playsinline/); assert.match(main, /Cameras courtesy of ODOT/); assert.match(main, /id="cb-play"/);
+  for (const f of ['store-board-screens.mp4', 'store-board-screens.webp']) assert.ok(fs.statSync(`video/${f}`).size < 900000, f);
+  assert.match(html, /prefers-reduced-motion/);
+});

@@ -3,7 +3,7 @@
 // board's place, cameras and alert rules word for word and puts the new screens around them. Run it again after a board changes.
 //   node scripts/glass-boards.mjs          write      node scripts/glass-boards.mjs --check   fail if one is out of date
 import fs from 'node:fs';
-const V = '20270101-8';
+const V = '20270101-9';
 export const BOARDS = {
   'sr410-enumclaw': { title: 'SR 410 Enumclaw', sub: 'Enumclaw to Crystal Mountain', qr: '/passes/crystal-mountain/',
     main: { feed: 'Crystal to Greenwater SR 410', name: 'Greenwater to Crystal', mm: 'MM 46 to 57', mp: [46, 57], at: [47.0731, -121.5779] },
@@ -15,7 +15,8 @@ export const BOARDS = {
     main: { feed: 'Stevens Pass US 2', name: 'Stevens Pass', mm: 'MM 64', mp: [64, 64], at: [47.7452, -121.0903] },
     near: [{ feed: 'Snoqualmie Pass I-90', name: 'I-90 Snoqualmie' }, { feed: 'Blewett Pass US 97', name: 'US 97 Blewett' }, { feed: 'White Pass US 12', name: 'US 12 White Pass' }] },
   // Oregon reports stretches of road, some of them once per direction. With two names, the board shows the worse report.
-  'i84-gorge': { title: 'I-84 Columbia Gorge', sub: 'Troutdale to Rufus', qr: '/road-conditions/oregon/i-84/', around: 'nearby stretches',
+  'i84-gorge': { title: 'I-84 Columbia Gorge', sub: 'Troutdale to Rufus', skip7: ['Celilo'], // that camera is black at night
+    qr: '/road-conditions/oregon/i-84/', around: 'nearby stretches',
     main: { feed: 'CASCADE LOCKS - HOOD RIVER', name: 'West of Hood River', mm: 'MM 44 to 64', mp: [44, 64], at: [45.6879, -121.7019] },
     near: [{ feed: 'TROUTDALE - CASCADE LOCKS', name: 'West of Cascade Locks' }, { feed: 'HOOD RIVER - THE DALLES', name: 'Hood River to The Dalles' }, { feed: 'THE DALLES - RUFUS', name: 'The Dalles to Rufus' }] },
   'i84-pendleton': { title: 'I-84 Pendleton', sub: 'Hermiston to La Grande', qr: '/passes/cabbage-hill/', around: 'nearby stretches',
@@ -30,11 +31,12 @@ export const BOARDS = {
 };
 const one = (s, re, what, f) => { const m = s.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')); if (!m || m.length !== 1) throw new Error(`${f}: ${m ? m.length : 0} of ${what}`); return re.exec(s); };
 // Boards that also get a draft in the v7 look, as /boards/<name>-v7.html. Same data, one more stylesheet.
-export const V7 = ['sr410-enumclaw', 'i90-snoqualmie', 'i84-pendleton'];
+export const V7 = ['sr410-enumclaw', 'i90-snoqualmie', 'i84-pendleton', 'i84-gorge'];
 export function build(name, v7) {
   const f = `boards/${name}.html`, s = fs.readFileSync(f, 'utf8'), g = BOARDS[name];
   let cfg = one(s, /<script>\n(\/\/ [^\n]*demo board[\s\S]*?)function resolveLocation/, 'place settings', f)[1];
   cfg = cfg.replace('pastTurn:{', 'pastTurn:{pass:"Chinook Pass",');
+  if (v7) for (const n of g.skip7 || []) cfg = cfg.replace(one(cfg, new RegExp(`^ *\\{name:"${n}",.*\\n`, 'm'), `camera ${n}`, f)[0], '');
   let rules = one(s, /(function cleanTxt[\s\S]*?)async function poll\(\)/, 'alert rules', f)[1].split('\n').filter((l) => !/^document\./.test(l)).join('\n');
   let map = one(s, /const now = Date\.now\(\) \/ 1e3;\n\s*const alerts = ([\s\S]*?)\.filter\(Boolean\);/, 'alert list', f)[1];
   if (map.split('kind: "alert",').length !== 2) throw new Error(`${f}: alert shape changed`);

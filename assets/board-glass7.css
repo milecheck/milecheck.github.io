@@ -21,4 +21,4 @@
 .bright .cam div{background:rgba(12,40,80,.10)}
 /* three banners: road, chains, delay */
 .ban .bl{padding:0 30px}.ban .bl b{font-size:42px}.ban .bl.long b{font-size:35px}.ban .bl.xlong b{font-size:29px}.ban .bl span{font-size:25px}.bl+.bl{margin-left:24px}
-#s2 .side .blk{font-size:25px;max-width:310px;min-width:190px}#rows .nm i{font-size:25px}
+#s2 .side .blk{font-size:25px;max-width:310px;min-width:190px}#s2 .side .nm b{font-size:33px;white-space:normal}#s2 .side .nm{padding-right:14px}#rows .nm i{font-size:25px}

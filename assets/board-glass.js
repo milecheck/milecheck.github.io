@@ -171,7 +171,7 @@
   }
 
   var n = hold || 1, lines = P.services.filter(function (s) { return s.house; }), li = 0;
-  function show() { for (var i = 1; i < 4; i++) $("s" + i).className = "scr" + (i === n ? " on" : ""); $("ttl").textContent = [G.title, G.nosurf ? "Closures and crashes" : "Closures and chain rules", "Cameras and weather"][n - 1]; $("sub").textContent = [G.sub, G.title + (G.nosurf ? "" : " and " + (G.around || "nearby passes")), "Live views along " + P.route][n - 1]; }
+  function show() { for (var i = 1; i < 4; i++) $("s" + i).className = "scr" + (i === n ? " on" : ""); $("ttl").textContent = [G.title, G.nosurf ? "Closures and crashes" : "Closures and chain rules", "Cameras and weather"][n - 1]; $("sub").textContent = [G.sub, G.title + (G.nosurf ? "" : " and " + (G.around || "nearby passes")), "Live views along " + P.route + (P.dot === "ODOT" ? ". Cameras courtesy of ODOT" : "")][n - 1]; }
   function host() { $("line").textContent = lines.length ? lines[li++ % lines.length].name : ""; }
   function fit() { var k = Math.min(innerWidth / 1920, innerHeight / 1080), t = $("tv"), h = +new Date().toLocaleString("en-US", { hour: "numeric", hourCycle: "h23", timeZone: TZ }); t.style.transform = "translate(" + (innerWidth - 1920 * k) / 2 + "px," + (innerHeight - 1080 * k) / 2 + "px) scale(" + k + ")"; t.className = look === "bright" || look !== "dark" && h >= 7 && h < 17 ? "bright" : ""; }
   document.title = "MileCheck board, " + G.title;

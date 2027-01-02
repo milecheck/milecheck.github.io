@@ -36,7 +36,7 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-13"><!-- /sky:head -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/corridor-page.css?v=20270101-14"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -70,8 +70,10 @@
     <div class="cb-cols">
       <div class="cb-side">
         <div class="cb-demo" id="demo">
-          <div class="cb-frame" id="cb-frame"><iframe id="cb-board" title="Live demo of a MileCheck store board" width="1280" height="720" tabindex="-1" scrolling="no"></iframe></div>
-          <div class="cb-pick"><label for="cb-road">Pick your highway</label><select id="cb-road"></select><a id="cb-open" href="/boards/i90-snoqualmie-v7.html" target="_blank" rel="noopener">Full screen</a></div>
+          <div class="cb-frame" id="cb-frame"><video id="cb-loop" poster="/video/store-board-screens.webp" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Recording of a store board on I-84 in Oregon. It changes between highway cameras, weather and road alerts."><source src="/video/store-board-screens.mp4" type="video/mp4"></video><iframe id="cb-board" title="Live demo of a MileCheck store board" width="1280" height="720" tabindex="-1" scrolling="no" hidden></iframe></div>
+          <div class="cb-screens" id="cb-screens" role="group" aria-label="Board screens"><button type="button" data-t="0" aria-pressed="true">Cameras</button><button type="button" data-t="5" aria-pressed="false">Weather</button><button type="button" data-t="10" aria-pressed="false">Road alerts</button><button type="button" id="cb-play" class="cb-play" aria-label="Pause"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button></div>
+          <p class="cb-pk" id="cb-rec">The board changes screens by itself. Recorded January 1 on I-84 in Oregon. Cameras courtesy of ODOT.</p>
+          <div class="cb-pick"><label for="cb-road">Pick your highway</label><select id="cb-road"></select><a id="cb-open" href="/boards/i84-gorge-v7.html?mp=105" target="_blank" rel="noopener">Full screen</a></div>
           <p class="cb-pk">Pick a road to see its live board. Don't see yours? We'll build it.</p>
         </div>
         <div class="cb-how">
@@ -312,10 +314,10 @@
     var BOARDS = [
       ['i90-snoqualmie-v7', 'I-90 Snoqualmie Pass, Washington'],
       ['sr410-enumclaw-v7', 'SR 410 Enumclaw, Washington'],
-      ['i84-pendleton-v7', 'I-84 Pendleton, Oregon']
+      ['i84-pendleton-v7', 'I-84 Pendleton, Oregon'],
+      ['i84-gorge-v7', 'I-84 Columbia Gorge, Oregon']
     ];
     var LINKED = [
-      ['i84-gorge-glass', 'I-84 Columbia Gorge, Oregon'],
       ['i84-baker-city-glass', 'I-84 La Grande to Ontario, Oregon'],
       ['us2-stevens-pass-glass', 'US 2 Stevens Pass, Washington'],
       ['i17-black-canyon-glass', 'I-17 Black Canyon City, Arizona'],
@@ -343,10 +345,21 @@
       return '/boards/' + id + '.html' + (qs ? '?' + qs : '');
     }
     function fit(){ frame.style.transform = 'scale(' + box.clientWidth / 1280 + ')'; }
-    function show(id){ board = id; frame.src = boardUrl(id); $('cb-open').href = boardUrl(id); pick.value = id; }
+    function show(id){ loop.pause(); loop.hidden = $('cb-screens').hidden = $('cb-rec').hidden = true; frame.hidden = false; board = id; frame.src = boardUrl(id); $('cb-open').href = boardUrl(id); pick.value = id; }
     BOARDS.forEach(function(b){ pick.add(new Option(b[1], b[0])); });
     pick.addEventListener('change', function(){ show(pick.value); if (window.gtag) gtag('event', 'board_tab', { board: board }); });
-    addEventListener('resize', fit); addEventListener('load', fit); fit(); show(board);
+    addEventListener('resize', fit); addEventListener('load', fit); fit();
+    // The recording shows first. A store's own link, or a pick from the list, opens the live board in its place.
+    var loop = $('cb-loop'), play = $('cb-play'), tabs = [].slice.call($('cb-screens').querySelectorAll('[data-t]'));
+    var ICON = { Pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', Play: 'M8 5v14l11-7z' };
+    function mark(){ var n = Math.min(2, Math.floor((loop.currentTime + .25) / 5) % 3); tabs.forEach(function(b, i){ b.setAttribute('aria-pressed', i === n); }); }
+    function face(){ var t = loop.paused ? 'Play' : 'Pause'; play.setAttribute('aria-label', t); play.querySelector('path').setAttribute('d', ICON[t]); }
+    function start(){ var p = loop.play(); if (p && p.catch) p.catch(face); }
+    tabs.forEach(function(b){ b.addEventListener('click', function(){ loop.pause(); loop.currentTime = +b.getAttribute('data-t') + 1; if (window.gtag) gtag('event', 'board_screen', { screen: b.textContent }); }); });
+    play.addEventListener('click', function(){ if (loop.paused) start(); else loop.pause(); });
+    ['timeupdate', 'seeked'].forEach(function(e){ loop.addEventListener(e, mark); }); ['play', 'pause'].forEach(function(e){ loop.addEventListener(e, face); }); face();
+    if (q.get('board') || venue) show(board);
+    else { pick.add(new Option('Choose a highway', ''), 0); pick.value = ''; pick.options[0].disabled = true; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) start(); }
     if (window.ResizeObserver) new ResizeObserver(fit).observe(box); // the box can change size when the window does not
 
     if (venue) $('cb-store').value = venue;
