@@ -110,9 +110,7 @@
     var variant = ls('mc_support_variant');
     if (variant !== 'A' && variant !== 'B') { variant = Math.random() < 0.5 ? 'A' : 'B'; ls('mc_support_variant', variant); }
     var card = null, tab = null, fab = null, kind = '';
-    var QUIET = 20000;
     function mapPage() { return !!D.querySelector('.leaflet-container, #map'); }
-    function blocked() { return !!(D.fullscreenElement || D.querySelector('.lightbox.open, [data-fullscreen="true"]')); }
 
     // Left tab: the founder note. Right: Roy with a chat bubble, for Ask Roy.
     function addCorners() {
@@ -288,15 +286,14 @@
       track('support_inline_click', { where: a.getAttribute('data-mc-support') });
       openSupport(false);
     });
-    // Finder pages: the note may open after a result, from the tab's spot, never over another panel
-    // and never in the first 20 seconds.
-    var t0 = Date.now();
+    // Finder pages: after a result, one quiet line under the answer. It used to open the note over the answer by itself
+    // (757 opens in 28 days, no taps on an amount since 12/18), and nothing opens on its own (Leah 12/18).
     W.addEventListener('mc:found', function () {
-      if (W.__mcFound || !storageOk || age('mc_support_dismissed') < 30 * DAY || ss('mc_support_shown')) return; W.__mcFound = 1;
-      setTimeout(function () {
-        if (card || blocked()) return;
-        FINDER = true; track('support_finder_open'); ss('mc_support_shown', '1'); openSupport(true);
-      }, Math.max(3000, QUIET - (Date.now() - t0)));
+      var box = D.querySelector('.mk-box');
+      if (!box || D.querySelector('.mcs-line') || age('mc_support_paid') < 30 * DAY) return;
+      FINDER = true;
+      box.parentNode.insertBefore(el('<p class="mcs-line" style="margin:12px 4px;font-size:15px;line-height:1.5">I run MileCheck on my own. <a href="' + LINKS[3] + '" data-mc-support="finder" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline">Chip in to keep it online</a></p>'), box.nextSibling);
+      track('support_line_view', { variant: variant });
     });
     addCorners();
   }
