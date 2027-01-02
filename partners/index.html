@@ -4,17 +4,14 @@
 <script id="mc-ts-head">try{var s=localStorage.getItem('mc-ts');if(s==='1'||s==='2')document.documentElement.setAttribute('data-ts',s)}catch(e){}</script><link rel="stylesheet" href="/assets/text-size.css">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-
-
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MileCheck for business: mile marker API, data license, fleet tools</title>
+  <title>Which MileCheck product fits your business?</title>
 <!-- ga4 --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CDMSB5630W"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-CDMSB5630W',{anonymize_ip:true});gtag('config','G-N6RV0JRT8E',{anonymize_ip:true});function mcOut(h){try{return new URL(h,location.href).hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/apps\.apple\.com|play\.google\.com|testflight\.apple\.com/.test(h)){gtag('event','store_click',{store:/apple/.test(h)?'app_store':'google_play',page_path:location.pathname});}else if(/^https?:/.test(h)&&mcOut(h)){gtag('event','outbound_click',{link_url:h,page_path:location.pathname});}},{capture:true});</script><!-- /ga4 -->
-  <meta name="description" content="Five ways to work with MileCheck: the mile marker lookup API, the mile marker data license, fleet tools on Geotab, corridor boards for truck stops, and advertising.">
+  <meta name="description" content="License mile marker data for all 50 states and Canada, add mile markers to your fleet, put a road board on your store TV, or sponsor MileCheck.">
 
-  <meta property="og:title" content="MileCheck for business: mile marker API, data license, fleet tools">
-  <meta property="og:description" content="Five ways to work with MileCheck: the mile marker lookup API, the mile marker data license, fleet tools on Geotab, corridor boards for truck stops, and advertising.">
+  <meta property="og:title" content="Which MileCheck product fits your business?">
+  <meta property="og:description" content="License mile marker data for all 50 states and Canada, add mile markers to your fleet, put a road board on your store TV, or sponsor MileCheck.">
   <meta property="og:image" content="https://milecheckapp.com/images/og-banner-light.png">
   <meta property="og:url" content="https://milecheckapp.com/partners/">
   <meta property="og:type" content="website">
@@ -22,443 +19,20 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@milecheckapp">
-  <meta name="twitter:title" content="MileCheck for business: mile marker API, data license, fleet tools">
-  <meta name="twitter:description" content="Five ways to work with MileCheck: the mile marker lookup API, the mile marker data license, fleet tools on Geotab, corridor boards for truck stops, and advertising.">
+  <meta name="twitter:title" content="Which MileCheck product fits your business?">
+  <meta name="twitter:description" content="License mile marker data for all 50 states and Canada, add mile markers to your fleet, put a road board on your store TV, or sponsor MileCheck.">
   <meta name="twitter:image" content="https://milecheckapp.com/images/og-banner-light.png">
 
-  <meta name="keywords" content="highway mile marker app, milepost app, live state DOT feeds, road conditions app, iOS mile marker, Android mile marker, Seattle bridge alerts, drawbridge notifications, truck driver navigation, milepost GPS, highway navigation, road alert app, mile marker locator, DOT traffic alerts">
   <meta name="application-name" content="MileCheck">
   <meta name="apple-itunes-app" content="app-id=6759212851">
 
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 
-  <style>
-
-    /* ENTERPRISE PAGE — calmer, more precise than consumer page */
-    body.enterprise { background: #FAFAFA; }
-
-    .ent-hero {
-      padding: 84px 0 68px;
-      background: #FFFFFF;
-      border-bottom: 1px solid #E5E5E5;
-    }
-    .ent-hero h1 {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      line-height: 1.15;
-      color: #000;
-      margin-bottom: 28px;
-      max-width: 700px;
-    }
-    .ent-hero-sub {
-      font-size: 19px;
-      line-height: 1.6;
-      color: #525252;
-      max-width: 780px;
-      margin-bottom: 36px;
-    }
-    .ent-hero-sub strong { color: #000; font-weight: 600; }
-    .ent-hero-cta {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
-      font-weight: 600;
-      color: #00C880;
-      border-bottom: 1px solid #00C880;
-      padding-bottom: 3px;
-      text-decoration: none;
-    }
-    .ent-hero-cta:hover { opacity: 0.8; }
-
-    /* Sections */
-    .ent-section {
-      padding: 30px 0;
-      border-bottom: 1px solid #E5E5E5;
-      background: #FFFFFF;
-    }
-    .fit-wrap{overflow-x:auto;margin-top:24px;-webkit-overflow-scrolling:touch;}
-    .fit-table{border-collapse:collapse;width:100%;min-width:720px;font-size:14.5px;line-height:1.5;background:#fff;}
-    .fit-table th,.fit-table td{border:1px solid #E5E5E5;padding:12px 14px;text-align:left;vertical-align:top;}
-    .fit-table thead th{background:#0E1116;color:#fff;font-weight:700;}
-    .fit-table tbody th{font-weight:700;color:#000;white-space:nowrap;}
-    .fit-table a,.fit-note a{color:#00A86B;font-weight:700;}
-    .fit-note{margin-top:16px;font-size:16px;line-height:1.6;max-width:760px;}
-    .ent-section-alt {
-      background: #FAFAFA;
-    }
-    .ent-section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #999;
-      margin-bottom: 24px;
-    }
-    .ent-section h2 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-      color: #000;
-      margin-bottom: 32px;
-      max-width: 760px;
-    }
-    .ent-section-intro {
-      font-size: 17px;
-      line-height: 1.65;
-      color: #525252;
-      max-width: 720px;
-      margin-bottom: 48px;
-    }
-
-    /* Three-layer infrastructure block */
-    .infra-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: #E5E5E5;
-      border: 1px solid #E5E5E5;
-      margin-top: 8px;
-    }
-    .infra-cell {
-      background: #fff;
-      padding: 36px 28px;
-    }
-    .infra-cell-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: #999;
-      margin-bottom: 14px;
-    }
-    .infra-cell h3 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-      color: #000;
-    }
-    .infra-cell p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #525252;
-    }
-    .infra-cell p code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      background: #F4F4F4;
-      padding: 1px 5px;
-      border-radius: 2px;
-      color: #000;
-    }
-
-    /* Why it matters block */
-    .why-content {
-      max-width: 800px;
-    }
-    .why-content p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: #525252;
-      margin-bottom: 18px;
-    }
-    .why-content p strong { color: #000; font-weight: 600; }
-    .why-content ul {
-      list-style: none;
-      margin: 24px 0;
-      padding: 0;
-    }
-    .why-content ul li {
-      font-size: 15px;
-      line-height: 1.6;
-      color: #525252;
-      padding: 14px 0 14px 24px;
-      border-bottom: 1px solid #E5E5E5;
-      position: relative;
-    }
-    .why-content ul li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: #00C880;
-      font-weight: 700;
-    }
-
-    /* Audience-fit grid */
-    /* B2B "Who we talk to" segment cards (2026-07-05 redesign) */
-    .seg-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
-    .seg-card { position:relative; background:#fff; border:1px solid #E5E5E5; border-radius:14px; padding:26px 26px 24px; transition:border-color .15s, transform .15s; }
-    .seg-card:hover { border-color:#0E1116; transform:translateY(-2px); }
-    .seg-num { position:absolute; top:22px; right:24px; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:#C8CDD3; letter-spacing:1px; }
-    .seg-card:hover .seg-num { color:#00C880; }
-    .seg-ico { width:38px; height:38px; border-radius:10px; background:#F3FAF6; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
-    .seg-card h4 { font-size:17px; font-weight:800; letter-spacing:-0.01em; margin:0 0 10px; }
-    .seg-quote { font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; color:#0E1116; background:#F7F7F4; border-left:3px solid #00C880; border-radius:0 8px 8px 0; padding:8px 12px; margin:0 0 12px; }
-    .seg-card p.seg-body { font-size:14px; line-height:1.6; color:#525252; margin:0; }
-    .seg-card p.seg-body strong { color:#0E1116; }
-    .seg-cta { background:#0E1116; border-color:#0E1116; display:flex; flex-direction:column; justify-content:center; }
-    .seg-cta h4 { color:#fff; font-size:19px; }
-    .seg-cta p { color:#B9C0C7; font-size:14px; line-height:1.6; margin:0 0 16px; }
-    .seg-cta a.seg-btn { align-self:flex-start; background:#00C880; color:#06110C; font-weight:800; font-size:14px; padding:10px 18px; border-radius:10px; text-decoration:none; }
-    .seg-cta a.seg-btn:hover { background:#00B473; }
-    @media (max-width:760px){ .seg-grid { grid-template-columns:1fr; } }
-    .audience-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1px;
-      background: #E5E5E5;
-      border: 1px solid #E5E5E5;
-      margin-top: 8px;
-    }
-    .audience-cell {
-      background: #fff;
-      padding: 36px 28px;
-    }
-    .audience-cell-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: #00C880;
-      margin-bottom: 12px;
-    }
-    .audience-cell h4 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      margin-bottom: 12px;
-      color: #000;
-    }
-    .audience-cell p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #525252;
-    }
-
-    /* Proof block */
-    .proof-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 1px;
-      background: #E5E5E5;
-      border: 1px solid #E5E5E5;
-    }
-    .proof-cell {
-      background: #fff;
-      padding: 40px 28px;
-      text-align: center;
-    }
-    .proof-cell-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 56px;
-      font-weight: 700;
-      letter-spacing: -2px;
-      line-height: 1;
-      color: #000;
-      margin-bottom: 12px;
-    }
-    .proof-cell-label {
-      font-size: 14px;
-      color: #525252;
-      line-height: 1.4;
-    }
-    .proof-cell-label strong { color: #000; }
-
-    /* CTA section */
-    .cta-section {
-      padding: 58px 0 52px;
-      background: #0F1419;
-      color: #fff;
-    }
-    .cta-section .ent-section-label { color: #00C880; }
-    .cta-section h2 {
-      font-size: 44px;
-      font-weight: 700;
-      letter-spacing: -1.2px;
-      line-height: 1.1;
-      color: #fff;
-      margin-bottom: 20px;
-      max-width: 720px;
-    }
-    .cta-body {
-      font-size: 17px;
-      line-height: 1.65;
-      color: #A1A8B3;
-      max-width: 680px;
-      margin-bottom: 22px;
-    }
-    .cta-body strong { color: #fff; font-weight: 600; }
-    .cta-email-block {
-      margin-top: 40px;
-      padding: 28px 32px;
-      background: rgba(0,200,128,0.08);
-      border-left: 3px solid #00C880;
-      max-width: 580px;
-    }
-    .cta-email {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
-      font-weight: 600;
-      color: #00C880;
-      text-decoration: none;
-      display: block;
-      margin-bottom: 8px;
-    }
-    .cta-email-sub {
-      font-size: 13px;
-      color: #A1A8B3;
-      line-height: 1.5;
-    }
-
-    /* Back-to-consumer link */
-    .back-link {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: #999;
-      margin-bottom: 32px;
-      text-transform: uppercase;
-    }
-    .back-link:hover { color: #000; opacity: 1; }
-
-    /* Mobile */
-    @media (max-width: 768px) {
-      .ent-hero h1 { font-size: 30px; }
-      .infra-grid { grid-template-columns: 1fr; }
-      .infra-cell { padding: 28px 20px; }
-      .audience-grid { grid-template-columns: 1fr; }
-      .proof-grid { grid-template-columns: 1fr; }
-      .ent-section h2 { font-size: 22px; }
-      .cta-section h2 { font-size: 32px; }
-    }
-  
-  </style>
-  <style>
-    /* MOBILE TUNING — keep narrow widths from blowing up */
-    @media (max-width: 760px){
-      /* keep the 3 stats as a compact ROW so the page isn't so long */
-      .stats .block-grid, .stats .block-grid-3 { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
-      .stats .block { padding: 4px 0 !important; border: 0 !important; }
-      .stats .block-value { font-size: 30px !important; letter-spacing: -1px !important; }
-      .stats .block-unit { font-size: 14px !important; }
-      .stats .block-label { font-size: 9px !important; letter-spacing: 1px !important; }
-      .stats .block-secondary { font-size: 11px !important; line-height: 1.4 !important; }
-      .stats .block-tertiary { display: none !important; }
-    }
-    @media (max-width: 440px){
-      .hero-h1 { font-size: 38px !important; line-height: 1.08 !important; }
-      .section-h2 { font-size: 30px !important; line-height: 1.12 !important; }
-      .ent-hero h1 { font-size: 30px !important; line-height: 1.1 !important; letter-spacing: -1px !important; }
-      .cta-section h2 { font-size: 30px !important; }
-    }
-  </style>
-  <style>
-    .nav-toggle { display:none; background:none; border:0; padding:6px; cursor:pointer; line-height:0; }
-    @media (max-width: 760px){
-      .header-inner { position: relative; }
-      .nav-toggle { display:inline-flex; align-items:center; }
-      .primary-nav { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-top:1px solid #E5E5E5; border-bottom:1px solid #E5E5E5; flex-direction:column; align-items:stretch; gap:0 !important; padding:6px 0; box-shadow:0 16px 36px rgba(0,0,0,0.10); z-index:50; }
-      .primary-nav.open { display:flex !important; }
-      .primary-nav a { padding:14px 24px !important; width:100%; font-size:16px !important; border-bottom:1px solid #F4F4F4; }
-      .primary-nav a.nav-cta { margin:10px 24px 6px; border:1px solid #0F1419; border-radius:9px; text-align:center; }
-    }
-  </style>
-
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b22dd97eac65485dae41ab1e51f823e9"}'></script><!-- End Cloudflare Web Analytics -->
-  <link rel="stylesheet" href="/signage-overrides.css">
   <link rel="canonical" href="https://milecheckapp.com/partners/">
-<style>
-      /* Tighten vertical rhythm so the page isn't so long */
-      .stats, .nav-to-mp, .positioning, .audiences, .features, .coverage, .pricing, .partners, .story, .screens {
-        padding-top: 44px !important;
-        padding-bottom: 44px !important;
-      }
-      .section-h2 { margin-bottom: 28px !important; }
-    </style>
-<style>
-          .maps-promo-sec{padding:44px 0;border-bottom:1px solid #E5E5E5;}
-          .maps-promo-sec h2{font-size:28px;font-weight:800;letter-spacing:-0.5px;color:#0F1419;margin:0 0 4px;}
-          .maps-promo-sec .mp-sub{font-size:15px;color:#525252;margin:0 0 22px;}
-          .mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
-          .mp-card{border:1px solid #E5E5E5;border-radius:14px;background:#fff;padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:border-color .15s;}
-          .mp-card:hover{border-color:#0F1419;}
-          .mp-card .tag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f7a4f;margin-bottom:8px;}
-          .mp-card h3{font-size:17px;font-weight:800;margin:0 0 5px;}
-          .mp-card p{font-size:13.5px;color:#525252;line-height:1.5;margin:0;flex:1;}
-          .mp-card .go{margin-top:12px;font-weight:700;font-size:13.5px;color:#0F1419;border-bottom:1px solid #0F1419;align-self:flex-start;}
-        </style>
-<style>
-      .story { padding: 40px 0; background: #FFFFFF; }
-      .story .container { max-width: 760px; }
-      .story-body p { font-size: 18px; line-height: 1.7; color: #374151; margin: 0 0 22px; }
-      .story-body p:last-child { color: #0F1419; }
-      .story-photo { margin: 44px 0 0; text-align: center; }
-      .story-photo figcaption { margin-top: 12px; font-size: 13px; color: #6b7280; font-style: italic; text-align: center; }
-      .story-icon-wrap { display: inline-flex; align-items: center; gap: 20px; background: #F8FBF8; border: 1px solid #D1FAE5; border-radius: 20px; padding: 20px 32px; }
-      .story-icon-wrap img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
-      .story-icon-text { text-align: left; }
-      .story-icon-text strong { display: block; font-size: 16px; font-weight: 700; color: #0F1419; margin-bottom: 4px; }
-      .story-icon-text span { font-size: 13px; color: #6b7280; }
-    </style>
-<style>
-      .meet-roy { padding: 64px 0 40px; background: #FFFFFF; }
-      .meet-roy .roy-grid { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
-      .meet-roy .roy-img { display: flex; justify-content: center; }
-      .meet-roy .roy-img img { width: 260px; height: auto; filter: drop-shadow(0 18px 36px rgba(15,20,25,0.16)); }
-      .meet-roy .section-label { color: #00C880; }
-      .meet-roy h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 900; letter-spacing: -0.03em; color: #0F1419; margin: 6px 0 18px; }
-      .meet-roy p { font-size: 17px; line-height: 1.65; color: #374151; margin: 0 0 14px; max-width: 60ch; }
-      .meet-roy .roy-tag { display: inline-block; font-size: 13px; font-weight: 700; color: #0F1419; background: #F1F5F2; border: 1px solid #E2E8E4; border-radius: 999px; padding: 6px 14px; margin-top: 6px; }
-      @media (max-width: 720px) {
-        .meet-roy .roy-grid { grid-template-columns: 1fr; gap: 24px; text-align: center; }
-        .meet-roy p { margin-left: auto; margin-right: auto; }
-        .meet-roy .roy-img img { width: 200px; }
-      }
-    </style>
-<style>
-      .screens { padding: 40px 0; background: #FAFAFA; border-bottom: 1px solid #E5E5E5; }
-      .screens .carousel-track {
-        display: flex; gap: 28px; overflow-x: auto;
-        scroll-snap-type: x mandatory; padding: 8px 32px 16px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-      }
-      .screens .carousel-track::-webkit-scrollbar { display: none; }
-      .screens .carousel-card { flex-shrink: 0; width: 190px; scroll-snap-align: center; }
-      .screens .cc-phone { border-radius: 28px; background: #1a1f26; padding: 6px; box-shadow: 0 14px 40px rgba(0,0,0,0.22); margin-bottom: 14px; }
-      .screens .cc-phone-inner { border-radius: 22px; overflow: hidden; background: #fff; aspect-ratio: 1284 / 2778; }
-      .screens .cc-phone-inner img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-      .screens .cc-eyebrow { font-size: 10px; font-weight: 800; color: #00C880; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 5px; }
-      .screens .cc-title { font-size: 14px; font-weight: 900; letter-spacing: -0.02em; color: #0F1419; margin-bottom: 4px; }
-      .screens .cc-sub { font-size: 12px; color: #6b7280; line-height: 1.5; }
-    </style>
-<style>
-          .faq{padding:40px 0;}
-          .faq-list{max-width:780px;margin:0 auto;}
-          .faq-item{border-bottom:1px solid #E5E5E5;}
-          .faq-item summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;font-size:18px;font-weight:600;color:#0F1419;}
-          .faq-item summary::-webkit-details-marker{display:none;}
-          .faq-item summary::after{content:'+';position:absolute;right:4px;top:16px;font-size:26px;font-weight:400;color:#00A86B;}
-          .faq-item[open] summary::after{content:'\2212';}
-          .faq-item p{font-size:16px;line-height:1.65;color:#525252;margin:0 0 22px;max-width:700px;}
-          .faq-item p a{color:#00A86B;font-weight:600;}
-        </style>
-<style>@media (max-width:760px){ .cta-section .container > div{ grid-template-columns:1fr !important; gap:28px !important; } }</style>
-<style>
-    .primary-nav a.active { color:#00A86B; font-weight:700; }
-  </style>
-<style>
-.mocks{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-.mock{margin:0}.mock img{display:block;width:100%;height:auto;border:1px solid #d9dedc;border-radius:12px}
-.mock a{display:block}.mock figcaption{font-size:14px;line-height:1.5;color:#3a444d;margin-top:8px}
-.mocks-h{font-size:19px;margin:22px 0 4px}
-.badge{display:inline-block;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:2px 7px;background:#e6f4ec;color:#0f7a4f}.badge.dl{background:#eef0f7;color:#3b4a8a}
-</style>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
   <!-- site-nav:assets -->
@@ -466,9 +40,11 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/partners-sky.css?v=20270101-5"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
+<!-- sky:band --><picture class="sky-band" aria-hidden="true"><source media="(max-width:640px)" srcset="/assets/home/sky-sm.webp" width="860" height="1120"><source media="(max-width:1000px)" srcset="/assets/home/sky-md.webp" width="1600" height="848"><img src="/assets/home/sky-xl.webp" width="2000" height="640" alt="" fetchpriority="high"></picture><!-- /sky:band -->
   <!-- site-nav:header -->
   <header class="mc-site-header" data-site-nav="20261102-1">
     <div class="mc-header-inner">
@@ -491,243 +67,74 @@
     </div>
   </header>
 <!-- /site-nav:header -->
-<main id="main-content" tabindex="-1">
+<main id="main-content" class="biz" tabindex="-1">
+    <h1>Which MileCheck product fits your business?</h1>
+    <p class="biz-sub">Pick the product that matches your business.</p>
 
-    <style>
-      .door-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px;}
-      .door{display:flex;flex-direction:column;background:#fff;border:1px solid #E5E5E5;border-radius:14px;padding:22px 20px 18px;color:#111;text-decoration:none;min-height:44px;}
-      .door:hover{border-color:#00A86B;}
-      .door .door-who{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#00A86B;margin:0 0 8px;}
-      .door h3{font-size:20px;line-height:1.25;letter-spacing:-0.3px;margin:0 0 8px;color:#000;}
-      .door p{font-size:15px;line-height:1.55;color:#444;margin:0 0 10px;}
-      .door .door-price{font-size:14px;color:#000;font-weight:600;margin:auto 0 14px;}
-      .door .door-go{display:inline-block;font-size:15px;font-weight:700;color:#0F1419;background:#00C880;border-radius:8px;padding:11px 16px;text-align:center;min-height:44px;line-height:22px;}
-      .fact-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#E5E5E5;border:1px solid #E5E5E5;margin-top:36px;}
-      .fact{background:#fff;padding:18px 16px;}
-      .fact b{display:block;font-size:15px;color:#000;margin-bottom:4px;}
-      .fact span{font-size:14px;line-height:1.5;color:#525252;}
-      .proof-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px;}
-      .proof-shots figure{margin:0;}
-      .proof-shots img{width:100%;height:auto;max-width:100%;border:1px solid #E5E5E5;border-radius:10px;display:block;}
-      .proof-shots figcaption{font-size:14px;line-height:1.5;color:#525252;margin-top:8px;}
-      .proof-shots figcaption a{color:#00A86B;font-weight:700;}
-      .btn-go{display:inline-block;font-size:15px;font-weight:700;color:#0F1419;background:#00C880;border-radius:8px;padding:11px 20px;text-decoration:none;min-height:44px;line-height:22px;}
-      .btn-ghost{display:inline-block;font-size:15px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,0.6);border-radius:8px;padding:10px 20px;text-decoration:none;min-height:44px;line-height:22px;}
-      @media (max-width:860px){.door-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.fact-strip{grid-template-columns:repeat(2,minmax(0,1fr));}}
-      @media (max-width:560px){.door-grid{grid-template-columns:1fr;}.proof-shots{grid-template-columns:1fr;}.ent-hero{padding:48px 0 40px;}.ent-hero h1{font-size:30px;}}
-    </style>
-
-    <!-- ============== HERO ============== -->
-    <section class="ent-hero">
-      <div class="container">
-        <p class="eyebrow">MileCheck for business</p>
-        <h1>Which MileCheck product fits your business?</h1>
-        <p class="ent-hero-sub">
-          MileCheck puts every state's mile marker file, plus 10 Canadian provinces and territories, into one place. Companies work with MileCheck five ways. Pick the one that matches you. Each page says what it is, who it is for, what it costs and how to start.
-        </p>
-        <p style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0;">
-          <a href="#doors" class="btn-go">Pick your door &darr;</a>
-          <a href="mailto:sales@milecheckapp.com?subject=MileCheck%20for%20business" class="btn-ghost">Email sales@milecheckapp.com</a>
-          <a href="/api/intake/" class="btn-ghost">Tell us what you need</a>
-        </p>
-
-        <div class="fact-strip">
-          <div class="fact"><b>Mile markers</b><span>All 50 US states and 10 Canadian provinces and territories (kilometre markers in Canada).</span></div>
-          <div class="fact"><b>GPS to mile marker</b><span>Send a GPS point to the API and get back the highway, the nearest mile marker and the direction.</span></div>
-          <div class="fact"><b>In production</b><span>The same data runs the MileCheck app on iOS, Android, CarPlay and Android Auto, and the Add-In on the Geotab Marketplace.</span></div>
-          <div class="fact"><b>Monthly snapshot</b><span>Licensed files are refreshed each month, with a list of what changed.</span></div>
-        </div>
+    <section id="doors" class="biz-cards" aria-label="Business products">
+      <div class="biz-card">
+        <h2>Mile marker data license</h2>
+        <p>For fleets, dispatch and apps. The mile marker file for all 50 states and Canada, with a monthly snapshot.</p>
+        <a class="biz-btn" href="/milepost-dataset/">See the data license</a>
+      </div>
+      <div class="biz-card">
+        <h2>Truck stops, travel centers and diners</h2>
+        <p>A TV board with live conditions for the highway outside. <!-- offer:door -->$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.<!-- /offer --></p>
+        <a class="biz-btn" href="/partners/corridor-boards.html">See the store board</a>
+      </div>
+      <div class="biz-card" id="sponsor">
+        <h2>Businesses that serve drivers</h2>
+        <p>Be the monthly sponsor for $1,499 a month.</p>
+        <a class="biz-btn" href="/sponsor/">See sponsorship</a>
       </div>
     </section>
 
-    <!-- ============== DOORS ============== -->
-    <section class="ent-section" id="doors">
-      <div class="container">
-        <p class="ent-section-label">Five ways to work with MileCheck</p>
-        <h2>Start with who you are.</h2>
-        <div class="door-grid">
+    <div class="biz-two">
+      <section class="biz-box" id="build-vs-license">
+        <h2>What you get with the data license</h2>
+        <p>Every state keeps its mile markers its own way. We put them in one format.</p>
+        <dl>
+          <div><dt>Coverage</dt><dd>50 states and 10 Canadian provinces and territories</dd></div>
+          <div><dt>Files</dt><dd>GeoJSON and CSV</dd></div>
+          <div><dt>Updates</dt><dd>A new file every month, with a list of what changed</dd></div>
+          <div><dt>Price</dt><dd>By the year, set by size. <a href="/milepost-dataset/#pricing">See the prices</a></dd></div>
+        </dl>
+        <p class="biz-dev">Running a fleet? <a href="/fleets/">See how dispatch uses it</a></p>
+        <p class="biz-dev">Developers can also look up one GPS point at a time. <a href="/api/">Read the developer docs</a></p>
+      </section>
+      <div class="biz-side">
+      <section class="biz-box" id="geotab">
+        <h2>Already on Geotab?</h2>
+        <p>Add MileCheck from the Geotab Marketplace. It shows each vehicle&rsquo;s mile marker and the live state DOT feeds inside MyGeotab and Geotab Drive.</p>
+        <a class="biz-btn" href="https://marketplace.geotab.com/solutions/milecheck/" target="_blank" rel="noopener">View on Geotab</a>
+        <p class="biz-dev"><a href="/geotab/milecheck-addin.html" target="_blank" rel="noopener">See the demo</a></p>
+      </section>
+      <section class="biz-box" id="contact">
+          <h2>Not sure which one fits?</h2>
+          <p>Tell us what you do and which roads matter to you. We&rsquo;ll reply with the product that fits and a price.</p>
+          <a class="biz-btn" href="mailto:sales@milecheckapp.com?subject=MileCheck%20for%20business&amp;body=What%20we%20do%3A%0ARoads%20or%20states%20we%20care%20about%3A%0AWhat%20we%20need%3A%20">Email sales@milecheckapp.com</a>
+          <p class="biz-dev"><a href="/api/intake/">Use the form instead</a></p>
+        </section>
+      </div>
+    </div>
 
-          <a class="door" href="/milepost-dataset/">
-            <p class="door-who">Mapping, analytics, apps</p>
-            <h3>Data license</h3>
-            <p>Files for your own systems, not API calls. The mile marker dataset for all 50 states and Canada as GeoJSON and CSV, with a monthly snapshot and a list of what changed.</p>
-            <p class="door-price">Flat yearly fee from $600 · No call limits</p>
-            <span class="door-go">See what you can buy &rarr;</span>
-          </a>
-
-          <a class="door" href="/api/">
-            <p class="door-who">Software teams</p>
-            <h3>The API</h3>
-            <p>Your software asks MileCheck for a mile marker when it needs one. Send a GPS point and get back the highway, the nearest mile marker and the direction. Nearest exit in Washington and Arizona.</p>
-            <p class="door-price">Free 14-day test key · Business by quote · Enterprise quoted</p>
-            <span class="door-go">See endpoints and pricing &rarr;</span>
-          </a>
-
-          <a class="door" href="/fleets/">
-            <p class="door-who">Fleets and dispatch</p>
-            <h3>Fleet tools</h3>
-            <p>Drivers report "I-80, mile 184." Your telematics logs coordinates. MileCheck puts the mile marker beside the vehicle. On Geotab today as an Add-In. Any other platform through the API.</p>
-            <p class="door-price">Geotab Add-In · Mile marker lookup API · Fleet file license from $2,500</p>
-            <span class="door-go">See the fleet page &rarr;</span>
-          </a>
-
-          <a class="door" href="/partners/corridor-boards.html">
-            <p class="door-who">Truck stops, travel centers, diners</p>
-            <h3>A corridor board for your store</h3>
-            <p>A TV in your store that shows live closures, crashes, chain controls and cameras for the highway outside. Your store's own ads run along the bottom. You provide the TV and Wi-Fi.</p>
-            <p class="door-price"><!-- offer:door -->$9.99 a month or $99 for the year. $30 setup fee waived for sign-ups in January 2027.<!-- /offer --></p>
-            <span class="door-go">Get a board &rarr;</span>
-          </a>
-
-          <a class="door" href="/sponsor/">
-            <p class="door-who">Businesses that serve drivers</p>
-            <h3>Sponsor MileCheck</h3>
-            <p>Your name on our website, in the app and in our monthly email.</p>
-            <p class="door-price">Monthly sponsor $1,499 a month</p>
-            <span class="door-go">See options and prices &rarr;</span>
-          </a>
-
-          <div class="door" style="border-style:dashed;">
-            <p class="door-who">Not sure</p>
-            <h3>Email us</h3>
-            <p>Say what you are building or selling and which roads matter to you. We reply with the product that fits and a price. One address for all of it.</p>
-            <p class="door-price">sales@milecheckapp.com</p>
-            <a class="door-go" href="mailto:sales@milecheckapp.com?subject=MileCheck%20for%20business&body=What%20we%20do%3A%0ARoads%20or%20states%20we%20care%20about%3A%0AWhat%20we%20need%3A%20">Write to sales@ &rarr;</a>
-          </div>
-
-        </div>
-        <p style="font-size:14px;color:#525252;margin-top:20px;max-width:760px;line-height:1.6;">Are you a state DOT? <a href="/partners/dot-corridor-program.html" style="font-weight:700;color:#0f7a4f">See how corridor boards can carry your road alerts</a>.</p>
-        <p style="font-size:14px;color:#525252;margin-top:20px;max-width:760px;line-height:1.6;">Newsrooms and public-interest sites: you may cite the data with credit and a link. For embedding maps, write to <a href="mailto:info@milecheckapp.com?subject=Embedding%20MileCheck%20maps" style="color:#00A86B;font-weight:700;">info@milecheckapp.com</a>.</p>
+    <section class="biz-box biz-dash" id="dash-display">
+      <img src="/images/dash-display/dash-display-hero.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Concept picture of the MileCheck dash display on a car vent, showing I-5 northbound, mile marker 142.5">
+      <div>
+        <h2>A dash display for your mile marker</h2>
+        <p>It clips to a vent and shows the highway and mile marker without a phone. It is in development and not for sale yet.</p>
+        <a class="biz-btn" href="/dash-preorder.html">Read about it and sign up</a>
       </div>
     </section>
 
-    <!-- ============== API VS LICENSE ============== -->
-    <section class="ent-section ent-section-alt" id="which-fits">
-      <div class="container">
-        <p class="ent-section-label">API or data license</p>
-        <h2>Two ways to buy the data. The difference is how you pay.</h2>
-        <div class="fit-wrap">
-          <table class="fit-table">
-            <thead><tr><th></th><th>API</th><th>Data license</th></tr></thead>
-            <tbody>
-              <tr><th>What you get</th><td>Mile marker lookups, one GPS point at a time</td><td>The whole mile marker dataset, as files</td></tr>
-              <tr><th>Your software</th><td>Requests data when it needs it</td><td>Stores the file and draws its own map layer</td></tr>
-              <tr><th>How you pay</th><td>Per day of calls. Free 14-day test key, 100 calls a day. Business is by quote, up to 100,000 a day. More is quoted.</td><td>Flat yearly fee. Starter $600, fleets from $2,500, apps from $750. Supported adds 25%. No call limits.</td></tr>
-              <tr><th>Best for</th><td>Dispatch screens and tools that look up one position when they need it</td><td>Map layers, lookups inside your own systems, and analytics</td></tr>
-              <tr><th>Start</th><td><a href="/api/">API page</a></td><td><a href="/api/plan/">Data license page</a></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="fit-note">Mile markers rarely change, so the whole set is sold as a file you keep. One lookup at a time is in the API (<code>/v1/locate</code>), sold by the call. You can buy both.</p>
-      </div>
+    <section class="rn-faq biz-faq" id="faq">
+      <h2>Questions, answered</h2>
+      <details><summary>How does dispatch use mile markers?</summary><p>A driver reports &ldquo;I-80, mile 184.&rdquo; The fleet system logs coordinates. With a mile marker beside the vehicle, dispatch can match the two. <a href="/blog/fleet-dispatch-mile-markers.html">Read more about dispatch and mile markers</a></p></details>
+      <details><summary>Does MileCheck see where our vehicles are?</summary><p>Not with the licensed files. Lookups stay on your own systems. If your software sends us a GPS point instead, we get only the coordinates in that request. MileCheck has no driver accounts and keeps no trip history.</p></details>
+      <details><summary>Where does the mile marker data come from?</summary><p>Official DOT and GIS records from each state. <a href="/data-sources/">See every source by state</a></p></details>
+      <details><summary>Can a state DOT put its alerts on the store boards?</summary><p>Yes. <a href="/partners/dot-corridor-program.html">See how it works for a state DOT</a></p></details>
+      <details><summary>Can a newsroom use the data?</summary><p>Newsrooms and public-interest sites may cite the data with credit and a link. To embed a map, email <a href="mailto:info@milecheckapp.com?subject=Embedding%20MileCheck%20maps">info@milecheckapp.com</a>.</p></details>
     </section>
-
-    <!-- ============== PROOF ============== -->
-    <section class="ent-section" id="proof">
-      <div class="container">
-        <p class="ent-section-label">What it looks like</p>
-        <h2>Real output, on real screens.</h2>
-        <div class="proof-shots">
-          <figure><a href="/images/mockups/01-fleet-dispatch-mile-marker.webp" target="_blank" rel="noopener"><img src="/images/mockups/01-fleet-dispatch-mile-marker.webp" width="1200" height="686" loading="lazy" alt="Fleet dispatch screen reading a truck's highway and mile marker from the MileCheck lookup"></a><figcaption><strong>API.</strong> A dispatch tool reads the truck's highway and mile from <code>/v1/locate</code>. <a href="/api/">Endpoints &rarr;</a></figcaption></figure>
-          <figure><a href="/images/mockups/07-data-license-delivery.webp" target="_blank" rel="noopener"><img src="/images/mockups/07-data-license-delivery.webp" width="1200" height="686" loading="lazy" alt="Data portal listing mile marker files by state in GeoJSON and CSV"></a><figcaption><strong>Data license.</strong> Mile marker files by state in GeoJSON and CSV. <a href="/api/plan/">What you can buy &rarr;</a></figcaption></figure>
-          <figure><a href="/images/boards/board-pendleton-glass.webp" target="_blank" rel="noopener"><img src="/images/boards/board-pendleton-glass.webp" width="1200" height="675" loading="lazy" alt="Corridor board for I-84 near Pendleton with live ODOT road reports, chain rules and a sample store line"></a><figcaption><strong>Corridor board.</strong> I-84 near Pendleton with live ODOT reports and the store's own ads along the bottom. <a href="/partners/corridor-boards.html">For stores &rarr;</a></figcaption></figure>
-        </div>
-        <p style="margin-top:20px;font-size:15px;"><a href="/api/plan/#screens" style="color:#00A86B;font-weight:700;">All example screens &rarr;</a> &nbsp;·&nbsp; <a href="/api/errors/" style="color:#00A86B;font-weight:700;">API limits, errors and versioning &rarr;</a> &nbsp;·&nbsp; <a href="/geotab/milecheck-addin.html" target="_blank" rel="noopener" style="color:#00A86B;font-weight:700;">The live Geotab Add-In demo &rarr;</a></p>
-      </div>
-    </section>
-
-    <!-- ============== WHY LICENSE ============== -->
-    <section class="ent-section ent-section-alt" id="build-vs-license">
-      <div class="container">
-        <p class="ent-section-label">Why buy it instead of building it</p>
-        <h2>The data is harder to build than the app.</h2>
-        <p class="ent-section-intro">Every state keeps its mile markers its own way. MileCheck already put them into one file for all 50 states and 10 Canadian provinces and territories, and refreshes it every month with a list of what changed. With a file license, lookups never leave your systems. An API lookup sends only the coordinates in that request. MileCheck has no driver accounts and keeps no trip history.</p>
-        <div class="proof-grid">
-          <div class="proof-cell"><div class="proof-cell-num">50</div><div class="proof-cell-label"><strong>state mile marker files</strong>, from official DOT and GIS records</div></div>
-          <div class="proof-cell"><div class="proof-cell-num">10</div><div class="proof-cell-label"><strong>Canadian provinces and territories</strong>, in kilometre markers</div></div>
-          <div class="proof-cell"><div class="proof-cell-num">2</div><div class="proof-cell-label"><strong>file formats</strong>, GeoJSON and CSV</div></div>
-          <div class="proof-cell"><div class="proof-cell-num">12</div><div class="proof-cell-label"><strong>snapshots a year</strong>, each with a list of what changed</div></div>
-        </div>
-        <div style="margin-top:28px;max-width:820px;">
-          <style>
-            .b2b-acc summary{list-style:none;cursor:pointer;font-size:15px;font-weight:700;color:#00A86B;padding:14px 0;border-top:1px solid #E5E5E5;min-height:44px;}
-            .b2b-acc summary::-webkit-details-marker{display:none;}
-            .b2b-acc summary::after{content:'+';float:right;font-weight:400;font-size:18px;color:#00A86B;}
-            .b2b-acc[open] summary::after{content:'\2212';}
-          </style>
-          <details class="b2b-acc">
-            <summary>Who already works in mile markers</summary>
-            <div class="why-content" style="margin-top:4px;">
-              <ul>
-                <li><strong>Fleet dispatch.</strong> "I'm at MP 184 on I-80." Telematics only logs coordinates. <a href="/fleets/">Fleet page &rarr;</a></li>
-                <li><strong>Towing and roadside.</strong> "Disabled vehicle, I-5 NB MP 164." One call turns it into a point.</li>
-                <li><strong>Dispatch and emergency services.</strong> The mile marker is the first thing dispatch asks for.</li>
-                <li><strong>Navigation and traffic apps.</strong> Mile markers on the map from the file, or one lookup at a time from the API.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== FURTHER READING ============== -->
-    <section class="ent-section">
-      <div class="container">
-        <p class="ent-section-label">Further reading</p>
-        <h2>More on how it is used.</h2>
-        <p style="font-size:16px;line-height:1.9;">
-          <a href="/blog/fleet-dispatch-mile-markers.html" style="color:#00A86B;font-weight:600;">Why fleet dispatch still runs on mile markers, not GPS pins &rarr;</a><br>
-          <a href="/blog/geotab-marketplace.html" style="color:#00A86B;font-weight:600;">MileCheck on the Geotab Marketplace &rarr;</a><br>
-          <a href="/data-sources/" style="color:#00A86B;font-weight:600;">Every data source, by state &rarr;</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- ============== CTA ============== -->
-    <section class="cta-section" id="contact">
-      <div class="container">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
-          <div>
-            <p class="ent-section-label">One address</p>
-            <h2>Tell us what you need.</h2>
-            <p class="cta-body">Say which product, which roads or states, and how you will use it. For the API you get a key. For a data license you get a sample file and a price. For a board you get a test on your own TV. For a sponsorship you get the next open month.</p>
-            <p class="cta-body" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-              <a href="mailto:sales@milecheckapp.com?subject=MileCheck%20for%20business&body=Product%3A%20(API%20%2F%20data%20license%20%2F%20fleet%20%2F%20corridor%20board%20%2F%20advertising)%0ARoads%20or%20states%3A%0AHow%20we%20will%20use%20it%3A%20" style="display:inline-block;font-size:15px;font-weight:700;color:#0F1419;background:#00C880;border-radius:8px;padding:11px 20px;text-decoration:none;min-height:44px;line-height:22px;">Email sales@milecheckapp.com &rarr;</a>
-              <a href="#doors" style="display:inline-block;font-size:15px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,0.28);border-radius:8px;padding:11px 20px;text-decoration:none;min-height:44px;line-height:22px;">Back to the five doors &uarr;</a>
-            </p>
-          </div>
-          <div id="geotab" style="border:1px solid rgba(255,255,255,0.16);border-radius:14px;padding:26px 28px;background:rgba(255,255,255,0.03);">
-            <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0F1419;background:#00C880;border-radius:999px;padding:5px 13px;margin-bottom:16px;">Live on the Geotab Marketplace</span>
-            <p style="font-size:20px;font-weight:700;color:#fff;margin:0 0 10px;letter-spacing:-0.01em;line-height:1.25;">On Geotab? Add MileCheck today.</p>
-            <p style="font-size:15px;line-height:1.55;color:rgba(255,255,255,0.72);margin:0 0 18px;">The Add-In runs inside <strong style="color:#fff;">MyGeotab</strong> and <strong style="color:#fff;">Geotab Drive</strong>. Each vehicle's live mile marker and the live state DOT feeds, in the dashboard you already use.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
-              <a href="https://marketplace.geotab.com/solutions/milecheck/" target="_blank" rel="noopener" style="display:inline-block;font-size:15px;font-weight:700;color:#0F1419;background:#00C880;border-radius:8px;padding:11px 20px;text-decoration:none;min-height:44px;line-height:22px;">View on the Geotab Marketplace &rarr;</a>
-              <a href="/geotab/milecheck-addin.html" target="_blank" rel="noopener" style="display:inline-block;font-size:15px;font-weight:600;color:#00C880;text-decoration:none;border-bottom:1px solid rgba(0,200,128,0.5);">See the live Add-In demo &rarr;</a>
-            </div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:rgba(255,255,255,0.6);margin:28px 0 0;max-width:760px;line-height:1.6;">Also in development: a vent-mounted display that shows the driver's mile marker without a phone. It is not for sale yet. <a href="/dash-preorder.html" style="color:#00C880;font-weight:600;">Read about it and sign up &rarr;</a></p>
-      </div>
-    </section>
-    <style>@media (max-width:760px){ .cta-section .container > div{ grid-template-columns:1fr !important; gap:28px !important; } }</style>
-
-
-<!-- values:start -->
-<section class="mc-values" style="max-width:1120px;margin:34px auto 30px;padding:24px 32px 6px;border-top:1px solid #e3e0d6;box-sizing:border-box">
-  <h2 style="font-size:24px;margin:0 0 8px">Our mission</h2>
-  <p style="font-size:16px;line-height:1.7;margin:0 0 18px;max-width:740px">Become the trusted source for road information across North America, from today&rsquo;s closures to next season&rsquo;s roadwork.</p>
-  <h2 style="font-size:24px;margin:0 0 8px">What we do</h2>
-  <p style="font-size:16px;line-height:1.7;margin:0 0 18px;max-width:740px">We put every state&rsquo;s Department of Transportation data in one place, on your phone, in your car and in your browser.</p>
-  <h2 style="font-size:24px;margin:0 0 10px">Our values</h2>
-  <ul style="margin:0 0 14px;padding-left:20px;font-size:16px;line-height:1.7">
-    <li style="margin-bottom:8px"><strong>No ads in the app.</strong> Our website is free to use, so it may have ads or a sponsor to help pay for it, without pop-ups.</li>
-    <li style="margin-bottom:8px"><strong>Road data, not your data.</strong> We collect road data from state DOTs, not data about you. You don&rsquo;t need an account, your mile marker is calculated on your phone, your trip history stays there, and we never sell your data.</li>
-    <li style="margin-bottom:8px"><strong>Only what&rsquo;s needed.</strong> Weather sends your approximate location to the National Weather Service, route planning sends your location and destination to Google, and wildfire alerts send a location rounded to about 7 miles only if you turn them on. Sentry receives anonymous crash reports, we count feature use without location or identity, and Apple or Google handles subscriptions.</li>
-    <li style="margin-bottom:8px"><strong>Built for real roads.</strong> Nearly every feature exists because someone on a real road asked for it.</li>
-  </ul>
-  <p style="font-size:15px">More in our <a href="https://milecheckapp.com/milecheck-privacy/" style="color:#0f7a4f;text-decoration:underline">privacy policy</a> and <a href="/#story" style="color:#0f7a4f;text-decoration:underline">our story</a>.</p>
-</section>
-<!-- values:end -->
 <!-- qlinks:start -->
 <p class="mc-qlinks" style="max-width:760px;margin:22px auto;padding:0 20px;color:#5b6670;font:14px/1.6 Inter,-apple-system,'Segoe UI',sans-serif">More questions: <a href="/can-my-dispatch-software-show-road-closures/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Can my dispatch software show road closures?</a> &middot; <a href="/is-there-a-mile-marker-layer-for-cad-software/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there a mile marker layer for CAD software?</a> &middot; <a href="/where-can-i-get-mile-marker-data/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Where can I get mile marker data?</a> &middot; <a href="/is-there-a-drawbridge-status-api/" style="color:#0f7a4f;font-weight:700;text-decoration:none">Is there a drawbridge status API?</a></p>
 <!-- qlinks:end -->
@@ -931,6 +338,16 @@
           </ul>
         </div>
         <div class="footer-col">
+          <p class="footer-label">For business</p>
+          <ul class="footer-list">
+            <li><a href="/partners/">MileCheck for business</a></li>
+            <li><a href="/api/">Developer API</a></li>
+            <li><a href="/sponsor/">Advertise</a></li>
+            <li><a href="https://marketplace.geotab.com/solutions/milecheck/" target="_blank" rel="noopener">Geotab Marketplace</a></li>
+            <li><a href="mailto:sales@milecheckapp.com">Email partnerships</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
           <p class="footer-label">Follow</p>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Instagram</a></li>
@@ -939,26 +356,12 @@
             <li><a href="https://www.reddit.com/user/MileCheckApp/" target="_blank" rel="noopener">Reddit</a></li>
           </ul>
         </div>
-        <!-- footer-biz:start -->
-        <div class="footer-col footer-biz">
-          <p class="footer-label">For business</p>
-          <ul class="footer-list">
-            <li><a href="/partners/corridor-boards.html" target="_blank" rel="noopener"><b>Gas stations and truck stops</b> <span>Road boards for your TV</span></a></li>
-            <li><a href="/fleets/" target="_blank" rel="noopener"><b>Fleets and dispatch</b> <span>Mile markers for your vehicles</span></a></li>
-            <li><a href="/milepost-dataset/" target="_blank" rel="noopener"><b>Software and map companies</b> <span>Mile marker data license</span></a></li>
-            <li><a href="/sponsor/" target="_blank" rel="noopener"><b>Advertisers</b> <span>Sponsor MileCheck</span></a></li>
-            <li><a href="mailto:sales@milecheckapp.com"><b>Anything else</b> <span>Email us</span></a></li>
-          </ul>
-        </div>
-        <!-- footer-biz:end -->
       </div>
-      <p class="footer-fineprint">&copy; 2027 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations.</p>
+      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations.</p>
       <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>
-<!-- shared hamburger toggle (was missing on this page; the global collapse in style.css needs it) -->
-<script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
   <!-- MailerLite Universal -->
   <script>
   (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');

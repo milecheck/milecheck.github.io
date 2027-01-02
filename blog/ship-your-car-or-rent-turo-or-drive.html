@@ -40,10 +40,10 @@
     .decider{border:1px solid #c9c6b8;background:#fff;border-radius:6px;padding:18px;margin:0 0 30px;font-size:16px;line-height:1.5;}
     .dc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;}
     .decider label{display:block;font-size:14px;font-weight:600;line-height:1.3;color:#1b2420;}
-    .decider input[type=number],.decider select{display:block;width:100%;box-sizing:border-box;min-height:46px;margin-top:5px;padding:8px 10px;border:1px solid #7d8c84;border-radius:4px;background:#fff;color:#000;font:inherit;font-weight:500;font-size:16px;}
+    .decider input[type=number],.decider input[type=text],.decider select{display:block;width:100%;box-sizing:border-box;min-height:46px;margin-top:5px;padding:8px 10px;border:1px solid #7d8c84;border-radius:4px;background:#fff;color:#000;font:inherit;font-weight:500;font-size:16px;}
     .decider input[aria-invalid]{border-color:#b3261e;outline:1px solid #b3261e;}
     .decider :is(input,select,summary,button):focus-visible{outline:3px solid #0f6b3f;outline-offset:2px;}
-    .dc-wide{grid-column:1/-1;}
+    .dc-wide{grid-column:1/-1;} .dc-pick{position:relative;} .article-body .dc-pick ul{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;background:#fff;border:1px solid #7b8994;border-radius:12px;box-shadow:0 10px 28px rgba(10,30,50,.18);max-height:320px;overflow:auto;} .article-body .dc-pick li{margin:0;padding:11px 10px;min-height:22px;border-radius:8px;font-size:16px;line-height:22px;cursor:pointer;} .dc-pick li[aria-selected=true],.dc-pick li:not(.dc-none):hover{background:#e4f2ea;} .article-body .dc-pick .dc-none{cursor:default;color:#46524c;}
     .dc-more{margin:12px 0 0;} .dc-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:#0f6b3f;}
     .dc-more summary::after{content:"+";margin-left:8px;font-size:20px;} .dc-more[open] summary::after{content:"\2212";}
     .decider .dc-check{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-size:15px;} .dc-check input{width:22px;height:22px;flex:none;margin:0;accent-color:#0f6b3f;}
@@ -78,9 +78,9 @@
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
   <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
-<script src="/assets/ship-car-data.js?v=20270101-2" defer></script>
-<script src="/assets/ship-car-decider.js?v=20270101-3" defer></script>
-<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/sky-article.css?v=20270101-4"><!-- /sky:head -->
+<script src="/assets/ship-car-data.js?v=20270101-3" defer></script>
+<script src="/assets/ship-car-decider.js?v=20270101-6" defer></script>
+<!-- sky:head --><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/sky-page.css?v=20261231-1"><link rel="stylesheet" href="/assets/sky-article.css?v=20270101-5"><!-- /sky:head -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -124,20 +124,30 @@
         <p class="article-answer"><strong>Short answer: driving your own car usually costs the least.</strong> If you’re going more than about 1,500 miles each way for a month or less, it can cost less to fly and use Turo or rent a car. Shipping costs more than driving, but it saves you days on the road.</p>
 
         <h2>What will your trip cost?</h2>
-        <p>Pick where you’re leaving from and where you’re going. If your city isn’t listed, pick the closest one.</p>
+        <p>Pick where you’re leaving from and where you’re going. Any town in the lower 48 states works.</p>
         <section class="decider" id="decider" aria-label="Ship, rent, Turo, buy or drive calculator">
           <div class="dc-grid">
-            <div class="dc-wide"><label for="d-from">From<select id="d-from"><option value="">Pick a city</option></select></label></div>
-            <div class="dc-wide"><label for="d-to">To<select id="d-to"><option value="">Pick a city</option></select></label></div>
-            <label for="d-trip">Trip<select id="d-trip"><option value="round">Round trip</option><option value="one">One way</option></select></label>
+            <div class="dc-wide dc-pick"><label for="d-from">From<input id="d-from" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="d-from-list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a US town"></label><ul id="d-from-list" role="listbox" aria-label="From, places" hidden></ul></div>
+            <div class="dc-wide dc-pick"><label for="d-to">To<input id="d-to" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="d-to-list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a US town"></label><ul id="d-to-list" role="listbox" aria-label="To, places" hidden></ul></div>
+            <div class="dc-wide dc-pick" id="d-on-box" hidden><label for="d-on">Then on to<input id="d-on" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="d-on-list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a US town"></label><ul id="d-on-list" role="listbox" aria-label="Then on to, places" hidden></ul></div>
+            <label for="d-trip">Trip<select id="d-trip"><option value="round">Round trip</option><option value="one">One way</option><option value="on">Two stops</option></select></label>
             <label for="d-people">People going<input id="d-people" type="number" inputmode="decimal" min="0" step="any" value="1" max="8"></label>
             <label for="d-days">Days you’ll be there<input id="d-days" type="number" inputmode="decimal" min="0" step="any" value="30" max="365"></label>
             <label for="d-size">Your car<select id="d-size"><option value="sedan">Car</option><option value="suv">SUV or truck</option></select></label>
             <label for="d-mpg">Your car’s MPG<input id="d-mpg" type="number" inputmode="decimal" min="0" step="any" value="25.6" max="150"></label>
+            <label for="d-fuel">Gas it takes<select id="d-fuel"><option value="regular">Regular</option><option value="premium">Premium</option></select></label>
             <label for="d-gas">Gas, $ a gallon<input id="d-gas" type="number" inputmode="decimal" min="0" step="any" value="3.33" max="15"></label>
             <label for="d-pay">Car payment, $ a month<input id="d-pay" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+            <label for="d-turoQ">Turo total you found, $<input id="d-turoQ" type="number" inputmode="decimal" min="0" step="any" value="" placeholder="Our estimate"></label>
           </div>
-          <p class="dc-miles" id="dc-miles" aria-live="polite">Pick both cities to see the costs.</p>
+          <details class="dc-more"><summary>Change the miles</summary>
+            <div class="dc-grid">
+              <label for="d-road">Your driving miles, each way<input id="d-road" type="number" inputmode="decimal" min="0" step="any" value="" max="6000" placeholder="Our estimate"></label>
+              <label for="d-air">Miles to and from airports, each way<input id="d-air" type="number" inputmode="decimal" min="0" step="any" value="0" max="1000"></label>
+            </div>
+            <p style="margin-top:10px">Airport miles are home to the airport, plus the airport to where you’re staying. We use the closest of 60 airport cities. If you’d fly from a closer one, change this. Parking isn’t counted.</p>
+          </details>
+          <p class="dc-miles" id="dc-miles" aria-live="polite">Pick both places to see the costs.</p>
           <div id="dc-out" hidden>
             <p class="dc-best" id="dc-best" aria-live="polite"></p>
             <ol class="dc-rows" id="dc-rows"></ol>
@@ -176,6 +186,8 @@
               <label for="d-tolls">Tolls, $ each way<input id="d-tolls" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
               <label for="d-hours">Hours of driving a day<input id="d-hours" type="number" inputmode="decimal" min="0" step="any" value="9" max="24"></label>
               <label for="d-mph">Average speed, with stops<input id="d-mph" type="number" inputmode="decimal" min="0" step="any" value="60" max="80"></label>
+              <label for="d-service">Oil change or service, $<input id="d-service" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+              <label for="d-park">Parking your car if you fly, $ a month<input id="d-park" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
               <label for="d-wear">Tires and upkeep, cents a mile<input id="d-wear" type="number" inputmode="decimal" min="0" step="any" value="11"></label>
             </div>
           </details>
@@ -240,6 +252,19 @@
         <p>The extra miles also lower what your car is worth. We don’t count that, or tolls. AAA suggests a break every two hours or 100 miles.<sup class="cite"><a href="#src-14">14</a></sup> In winter, <a href="/check-road-conditions-before-a-trip/">check the roads</a> before you pick a date.</p>
         <p>If you’re going between Virginia and Florida, Amtrak’s Auto Train takes you and your car in about 17 hours. The car is $285 to $295 on top of your ticket.<sup class="cite"><a href="#src-1">1</a></sup></p>
 
+        <h2>Is your car going somewhere else after your stay?</h2>
+        <p>Say you’re staying in one place for a while before moving on to another. Your car needs to get to the last place either way. If you drive, you pay for both drives. If you fly and leave your car at home, you still need to go back for it and drive it there.</p>
+        <p>Pick “Two stops” in <a href="#decider">the calculator</a> to compare costs. It counts flights to the first place and back home. It doesn’t count side trips in between.</p>
+
+        <h2>What should you do before a long drive?</h2>
+        <ul>
+          <li>Get an oil change if it’s due soon. Ask your mechanic to check the battery, fluids, brakes and tires.</li>
+          <li>Check what gas your car takes. On January 1, 2027, premium averaged $4.25 a gallon and regular averaged $3.33.<sup class="cite"><a href="#src-10">10</a></sup></li>
+          <li>In winter, check the <a href="/chain-laws/">chain laws</a> in each state you’ll drive through.</li>
+          <li>If your car will sit for weeks, ask your mechanic how to keep the battery from dying.</li>
+          <li>Make sure your registration won’t expire while you’re away.</li>
+        </ul>
+
         <h2>How do you choose a car shipper?</h2>
         <ol>
           <li><strong>Ask if the price can change.</strong> Many companies are brokers. They give you a price, then look for a truck. If no driver takes it at that price, the price may go up.<sup class="cite"><a href="#src-15">15</a></sup> A very low quote is a common way to get you to sign.<sup class="cite"><a href="#src-16">16</a></sup></li>
@@ -259,14 +284,15 @@
 
         <h2 id="assumes">How we got the numbers</h2>
         <ul>
-          <li><strong>Miles:</strong> driving distance between the main airports of the two cities.</li>
-          <li><strong>Flights:</strong> the average fare people paid between those two cities, April to June 2026.<sup class="cite"><a href="#src-26">26</a></sup> If none is listed, we use the U.S. average, $312 one way or $275 each way on a round trip.<sup class="cite"><a href="#src-27">27</a></sup> Bags aren’t counted.</li>
+          <li><strong>Miles:</strong> driving distance between the main airports of the two cities. For other towns we estimate it. In our check of 780 pairs, nine out of ten were within 10% of the real drive.</li>
+          <li><strong>Flights:</strong> the average fare people paid between the two cities, April to June 2026.<sup class="cite"><a href="#src-26">26</a></sup> If none is listed, we use the U.S. average, $312 one way or $275 each way on a round trip.<sup class="cite"><a href="#src-27">27</a></sup> For other towns we use the closest of our 60 cities and count gas to get there. Bags aren’t counted.</li>
           <li><strong>Rental and Turo:</strong> the price in the city you’re going to, if we have one. We have rentals for 18 cities and Turo for 10. For the rest we use $68 and $50 a day. The 15% Turo trip fee and $10 a day for protection are our guesses. Turo shows the real ones when you pick a car.</li>
           <li><strong>Shipping:</strong> the middle of the FreightWaves range, adjusted for your miles. An SUV, pickup or van adds $150. A rental is counted for the days your car is on the truck.</li>
           <li><strong>Driving:</strong> 60 mph with stops, 9 hours a day, and one hotel room for up to four people.</li>
+          <li><strong>Gas:</strong> if you pick premium, we use $4.25 for your car and $3.33 for a rental or Turo.</li>
           <li><strong>Food on the road:</strong> $34 a day each. That’s half the $68 federal allowance for meals and small costs,<sup class="cite"><a href="#src-12">12</a></sup> because you’d pay to eat at home too.</li>
           <li><strong>Your car payment:</strong> you owe it whichever you pick, so it’s in every total for a round trip.</li>
-          <li><strong>Not counted:</strong> what your car loses in value, rental and Turo taxes, tolls unless you add them, parking, rides to the airport and young-driver fees.</li>
+          <li><strong>Not counted:</strong> what your car loses in value, rental and Turo taxes, tolls, parking and oil changes unless you add them, rides to the airport and young-driver fees.</li>
         </ul>
 
         <h2>How MileCheck helps</h2>
@@ -477,6 +503,12 @@
           </ul>
         </div>
         <div class="footer-col">
+          <p class="footer-label">B2B Opportunities</p>
+          <ul class="footer-list">
+            <li><a href="../index.html#b2b">Partner info</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
           <p class="footer-label">Follow</p>
           <ul class="footer-list">
             <li><a href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Instagram</a></li>
@@ -485,20 +517,8 @@
             <li><a href="https://www.reddit.com/user/MileCheckApp/" target="_blank" rel="noopener">Reddit</a></li>
           </ul>
         </div>
-        <!-- footer-biz:start -->
-        <div class="footer-col footer-biz">
-          <p class="footer-label">For business</p>
-          <ul class="footer-list">
-            <li><a href="/partners/corridor-boards.html" target="_blank" rel="noopener"><b>Gas stations and truck stops</b> <span>Road boards for your TV</span></a></li>
-            <li><a href="/fleets/" target="_blank" rel="noopener"><b>Fleets and dispatch</b> <span>Mile markers for your vehicles</span></a></li>
-            <li><a href="/milepost-dataset/" target="_blank" rel="noopener"><b>Software and map companies</b> <span>Mile marker data license</span></a></li>
-            <li><a href="/sponsor/" target="_blank" rel="noopener"><b>Advertisers</b> <span>Sponsor MileCheck</span></a></li>
-            <li><a href="mailto:sales@milecheckapp.com"><b>Anything else</b> <span>Email us</span></a></li>
-          </ul>
-        </div>
-        <!-- footer-biz:end -->
       </div>
-      <p class="footer-fineprint">&copy; 2027 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations. Built for highway travelers &mdash; use responsibly.</p>
+      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations. Built for highway travelers &mdash; use responsibly.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
   </footer>

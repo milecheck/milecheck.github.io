@@ -40,7 +40,7 @@ test('odd entries never give NaN', () => {
 test('the page starts on the same defaults the script uses', () => {
   for (const [k, v] of Object.entries(DEFAULTS)) {
     const m = page.match(new RegExp(`id="d-${k}"[^>]*? value="([^"]*)"`));
-    if (m) assert.equal(m[1], k === 'quote' ? '' : String(v), k);
+    if (m) assert.equal(m[1], k === 'quote' || k === 'turoQ' ? '' : String(v), k);
   }
 });
 
@@ -109,4 +109,58 @@ test('the article keeps the sky look and has one app prompt', () => {
   assert.equal(page.split('sky-article.css').length, 2);
   assert.equal(page.split('class="sky-band"').length, 2);
   assert.equal(page.split('class="article-cta"').length, 2);
+});
+
+test('a small town: airport miles cost gas on every choice but driving, and the bills still add up', () => {
+  const far = { miles: 2513, fly: 208, rent: 67, turo: 57, days: 14 }, a = calc(far), b = calc({ ...far, air: 223 });
+  const gas = 223 * 2 * DEFAULTS.gas / DEFAULTS.mpg;
+  assert.equal(b.options.drive.cost, a.options.drive.cost);
+  for (const k of ['ship', 'rent', 'turo', 'buy']) {
+    const o = b.options[k];
+    assert.ok(Math.abs(o.cost - a.options[k].cost - gas) < 0.01, k);
+    assert.ok(Math.abs(Object.entries(o).reduce((t, [n, v]) => t + (n === 'cost' ? 0 : v), 0) - o.cost) < 0.01, k);
+  }
+  assert.ok(b.tips.driveRent <= a.tips.driveRent);
+  assert.match(page, /id="d-road"/);
+});
+
+test('any town: miles land near the real road miles', () => {
+  const { place, between } = globalThis.McShipCar;
+  const baker = place('Baker City, OR', -117.83, 44.77), island = place('St. George Island, FL', -84.89, 29.65), w = between(baker, island);
+  assert.equal(w.fromHub, 'Boise, ID');
+  assert.ok(Math.abs(w.miles / 2513 - 1) < 0.06, w.miles); // OpenStreetMap roads, 2,513
+  assert.ok(Math.abs(baker.off / 128 - 1) < 0.2, baker.off);
+  const a = place('Chicago, IL'), b = place('Phoenix, AZ');
+  assert.equal(between(a, b).miles, route(CITY('Chicago'), CITY('Phoenix')).miles);
+  assert.equal(between(a, b).air, 0);
+  assert.equal(between(a, a), null);
+});
+
+test('a Turo price the reader found replaces the daily price, the fee and the discount', () => {
+  assert.equal(calc({ days: 30, turoQ: 600 }).options.turo.car, 600);
+  assert.equal(calc({ days: 30, turoQ: 0 }).options.turo.cost, calc({ days: 30 }).options.turo.cost);
+});
+
+test('the town files hold every listed city and only clean rows', () => {
+  let n = 0;
+  for (const f of fs.readdirSync(new URL('../../assets/towns/', import.meta.url))) for (const l of fs.readFileSync(new URL('../../assets/towns/' + f, import.meta.url), 'utf8').trim().split('\n')) { n++; assert.match(l, /^[^|]+\|[A-Z]{2}\|-\d+\.\d\d\|\d\d\.\d\d$/); }
+  assert.ok(n > 30000, n);
+  assert.equal(DATA.at.length, DATA.cities.length);
+});
+
+test('stay, then on to a third place: driving covers both legs, flying still has to move the car', () => {
+  const far = { trip: 'on', miles: 2500, miles2: 1900, miles3: 1000, days: 60, fly: 300, fly2: 250, turoQ: 1300 }, r = calc(far), o = r.options;
+  const one = m => { const d = calc({ trip: 'one', miles: m }).options.drive; return d.cost; };
+  const local = 60 * 30 * DEFAULTS.gas / DEFAULTS.mpg;
+  assert.ok(Math.abs(o.drive.cost - one(2500) - one(1900) - local) < 0.01);
+  assert.ok(Math.abs(o.turo.cost - 1300 - 600 - one(1000) - local) < 0.01);
+  assert.ok(Math.abs(o.ship.fly - 550) < 0.01);
+  for (const v of Object.values(o)) assert.ok(Math.abs(Object.entries(v).reduce((t, [k, n]) => t + (k === 'cost' ? 0 : n), 0) - v.cost) < 0.01);
+});
+
+test('service, parking and premium gas land only where they belong', () => {
+  const a = calc({ days: 60 }).options, b = calc({ days: 60, service: 300, park: 100, gas: 4.25, hireGas: 3.33 }).options;
+  assert.ok(b.drive.cost - a.drive.cost > 300);
+  for (const k of ['rent', 'turo', 'buy']) assert.ok(Math.abs(b[k].cost - a[k].cost - 200) < 0.01, k);
+  assert.equal(b.drive.park, undefined);
 });
