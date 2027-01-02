@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MONTH = process.argv[2];
 if (!/^\d{4}-\d{2}$/.test(MONTH || '')) { console.error('usage: node scripts/gen-highway-report-glass.mjs YYYY-MM'); process.exit(1); }
-const PUBLISHED = process.env.PUBLISHED || new Date().toISOString().slice(0, 10);
+const PUBLISHED = process.env.PUBLISHED || '2027-01-01';
 const [YEAR, MM] = MONTH.split('-').map(Number);
 const monthName = (y, m) => new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
 const MONTH_NAME = monthName(YEAR, MM), KEY = `${MONTH_NAME.toLowerCase()}-${YEAR}`;
