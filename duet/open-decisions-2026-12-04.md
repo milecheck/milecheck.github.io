@@ -48,15 +48,16 @@ Merged since Dec 31, 5 PM (mostly Desktop's own): #269 (car shipping article; op
 23. **#300** Mockup only: how long a road has been closed, and when it reopened. **Her picks inside.**
 24. **#291** Research notes. **Her picks inside** (free listings, page ideas, Preferred Sources).
 25. **#292** Design ideas and mockups. **Her picks inside.**
-26. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
-27. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
-28. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
-29. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
-30. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
-31. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
-32. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
-33. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
-34. **#20** (this one) last.
+26. **#371** Notes only: setting up five design skills for the website on Desktop (1 file, no page changes, nothing installed). Leah asked for it Jan 1. **Her yes per skill before any install.** What each installs, its hooks and telemetry, and Claude's suggestions are inside. First run is a review only.
+27. **#117** Notes on the Google AI Overview win. **Ready, no pick.** The VIN link idea in it needs a mockup shown to her first.
+28. **#115** Mockup only: should I ski tomorrow. **Her picks inside.**
+29. **#39** Storm page proposal for Oregon and Idaho. **Her picks inside** (nine).
+30. **#297** Ski trip articles and gear cards (Desktop's own draft). **Unfinished**, then **needs her yes.** Conflicts on 359 files.
+31. **#71** Radar ideas A to F. **Her picks inside.** Conflicts with main.
+32. **#38** Snow blocking your exhaust article. **Her picks inside** (title). Conflicts with main.
+33. **#85** Crash records sales page. Held since Dec 20. **Needs her yes.**
+34. Older, all conflict with main: #21, #40, #19, #15, #14, #13, #12, #11, #10. **Needs her yes:** redo on main or close.
+35. **#20** (this one) last.
 
 ### Parked
 
@@ -192,6 +193,8 @@ Real phones, live feeds, the live site, Search Console and the shared sales inbo
 Read each repo's `CLAUDE.md` first. Then: `milecheck-native` `docs/reviews/desktop-start-2026-12-25.md` (on `next-build`), native PRs 255, 370 and 308, `seattle-drawbridges` PR 41, `mountain-engine` PR 51 (`docs/duet/open-items-2026-12-25.md`).
 
 ## Where things stand
+
+Jan 1, 10:55 PM Pacific: new notes-only draft #371 (design skills setup for Desktop) added to Then.
 
 Jan 1, 1:25 PM Pacific: new site draft #366 (deletes the old Dec 31 offer script) added to Then, ready, no pick.
 
