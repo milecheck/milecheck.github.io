@@ -32,6 +32,7 @@ const STEPS = [
   'gen-ask-roy-page.mjs', // /ask-roy/, built on the finished /search/ shell, and the links to it (2026-12-31).
   'sky-mile-pages.mjs', // the two "where is my phone" pages: sky look and street answer, on the finished /search/ shell (2026-12-31).
   'add-near-states.mjs', // state maps show alerts in every place in view (2026-12-31). After sky-road-pages.
+  'add-footer.mjs', // one short footer, grouped by who it is for (2027-01-01). After every step that builds a page.
   'add-skip-link.mjs', // "Skip to content" link after <body> (2026-12-01)
   'add-analytics.mjs',
   'link-jsonld.mjs',

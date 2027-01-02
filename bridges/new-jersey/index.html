@@ -100,11 +100,11 @@
   <link rel="stylesheet" href="/assets/map-kit.css?v=20261230a">
   <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
-  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -344,18 +344,20 @@
   </section>
 <!-- related:end -->
 <footer class="site-footer">
+    <!-- footer:start (scripts/add-footer.mjs) -->
+    <link rel="stylesheet" href="/assets/footer.css?v=aa4d077f">
     <div class="container">
-      <p class="footer-fineprint" style="text-align:center;">&copy; 2026 MileCheck LLC. Schedules: 33 CFR 117 (USCG) · <a href="../../index.html">milecheckapp.com</a></p>
-      <p class="footer-fineprint footer-safety" style="text-align:center;">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
-      <p class="footer-fineprint" style="text-align:center;">
-        <a href="https://milecheckapp.com/milecheck-privacy/terms.html" style="display:inline-block;padding:14px 8px;">Terms of service</a>
-        <a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell" style="display:inline-block;padding:14px 8px;">Do Not Sell or Share My Information</a>
-        <a href="/contact/" style="display:inline-block;padding:14px 8px;">Contact</a>
-        <a href="/accessibility/" style="display:inline-block;padding:14px 8px;">Accessibility</a>
-      </p>
+      <div class="footer-glass">
+        <div class="footer-top">
+          <div class="footer-col-brand"><img width="120" height="120" src="/assets/app-icon-60.png" alt=""><p class="footer-brand">MileCheck</p></div>
+          <p class="footer-more"><a href="/contact/" target="_blank" rel="noopener">Contact</a> <a href="/accessibility/" target="_blank" rel="noopener">Accessibility</a> <a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener">Privacy policy</a> <a href="https://milecheckapp.com/milecheck-privacy/terms.html" target="_blank" rel="noopener">Terms of service</a> <a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell" target="_blank" rel="noopener">Do Not Sell or Share My Information</a></p>
+        </div>
+      </div>
+      <p class="footer-fineprint">&copy; 2027 MileCheck LLC. Schedules: 33 CFR 117 (USCG) · <a href="../../index.html">milecheckapp.com</a></p>
+      <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
     </div>
-  
-<!-- mvp:start --><p style="text-align:center;font-size:14px;margin:16px 0"><a href="https://milecheckapp.com/milecheck-privacy/">Privacy Policy</a></p><!-- mvp:end --></footer>
+    <!-- footer:end -->
+  </footer>
 
 <script>
 function cfrLink(c){var m=String(c||'').match(/117\.[0-9]+/);

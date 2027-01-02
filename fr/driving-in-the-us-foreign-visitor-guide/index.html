@@ -72,11 +72,11 @@
   </style>
 <style data-seo-img>:where(img[width][height]){height:auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
-  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -304,39 +304,44 @@
 </nav>
 <!-- footer-hub:end -->
   <footer class="site-footer">
+    <!-- footer:start (scripts/add-footer.mjs) -->
+    <link rel="stylesheet" href="/assets/footer.css?v=aa4d077f">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col footer-col-brand">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="../../assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
-          <p class="footer-tagline">Des mile markers dans les 50 États américains.</p>
+      <div class="footer-glass">
+        <div class="footer-top">
+          <div class="footer-col-brand"><img width="120" height="120" src="/assets/app-icon-60.png" alt=""><p class="footer-brand">MileCheck</p></div>
         </div>
-        <div class="footer-col">
-          <p class="footer-label">Télécharger l'application</p>
-          <ul class="footer-list">
-            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=fr-driving-in-the-us-foreign-visitor-guide&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dfr-driving-in-the-us-foreign-visitor-guide" target="_blank" rel="noopener">Google Play</a></li>
-          </ul>
+        <div class="footer-grid">
+          <details class="footer-col footer-col-plain" open>
+            <summary class="footer-label">Télécharger l'application</summary>
+            <ul class="footer-list">
+              <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=fr-driving-in-the-us-foreign-visitor-guide&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dfr-driving-in-the-us-foreign-visitor-guide" target="_blank" rel="noopener">Google Play</a></li>
+            </ul>
+          </details>
+          <details class="footer-col footer-col-plain" open>
+            <summary class="footer-label">En savoir plus</summary>
+            <ul class="footer-list">
+              <li><a href="../../what-is-my-mile-marker/">Qu'est-ce que mon mile marker ? (en anglais)</a></li>
+              <li><a href="../../cameras/">Caméras routières (en anglais)</a></li>
+              <li><a href="../../passes/">Cols de montagne (en anglais)</a></li>
+              <li><a href="../../maps/">Toutes les cartes (en anglais)</a></li>
+            </ul>
+          </details>
+          <details class="footer-col footer-col-plain" open>
+            <summary class="footer-label">Aide et mentions légales</summary>
+            <ul class="footer-list">
+              <li><a href="mailto:feedback@milecheckapp.com">Envoyer un commentaire</a></li>
+              <li><a href="https://milecheckapp.com/milecheck-privacy/">Politique de confidentialité (en anglais)</a></li>
+            </ul>
+          </details>
         </div>
-        <div class="footer-col">
-          <p class="footer-label">En savoir plus</p>
-          <ul class="footer-list">
-            <li><a href="../../what-is-my-mile-marker/">Qu'est-ce que mon mile marker ? (en anglais)</a></li>
-            <li><a href="../../cameras/">Caméras routières (en anglais)</a></li>
-            <li><a href="../../passes/">Cols de montagne (en anglais)</a></li>
-            <li><a href="../../maps/">Toutes les cartes (en anglais)</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-label">Aide et mentions légales</p>
-          <ul class="footer-list">
-            <li><a href="mailto:feedback@milecheckapp.com">Envoyer un commentaire</a></li>
-            <li><a href="https://milecheckapp.com/milecheck-privacy/">Politique de confidentialité (en anglais)</a></li>
-          </ul>
-        </div>
+        <script>if(window.matchMedia&&matchMedia("(max-width:760px)").matches)document.querySelectorAll(".site-footer details").forEach(function(d){d.removeAttribute("open")});</script>
       </div>
-      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Adaptez toujours votre conduite aux conditions de circulation et respectez la signalisation.</p>
+      <p class="footer-fineprint">&copy; 2027 MileCheck LLC. Adaptez toujours votre conduite aux conditions de circulation et respectez la signalisation.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
+    <!-- footer:end -->
   </footer>
 
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
