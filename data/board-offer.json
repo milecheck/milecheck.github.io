@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The store board offer, in one place. Set by Leah, 2027-01-01: store sends a request, we email one mockup, they sign a short agreement, we send a test link, then the invoice once it works on their TV. $9.99 a month, cancel any month, or $99 for the year. $30 setup fee, waived for sign-ups in January 2027. Nothing charged at sign-up. No payment deadline in any copy. No trial, no \"free\" except \"Get your free mockup\" (Leah, 2027-01-01), no 12-month lock.",
+    "The store board offer, in one place. Set by Leah, 2027-01-01: store sends a request, we email one sample board, they sign a short agreement, we send a test link, then the invoice once it works on their TV. $9.99 a month, cancel any month, or $99 for the year. $30 setup fee, waived for sign-ups in January 2027. Nothing charged at sign-up. No payment deadline in any copy. No trial, no \"free\" except \"Get your free mockup\" (Leah, 2027-01-01), no 12-month lock.",
     "To change it: edit the lines below, then run: node scripts/apply-board-offer.mjs && python3 scripts/make-board-onepager.py",
     "The first script fills every <!-- offer:NAME --> spot on the pages listed in 'pages'. The second one redraws the two one-page PDFs. The end cards of the two videos in /video/ also show the price and are made by hand."
   ],

@@ -104,3 +104,7 @@
   .mc-site-header[data-nav-find] .mc-nav-find,.mc-site-header[data-nav-find] .mc-header-inner .mc-ts-wrap{margin:0;}
   .mc-site-header[data-nav-find] .mc-brand img{width:24px;height:24px;}
 }
+
+/* Every dropdown: our own arrow, 18px in from the edge (Leah, 2027-01-01: "a tiny bit of margin between the arrow and the edge").
+   :not(#_) only raises the weight, so a page's own background rule cannot drop the arrow. */
+select:not([multiple]):not([size]):not(#_){-webkit-appearance:none!important;appearance:none!important;padding-right:44px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%235f7482' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 18px center!important;background-size:14px 9px!important;text-overflow:ellipsis}
