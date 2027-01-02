@@ -31,11 +31,11 @@
   <script src="/assets/map-kit.js?v=20261230a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Mile Marker Map for All 50 States","url":"https://milecheckapp.com/maps/mile-markers/","description":"Find highway mile markers on a map for all 50 states. Select a state and highway to look up milepost locations and see approximate marker positions.","isPartOf":{"@id":"https://milecheckapp.com/#website"},"publisher":{"@id":"https://milecheckapp.com/#org"},"@id":"https://milecheckapp.com/maps/mile-markers/#webpage","dateModified":"2026-12-31"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://milecheckapp.com/#org","name":"MileCheck","url":"https://milecheckapp.com/"}</script>
+  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
   <!-- site-nav:assets -->
   <link rel="stylesheet" href="/assets/site-nav.css?v=20261102-1">
   <script src="/assets/site-nav.js?v=20261102-1" defer></script>
   <!-- /site-nav:assets -->
-  <!-- sponsor-bar --><script src="/assets/sponsor-bar.js?v=20261219-1" defer></script><!-- /sponsor-bar -->
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -631,9 +631,18 @@
   </section>
 <!-- related:end -->
 <footer class="site-footer">
+    <!-- footer:start (scripts/add-footer.mjs) -->
+    <link rel="stylesheet" href="/assets/footer.css?v=aa4d077f">
     <div class="container">
-      <p class="footer-fineprint" style="margin-top:0;">&copy; 2026 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations. <a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></p>
+      <div class="footer-glass">
+        <div class="footer-top">
+          <div class="footer-col-brand"><img width="120" height="120" src="/assets/app-icon-60.png" alt=""><p class="footer-brand">MileCheck</p></div>
+          <p class="footer-more"><a href="/contact/" target="_blank" rel="noopener">Contact</a> <a href="/accessibility/" target="_blank" rel="noopener">Accessibility</a> <a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener">Privacy policy</a> <a href="https://milecheckapp.com/milecheck-privacy/terms.html" target="_blank" rel="noopener">Terms of service</a> <a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell" target="_blank" rel="noopener">Do Not Sell or Share My Information</a></p>
+        </div>
+      </div>
+      <p class="footer-fineprint">&copy; 2027 MileCheck LLC. Mile marker positions are approximate and may not reflect actual sign locations.</p>
     </div>
+    <!-- footer:end -->
   </footer>
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");});}})();</script>
 <script src="/assets/support-card.js" defer></script>

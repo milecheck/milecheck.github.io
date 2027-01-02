@@ -92,7 +92,7 @@ body .mc-hub .mc-hub-g a{color:#0f5f8a;font-size:16px}
 
 /* night at the foot */
 body>.site-footer{position:relative;background:#0a1d30;color:#d3dce2;padding:44px 0 90px}
-body>.site-footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:200px;pointer-events:none;background:linear-gradient(rgba(237,244,247,0),#c3d8e4 24%,#97b7cb 40%,#658da9 55%,#3c6583 69%,#1f4460 82%,#10293f 93%,#0a1d30)}
+body>.site-footer::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:110px;pointer-events:none;background:linear-gradient(rgba(237,244,247,0),#c3d8e4 24%,#97b7cb 40%,#658da9 55%,#3c6583 69%,#1f4460 82%,#10293f 93%,#0a1d30)}
 .site-footer .container{width:min(1200px,100% - 40px);max-width:none;padding-inline:0}
 .site-footer .footer-brand{color:#fff;font-size:18px}.site-footer .footer-tagline{font-size:15px;color:#d3dce2}
 .site-footer .footer-label{font:600 16px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:#fff;margin:0 0 6px}

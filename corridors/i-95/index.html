@@ -285,45 +285,56 @@
 <!-- /gear-card -->
 
 <footer class="site-footer">
+    <!-- footer:start (scripts/add-footer.mjs) -->
+    <link rel="stylesheet" href="/assets/footer.css?v=aa4d077f">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col footer-col-brand">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="../../assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
-          <p class="footer-tagline">Mile markers in all 50 US states.</p>
+      <div class="footer-glass">
+        <div class="footer-top">
+          <div class="footer-col-brand"><img width="120" height="120" src="/assets/app-icon-60.png" alt=""><p class="footer-brand">MileCheck</p></div>
+          <p class="footer-more"><a href="/blog/" target="_blank" rel="noopener">Blog</a> <a href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/share/1FT9JtkH5D/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> <a href="https://www.linkedin.com/company/milecheck" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.reddit.com/user/MileCheckApp/" target="_blank" rel="noopener">Reddit</a></p>
         </div>
-        <div class="footer-col">
-          <p class="footer-label">Get the app</p>
-          <ul class="footer-list">
-            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=corridors-i-95&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcorridors-i-95" target="_blank" rel="noopener">Google Play</a></li>
-          </ul>
+        <div class="footer-grid">
+          <details class="footer-col footer-col-two" open>
+            <summary class="footer-label">Drivers</summary>
+            <ul class="footer-list">
+              <li><a href="/maps/mile-markers/" target="_blank" rel="noopener">Mile marker map</a></li>
+              <li><a href="/cameras/" target="_blank" rel="noopener">Live cameras</a></li>
+              <li><a href="/closures/" target="_blank" rel="noopener">Road closures</a></li>
+              <li><a href="/passes/" target="_blank" rel="noopener">Mountain passes</a></li>
+              <li><a href="/maps/" target="_blank" rel="noopener">All maps</a></li>
+              <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=corridors-i-95&mt=8" target="_blank" rel="noopener">iPhone app</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Dcorridors-i-95" target="_blank" rel="noopener">Android app</a></li>
+            </ul>
+          </details>
+          <details class="footer-col" open>
+            <summary class="footer-label">Businesses</summary>
+            <ul class="footer-list">
+              <li><a href="/partners/corridor-boards.html" target="_blank" rel="noopener">Road boards for stores</a></li>
+              <li><a href="/partners/" target="_blank" rel="noopener">Mile marker data license</a></li>
+              <li><a href="/sponsor/" target="_blank" rel="noopener">Sponsor MileCheck</a></li>
+              <li><a href="mailto:sales@milecheckapp.com">Email sales</a></li>
+            </ul>
+          </details>
+          <details class="footer-col footer-col-two footer-col-help" open>
+            <summary class="footer-label">Help and legal</summary>
+            <ul class="footer-list">
+              <li><a href="/contact/" target="_blank" rel="noopener">Contact</a></li>
+              <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
+              <li><a href="/data-sources/" target="_blank" rel="noopener">Data sources</a></li>
+              <li><a href="/accessibility/" target="_blank" rel="noopener">Accessibility</a></li>
+              <li><a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener">Privacy policy</a></li>
+              <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html" target="_blank" rel="noopener">Terms of service</a></li>
+              <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell" target="_blank" rel="noopener">Do Not Sell or Share My Information</a></li>
+            </ul>
+          </details>
         </div>
-        <div class="footer-col">
-          <p class="footer-label">Live maps</p>
-          <ul class="footer-list">
-            <li><a href="../../cameras/">Highway cameras</a></li>
-            <li><a href="../../closures/">Road closures map</a></li>
-            <li><a href="../../fire/">Wildfire map</a></li>
-            <li><a href="../../maps/">All maps</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-label">Help &amp; legal</p>
-          <ul class="footer-list">
-            <li><a href="/data-sources/">Data sources</a></li>
-            <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
-            <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
-            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
-            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/accessibility/">Accessibility</a></li>
-          </ul>
-        </div>
+        <script>if(window.matchMedia&&matchMedia("(max-width:760px)").matches)document.querySelectorAll(".site-footer details").forEach(function(d){d.removeAttribute("open")});</script>
       </div>
-      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Camera and condition data: state DOTs via MileCheck. Always drive to conditions and follow posted signs.</p>
+      <p class="footer-fineprint">&copy; 2027 MileCheck LLC. Camera and condition data: state DOTs via MileCheck. Always drive to conditions and follow posted signs.</p>
       <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
+    <!-- footer:end -->
   </footer>
 
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>

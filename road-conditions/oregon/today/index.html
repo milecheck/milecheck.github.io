@@ -96,7 +96,7 @@ p.rt-none{background:none;color:#4a545e;font-size:14px;margin:10px 0 0}
         <a href="/maps/" data-nav-link="maps">Maps</a>
         <a href="/cameras/" data-nav-link="cameras">Cameras</a>
         <a href="/ski/" data-nav-link="ski">Ski</a>
-        <a href="/states/" data-nav-link="states">United States</a>
+        <a href="/states/" data-nav-link="states" aria-current="page">United States</a>
         <a href="/canada/" data-nav-link="canada">Canada</a>
         <a href="/#story" data-nav-link="story">Story</a>
         <a href="/partners/" data-nav-link="b2b">B2B</a>
@@ -141,45 +141,56 @@ p.rt-none{background:none;color:#4a545e;font-size:14px;margin:10px 0 0}
   </main>
 <script type="application/json" id="rt-config">{"kind":"state","state":{"slug":"oregon","name":"Oregon","dot":"ODOT","tz":"America/Los_Angeles","dotPage":"https://tripcheck.com/","dotPageName":"ODOT TripCheck","chainLaw":"/chain-laws/oregon/","cameras":"/cameras/oregon/","conditions":"/road-conditions/oregon/"},"base":"/road-conditions/oregon/","highways":[{"state":"OR","slug":"i-84","route":"I-84","name":"I-84","span":"Portland to Ontario","corridor":"/corridors/i-84/","passes":["/passes/cabbage-hill/"],"segments":[{"name":"Troutdale to Hood River","via":"Columbia River Gorge","pts":[[45.539,-122.387],[45.576,-122.115],[45.672,-121.889],[45.709,-121.52]]},{"name":"Hood River to Biggs Junction","via":"The Dalles","pts":[[45.709,-121.52],[45.684,-121.397],[45.6,-121.18],[45.67,-120.83]]},{"name":"Biggs Junction to Pendleton","via":"Arlington, Boardman, Stanfield","pts":[[45.67,-120.83],[45.69,-120.74],[45.72,-120.2],[45.84,-119.7],[45.78,-119.22],[45.67,-118.79]]},{"name":"Pendleton to La Grande","via":"Cabbage Hill, Deadman Pass, Meacham","pts":[[45.67,-118.79],[45.62,-118.59],[45.6,-118.53],[45.51,-118.42],[45.43,-118.39],[45.32,-118.09]]},{"name":"La Grande to Baker City","via":"Ladd Canyon, North Powder","pts":[[45.32,-118.09],[45.2,-117.99],[45.03,-117.92],[44.78,-117.83]]},{"name":"Baker City to Ontario","via":"Durkee, Huntington, Farewell Bend","pts":[[44.78,-117.83],[44.59,-117.46],[44.35,-117.27],[44.3,-117.22],[44.03,-116.96]]}]},{"state":"OR","slug":"us-20","route":"US-20","name":"US 20","span":"Albany to Ontario","passes":["/passes/santiam/"],"segments":[{"name":"Albany to Santiam Junction","via":"Sweet Home, Tombstone Pass","pts":[[44.63,-123.1],[44.4,-122.73],[44.4,-122.14],[44.43,-121.95]]},{"name":"Santiam Pass","via":"Santiam Junction to Sisters","pts":[[44.43,-121.95],[44.42,-121.86],[44.29,-121.55]]},{"name":"Sisters to Bend","via":"Tumalo","pts":[[44.29,-121.55],[44.06,-121.31]]},{"name":"Bend to Burns","via":"Brothers, Hampton, Riley","pts":[[44.06,-121.31],[43.81,-120.6],[43.68,-120.23],[43.54,-119.5],[43.59,-119.05]]},{"name":"Burns to Ontario","via":"Juntura, Harper, Vale","pts":[[43.59,-119.05],[43.64,-118.63],[43.74,-118.08],[43.86,-117.62],[43.98,-117.24],[44.03,-116.96]]}]},{"state":"OR","slug":"us-26","route":"US-26","name":"US 26","span":"Portland to Vale","passes":["/passes/mt-hood/"],"segments":[{"name":"Gresham to Sandy","via":"Boring","pts":[[45.5,-122.43],[45.4,-122.26]]},{"name":"Mount Hood","via":"Sandy, Government Camp, Blue Box Pass","pts":[[45.4,-122.26],[45.33,-121.91],[45.3,-121.75],[45.21,-121.71],[45.12,-121.47],[44.76,-121.27]]},{"name":"Warm Springs to Prineville","via":"Madras","pts":[[44.76,-121.27],[44.63,-121.13],[44.3,-120.83]]},{"name":"Ochoco Pass","via":"Prineville to Mitchell","pts":[[44.3,-120.83],[44.5,-120.38],[44.57,-120.15]]},{"name":"Mitchell to Prairie City","via":"Dayville, John Day","pts":[[44.57,-120.15],[44.47,-119.53],[44.42,-119.11],[44.42,-118.95],[44.46,-118.71]]},{"name":"Prairie City to Vale","via":"Dixie Pass, Austin Junction, Unity, Brogan","pts":[[44.46,-118.71],[44.58,-118.5],[44.44,-118.19],[44.25,-117.52],[43.98,-117.24]]}]},{"state":"OR","slug":"us-395","route":"US-395","name":"US 395","span":"Umatilla to Lakeview","segments":[{"name":"Umatilla to Pendleton","via":"Hermiston","pts":[[45.92,-119.34],[45.84,-119.29],[45.67,-118.79]]},{"name":"Pendleton to John Day","via":"Pilot Rock, Battle Mountain, Ukiah, Long Creek","pts":[[45.67,-118.79],[45.48,-118.83],[45.27,-118.98],[45.13,-118.93],[44.71,-119.1],[44.42,-119.11],[44.42,-118.95]]},{"name":"John Day to Burns","via":"Canyon City, Seneca","pts":[[44.42,-118.95],[44.39,-118.95],[44.13,-118.97],[43.59,-119.05]]},{"name":"Burns to Lakeview","via":"Riley, Wagontire, Valley Falls","pts":[[43.59,-119.05],[43.54,-119.5],[43.25,-119.87],[42.48,-120.28],[42.19,-120.35]]}]},{"state":"OR","slug":"us-97","route":"US-97","name":"US 97","span":"Biggs Junction to the California line","segments":[{"name":"Biggs Junction to Madras","via":"Wasco, Moro, Grass Valley, Shaniko junction","pts":[[45.67,-120.83],[45.59,-120.7],[45.48,-120.73],[45.36,-120.78],[45,-120.75],[44.63,-121.13]]},{"name":"Madras to Bend","via":"Terrebonne, Redmond","pts":[[44.63,-121.13],[44.35,-121.18],[44.27,-121.17],[44.06,-121.31]]},{"name":"Bend to Chemult","via":"Sunriver, La Pine","pts":[[44.06,-121.31],[43.87,-121.44],[43.67,-121.5],[43.22,-121.78]]},{"name":"Chemult to the California line","via":"Chiloquin, Klamath Falls","pts":[[43.22,-121.78],[42.58,-121.87],[42.22,-121.78],[42,-121.84]]}]},{"state":"OR","slug":"or-82","route":"OR-82","name":"OR 82","span":"La Grande to Joseph","group":"Wallowa County","segments":[{"name":"La Grande to Elgin","via":"Imbler","pts":[[45.32,-118.09],[45.46,-117.96],[45.57,-117.92]]},{"name":"Elgin to Joseph","via":"Minam Grade, Wallowa, Lostine, Enterprise","pts":[[45.57,-117.92],[45.62,-117.72],[45.57,-117.53],[45.49,-117.43],[45.43,-117.28],[45.35,-117.23]]}]},{"state":"OR","slug":"or-204","route":"OR-204","name":"OR 204","span":"Elgin to Weston","group":"Wallowa County","segments":[{"name":"Elgin to Weston","via":"Tollgate","pts":[[45.57,-117.92],[45.78,-118.09],[45.81,-118.42]]}]},{"state":"OR","slug":"or-7","route":"OR-7","name":"OR 7","span":"Baker City to Austin Junction","segments":[{"name":"Baker City to Austin Junction","via":"Sumpter turnoff, Whitney","pts":[[44.78,-117.83],[44.7,-118.03],[44.66,-118.3],[44.58,-118.5]]}]}]}</script>
 <footer class="site-footer">
+    <!-- footer:start (scripts/add-footer.mjs) -->
+    <link rel="stylesheet" href="/assets/footer.css?v=aa4d077f">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col footer-col-brand">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><img width="120" height="120" src="/assets/app-icon-60.png" alt="MileCheck" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;"><p class="footer-brand" style="margin-bottom:0;">MileCheck</p></div>
-          <p class="footer-tagline">Mile markers in all 50 US states.</p>
+      <div class="footer-glass">
+        <div class="footer-top">
+          <div class="footer-col-brand"><img width="120" height="120" src="/assets/app-icon-60.png" alt=""><p class="footer-brand">MileCheck</p></div>
+          <p class="footer-more"><a href="/blog/" target="_blank" rel="noopener">Blog</a> <a href="https://www.instagram.com/milecheck_app" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/share/1FT9JtkH5D/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a> <a href="https://www.linkedin.com/company/milecheck" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.reddit.com/user/MileCheckApp/" target="_blank" rel="noopener">Reddit</a></p>
         </div>
-        <div class="footer-col">
-          <p class="footer-label">Get the app</p>
-          <ul class="footer-list">
-            <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-today-oregon&mt=8" target="_blank" rel="noopener">iOS App Store</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-today-oregon" target="_blank" rel="noopener">Google Play</a></li>
-          </ul>
+        <div class="footer-grid">
+          <details class="footer-col footer-col-two" open>
+            <summary class="footer-label">Drivers</summary>
+            <ul class="footer-list">
+              <li><a href="/maps/mile-markers/" target="_blank" rel="noopener">Mile marker map</a></li>
+              <li><a href="/cameras/" target="_blank" rel="noopener">Live cameras</a></li>
+              <li><a href="/closures/" target="_blank" rel="noopener">Road closures</a></li>
+              <li><a href="/passes/" target="_blank" rel="noopener">Mountain passes</a></li>
+              <li><a href="/maps/" target="_blank" rel="noopener">All maps</a></li>
+              <li><a href="https://apps.apple.com/app/apple-store/id6759212851?pt=128447811&ct=road-today-oregon&mt=8" target="_blank" rel="noopener">iPhone app</a></li>
+              <li><a href="https://play.google.com/store/apps/details?id=app.milecheck.mobile&referrer=utm_source%3Dmilecheckapp.com%26utm_medium%3Dweb%26utm_campaign%3Droad-today-oregon" target="_blank" rel="noopener">Android app</a></li>
+            </ul>
+          </details>
+          <details class="footer-col" open>
+            <summary class="footer-label">Businesses</summary>
+            <ul class="footer-list">
+              <li><a href="/partners/corridor-boards.html" target="_blank" rel="noopener">Road boards for stores</a></li>
+              <li><a href="/partners/" target="_blank" rel="noopener">Mile marker data license</a></li>
+              <li><a href="/sponsor/" target="_blank" rel="noopener">Sponsor MileCheck</a></li>
+              <li><a href="mailto:sales@milecheckapp.com">Email sales</a></li>
+            </ul>
+          </details>
+          <details class="footer-col footer-col-two footer-col-help" open>
+            <summary class="footer-label">Help and legal</summary>
+            <ul class="footer-list">
+              <li><a href="/contact/" target="_blank" rel="noopener">Contact</a></li>
+              <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
+              <li><a href="/data-sources/" target="_blank" rel="noopener">Data sources</a></li>
+              <li><a href="/accessibility/" target="_blank" rel="noopener">Accessibility</a></li>
+              <li><a href="https://milecheckapp.com/milecheck-privacy/" target="_blank" rel="noopener">Privacy policy</a></li>
+              <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html" target="_blank" rel="noopener">Terms of service</a></li>
+              <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell" target="_blank" rel="noopener">Do Not Sell or Share My Information</a></li>
+            </ul>
+          </details>
         </div>
-        <div class="footer-col">
-          <p class="footer-label">Live maps</p>
-          <ul class="footer-list">
-            <li><a href="/closures/">US closures map</a></li>
-            <li><a href="/road-conditions/">Road conditions by state</a></li>
-            <li><a href="/cameras/">Live cameras</a></li>
-            <li><a href="/maps/">All maps</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <p class="footer-label">Help &amp; legal</p>
-          <ul class="footer-list">
-            <li><a href="/data-sources/">Data sources</a></li>
-            <li><a href="mailto:feedback@milecheckapp.com">Send feedback</a></li>
-            <li><a href="https://milecheckapp.com/milecheck-privacy/">Privacy policy</a></li>
-            <li><a href="https://milecheckapp.com/milecheck-privacy/terms.html">Terms of service</a></li>
-            <li><a href="https://milecheckapp.com/milecheck-privacy/#do-not-sell">Do Not Sell or Share My Information</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/accessibility/">Accessibility</a></li>
-          </ul>
-        </div>
+        <script>if(window.matchMedia&&matchMedia("(max-width:760px)").matches)document.querySelectorAll(".site-footer details").forEach(function(d){d.removeAttribute("open")});</script>
       </div>
-      <p class="footer-fineprint">&copy; 2026 MileCheck LLC. Road data: state DOTs via MileCheck. Always follow posted signs and official detours.</p>
+      <p class="footer-fineprint">&copy; 2027 MileCheck LLC. Road data: state DOTs via MileCheck. Always follow posted signs and official detours.</p>
       <p class="footer-fineprint footer-safety">Road, camera and weather information comes from public agencies and can be late or wrong. Don&rsquo;t use this site while driving. Check posted signs and the official state DOT or 511 source before you go. MileCheck is not affiliated with any government agency.</p>
       <p class="footer-fineprint footer-disclosure">MileCheck is a participant in the Amazon Services LLC Associates Program. As an Amazon Associate I earn from qualifying purchases.</p>
     </div>
+    <!-- footer:end -->
   </footer>
 <script>(function(){var t=document.querySelector(".nav-toggle"),n=document.querySelector(".primary-nav");if(t&&n){t.addEventListener("click",function(){n.classList.toggle("open");});document.addEventListener("click",function(e){if(!e.target.closest(".header-inner"))n.classList.remove("open");})}})();</script>
   <!-- MailerLite Universal -->
